@@ -307,7 +307,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				<div class="et_pb_blurb_content">
 					<div class="et_pb_main_blurb_image"><span class="et_pb_image_wrap"><span class="et_pb_animation_off et_pb_animation_off_tablet et_pb_animation_off_phone et-pb-icon"></span></span></div>
 					<div class="et_pb_blurb_container">
-						<h2 class="et_pb_module_header">REGULAR START: 9 PM</h2>
+						<h2 class="et_pb_module_header">EVERY NIGHT AT 9 PM</h2>
 						
 					</div>
 				</div>
@@ -319,7 +319,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				<div class="et_pb_blurb_content">
 					<div class="et_pb_main_blurb_image"><span class="et_pb_image_wrap"><span class="et_pb_animation_off et_pb_animation_off_tablet et_pb_animation_off_phone et-pb-icon"></span></span></div>
 					<div class="et_pb_blurb_container">
-						<p class="et_pb_module_header" data-ktk-heading-origin="h2">TICKETS ONLINE</p>
+						<p class="et_pb_module_header" data-ktk-heading-origin="h2">120 PLN</p>
 						
 					</div>
 				</div>
@@ -378,7 +378,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p><strong><a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">Check dates, availability and current prices</a></strong> on the booking page. Special events can have different start times and meeting arrangements.</p>
+				<div class="et_pb_text_inner"><p>The pub crawl starts at <strong>9 PM</strong> and costs <strong>120 PLN per person</strong>. <a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">Choose your date and book online</a>.</p>
   <p>The regular pub crawl is for guests aged <strong>18 and over</strong>. Bringing a valid ID is recommended.</p>
   <p>Coming back for another night? For a cash return booking, speak with the pub crawl leader to confirm you joined a previous crawl.</p>
   <p>For online return bookings, show your previous booking confirmation to the leader to receive a discount code, or use the code shared in the previous day's WhatsApp group.</p></div>
@@ -1143,7 +1143,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p><a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">Choose your date and book the regular pub crawl online</a>. Availability and the current price are shown before checkout.</p>
+				<div class="et_pb_text_inner"><p>Join the pub crawl at <strong>9 PM</strong> for <strong>120 PLN per person</strong>. <a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">Choose your date and book your place online</a>.</p>
   <p>Look for the pink umbrella and the guides at Adam Statue for the regular 9 PM start. Keep your booking confirmation handy.</p>
   <p>New Year's Eve is a separate event with 5 PM and 7:30 PM groups and meeting points to be announced. Check the <a href="__KTK_HOME_URL__new-years-eve/">NYE details</a> rather than using the regular meeting instructions.</p></div>
 			</div><div class="et_pb_button_module_wrapper et_pb_button_5_wrapper et_pb_button_alignment_left et_pb_module">

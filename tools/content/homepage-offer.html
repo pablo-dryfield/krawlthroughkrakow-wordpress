@@ -2,8 +2,8 @@
 <template data-target=".et_pb_blurb_3 .et_pb_blurb_description"><p>Entry to {{venueRange}} bars and clubs is included.</p></template>
 <template data-target=".et_pb_blurb_4 .et_pb_blurb_description"><p>Meet the group, follow the guides and enjoy the night.</p></template>
 <template data-target=".et_pb_blurb_5 .et_pb_blurb_description"><p>Get to know fellow travellers through optional games.</p></template>
-<template data-target=".et_pb_blurb_6 .et_pb_module_header">REGULAR START: {{regularTime}}</template>
-<template data-target=".et_pb_blurb_7 .et_pb_module_header">TICKETS ONLINE</template>
+<template data-target=".et_pb_blurb_6 .et_pb_module_header">EVERY NIGHT AT {{regularTime}}</template>
+<template data-target=".et_pb_blurb_7 .et_pb_module_header">{{regularPrice}}</template>
 <template data-target=".et_pb_text_2 .et_pb_text_inner > :first-child">KRAKOW PUB CRAWL SINCE {{since}}</template>
 <template data-target=".et_pb_text_18 .et_pb_text_inner > :is(h2,h3)">{{brand}} since {{since}}</template>
 <template data-target=".et_pb_text_22 .et_pb_text_inner > :is(h2,h3)">KRAKOW PUB CRAWL SINCE {{since}}</template>
@@ -15,7 +15,7 @@
   <p>We've been bringing people together since {{since}}. The regular crawl starts at <strong>{{regularTime}}</strong> at {{meetingName}} ({{meetingShort}}) in {{meetingPlace}}. Read <a href="https://krawlthroughkrakow.com/about-us/how-to-join/">how to join</a> before heading out.</p>
 </template>
 <template data-target=".et_pb_text_5 .et_pb_text_inner">
-  <p><strong><a href="https://krawlthroughkrakow.com/store2/pub-crawl-28/#book">Check dates, availability and current prices</a></strong> on the booking page. Special events can have different start times and meeting arrangements.</p>
+  <p>The pub crawl starts at <strong>{{regularTime}}</strong> and costs <strong>{{regularPrice}} per person</strong>. <a href="https://krawlthroughkrakow.com/store2/pub-crawl-28/#book">Choose your date and book online</a>.</p>
   <p>The regular pub crawl is for guests aged <strong>{{minimumAge}} and over</strong>. Bringing a valid ID is recommended.</p>
   <p>{{cashReturnInstructions}}</p>
   <p>{{onlineReturnInstructions}}</p>
@@ -57,7 +57,7 @@
   <p>The regular meeting is at {{regularTime}} by {{meetingShort}}. Check the <a href="https://krawlthroughkrakow.com/meeting-point/">meeting-point directions</a> and your booking details before setting off.</p>
 </template>
 <template data-target=".et_pb_text_33 .et_pb_text_inner">
-  <p><a href="https://krawlthroughkrakow.com/store2/pub-crawl-28/#book">Choose your date and book the regular pub crawl online</a>. Availability and the current price are shown before checkout.</p>
+  <p>Join the pub crawl at <strong>{{regularTime}}</strong> for <strong>{{regularPrice}} per person</strong>. <a href="https://krawlthroughkrakow.com/store2/pub-crawl-28/#book">Choose your date and book your place online</a>.</p>
   <p>Look for the {{lookFor}} and the guides at {{meetingShort}} for the regular {{regularTime}} start. Keep your booking confirmation handy.</p>
   <p>New Year's Eve is a separate event with {{nyeEarly}} and {{nyeLate}} groups and meeting points to be announced. Check the <a href="https://krawlthroughkrakow.com/new-years-eve/">NYE details</a> rather than using the regular meeting instructions.</p>
 </template>

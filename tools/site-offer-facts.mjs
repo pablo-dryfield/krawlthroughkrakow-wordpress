@@ -9,11 +9,13 @@ export function offerTime(value){
 export function validateOfferFacts(data){
  const keys=(value,expected)=>{if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join(',')!==expected.split(',').sort().join(','))throw Error('Explicit reviewed offer-fact fields required');};
  keys(data,'schemaVersion,reviewedOn,operator,regular,nye,evidence');
- keys(data.operator,'name,since');keys(data.regular,'productId,slug,startTime,openBarMinutes,minimumAge,idAdvice,repeatVisit,venueCount,meeting');
+ keys(data.operator,'name,since');keys(data.regular,'productId,slug,startTime,price,openBarMinutes,minimumAge,idAdvice,repeatVisit,venueCount,meeting');
+ keys(data.regular.price,'amount,currency,reviewedOn');
  keys(data.regular.repeatVisit,'cashProof,onlineProof,onlineDiscountDelivery,amount');
  keys(data.regular.venueCount,'minimum,maximum');keys(data.regular.meeting,'name,shortName,place,lookFor');keys(data.nye,'productId,slug,date,promotionEndsAt,startTimes,meetingStatus');
  if(data.schemaVersion!==1||data.reviewedOn!=='2026-11-13'||data.operator.name!=='Krawl Through Krakow'||data.operator.since!==2008
   ||data.regular.productId!==28||data.regular.slug!=='pub-crawl-28'||data.regular.startTime!=='21:00'||data.regular.openBarMinutes!==60
+  ||data.regular.price.amount!==120||data.regular.price.currency!=='PLN'||data.regular.price.reviewedOn!=='2026-11-27'
   ||data.regular.minimumAge!==18||data.regular.idAdvice!=='bring-valid-id'
   ||data.regular.repeatVisit.cashProof!=='participation-confirmed-with-leader'||data.regular.repeatVisit.onlineProof!=='previous-booking-confirmation-to-leader'||data.regular.repeatVisit.onlineDiscountDelivery!=='leader-code-or-previous-day-whatsapp-group'||data.regular.repeatVisit.amount!=='not-specified'
   ||data.regular.venueCount.minimum!==4||data.regular.venueCount.maximum!==5
@@ -76,7 +78,7 @@ export function expandOfferMetadata(data,facts){
 
 export function offerTemplateValues(data){
  validateOfferFacts(data);
- return {brand:data.operator.name,since:String(data.operator.since),regularTime:offerTime(data.regular.startTime),openBarHours:String(data.regular.openBarMinutes/60),venueRange:data.regular.venueCount.minimum+'-'+data.regular.venueCount.maximum,
+ return {brand:data.operator.name,since:String(data.operator.since),regularTime:offerTime(data.regular.startTime),regularPrice:data.regular.price.amount+' '+data.regular.price.currency,openBarHours:String(data.regular.openBarMinutes/60),venueRange:data.regular.venueCount.minimum+'-'+data.regular.venueCount.maximum,
   minimumAge:String(data.regular.minimumAge),meetingName:data.regular.meeting.name,meetingShort:data.regular.meeting.shortName,meetingPlace:data.regular.meeting.place,lookFor:data.regular.meeting.lookFor,nyeEarly:offerTime(data.nye.startTimes[0]),nyeLate:offerTime(data.nye.startTimes[1]),
   cashReturnInstructions:'Coming back for another night? For a cash return booking, speak with the pub crawl leader to confirm you joined a previous crawl.',
   onlineReturnInstructions:"For online return bookings, show your previous booking confirmation to the leader to receive a discount code, or use the code shared in the previous day's WhatsApp group."};

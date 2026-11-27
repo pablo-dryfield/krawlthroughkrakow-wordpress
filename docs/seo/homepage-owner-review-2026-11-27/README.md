@@ -1,0 +1,17 @@
+# Homepage owner revisions — active branch
+
+Use one ongoing branch, `codex/staging-homepage-owner-review-20261127`, for the owner's homepage revisions. The owner permits ordinary commits and does not require a PR for every change. Keep this branch/worktree open for further revisions; do not merge or remove it as a completed one-off batch. A later consolidated source review retains the applicable checks.
+
+The owner confirms the homepage primarily sells the regular Pub Crawl. Make its 9 PM start and 120 PLN per-person price explicit while keeping the improved semantic headings, main landmark, navigation/accessibility work and verified offer facts. The 27 November public product28 response independently returns120 PLN and configured `defaultStartTime`21:00. The price is a reviewed editorial snapshot; checkout, actual availability and upstream prices are unchanged.
+
+The right BOOK NOW tab must float over the page as production does. Remove the permanent page gutter and the additional header-width subtraction; keep the bounded/visible short-screen tab and keyboard outline. No full-page width is reserved for the tab. Existing scoped phone-copy spacing is reviewed separately in the browser.
+
+This first revision changes the schedule/price badges, explicit price/time in the two main booking paragraphs, their maintained source and the two global lane rules. Keep the original artwork, media, other copy, headings/landmarks, actual booking destinations and functional consent intact. Keep production and D08 excluded. Preserve all local recovery archives/packets and enquiry records; the completed server-only cleanup is not reopened.
+
+The local candidate passes 32 related Node contracts, the PHP homepage integration contracts, 62 owner-revision checks across ten JavaScript/no-JavaScript views, and 264 floating-tab checks across twelve normal/short-screen views. The canonical homepage rebuild is repeatable with all 2,480 application files byte-exact across the repeat. Exactly two application files differ from accepted main: `hero.css` and `parity-seasonal-content.php`; the other 2,478 remain exact.
+
+Only four of the existing 27 homepage copy targets change. Inverting those four replacements restores the accepted content bytes, preserving headings, links, images and the other 23 copy targets. Full page/header width is restored. Only the small-screen NYE time labels move left to avoid the floating tab with JavaScript disabled; no page gutter is introduced. Keyboard focus and short-screen button fit remain verified.
+
+The maintained builder now preserves its exact reviewed compact-menu/no-JavaScript style tails and has a homepage-only compact-menu composition entry point; unknown tails still fail closed and unrelated code-page styles remain untouched. Retained failures include an initially assumed product-response field, stale builder-tail assumptions, two initially covered no-JavaScript NYE labels, and an observer requiring a literal main tag rather than the preview's equivalent main landmark. Corrected checks pass without suppressing these original observations.
+
+Status: locally verified, awaiting guarded staging publication and independent hosted acceptance. No remote push, PR or new website-delivery count is claimed here. Keep this branch open for further owner revisions. The 26 November comparison report remains a dated before-change record. Private execution evidence: `C:/Users/pjcam/.codex/tmp/ktk-homepage-owner-review-20261127`.

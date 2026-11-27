@@ -11,17 +11,17 @@ import {loadHomepageOfferRevision,reviseHomepageOffer,buildHomepageOfferStyles} 
 const require=createRequire(new URL('../../staging/wp-content/plugins/ktk-storefront/frontend/package.json',import.meta.url));
 const postcss=require('postcss');
 
-test('shared reviewed facts keep regular and seasonal offers distinct without a fixed price',async()=>{
+test('shared reviewed facts keep the regular price/time explicit and seasonal offers distinct',async()=>{
  const facts=await loadOfferFacts(),values=offerTemplateValues(facts);
  assert.equal(values.regularTime,'9 PM');assert.equal(values.nyeEarly,'5 PM');assert.equal(values.nyeLate,'7:30 PM');
  assert.equal(values.minimumAge,'18');assert.equal(values.venueRange,'4-5');assert.equal(values.openBarHours,'1');assert.equal(values.since,'2008');
  assert.equal(facts.regular.repeatVisit.cashProof,'participation-confirmed-with-leader');assert.equal(facts.regular.repeatVisit.onlineProof,'previous-booking-confirmation-to-leader');assert.equal(facts.regular.repeatVisit.amount,'not-specified');
- assert.ok(!Object.keys(facts.regular).includes('price'));
+ assert.deepEqual(facts.regular.price,{amount:120,currency:'PLN',reviewedOn:'2026-11-27'});assert.equal(values.regularPrice,'120 PLN');
 });
 
-test('unreviewed identities, policy promises, fixed prices and malformed inputs fail closed',async()=>{
+test('unreviewed identities, policy promises, changed prices and malformed inputs fail closed',async()=>{
  const original=await loadOfferFacts();
- for(const mutate of [f=>{f.regular.price=120;},f=>{f.regular.minimumAge=16;},f=>{f.regular.idAdvice='mandatory-passport';},f=>{f.regular.repeatVisit.cashProof='wristband';},f=>{f.regular.repeatVisit.amount='10 PLN';},f=>{f.regular.startTime='17:00';},f=>{f.regular.venueCount.minimum=5;},f=>{f.nye.meetingStatus='same-as-regular';},f=>{f.regular.meeting.name='<img>';},f=>{f.evidence=[];},f=>{delete f.regular.minimumAge;},f=>{f.regular=[];}]){
+ for(const mutate of [f=>{f.regular.price=120;},f=>{f.regular.price.amount=130;},f=>{f.regular.price.currency='EUR';},f=>{delete f.regular.price.reviewedOn;},f=>{f.regular.minimumAge=16;},f=>{f.regular.idAdvice='mandatory-passport';},f=>{f.regular.repeatVisit.cashProof='wristband';},f=>{f.regular.repeatVisit.amount='10 PLN';},f=>{f.regular.startTime='17:00';},f=>{f.regular.venueCount.minimum=5;},f=>{f.nye.meetingStatus='same-as-regular';},f=>{f.regular.meeting.name='<img>';},f=>{f.evidence=[];},f=>{delete f.regular.minimumAge;},f=>{f.regular=[];}]){
   const candidate=structuredClone(original);mutate(candidate);assert.throws(()=>validateOfferFacts(candidate));
  }
  for(const invalid of [null,{},[],{...original,operator:null}])assert.throws(()=>validateOfferFacts(invalid));
@@ -88,7 +88,7 @@ test('generated hero facts preserve every byte outside the explicit block and ar
 
 test('homepage recipe binds original source and expands all reviewed facts',async()=>{
  const revision=await loadHomepageOfferRevision();
- assert.equal(revision.version,'2026-11-13.offer-1');assert.equal((revision.html.match(/<template /g)||[]).length,27);
+ assert.equal(revision.version,'2026-11-27.homepage-owner-1');assert.equal(revision.reviewedOn,'2026-11-27');assert.equal((revision.html.match(/<template /g)||[]).length,27);assert.equal((revision.html.match(/120 PLN/g)||[]).length,3);
  assert.ok(!revision.html.includes('{{'));assert.match(revision.html,/previous booking confirmation/);assert.match(revision.html,/valid ID is recommended/);
  assert.ok(!/120 zl|previous wristband|almost a decade|every single night of the year/i.test(revision.html));
  for(const candidate of [{},{...revision,version:'other'},{...revision,reviewedOn:'2025-01-01'},{...revision,sourceSha256:'0'.repeat(64)},{...revision,sourceHtml:null},{...revision,html:null}])assert.throws(()=>reviseHomepageOffer(candidate),/source identity/);
@@ -111,5 +111,15 @@ test('homepage-only mobile clearance preserves the complete original cascade and
   for(const source of ['missing markers','/* BEGIN shared content accessibility */\n/* BEGIN homepage offer clearance */','/* BEGIN homepage offer clearance *//* END homepage offer clearance *//* BEGIN shared content accessibility *//* BEGIN shared content accessibility */','/* END homepage offer clearance *//* BEGIN homepage offer clearance *//* BEGIN shared content accessibility */']){
    await writeFile(file,source);await assert.rejects(buildHomepageOfferStyles(file));assert.equal(await readFile(file,'utf8'),source);
   }
+ }finally{await rm(directory,{recursive:true,force:true});}
+});
+
+test('homepage offer rebuild preserves the exact later compact-menu and no-JS blocks',async()=>{
+ const directory=await mkdtemp(path.join(tmpdir(),'ktk-offer-tail-'));
+ try{
+  const file=path.join(directory,'runtime.css'),original=await readFile(new URL('../../staging/wp-content/mu-plugins/ktk-homepage-assets/parity-runtime.css',import.meta.url),'utf8');
+  await writeFile(file,original);await buildHomepageOfferStyles(file);assert.equal(await readFile(file,'utf8'),original);
+  const bad=original.replace('/* END No-JS quick links */','/* END No-JS quick links */\na {display:none;}');
+  await writeFile(file,bad);await assert.rejects(()=>buildHomepageOfferStyles(file));assert.equal(await readFile(file,'utf8'),bad);
  }finally{await rm(directory,{recursive:true,force:true});}
 });

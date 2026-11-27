@@ -332,6 +332,8 @@ body.ktk-homepage-standalone #ktk-cta {
   white-space: nowrap;
 }
 body.ktk-homepage-standalone #ktk-cta:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
-/* Reserve the booking lane so page text and controls remain clear. */
-body.ktk-homepage-standalone { box-sizing: border-box; width: 100%; min-width: 0; padding-right: 44px; }
-body.ktk-homepage-standalone #main-header { width: calc(100% - 44px); }
+/* The fixed booking tab floats above the page; no page/header lane is reserved. */
+@media (max-width: 600px) {
+  /* Keep the NYE times clear of the floating tab without narrowing the page. */
+  body.ktk-homepage-standalone #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-times { right: 52px; }
+}

@@ -6,6 +6,7 @@
     "productId": 28,
     "slug": "pub-crawl-28",
     "startTime": "21:00",
+    "price": {"amount": 120, "currency": "PLN", "reviewedOn": "2026-11-27"},
     "openBarMinutes": 60,
     "minimumAge": 18,
     "idAdvice": "bring-valid-id",
@@ -32,6 +33,7 @@
     "meetingStatus": "to-be-announced"
   },
   "evidence": [
+    "27 November 2026: owner requests explicit main-product price/time on the homepage; current public product28 returns120 PLN and defaultStartTime21:00. This is a reviewed copy snapshot, not a checkout-price change or live runtime feed",
     "Owner-confirmed regular meeting and NYE details; NYE promotion switches to next dates TBA and information links on 1 January 2027 at noon Europe/Warsaw, without changing availability or bookings",
     "Owner-corrected 13 November 2026: 18+, valid ID recommended; cash return guests confirm prior participation with the leader; online guests show the leader their previous booking confirmation for a code or use the previous day's WhatsApp group code",
     "Public product28 catalog configuration reviewed13 November2026",
