@@ -212,8 +212,8 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				<div class="et_pb_blurb_content">
 					<div class="et_pb_main_blurb_image"><span class="et_pb_image_wrap"><span class="et_pb_animation_top et_pb_animation_top_tablet et_pb_animation_top_phone et-pb-icon">N</span></span></div>
 					<div class="et_pb_blurb_container">
-						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4">4-5 VENUES</h3>
-						<div class="et_pb_blurb_description"><p>Entry to 4-5 bars and clubs is included.</p></div>
+						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4">PRICELESS NIGHT OUT: 4-5 VENUES</h3>
+						<div class="et_pb_blurb_description"><p>Every night we go to different venues! Free VIP entrance included.</p></div>
 					</div>
 				</div>
 			</div><div class="et_pb_module et_pb_blurb et_pb_blurb_4 et_pb_text_align_left et_pb_blurb_position_left et_pb_bg_layout_light">
