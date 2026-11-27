@@ -1,3 +1,7 @@
+## Verified27November homepage owner-revision scope
+
+Delivery89 changes only the staging homepage body and `hero.css`. A bounded authenticated `rocket_clean_home` call refreshes only the staging home; helper removal and selected WordPress/protected-file equality pass. Authenticated Cloudflare purges cover only the four existing staging homepage URL forms with default/desktop/mobile/tablet variants (16 URL objects) and the exact staging `hero.css` prefix. All66 normal HTTP checks pass, including three initial HTML MISSes and three repeat HTML/three stylesheet HITs;378 hosted browser checks/14exact stylesheet HITs pass. No production/global purge, rule/DNS/security/account/provider setting or retained-recovery action occurred. See [delivery evidence](../seo/homepage-owner-review-2026-11-27/README.md).
+
 ## Verified26November enquiry feedback scope
 
 Delivery88 uses the existing guarded staging transaction for runtime.js/runtime.css, followed by a one-JS value-free correction. Each native purge is limited to the seven exact enquiry page URLs; both helpers are removed. Nine initial staging edge prefixes and eight corrective prefixes are accepted. Final normal HTTP372/372 checks,21 warmed HTML/six asset HITs and2004 hosted intercepted feedback checks pass. No production/global purge, account/rule/security/DNS/provider change or retained-recovery operation occurred. See [verification](../seo/form-feedback-accessibility-2026-11-26/STAGING-VERIFICATION.md).

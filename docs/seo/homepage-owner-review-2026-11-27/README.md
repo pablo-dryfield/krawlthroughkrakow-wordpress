@@ -14,4 +14,21 @@ Only four of the existing 27 homepage copy targets change. Inverting those four 
 
 The maintained builder now preserves its exact reviewed compact-menu/no-JavaScript style tails and has a homepage-only compact-menu composition entry point; unknown tails still fail closed and unrelated code-page styles remain untouched. Retained failures include an initially assumed product-response field, stale builder-tail assumptions, two initially covered no-JavaScript NYE labels, and an observer requiring a literal main tag rather than the preview's equivalent main landmark. Corrected checks pass without suppressing these original observations.
 
-Status: locally verified, awaiting guarded staging publication and independent hosted acceptance. No remote push, PR or new website-delivery count is claimed here. Keep this branch open for further owner revisions. The 26 November comparison report remains a dated before-change record. Private execution evidence: `C:/Users/pjcam/.codex/tmp/ktk-homepage-owner-review-20261127`.
+Status: **verified on staging as delivery89 / record93**, on 27 November 2026. Functional source is local commit `983f528d7afa71b0c2c54e44301191ad7b086042`, tree `40e74d9628942e6c2055226eae747322e7b7e721`, based on accepted main `5ad19401afddf48d46cce02ea072d108864545da`. No remote push, PR, merge or CI dispatch occurred. Keep this branch open for further owner revisions and ordinary local commits. The 26 November comparison report remains a dated before-change record.
+
+Guarded FTPS preparation reopened and verified the originals/candidates archive before atomic installation. Initial and final independent readbacks confirm both installed hashes, 2,399 other captured files and selected WordPress state equality. Every temporary snapshot/cache helper is removed; there was no uncertain operation, automatic retry or rollback. One authenticated, expiring native `rocket_clean_home` call refreshed only the staging homepage. Cloudflare accepted the four existing homepage URL forms with default/desktop/mobile/tablet variants (16 URL objects) and the exact staging `hero.css` prefix; no production/global purge or rule/configuration change occurred.
+
+Hosted acceptance passes **378 checks across 14 views**: 320/390/768/1440/1920px at 900px height plus 320/390px at 160px height, with JavaScript on/off. The full-width page/header, explicit price/time, floating button, schedule clearance, visible white keyboard outline and existing main/H1 semantics pass. All 14 actual stylesheet responses match the installed hash and are cache HITs. There are zero uncaught browser errors. External/non-static requests were intercepted before sending in the isolated browser contexts; no form, booking, message or account action was performed.
+
+Normal desktop/Android/iPad HTTP acceptance passes **66/66**, including three initial HTML MISSes, repeat HTML HITs and three repeat stylesheet HITs. The initial badge observer incorrectly expected an h3/h4/span; the existing semantic transform renders it as a paragraph. The corrected exact paragraph witness passes against every original saved response, with their hashes unchanged and no additional request. The failed observer report remains retained.
+
+Screenshots: [phone hero and floating tab](phone-top.png), [phone price paragraph](phone-price.png), [desktop hero](desktop-top.png), [desktop price paragraph](desktop-price.png). These are actual hosted captures. [Verification record](VERIFICATION.json) binds the private execution evidence and archives at `C:/Users/pjcam/.codex/tmp/ktk-homepage-owner-review-20261127`.
+
+Installed SHA-256:
+
+| File | SHA-256 |
+| --- | --- |
+| `hero.css` | `bd020ffc8b5e0fbfb18381b94e6e1f28b9c717b86a2c984b9f6934de570b16cd` |
+| `parity-seasonal-content.php` | `8c871c635dc8f23048976e7381278f78f50849757b3fc3d66f4d79aea4795b30` |
+
+The reviewed price is an editorial snapshot and needs refreshing if the actual product price changes. No whole-site accessibility, native zoom, search-ranking impact, production release or whole-plan completion is claimed. All eight original finite batches and 40 workstream statuses/criteria remain unchanged. Production/D08, commerce/Ecwid/forms/functional consent, retained recovery/eight enquiry records and consumed send approvals keep their existing boundaries. Discarded checks and other closed owner decisions stay closed.
