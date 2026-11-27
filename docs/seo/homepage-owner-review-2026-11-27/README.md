@@ -1,3 +1,5 @@
+**Current scope: LOCAL ONLY.** Continue on the open branch with ordinary local commits and the shareable local preview tunnel. Do not upload to staging, install hosting helpers, purge caches, deploy, push, open a PR or merge for this review phase without a new owner instruction. The C01/C02 staging publication below already happened before this correction; it is retained as historical evidence. Leave staging untouched now, with no automatic rollback.
+
 Latest revision: **[comparison C01/C02 restored with Free VIP entrance](C01-C02.md)** is verified on staging as delivery90. Keep the same ongoing branch and assess subsequent requested changes before selecting wording. The earlier delivery89 record below retains its dated scope.
 
 # Homepage owner revisions — active branch
