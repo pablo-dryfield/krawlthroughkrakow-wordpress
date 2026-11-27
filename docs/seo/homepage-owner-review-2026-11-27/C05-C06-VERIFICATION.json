@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-27T16:40:09.739604+00:00",
+  "scope": "LOCAL ONLY: existing branch and shareable preview tunnel",
+  "comparisonReportItems": {
+    "C05": {
+      "decision": "keep current local wording",
+      "text": "EVERY NIGHT AT 9 PM"
+    },
+    "C06": {
+      "decision": "show main-product price using Polish currency abbreviation",
+      "text": "120 zł"
+    }
+  },
+  "facts": {
+    "amount": 120,
+    "currency": "PLN",
+    "unchangedDataSource": "tools/site-offer-facts.json",
+    "priceParagraphs": "120 PLN per person"
+  },
+  "checks": 63,
+  "views": 8,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "browserErrors": 0,
+  "relatedNodeContracts": 32,
+  "phpHomepageIntegration": "passed",
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "allOther26CopyTargetsAndBodyHeadMarkupExact": true,
+  "localPHP_SHA256": "b783bef187418ee4904873360a5666b9c38ea75e0c387a40c188b02ff52bc1c2",
+  "oneLineBadgeAtAllViews": true,
+  "currencyFontLoadedAtAllViews": true,
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "productionOrStagingUploads": 0,
+  "remotePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "websiteDeliveryCountChange": 0,
+  "localEvidenceSHA256": {
+    "LOCAL-VERIFIED.json": "c90b77374626f2f5b9da0ddd6065ce4d3db8be2877519f73c7f8eb25ffca9a3a",
+    "BEFORE.json": "f053a78e0fa38a3de06db3b723b7687fec47cd14925d31aa24287d60d364e445",
+    "before-local-edit.zip": "05e7a09456a920a183438553c8a04c4b799832a05200599fbcbcbb500ac0f4bb",
+    "related-contracts.log": "2baa4c3595711be28dfef28521b99423505bb55b5818967d40035361c47e49bd"
+  }
+}

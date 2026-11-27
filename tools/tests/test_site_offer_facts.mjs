@@ -16,7 +16,7 @@ test('shared reviewed facts keep the regular price/time explicit and seasonal of
  assert.equal(values.regularTime,'9 PM');assert.equal(values.nyeEarly,'5 PM');assert.equal(values.nyeLate,'7:30 PM');
  assert.equal(values.minimumAge,'18');assert.equal(values.venueRange,'4-5');assert.equal(values.openBarHours,'1');assert.equal(values.since,'2008');
  assert.equal(facts.regular.repeatVisit.cashProof,'participation-confirmed-with-leader');assert.equal(facts.regular.repeatVisit.onlineProof,'previous-booking-confirmation-to-leader');assert.equal(facts.regular.repeatVisit.amount,'not-specified');
- assert.deepEqual(facts.regular.price,{amount:120,currency:'PLN',reviewedOn:'2026-11-27'});assert.equal(values.regularPrice,'120 PLN');
+ assert.deepEqual(facts.regular.price,{amount:120,currency:'PLN',reviewedOn:'2026-11-27'});assert.equal(values.regularPrice,'120 PLN');assert.equal(values.regularPriceBadge,'120 zł');
 });
 
 test('unreviewed identities, policy promises, changed prices and malformed inputs fail closed',async()=>{
@@ -88,7 +88,7 @@ test('generated hero facts preserve every byte outside the explicit block and ar
 
 test('homepage recipe binds original source and expands all reviewed facts',async()=>{
  const revision=await loadHomepageOfferRevision();
- assert.equal(revision.version,'2026-11-27.homepage-owner-3');assert.equal(revision.reviewedOn,'2026-11-27');assert.equal((revision.html.match(/<template /g)||[]).length,27);assert.equal((revision.html.match(/120 PLN/g)||[]).length,3);
+ assert.equal(revision.version,'2026-11-27.homepage-owner-4');assert.equal(revision.reviewedOn,'2026-11-27');assert.equal((revision.html.match(/<template /g)||[]).length,27);assert.equal((revision.html.match(/120 PLN/g)||[]).length,2);assert.equal((revision.html.match(/120 zł/g)||[]).length,1);
  assert.ok(!revision.html.includes('{{'));assert.match(revision.html,/previous booking confirmation/);assert.match(revision.html,/valid ID is recommended/);
  assert.ok(!/120 zl|previous wristband|almost a decade|every single night of the year/i.test(revision.html));
  for(const candidate of [{},{...revision,version:'other'},{...revision,reviewedOn:'2025-01-01'},{...revision,sourceSha256:'0'.repeat(64)},{...revision,sourceHtml:null},{...revision,html:null}])assert.throws(()=>reviseHomepageOffer(candidate),/source identity/);

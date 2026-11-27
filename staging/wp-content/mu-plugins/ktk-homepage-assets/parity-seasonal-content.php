@@ -319,7 +319,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				<div class="et_pb_blurb_content">
 					<div class="et_pb_main_blurb_image"><span class="et_pb_image_wrap"><span class="et_pb_animation_off et_pb_animation_off_tablet et_pb_animation_off_phone et-pb-icon"></span></span></div>
 					<div class="et_pb_blurb_container">
-						<p class="et_pb_module_header" data-ktk-heading-origin="h2">120 PLN</p>
+						<p class="et_pb_module_header" data-ktk-heading-origin="h2">120 zł</p>
 						
 					</div>
 				</div>
