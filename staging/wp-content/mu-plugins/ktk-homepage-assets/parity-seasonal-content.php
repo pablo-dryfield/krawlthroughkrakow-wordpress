@@ -237,7 +237,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 					<div class="et_pb_main_blurb_image"><span class="et_pb_image_wrap"><span class="et_pb_animation_top et_pb_animation_top_tablet et_pb_animation_top_phone et-pb-icon">N</span></span></div>
 					<div class="et_pb_blurb_container">
 						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4"><span>contests &amp; games</span></h3>
-						<div class="et_pb_blurb_description"><p>Get to know fellow travellers through optional games.</p></div>
+						<div class="et_pb_blurb_description"><p>Get to know fellow travellers through optional drinking games and challenges.</p></div>
 					</div>
 				</div>
 			</div><div class="et_pb_module et_pb_cta_0 et_pb_promo et_pb_text_align_center et_pb_bg_layout_light">

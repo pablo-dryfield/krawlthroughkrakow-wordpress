@@ -29,12 +29,12 @@ export async function loadHomepageOfferRevision(){
  let html=await readFile(new URL('./content/homepage-offer.html',import.meta.url),'utf8');
  for(const [key,value] of Object.entries(values))html=html.replaceAll('{{'+key+'}}',value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#039;'));
  if(/\{\{|\}\}/.test(html))throw Error('Unresolved offer fact');
- return {sourceHtml,html,reviewedOn:facts.regular.price.reviewedOn,version:'2026-11-27.homepage-owner-2',sourceSha256:'3c4b3dd94697bcd942e20420aa136f973929412eb772132347f10fc752041d7e'};
+ return {sourceHtml,html,reviewedOn:facts.regular.price.reviewedOn,version:'2026-11-27.homepage-owner-3',sourceSha256:'3c4b3dd94697bcd942e20420aa136f973929412eb772132347f10fc752041d7e'};
 }
 
 export function reviseHomepageOffer(revision){
  if(!revision)return [];
- if(revision.version!=='2026-11-27.homepage-owner-2'||revision.reviewedOn!=='2026-11-27'||revision.sourceSha256!=='3c4b3dd94697bcd942e20420aa136f973929412eb772132347f10fc752041d7e'||typeof revision.sourceHtml!=='string'||!revision.sourceHtml.includes('main-content')||typeof revision.html!=='string')throw Error('Reviewed homepage offer source identity required');
+ if(revision.version!=='2026-11-27.homepage-owner-3'||revision.reviewedOn!=='2026-11-27'||revision.sourceSha256!=='3c4b3dd94697bcd942e20420aa136f973929412eb772132347f10fc752041d7e'||typeof revision.sourceHtml!=='string'||!revision.sourceHtml.includes('main-content')||typeof revision.html!=='string')throw Error('Reviewed homepage offer source identity required');
  const source=new DOMParser().parseFromString(revision.sourceHtml,'text/html');
  const templates=new DOMParser().parseFromString(revision.html,'text/html');
  const allowed=new Set(['.et_pb_blurb_3 .et_pb_module_header','.et_pb_blurb_3 .et_pb_blurb_description','.et_pb_blurb_4 .et_pb_blurb_description','.et_pb_blurb_5 .et_pb_blurb_description','.et_pb_blurb_6 .et_pb_module_header','.et_pb_blurb_7 .et_pb_module_header','.et_pb_text_3 .et_pb_text_inner','.et_pb_text_4 .et_pb_text_inner','.et_pb_text_5 .et_pb_text_inner','.et_pb_text_8 .et_pb_text_inner','.et_pb_text_10 .et_pb_text_inner','.et_pb_text_11 .et_pb_text_inner > :is(h2,h3)','.et_pb_text_12 .et_pb_text_inner','.et_pb_text_13 .et_pb_text_inner','.et_pb_text_15 .et_pb_text_inner','.et_pb_text_16 .et_pb_text_inner','.et_pb_blurb_8 .et_pb_module_header','.et_pb_blurb_11 .et_pb_blurb_description','.et_pb_blurb_12 .et_pb_blurb_description','.et_pb_blurb_13 .et_pb_module_header','.et_pb_blurb_13 .et_pb_blurb_description','.et_pb_text_24 .et_pb_text_inner','.et_pb_text_30 .et_pb_text_inner','.et_pb_text_33 .et_pb_text_inner']);
