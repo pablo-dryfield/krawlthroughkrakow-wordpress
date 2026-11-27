@@ -1,3 +1,7 @@
+## Verified27November homepage comparison C01/C02 copy scope
+
+Delivery90 changes one staging homepage PHP body. The guarded native `rocket_clean_home` call and16 exact homepage URL/device objects are refreshed; no asset prefix/global/production purge or account/rule change occurs. All54 normal HTTP checks/three repeat HTML HITs and127 hosted checks pass. Installed/final readback preserves2,400 other captured files and selected WordPress state; all helpers are removed. See [verified copy decision](../seo/homepage-owner-review-2026-11-27/C01-C02.md).
+
 ## Verified27November homepage owner-revision scope
 
 Delivery89 changes only the staging homepage body and `hero.css`. A bounded authenticated `rocket_clean_home` call refreshes only the staging home; helper removal and selected WordPress/protected-file equality pass. Authenticated Cloudflare purges cover only the four existing staging homepage URL forms with default/desktop/mobile/tablet variants (16 URL objects) and the exact staging `hero.css` prefix. All66 normal HTTP checks pass, including three initial HTML MISSes and three repeat HTML/three stylesheet HITs;378 hosted browser checks/14exact stylesheet HITs pass. No production/global purge, rule/DNS/security/account/provider setting or retained-recovery action occurred. See [delivery evidence](../seo/homepage-owner-review-2026-11-27/README.md).

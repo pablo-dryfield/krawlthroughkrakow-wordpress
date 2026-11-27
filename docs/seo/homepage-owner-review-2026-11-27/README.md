@@ -1,3 +1,5 @@
+Latest revision: **[comparison C01/C02 restored with Free VIP entrance](C01-C02.md)** is verified on staging as delivery90. Keep the same ongoing branch and assess subsequent requested changes before selecting wording. The earlier delivery89 record below retains its dated scope.
+
 # Homepage owner revisions — active branch
 
 Use one ongoing branch, `codex/staging-homepage-owner-review-20261127`, for the owner's homepage revisions. The owner permits ordinary commits and does not require a PR for every change. Keep this branch/worktree open for further revisions; do not merge or remove it as a completed one-off batch. A later consolidated source review retains the applicable checks.
