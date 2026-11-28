@@ -1,6 +1,8 @@
 **Current scope: LOCAL ONLY.** Continue on the open branch with ordinary local commits and the shareable local preview tunnel. Do not upload to staging, install hosting helpers, purge caches, deploy, push, open a PR or merge for this review phase without a new owner instruction. The C01/C02 staging publication below already happened before this correction; it is retained as historical evidence. Leave staging untouched now, with no automatic rollback.
 
-Latest **local-only** grid copy: [C20–C24](C20-C24.md). Both venue labels use5+, C21/C22/C24 use production descriptions with krawl retained, and the guide heading is PROFESSIONAL FUN GUIDES. No staging delivery is added.
+Latest **local-only** alignment: [center the exact shorter Discover heading](DISCOVER-CENTER.md). Wording and the earlier linked heading stay unchanged. No staging delivery is added.
+
+Earlier **local-only** grid copy: [C20–C24](C20-C24.md). Both venue labels use5+, C21/C22/C24 use production descriptions with krawl retained, and the guide heading is PROFESSIONAL FUN GUIDES. No staging delivery is added.
 
 Earlier **local-only** copy: [C18 and C19 restore exact production wording](C18-C19.md), retaining the improved structure. C17 remains removed and all game names remain bold. Photo-delivery and absolute-outcome trade-offs are recorded; no staging delivery is added.
 

@@ -158,6 +158,10 @@ body.ktk-homepage-standalone #main-content .et_pb_text_0 .et_pb_text_inner > h2 
   text-decoration: underline;
   text-underline-offset: .15em;
 }
+
+body.ktk-homepage-standalone #main-content .et_pb_text_21 .et_pb_text_inner > h2 {
+  text-align: center;
+}
 /* END homepage offer clearance */
 
 /* BEGIN compact menu keyboard focus */

@@ -46,3 +46,5 @@ Additional28November local decisions: Google count2,500+ in both homepage widget
 28 November specific naming exception: the owner permits Cocktails, first as an icon label and then in the requested C14 upgrade sales/menu wording. The icon proposal is subsequently withdrawn. Other alcohol-type naming restrictions retain their scope; no general Ads eligibility is implied.
 
 28 November venue clarification: the4–5 venue range counts bars/clubs AFTER the open bar. Do not describe it as4–5 total including the opening venue or convert it to3–4 additional stops. C16 uses4‑5 more. The numeric fact is unchanged; this is the owner-confirmed interpretation.
+
+28 November alignment: center the exact shorter **Discover the best Bars & Clubs in Krakow !** heading only. Preserve wording/colour/font and the earlier linked heading. See [local alignment verification](DISCOVER-CENTER.md).

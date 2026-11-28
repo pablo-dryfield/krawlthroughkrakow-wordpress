@@ -103,16 +103,16 @@ test('homepage clearance and scoped intro heading preserve the complete original
   const stylesheet=(await readFile(new URL('../homepage-offer.css',import.meta.url),'utf8')).trim();
   assert.equal(once.replace('\n\n/* BEGIN homepage offer clearance */\n'+stylesheet+'\n/* END homepage offer clearance */',''),original);
   await buildHomepageOfferStyles(file);assert.equal(await readFile(file,'utf8'),once);
-  assert.match(stylesheet,/@media \(max-width: 600px\)/);assert.equal((stylesheet.match(/body\.ktk-homepage-standalone/g)||[]).length,8);
+  assert.match(stylesheet,/@media \(max-width: 600px\)/);assert.equal((stylesheet.match(/body\.ktk-homepage-standalone/g)||[]).length,9);
   assert.ok(!/hero|et_pb_section_0/.test(stylesheet.replace(/^\/\*[^]*?\*\//,'')));
-  const ast=postcss.parse(stylesheet),rules=[];ast.walkRules(rule=>rules.push(rule));assert.equal(rules.length,4);
-  const mobile=rules.filter(rule=>rule.parent.type==='atrule'),heading=rules.filter(rule=>rule.parent.type==='root');assert.equal(mobile.length,2);assert.equal(heading.length,2);
+  const ast=postcss.parse(stylesheet),rules=[];ast.walkRules(rule=>rules.push(rule));assert.equal(rules.length,5);
+  const mobile=rules.filter(rule=>rule.parent.type==='atrule'),heading=rules.filter(rule=>rule.parent.type==='root');assert.equal(mobile.length,2);assert.equal(heading.length,3);
   for(const rule of mobile){assert.equal(rule.parent.name,'media');assert.equal(rule.parent.params,'(max-width: 600px)');assert.ok(rule.selector.startsWith('body.ktk-homepage-standalone #main-content :is('));}
   assert.deepEqual(mobile.map(rule=>rule.nodes.map(n=>[n.prop,n.value])),[[['padding-left','8px'],['padding-right','24px']],[['padding-right','24px']]]);
   const target='body.ktk-homepage-standalone #main-content .et_pb_text_0 .et_pb_text_inner > h2';
   const secondary='body.ktk-homepage-standalone #main-content .et_pb_text_2 .et_pb_text_inner > h2:nth-of-type(2)';
   const originalHeading='body.ktk-homepage-standalone #main-content .et_pb_text_7 .et_pb_text_inner > h2:nth-of-type(2)',originalRepeat='body.ktk-homepage-standalone #main-content .et_pb_text_23 .et_pb_text_inner > h2';
-  assert.deepEqual(heading.map(rule=>({selector:rule.selector,declarations:rule.nodes.map(n=>[n.prop,n.value,Boolean(n.important)])})),[{selector:target+', '+target+' a, '+secondary+', '+originalHeading+', '+originalRepeat,declarations:[['color','#000',true]]},{selector:target+' a',declarations:[['text-decoration','underline',false],['text-underline-offset','.15em',false]]}]);
+  assert.deepEqual(heading.map(rule=>({selector:rule.selector,declarations:rule.nodes.map(n=>[n.prop,n.value,Boolean(n.important)])})),[{selector:target+', '+target+' a, '+secondary+', '+originalHeading+', '+originalRepeat,declarations:[['color','#000',true]]},{selector:target+' a',declarations:[['text-decoration','underline',false],['text-underline-offset','.15em',false]]},{selector:'body.ktk-homepage-standalone #main-content .et_pb_text_21 .et_pb_text_inner > h2',declarations:[['text-align','center',false]]}]);
   for(const source of ['missing markers','/* BEGIN shared content accessibility */\n/* BEGIN homepage offer clearance */','/* BEGIN homepage offer clearance *//* END homepage offer clearance *//* BEGIN shared content accessibility *//* BEGIN shared content accessibility */','/* END homepage offer clearance *//* BEGIN homepage offer clearance *//* BEGIN shared content accessibility */']){
    await writeFile(file,source);await assert.rejects(buildHomepageOfferStyles(file));assert.equal(await readFile(file,'utf8'),source);
   }
