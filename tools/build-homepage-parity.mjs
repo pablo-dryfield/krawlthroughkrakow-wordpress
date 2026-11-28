@@ -7,7 +7,7 @@ import {buildEventPromotionRuntime} from './event-promotion-runtime.mjs';
 import {rewriteBookingLinks} from './booking-destinations.mjs';
 import {preserveHeadingCss,reviseSemanticHeadings} from './semantic-headings.mjs';
 import {rewriteCanonicalLinks} from './canonical-links.mjs';
-import {applyHomepageMediaPolicy,applyHomepageIconSizing} from './homepage-media-policy.mjs';
+import {applyHomepageMediaPolicy,applyHomepageIconSizing,reviseHomepageImageDescriptions} from './homepage-media-policy.mjs';
 import {reviseAccessibilitySemantics} from './accessibility-semantics.mjs';
 import {buildContentAccessibilityStyles} from './content-accessibility-styles.mjs';
 import {buildHomepageIconFontStyles} from './homepage-icon-font.mjs';
@@ -187,6 +187,7 @@ try {
   data.offerRevisions=await page.evaluate(reviseHomepageOffer,offerRevision);
   data.mediaRevisions=await page.evaluate(applyHomepageMediaPolicy);
   data.iconSizingRevisions=await page.evaluate(applyHomepageIconSizing);
+  data.imageDescriptionRevisions=await page.evaluate(reviseHomepageImageDescriptions);
   data.accessibilityRevisions=await page.evaluate(reviseAccessibilitySemantics,{key:'homepage'});
   data.html=await page.evaluate(()=>document.body.innerHTML);
   data.links=await page.evaluate(()=>[...document.querySelectorAll('a[href],[data-parity-href]')].flatMap(e=>['href','data-parity-href'].filter(attribute=>e.hasAttribute(attribute)).map(attribute=>({attribute,url:e.getAttribute(attribute)}))));
@@ -236,6 +237,7 @@ await writeFile(path.join(sourceDir, 'parity-build.json'), JSON.stringify({
   offerRevisions:data.offerRevisions,
   mediaRevisions:data.mediaRevisions,
   iconSizingRevisions:data.iconSizingRevisions,
+  imageDescriptionRevisions:data.imageDescriptionRevisions,
   accessibilityRevisions:data.accessibilityRevisions,
 }, null, 2));
 console.log(JSON.stringify({ htmlBytes: Buffer.byteLength(data.html), cssBytes: Buffer.byteLength(css), assetCount: files.size, title: data.title }));

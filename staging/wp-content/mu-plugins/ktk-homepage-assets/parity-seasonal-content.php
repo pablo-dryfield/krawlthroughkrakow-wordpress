@@ -467,8 +467,8 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>The pub crawl begins with a 1-hour open bar, with spirits, beer and soft drinks. Settle in, meet your fellow krawlers and enjoy the first stop at your own pace.</p>
-  <p>Optional upgrades, where available, are shown separately on the booking page so you can choose the night that's right for you.</p></div>
+				<div class="et_pb_text_inner"><p>It all begins with a brightly coloured wristband and <strong>Krawl Through Krakow's Power Hour</strong>! That's <strong>1 full hour of unlimited drinks</strong> to kick off the night. Meet your fellow krawlers, get into the party spirit and enjoy the opening stop. <strong>Yes, unlimited drinks for the whole hour!</strong></p>
+  <p>Your night, your pace. Join an optional game, chat with new friends or enjoy a soft drink before we head into Krakow nightlife. Optional upgrades, where available, are shown separately on the booking page.</p></div>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_10 et_pb_css_mix_blend_mode_passthrough et-last-child">
 				
@@ -701,7 +701,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<span class="et_pb_image_wrap"><img decoding="async" width="2000" height="2000" src="__KTK_PARITY_ASSETS__parity/72c3f1b41f53-jgqte2id3waqv2vs8edd_compressed_compressed.webp" alt="White line drawing of a frothy beer mug on a solid pink circular background." title="jgqte2id3waqv2vs8edd_compressed_compressed" class="wp-image-8706 entered lazyloaded" sizes="(max-width: 980px) 40vw, 12vw" srcset="__KTK_PARITY_ASSETS__parity/72c3f1b41f53-jgqte2id3waqv2vs8edd_compressed_compressed.webp 2000w, __KTK_PARITY_ASSETS__parity/ca0c2ddf80e8-jgqte2id3waqv2vs8edd_compressed_compressed-1280x1280.webp 1280w, __KTK_PARITY_ASSETS__parity/d48bd5111bdc-jgqte2id3waqv2vs8edd_compressed_compressed-980x980.webp 980w, __KTK_PARITY_ASSETS__parity/cf508a974f4e-jgqte2id3waqv2vs8edd_compressed_compressed-480x480.webp 480w" loading="lazy"></span>
+				<span class="et_pb_image_wrap"><img decoding="async" width="2000" height="2000" src="__KTK_PARITY_ASSETS__parity/72c3f1b41f53-jgqte2id3waqv2vs8edd_compressed_compressed.webp" alt="White line drawing of a frothy drink in a mug on a solid pink circular background." title="jgqte2id3waqv2vs8edd_compressed_compressed" class="wp-image-8706 entered lazyloaded" sizes="(max-width: 980px) 40vw, 12vw" srcset="__KTK_PARITY_ASSETS__parity/72c3f1b41f53-jgqte2id3waqv2vs8edd_compressed_compressed.webp 2000w, __KTK_PARITY_ASSETS__parity/ca0c2ddf80e8-jgqte2id3waqv2vs8edd_compressed_compressed-1280x1280.webp 1280w, __KTK_PARITY_ASSETS__parity/d48bd5111bdc-jgqte2id3waqv2vs8edd_compressed_compressed-980x980.webp 980w, __KTK_PARITY_ASSETS__parity/cf508a974f4e-jgqte2id3waqv2vs8edd_compressed_compressed-480x480.webp 480w" loading="lazy"></span>
 			</div><div class="et_pb_module et_pb_blurb et_pb_blurb_9 et_pb_text_align_center et_pb_blurb_position_top et_pb_bg_layout_light">
 				
 				
@@ -779,7 +779,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<span class="et_pb_image_wrap"><img decoding="async" width="2000" height="2000" src="__KTK_PARITY_ASSETS__parity/e9142a191f69-ccz58hmwdrzaaktxvokp_compressed_compressed.webp" alt="A ping pong ball is shown in mid-air above six arranged cups, representing the game of beer pong, on a solid pink background." title="ccz58hmwdrzaaktxvokp_compressed_compressed" class="wp-image-8710 entered lazyloaded" sizes="(max-width: 980px) 40vw, 12vw" srcset="__KTK_PARITY_ASSETS__parity/e9142a191f69-ccz58hmwdrzaaktxvokp_compressed_compressed.webp 2000w, __KTK_PARITY_ASSETS__parity/019c1116f563-ccz58hmwdrzaaktxvokp_compressed_compressed-1280x1280.webp 1280w, __KTK_PARITY_ASSETS__parity/1e2b778a6bc6-ccz58hmwdrzaaktxvokp_compressed_compressed-980x980.webp 980w, __KTK_PARITY_ASSETS__parity/63c3b5125f7b-ccz58hmwdrzaaktxvokp_compressed_compressed-480x480.webp 480w" loading="lazy"></span>
+				<span class="et_pb_image_wrap"><img decoding="async" width="2000" height="2000" src="__KTK_PARITY_ASSETS__parity/e9142a191f69-ccz58hmwdrzaaktxvokp_compressed_compressed.webp" alt="A ping pong ball is shown in mid-air above six arranged cups for a party game on a solid pink background." title="ccz58hmwdrzaaktxvokp_compressed_compressed" class="wp-image-8710 entered lazyloaded" sizes="(max-width: 980px) 40vw, 12vw" srcset="__KTK_PARITY_ASSETS__parity/e9142a191f69-ccz58hmwdrzaaktxvokp_compressed_compressed.webp 2000w, __KTK_PARITY_ASSETS__parity/019c1116f563-ccz58hmwdrzaaktxvokp_compressed_compressed-1280x1280.webp 1280w, __KTK_PARITY_ASSETS__parity/1e2b778a6bc6-ccz58hmwdrzaaktxvokp_compressed_compressed-980x980.webp 980w, __KTK_PARITY_ASSETS__parity/63c3b5125f7b-ccz58hmwdrzaaktxvokp_compressed_compressed-480x480.webp 480w" loading="lazy"></span>
 			</div><div class="et_pb_module et_pb_blurb et_pb_blurb_12 et_pb_text_align_center et_pb_blurb_position_top et_pb_bg_layout_light">
 				
 				
@@ -1171,7 +1171,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<span class="et_pb_image_wrap has-box-shadow-overlay"><div class="box-shadow-overlay"></div><img decoding="async" width="720" height="480" src="__KTK_PARITY_ASSETS__parity/77580470338e-khiybjyfrsplomnthxoe_compressed_compressed.webp" alt="Three people clink colorful cocktails together in a lively bar, with other patrons and drinks visible in the background." title="khiybjyfrsplomnthxoe_compressed_compressed" class="wp-image-8704 entered lazyloaded" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 720px, 100vw" srcset="__KTK_PARITY_ASSETS__parity/77580470338e-khiybjyfrsplomnthxoe_compressed_compressed.webp 720w, __KTK_PARITY_ASSETS__parity/9b5952530d97-khiybjyfrsplomnthxoe_compressed_compressed-480x320.webp 480w" loading="lazy"></span>
+				<span class="et_pb_image_wrap has-box-shadow-overlay"><div class="box-shadow-overlay"></div><img decoding="async" width="720" height="480" src="__KTK_PARITY_ASSETS__parity/77580470338e-khiybjyfrsplomnthxoe_compressed_compressed.webp" alt="Three people clink colorful drinks together in a lively bar, with other patrons and drinks visible in the background." title="khiybjyfrsplomnthxoe_compressed_compressed" class="wp-image-8704 entered lazyloaded" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 720px, 100vw" srcset="__KTK_PARITY_ASSETS__parity/77580470338e-khiybjyfrsplomnthxoe_compressed_compressed.webp 720w, __KTK_PARITY_ASSETS__parity/9b5952530d97-khiybjyfrsplomnthxoe_compressed_compressed-480x320.webp 480w" loading="lazy"></span>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_41 et_pb_css_mix_blend_mode_passthrough et-last-child">
 				
