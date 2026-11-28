@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T17:00:02.187555+00:00",
+  "scope": "LOCAL ONLY: ongoing branch and existing local-preview tunnel",
+  "comparisonReportItems": [
+    "C15",
+    "C16"
+  ],
+  "C15": "Krakow Pub Crawl drinking games, prizes and contests:",
+  "headingTagPreserved": "H3",
+  "C16ProductionCopyRestored": true,
+  "gameNamesAllBold": [
+    "horse race",
+    "King's Cup (Ring of Fire)",
+    "Ride the Bus",
+    "drinking Jenga"
+  ],
+  "removedGame": "flip club",
+  "venueRange": "4-5",
+  "venueRangeScope": "4-5 more bars/clubs AFTER the open bar; excludes the opening venue",
+  "ownerClarificationAppliedBeforeC16Implementation": true,
+  "incorrect3to4AdditionalOr4to5TotalNotImplemented": true,
+  "rangeUsesNonbreakingHyphen": true,
+  "joinLink": "/about-us/how-to-join/",
+  "C17Unchanged": true,
+  "businessClaimsSource": "Owner-selected production copy; no independent prize or queue-fulfilment audit",
+  "checks": 48,
+  "views": 8,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "offerNodeContracts": 11,
+  "phpHomepageIntegration": "passed",
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "other25CopyTargetsAndOtherBodyHeadMarkupExact": true,
+  "recipeVersion": "2026-11-28.homepage-owner-27",
+  "localPHP_SHA256": "cd4366a37b984f220075d5c0173b0560a01c184413a0523a6c1bedadff56f3ba",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "840e176810a2833dd9aba6eb46227fa8f626dcd1c03b78905448b3daabf71fc5",
+    "before-original-edit.zip": "023772946e400612fad4db3066fda09b197691954ae09445b7b4330a6f354a95",
+    "before-c16-edit.zip": "7d17a15632d5f50aa7d6bc15dfaf68b759d739674e3c26f87be717b6013f8e5c",
+    "before-all-game-emphasis.zip": "61d4715ad3e64f8a4f70b124245489a4a8a8f9deffa2f3d9f09b2c33c7609d18",
+    "before-range-format.zip": "75690d39cb2ddbdf507650228ec91c6450f5b4aceb24c89f11a4981124a159a7",
+    "expected-paragraph-final.html": "43451a826f3986570a2e1b254c64a0c0e8f303bf110d540eda96b9a035d46e98",
+    "FINAL-VERIFIED.json": "90ba09ac82d538d886ffacd887c5f04e73a20a61dea46434cbfc54a5d42c5ecf",
+    "FINAL-RANGE-VERIFIED.json": "eba3062e2c919637ec6627d081e4e35f479b4da07a34f35dc32cc004b236500c",
+    "offer-contracts-final.log": "f073a704853a8b516bf8c462993dc72870ffa3ee49b7f49518c615dadfab4b27"
+  },
+  "earlierHeadingEvidenceSHA256": {
+    "FINAL-VERIFIED.json": "d29979cdea9cb6ef709c278f1347415208e622834ed7b4ce90ea34734bedf56a",
+    "FINAL-ACCEPTED.json": "86335a394fc7c9c5601de967f210237c65286922ef6f7174ce8f50de6a27a198"
+  }
+}

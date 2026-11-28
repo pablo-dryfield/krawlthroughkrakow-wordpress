@@ -16,12 +16,14 @@ Current review scope is **local only**: the existing branch, ordinary local comm
 | C12 | Atmospheric return-guest invitation; latest correction restores price opening with 120 zł bold; omit wristband aside and homepage age/ID advice | [Current local draft](C12-PRICE.md) |
 | C13 | Restore production story; change almost a decade to well over a decade; retain current internal-link routing | [Current local draft](C13.md) |
 | C14 | First paragraph retained; Cocktails sales copy now states a special Pub Crawl cocktail menu will be provided at the open bar venue; icon design/selected-nights note/wristband closing line remain omitted | [Current local draft](C14-SPECIAL-MENU.md) |
+| C15 | Restore production games/prizes/contests heading; retain existing H3 | [Local copy](C15-C16.md) |
+| C16 | Restore production paragraph; King's Cup (Ring of Fire), Ride the Bus; all four named games bold;4–5 more venues after the open bar | [Local copy](C15-C16.md) |
 
 C07 retains the established since-2008 history without the original unsupported number-one assertion. This approval requires no application edit or rebuild. It preserves the existing heading element and all page structure. No ranking/conversion gain is claimed.
 
 The earlier C01/C02 changes were already published to staging before the owner corrected the scope to local-only. Preserve that dated history; this register does not relabel it or authorise rollback. Subsequent C04/C06 edits are local-only. Historical staging counts remain90 verified website deliveries/94records; C07 approval adds no delivery and changes none of the40 original workstream statuses/criteria.
 
-Items C08–C09 and C15–C27 have no whole-copy owner decision recorded in this local review register. The homepage-wide terminology cleanup below does not approve their complete wording. Continue the requested detailed pros/cons assessment before selecting later wording.
+Items C08–C09 and C17–C27 have no whole-copy owner decision recorded in this local review register. The homepage-wide terminology cleanup below does not approve their complete wording. Continue the requested detailed pros/cons assessment before selecting later wording.
 
 Additional28November local decisions: Google count2,500+ in both homepage widgets; quoted Discover/Explore headings black, with the inline nightlife link underlined. See [local verification](LOCAL-2026-11-28.md).
 
@@ -34,3 +36,5 @@ Additional28November local decisions: Google count2,500+ in both homepage widget
 28 November wording rule: avoid specific alcohol-type names in new/revised homepage marketing copy; use accurate generic image descriptions. Keep the included one-hour unlimited-drinks offer prominent, with guest pace and choice. This is an owner copy preference, not proof of Google Ads eligibility. See [C14 scope and policy distinction](C14.md).
 
 28 November specific naming exception: the owner permits Cocktails, first as an icon label and then in the requested C14 upgrade sales/menu wording. The icon proposal is subsequently withdrawn. Other alcohol-type naming restrictions retain their scope; no general Ads eligibility is implied.
+
+28 November venue clarification: the4–5 venue range counts bars/clubs AFTER the open bar. Do not describe it as4–5 total including the opening venue or convert it to3–4 additional stops. C16 uses4‑5 more. The numeric fact is unchanged; this is the owner-confirmed interpretation.

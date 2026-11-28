@@ -510,13 +510,13 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><h3 style="text-align: center;">Games, new people and a shared night out</h3></div>
+				<div class="et_pb_text_inner"><h3 style="text-align: center;">Krakow Pub Crawl drinking games, prizes and contests:</h3></div>
 			</div><div class="et_pb_module et_pb_text et_pb_text_12 et_pb_text_align_justified et_pb_bg_layout_light">
 				
 				
 				
 				
-				<div class="et_pb_text_inner"><p>Games can help break the ice, but you don't have to join every round. Take part in what you enjoy, chat with the group or choose a soft drink.</p></div>
+				<div class="et_pb_text_inner"><p>Also featured during the Power Hour: drinking games (too many to list but some of our favourites are <strong>horse race</strong>, <strong>King's Cup (Ring of Fire)</strong>, <strong>Ride the Bus</strong> and <strong>drinking Jenga</strong>). Our prize giveaways include our special Krawl Through Krakow pub crawl t-shirts for people who successfully pass challenges set by our Pub Crawl Guides. It’s the perfect way to break the ice at the start of the night and get the party going in Krakow! After all of this (and I know it sounds like a lot for the first hour), we hit up <strong>4‑5 more</strong> of Krakow’s top bars and clubs. The selection of bars and clubs varies from night to night. It is totally up to our skilled guides to sniff out where the best party will be. They can smell a good time like a hammerhead shark can find a bleeding diver. You will be treated to welcome shots upon entry to each bar and club and there’s no waiting in line as we skip the queue at each venue. We do NOT believe in pause buttons. We are the original and the best Pub Crawl in Krakow.<a href="__KTK_HOME_URL__about-us/how-to-join/"> Join us</a> tonight!</p></div>
 			</div><div class="et_pb_module et_pb_text et_pb_text_13 et_pb_text_align_justified et_pb_bg_layout_light">
 				
 				
