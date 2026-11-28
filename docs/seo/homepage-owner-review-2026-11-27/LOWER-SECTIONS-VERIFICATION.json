@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T18:14:42.696174+00:00",
+  "scope": "LOCAL ONLY",
+  "comparisonItemsRemoved": [
+    "C09",
+    "C25",
+    "C26",
+    "C27"
+  ],
+  "removedSections": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "retainedSections": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12
+  ],
+  "photoMove": {
+    "row": 20,
+    "fromSection": 8,
+    "toSection": 5,
+    "count": 4,
+    "originalOrderSourcesSrcsetsAltDimensionsAndThreeLinksPreserved": true,
+    "sizes": "(max-width: 767px) 40vw, 20vw",
+    "desktopColumns": 4,
+    "phoneColumns": 2,
+    "uncropped": true
+  },
+  "initialEmptyGridCellFixed": "Row-only Divi ::after suppression",
+  "pinkReserveTabRemoved": true,
+  "blackBookNowTabExact": true,
+  "hungryAndFooterDOMExact": true,
+  "otherDOMExactAfterExplicitInverses": true,
+  "checks": 64,
+  "views": 8,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "offerNodeContracts": 11,
+  "phpHomepageIntegration": "passed",
+  "negativeBoundaryCases": 5,
+  "maintainedCopyTargets": 24,
+  "recipeVersion": "2026-11-28.homepage-owner-36",
+  "applicationFilesChanged": 2,
+  "otherTrackedApplicationFilesExact": 2478,
+  "parentCommit": "24b9e366ac5f7388b8615380c34a10eab90d496b",
+  "applicationSHA256": {
+    "staging/wp-content/mu-plugins/ktk-homepage-assets/parity-runtime.css": "fc8468a808c8bdef2199c720650bcca6cb2d7e6013154e7b227b268d8686e01b",
+    "staging/wp-content/mu-plugins/ktk-homepage-assets/parity-seasonal-content.php": "3d63d2018c4e128effb1e6880e3c3738742ab944a979d13809a557abef211259"
+  },
+  "newStagingDeliveries": 0,
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "evidenceSHA256": {
+    "BEFORE.json": "c26f8d010cbae19e31e7c7cf3833068c25e7cce364747d3fbe1d9465d9c47a60",
+    "before-preview.html": "8433aa6fc77bacd4fcd9e3e7711926d32315fbf9e1bfc3396cd3e342f56bd99a",
+    "BOUNDARY.json": "d6dd46496a57db9ffb01ae9a43ebc065c2626e5571d0a65275d72481d8b1db5f",
+    "ORIGINAL-BOUNDARY.json": "f291ed2e73ff87b6a4086f912f91741d50b90274a67cfa22fdb4b9cf2e5b2453",
+    "PHOTO-BOUNDARY.json": "0caf7811aa72b346aa2acf3b39519644d0c41b3768a3e152c43b205e6377f2e4",
+    "FINAL-VERIFIED.json": "06bbf9bdb57fe23379b999f5f4620b1a7c3fb47c245ad4064e8e797f3d7ea980",
+    "FINAL-ACCEPTED.json": "4800610fd15ce58df6a211d2ed405af767d7a87d750a56ba8922bce084d69d58",
+    "FINAL-RESERVE-REMOVED.json": "9cecc55d4e26d4999358a9d195542c293c4a3a7380b4ea7dc42ee4e9e215b524",
+    "candidate-reserve-removed.html": "a5ed14cccf744d119f07398e8ebe1562e38a830ab9fe6555680743f5efe6cf8a",
+    "tunnel-reserve-removed.css": "fc8468a808c8bdef2199c720650bcca6cb2d7e6013154e7b227b268d8686e01b",
+    "before-edit-from-git.zip": "c48ecb368461c7496983e55682c1843514d9748ccb02f21e78714f9b40f5c5c2"
+  }
+}

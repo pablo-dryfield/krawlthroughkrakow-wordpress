@@ -13,7 +13,7 @@ import {buildContentAccessibilityStyles} from './content-accessibility-styles.mj
 import {buildHomepageIconFontStyles} from './homepage-icon-font.mjs';
 import {buildHomepageSocialFontStyles} from './homepage-social-font.mjs';
 import {buildHomepageCompactMenuFocusStyles} from './compact-menu-focus-styles.mjs';
-import {loadHomepageOfferRevision,reviseHomepageOffer,buildHomepageOfferStyles} from './homepage-offer-editorial.mjs';
+import {loadHomepageOfferRevision,reviseHomepageOffer,buildHomepageOfferStyles,removeHomepageLowerSections,removeHomepageReserveTab} from './homepage-offer-editorial.mjs';
 
 // Build a local, code-owned snapshot from the read-only production capture.
 const require = createRequire(import.meta.url);
@@ -189,6 +189,10 @@ try {
   data.iconSizingRevisions=await page.evaluate(applyHomepageIconSizing);
   data.imageDescriptionRevisions=await page.evaluate(reviseHomepageImageDescriptions);
   data.accessibilityRevisions=await page.evaluate(reviseAccessibilitySemantics,{key:'homepage'});
+  const lowerSections=await page.evaluate(removeHomepageLowerSections,offerRevision);
+  data.sectionRemovals=lowerSections.removed;
+  data.photoRelocation=lowerSections.moved;
+  data.reserveTabRemoval=await page.evaluate(removeHomepageReserveTab,offerRevision);
   data.html=await page.evaluate(()=>document.body.innerHTML);
   data.links=await page.evaluate(()=>[...document.querySelectorAll('a[href],[data-parity-href]')].flatMap(e=>['href','data-parity-href'].filter(attribute=>e.hasAttribute(attribute)).map(attribute=>({attribute,url:e.getAttribute(attribute)}))));
 } finally { await browser.close(); }
@@ -235,6 +239,9 @@ await writeFile(path.join(sourceDir, 'parity-build.json'), JSON.stringify({
   files: Object.fromEntries(files),
   bookingRevisions:data.bookingRevisions,
   offerRevisions:data.offerRevisions,
+  sectionRemovals:data.sectionRemovals,
+  photoRelocation:data.photoRelocation,
+  reserveTabRemoval:data.reserveTabRemoval,
   mediaRevisions:data.mediaRevisions,
   iconSizingRevisions:data.iconSizingRevisions,
   imageDescriptionRevisions:data.imageDescriptionRevisions,

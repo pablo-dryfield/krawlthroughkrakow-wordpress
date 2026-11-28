@@ -1,10 +1,10 @@
 {
   "capturedSource": "production-source-rendered-1920.html",
-  "builtAt": "2026-11-28T17:31:38.137Z",
+  "builtAt": "2026-11-28T18:11:33.458Z",
   "bodyClass": "home wp-singular page-template-default page page-id-278 custom-background wp-theme-Divi et_pb_button_helper_class et_fullwidth_nav et_fullwidth_secondary_nav et_non_fixed_nav et_show_nav et_primary_nav_dropdown_animation_slide et_secondary_nav_dropdown_animation_fade et_header_style_left et_pb_footer_columns1 et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_no_sidebar et_divi_theme et-db",
   "title": "Krawl Through Krakow | Best Pub Crawl in Krakow",
   "description": "",
-  "htmlBytes": 80483,
+  "htmlBytes": 66145,
   "cssBytes": 352718,
   "files": {
     "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/vietnamese/900/italic.woff2": {
@@ -966,10 +966,6 @@
       "reviewedOn": "2026-11-27"
     },
     {
-      "selector": ".et_pb_text_22 .et_pb_text_inner > :is(h2,h3)",
-      "reviewedOn": "2026-11-27"
-    },
-    {
       "selector": ".et_pb_text_3 .et_pb_text_inner",
       "reviewedOn": "2026-11-27"
     },
@@ -1033,20 +1029,47 @@
     {
       "selector": ".et_pb_blurb_13 .et_pb_blurb_description",
       "reviewedOn": "2026-11-27"
-    },
-    {
-      "selector": ".et_pb_text_24 .et_pb_text_inner",
-      "reviewedOn": "2026-11-27"
-    },
-    {
-      "selector": ".et_pb_text_30 .et_pb_text_inner",
-      "reviewedOn": "2026-11-27"
-    },
-    {
-      "selector": ".et_pb_text_33 .et_pb_text_inner",
-      "reviewedOn": "2026-11-27"
     }
   ],
+  "sectionRemovals": [
+    {
+      "selector": ".et_pb_section_6",
+      "action": "remove-section",
+      "reviewedOn": "2026-11-28"
+    },
+    {
+      "selector": ".et_pb_section_7",
+      "action": "remove-section",
+      "reviewedOn": "2026-11-28"
+    },
+    {
+      "selector": ".et_pb_section_8",
+      "action": "remove-section",
+      "reviewedOn": "2026-11-28"
+    },
+    {
+      "selector": ".et_pb_section_9",
+      "action": "remove-section",
+      "reviewedOn": "2026-11-28"
+    },
+    {
+      "selector": ".et_pb_section_10",
+      "action": "remove-section",
+      "reviewedOn": "2026-11-28"
+    }
+  ],
+  "photoRelocation": {
+    "selector": ".et_pb_row_20",
+    "from": ".et_pb_section_8",
+    "to": ".et_pb_section_5",
+    "images": 4,
+    "sizes": "(max-width: 767px) 40vw, 20vw"
+  },
+  "reserveTabRemoval": {
+    "selector": ".et_pb_text_1.et_pb_sticky_module",
+    "action": "remove-reserve-tab",
+    "reviewedOn": "2026-11-28"
+  },
   "mediaRevisions": [
     {
       "src": "https://krawlthroughkrakow.com/wp-content/uploads/2025/04/hayrc73kcachi3b8n7t8_compressed_compressed.webp",

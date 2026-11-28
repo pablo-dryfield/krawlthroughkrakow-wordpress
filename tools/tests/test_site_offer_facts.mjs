@@ -88,7 +88,7 @@ test('generated hero facts preserve every byte outside the explicit block and ar
 
 test('homepage recipe binds original source and expands all reviewed facts',async()=>{
  const revision=await loadHomepageOfferRevision();
- assert.equal(revision.version,'2026-11-28.homepage-owner-34');assert.equal(revision.reviewedOn,'2026-11-27');assert.equal((revision.html.match(/<template /g)||[]).length,28);assert.equal((revision.html.match(/120 PLN/g)||[]).length,1);assert.equal((revision.html.match(/120 zł/g)||[]).length,2);
+ assert.equal(revision.version,'2026-11-28.homepage-owner-36');assert.equal(revision.reviewedOn,'2026-11-27');assert.equal((revision.html.match(/<template /g)||[]).length,24);assert.equal((revision.html.match(/120 PLN/g)||[]).length,0);assert.equal((revision.html.match(/120 zł/g)||[]).length,2);
  assert.ok(!revision.html.includes('{{'));assert.doesNotMatch(revision.html,/guests aged|valid ID is recommended/);
  assert.ok(!/120 zl|previous wristband|almost a decade|every single night of the year/i.test(revision.html));
  for(const candidate of [{},{...revision,version:'other'},{...revision,reviewedOn:'2025-01-01'},{...revision,sourceSha256:'0'.repeat(64)},{...revision,sourceHtml:null},{...revision,html:null}])assert.throws(()=>reviseHomepageOffer(candidate),/source identity/);
@@ -103,12 +103,13 @@ test('homepage clearance and scoped intro heading preserve the complete original
   const stylesheet=(await readFile(new URL('../homepage-offer.css',import.meta.url),'utf8')).trim();
   assert.equal(once.replace('\n\n/* BEGIN homepage offer clearance */\n'+stylesheet+'\n/* END homepage offer clearance */',''),original);
   await buildHomepageOfferStyles(file);assert.equal(await readFile(file,'utf8'),once);
-  assert.match(stylesheet,/@media \(max-width: 600px\)/);assert.equal((stylesheet.match(/body\.ktk-homepage-standalone/g)||[]).length,9);
+  assert.match(stylesheet,/@media \(max-width: 600px\)/);assert.equal((stylesheet.match(/body\.ktk-homepage-standalone/g)||[]).length,18);
   assert.ok(!/hero|et_pb_section_0/.test(stylesheet.replace(/^\/\*[^]*?\*\//,'')));
-  const ast=postcss.parse(stylesheet),rules=[];ast.walkRules(rule=>rules.push(rule));assert.equal(rules.length,5);
-  const mobile=rules.filter(rule=>rule.parent.type==='atrule'),heading=rules.filter(rule=>rule.parent.type==='root');assert.equal(mobile.length,2);assert.equal(heading.length,3);
+  const ast=postcss.parse(stylesheet),rules=[];ast.walkRules(rule=>rules.push(rule));assert.equal(rules.length,14);
+  const mobile=rules.filter(rule=>rule.parent.type==='atrule'&&rule.parent.params==='(max-width: 600px)'),heading=rules.filter(rule=>rule.parent.type==='root'&&!rule.selector.includes('.et_pb_section_5'));assert.equal(mobile.length,2);assert.equal(heading.length,3);
   for(const rule of mobile){assert.equal(rule.parent.name,'media');assert.equal(rule.parent.params,'(max-width: 600px)');assert.ok(rule.selector.startsWith('body.ktk-homepage-standalone #main-content :is('));}
   assert.deepEqual(mobile.map(rule=>rule.nodes.map(n=>[n.prop,n.value])),[[['padding-left','8px'],['padding-right','24px']],[['padding-right','24px']]]);
+  const photos=rules.filter(rule=>rule.selector.includes('.et_pb_section_5'));assert.equal(photos.length,9);assert.ok(photos.every(rule=>rule.selector.startsWith('body.ktk-homepage-standalone #main-content .et_pb_section_5')));assert.equal(photos.filter(rule=>rule.parent.type==='atrule'&&rule.parent.params==='(max-width: 767px)').length,1);
   const target='body.ktk-homepage-standalone #main-content .et_pb_text_0 .et_pb_text_inner > h2';
   const secondary='body.ktk-homepage-standalone #main-content .et_pb_text_2 .et_pb_text_inner > h2:nth-of-type(2)';
   const originalHeading='body.ktk-homepage-standalone #main-content .et_pb_text_7 .et_pb_text_inner > h2:nth-of-type(2)',originalRepeat='body.ktk-homepage-standalone #main-content .et_pb_text_23 .et_pb_text_inner > h2';

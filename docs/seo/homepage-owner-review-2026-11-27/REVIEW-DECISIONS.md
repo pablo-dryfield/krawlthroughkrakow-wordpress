@@ -11,6 +11,7 @@ Current review scope is **local only**: the existing branch, ordinary local comm
 | C05 | Restore production badge, corrected28November2026; retain9PM elsewhere | WE RUN EVERY NIGHT! |
 | C06 | Show the main-product price in production-style notation | 120 zł; the two explanatory paragraphs retain120 PLN per person. |
 | C07 | Keep current history heading; approved28November2026 | KRAKOW PUB CRAWL SINCE 2008 |
+| C09 | Remove the lower repeated history separator with the C25 panel; earlier C07 remains | [Local removal](LOWER-SECTIONS-AND-PHOTOS.md) |
 | C10 | Blend production sales energy with shared-night hook; remove repeated inclusions; add internal nightlife-guide link | [Current local draft](C10.md) |
 | C11 | Retain bold since-2008 opening; blend production atmosphere and use pub crawl naming | [Current local draft](C11.md) |
 | C12 | Atmospheric return-guest invitation; latest correction restores price opening with 120 zł bold; omit wristband aside and homepage age/ID advice | [Current local draft](C12-PRICE.md) |
@@ -26,12 +27,15 @@ Current review scope is **local only**: the existing branch, ordinary local comm
 | C22 | Restore production prize sentence; retain krawl after withdrawn correction | [Local copy](C20-C24.md) |
 | C23 | Use PROFESSIONAL FUN GUIDES | [Local copy](C20-C24.md) |
 | C24 | Restore production best-parties description | [Local copy](C20-C24.md) |
+| C25 | Remove the complete repeated history/review panel | [Local removal](LOWER-SECTIONS-AND-PHOTOS.md) |
+| C26 | Remove the social/story/video block; retain and relocate its four photos | [Local removal and move](LOWER-SECTIONS-AND-PHOTOS.md) |
+| C27 | Remove Ready to Party/map/closing prompt; retain Hungry and Thirsty | [Local removal](LOWER-SECTIONS-AND-PHOTOS.md) |
 
 C07 retains the established since-2008 history without the original unsupported number-one assertion. This approval requires no application edit or rebuild. It preserves the existing heading element and all page structure. No ranking/conversion gain is claimed.
 
 The earlier C01/C02 changes were already published to staging before the owner corrected the scope to local-only. Preserve that dated history; this register does not relabel it or authorise rollback. Subsequent C04/C06 edits are local-only. Historical staging counts remain90 verified website deliveries/94records; C07 approval adds no delivery and changes none of the40 original workstream statuses/criteria.
 
-Items C08–C09 and C25–C27 have no whole-copy owner decision recorded in this local review register. The homepage-wide terminology cleanup below does not approve their complete wording. Continue the requested detailed pros/cons assessment before selecting later wording.
+Item C08 has no whole-copy owner decision recorded in this local review register. The homepage-wide terminology cleanup below does not approve their complete wording. Continue the requested detailed pros/cons assessment before selecting later wording.
 
 Additional28November local decisions: Google count2,500+ in both homepage widgets; quoted Discover/Explore headings black, with the inline nightlife link underlined. See [local verification](LOCAL-2026-11-28.md).
 
@@ -48,3 +52,5 @@ Additional28November local decisions: Google count2,500+ in both homepage widget
 28 November venue clarification: the4–5 venue range counts bars/clubs AFTER the open bar. Do not describe it as4–5 total including the opening venue or convert it to3–4 additional stops. C16 uses4‑5 more. The numeric fact is unchanged; this is the owner-confirmed interpretation.
 
 28 November alignment: center the exact shorter **Discover the best Bars & Clubs in Krakow !** heading only. Preserve wording/colour/font and the earlier linked heading. See [local alignment verification](DISCOVER-CENTER.md).
+
+28 November follow-up: remove the pink left RESERVE YOUR SPOT floating tab, retaining the exact black BOOK NOW tab. Place the four former social photos into the gap beneath the feature grid, preserving original proportions and existing links. See [final local verification](LOWER-SECTIONS-AND-PHOTOS.md).
