@@ -1,3 +1,7 @@
+## Verified28November final homepage scope
+
+Delivery91 publishes the final owner-reviewed four-file homepage cohort. A bounded native staging-home refresh,16 exact homepage URL/device objects and only the exact staging `parity-runtime.css` prefix are purged. Normal HTTP138/138 with three repeat HTML/three CSS HITs and128 hosted checks/14actual stylesheet HITs pass. Final installed readback, selected WordPress state and2,397 other captured hosting files remain exact; all helpers are removed. Production/global/rule/account/provider changes remain excluded. See [staging verification](../seo/homepage-owner-review-2026-11-27/STAGING-RELEASE-20261128.md).
+
 ## Verified27November homepage comparison C01/C02 copy scope
 
 Delivery90 changes one staging homepage PHP body. The guarded native `rocket_clean_home` call and16 exact homepage URL/device objects are refreshed; no asset prefix/global/production purge or account/rule change occurs. All54 normal HTTP checks/three repeat HTML HITs and127 hosted checks pass. Installed/final readback preserves2,400 other captured files and selected WordPress state; all helpers are removed. See [verified copy decision](../seo/homepage-owner-review-2026-11-27/C01-C02.md).

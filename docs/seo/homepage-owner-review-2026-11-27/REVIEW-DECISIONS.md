@@ -11,6 +11,7 @@ Current review scope is **local only**: the existing branch, ordinary local comm
 | C05 | Restore production badge, corrected28November2026; retain9PM elsewhere | WE RUN EVERY NIGHT! |
 | C06 | Show the main-product price in production-style notation | 120 zł; the two explanatory paragraphs retain120 PLN per person. |
 | C07 | Keep current history heading; approved28November2026 | KRAKOW PUB CRAWL SINCE 2008 |
+| C08 | Keep current wording as part of the final approved homepage candidate | [Staging release](STAGING-RELEASE-20261128.md) |
 | C09 | Remove the lower repeated history separator with the C25 panel; earlier C07 remains | [Local removal](LOWER-SECTIONS-AND-PHOTOS.md) |
 | C10 | Blend production sales energy with shared-night hook; remove repeated inclusions; add internal nightlife-guide link | [Current local draft](C10.md) |
 | C11 | Retain bold since-2008 opening; blend production atmosphere and use pub crawl naming | [Current local draft](C11.md) |
@@ -35,7 +36,7 @@ C07 retains the established since-2008 history without the original unsupported 
 
 The earlier C01/C02 changes were already published to staging before the owner corrected the scope to local-only. Preserve that dated history; this register does not relabel it or authorise rollback. Subsequent C04/C06 edits are local-only. Historical staging counts remain90 verified website deliveries/94records; C07 approval adds no delivery and changes none of the40 original workstream statuses/criteria.
 
-Item C08 has no whole-copy owner decision recorded in this local review register. The homepage-wide terminology cleanup below does not approve their complete wording. Continue the requested detailed pros/cons assessment before selecting later wording.
+The owner’s final approval to publish the current candidate accounts for C08 unchanged; all C01–C27 comparison items are now accounted for. This does not complete the original roadmap workstreams. The homepage-wide terminology cleanup below does not approve their complete wording. Continue the requested detailed pros/cons assessment before selecting later wording.
 
 Additional28November local decisions: Google count2,500+ in both homepage widgets; quoted Discover/Explore headings black, with the inline nightlife link underlined. See [local verification](LOCAL-2026-11-28.md).
 
@@ -54,3 +55,5 @@ Additional28November local decisions: Google count2,500+ in both homepage widget
 28 November alignment: center the exact shorter **Discover the best Bars & Clubs in Krakow !** heading only. Preserve wording/colour/font and the earlier linked heading. See [local alignment verification](DISCOVER-CENTER.md).
 
 28 November follow-up: remove the pink left RESERVE YOUR SPOT floating tab, retaining the exact black BOOK NOW tab. Place the four former social photos into the gap beneath the feature grid, preserving original proportions and existing links. See [final local verification](LOWER-SECTIONS-AND-PHOTOS.md).
+
+28 November final authorization: publish the reviewed current homepage to staging; delivery91 is verified. The owner then concludes homepage review and starts the separate blog production-wording goal. Earlier local-only restrictions retain their historical scopes. See [release verification](STAGING-RELEASE-20261128.md).
