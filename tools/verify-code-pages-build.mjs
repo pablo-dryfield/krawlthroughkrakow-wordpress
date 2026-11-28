@@ -176,7 +176,9 @@ async function facts(html,revision){
   await page.evaluate(reviseHalloweenNeutralGuide,{key:revision.key,revision:halloweenNeutral,sourceReference:true});
   await page.evaluate(reviseH01BusinessLegalEditorial,{key:revision.key,revision:h01BusinessLegal.find(row=>row.key===revision.key),sourceReference:true});
   await page.evaluate(reviseH01CompetitionSummary,{key:revision.key,revision:h01CompetitionSummary,sourceReference:true});
-  await page.evaluate(reviseProductionBlogCopy,{key:revision.key,revision:productionBlogCopy.find(row=>row.key===revision.key)});
+  // The real builder strips captured MediaElement controls before serialization.
+  await page.evaluate(()=>document.querySelectorAll('#main-content .mejs-controls,#main-content .mejs-layers').forEach(n=>n.remove()));
+  await page.evaluate(reviseProductionBlogCopy,{key:revision.key,revision:productionBlogCopy.find(row=>row.key===revision.key),sourceReference:true});
  }
  return page.evaluate(()=>{const root=document.querySelector('#main-content');root.querySelectorAll('script,style,noscript,.mejs-controls,.mejs-layers,video a,[data-single-product-id],[data-ktk-booking-product]').forEach(e=>e.remove());return {text:root.textContent.replace(/\s+/g,' ').trim(),missingAlt:root.querySelectorAll('img:not([alt])').length,sections:root.querySelectorAll('.et_pb_section').length,headings:[...root.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(e=>({tag:e.tagName,text:e.textContent.trim()})),primary:root.querySelectorAll('h1').length,forms:root.querySelectorAll('form.et_pb_contact_form,form.wpcf7-form').length,scripts:root.querySelectorAll('script').length,handlers:[...root.querySelectorAll('*')].flatMap(e=>[...e.attributes].filter(a=>/^on/i.test(a.name)).map(a=>a.name))};});
 }
