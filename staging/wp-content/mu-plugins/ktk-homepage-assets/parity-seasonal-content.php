@@ -443,8 +443,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>Whether you're travelling solo, with a friend or as a group, a Krakow pub crawl brings you together for a shared night out. Our guides organise the route, and the opening bar gives you time to meet other travellers before moving on.</p>
-  <p>Curious about the wider city? Explore our <a href="__KTK_HOME_URL__krakow-nightlife/">Krakow nightlife guide</a>, or go straight to <a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">pub crawl dates and tickets</a>.</p></div>
+				<div class="et_pb_text_inner"><p>We, the Krawl Through Krakow have run for well over a decade. In that time we have concocted a recipe for the most outrageous night out you will ever live through. Scenes from the Hangover set in the backdrop of Medieval Europe are what you should picture. <a href="__KTK_HOME_URL__krakow-nightclubs/">Best underground bars and clubs</a>, toasting with local nutters and punishing your friends in drinking games. It’s any fun person’s wet dream of a night out! What are you waiting for? <a href="__KTK_HOME_URL__about-us/how-to-join/">Join us tonight</a> for the best Pub Crawl experience you’ll probably forget.</p></div>
 			</div>
 			</div>
 				

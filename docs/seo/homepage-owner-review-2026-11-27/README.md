@@ -1,6 +1,8 @@
 **Current scope: LOCAL ONLY.** Continue on the open branch with ordinary local commits and the shareable local preview tunnel. Do not upload to staging, install hosting helpers, purge caches, deploy, push, open a PR or merge for this review phase without a new owner instruction. The C01/C02 staging publication below already happened before this correction; it is retained as historical evidence. Leave staging untouched now, with no automatic rollback.
 
-Latest **local-only** refinement: [the top banner reads Pub Crawl in Krakow; a fresh homepage naming audit finds no remaining regular qualifier](HERO-NAMING.md). No staging delivery is added.
+Latest **local-only** copy: [C13 restores the production story with well over a decade](C13.md). The quoted sentence identifies C13 despite the owner naming C12; the agreed C12 price/return-guest paragraph remains unchanged. No staging delivery is added.
+
+Earlier local-only refinement: [the top banner reads Pub Crawl in Krakow; a fresh homepage naming audit finds no remaining regular qualifier](HERO-NAMING.md). No staging delivery is added.
 
 Earlier local-only refinements: [C12 starts with the price in bold; both quoted Original-and-best headings are black](C12-PRICE.md). This supersedes C12’s preceding omit-price choice. No staging delivery is added.
 
