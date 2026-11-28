@@ -17,7 +17,7 @@ export const preservedReadingTargets=Object.freeze([
     "selector": "[data-ktk-blog-teaser-review]",
     "roots": 8,
     "align": "preserve",
-    "bodySHA256": "a0885c3afd2b9a8408ccc0cfbf664bbb24cbf9ce16e3ca3904265674b50d36ce"
+    "bodySHA256": "0d55825365fe3d8b341cf28861af9000d9c8f9057ce0c912bd2f0d497036b728"
   },
   {
     "key": "how-to-join",

@@ -9,7 +9,7 @@ export const shortViewportBookingHeadingTargets=Object.freeze([
   {key:'contact',selector:'.et_pb_text_3 .et_pb_text_inner > h2',bodySHA256:'00f06aa289be5f09bcedc016d230e96a96d53d8e0c281a00a24877a5a3bede6a'},
   {key:'faqs',selector:'.et_pb_text_3 .et_pb_text_inner > h2',bodySHA256:'ba00cc51ac5b11b2a99167de92a99510bdbb29ee2229a1983ca5b02e21b0a039'},
   {key:'krakow-nightlife',selector:'.et_pb_text_9 .et_pb_text_inner > h2',bodySHA256:'773eccde5d0eb77c7a49f340056c0ab768fb91405a6a44e73c677ecb57918e39'},
-  {key:'blog',selector:'.et_pb_text_0 .et_pb_text_inner > h2',bodySHA256:'a0885c3afd2b9a8408ccc0cfbf664bbb24cbf9ce16e3ca3904265674b50d36ce'},
+  {key:'blog',selector:'.et_pb_text_0 .et_pb_text_inner > h2',bodySHA256:'0d55825365fe3d8b341cf28861af9000d9c8f9057ce0c912bd2f0d497036b728'},
   {key:'tour-service-disclaimer',selector:'.et_pb_text_2 .et_pb_text_inner > h2',bodySHA256:'acc92eb41bfb7012c40a9c89c0eb8ac758ade9807e0a14501156ca100397a036'}
 ].map(Object.freeze));
 export const shortViewportBookingHeadingScope=':is('+shortViewportBookingHeadingTargets.map(t=>'body.ktk-code-page[data-ktk-page="'+t.key+'"] #main-content '+t.selector).join(',')+')';

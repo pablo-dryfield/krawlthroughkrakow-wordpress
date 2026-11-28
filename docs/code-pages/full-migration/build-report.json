@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-26T17:53:13.133Z",
+  "startedAt": "2026-11-28T18:48:53.008Z",
   "built": [
     "post-2020-krakow-nightlife-guide",
     "post-all-you-need-to-know-about-visiting-auschwitz",
@@ -4741,6 +4741,11 @@
           "key": "archive-category-drinking-games",
           "selector": "article.post-6403",
           "version": "2026-11-17.homepage-alias-excerpts-1"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6403 > p[data-ktk-homepage-excerpt]",
+          "sourceSha256": "87310f150baa9a91296950b50038331762ae263b0f02cd3bfaa62e7fba4639fe"
         }
       ],
       "bookings": [
@@ -4814,6 +4819,16 @@
             "/contact/"
           ],
           "version": "2026-11-17.category-navigation-1"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6392 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "13ed1bdf03c6173c71b4ac80258c4f7e43ed96942a53df3d68c16af6b998ddef"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6265 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "13ed1bdf03c6173c71b4ac80258c4f7e43ed96942a53df3d68c16af6b998ddef"
         }
       ],
       "bookings": [
@@ -4909,6 +4924,36 @@
           "key": "archive-category-krakow-guides",
           "selector": "article.post-7472",
           "reviewedOn": "2026-11-19"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6396 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "67fb4c23464207bd56a412adcb29e0388a4b58defc0d0497b7c0ab68ebfe102f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6403 > p[data-ktk-homepage-excerpt]",
+          "sourceSha256": "67fb4c23464207bd56a412adcb29e0388a4b58defc0d0497b7c0ab68ebfe102f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-7506 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "67fb4c23464207bd56a412adcb29e0388a4b58defc0d0497b7c0ab68ebfe102f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-7492 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "67fb4c23464207bd56a412adcb29e0388a4b58defc0d0497b7c0ab68ebfe102f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-7472 > p[data-ktk-halloween-summary]",
+          "sourceSha256": "67fb4c23464207bd56a412adcb29e0388a4b58defc0d0497b7c0ab68ebfe102f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6394 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "67fb4c23464207bd56a412adcb29e0388a4b58defc0d0497b7c0ab68ebfe102f"
         }
       ],
       "bookings": [
@@ -5002,6 +5047,31 @@
           "key": "archive-category-krakow-nightlife",
           "selector": "article.post-6403",
           "version": "2026-11-17.homepage-alias-excerpts-1"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6403 > p[data-ktk-homepage-excerpt]",
+          "sourceSha256": "e78bb68966c5f81387db28819ad172ebb49a403c88695163f5098342b26b2a1d"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6394 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e78bb68966c5f81387db28819ad172ebb49a403c88695163f5098342b26b2a1d"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6331 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e78bb68966c5f81387db28819ad172ebb49a403c88695163f5098342b26b2a1d"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6126 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e78bb68966c5f81387db28819ad172ebb49a403c88695163f5098342b26b2a1d"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6123 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e78bb68966c5f81387db28819ad172ebb49a403c88695163f5098342b26b2a1d"
         }
       ],
       "bookings": [
@@ -5096,6 +5166,31 @@
             "/about-us/how-to-join/"
           ],
           "version": "2026-11-17.category-navigation-1"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6126 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "34f4dca1a14d6fe95c7c507fce6f2b9d697641b954fc9518eed6449bb60cf506"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6123 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "34f4dca1a14d6fe95c7c507fce6f2b9d697641b954fc9518eed6449bb60cf506"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3122 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "34f4dca1a14d6fe95c7c507fce6f2b9d697641b954fc9518eed6449bb60cf506"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2979 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "34f4dca1a14d6fe95c7c507fce6f2b9d697641b954fc9518eed6449bb60cf506"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3033 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "34f4dca1a14d6fe95c7c507fce6f2b9d697641b954fc9518eed6449bb60cf506"
         }
       ],
       "bookings": [
@@ -5172,6 +5267,21 @@
             "/bachelor-party-organisers-krakow/"
           ],
           "version": "2026-11-17.category-navigation-1"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6376 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1b3fd1f4ea12a9317ebb559e201569169837917a8589e3e0015cb919cd12f8cd"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6387 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1b3fd1f4ea12a9317ebb559e201569169837917a8589e3e0015cb919cd12f8cd"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6265 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1b3fd1f4ea12a9317ebb559e201569169837917a8589e3e0015cb919cd12f8cd"
         }
       ],
       "bookings": [
@@ -5269,6 +5379,36 @@
             "/category/krakow-guides/"
           ],
           "version": "2026-11-17.category-navigation-1"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6678 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "5cffbec6510d8c82f395525b51e8912e5730fab9ecc62453930e2eab9a1b6001"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6534 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "5cffbec6510d8c82f395525b51e8912e5730fab9ecc62453930e2eab9a1b6001"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6599 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "5cffbec6510d8c82f395525b51e8912e5730fab9ecc62453930e2eab9a1b6001"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6166 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "5cffbec6510d8c82f395525b51e8912e5730fab9ecc62453930e2eab9a1b6001"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6169 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "5cffbec6510d8c82f395525b51e8912e5730fab9ecc62453930e2eab9a1b6001"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6172 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "5cffbec6510d8c82f395525b51e8912e5730fab9ecc62453930e2eab9a1b6001"
         }
       ],
       "bookings": [
@@ -5349,6 +5489,31 @@
           "key": "archive-author-dpbowman",
           "selector": "article.post-6403",
           "version": "2026-11-17.homepage-alias-excerpts-1"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6396 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "f4f638a49ed7c0dfbbb27b0d1bbc0965007066d8e208e6757ea33c7b4662b7f5"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6376 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "f4f638a49ed7c0dfbbb27b0d1bbc0965007066d8e208e6757ea33c7b4662b7f5"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6387 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "f4f638a49ed7c0dfbbb27b0d1bbc0965007066d8e208e6757ea33c7b4662b7f5"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6403 > p[data-ktk-homepage-excerpt]",
+          "sourceSha256": "f4f638a49ed7c0dfbbb27b0d1bbc0965007066d8e208e6757ea33c7b4662b7f5"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6678 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "f4f638a49ed7c0dfbbb27b0d1bbc0965007066d8e208e6757ea33c7b4662b7f5"
         }
       ],
       "bookings": [
@@ -5427,6 +5592,26 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6394 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "8055ba5abc9ff91408f14ae7ba1380278fbde8c54d05bcf3abf84c4fb3c8e982"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6534 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "8055ba5abc9ff91408f14ae7ba1380278fbde8c54d05bcf3abf84c4fb3c8e982"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6392 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "8055ba5abc9ff91408f14ae7ba1380278fbde8c54d05bcf3abf84c4fb3c8e982"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6599 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "8055ba5abc9ff91408f14ae7ba1380278fbde8c54d05bcf3abf84c4fb3c8e982"
         }
       ],
       "bookings": [
@@ -5508,6 +5693,31 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6166 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "230268e43636779fd999f286aa11dd1afe486c4c98e3024a4680fb18e00871b6"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6169 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "230268e43636779fd999f286aa11dd1afe486c4c98e3024a4680fb18e00871b6"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6172 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "230268e43636779fd999f286aa11dd1afe486c4c98e3024a4680fb18e00871b6"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6253 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "230268e43636779fd999f286aa11dd1afe486c4c98e3024a4680fb18e00871b6"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6196 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "230268e43636779fd999f286aa11dd1afe486c4c98e3024a4680fb18e00871b6"
         }
       ],
       "bookings": [
@@ -5589,6 +5799,31 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6163 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "4c1d5d8aedc52b4d2dbdc97f6e1cb34b8c54054ae86cb2d1dbee4aebf3e8873e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6200 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "4c1d5d8aedc52b4d2dbdc97f6e1cb34b8c54054ae86cb2d1dbee4aebf3e8873e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6181 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "4c1d5d8aedc52b4d2dbdc97f6e1cb34b8c54054ae86cb2d1dbee4aebf3e8873e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6178 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "4c1d5d8aedc52b4d2dbdc97f6e1cb34b8c54054ae86cb2d1dbee4aebf3e8873e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6198 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "4c1d5d8aedc52b4d2dbdc97f6e1cb34b8c54054ae86cb2d1dbee4aebf3e8873e"
         }
       ],
       "bookings": [
@@ -5670,6 +5905,31 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6159 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "c1081e5722a1d18b6b2e81d7fc47f82b1ac3feed8311742de5cc15fc089face7"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6192 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "c1081e5722a1d18b6b2e81d7fc47f82b1ac3feed8311742de5cc15fc089face7"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6186 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "c1081e5722a1d18b6b2e81d7fc47f82b1ac3feed8311742de5cc15fc089face7"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6189 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "c1081e5722a1d18b6b2e81d7fc47f82b1ac3feed8311742de5cc15fc089face7"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6333 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "c1081e5722a1d18b6b2e81d7fc47f82b1ac3feed8311742de5cc15fc089face7"
         }
       ],
       "bookings": [
@@ -5751,6 +6011,31 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6331 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e786453ddfd0b9a5d6d3fc514c9de77ae176e0af60ae4d8634cda1359f112f49"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6155 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e786453ddfd0b9a5d6d3fc514c9de77ae176e0af60ae4d8634cda1359f112f49"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6152 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e786453ddfd0b9a5d6d3fc514c9de77ae176e0af60ae4d8634cda1359f112f49"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6259 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e786453ddfd0b9a5d6d3fc514c9de77ae176e0af60ae4d8634cda1359f112f49"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6265 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e786453ddfd0b9a5d6d3fc514c9de77ae176e0af60ae4d8634cda1359f112f49"
         }
       ],
       "bookings": [
@@ -5832,6 +6117,31 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6262 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "62e663bce677f1095a2a456de49d9b6975e806f5c80f693c6294fa8b0522b832"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6132 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "62e663bce677f1095a2a456de49d9b6975e806f5c80f693c6294fa8b0522b832"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6126 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "62e663bce677f1095a2a456de49d9b6975e806f5c80f693c6294fa8b0522b832"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6123 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "62e663bce677f1095a2a456de49d9b6975e806f5c80f693c6294fa8b0522b832"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6120 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "62e663bce677f1095a2a456de49d9b6975e806f5c80f693c6294fa8b0522b832"
         }
       ],
       "bookings": [
@@ -5913,6 +6223,31 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6110 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "bf77588af0bc9b349cc1f1e40800d3751f4024ef08867e5b5d4f03b8ae829923"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3122 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "bf77588af0bc9b349cc1f1e40800d3751f4024ef08867e5b5d4f03b8ae829923"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3097 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "bf77588af0bc9b349cc1f1e40800d3751f4024ef08867e5b5d4f03b8ae829923"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2979 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "bf77588af0bc9b349cc1f1e40800d3751f4024ef08867e5b5d4f03b8ae829923"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3033 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "bf77588af0bc9b349cc1f1e40800d3751f4024ef08867e5b5d4f03b8ae829923"
         }
       ],
       "bookings": [
@@ -5980,6 +6315,21 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2968 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "4096a938bc8df0019b9169f6db089352d6cd6b34289673340e368be5fba196be"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2529 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "4096a938bc8df0019b9169f6db089352d6cd6b34289673340e368be5fba196be"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1941 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "4096a938bc8df0019b9169f6db089352d6cd6b34289673340e368be5fba196be"
         }
       ],
       "bookings": [
@@ -6054,6 +6404,26 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2707 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "9e9b029953924d7bb835d40c7c34f5e36f33fa44c693e080b92a6e7ea02159c5"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2681 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "9e9b029953924d7bb835d40c7c34f5e36f33fa44c693e080b92a6e7ea02159c5"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2642 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "9e9b029953924d7bb835d40c7c34f5e36f33fa44c693e080b92a6e7ea02159c5"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2587 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "9e9b029953924d7bb835d40c7c34f5e36f33fa44c693e080b92a6e7ea02159c5"
         }
       ],
       "bookings": [
@@ -6134,6 +6504,31 @@
           "key": "archive-author-pubthroughkrakow",
           "selector": "article.post-7472",
           "reviewedOn": "2026-11-19"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-7506 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "cb1ccca06d765cad7c4026c9cdd8725a74a55ee4635580ceb451fd1b0c9a9037"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-7492 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "cb1ccca06d765cad7c4026c9cdd8725a74a55ee4635580ceb451fd1b0c9a9037"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-7472 > p[data-ktk-halloween-summary]",
+          "sourceSha256": "cb1ccca06d765cad7c4026c9cdd8725a74a55ee4635580ceb451fd1b0c9a9037"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2095 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "cb1ccca06d765cad7c4026c9cdd8725a74a55ee4635580ceb451fd1b0c9a9037"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1788 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "cb1ccca06d765cad7c4026c9cdd8725a74a55ee4635580ceb451fd1b0c9a9037"
         }
       ],
       "bookings": [
@@ -6194,6 +6589,16 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1515 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "82cae3bd917cfddededef593a3f94cb4301b3c549aa6571a99a6c2c88c3c929e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1115 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "82cae3bd917cfddededef593a3f94cb4301b3c549aa6571a99a6c2c88c3c929e"
         }
       ],
       "bookings": [
@@ -6266,6 +6671,21 @@
           "type": "h01-monthly-competition-summary",
           "version": "2026-11-24.h01-business-legal-1",
           "summaries": 1
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1271 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "3b3598705afb8cbb81d1e6a2db6c3a398831b630dae982c868abbf6bf5f2b3de"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1305 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "3b3598705afb8cbb81d1e6a2db6c3a398831b630dae982c868abbf6bf5f2b3de"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1276 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "3b3598705afb8cbb81d1e6a2db6c3a398831b630dae982c868abbf6bf5f2b3de"
         }
       ],
       "bookings": [
@@ -6354,6 +6774,36 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6333 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e87d2a29f60f2c87c7aeca83e03677e36255e8630e970e648f3119d7194bdfd0"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6331 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e87d2a29f60f2c87c7aeca83e03677e36255e8630e970e648f3119d7194bdfd0"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6132 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e87d2a29f60f2c87c7aeca83e03677e36255e8630e970e648f3119d7194bdfd0"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6120 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e87d2a29f60f2c87c7aeca83e03677e36255e8630e970e648f3119d7194bdfd0"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6110 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e87d2a29f60f2c87c7aeca83e03677e36255e8630e970e648f3119d7194bdfd0"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3122 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e87d2a29f60f2c87c7aeca83e03677e36255e8630e970e648f3119d7194bdfd0"
         }
       ],
       "bookings": [
@@ -6442,6 +6892,36 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3097 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1a25f0329edad1eced7356086d6730c679628504bed15d3b3d278832bac5c3ad"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2968 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1a25f0329edad1eced7356086d6730c679628504bed15d3b3d278832bac5c3ad"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2707 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1a25f0329edad1eced7356086d6730c679628504bed15d3b3d278832bac5c3ad"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2642 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1a25f0329edad1eced7356086d6730c679628504bed15d3b3d278832bac5c3ad"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2095 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1a25f0329edad1eced7356086d6730c679628504bed15d3b3d278832bac5c3ad"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1115 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1a25f0329edad1eced7356086d6730c679628504bed15d3b3d278832bac5c3ad"
         }
       ],
       "bookings": [
@@ -6530,6 +7010,36 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2979 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e123a4e2e378cc7ff333012dcd3ec8058e138ef9b4a21ace34d0d50e54e1a2e9"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2968 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e123a4e2e378cc7ff333012dcd3ec8058e138ef9b4a21ace34d0d50e54e1a2e9"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2587 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e123a4e2e378cc7ff333012dcd3ec8058e138ef9b4a21ace34d0d50e54e1a2e9"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1941 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e123a4e2e378cc7ff333012dcd3ec8058e138ef9b4a21ace34d0d50e54e1a2e9"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1276 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e123a4e2e378cc7ff333012dcd3ec8058e138ef9b4a21ace34d0d50e54e1a2e9"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1115 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "e123a4e2e378cc7ff333012dcd3ec8058e138ef9b4a21ace34d0d50e54e1a2e9"
         }
       ],
       "bookings": [
@@ -6604,6 +7114,26 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2968 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1741de2108f3a03112e34c233b7f0b8deaa73ce82342e17ab4e0d697ed8c7d05"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2529 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1741de2108f3a03112e34c233b7f0b8deaa73ce82342e17ab4e0d697ed8c7d05"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1276 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1741de2108f3a03112e34c233b7f0b8deaa73ce82342e17ab4e0d697ed8c7d05"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1115 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1741de2108f3a03112e34c233b7f0b8deaa73ce82342e17ab4e0d697ed8c7d05"
         }
       ],
       "bookings": [
@@ -6692,6 +7222,36 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6253 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "a40c12400ead9eebef7423bc6bd875a2f2711cecf66cf9c61a3cb8e1fff2ad9e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6196 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "a40c12400ead9eebef7423bc6bd875a2f2711cecf66cf9c61a3cb8e1fff2ad9e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6163 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "a40c12400ead9eebef7423bc6bd875a2f2711cecf66cf9c61a3cb8e1fff2ad9e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6200 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "a40c12400ead9eebef7423bc6bd875a2f2711cecf66cf9c61a3cb8e1fff2ad9e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6181 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "a40c12400ead9eebef7423bc6bd875a2f2711cecf66cf9c61a3cb8e1fff2ad9e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6178 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "a40c12400ead9eebef7423bc6bd875a2f2711cecf66cf9c61a3cb8e1fff2ad9e"
         }
       ],
       "bookings": [
@@ -6780,6 +7340,36 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6198 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "7acffed206ca693a5dae25eed5f3907fce1fe81cfba07e8df0837d7680b5cb0e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6159 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "7acffed206ca693a5dae25eed5f3907fce1fe81cfba07e8df0837d7680b5cb0e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6192 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "7acffed206ca693a5dae25eed5f3907fce1fe81cfba07e8df0837d7680b5cb0e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6186 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "7acffed206ca693a5dae25eed5f3907fce1fe81cfba07e8df0837d7680b5cb0e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6189 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "7acffed206ca693a5dae25eed5f3907fce1fe81cfba07e8df0837d7680b5cb0e"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6155 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "7acffed206ca693a5dae25eed5f3907fce1fe81cfba07e8df0837d7680b5cb0e"
         }
       ],
       "bookings": [
@@ -6868,6 +7458,36 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6152 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "0da3fb41739c6da2cfd28061997b956a44890b0ce513bffa52799f0e701ca36a"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6259 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "0da3fb41739c6da2cfd28061997b956a44890b0ce513bffa52799f0e701ca36a"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6262 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "0da3fb41739c6da2cfd28061997b956a44890b0ce513bffa52799f0e701ca36a"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2681 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "0da3fb41739c6da2cfd28061997b956a44890b0ce513bffa52799f0e701ca36a"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2587 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "0da3fb41739c6da2cfd28061997b956a44890b0ce513bffa52799f0e701ca36a"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1788 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "0da3fb41739c6da2cfd28061997b956a44890b0ce513bffa52799f0e701ca36a"
         }
       ],
       "bookings": [
@@ -6940,6 +7560,21 @@
           "type": "h01-monthly-competition-summary",
           "version": "2026-11-24.h01-business-legal-1",
           "summaries": 1
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1515 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1150a49e8b2e0f30e0ea3c13eb489ab89f4cb41842a1102fc4612660838da237"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1271 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1150a49e8b2e0f30e0ea3c13eb489ab89f4cb41842a1102fc4612660838da237"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1305 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1150a49e8b2e0f30e0ea3c13eb489ab89f4cb41842a1102fc4612660838da237"
         }
       ],
       "bookings": [
@@ -7675,6 +8310,336 @@
           "type": "h01-monthly-competition-summary",
           "version": "2026-11-24.h01-business-legal-1",
           "summaries": 1
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6396 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6403 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-7492 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6534 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6599 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6172 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6163 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6178 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6192 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6333 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6152 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6262 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6123 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3122 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3033 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2681 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2529 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1788 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1305 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6376 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6678 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-7472 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6166 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6253 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6200 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6198 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6186 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6331 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6259 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6132 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6120 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3097 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2968 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2642 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2095 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1515 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1276 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6387 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-7506 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6394 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6392 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6169 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6196 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6181 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6159 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6189 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6155 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6265 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6126 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-6110 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2979 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2707 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2587 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1941 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1271 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1115 .post-content-inner > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": ".et_pb_post_slider_0 .et_pb_post_slide-6396 .et_pb_slide_content > div > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": ".et_pb_post_slider_0 .et_pb_post_slide-6376 .et_pb_slide_content > div > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": ".et_pb_post_slider_0 .et_pb_post_slide-6387 .et_pb_slide_content > div > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": ".et_pb_post_slider_0 .et_pb_post_slide-6403 .et_pb_slide_content > div > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": ".et_pb_post_slider_0 .et_pb_post_slide-6678 .et_pb_slide_content > div > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": ".et_pb_post_slider_0 .et_pb_post_slide-7506 .et_pb_slide_content > div",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": ".et_pb_post_slider_0 .et_pb_post_slide-7492 .et_pb_slide_content > div",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": ".et_pb_post_slider_0 .et_pb_post_slide-7472 .et_pb_slide_content > div > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": ".et_pb_post_slider_0 .et_pb_post_slide-6394 .et_pb_slide_content > div > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": ".et_pb_post_slider_0 .et_pb_post_slide-6534 .et_pb_slide_content > div > p",
+          "sourceSha256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f"
         }
       ],
       "bookings": [
@@ -10738,6 +11703,11 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3033 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "be1345172325ee42a80aa0186cee01548d8c615482c87272d9f22a536d6ee864"
         }
       ],
       "bookings": [
@@ -10791,6 +11761,11 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3097 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "578699628ea2fe20c5108ddc057a7783ca4d581bd270473c5da2889ed0e8d53f"
         }
       ],
       "bookings": [
@@ -10844,6 +11819,11 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2979 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "dcb157ebaed17c20828c9f2d5558307bce6eb034a9337a9d7cc26138b1655370"
         }
       ],
       "bookings": [
@@ -10911,6 +11891,21 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3122 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "3b1bb94316a5237cd7b6c2bdf2105af7bc9fad9ed52644c5c68c1071432e4c47"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2979 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "3b1bb94316a5237cd7b6c2bdf2105af7bc9fad9ed52644c5c68c1071432e4c47"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3033 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "3b1bb94316a5237cd7b6c2bdf2105af7bc9fad9ed52644c5c68c1071432e4c47"
         }
       ],
       "bookings": [
@@ -10992,6 +11987,31 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3122 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1e488f2dc9833a46e4b8249587813f59de1e8b3e7937de10110067d165600f8c"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3097 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1e488f2dc9833a46e4b8249587813f59de1e8b3e7937de10110067d165600f8c"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2707 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1e488f2dc9833a46e4b8249587813f59de1e8b3e7937de10110067d165600f8c"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2587 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1e488f2dc9833a46e4b8249587813f59de1e8b3e7937de10110067d165600f8c"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1941 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "1e488f2dc9833a46e4b8249587813f59de1e8b3e7937de10110067d165600f8c"
         }
       ],
       "bookings": [
@@ -11052,6 +12072,16 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2979 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "c6fe522cdc6d845da82a98fe525fe9977baafa2d09d078a3da2b54a0c2287411"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3033 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "c6fe522cdc6d845da82a98fe525fe9977baafa2d09d078a3da2b54a0c2287411"
         }
       ],
       "bookings": [
@@ -11112,6 +12142,16 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2979 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "089b4714d49d0b312d6b9e350ea1fa24151e2bd5b0c37d069247ae03c97c37e5"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3033 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "089b4714d49d0b312d6b9e350ea1fa24151e2bd5b0c37d069247ae03c97c37e5"
         }
       ],
       "bookings": [
@@ -11165,6 +12205,11 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2979 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "ad6487fefa366b0bf75d8140f601d2395123908fb7bd28d9021c9a76df266d72"
         }
       ],
       "bookings": [
@@ -11239,6 +12284,26 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3122 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "9a126079fedee347362c76c6addb36d60d3e2a6d1bf2f3fa9637e57ae3aaaf6c"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3097 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "9a126079fedee347362c76c6addb36d60d3e2a6d1bf2f3fa9637e57ae3aaaf6c"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-2979 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "9a126079fedee347362c76c6addb36d60d3e2a6d1bf2f3fa9637e57ae3aaaf6c"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3033 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "9a126079fedee347362c76c6addb36d60d3e2a6d1bf2f3fa9637e57ae3aaaf6c"
         }
       ],
       "bookings": [
@@ -11292,6 +12357,11 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-3122 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "567c54f08f6178ddcebd2e9b215317de527b205802fb6f85dd67983f3407d392"
         }
       ],
       "bookings": [
@@ -11345,6 +12415,11 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "production-visible-blog-copy",
+          "selector": "article.et_pb_post.post-1941 > p[data-ktk-reviewed-summary]",
+          "sourceSha256": "690d04b5c9e82368643449b803ac8acb8ce7eb2f5e27b878ab29cbf681f3550d"
         }
       ],
       "bookings": [
@@ -11468,5 +12543,5 @@
       "targetStatus": 200
     }
   ],
-  "finishedAt": "2026-11-26T17:54:23.718Z"
+  "finishedAt": "2026-11-28T18:50:18.731Z"
 }

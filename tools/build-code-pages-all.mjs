@@ -80,6 +80,7 @@ import {buildEventPromotionRuntime} from './event-promotion-runtime.mjs';
 import {prepareNyePromotion} from './nye-promotion.mjs';
 import {buildNyePromotionStyles} from './nye-promotion-styles.mjs';
 import {verifyNyeBackgroundImage,optimizeNyeBackgroundCss} from './nye-background-image.mjs';
+import {loadProductionBlogCopy,reviseProductionBlogCopy,productionBlogCopyHash} from './blog-production-copy.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require(path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const root = path.resolve('.');
@@ -187,7 +188,9 @@ const embedFallbacks=await loadEmbedFallbacks();
 const jobsAccessibility=await loadJobsPageAccessibility();
 const campaignFacts=campaignTemplateValues(await loadOfferFacts());
 validateSeoRoutes(manifest.routes.map(row => row.route));
-const reviewCounts=JSON.parse(execFileSync('php',['-r',"define('ABSPATH', __DIR__); require $argv[1]; echo json_encode(array_column(ktk_homepage_review_sources(), 'count', 'name'));",path.join(root,'staging/wp-content/mu-plugins/ktk-homepage-assets/reviews.php')],{encoding:'utf8'}));
+// Code-page display snapshots are independent of homepage-only owner revisions.
+const reviewCounts=JSON.parse(await readFile(new URL('./code-page-review-snapshot.json',import.meta.url),'utf8'));
+const productionBlogCopy=await loadProductionBlogCopy();
 const seoBaseline=JSON.parse(await readFile('docs/code-pages/production-readiness/production-seo-baseline.json','utf8'));
 if(seoBaseline.errors.length||seoBaseline.routes.length!==manifest.routes.length)throw new Error('Complete read-only production SEO baseline required');
 const productionSeo=new Map(seoBaseline.routes.map(row=>[row.key,row]));
@@ -438,6 +441,13 @@ try {
       const h01Revisions = await page.evaluate(reviseH01BusinessLegalEditorial,{key:route.key,revision:h01BusinessLegal.find(row=>row.key===route.key)});
       h01Revisions.push(...await page.evaluate(reviseH01CompetitionSummary,{key:route.key,revision:h01CompetitionSummary}));
       if(h01Revisions.length){contentRevisions.push(...h01Revisions);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
+      const productionCopy=productionBlogCopy.find(row=>row.key===route.key);
+      if(productionCopy){
+        const beforeCopy=await page.evaluate(()=>document.querySelector('#main-content').outerHTML);
+        if(productionBlogCopyHash(beforeCopy)!==productionCopy.beforeSha256)throw Error('Complete pre-copy blog skeleton changed: '+route.key);
+        contentRevisions.push(...await page.evaluate(reviseProductionBlogCopy,{key:route.key,revision:productionCopy}));
+        report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};
+      }
       const portable=await page.evaluate(()=>document.body.innerHTML);
       const [shell, main] = portable.split('\n__KTK_SPLIT_MAIN__\n');
       if (!main || !shell.includes('__KTK_PAGE_MAIN_CONTENT__')) throw new Error('Template split failed');
