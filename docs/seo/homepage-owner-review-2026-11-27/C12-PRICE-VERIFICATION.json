@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T15:29:31.572895+00:00",
+  "scope": "LOCAL ONLY: ongoing branch and existing local-preview tunnel",
+  "comparisonReportItem": "C12 price refinement plus quoted Original-and-best heading colour",
+  "copy": "The pub crawl price is only **120 zł** and there are discounts for guests crazy enough to make it out a second night. Ready for round two? Ask your pub crawl leader about coming back for more!",
+  "checks": 49,
+  "views": 8,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "relatedNodeContracts": 32,
+  "phpHomepageIntegration": "passed",
+  "boldPrice": {
+    "text": "120 zł",
+    "element": "strong",
+    "computedWeightAtLeast": 700
+  },
+  "headingText": "The Original & the best Pub Crawl in Krakow since 2008",
+  "headingInstances": 2,
+  "headingColour": "rgb(0, 0, 0)",
+  "headingFontsGeometryAndOtherHeadingLinkColoursRetained": true,
+  "applicationFilesChanged": 2,
+  "otherTrackedApplicationFilesExact": 2478,
+  "other26TargetsAndOtherBodyHeadMarkupExactAfterC12Inverse": true,
+  "runtimeCSSExactOutsideTwoAddedSelectorsAndComment": true,
+  "localApplicationSHA256": {
+    "staging/wp-content/mu-plugins/ktk-homepage-assets/parity-seasonal-content.php": "a83294025410ecc7b86725a0d732903b5b8c3b14858258e50bf6e73bc4cc5475",
+    "staging/wp-content/mu-plugins/ktk-homepage-assets/parity-runtime.css": "bc048462013fe63a3b8a450e2d43991a9cbe7e0cd521cf6bd7475f188bc1b2e5"
+  },
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "7f4b1bb7d72b3c1fa74033bc8dad0139bf38669776fff8c083a898a9723e271d",
+    "before-local-edit.zip": "a6fe7e2a2aa2c560fb9be4c4d4942e61e2f029a1da83961e62bdaa4a2593e38e",
+    "price-without-bold-intermediate.zip": "6cad792996d39b59d7ad3dae889ddabf09f86301cdde36403c3da2675053e779",
+    "before-heading-change.zip": "a0efbddee5a95ea91b256ba1abdf34b75591a597a7c8a94c77ede9599596263a",
+    "FINAL-LOCAL-VERIFIED.json": "07609d7442a1989dac712e7d2682cd1fbe2cf6ce7230d3dbd140e5de858520c4",
+    "FINAL-BOLD-VERIFIED.json": "1a31ccad44c415eeae937464bc74456f86ab59b6bbf7fcaa201fbaec96c56154",
+    "FINAL-PRICE-HEADING-VERIFIED.json": "d5645cf65f48c21efffda8f31ed3279d54fc75a5260041893be718a5094523d4",
+    "FINAL-PRICE-HEADING-STABLE2-VERIFIED.json": "3e109ba2e183b02749782af91ff52af826fef7cc6f083dcb62ffe1220079a667",
+    "heading-diagnostic.json": "f9f72dcfdb52afa01daad4d5f54a9884602691c35014840c588a2759d49ebc21",
+    "STOPPED-NOJS-OBSERVER.json": "f166b6e5aa3086cffc31de91ea1112107dfd1a97cd2a7bc9977616a23a45cac2",
+    "related-contracts-final.log": "15d62499b493adb8c247feacf5ea82e03f887cf773edb51521ffa21ba5f60715"
+  }
+}

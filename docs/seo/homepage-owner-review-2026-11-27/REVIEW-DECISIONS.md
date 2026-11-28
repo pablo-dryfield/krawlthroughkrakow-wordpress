@@ -13,7 +13,7 @@ Current review scope is **local only**: the existing branch, ordinary local comm
 | C07 | Keep current history heading; approved28November2026 | KRAKOW PUB CRAWL SINCE 2008 |
 | C10 | Blend production sales energy with shared-night hook; remove repeated inclusions; add internal nightlife-guide link | [Current local draft](C10.md) |
 | C11 | Retain bold since-2008 opening; blend production atmosphere and use pub crawl naming | [Current local draft](C11.md) |
-| C12 | Restore atmospheric production-style return-guest invitation; omit repeated price/wristband aside and homepage age/ID advice | [Current local draft](C12.md) |
+| C12 | Atmospheric return-guest invitation; latest correction restores price opening with 120 zł bold; omit wristband aside and homepage age/ID advice | [Current local draft](C12-PRICE.md) |
 
 C07 retains the established since-2008 history without the original unsupported number-one assertion. This approval requires no application edit or rebuild. It preserves the existing heading element and all page structure. No ranking/conversion gain is claimed.
 
@@ -24,3 +24,5 @@ Items C08–C09 and C13–C27 have no whole-copy owner decision recorded in this
 Additional28November local decisions: Google count2,500+ in both homepage widgets; quoted Discover/Explore headings black, with the inline nightlife link underlined. See [local verification](LOCAL-2026-11-28.md).
 
 28 November terminology decision: call the main product **pub crawl**, without **regular**, throughout homepage visitor-facing copy and accessible labels. C11 plus eight other modules are updated locally. NYE retains its distinct event details; internal technical `regular` identifiers remain unchanged. See [scope and verification](C11.md).
+
+28 November follow-up: C12’s price opening is restored with **120 zł** bold, superseding the earlier omit-price choice for this paragraph. Both exact “The Original & the best Pub Crawl in Krakow since 2008” headings are black. Other heading colours remain selected as before. See [verification and trade-offs](C12-PRICE.md).

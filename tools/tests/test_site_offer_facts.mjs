@@ -88,7 +88,7 @@ test('generated hero facts preserve every byte outside the explicit block and ar
 
 test('homepage recipe binds original source and expands all reviewed facts',async()=>{
  const revision=await loadHomepageOfferRevision();
- assert.equal(revision.version,'2026-11-28.homepage-owner-9');assert.equal(revision.reviewedOn,'2026-11-27');assert.equal((revision.html.match(/<template /g)||[]).length,27);assert.equal((revision.html.match(/120 PLN/g)||[]).length,1);assert.equal((revision.html.match(/120 zł/g)||[]).length,1);
+ assert.equal(revision.version,'2026-11-28.homepage-owner-11');assert.equal(revision.reviewedOn,'2026-11-27');assert.equal((revision.html.match(/<template /g)||[]).length,27);assert.equal((revision.html.match(/120 PLN/g)||[]).length,1);assert.equal((revision.html.match(/120 zł/g)||[]).length,2);
  assert.ok(!revision.html.includes('{{'));assert.doesNotMatch(revision.html,/guests aged|valid ID is recommended/);
  assert.ok(!/120 zl|previous wristband|almost a decade|every single night of the year/i.test(revision.html));
  for(const candidate of [{},{...revision,version:'other'},{...revision,reviewedOn:'2025-01-01'},{...revision,sourceSha256:'0'.repeat(64)},{...revision,sourceHtml:null},{...revision,html:null}])assert.throws(()=>reviseHomepageOffer(candidate),/source identity/);
@@ -103,7 +103,7 @@ test('homepage clearance and scoped intro heading preserve the complete original
   const stylesheet=(await readFile(new URL('../homepage-offer.css',import.meta.url),'utf8')).trim();
   assert.equal(once.replace('\n\n/* BEGIN homepage offer clearance */\n'+stylesheet+'\n/* END homepage offer clearance */',''),original);
   await buildHomepageOfferStyles(file);assert.equal(await readFile(file,'utf8'),once);
-  assert.match(stylesheet,/@media \(max-width: 600px\)/);assert.equal((stylesheet.match(/body\.ktk-homepage-standalone/g)||[]).length,6);
+  assert.match(stylesheet,/@media \(max-width: 600px\)/);assert.equal((stylesheet.match(/body\.ktk-homepage-standalone/g)||[]).length,8);
   assert.ok(!/hero|et_pb_section_0/.test(stylesheet.replace(/^\/\*[^]*?\*\//,'')));
   const ast=postcss.parse(stylesheet),rules=[];ast.walkRules(rule=>rules.push(rule));assert.equal(rules.length,4);
   const mobile=rules.filter(rule=>rule.parent.type==='atrule'),heading=rules.filter(rule=>rule.parent.type==='root');assert.equal(mobile.length,2);assert.equal(heading.length,2);
@@ -111,7 +111,8 @@ test('homepage clearance and scoped intro heading preserve the complete original
   assert.deepEqual(mobile.map(rule=>rule.nodes.map(n=>[n.prop,n.value])),[[['padding-left','8px'],['padding-right','24px']],[['padding-right','24px']]]);
   const target='body.ktk-homepage-standalone #main-content .et_pb_text_0 .et_pb_text_inner > h2';
   const secondary='body.ktk-homepage-standalone #main-content .et_pb_text_2 .et_pb_text_inner > h2:nth-of-type(2)';
-  assert.deepEqual(heading.map(rule=>({selector:rule.selector,declarations:rule.nodes.map(n=>[n.prop,n.value,Boolean(n.important)])})),[{selector:target+', '+target+' a, '+secondary,declarations:[['color','#000',true]]},{selector:target+' a',declarations:[['text-decoration','underline',false],['text-underline-offset','.15em',false]]}]);
+  const originalHeading='body.ktk-homepage-standalone #main-content .et_pb_text_7 .et_pb_text_inner > h2:nth-of-type(2)',originalRepeat='body.ktk-homepage-standalone #main-content .et_pb_text_23 .et_pb_text_inner > h2';
+  assert.deepEqual(heading.map(rule=>({selector:rule.selector,declarations:rule.nodes.map(n=>[n.prop,n.value,Boolean(n.important)])})),[{selector:target+', '+target+' a, '+secondary+', '+originalHeading+', '+originalRepeat,declarations:[['color','#000',true]]},{selector:target+' a',declarations:[['text-decoration','underline',false],['text-underline-offset','.15em',false]]}]);
   for(const source of ['missing markers','/* BEGIN shared content accessibility */\n/* BEGIN homepage offer clearance */','/* BEGIN homepage offer clearance *//* END homepage offer clearance *//* BEGIN shared content accessibility *//* BEGIN shared content accessibility */','/* END homepage offer clearance *//* BEGIN homepage offer clearance *//* BEGIN shared content accessibility */']){
    await writeFile(file,source);await assert.rejects(buildHomepageOfferStyles(file));assert.equal(await readFile(file,'utf8'),source);
   }

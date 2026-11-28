@@ -378,7 +378,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>There are discounts for guests crazy enough to make it out a second night. Ready for round two? Ask your pub crawl leader about coming back for more!</p></div>
+				<div class="et_pb_text_inner"><p>The pub crawl price is only <strong>120 zł</strong> and there are discounts for guests crazy enough to make it out a second night. Ready for round two? Ask your pub crawl leader about coming back for more!</p></div>
 			</div>
 			</div>
 				
