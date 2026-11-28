@@ -1,78 +1,78 @@
 # Complete blog copy restoration inventory
 
-**Active goal:41/97 routes accepted on staging. BR01 and BR02 are complete; BR03-BR08 contain56 pending articles.** The40 listing routes restore production-visible wording; the existing canonical alias retains the concluded owner-approved homepage. See [all batches/every route](INVENTORY.html) and [delivery92 evidence](STAGING-LISTINGS-ACCEPTED.md).
+**Complete:97/97 routes accepted on staging; all eight BR batches finished.** See [every page and batch](INVENTORY.html), [article acceptance](STAGING-ARTICLES-ACCEPTED.md) and [earlier listing acceptance](STAGING-LISTINGS-ACCEPTED.md).
 
-Baseline28November2026:56 independent articles,39 archive routes, the Blog page and one homepage-canonical alias. These eight BR batches are separate from the eight original completed SEO batches.
+Scope:56 independent articles,39 archives, the Blog page and one approved homepage-canonical alias. These BR batches are separate from the eight original SEO batches.
 
 | Batch | Scope | Routes | Status |
 |---|---|---:|---|
 | BR01 | All author, category and tag archives, including pagination | 39 | Complete |
 | BR02 | Blog landing and existing homepage-canonical article alias | 2 | Complete |
-| BR03 | Article group 1 | 10 | Pending article restoration |
-| BR04 | Article group 2 | 10 | Pending article restoration |
-| BR05 | Article group 3 | 10 | Pending article restoration |
-| BR06 | Article group 4 | 10 | Pending article restoration |
-| BR07 | Article group 5 | 10 | Pending article restoration |
-| BR08 | Article group 6 | 6 | Pending article restoration |
+| BR03 | Article group 1 | 10 | Complete |
+| BR04 | Article group 2 | 10 | Complete |
+| BR05 | Article group 3 | 10 | Complete |
+| BR06 | Article group 4 | 10 | Complete |
+| BR07 | Article group 5 | 10 | Complete |
+| BR08 | Article group 6 | 6 | Complete |
 
 | Batch | Page | Kind | Status |
 |---|---|---|---|
-| BR03 | [/2020-krakow-nightlife-guide/](https://krawlthroughkrakow.com/staging/2020-krakow-nightlife-guide/) | blog post | Pending article restoration |
-| BR03 | [/all-you-need-to-know-about-visiting-auschwitz/](https://krawlthroughkrakow.com/staging/all-you-need-to-know-about-visiting-auschwitz/) | blog post | Pending article restoration |
-| BR03 | [/bachelor-party-organisers-krakow/](https://krawlthroughkrakow.com/staging/bachelor-party-organisers-krakow/) | blog post | Pending article restoration |
-| BR03 | [/best-drinking-games/](https://krawlthroughkrakow.com/staging/best-drinking-games/) | blog post | Pending article restoration |
-| BR03 | [/best-hotels-in-krakow-2019-2020/](https://krawlthroughkrakow.com/staging/best-hotels-in-krakow-2019-2020/) | blog post | Pending article restoration |
-| BR03 | [/best-places-to-eat/](https://krawlthroughkrakow.com/staging/best-places-to-eat/) | blog post | Pending article restoration |
-| BR03 | [/best-pub-crawls-in-europe/](https://krawlthroughkrakow.com/staging/best-pub-crawls-in-europe/) | blog post | Pending article restoration |
-| BR03 | [/budapest-or-krakow-nightlife/](https://krawlthroughkrakow.com/staging/budapest-or-krakow-nightlife/) | blog post | Pending article restoration |
-| BR03 | [/escape-rooms-for-a-stag-do-in-krakow/](https://krawlthroughkrakow.com/staging/escape-rooms-for-a-stag-do-in-krakow/) | blog post | Pending article restoration |
-| BR03 | [/go-karting-krakow/](https://krawlthroughkrakow.com/staging/go-karting-krakow/) | blog post | Pending article restoration |
-| BR04 | [/hen-do-ideas-abroad/](https://krawlthroughkrakow.com/staging/hen-do-ideas-abroad/) | blog post | Pending article restoration |
-| BR04 | [/hostel-etiquette-tips/](https://krawlthroughkrakow.com/staging/hostel-etiquette-tips/) | blog post | Pending article restoration |
-| BR04 | [/hostel-hangover-cure/](https://krawlthroughkrakow.com/staging/hostel-hangover-cure/) | blog post | Pending article restoration |
-| BR04 | [/irish-bars-krakow/](https://krawlthroughkrakow.com/staging/irish-bars-krakow/) | blog post | Pending article restoration |
-| BR04 | [/is-krakow-safe-for-stag/](https://krawlthroughkrakow.com/staging/is-krakow-safe-for-stag/) | blog post | Pending article restoration |
-| BR04 | [/jazz-bars-in-krakow/](https://krawlthroughkrakow.com/staging/jazz-bars-in-krakow/) | blog post | Pending article restoration |
-| BR04 | [/karaoke-bars-in-krakow/](https://krawlthroughkrakow.com/staging/karaoke-bars-in-krakow/) | blog post | Pending article restoration |
-| BR04 | [/krakow-bars-jewish-quarter/](https://krawlthroughkrakow.com/staging/krakow-bars-jewish-quarter/) | blog post | Pending article restoration |
-| BR04 | [/krakow-budget-activities/](https://krawlthroughkrakow.com/staging/krakow-budget-activities/) | blog post | Pending article restoration |
-| BR04 | [/krakow-food-truck-parks/](https://krawlthroughkrakow.com/staging/krakow-food-truck-parks/) | blog post | Pending article restoration |
-| BR05 | [/krakow-free-activities-2/](https://krawlthroughkrakow.com/staging/krakow-free-activities-2/) | blog post | Pending article restoration |
-| BR05 | [/krakow-go-karting/](https://krawlthroughkrakow.com/staging/krakow-go-karting/) | blog post | Pending article restoration |
-| BR05 | [/krakow-hen-party-reviews/](https://krawlthroughkrakow.com/staging/krakow-hen-party-reviews/) | blog post | Pending article restoration |
-| BR05 | [/krakow-live-music/](https://krawlthroughkrakow.com/staging/krakow-live-music/) | blog post | Pending article restoration |
-| BR05 | [/krakow-milkbars/](https://krawlthroughkrakow.com/staging/krakow-milkbars/) | blog post | Pending article restoration |
-| BR05 | [/krakow-money-saving-tips/](https://krawlthroughkrakow.com/staging/krakow-money-saving-tips/) | blog post | Pending article restoration |
-| BR05 | [/krakow-new-years-eve/](https://krawlthroughkrakow.com/staging/krakow-new-years-eve/) | blog post | Pending article restoration |
-| BR05 | [/krakow-nightclubs/](https://krawlthroughkrakow.com/staging/krakow-nightclubs/) | blog post | Pending article restoration |
-| BR05 | [/krakow-safety-guide/](https://krawlthroughkrakow.com/staging/krakow-safety-guide/) | blog post | Pending article restoration |
-| BR05 | [/krakow-shooting-range/](https://krawlthroughkrakow.com/staging/krakow-shooting-range/) | blog post | Pending article restoration |
-| BR06 | [/krakow-shot-bar/](https://krawlthroughkrakow.com/staging/krakow-shot-bar/) | blog post | Pending article restoration |
-| BR06 | [/krakow-stag-activities/](https://krawlthroughkrakow.com/staging/krakow-stag-activities/) | blog post | Pending article restoration |
-| BR06 | [/krakow-team-building-activities/](https://krawlthroughkrakow.com/staging/krakow-team-building-activities/) | blog post | Pending article restoration |
-| BR06 | [/krakow-techno-clubs-2/](https://krawlthroughkrakow.com/staging/krakow-techno-clubs-2/) | blog post | Pending article restoration |
-| BR06 | [/krakow-techno-clubs/](https://krawlthroughkrakow.com/staging/krakow-techno-clubs/) | blog post | Pending article restoration |
-| BR06 | [/krakow-weather-guide/](https://krawlthroughkrakow.com/staging/krakow-weather-guide/) | blog post | Pending article restoration |
-| BR06 | [/krakow-wine-bars/](https://krawlthroughkrakow.com/staging/krakow-wine-bars/) | blog post | Pending article restoration |
-| BR06 | [/krakow-winter-activities/](https://krawlthroughkrakow.com/staging/krakow-winter-activities/) | blog post | Pending article restoration |
-| BR06 | [/krawl-through-krakow-winter-newsletter/](https://krawlthroughkrakow.com/staging/krawl-through-krakow-winter-newsletter/) | blog post | Pending article restoration |
-| BR06 | [/life-professional-drunk/](https://krawlthroughkrakow.com/staging/life-professional-drunk/) | blog post | Pending article restoration |
-| BR07 | [/new-years-eve-in-krakow/](https://krawlthroughkrakow.com/staging/new-years-eve-in-krakow/) | blog post | Pending article restoration |
-| BR07 | [/party-krakow/](https://krawlthroughkrakow.com/staging/party-krakow/) | blog post | Pending article restoration |
-| BR07 | [/six-reasons-you-need-to-party-with-the-krawl-through-krakow/](https://krawlthroughkrakow.com/staging/six-reasons-you-need-to-party-with-the-krawl-through-krakow/) | blog post | Pending article restoration |
-| BR07 | [/spa-hotels-krakow/](https://krawlthroughkrakow.com/staging/spa-hotels-krakow/) | blog post | Pending article restoration |
-| BR07 | [/spooktacular-krakow-unveil-the-mysteries-of-halloween/](https://krawlthroughkrakow.com/staging/spooktacular-krakow-unveil-the-mysteries-of-halloween/) | blog post | Pending article restoration |
-| BR07 | [/sports-bar-krakow/](https://krawlthroughkrakow.com/staging/sports-bar-krakow/) | blog post | Pending article restoration |
-| BR07 | [/stag-do-costume/](https://krawlthroughkrakow.com/staging/stag-do-costume/) | blog post | Pending article restoration |
-| BR07 | [/stag-pranks/](https://krawlthroughkrakow.com/staging/stag-pranks/) | blog post | Pending article restoration |
-| BR07 | [/stages-of-drunkenness/](https://krawlthroughkrakow.com/staging/stages-of-drunkenness/) | blog post | Pending article restoration |
-| BR07 | [/survive-pub-crawl/](https://krawlthroughkrakow.com/staging/survive-pub-crawl/) | blog post | Pending article restoration |
-| BR08 | [/the-ultimate-guide-to-dating-in-nightlife-krakow/](https://krawlthroughkrakow.com/staging/the-ultimate-guide-to-dating-in-nightlife-krakow/) | blog post | Pending article restoration |
-| BR08 | [/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/](https://krawlthroughkrakow.com/staging/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/) | blog post | Pending article restoration |
-| BR08 | [/travel-krakow-your-comprehensive-city-guide/](https://krawlthroughkrakow.com/staging/travel-krakow-your-comprehensive-city-guide/) | blog post | Pending article restoration |
-| BR08 | [/weekend-in-krakow/](https://krawlthroughkrakow.com/staging/weekend-in-krakow/) | blog post | Pending article restoration |
-| BR08 | [/welcome-to-alcohol/](https://krawlthroughkrakow.com/staging/welcome-to-alcohol/) | blog post | Pending article restoration |
-| BR08 | [/wheres-the-cheap-places-to-drink-in-krakow/](https://krawlthroughkrakow.com/staging/wheres-the-cheap-places-to-drink-in-krakow/) | blog post | Pending article restoration |
+| BR03 | [/2020-krakow-nightlife-guide/](https://krawlthroughkrakow.com/staging/2020-krakow-nightlife-guide/) | blog post | Restored and staging-verified |
+| BR03 | [/all-you-need-to-know-about-visiting-auschwitz/](https://krawlthroughkrakow.com/staging/all-you-need-to-know-about-visiting-auschwitz/) | blog post | Restored and staging-verified |
+| BR03 | [/bachelor-party-organisers-krakow/](https://krawlthroughkrakow.com/staging/bachelor-party-organisers-krakow/) | blog post | Restored and staging-verified |
+| BR03 | [/best-drinking-games/](https://krawlthroughkrakow.com/staging/best-drinking-games/) | blog post | Restored and staging-verified |
+| BR03 | [/best-hotels-in-krakow-2019-2020/](https://krawlthroughkrakow.com/staging/best-hotels-in-krakow-2019-2020/) | blog post | Restored and staging-verified |
+| BR03 | [/best-places-to-eat/](https://krawlthroughkrakow.com/staging/best-places-to-eat/) | blog post | Restored and staging-verified |
+| BR03 | [/best-pub-crawls-in-europe/](https://krawlthroughkrakow.com/staging/best-pub-crawls-in-europe/) | blog post | Restored and staging-verified |
+| BR03 | [/budapest-or-krakow-nightlife/](https://krawlthroughkrakow.com/staging/budapest-or-krakow-nightlife/) | blog post | Restored and staging-verified |
+| BR03 | [/escape-rooms-for-a-stag-do-in-krakow/](https://krawlthroughkrakow.com/staging/escape-rooms-for-a-stag-do-in-krakow/) | blog post | Restored and staging-verified |
+| BR03 | [/go-karting-krakow/](https://krawlthroughkrakow.com/staging/go-karting-krakow/) | blog post | Restored and staging-verified |
+| BR04 | [/hen-do-ideas-abroad/](https://krawlthroughkrakow.com/staging/hen-do-ideas-abroad/) | blog post | Restored and staging-verified |
+| BR04 | [/hostel-etiquette-tips/](https://krawlthroughkrakow.com/staging/hostel-etiquette-tips/) | blog post | Restored and staging-verified |
+| BR04 | [/hostel-hangover-cure/](https://krawlthroughkrakow.com/staging/hostel-hangover-cure/) | blog post | Unchanged copy verified |
+| BR04 | [/irish-bars-krakow/](https://krawlthroughkrakow.com/staging/irish-bars-krakow/) | blog post | Restored and staging-verified |
+| BR04 | [/is-krakow-safe-for-stag/](https://krawlthroughkrakow.com/staging/is-krakow-safe-for-stag/) | blog post | Restored and staging-verified |
+| BR04 | [/jazz-bars-in-krakow/](https://krawlthroughkrakow.com/staging/jazz-bars-in-krakow/) | blog post | Restored and staging-verified |
+| BR04 | [/karaoke-bars-in-krakow/](https://krawlthroughkrakow.com/staging/karaoke-bars-in-krakow/) | blog post | Restored and staging-verified |
+| BR04 | [/krakow-bars-jewish-quarter/](https://krawlthroughkrakow.com/staging/krakow-bars-jewish-quarter/) | blog post | Restored and staging-verified |
+| BR04 | [/krakow-budget-activities/](https://krawlthroughkrakow.com/staging/krakow-budget-activities/) | blog post | Restored and staging-verified |
+| BR04 | [/krakow-food-truck-parks/](https://krawlthroughkrakow.com/staging/krakow-food-truck-parks/) | blog post | Restored and staging-verified |
+| BR05 | [/krakow-free-activities-2/](https://krawlthroughkrakow.com/staging/krakow-free-activities-2/) | blog post | Restored and staging-verified |
+| BR05 | [/krakow-go-karting/](https://krawlthroughkrakow.com/staging/krakow-go-karting/) | blog post | Restored and staging-verified |
+| BR05 | [/krakow-hen-party-reviews/](https://krawlthroughkrakow.com/staging/krakow-hen-party-reviews/) | blog post | Restored and staging-verified |
+| BR05 | [/krakow-live-music/](https://krawlthroughkrakow.com/staging/krakow-live-music/) | blog post | Restored and staging-verified |
+| BR05 | [/krakow-milkbars/](https://krawlthroughkrakow.com/staging/krakow-milkbars/) | blog post | Restored and staging-verified |
+| BR05 | [/krakow-money-saving-tips/](https://krawlthroughkrakow.com/staging/krakow-money-saving-tips/) | blog post | Restored and staging-verified |
+| BR05 | [/krakow-new-years-eve/](https://krawlthroughkrakow.com/staging/krakow-new-years-eve/) | blog post | Restored and staging-verified |
+| BR05 | [/krakow-nightclubs/](https://krawlthroughkrakow.com/staging/krakow-nightclubs/) | blog post | Restored and staging-verified |
+| BR05 | [/krakow-safety-guide/](https://krawlthroughkrakow.com/staging/krakow-safety-guide/) | blog post | Restored and staging-verified |
+| BR05 | [/krakow-shooting-range/](https://krawlthroughkrakow.com/staging/krakow-shooting-range/) | blog post | Restored and staging-verified |
+| BR06 | [/krakow-shot-bar/](https://krawlthroughkrakow.com/staging/krakow-shot-bar/) | blog post | Restored and staging-verified |
+| BR06 | [/krakow-stag-activities/](https://krawlthroughkrakow.com/staging/krakow-stag-activities/) | blog post | Restored and staging-verified |
+| BR06 | [/krakow-team-building-activities/](https://krawlthroughkrakow.com/staging/krakow-team-building-activities/) | blog post | Restored and staging-verified |
+| BR06 | [/krakow-techno-clubs-2/](https://krawlthroughkrakow.com/staging/krakow-techno-clubs-2/) | blog post | Restored and staging-verified |
+| BR06 | [/krakow-techno-clubs/](https://krawlthroughkrakow.com/staging/krakow-techno-clubs/) | blog post | Restored and staging-verified |
+| BR06 | [/krakow-weather-guide/](https://krawlthroughkrakow.com/staging/krakow-weather-guide/) | blog post | Restored and staging-verified |
+| BR06 | [/krakow-wine-bars/](https://krawlthroughkrakow.com/staging/krakow-wine-bars/) | blog post | Restored and staging-verified |
+| BR06 | [/krakow-winter-activities/](https://krawlthroughkrakow.com/staging/krakow-winter-activities/) | blog post | Restored and staging-verified |
+| BR06 | [/krawl-through-krakow-winter-newsletter/](https://krawlthroughkrakow.com/staging/krawl-through-krakow-winter-newsletter/) | blog post | Restored and staging-verified |
+| BR06 | [/life-professional-drunk/](https://krawlthroughkrakow.com/staging/life-professional-drunk/) | blog post | Restored and staging-verified |
+| BR07 | [/new-years-eve-in-krakow/](https://krawlthroughkrakow.com/staging/new-years-eve-in-krakow/) | blog post | Restored and staging-verified |
+| BR07 | [/party-krakow/](https://krawlthroughkrakow.com/staging/party-krakow/) | blog post | Restored and staging-verified |
+| BR07 | [/six-reasons-you-need-to-party-with-the-krawl-through-krakow/](https://krawlthroughkrakow.com/staging/six-reasons-you-need-to-party-with-the-krawl-through-krakow/) | blog post | Restored and staging-verified |
+| BR07 | [/spa-hotels-krakow/](https://krawlthroughkrakow.com/staging/spa-hotels-krakow/) | blog post | Restored and staging-verified |
+| BR07 | [/spooktacular-krakow-unveil-the-mysteries-of-halloween/](https://krawlthroughkrakow.com/staging/spooktacular-krakow-unveil-the-mysteries-of-halloween/) | blog post | Restored and staging-verified |
+| BR07 | [/sports-bar-krakow/](https://krawlthroughkrakow.com/staging/sports-bar-krakow/) | blog post | Restored and staging-verified |
+| BR07 | [/stag-do-costume/](https://krawlthroughkrakow.com/staging/stag-do-costume/) | blog post | Restored and staging-verified |
+| BR07 | [/stag-pranks/](https://krawlthroughkrakow.com/staging/stag-pranks/) | blog post | Restored and staging-verified |
+| BR07 | [/stages-of-drunkenness/](https://krawlthroughkrakow.com/staging/stages-of-drunkenness/) | blog post | Restored and staging-verified |
+| BR07 | [/survive-pub-crawl/](https://krawlthroughkrakow.com/staging/survive-pub-crawl/) | blog post | Restored and staging-verified |
+| BR08 | [/the-ultimate-guide-to-dating-in-nightlife-krakow/](https://krawlthroughkrakow.com/staging/the-ultimate-guide-to-dating-in-nightlife-krakow/) | blog post | Restored and staging-verified |
+| BR08 | [/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/](https://krawlthroughkrakow.com/staging/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/) | blog post | Restored and staging-verified |
+| BR08 | [/travel-krakow-your-comprehensive-city-guide/](https://krawlthroughkrakow.com/staging/travel-krakow-your-comprehensive-city-guide/) | blog post | Restored and staging-verified |
+| BR08 | [/weekend-in-krakow/](https://krawlthroughkrakow.com/staging/weekend-in-krakow/) | blog post | Restored and staging-verified |
+| BR08 | [/welcome-to-alcohol/](https://krawlthroughkrakow.com/staging/welcome-to-alcohol/) | blog post | Restored and staging-verified |
+| BR08 | [/wheres-the-cheap-places-to-drink-in-krakow/](https://krawlthroughkrakow.com/staging/wheres-the-cheap-places-to-drink-in-krakow/) | blog post | Restored and staging-verified |
 | BR01 | [/category/drinking-games/](https://krawlthroughkrakow.com/staging/category/drinking-games/) | category archive | Restored and staging-verified |
 | BR01 | [/category/hen-do/](https://krawlthroughkrakow.com/staging/category/hen-do/) | category archive | Restored and staging-verified |
 | BR01 | [/category/krakow-guides/](https://krawlthroughkrakow.com/staging/category/krakow-guides/) | category archive | Restored and staging-verified |
@@ -114,5 +114,3 @@ Baseline28November2026:56 independent articles,39 archive routes, the Blog page 
 | BR01 | [/tag/to-do-list/](https://krawlthroughkrakow.com/staging/tag/to-do-list/) | tag archive | Restored and staging-verified |
 | BR01 | [/tag/why-choose-us/](https://krawlthroughkrakow.com/staging/tag/why-choose-us/) | tag archive | Restored and staging-verified |
 | BR02 | [/krakow-pub-crawl/](https://krawlthroughkrakow.com/staging/krakow-pub-crawl/) | additional public blog post | Approved homepage alias verified |
-
-All technical metadata, semantic structure, improved destinations, media, accessibility/runtime, protected forms/consent and closed decisions retain their scopes. The resolved maintenance timestamp exception is fully documented; no database value is reset to make a hash match.

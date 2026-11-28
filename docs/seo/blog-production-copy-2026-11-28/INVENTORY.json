@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "objective": "Restore current production-visible blog wording while retaining improved technical implementation; staging only",
   "capturedOn": "2026-11-28",
-  "complete": false,
+  "complete": true,
   "routeCount": 97,
   "articleRecords": 57,
   "independentManagedArticles": 56,
   "archiveRoutes": 39,
   "blogLandingPages": 1,
-  "verifiedStagingPages": 41,
+  "verifiedStagingPages": 97,
   "batches": [
     {
       "id": "BR01",
@@ -84,7 +84,9 @@
         "post-escape-rooms-for-a-stag-do-in-krakow",
         "post-go-karting-krakow"
       ],
-      "status": "baseline_captured"
+      "status": "complete",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "id": "BR04",
@@ -101,7 +103,9 @@
         "post-krakow-budget-activities",
         "post-krakow-food-truck-parks"
       ],
-      "status": "baseline_captured"
+      "status": "complete",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "id": "BR05",
@@ -118,7 +122,9 @@
         "post-krakow-safety-guide",
         "post-krakow-shooting-range"
       ],
-      "status": "baseline_captured"
+      "status": "complete",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "id": "BR06",
@@ -135,7 +141,9 @@
         "post-krawl-through-krakow-winter-newsletter",
         "post-life-professional-drunk"
       ],
-      "status": "baseline_captured"
+      "status": "complete",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "id": "BR07",
@@ -152,7 +160,9 @@
         "post-stages-of-drunkenness",
         "post-survive-pub-crawl"
       ],
-      "status": "baseline_captured"
+      "status": "complete",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "id": "BR08",
@@ -165,7 +175,9 @@
         "post-welcome-to-alcohol",
         "post-wheres-the-cheap-places-to-drink-in-krakow"
       ],
-      "status": "baseline_captured"
+      "status": "complete",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     }
   ],
   "pages": [
@@ -176,12 +188,14 @@
       "postId": 2968,
       "title": "Ultimate 2020 Krakow Nightlife Guide",
       "batch": "BR03",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/2020-krakow-nightlife-guide/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/2020-krakow-nightlife-guide/",
       "productionSHA256": "e42ac86a2ec0e75ce61fc81ac3d88574b3bf89df469cd84573c42ec046ed69a0",
       "stagingBeforeSHA256": "d56fe167e76ebd8e549562c3506961b7e29371fb48a633d73a4e2abee90c331d",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-all-you-need-to-know-about-visiting-auschwitz",
@@ -190,12 +204,14 @@
       "postId": 2681,
       "title": "Everything you need to know about visiting Auschwitz",
       "batch": "BR03",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/all-you-need-to-know-about-visiting-auschwitz/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/all-you-need-to-know-about-visiting-auschwitz/",
       "productionSHA256": "d5506602949e4d402a2cfee3cb88a1b6ab15508ad9b089e91f3cfc9c35f77ebb",
       "stagingBeforeSHA256": "3e1176be1f1b5393bfbe203e863aa207319019d136032fd7e5d21c3103541437",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-bachelor-party-organisers-krakow",
@@ -204,12 +220,14 @@
       "postId": 6265,
       "title": "Bachelor Party Organisers Krakow: Unforgettable Adventures",
       "batch": "BR03",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/bachelor-party-organisers-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/bachelor-party-organisers-krakow/",
       "productionSHA256": "1730c5a92573f3aef51ceb6cb115628464f6a1fd1e5e3178af201bc599b4ac95",
       "stagingBeforeSHA256": "d288b187c30d6fc7380dc5c4bd7b9aebfbfc5aec0dc46e571f598e636f2691a4",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-best-drinking-games",
@@ -218,12 +236,14 @@
       "postId": 3033,
       "title": "The Best Drinking Games Selection From The Experts",
       "batch": "BR03",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/best-drinking-games/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/best-drinking-games/",
       "productionSHA256": "f38c66af2946b0184de4ba25c7cb87a5da6f5a28cee141cbeffb7b48bd949160",
       "stagingBeforeSHA256": "52250057b6059405a61c876f404546060848b2963a92be89dd281232e18260aa",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-best-hotels-in-krakow-2019-2020",
@@ -232,12 +252,14 @@
       "postId": 2707,
       "title": "Best Hotels in Krakow in 2019",
       "batch": "BR03",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/best-hotels-in-krakow-2019-2020/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/best-hotels-in-krakow-2019-2020/",
       "productionSHA256": "0ff3f1aab0424db9119f36df96ed0d78ee44db3234b331a6c2535cc7ea295ca8",
       "stagingBeforeSHA256": "2a273e155ad17ed06eaac7d32b54ddb4bdf1f6212493390a2d78b394e476ef99",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-best-places-to-eat",
@@ -246,12 +268,14 @@
       "postId": 3097,
       "title": "The Best 2024 Places To Eat In Krakow",
       "batch": "BR03",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/best-places-to-eat/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/best-places-to-eat/",
       "productionSHA256": "2af67c6f78d70c6015fbcb1f73063911db69b2cb17a7ade81c7c9062c175ee18",
       "stagingBeforeSHA256": "edd8c3302c2e8b9727b7b9bd675f2fca62164053ee8eebf6ce4ed1283c4905dc",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-best-pub-crawls-in-europe",
@@ -260,12 +284,14 @@
       "postId": 2529,
       "title": "Best Pub Crawls in Europe",
       "batch": "BR03",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/best-pub-crawls-in-europe/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/best-pub-crawls-in-europe/",
       "productionSHA256": "9d4bad32edbd2a609bf3052ee36fee7793b027d0b051d5f9cae1295f415fbbc1",
       "stagingBeforeSHA256": "209fb0d3337af3ec640b17e21a54cd62be191883d9098c335728e650048de0ed",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-budapest-or-krakow-nightlife",
@@ -274,12 +300,14 @@
       "postId": 6599,
       "title": "Budapest or Krakow Nightlife: A Tourist’s Ultimate Guide",
       "batch": "BR03",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/budapest-or-krakow-nightlife/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/budapest-or-krakow-nightlife/",
       "productionSHA256": "7d4f360ffe52670f4b68040cea63799a1e971608c9bcf3b5d722c3fd3169e13b",
       "stagingBeforeSHA256": "d2859ea488801a211df1efb4fecaa5bb81928284d33666c6203709478ec08616",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-escape-rooms-for-a-stag-do-in-krakow",
@@ -288,12 +316,14 @@
       "postId": 6132,
       "title": "Escape Rooms for a Stag Do in Krakow: Discover The Ultimate Guide",
       "batch": "BR03",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/escape-rooms-for-a-stag-do-in-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/escape-rooms-for-a-stag-do-in-krakow/",
       "productionSHA256": "66d3566611b071dc9c507f6d77040cd49a7336d8b53f7c30a6edc732a14a587f",
       "stagingBeforeSHA256": "254c99551c88300d2559a8646bb77b5f3763ed38243ead22bba53cf5a06ad78c",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-go-karting-krakow",
@@ -302,12 +332,14 @@
       "postId": 6678,
       "title": "Unleash Your Inner Racer with Go Karting Krakow!",
       "batch": "BR03",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/go-karting-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/go-karting-krakow/",
       "productionSHA256": "0524c0abe92f3b2ed00c1cebb12281b119d7c54919f1521ac4e84277d498934c",
       "stagingBeforeSHA256": "382e9154588e57da70a62bb64c4ddca6c5f6b33d75e2543b8ee8656ae66ccf66",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-hen-do-ideas-abroad",
@@ -316,12 +348,14 @@
       "postId": 6392,
       "title": "Krakow: Ultimate Hen Do Ideas Abroad for a Party",
       "batch": "BR04",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/hen-do-ideas-abroad/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/hen-do-ideas-abroad/",
       "productionSHA256": "b6043a100f2aea1858857d9384a84866625ea45a33c4a2532480bc7fe94bf692",
       "stagingBeforeSHA256": "c22c13f963f6022d28482cc7b578b2c9575a639b6366915d8488dc2d749cb02a",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-hostel-etiquette-tips",
@@ -330,12 +364,14 @@
       "postId": 6186,
       "title": "7 Essential Hostel Etiquette Tips for a Memorable Stay",
       "batch": "BR04",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/hostel-etiquette-tips/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/hostel-etiquette-tips/",
       "productionSHA256": "a47b8900ff45efb1ea0fe9f40152b83f9c9b89eda0e7fdabe4dc9e607f31c4da",
       "stagingBeforeSHA256": "72bcae9838eb4f60a3064dfc60ffd70ee34f5b27e88216cdc69c01b9114e9832",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-hostel-hangover-cure",
@@ -344,12 +380,14 @@
       "postId": 6607,
       "title": "Hostel Hangover Cure: Surviving the Morning After in Krakow",
       "batch": "BR04",
-      "status": "production_baseline_captured",
+      "status": "staging_verified_unchanged",
       "productionURL": "https://krawlthroughkrakow.com/hostel-hangover-cure/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/hostel-hangover-cure/",
       "productionSHA256": "c126b95cb7a57fdf502f5c677362fa6864e69ef5a6fd0ac4e21c52505481e7ee",
       "stagingBeforeSHA256": "7e2ec1c15a27ea126d8813ae3093429669addd491c081004032b6e8d9bd1cacc",
-      "notes": ""
+      "notes": "Production wording already matches; body unchanged, existing specialist/ALT/duplicate-anchor hold retained.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-irish-bars-krakow",
@@ -358,12 +396,14 @@
       "postId": 6181,
       "title": "Irish Bars Krakow: Krawl Through Krakow’s Exciting Nightlife",
       "batch": "BR04",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/irish-bars-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/irish-bars-krakow/",
       "productionSHA256": "163e033b1c13e6bc3dd99f4fa2e6847bbe773fe0013e1e3e4c892e129f0bf794",
       "stagingBeforeSHA256": "1c3abbca0a4753d8d0e34e77801884164da3f4c1fe70228f35bd0f500c9d7d4c",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-is-krakow-safe-for-stag",
@@ -372,12 +412,14 @@
       "postId": 6198,
       "title": "Is Krakow Safe for Stag? Nightlife, Safety Tips & More",
       "batch": "BR04",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/is-krakow-safe-for-stag/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/is-krakow-safe-for-stag/",
       "productionSHA256": "dd6a8049c938e64e763db566a1196ae83d3ba29fbeb14f18fde0a6bde1337b8d",
       "stagingBeforeSHA256": "15f19ec72438c27671cc3e5a67e3bc5e54e7f7244286b2d4976db43d0627bb7c",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-jazz-bars-in-krakow",
@@ -386,12 +428,14 @@
       "postId": 6169,
       "title": "Jazz Bars in Krakow: Experience Vibrant Nightlife & Charm",
       "batch": "BR04",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/jazz-bars-in-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/jazz-bars-in-krakow/",
       "productionSHA256": "962544ba5205418a3a1f198db50784ef74065057e0000cd6a06bbadd5786e335",
       "stagingBeforeSHA256": "695799165753a6b6914ffd8f388d8b87e6cfb9e716571982175c523d37063805",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-karaoke-bars-in-krakow",
@@ -400,12 +444,14 @@
       "postId": 6159,
       "title": "Discover the Best Karaoke Bars in Krakow for a Fun Night Out",
       "batch": "BR04",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/karaoke-bars-in-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/karaoke-bars-in-krakow/",
       "productionSHA256": "05c69b7872abf824af6370b1f191ddbef28c84cad7cf0cc3d40ff5072d018a20",
       "stagingBeforeSHA256": "4d8722c3fff1feb1464d77e37a0a6816aea413f9c9db271b02824739fa6a01d9",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-bars-jewish-quarter",
@@ -414,12 +460,14 @@
       "postId": 6394,
       "title": "Discover Krakow Bars: Jewish Quarter Nightlife and Culture",
       "batch": "BR04",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-bars-jewish-quarter/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-bars-jewish-quarter/",
       "productionSHA256": "2ad85154588ce385b146cf935204f93efb7ab11c4626d89afc4c4bbb14c0b2a0",
       "stagingBeforeSHA256": "ea7fe1014a48d2fecf9bffd6a03240c868f511d86adf32ccc16494d1571d7506",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-budget-activities",
@@ -428,12 +476,14 @@
       "postId": 6333,
       "title": "Krakow Budget Activities: Fun and Affordable Explorations",
       "batch": "BR04",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-budget-activities/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-budget-activities/",
       "productionSHA256": "c4668ff4bfd868b189e9111cf451de1509488bb83a8174efc231d4650d589822",
       "stagingBeforeSHA256": "5c2b56983c1bcf2b1be3fd5d029e372b83b067761a786159c89360cc0c9d0df8",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-food-truck-parks",
@@ -442,12 +492,14 @@
       "postId": 6192,
       "title": "Discover Krakow Food Truck Parks for a Tasty Adventure",
       "batch": "BR04",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-food-truck-parks/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-food-truck-parks/",
       "productionSHA256": "c172aee6e44dfd02131e7f0472a7272ab94234ede8f6baa416503837cc7656fe",
       "stagingBeforeSHA256": "675e94d7fa6a31336a69a6e2e9990b77aa2577770eb1a10bbf704d992062a78b",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-free-activities-2",
@@ -456,12 +508,14 @@
       "postId": 6120,
       "title": "Krakow Free Activities: Budget-Friendly Exploration and Fun",
       "batch": "BR05",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-free-activities-2/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-free-activities-2/",
       "productionSHA256": "d050386ddaf47af082e4c3e1e15dce85d9b37cea7b8e4181980840e0e191ff85",
       "stagingBeforeSHA256": "9992a77f628b807b98d5a6d74b599970ea2d924e7f5cf2e3d367c22123d4f002",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-go-karting",
@@ -470,12 +524,14 @@
       "postId": 6152,
       "title": "Krakow Go Karting: Ultimate Guide for a Thrilling Night",
       "batch": "BR05",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-go-karting/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-go-karting/",
       "productionSHA256": "13ac83b804223410375326bf89cd13a2ec5ecc52ff53eafe8b7a6803f7fa5b06",
       "stagingBeforeSHA256": "e95ac4784ff49eeb8ae5450b47bcc246c57f6359562d0e077e661b2b5057c479",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-hen-party-reviews",
@@ -484,12 +540,14 @@
       "postId": 6262,
       "title": "Krakow Hen Party Reviews: Ultimate Nightlife and Activities",
       "batch": "BR05",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-hen-party-reviews/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-hen-party-reviews/",
       "productionSHA256": "970d1d09833b419e617ef1fbf84dd2c89f119086960dc3beb867c00e0470a670",
       "stagingBeforeSHA256": "abc4af8b482f7a761199b8b2e5a3a51b8eaae7f49de8e49f848f408917f4a792",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-live-music",
@@ -498,12 +556,14 @@
       "postId": 6196,
       "title": "Krakow Live Music: Explore Top Venues & Unforgettable Nights",
       "batch": "BR05",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-live-music/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-live-music/",
       "productionSHA256": "b2255e20fc3dc1f146808c1aece8c915f44230e35606feeda1a6ab6b63e53987",
       "stagingBeforeSHA256": "7cc9d60f46121b18d4eac0001e852949debf468ebe8b33ae2a4a6ae556f1f3ec",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-milkbars",
@@ -512,12 +572,14 @@
       "postId": 6172,
       "title": "Discover Krakow Milkbars: A Revival of Authentic Polish Cuisine",
       "batch": "BR05",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-milkbars/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-milkbars/",
       "productionSHA256": "ac344615033850b7d3e064ace02a65efa9522b23981afed2aeefaf95d8d732e3",
       "stagingBeforeSHA256": "9313783efbe39c4fca23090d29daa3822d666771c9a2516881aa8ab5366f2f77",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-money-saving-tips",
@@ -526,12 +588,14 @@
       "postId": 6155,
       "title": "Krakow Money Saving Tips: Affordable Travel Guide",
       "batch": "BR05",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-money-saving-tips/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-money-saving-tips/",
       "productionSHA256": "5b7a2d0ceac5693277072b637f7804163dfde2e46000438d434bbde78a3f8b49",
       "stagingBeforeSHA256": "7efef25f82b677da5a20e27c3e5dfc7ea76a957b60674543c87814d775fbfbc2",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-new-years-eve",
@@ -540,12 +604,14 @@
       "postId": 1788,
       "title": "Why Kraków is awesome for New Years Eve",
       "batch": "BR05",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-new-years-eve/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-new-years-eve/",
       "productionSHA256": "0ea028ca490db2fa70fb5a9b9cd04361de7c50dc02c797191039b8c9327ddaad",
       "stagingBeforeSHA256": "c558afca108a9c5a244d72a429b649bc1d4f3f84cbaa78d1f202b3cca5ffed46",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-nightclubs",
@@ -554,12 +620,14 @@
       "postId": 6126,
       "title": "Discover Krakow Nightclubs: Ultimate Guide for Party-Goers",
       "batch": "BR05",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-nightclubs/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-nightclubs/",
       "productionSHA256": "c3b5b8a23969ee6519ae8b68c161f43c54a88535856037139230c1e71f9f7820",
       "stagingBeforeSHA256": "6bb0bec3a0c3c1dc9c791083a5f3b55304213ebcbb5fc3c52a95b836e0bc43d2",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-safety-guide",
@@ -568,12 +636,14 @@
       "postId": 6178,
       "title": "Kraków Safety Guide: Tips for a Fun and Secure Experience",
       "batch": "BR05",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-safety-guide/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-safety-guide/",
       "productionSHA256": "395533bd40d5da8c54815537836b458c2d396ce9849155323d7a3df11ab82b83",
       "stagingBeforeSHA256": "c46e68495e47ecf2b533ced075116f9514864b61fee786c41db9fdb6b4d4d752",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-shooting-range",
@@ -582,12 +652,14 @@
       "postId": 6163,
       "title": "Krakow Shooting Range: Ultimate Tourist Guide",
       "batch": "BR05",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-shooting-range/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-shooting-range/",
       "productionSHA256": "2b37819df5d8b80731f55d1422f4656ab284c3343bea23e52d9c913da553eae1",
       "stagingBeforeSHA256": "7118572143bd6b670331bccb2e00f2c643e76dcded619ef1265f9b707d7556c6",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-shot-bar",
@@ -596,12 +668,14 @@
       "postId": 6166,
       "title": "Discover Krakow Shot Bar Gems: Ultimate Nightlife Guide",
       "batch": "BR06",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-shot-bar/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-shot-bar/",
       "productionSHA256": "3512e5aa122ff4ad61ba2c210769f1f3d44347eb8e61bb075eeb30ef43383c37",
       "stagingBeforeSHA256": "57d000c4626db9167806ea8fb94559f7a7147bb262149f0182f1cd5c3e2e249b",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-stag-activities",
@@ -610,12 +684,14 @@
       "postId": 6259,
       "title": "Ultimate Guide to Krakow Stag Activities: Nightlife and More",
       "batch": "BR06",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-stag-activities/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-stag-activities/",
       "productionSHA256": "312d81c3eb35d8390a40107c58bf4583dd282b233661837dcda2e6a6b7939479",
       "stagingBeforeSHA256": "2ee082872db3fd0836d020490e021db4507f72f982b792bb6ad1d952458cf640",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-team-building-activities",
@@ -624,12 +700,14 @@
       "postId": 6396,
       "title": "8 Exciting Krakow Team Building Activities for Tourists",
       "batch": "BR06",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-team-building-activities/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-team-building-activities/",
       "productionSHA256": "fdc6a5328c3a5f36484a71b0885695ef47a4664fdb818f2a1627bd743388ec1a",
       "stagingBeforeSHA256": "7c290503724a1a0298050efea027b3783a62d8c08178af57aed8650594474cc9",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-techno-clubs-2",
@@ -638,12 +716,14 @@
       "postId": 6253,
       "title": "Experience Krakow Techno Clubs: A Partygoer’s Guide",
       "batch": "BR06",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-techno-clubs-2/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-techno-clubs-2/",
       "productionSHA256": "773ee04eab074ac93fe4c6ab0d05e6c6d98024f68c15126eb7e4e72e3b408e5f",
       "stagingBeforeSHA256": "2ce907e1ddd13a3cca69e328d0038e7119a378612a4a01cd22dd81777a4f436a",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-techno-clubs",
@@ -652,12 +732,14 @@
       "postId": 6123,
       "title": "Experience Krakow Techno Clubs: Ultimate Party Guide",
       "batch": "BR06",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-techno-clubs/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-techno-clubs/",
       "productionSHA256": "b84e11f95164962a58e7b07d91f2de29bf365257ddcdf8dafde156384c5849d8",
       "stagingBeforeSHA256": "567466755c3f550b1d5979c4c5c8bfa551dacef6f77f49de94685ef046e57f6d",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-weather-guide",
@@ -666,12 +748,14 @@
       "postId": 2587,
       "title": "The Ultimate Krakow Weather Guide!",
       "batch": "BR06",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-weather-guide/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-weather-guide/",
       "productionSHA256": "d92ebcbfcc3a529470bec299b49bec2131aae5b00a9e5cfca5b1356fba4a5649",
       "stagingBeforeSHA256": "073dcc8ea6021fc1f590815842c3238e13c58f36d568f214628db2b9f5edc7d9",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-wine-bars",
@@ -680,12 +764,14 @@
       "postId": 6110,
       "title": "Discover the Best Krakow Wine Bars for a Memorable Night Out",
       "batch": "BR06",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-wine-bars/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-wine-bars/",
       "productionSHA256": "cb130f7dcaefe41723de7fc409dfb932427fe32afc2c4dd1e3b7513d280a85ec",
       "stagingBeforeSHA256": "d16f47e7a0fb96dcd4b90a57d379763443f955a86f30438dfa442ec850026acc",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krakow-winter-activities",
@@ -694,12 +780,14 @@
       "postId": 6200,
       "title": "Discover Krakow Winter Activities: Nightlife, Food & Fun",
       "batch": "BR06",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krakow-winter-activities/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krakow-winter-activities/",
       "productionSHA256": "e9f0d6bfd93db66d75267c7fa98e6655dd64298ba189b48792a9cf91602d7031",
       "stagingBeforeSHA256": "c9df5d73369dc07074bfb3082d072e2efb2d545e143eae40b1e388aed4425bef",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-krawl-through-krakow-winter-newsletter",
@@ -708,12 +796,14 @@
       "postId": 1515,
       "title": "Krawl Through Kraków Winter Newsletter",
       "batch": "BR06",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/krawl-through-krakow-winter-newsletter/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/krawl-through-krakow-winter-newsletter/",
       "productionSHA256": "0a938b7cef10224f6723e7ad5da8eaa514a54c32c31a01e4843260989b1d7f0c",
       "stagingBeforeSHA256": "3b745920a2df1d6ed64c67ac64d45645ac5a60964b2236cc431dd7e3509cf0a5",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-life-professional-drunk",
@@ -722,12 +812,14 @@
       "postId": 1305,
       "title": "Life As A Professional Drunk",
       "batch": "BR06",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/life-professional-drunk/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/life-professional-drunk/",
       "productionSHA256": "a1d1de80a942f80b9e33d31ba40dd056707b6608286a3655182a5eba42c99ecb",
       "stagingBeforeSHA256": "dfb0643aa1da891a2e539c95afe5c83650e2e07819daf8fee85e0c92531822a9",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-new-years-eve-in-krakow",
@@ -736,12 +828,14 @@
       "postId": 7506,
       "title": "Celebrate the Magic: Krakow’s Unforgettable Christmas, New Year’s Eve, and Vibrant Nightlife",
       "batch": "BR07",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/new-years-eve-in-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/new-years-eve-in-krakow/",
       "productionSHA256": "5465a7f719de9da44f2cdfe4a4e893b9a0f60eb90aca118762491c6cb956da84",
       "stagingBeforeSHA256": "9290f922a29d6f7a4bf95e9470da6e0d0ade701d4f161d5083bb83c61d0c7428",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-party-krakow",
@@ -750,12 +844,14 @@
       "postId": 2979,
       "title": "How to party in Krakow",
       "batch": "BR07",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/party-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/party-krakow/",
       "productionSHA256": "be29d0d4ba3f41c3e381556979500128347c190d3d1c78a69d574868e11ddeda",
       "stagingBeforeSHA256": "7d297cb8c6947fca91afb0d3ab2ef02f1c67db56ee47eb77afc8fe9cb3c35fc6",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-six-reasons-you-need-to-party-with-the-krawl-through-krakow",
@@ -764,12 +860,14 @@
       "postId": 1941,
       "title": "Six reasons you need to party with the Krawl Through Krakow!",
       "batch": "BR07",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/six-reasons-you-need-to-party-with-the-krawl-through-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/six-reasons-you-need-to-party-with-the-krawl-through-krakow/",
       "productionSHA256": "3f95b9a5d7457443e3cd2ca3adba5d232f04f6007a53b8ab7364227be00a133d",
       "stagingBeforeSHA256": "c84ab189270ea327ddf7b8cfb63d277236309c20f0ae29273b34e802b9604d93",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-spa-hotels-krakow",
@@ -778,12 +876,14 @@
       "postId": 6534,
       "title": "Unwind in Style: A Tour of Spa Hotels Krakow",
       "batch": "BR07",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/spa-hotels-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/spa-hotels-krakow/",
       "productionSHA256": "aa313bac9004a23bc5c28d072c91f623ee896e88cdf8ee33041988d4984a8cc9",
       "stagingBeforeSHA256": "ebc60891cd159eeeaae9bcde1cfcf9f145b4d46169b18cb5726b6cffb3df3e96",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-spooktacular-krakow-unveil-the-mysteries-of-halloween",
@@ -792,12 +892,14 @@
       "postId": 7472,
       "title": "Spooktacular Krakow: Unveil the Mysteries of Halloween",
       "batch": "BR07",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/spooktacular-krakow-unveil-the-mysteries-of-halloween/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/spooktacular-krakow-unveil-the-mysteries-of-halloween/",
       "productionSHA256": "8241246714e7c67bbe8a33ad3339e5398f9829d45bcf8bf7e312e9e97959ef50",
       "stagingBeforeSHA256": "16e045f8f1837e7e3407a1f27926b43bd89fbf01e9587360271c884050fd552b",
-      "notes": ""
+      "notes": "Original prose restored with agreed review-platform links and corrected All Saints Day chronology retained.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-sports-bar-krakow",
@@ -806,12 +908,14 @@
       "postId": 6331,
       "title": "Exploring the Best Sports Bar Krakow: A Guide for Tourists",
       "batch": "BR07",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/sports-bar-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/sports-bar-krakow/",
       "productionSHA256": "b57f5647b08188d63a698a7be05919d8cd96214eee0417ab6eeaf6158a120031",
       "stagingBeforeSHA256": "672cc53da5b85171d760c33206be3b8ff50909bf0594f0a5c7f5650b17851a17",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-stag-do-costume",
@@ -820,12 +924,14 @@
       "postId": 6376,
       "title": "Krakow Stag Do: Unleashing Fun with Creative Stag Do Costume Ideas",
       "batch": "BR07",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/stag-do-costume/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/stag-do-costume/",
       "productionSHA256": "cd18f0bb29178a1a54127959f4a87b6177b7afe10b8cb84adc7b5a343ffa621a",
       "stagingBeforeSHA256": "fcd08248f5762a7aff1aae69bc992f62f7607c1ad10cfa32892b94dc8333650f",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-stag-pranks",
@@ -834,12 +940,14 @@
       "postId": 6387,
       "title": "Epic Stag Pranks: Unforgettable Night in Krakow",
       "batch": "BR07",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/stag-pranks/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/stag-pranks/",
       "productionSHA256": "6c4d575c6086722e7385f63c1a2c4bc5247485be9ceabd007807cf867e500a9d",
       "stagingBeforeSHA256": "8a2f30ab4f6408b195de9d18f252cfef2166c1b2357c1f9ea2c444d17d586ab6",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-stages-of-drunkenness",
@@ -848,12 +956,14 @@
       "postId": 1276,
       "title": "Eleven Stages of Drunkenness",
       "batch": "BR07",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/stages-of-drunkenness/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/stages-of-drunkenness/",
       "productionSHA256": "2974858bf0df9914bcd8177bf9b82b17c31c4fed329e62eee6d8bbedc4900704",
       "stagingBeforeSHA256": "c4959c4fba2dcca1352c08a337b2ccb583528178da777b4ebc76f0633e4e3145",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-survive-pub-crawl",
@@ -862,12 +972,14 @@
       "postId": 1115,
       "title": "How to Survive a Pub Crawl",
       "batch": "BR07",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/survive-pub-crawl/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/survive-pub-crawl/",
       "productionSHA256": "6a4a7652563b180a769a2cfe03474d8c17b4eef547017f61c7af80b3d2074f5f",
       "stagingBeforeSHA256": "d869451b6a01dee27418a96e25425c6840e0e48a7cc7d632ac6f1b8b430e41e3",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-the-ultimate-guide-to-dating-in-nightlife-krakow",
@@ -876,12 +988,14 @@
       "postId": 7492,
       "title": "The Ultimate Guide to Dating in nightlife & krakow ",
       "batch": "BR08",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/the-ultimate-guide-to-dating-in-nightlife-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/the-ultimate-guide-to-dating-in-nightlife-krakow/",
       "productionSHA256": "46497b9f4b08043ee71f707b8d6e0773107227becc1180b71b62fd4a1ef77375",
       "stagingBeforeSHA256": "377339f3f59bcd9e9699a4511f6c04659e18ebe9cce6bd9d7b03f7bf1bcb002d",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow",
@@ -890,12 +1004,14 @@
       "postId": 2095,
       "title": "The Ultimate Guide to the Best Bars and Clubs in Krakow in 2019",
       "batch": "BR08",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/",
       "productionSHA256": "dbefc6f54c24a90b9094ca3afb096c1baf052cdadbb2a864f1dfcda5b46363b9",
       "stagingBeforeSHA256": "a06e8872feec5ec575c754d0b49f57829b015950997e1c0e4c7a7c8b374bcc38",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-travel-krakow-your-comprehensive-city-guide",
@@ -904,12 +1020,14 @@
       "postId": 2642,
       "title": "Travel Krakow – your comprehensive city guide!",
       "batch": "BR08",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/travel-krakow-your-comprehensive-city-guide/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/travel-krakow-your-comprehensive-city-guide/",
       "productionSHA256": "00d88cd6404d908a92c783d655b1a37d73d50e25013cba811eea72c548d678f8",
       "stagingBeforeSHA256": "ca7cdcb5f31e01219d942814eee4354c3ed4c24170698607663455f5e310408d",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-weekend-in-krakow",
@@ -918,12 +1036,14 @@
       "postId": 3122,
       "title": "Weekend In Krakow: Partying And Other 15 Top Things To Do",
       "batch": "BR08",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/weekend-in-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/weekend-in-krakow/",
       "productionSHA256": "bcbd9a3e73799ef8472b8854bacf3ca03f71cf9747a92f9d912296b4de14eb63",
       "stagingBeforeSHA256": "c888cfc43978ca50e91b4f3b28cc917044a5ff451ee9b94d38b83cb659fbd49b",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-welcome-to-alcohol",
@@ -932,12 +1052,14 @@
       "postId": 1271,
       "title": "The Big Prize Competition",
       "batch": "BR08",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/welcome-to-alcohol/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/welcome-to-alcohol/",
       "productionSHA256": "0ca01a037b4350dd1f0e9456a7c266078ef3b6c43a3daa764dd314a150fbdb0f",
       "stagingBeforeSHA256": "98685fe2d476ca9706075e9283d63a3dee431b9192058474ebb9e7b16cd1a516",
-      "notes": ""
+      "notes": "Original introduction/postscript restored; confirmed monthly/following-month competition rules, privacy and form retained.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "post-wheres-the-cheap-places-to-drink-in-krakow",
@@ -946,12 +1068,14 @@
       "postId": 6189,
       "title": "Where’s the Cheap Places to Drink in Krakow: Insider Tips",
       "batch": "BR08",
-      "status": "production_baseline_captured",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/wheres-the-cheap-places-to-drink-in-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/wheres-the-cheap-places-to-drink-in-krakow/",
       "productionSHA256": "4608855aec7653c60546731b640b1e0db4f9c539b9a5177f6c1454822d5de0ff",
       "stagingBeforeSHA256": "15d42d51ffabbcb58da5d86254e2f8500446bddf9bbcac48c1bb934737b7437a",
-      "notes": ""
+      "notes": "Production prose restored; improved technical implementation retained and staging-verified.",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-ARTICLES-ACCEPTED.md"
     },
     {
       "key": "archive-category-drinking-games",
@@ -1650,7 +1774,9 @@
       "verifiedOn": "2026-11-28"
     }
   ],
-  "installedStagingPages": 40,
-  "finalStateGate": "Resolved: only Ecwid cache-check timestamp differs; the exact original selected aggregate is reproduced by normalizing that single automatic metadata field.",
-  "updatedOn": "2026-11-28"
+  "installedStagingPages": 95,
+  "finalStateGate": "Resolved: every selected content/setting component exact with only the documented automatic Ecwid cache timestamp normalized.",
+  "updatedOn": "2026-11-28",
+  "installedArticleBodies": 55,
+  "unchangedArticleBodiesVerified": 1
 }

@@ -1,3 +1,7 @@
+## Verified28November all-blog article delivery
+
+Delivery93 refreshes only55 changed staging article URLs with one native call and55 edge prefixes. All56 origin reads and336 normal reads/168 warmed HITs pass, alongside842 isolated hosted checks. Final installed/protected/backup/component-state readback passes; every helper is removed. The unchanged medical route is verified without upload/purge. No production/global/asset purge or account/rule change occurs. See [article acceptance](../seo/blog-production-copy-2026-11-28/STAGING-ARTICLES-ACCEPTED.md).
+
 ## Verified28November blog listing delivery
 
 Delivery92 accepts the40 listing routes after one scoped native40-URL refresh and23 staging edge prefixes. Normal listing360/360 checks and120 warmed HITs pass. The final state gate is resolved by exact read-only normalization of one automatic Ecwid cache-check timestamp; all other selected114-option/281-post state and2361 protected file hashes remain exact. No repeat purge/deployment or production/global/asset/rule/account change occurs. See [acceptance](../seo/blog-production-copy-2026-11-28/STAGING-LISTINGS-ACCEPTED.md).

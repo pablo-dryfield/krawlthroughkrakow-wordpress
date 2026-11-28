@@ -1,10 +1,12 @@
 # Blog production-wording restoration
 
-**Current delivery:** BR01/BR02 are [accepted on staging as delivery92](STAGING-LISTINGS-ACCEPTED.md):41/97 routes accounted for, including the approved homepage alias. The state gate is resolved precisely as automatic Ecwid cache-check bookkeeping. BR03-BR08 contain56 pending managed articles; the persistent goal remains active. See [every batch and route](INVENTORY.html).
+**Completed blog goal:** all97 routes and all eight BR batches are accepted on staging. [Article release93](STAGING-ARTICLES-ACCEPTED.md) finishes the56 managed articles, following [listing release92](STAGING-LISTINGS-ACCEPTED.md). Production wording is restored with the explicitly retained technical and confirmed-rule boundaries. See the [full page-by-page HTML register](INVENTORY.html). Earlier preparation/held records below retain their dated scopes.
 
-**Current checkpoint:**40 listing routes are installed with copy/file verification passed; final acceptance is held on an unclassified selected WordPress state difference. The homepage alias is separately verified against the approved homepage. The56 article implementations remain pending. See [staging evidence](STAGING-LISTINGS-20261128.md) and [all eight batches/every route](INVENTORY.html).
+**Earlier delivery92:** BR01/BR02 are [accepted on staging as delivery92](STAGING-LISTINGS-ACCEPTED.md):41/97 routes accounted for, including the approved homepage alias. The state gate is resolved precisely as automatic Ecwid cache-check bookkeeping. BR03-BR08 contain56 pending managed articles; the persistent goal remains active. See [every batch and route](INVENTORY.html).
 
-**Active persistent goal: all97 routes must be accounted for and staging-verified.** The final owner-reviewed homepage was verified on staging first as [delivery91](../homepage-owner-review-2026-11-27/STAGING-RELEASE-20261128.md). This goal covers blog articles, the Blog landing page and all author/category/tag archives including pagination. Production/D08 remain excluded.
+**Earlier held checkpoint:**40 listing routes are installed with copy/file verification passed; final acceptance is held on an unclassified selected WordPress state difference. The homepage alias is separately verified against the approved homepage. The56 article implementations remain pending. See [staging evidence](STAGING-LISTINGS-20261128.md) and [all eight batches/every route](INVENTORY.html).
+
+**Original goal: all97 routes must be accounted for and staging-verified.** The final owner-reviewed homepage was verified on staging first as [delivery91](../homepage-owner-review-2026-11-27/STAGING-RELEASE-20261128.md). This goal covers blog articles, the Blog landing page and all author/category/tag archives including pagination. Production/D08 remain excluded.
 
 See the [complete eight-batch route register](INVENTORY.md) and [machine-readable inventory](INVENTORY.json). The BR batches are separate from the eight historical SEO batches. No blog delivery is claimed by preparation.
 
