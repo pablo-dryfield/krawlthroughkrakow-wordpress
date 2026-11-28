@@ -468,7 +468,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				<div class="et_pb_text_inner"><p>Put on that brightly coloured wristband and accept your promotion to Director of Having a Ridiculous Night. Welcome to <strong>Krawl Through Krakow's Power Hour</strong>: <strong>1 full hour of unlimited drinks</strong> to kick off the night. Meet your fellow krawlers and form an international party committee with absolutely no useful qualifications. <strong>Yes, unlimited drinks for the whole hour. Finally, a meeting worth attending!</strong></p>
-  <p>Whether you join the drinking games and challenges, chat with new friends or enjoy your drinks your way, the night is yours. Every party needs a ringleader, a commentator and someone loudly claiming they're "just here for the culture". Then we take this beautifully unqualified committee into Krakow nightlife. Optional upgrades, where available, are shown separately on the booking page. Our newly formed committee insists on reading that bit.</p></div>
+  <p>Every party needs a ringleader, a commentator and someone loudly claiming they're "just here for the culture". Then we take this beautifully unqualified committee into Krakow nightlife. Optional upgrades, where available, are shown separately on the booking page. Our newly formed committee insists on reading that bit.</p></div>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_10 et_pb_css_mix_blend_mode_passthrough et-last-child">
 				

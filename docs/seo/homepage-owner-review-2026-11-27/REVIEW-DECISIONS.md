@@ -15,7 +15,7 @@ Current review scope is **local only**: the existing branch, ordinary local comm
 | C11 | Retain bold since-2008 opening; blend production atmosphere and use pub crawl naming | [Current local draft](C11.md) |
 | C12 | Atmospheric return-guest invitation; latest correction restores price opening with 120 zł bold; omit wristband aside and homepage age/ID advice | [Current local draft](C12-PRICE.md) |
 | C13 | Restore production story; change almost a decade to well over a decade; retain current internal-link routing | [Current local draft](C13.md) |
-| C14 | Extra comic tone; retain one-hour unlimited drinks twice, drinking games/challenges, friends, drinks your way, onward nightlife and separate upgrades; no named alcohol types | [Current local draft](C14-EXTRA.md) |
+| C14 | Extra comic tone; latest edit removes the quoted Whether-you-join sentence; retain both one-hour unlimited statements, remaining humour, onward nightlife and separate upgrades; no named alcohol types | [Current local draft](C14-TRIM.md) |
 
 C07 retains the established since-2008 history without the original unsupported number-one assertion. This approval requires no application edit or rebuild. It preserves the existing heading element and all page structure. No ranking/conversion gain is claimed.
 
