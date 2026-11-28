@@ -1,0 +1,19 @@
+# Homepage comparison — owner decisions
+
+Current review scope is **local only**: the existing branch, ordinary local commits and the shareable local preview tunnel. These C IDs identify individual items in the homepage comparison report, not the roadmap's broader workstreams. An approval here does not authorise a staging upload, cache purge, push, PR or merge.
+
+| Report item | Owner decision | Current local wording |
+| --- | --- | --- |
+| C01 | Restore production headline | PRICELESS NIGHT OUT: 4-5 VENUES |
+| C02 | Restore production sentence and add included Free VIP entrance | Every night we go to different venues! Free VIP entrance included. |
+| C03 | Keep current wording | Meet the group, follow the guides and enjoy the night. |
+| C04 | Keep the optional/social purpose and specify drinking games/challenges | Get to know fellow travellers through optional drinking games and challenges. |
+| C05 | Keep current local schedule badge | EVERY NIGHT AT 9 PM |
+| C06 | Show the main-product price in production-style notation | 120 zł; the two explanatory paragraphs retain120 PLN per person. |
+| C07 | Keep current history heading; approved28November2026 | KRAKOW PUB CRAWL SINCE 2008 |
+
+C07 retains the established since-2008 history without the original unsupported number-one assertion. This approval requires no application edit or rebuild. It preserves the existing heading element and all page structure. No ranking/conversion gain is claimed.
+
+The earlier C01/C02 changes were already published to staging before the owner corrected the scope to local-only. Preserve that dated history; this register does not relabel it or authorise rollback. Subsequent C04/C06 edits are local-only. Historical staging counts remain90 verified website deliveries/94records; C07 approval adds no delivery and changes none of the40 original workstream statuses/criteria.
+
+Items C08–C27 have no new owner decision recorded in this local review register. Continue the requested detailed pros/cons assessment before selecting later wording.
