@@ -468,7 +468,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				<div class="et_pb_text_inner"><p>It all begins with a seemingly innocent brightly coloured wristband. We kickstart our night with a truly unbeatable drinks deal: ‘<strong>THE KRAWL THROUGH KRAKOW’S POWER HOUR</strong>’. It’s <strong>an hour of Unlimited Drinks</strong> in one of the best bars in town. Meet your fellow krawlers and form an international party committee with absolutely no useful qualifications. <strong>Yes, unlimited drinks for the whole hour.</strong> Finally, a meeting worth attending!</p>
-  <p>Give your Power Hour a little extra flair with the <strong>Cocktails upgrade</strong>. That means <strong>unlimited cocktails during your included hour</strong>. Check out the cocktail menu at the venue hosting our open bar and choose from the options available there. <a href="__KTK_HOME_URL__store2/pub-crawl-28/#book"><strong>Look for the upgrade when you book.</strong></a></p></div>
+  <p>Give your Power Hour a little extra flair with the <strong>Cocktails upgrade</strong>. That means <strong>unlimited cocktails during your included hour</strong>. A special Pub Crawl cocktail menu will be provided at the open bar venue. <a href="__KTK_HOME_URL__store2/pub-crawl-28/#book"><strong>Look for the upgrade when you book.</strong></a></p></div>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_10 et_pb_css_mix_blend_mode_passthrough et-last-child">
 				
