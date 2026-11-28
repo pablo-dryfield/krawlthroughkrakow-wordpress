@@ -540,15 +540,14 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>Want a night out without choosing each stop yourself? Our guides bring the group between venues, with welcome shots included on arrival. A photographer is part of the pub crawl offer; ask the team about photos from your night.</p>
-  <p>For a particular music style or an independent night out, use the <a href="__KTK_HOME_URL__krakow-nightlife/">nightlife guide</a> to explore your options. Recommended venues in our guides aren't a fixed pub-crawl itinerary.</p></div>
+				<div class="et_pb_text_inner"><p>The types of venues we tend to find ourselves in vary. They range from cool Polish shot bars and clubs, to funky Disco era underground pubs with a stripper pole on the dance floor to grind away on, or kicking karaoke clubs. We end each night in a pumping club where you can party the night away till the early hours. And all the while our professional photographer will record your night with the kind of clarity your pickled hippocampus won’t allow you to. From start to finish the adventures will be set into digital history, and uploaded to our Facebook profile. Freeze frames to testify to a well night well partied in one of the most beautiful european cities.</p></div>
 			</div><div class="et_pb_module et_pb_text et_pb_text_16 et_pb_text_align_justified et_pb_bg_layout_light">
 				
 				
 				
 				
-				<div class="et_pb_text_inner"><p>Keep your belongings with you, stay aware of the group and ask your guides if you need assistance. Join the games if you feel like it, and take the night at your own pace.</p>
-  <p><strong>Local guides. New people. A night in Krakow.</strong></p></div>
+				<div class="et_pb_text_inner"><p>Our main tenets are thus: – To make sure that EVERY one of our pubcrawlers is kept safe as they explode into the nightlife culture of Poland and Krakow and all it’s awesome little nooks and crannies. – To make sure that Every one of our pubcrawlers has an amazing time and looks back on their night out as the best part of their days spent in the city.</p>
+<p>We take Partying Seriously.<br>We are Krawl Through Krakow Pub Crawl.</p></div>
 			</div><div class="et_pb_module et_pb_cta_1 et_hover_enabled et_pb_promo et_pb_text_align_center et_pb_bg_layout_light et_pb_no_bg">
 				
 				
