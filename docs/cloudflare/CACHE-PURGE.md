@@ -1,3 +1,7 @@
+##28November blog listing cache checkpoint
+
+One native refresh covers only40 staging listing URLs; Cloudflare accepts23 specific staging author/category/tag/Blog prefixes including their pagination/device variants. All360 normal listing checks and120 warmed HITs pass; no production/global/asset purge or rule/account change occurs. File/copy proof passes, but a later unclassified selected WordPress aggregate difference holds final delivery acceptance. See [checkpoint](../seo/blog-production-copy-2026-11-28/STAGING-LISTINGS-20261128.md).
+
 ## Verified28November final homepage scope
 
 Delivery91 publishes the final owner-reviewed four-file homepage cohort. A bounded native staging-home refresh,16 exact homepage URL/device objects and only the exact staging `parity-runtime.css` prefix are purged. Normal HTTP138/138 with three repeat HTML/three CSS HITs and128 hosted checks/14actual stylesheet HITs pass. Final installed readback, selected WordPress state and2,397 other captured hosting files remain exact; all helpers are removed. Production/global/rule/account/provider changes remain excluded. See [staging verification](../seo/homepage-owner-review-2026-11-27/STAGING-RELEASE-20261128.md).
