@@ -1,6 +1,8 @@
 **Current scope: LOCAL ONLY.** Continue on the open branch with ordinary local commits and the shareable local preview tunnel. Do not upload to staging, install hosting helpers, purge caches, deploy, push, open a PR or merge for this review phase without a new owner instruction. The C01/C02 staging publication below already happened before this correction; it is retained as historical evidence. Leave staging untouched now, with no automatic rollback.
 
-Latest **local-only** edit: [C14 removes the quoted Whether-you-join sentence](C14-TRIM.md). Both unlimited statements and the remaining committee humour stay exact. No staging delivery is added.
+Latest **local-only** copy: [C14 uses the latest owner-written first paragraph with selected bold](C14-OWNER-PARAGRAPH.md). A full stop follows town; the second paragraph is unchanged. No staging delivery is added.
+
+Earlier local-only edit: [C14 removes the quoted Whether-you-join sentence](C14-TRIM.md). Both unlimited statements and the remaining committee humour stay exact. No staging delivery is added.
 
 Earlier local-only tone: [C14 gets extra humour from ridiculous job titles and an unqualified party committee](C14-EXTRA.md). All agreed offer information, the one-hour scope and unlimited emphasis remain. No staging delivery is added.
 
