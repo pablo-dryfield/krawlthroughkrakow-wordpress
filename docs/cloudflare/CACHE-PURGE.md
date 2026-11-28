@@ -1,3 +1,7 @@
+## Verified28November blog listing delivery
+
+Delivery92 accepts the40 listing routes after one scoped native40-URL refresh and23 staging edge prefixes. Normal listing360/360 checks and120 warmed HITs pass. The final state gate is resolved by exact read-only normalization of one automatic Ecwid cache-check timestamp; all other selected114-option/281-post state and2361 protected file hashes remain exact. No repeat purge/deployment or production/global/asset/rule/account change occurs. See [acceptance](../seo/blog-production-copy-2026-11-28/STAGING-LISTINGS-ACCEPTED.md).
+
 ##28November blog listing cache checkpoint
 
 One native refresh covers only40 staging listing URLs; Cloudflare accepts23 specific staging author/category/tag/Blog prefixes including their pagination/device variants. All360 normal listing checks and120 warmed HITs pass; no production/global/asset purge or rule/account change occurs. File/copy proof passes, but a later unclassified selected WordPress aggregate difference holds final delivery acceptance. See [checkpoint](../seo/blog-production-copy-2026-11-28/STAGING-LISTINGS-20261128.md).

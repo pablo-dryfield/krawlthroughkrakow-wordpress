@@ -1,3 +1,5 @@
+**Later resolution:** [Final acceptance is verified](STAGING-LISTINGS-ACCEPTED.md). Only Ecwid’s automatic cache-check timestamp changed; read-only normalization of that one value reproduces the complete original selected state. The earlier held checkpoint below remains dated history.
+
 # Blog listings: installed copy, final acceptance held
 
 **28 November2026 — in progress; no new verified website delivery is claimed.** Forty listing bodies are installed from committed candidate `786aba32c8c2a2980f2ba0d9f3a26ffd38cea784`: all39 author/category/tag archives including pagination, plus the Blog landing page. Production is untouched. The complete [97-route/eight-batch register](INVENTORY.html) separates installed copy from accepted routes and pending articles.

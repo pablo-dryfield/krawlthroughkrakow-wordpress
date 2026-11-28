@@ -8,7 +8,7 @@
   "independentManagedArticles": 56,
   "archiveRoutes": 39,
   "blogLandingPages": 1,
-  "verifiedStagingPages": 1,
+  "verifiedStagingPages": 41,
   "batches": [
     {
       "id": "BR01",
@@ -54,7 +54,9 @@
         "archive-tag-to-do-list",
         "archive-tag-why-choose-us"
       ],
-      "status": "staging_copy_verified_state_pending"
+      "status": "complete",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md"
     },
     {
       "id": "BR02",
@@ -63,7 +65,9 @@
         "blog",
         "extra-post-6403"
       ],
-      "status": "staging_copy_verified_state_pending"
+      "status": "complete",
+      "verifiedOn": "2026-11-28",
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md"
     },
     {
       "id": "BR03",
@@ -956,14 +960,15 @@
       "postId": null,
       "title": "Drinking Games | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/drinking-games/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/drinking-games/",
       "productionSHA256": "87310f150baa9a91296950b50038331762ae263b0f02cd3bfaa62e7fba4639fe",
       "stagingBeforeSHA256": "48f03c860a0dae847bc5f6dab6b0ecd99467d9c8b41ceb7f84550e7d098983cd",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-hen-do",
@@ -972,14 +977,15 @@
       "postId": null,
       "title": "Hen do | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/hen-do/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/hen-do/",
       "productionSHA256": "13ed1bdf03c6173c71b4ac80258c4f7e43ed96942a53df3d68c16af6b998ddef",
       "stagingBeforeSHA256": "165f3ebe5bc7603ee9bd8dfb7ae3aaba545257815e3f99275f20e7eecac70410",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-krakow-guides",
@@ -988,14 +994,15 @@
       "postId": null,
       "title": "Krakow Guides | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/krakow-guides/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/krakow-guides/",
       "productionSHA256": "67fb4c23464207bd56a412adcb29e0388a4b58defc0d0497b7c0ab68ebfe102f",
       "stagingBeforeSHA256": "103fa793a5c52427ea87bd5825f488e37dd5e592a8841e6cf12502fd6e8c4b48",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-krakow-nightlife",
@@ -1004,14 +1011,15 @@
       "postId": null,
       "title": "Kraków Nightlife | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/krakow-nightlife/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/krakow-nightlife/",
       "productionSHA256": "e78bb68966c5f81387db28819ad172ebb49a403c88695163f5098342b26b2a1d",
       "stagingBeforeSHA256": "9451c29e954440a12673e4e98ac5fd3f2cf219a76c092ff353fd21f6f5c57a8b",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-party-tips",
@@ -1020,14 +1028,15 @@
       "postId": null,
       "title": "Party Tips | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/party-tips/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/party-tips/",
       "productionSHA256": "34f4dca1a14d6fe95c7c507fce6f2b9d697641b954fc9518eed6449bb60cf506",
       "stagingBeforeSHA256": "dd0344df36c27c6c9397cb4647a84c8ab056b9ad02d956245fc8acdc6a31e5ba",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-stag-do",
@@ -1036,14 +1045,15 @@
       "postId": null,
       "title": "Stag do | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/stag-do/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/stag-do/",
       "productionSHA256": "1b3fd1f4ea12a9317ebb559e201569169837917a8589e3e0015cb919cd12f8cd",
       "stagingBeforeSHA256": "ac3c62329fa1794955e9855c590e66784b9613bebabed9c01ce79fd2016ab086",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-uncategorized",
@@ -1052,14 +1062,15 @@
       "postId": null,
       "title": "Uncategorized | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/uncategorized/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/uncategorized/",
       "productionSHA256": "5cffbec6510d8c82f395525b51e8912e5730fab9ecc62453930e2eab9a1b6001",
       "stagingBeforeSHA256": "50f1ae405c8df7138c35a9e3b7d1a256eea998a9144c4930906de1911135b5c4",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-dpbowman",
@@ -1068,14 +1079,15 @@
       "postId": null,
       "title": "DPBowman | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/dpbowman/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/dpbowman/",
       "productionSHA256": "f4f638a49ed7c0dfbbb27b0d1bbc0965007066d8e208e6757ea33c7b4662b7f5",
       "stagingBeforeSHA256": "2990ac7a47e1886ce4a6dd7c841b3295503df712feb4c12d022615ecd15349a3",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-dpbowman-page-2",
@@ -1084,14 +1096,15 @@
       "postId": null,
       "title": "DPBowman | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/dpbowman/page/2/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/dpbowman/page/2/",
       "productionSHA256": "8055ba5abc9ff91408f14ae7ba1380278fbde8c54d05bcf3abf84c4fb3c8e982",
       "stagingBeforeSHA256": "b2df402585f97ebb8c653cfc4eb980fb5969a53fe3ce301d56101ff0d538592b",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-dpbowman-page-3",
@@ -1100,14 +1113,15 @@
       "postId": null,
       "title": "DPBowman | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/dpbowman/page/3/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/dpbowman/page/3/",
       "productionSHA256": "230268e43636779fd999f286aa11dd1afe486c4c98e3024a4680fb18e00871b6",
       "stagingBeforeSHA256": "9f600bb6268da81d1f5cf5c1e897ccf77f1ac84f7e96a5ecfc13a112f6aaa4f7",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-dpbowman-page-4",
@@ -1116,14 +1130,15 @@
       "postId": null,
       "title": "DPBowman | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/dpbowman/page/4/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/dpbowman/page/4/",
       "productionSHA256": "4c1d5d8aedc52b4d2dbdc97f6e1cb34b8c54054ae86cb2d1dbee4aebf3e8873e",
       "stagingBeforeSHA256": "bdaa610f25e131b50a8925a5757e6b47ec9cd11fac9c90473c29fa065ef47a7c",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-dpbowman-page-5",
@@ -1132,14 +1147,15 @@
       "postId": null,
       "title": "DPBowman | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/dpbowman/page/5/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/dpbowman/page/5/",
       "productionSHA256": "c1081e5722a1d18b6b2e81d7fc47f82b1ac3feed8311742de5cc15fc089face7",
       "stagingBeforeSHA256": "cc8875188ad90f6606e6e18a26d4c6e737eef871661959228f3cf3786e997fa0",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-dpbowman-page-6",
@@ -1148,14 +1164,15 @@
       "postId": null,
       "title": "DPBowman | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/dpbowman/page/6/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/dpbowman/page/6/",
       "productionSHA256": "e786453ddfd0b9a5d6d3fc514c9de77ae176e0af60ae4d8634cda1359f112f49",
       "stagingBeforeSHA256": "b9a0222fef007365395715c5a9e48c47399998d49fbf320a9239c31688fcf782",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-dpbowman-page-7",
@@ -1164,14 +1181,15 @@
       "postId": null,
       "title": "DPBowman | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/dpbowman/page/7/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/dpbowman/page/7/",
       "productionSHA256": "62e663bce677f1095a2a456de49d9b6975e806f5c80f693c6294fa8b0522b832",
       "stagingBeforeSHA256": "0f67728ac418f68595070a5ddacd8ddead853bb5f37a1e1d0cd8da3121aed01a",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-dpbowman-page-8",
@@ -1180,14 +1198,15 @@
       "postId": null,
       "title": "DPBowman | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/dpbowman/page/8/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/dpbowman/page/8/",
       "productionSHA256": "bf77588af0bc9b349cc1f1e40800d3751f4024ef08867e5b5d4f03b8ae829923",
       "stagingBeforeSHA256": "32c4538b71c68c899dc85a98f1daf9a5348183e27f5629f970d6105342b8c9e7",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-dpbowman-page-9",
@@ -1196,14 +1215,15 @@
       "postId": null,
       "title": "DPBowman | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/dpbowman/page/9/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/dpbowman/page/9/",
       "productionSHA256": "4096a938bc8df0019b9169f6db089352d6cd6b34289673340e368be5fba196be",
       "stagingBeforeSHA256": "83c40db17aff6940f838b85d99b5dc930f3e5083b43bc76edb23d87c47611d76",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-jessie",
@@ -1212,14 +1232,15 @@
       "postId": null,
       "title": "Jess Campbell | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/jessie/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/jessie/",
       "productionSHA256": "9e9b029953924d7bb835d40c7c34f5e36f33fa44c693e080b92a6e7ea02159c5",
       "stagingBeforeSHA256": "1682b7e1e99186e7adffd744ee2212612fc438d9be0a2060afdc9cb725382506",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-pubthroughkrakow",
@@ -1228,14 +1249,15 @@
       "postId": null,
       "title": "pubthroughkrakow | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/pubthroughkrakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/pubthroughkrakow/",
       "productionSHA256": "cb1ccca06d765cad7c4026c9cdd8725a74a55ee4635580ceb451fd1b0c9a9037",
       "stagingBeforeSHA256": "27a4cd3bce739964336b8a40653b00551d1a919ca462066acf15fcaf00e86d0c",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-pubthroughkrakow-page-2",
@@ -1244,14 +1266,15 @@
       "postId": null,
       "title": "pubthroughkrakow | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/pubthroughkrakow/page/2/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/pubthroughkrakow/page/2/",
       "productionSHA256": "82cae3bd917cfddededef593a3f94cb4301b3c549aa6571a99a6c2c88c3c929e",
       "stagingBeforeSHA256": "c72fbe97a9ab26900eae6654f2e83bec89d35546b3b309f4f1c000401fd3b42a",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-author-thirsty",
@@ -1260,14 +1283,15 @@
       "postId": null,
       "title": "Krusty | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/author/thirsty/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/author/thirsty/",
       "productionSHA256": "3b3598705afb8cbb81d1e6a2db6c3a398831b630dae982c868abbf6bf5f2b3de",
       "stagingBeforeSHA256": "7906fe94a2ec5861ec9ff38f81207de430c9a115ab69057aade52545f6d95e1c",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-krakow-guides-page-2",
@@ -1276,14 +1300,15 @@
       "postId": null,
       "title": "Krakow Guides | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/krakow-guides/page/2/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/krakow-guides/page/2/",
       "productionSHA256": "e87d2a29f60f2c87c7aeca83e03677e36255e8630e970e648f3119d7194bdfd0",
       "stagingBeforeSHA256": "8f9d6db51ea1996e7921e8a4dabda11d2477367eff442288dc02f5b6ffd26a38",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-krakow-guides-page-3",
@@ -1292,14 +1317,15 @@
       "postId": null,
       "title": "Krakow Guides | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/krakow-guides/page/3/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/krakow-guides/page/3/",
       "productionSHA256": "1a25f0329edad1eced7356086d6730c679628504bed15d3b3d278832bac5c3ad",
       "stagingBeforeSHA256": "63f8ece8237d6c5f8f928668f62126d5c5c2480bbcb28a017aca0f1894f5692d",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-krakow-nightlife-page-2",
@@ -1308,14 +1334,15 @@
       "postId": null,
       "title": "Kraków Nightlife | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/krakow-nightlife/page/2/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/krakow-nightlife/page/2/",
       "productionSHA256": "e123a4e2e378cc7ff333012dcd3ec8058e138ef9b4a21ace34d0d50e54e1a2e9",
       "stagingBeforeSHA256": "01ee457674cfc6057f8d3d85c26bda838f442ef01b33cadfe60ffee4af310c91",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-party-tips-page-2",
@@ -1324,14 +1351,15 @@
       "postId": null,
       "title": "Party Tips | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/party-tips/page/2/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/party-tips/page/2/",
       "productionSHA256": "1741de2108f3a03112e34c233b7f0b8deaa73ce82342e17ab4e0d697ed8c7d05",
       "stagingBeforeSHA256": "5e1a8f2b654690032165c4b8b313e3d1d00c4bcae791a209a58124e6c4195395",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-uncategorized-page-2",
@@ -1340,14 +1368,15 @@
       "postId": null,
       "title": "Uncategorized | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/uncategorized/page/2/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/uncategorized/page/2/",
       "productionSHA256": "a40c12400ead9eebef7423bc6bd875a2f2711cecf66cf9c61a3cb8e1fff2ad9e",
       "stagingBeforeSHA256": "24922f83edf23b87392fecf9ffef86fc6d4c3c63d0cca55547a97f5018967573",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-uncategorized-page-3",
@@ -1356,14 +1385,15 @@
       "postId": null,
       "title": "Uncategorized | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/uncategorized/page/3/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/uncategorized/page/3/",
       "productionSHA256": "7acffed206ca693a5dae25eed5f3907fce1fe81cfba07e8df0837d7680b5cb0e",
       "stagingBeforeSHA256": "ec49497b7cf7dcb6000ac04ad8906424ba328801ca42f2e867a62229496ed80f",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-uncategorized-page-4",
@@ -1372,14 +1402,15 @@
       "postId": null,
       "title": "Uncategorized | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/uncategorized/page/4/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/uncategorized/page/4/",
       "productionSHA256": "0da3fb41739c6da2cfd28061997b956a44890b0ce513bffa52799f0e701ca36a",
       "stagingBeforeSHA256": "606a2d82749cbae44cbb96862bd2518238f1d6ecffbacd4be63561e753f5d991",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-category-uncategorized-page-5",
@@ -1388,14 +1419,15 @@
       "postId": null,
       "title": "Uncategorized | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/category/uncategorized/page/5/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/category/uncategorized/page/5/",
       "productionSHA256": "1150a49e8b2e0f30e0ea3c13eb489ab89f4cb41842a1102fc4612660838da237",
       "stagingBeforeSHA256": "6467b49281f2058fdad8faa079b85694db7fb4e1bf36b774a10151f3ee7fcfaa",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "blog",
@@ -1404,14 +1436,15 @@
       "postId": 1318,
       "title": "The Pub Crawl Blog",
       "batch": "BR02",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/blog/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/blog/",
       "productionSHA256": "85a092357045b207b65059a6b7ed7bbc6234eb924cdf1663dacdd70256888e8f",
       "stagingBeforeSHA256": "549b49bbaf5ff8b78562214bce18c78bdfa48a624d7bcdea2aad4a834645804d",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-tag-drinking-games",
@@ -1420,14 +1453,15 @@
       "postId": null,
       "title": "Drinking Games | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/tag/drinking-games/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/tag/drinking-games/",
       "productionSHA256": "be1345172325ee42a80aa0186cee01548d8c615482c87272d9f22a536d6ee864",
       "stagingBeforeSHA256": "79b9bd4d2c4cf4dc048c0aa48a27bd1c9a9e548172440c3bc6248334e9a6763e",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-tag-krakow-food",
@@ -1436,14 +1470,15 @@
       "postId": null,
       "title": "Krakow Food | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/tag/krakow-food/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/tag/krakow-food/",
       "productionSHA256": "578699628ea2fe20c5108ddc057a7783ca4d581bd270473c5da2889ed0e8d53f",
       "stagingBeforeSHA256": "e69d5180692d419c0067b0f2c34e6b5889195a54854ab11221a4b6ae5b157d96",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-tag-krakow-nightlife",
@@ -1452,14 +1487,15 @@
       "postId": null,
       "title": "Krakow Nightlife | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/tag/krakow-nightlife/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/tag/krakow-nightlife/",
       "productionSHA256": "dcb157ebaed17c20828c9f2d5558307bce6eb034a9337a9d7cc26138b1655370",
       "stagingBeforeSHA256": "a0ede9b178ffc14582bb85b89d019ac3db1007ff0f5bca1cf25e1f18e997c042",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-tag-krakow-party",
@@ -1468,14 +1504,15 @@
       "postId": null,
       "title": "Krakow Party | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/tag/krakow-party/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/tag/krakow-party/",
       "productionSHA256": "3b1bb94316a5237cd7b6c2bdf2105af7bc9fad9ed52644c5c68c1071432e4c47",
       "stagingBeforeSHA256": "2fa8a8bd99a7f0944e9e8e26e42efe32733b331b0ddc677a9d8e6238c18915b9",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-tag-krakow",
@@ -1484,14 +1521,15 @@
       "postId": null,
       "title": "Krakow | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/tag/krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/tag/krakow/",
       "productionSHA256": "1e488f2dc9833a46e4b8249587813f59de1e8b3e7937de10110067d165600f8c",
       "stagingBeforeSHA256": "4c734a869899b45f931fa8fecae663b99557ba9b1e181ead53b6e99c12e16c99",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-tag-krawl-through-krakow",
@@ -1500,14 +1538,15 @@
       "postId": null,
       "title": "Krawl Through Krakow | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/tag/krawl-through-krakow/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/tag/krawl-through-krakow/",
       "productionSHA256": "c6fe522cdc6d845da82a98fe525fe9977baafa2d09d078a3da2b54a0c2287411",
       "stagingBeforeSHA256": "88ac41cca85fb49d1dc01eec38145d73aefe2550c883e62e1984ff6021b12730",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-tag-party-ideas",
@@ -1516,14 +1555,15 @@
       "postId": null,
       "title": "party ideas | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/tag/party-ideas/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/tag/party-ideas/",
       "productionSHA256": "089b4714d49d0b312d6b9e350ea1fa24151e2bd5b0c37d069247ae03c97c37e5",
       "stagingBeforeSHA256": "8994dc63c171581a8b70febe5ff9b177619dbad80449e3973a346dd093a914e6",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-tag-pub-crawl",
@@ -1532,14 +1572,15 @@
       "postId": null,
       "title": "Pub Crawl | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/tag/pub-crawl/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/tag/pub-crawl/",
       "productionSHA256": "ad6487fefa366b0bf75d8140f601d2395123908fb7bd28d9021c9a76df266d72",
       "stagingBeforeSHA256": "8bcfefa030df676ea5a6f1e64d4dbe7e42393b85c7ff1bbf856851bd32be2c27",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-tag-tips",
@@ -1548,14 +1589,15 @@
       "postId": null,
       "title": "tips | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/tag/tips/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/tag/tips/",
       "productionSHA256": "9a126079fedee347362c76c6addb36d60d3e2a6d1bf2f3fa9637e57ae3aaaf6c",
       "stagingBeforeSHA256": "6a3a4617f5c1ff728efa00f8f6aa7165bc5dfe1468937659cfb5834e1da05742",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-tag-to-do-list",
@@ -1564,14 +1606,15 @@
       "postId": null,
       "title": "to do list | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/tag/to-do-list/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/tag/to-do-list/",
       "productionSHA256": "567c54f08f6178ddcebd2e9b215317de527b205802fb6f85dd67983f3407d392",
       "stagingBeforeSHA256": "5814d23ae906a7325031012f944ca217271f74a51499d4a91949897952175b52",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "archive-tag-why-choose-us",
@@ -1580,14 +1623,15 @@
       "postId": null,
       "title": "Why Choose Us | Krawl Through Krakow",
       "batch": "BR01",
-      "status": "staging_copy_verified_state_pending",
+      "status": "staging_verified",
       "productionURL": "https://krawlthroughkrakow.com/tag/why-choose-us/",
       "stagingURL": "https://krawlthroughkrakow.com/staging/tag/why-choose-us/",
       "productionSHA256": "690d04b5c9e82368643449b803ac8acb8ce7eb2f5e27b878ab29cbf681f3550d",
       "stagingBeforeSHA256": "0ec53d89cda9f57578c651f64bc4aa7b384073d7c7daada4178fd6123680d6fc",
-      "notes": "Production wording installed; copy/technical/file checks pass. Final selected WordPress state discrepancy remains unclassified.",
+      "notes": "Production wording and retained technical implementation verified on staging; all other selected settings/content exact with only the identified automatic cache-check timestamp normalized.",
       "sourceCommit": "786aba32c8c2a2980f2ba0d9f3a26ffd38cea784",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     },
     {
       "key": "extra-post-6403",
@@ -1602,10 +1646,11 @@
       "productionSHA256": "3499bf304e63c4100ff1fc2274d860d0cb07c241df0f536d7608fa3447739d71",
       "stagingBeforeSHA256": "b4eecf1c6748bb995c1c1311143b26c15e7b783e93ee222809ee0948b7cd2de7",
       "notes": "Existing homepage-canonical alias follows the concluded owner-approved homepage; all24 homepage targets and normal device/cache reads pass. No independent article rollback or alias edit.",
-      "evidence": "STAGING-LISTINGS-20261128.md"
+      "evidence": "STAGING-LISTINGS-ACCEPTED.md",
+      "verifiedOn": "2026-11-28"
     }
   ],
   "installedStagingPages": 40,
-  "finalStateGate": "Unclassified post-publication selected WordPress aggregate change; listing copy/file proof passes, final acceptance held.",
+  "finalStateGate": "Resolved: only Ecwid cache-check timestamp differs; the exact original selected aggregate is reproduced by normalizing that single automatic metadata field.",
   "updatedOn": "2026-11-28"
 }
