@@ -149,6 +149,15 @@ dialog.ktk-parity-lightbox button:focus-visible { outline: 2px solid #fff !impor
     padding-right: 24px;
   }
 }
+
+/* Owner-selected heading colours; the separate history heading retains its existing palette. */
+body.ktk-homepage-standalone #main-content .et_pb_text_0 .et_pb_text_inner > h2, body.ktk-homepage-standalone #main-content .et_pb_text_0 .et_pb_text_inner > h2 a, body.ktk-homepage-standalone #main-content .et_pb_text_2 .et_pb_text_inner > h2:nth-of-type(2) {
+  color: #000 !important;
+}
+body.ktk-homepage-standalone #main-content .et_pb_text_0 .et_pb_text_inner > h2 a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
 /* END homepage offer clearance */
 
 /* BEGIN compact menu keyboard focus */

@@ -8,7 +8,7 @@ Current review scope is **local only**: the existing branch, ordinary local comm
 | C02 | Restore production sentence and add included Free VIP entrance | Every night we go to different venues! Free VIP entrance included. |
 | C03 | Keep current wording | Meet the group, follow the guides and enjoy the night. |
 | C04 | Keep the optional/social purpose and specify drinking games/challenges | Get to know fellow travellers through optional drinking games and challenges. |
-| C05 | Keep current local schedule badge | EVERY NIGHT AT 9 PM |
+| C05 | Restore production badge, corrected28November2026; retain9PM elsewhere | WE RUN EVERY NIGHT! |
 | C06 | Show the main-product price in production-style notation | 120 zł; the two explanatory paragraphs retain120 PLN per person. |
 | C07 | Keep current history heading; approved28November2026 | KRAKOW PUB CRAWL SINCE 2008 |
 
@@ -17,3 +17,5 @@ C07 retains the established since-2008 history without the original unsupported 
 The earlier C01/C02 changes were already published to staging before the owner corrected the scope to local-only. Preserve that dated history; this register does not relabel it or authorise rollback. Subsequent C04/C06 edits are local-only. Historical staging counts remain90 verified website deliveries/94records; C07 approval adds no delivery and changes none of the40 original workstream statuses/criteria.
 
 Items C08–C27 have no new owner decision recorded in this local review register. Continue the requested detailed pros/cons assessment before selecting later wording.
+
+Additional28November local decisions: Google count2,500+ in both homepage widgets; quoted Discover/Explore headings black, with the inline nightlife link underlined. See [local verification](LOCAL-2026-11-28.md).

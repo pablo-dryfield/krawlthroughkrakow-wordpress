@@ -242,7 +242,7 @@ foreach ( $review_links as $index => $anchor ) {
     ktk_test_check( '' === $logo->getAttribute( 'alt' ) && '40' === $logo->getAttribute( 'width' ) && '40' === $logo->getAttribute( 'height' ), 'Platform logos need reserved dimensions without redundant announcements' );
     ktk_test_check( '_blank' === $anchor->getAttribute( 'target' ) && 'noopener noreferrer' === $anchor->getAttribute( 'rel' ), 'External review links must open securely' );
 }
-ktk_test_check( '2,400+' === $review_sources[0]['count'], 'Google count must use the owner-requested display' );
+ktk_test_check( '2,500+' === $review_sources[0]['count'], 'Google count must use the owner-requested display' );
 ktk_test_check( false === strpos( $review_rows->item( 0 )->textContent, 'Ratings checked' ), 'The review row must omit the checked-date text as requested' );
 ktk_test_check( false === strpos( $review_rows->item( 0 )->textContent, '5.0/5' ), 'Whole-number ratings must not retain zero decimals' );
 $legacy_review_widgets = $xpath->query( '//div[contains(concat(" ", normalize-space(@class), " "), " cont_TA ")]' );

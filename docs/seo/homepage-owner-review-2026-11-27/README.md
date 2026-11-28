@@ -1,5 +1,7 @@
 **Current scope: LOCAL ONLY.** Continue on the open branch with ordinary local commits and the shareable local preview tunnel. Do not upload to staging, install hosting helpers, purge caches, deploy, push, open a PR or merge for this review phase without a new owner instruction. The C01/C02 staging publication below already happened before this correction; it is retained as historical evidence. Leave staging untouched now, with no automatic rollback.
 
+Latest **local-only** updates: [Google2,500+, two black headings and C05 “WE RUN EVERY NIGHT!”](LOCAL-2026-11-28.md). The9PM time remains in the hero/booking text. This supersedes the earlier keep-current C05 decision; no staging delivery is added.
+
 [Owner decision register: C01–C07](REVIEW-DECISIONS.md). C07 is approved unchanged as “KRAKOW PUB CRAWL SINCE 2008” on28November2026. This approval makes no application or staging change.
 
 Latest **local-only** copy edit: [C05 kept; C06 displays120 zł for the main product](C05-C06.md). The explanatory paragraphs retain120 PLN per person. This candidate is on the existing local-preview tunnel only; no staging delivery is added.

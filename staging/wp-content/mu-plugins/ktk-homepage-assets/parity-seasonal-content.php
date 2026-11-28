@@ -307,7 +307,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				<div class="et_pb_blurb_content">
 					<div class="et_pb_main_blurb_image"><span class="et_pb_image_wrap"><span class="et_pb_animation_off et_pb_animation_off_tablet et_pb_animation_off_phone et-pb-icon"></span></span></div>
 					<div class="et_pb_blurb_container">
-						<h2 class="et_pb_module_header">EVERY NIGHT AT 9 PM</h2>
+						<h2 class="et_pb_module_header">WE RUN EVERY NIGHT!</h2>
 						
 					</div>
 				</div>

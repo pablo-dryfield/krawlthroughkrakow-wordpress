@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T14:50:30.451214+00:00",
+  "scope": "LOCAL ONLY: active branch and existing public local-preview tunnel",
+  "ownerRequests": [
+    "Google review display 2,500+ in hero/lower widget and accessible link names",
+    "Discover the best Bars & Clubs... heading and nightlife link black",
+    "Explore the magic of Krakow nightlife... heading black",
+    "C05 exactly WE RUN EVERY NIGHT! without time in that badge"
+  ],
+  "checks": 79,
+  "views": 6,
+  "viewportWidths": [
+    320,
+    390,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "uncaughtBrowserErrors": 0,
+  "relatedNodeContracts": 32,
+  "phpHomepageIntegration": "passed",
+  "GoogleDataOrigin": "owner-requested maintained display; no new provider verification claimed",
+  "otherReviewSourceFieldsExact": true,
+  "onlyRequestedHeadingColoursChanged": true,
+  "historyHeadingColourRetained": true,
+  "nightlifeLinkUnderlineAndFocusVisible": true,
+  "otherBodyAndHeadMarkupExactAfterCountAndC05Inverse": true,
+  "heroAndBody9PMRetained": true,
+  "applicationFilesChanged": 3,
+  "otherTrackedApplicationFilesExact": 2477,
+  "localPHPAndCSS_SHA256": {
+    "ktk-homepage-assets/reviews.php": "56e3f3e6b1fcdc6c4270756698056e2e1f3cfec81403bdcd8db66baa22581b98",
+    "ktk-homepage-assets/parity-runtime.css": "5a887fe7d73779c0c4eb1d5d6e034c60d922df860411eb200e8fbb141cec260b",
+    "ktk-homepage-assets/parity-seasonal-content.php": "cceb7f14168aaba06d9985031532b1f592e4066bf1c4c22bcba0552afc7fe67b"
+  },
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "remotePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "LOCAL-VERIFIED.json": "d7a2173cd287448401ec2a7483be170ed33f572d86113aae50a0fc4b3027ce4f",
+    "BASELINE-GIT-VERIFIED.json": "3ae2c40c8d99cafd0cfdcba23a456bbf0236e4bae9cd57cc88d0d50e7367efae",
+    "baseline-from-git.zip": "cd32470569a0157445a2c3460f06983d1c69c51db80632cc20e52d6cc181cec5",
+    "baseline-preview.html": "1766fa163de27d7fbd1819661824dd367623675e5b2cb0960cfc1b7d890e3d0d",
+    "REVIEW-DATA-VERIFIED.json": "433674a95f089f5d9e51002ba485973cd6ebf43af326711e46e3b62c6cbf2a4f",
+    "related-contracts-final.log": "2ab7c9cf285a7b4576980d279570c7e691eb9deb37ff0a868a70c068f689a372"
+  }
+}
