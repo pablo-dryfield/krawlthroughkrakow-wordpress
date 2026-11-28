@@ -372,14 +372,14 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>We've been bringing people together since 2008. The regular crawl starts at <strong>9 PM</strong> at Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Read <a href="__KTK_HOME_URL__about-us/how-to-join/">how to join</a> before heading out.</p></div>
+				<div class="et_pb_text_inner"><p><strong>We've been bringing people together since 2008.</strong> With years of crazy nights behind us, we know how to throw a party in Krakow! Our pub crawl kicks off at <strong>9 PM</strong> by the Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Want in? <a href="__KTK_HOME_URL__about-us/how-to-join/">Here's how to join the fun</a>.</p></div>
 			</div><div class="et_pb_module et_pb_text et_pb_text_5 et_pb_text_align_center et_pb_bg_layout_light">
 				
 				
 				
 				
 				<div class="et_pb_text_inner"><p>The pub crawl starts at <strong>9 PM</strong> and costs <strong>120 PLN per person</strong>. <a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">Choose your date and book online</a>.</p>
-  <p>The regular pub crawl is for guests aged <strong>18 and over</strong>. Bringing a valid ID is recommended.</p>
+  <p>The pub crawl is for guests aged <strong>18 and over</strong>. Bringing a valid ID is recommended.</p>
   <p>Coming back for another night? For a cash return booking, speak with the pub crawl leader to confirm you joined a previous crawl.</p>
   <p>For online return bookings, show your previous booking confirmation to the leader to receive a discount code, or use the code shared in the previous day's WhatsApp group.</p></div>
 			</div>
@@ -447,7 +447,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				<div class="et_pb_text_inner"><p>Whether you're travelling solo, with a friend or as a group, a Krakow pub crawl brings you together for a shared night out. Our guides organise the route, and the opening bar gives you time to meet other travellers before moving on.</p>
-  <p>Curious about the wider city? Explore our <a href="__KTK_HOME_URL__krakow-nightlife/">Krakow nightlife guide</a>, or go straight to <a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">regular pub-crawl dates and tickets</a>.</p></div>
+  <p>Curious about the wider city? Explore our <a href="__KTK_HOME_URL__krakow-nightlife/">Krakow nightlife guide</a>, or go straight to <a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">pub crawl dates and tickets</a>.</p></div>
 			</div>
 			</div>
 				
@@ -471,7 +471,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>The regular crawl begins with a 1-hour open bar, with spirits, beer and soft drinks. Settle in, meet your fellow krawlers and enjoy the first stop at your own pace.</p>
+				<div class="et_pb_text_inner"><p>The pub crawl begins with a 1-hour open bar, with spirits, beer and soft drinks. Settle in, meet your fellow krawlers and enjoy the first stop at your own pace.</p>
   <p>Optional upgrades, where available, are shown separately on the booking page so you can choose the night that's right for you.</p></div>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_10 et_pb_css_mix_blend_mode_passthrough et-last-child">
@@ -526,7 +526,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>Entry to 4-5 bars and clubs is included in the regular crawl. The route can vary, so it isn't a guaranteed list of particular venues. Follow the guides between stops and check with the team if you need help finding the group.</p></div>
+				<div class="et_pb_text_inner"><p>Entry to 4-5 bars and clubs is included in the pub crawl. The route can vary, so it isn't a guaranteed list of particular venues. Follow the guides between stops and check with the team if you need help finding the group.</p></div>
 			</div>
 			</div>
 				
@@ -550,7 +550,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>Want a night out without choosing each stop yourself? Our guides bring the group between venues, with welcome shots included on arrival. A photographer is part of the regular offer; ask the team about photos from your night.</p>
+				<div class="et_pb_text_inner"><p>Want a night out without choosing each stop yourself? Our guides bring the group between venues, with welcome shots included on arrival. A photographer is part of the pub crawl offer; ask the team about photos from your night.</p>
   <p>For a particular music style or an independent night out, use the <a href="__KTK_HOME_URL__krakow-nightlife/">nightlife guide</a> to explore your options. Recommended venues in our guides aren't a fixed pub-crawl itinerary.</p></div>
 			</div><div class="et_pb_module et_pb_text et_pb_text_16 et_pb_text_align_justified et_pb_bg_layout_light">
 				
@@ -872,7 +872,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				<div class="et_pb_text_inner"><p>Krawl Through Krakow has organised nights out since 2008. Meet new people, explore Krakow nightlife and let the guides lead the way between venues.</p>
-  <p>Find out <a href="__KTK_HOME_URL__about-us/how-to-join/">how to join the regular crawl</a> and what to expect at the meeting point. For New Year's Eve, use the <a href="__KTK_HOME_URL__new-years-eve/">separate NYE offer and confirmed start times</a>.</p></div>
+  <p>Find out <a href="__KTK_HOME_URL__about-us/how-to-join/">how to join the pub crawl</a> and what to expect at the meeting point. For New Year's Eve, use the <a href="__KTK_HOME_URL__new-years-eve/">separate NYE offer and confirmed start times</a>.</p></div>
 			</div><div class="et_pb_module et_pb_text et_pb_text_25 et_pb_text_align_left et_pb_bg_layout_light">
 				
 				
@@ -1055,7 +1055,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				<div class="et_pb_text_inner"><p>Come for the bars and clubs, stay for the people you meet. Our guides bring the group together for a shared Krakow night out.</p>
-  <p>The regular meeting is at 9 PM by Adam Statue. Check the <a href="__KTK_HOME_URL__meeting-point/">meeting-point directions</a> and your booking details before setting off.</p></div>
+  <p>The pub crawl meeting is at 9 PM by Adam Statue. Check the <a href="__KTK_HOME_URL__meeting-point/">meeting-point directions</a> and your booking details before setting off.</p></div>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_36 et_pb_css_mix_blend_mode_passthrough et-last-child">
 				
@@ -1144,8 +1144,8 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				<div class="et_pb_text_inner"><p>Join the pub crawl at <strong>9 PM</strong> for <strong>120 PLN per person</strong>. <a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">Choose your date and book your place online</a>.</p>
-  <p>Look for the pink umbrella and the guides at Adam Statue for the regular 9 PM start. Keep your booking confirmation handy.</p>
-  <p>New Year's Eve is a separate event with 5 PM and 7:30 PM groups and meeting points to be announced. Check the <a href="__KTK_HOME_URL__new-years-eve/">NYE details</a> rather than using the regular meeting instructions.</p></div>
+  <p>Look for the pink umbrella and the guides at Adam Statue for the 9 PM start. Keep your booking confirmation handy.</p>
+  <p>New Year's Eve is a separate event with 5 PM and 7:30 PM groups and meeting points to be announced. Check the <a href="__KTK_HOME_URL__new-years-eve/">NYE details</a> for that event's meeting instructions.</p></div>
 			</div><div class="et_pb_button_module_wrapper et_pb_button_5_wrapper et_pb_button_alignment_left et_pb_module">
 				<a class="et_pb_button et_pb_button_5 et_pb_bg_layout_light" href="__KTK_HOME_URL__store2/pub-crawl-28/#book" data-icon="E">Book now!</a>
 			</div>

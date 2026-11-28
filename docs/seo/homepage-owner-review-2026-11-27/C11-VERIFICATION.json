@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T15:13:14.648914+00:00",
+  "scope": "LOCAL ONLY: current branch and existing shareable local preview",
+  "comparisonReportItem": "C11",
+  "additionalOwnerDirection": "Name the main product pub crawl, without regular, throughout homepage visitor-facing copy and accessible labels",
+  "sourceBase": "077325356e353d6503635e9d0503e345515617b8",
+  "checks": 70,
+  "views": 8,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "browserErrors": 0,
+  "relatedNodeContracts": 32,
+  "phpHomepageIntegration": "passed",
+  "copyModulesChanged": 9,
+  "terminologyOnlyModulesOutsideC11": 8,
+  "allOther18TargetsAndOtherBodyHeadMarkupExactAfterInverses": true,
+  "internalLinkDestinationsAndEventFactsRetained": true,
+  "noRegularQualifierInRenderedTextOrAccessibleLabels": true,
+  "technicalRegularIdentifiersRetained": true,
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "localPHP_SHA256": "e96a9b2098f8c6d645c680b7a8b36c92029969b571ba1af88b49610e4f8b46f2",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "remotePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "97275e327230ae177d66276052965118b427a57c5a1b745f74d403695eb3f5ff",
+    "before-local-edit.zip": "bf816faddbddfda8ea495c90b628595573d22f3f57969671cec1b41b5f26958c",
+    "LOCAL-VERIFIED.json": "90526e95d3dff08394811fd85ffec7d7d6d73a480f9c4e447db4bc51ec687fa4",
+    "LOCAL-TERMINOLOGY-VERIFIED.json": "f9e99c5bacb7336f9e9a66bfce4f7cbf4f1668e653de263bb06cbe4613bbb133",
+    "related-contracts-final.log": "d1f24484a7981d997d4a5f638a881a8bb500f40fec543e6b297305e50e0af0fe"
+  }
+}

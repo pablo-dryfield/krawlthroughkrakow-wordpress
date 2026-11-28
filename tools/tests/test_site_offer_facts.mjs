@@ -88,7 +88,7 @@ test('generated hero facts preserve every byte outside the explicit block and ar
 
 test('homepage recipe binds original source and expands all reviewed facts',async()=>{
  const revision=await loadHomepageOfferRevision();
- assert.equal(revision.version,'2026-11-28.homepage-owner-6');assert.equal(revision.reviewedOn,'2026-11-27');assert.equal((revision.html.match(/<template /g)||[]).length,27);assert.equal((revision.html.match(/120 PLN/g)||[]).length,2);assert.equal((revision.html.match(/120 zł/g)||[]).length,1);
+ assert.equal(revision.version,'2026-11-28.homepage-owner-7');assert.equal(revision.reviewedOn,'2026-11-27');assert.equal((revision.html.match(/<template /g)||[]).length,27);assert.equal((revision.html.match(/120 PLN/g)||[]).length,2);assert.equal((revision.html.match(/120 zł/g)||[]).length,1);
  assert.ok(!revision.html.includes('{{'));assert.match(revision.html,/previous booking confirmation/);assert.match(revision.html,/valid ID is recommended/);
  assert.ok(!/120 zl|previous wristband|almost a decade|every single night of the year/i.test(revision.html));
  for(const candidate of [{},{...revision,version:'other'},{...revision,reviewedOn:'2025-01-01'},{...revision,sourceSha256:'0'.repeat(64)},{...revision,sourceHtml:null},{...revision,html:null}])assert.throws(()=>reviseHomepageOffer(candidate),/source identity/);
