@@ -15,7 +15,7 @@ Current review scope is **local only**: the existing branch, ordinary local comm
 | C11 | Retain bold since-2008 opening; blend production atmosphere and use pub crawl naming | [Current local draft](C11.md) |
 | C12 | Atmospheric return-guest invitation; latest correction restores price opening with 120 zł bold; omit wristband aside and homepage age/ID advice | [Current local draft](C12-PRICE.md) |
 | C13 | Restore production story; change almost a decade to well over a decade; retain current internal-link routing | [Current local draft](C13.md) |
-| C14 | Latest owner-written first paragraph with bold Power Hour/unlimited claims; full stop after town; second paragraph unchanged; no named alcohol types | [Current local draft](C14-OWNER-PARAGRAPH.md) |
+| C14 | First paragraph retained; Cocktails sales paragraph with menu at the open-bar venue; icon section withdrawn; no selected-nights note or wristband-approval line; specific Cocktails naming exception | [Current local draft](C14-COCKTAILS.md) |
 
 C07 retains the established since-2008 history without the original unsupported number-one assertion. This approval requires no application edit or rebuild. It preserves the existing heading element and all page structure. No ranking/conversion gain is claimed.
 
@@ -32,3 +32,5 @@ Additional28November local decisions: Google count2,500+ in both homepage widget
 28 November hero/naming follow-up: use **Pub Crawl in Krakow** in the top banner. Fresh local/public-local-preview text, accessible-label and metadata audits confirm the earlier removal of **regular** throughout the homepage; no further qualifier removal is needed. Internal technical identifiers retain their names. See [verification](HERO-NAMING.md).
 
 28 November wording rule: avoid specific alcohol-type names in new/revised homepage marketing copy; use accurate generic image descriptions. Keep the included one-hour unlimited-drinks offer prominent, with guest pace and choice. This is an owner copy preference, not proof of Google Ads eligibility. See [C14 scope and policy distinction](C14.md).
+
+28 November specific naming exception: the owner permits Cocktails, first as an icon label and then in the requested C14 upgrade sales/menu wording. The icon proposal is subsequently withdrawn. Other alcohol-type naming restrictions retain their scope; no general Ads eligibility is implied.
