@@ -11,11 +11,12 @@ Current review scope is **local only**: the existing branch, ordinary local comm
 | C05 | Restore production badge, corrected28November2026; retain9PM elsewhere | WE RUN EVERY NIGHT! |
 | C06 | Show the main-product price in production-style notation | 120 zł; the two explanatory paragraphs retain120 PLN per person. |
 | C07 | Keep current history heading; approved28November2026 | KRAKOW PUB CRAWL SINCE 2008 |
+| C10 | Blend production sales energy with shared-night hook; remove repeated inclusions; add internal nightlife-guide link | [Current local draft](C10.md) |
 
 C07 retains the established since-2008 history without the original unsupported number-one assertion. This approval requires no application edit or rebuild. It preserves the existing heading element and all page structure. No ranking/conversion gain is claimed.
 
 The earlier C01/C02 changes were already published to staging before the owner corrected the scope to local-only. Preserve that dated history; this register does not relabel it or authorise rollback. Subsequent C04/C06 edits are local-only. Historical staging counts remain90 verified website deliveries/94records; C07 approval adds no delivery and changes none of the40 original workstream statuses/criteria.
 
-Items C08–C27 have no new owner decision recorded in this local review register. Continue the requested detailed pros/cons assessment before selecting later wording.
+Items C08–C09 and C11–C27 have no new owner decision recorded in this local review register. Continue the requested detailed pros/cons assessment before selecting later wording.
 
 Additional28November local decisions: Google count2,500+ in both homepage widgets; quoted Discover/Explore headings black, with the inline nightlife link underlined. See [local verification](LOCAL-2026-11-28.md).

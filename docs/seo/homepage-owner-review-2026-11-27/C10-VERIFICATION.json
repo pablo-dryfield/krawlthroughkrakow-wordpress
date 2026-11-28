@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T15:00:00.265393+00:00",
+  "scope": "LOCAL ONLY: active branch and existing local-preview tunnel",
+  "comparisonReportItem": "C10",
+  "ownerDirection": "Blend production sales energy with the shared-night-out sentence; no repeated inclusions list; link Krakow nightlife to its guide",
+  "openingHook": "A night out is better with people to share it with.",
+  "internalLink": {
+    "text": "Krakow nightlife",
+    "sourceDestination": "https://krawlthroughkrakow.com/krakow-nightlife/",
+    "localPreviewDestination": "https://krawlthroughkrakow.com/staging/krakow-nightlife/",
+    "underlined": true
+  },
+  "checks": 54,
+  "views": 8,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "browserErrors": 0,
+  "relatedNodeContracts": 32,
+  "phpHomepageIntegration": "passed",
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "allOther26CopyTargetsAndBodyHeadMarkupExact": true,
+  "twoParagraphStructureRetained": true,
+  "boldOpeningHook": true,
+  "localPHP_SHA256": "9add99c533b7f9c278d2e5c2c49fb7bc1348bbbf61386e7d260afeb0ea3b8456",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "remotePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "6f9c415fc7b215d244630229a030ed425f8724176e066b6f3b71462a941ff00e",
+    "before-local-edit.zip": "36ccce1921a82669380d0a6a7f2c5411c14f35eb674aa58360b25eb948d51f70",
+    "LOCAL-VERIFIED.json": "be60a8a965df26d00a71d3c87c5bf75f7548e860056134498fb445b54728891a",
+    "LOCAL-WITH-LINK-VERIFIED.json": "f0bd072d449439febfdc348d525f3990521c451ed523590d903eeea5dce75ebc",
+    "related-contracts-with-link.log": "7a4e1bd3f83ba0749fa85858bed07ee260cf2b3da71ef414c59284cb2c63cd16"
+  }
+}

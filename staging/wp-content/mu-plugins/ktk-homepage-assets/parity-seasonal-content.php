@@ -365,8 +365,8 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>A night out is better with people to share it with. Join Krawl Through Krakow for a guided Krakow pub crawl, from the first bar to the city's nightlife.</p>
-  <p>The regular crawl includes a 1-hour open bar, entry to 4-5 bars and clubs, welcome shots, guides and a photographer. Explore the offer, pick a bookable date and meet your group.</p></div>
+				<div class="et_pb_text_inner"><p><strong>A night out is better with people to share it with.</strong> Imagine exploring Krakow's best bars and clubs, meeting awesome people from all over the world and having an amazing night out!</p>
+  <p>If that sounds fun to you, Krawl Through Krakow is simply unmissable. It's the ultimate tour of <a href="__KTK_HOME_URL__krakow-nightlife/">Krakow nightlife</a>, led by our friendly, professional pub crawl guides. From backpackers and travellers to local students, come ready to meet your crowd and make a night of it!</p></div>
 			</div><div class="et_pb_module et_pb_text et_pb_text_4 et_pb_text_align_center et_pb_bg_layout_light">
 				
 				
