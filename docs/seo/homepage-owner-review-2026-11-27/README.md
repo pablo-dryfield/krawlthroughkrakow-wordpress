@@ -1,6 +1,8 @@
 **Current scope: LOCAL ONLY.** Continue on the open branch with ordinary local commits and the shareable local preview tunnel. Do not upload to staging, install hosting helpers, purge caches, deploy, push, open a PR or merge for this review phase without a new owner instruction. The C01/C02 staging publication below already happened before this correction; it is retained as historical evidence. Leave staging untouched now, with no automatic rollback.
 
-Latest **local-only** copy: [C11 restores party atmosphere and keeps the bold since-2008 opening; the homepage calls the main product pub crawl](C11.md). Eight other modules receive terminology-only edits. NYE details stay explicit; no staging delivery is added.
+Latest **local-only** copy: [C12 returns to an atmospheric second-night invitation](C12.md), without repeated price, the wristband aside or homepage age/ID advice. How to Join retains the practical rules. No staging delivery is added.
+
+Earlier local-only copy: [C11 restores party atmosphere and keeps the bold since-2008 opening; the homepage calls the main product pub crawl](C11.md). Eight other modules receive terminology-only edits. NYE details stay explicit; no staging delivery is added.
 
 Earlier local-only copy: [C10 blends production sales energy with the bold shared-night-out hook and nightlife-guide link](C10.md). The repeated inclusions list is removed from this introductory block; offer details remain elsewhere. No staging delivery is added.
 

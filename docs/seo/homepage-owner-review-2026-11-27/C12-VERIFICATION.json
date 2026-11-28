@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T15:20:35.888748+00:00",
+  "scope": "LOCAL ONLY: ongoing branch and existing local-preview tunnel",
+  "comparisonReportItem": "C12",
+  "copy": "There are discounts for guests crazy enough to make it out a second night. Ready for round two? Ask your pub crawl leader about coming back for more!",
+  "checks": 31,
+  "views": 8,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "relatedNodeContracts": 32,
+  "phpHomepageIntegration": "passed",
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "other26TargetsAndOtherBodyHeadMarkupExactAfterC12Inverse": true,
+  "howToJoinAgeIdAndCashOnlineReturnInstructionsUnchanged": true,
+  "localPHP_SHA256": "e032a71d01074f60fe9dcbc8b8822de75b5a95ee40cf566eacaf619225245bb5",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "0d7c15e8ae4f1d09debbca0760ca3c7342470ecf517a162fc2c27fd6b2716ae4",
+    "before-local-edit.zip": "bb69caf1cb5d7549b290b53c219ecb15eb440aa2abc32618d13361a0aa19305d",
+    "age-only-intermediate.zip": "fe835112bf4cef3134946a24134fae6facd7f16d90d7fa755680ffd3b6812929",
+    "LOCAL-VERIFIED.json": "43807458ff19f7eaba719e3df178214b6d09265d5343df259febb27a314eb22b",
+    "FINAL-LOCAL-VERIFIED.json": "005f04056f9d1cf388f8115bccde07856ab074699c92f43b8b2f97dc876558a0",
+    "related-contracts.log": "fa282933a65c53a3d269ed2a30aa79eba82b5d925a9e3a3060462a426bd05a08"
+  }
+}

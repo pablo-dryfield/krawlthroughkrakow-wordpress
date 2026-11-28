@@ -378,10 +378,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>The pub crawl starts at <strong>9 PM</strong> and costs <strong>120 PLN per person</strong>. <a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">Choose your date and book online</a>.</p>
-  <p>The pub crawl is for guests aged <strong>18 and over</strong>. Bringing a valid ID is recommended.</p>
-  <p>Coming back for another night? For a cash return booking, speak with the pub crawl leader to confirm you joined a previous crawl.</p>
-  <p>For online return bookings, show your previous booking confirmation to the leader to receive a discount code, or use the code shared in the previous day's WhatsApp group.</p></div>
+				<div class="et_pb_text_inner"><p>There are discounts for guests crazy enough to make it out a second night. Ready for round two? Ask your pub crawl leader about coming back for more!</p></div>
 			</div>
 			</div>
 				
