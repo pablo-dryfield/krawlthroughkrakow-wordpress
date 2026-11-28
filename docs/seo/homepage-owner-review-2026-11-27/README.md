@@ -1,6 +1,10 @@
 **Current scope: LOCAL ONLY.** Continue on the open branch with ordinary local commits and the shareable local preview tunnel. Do not upload to staging, install hosting helpers, purge caches, deploy, push, open a PR or merge for this review phase without a new owner instruction. The C01/C02 staging publication below already happened before this correction; it is retained as historical evidence. Leave staging untouched now, with no automatic rollback.
 
-Latest **local-only** copy: [C14 restores atmosphere, repeats unlimited drinks with its one-hour scope, and retains guest pace](C14.md). Named alcohol types are omitted, including in three generic image descriptions. No Ads eligibility or staging delivery is claimed.
+Latest **local-only** tone: [C14 gets extra humour from ridiculous job titles and an unqualified party committee](C14-EXTRA.md). All agreed offer information, the one-hour scope and unlimited emphasis remain. No staging delivery is added.
+
+Earlier local-only wording: [C14 names drinking games and challenges, chatting and enjoying drinks your way](C14-GAMES.md). The first paragraph and both bold unlimited statements remain unchanged. No staging delivery is added.
+
+Earlier local-only copy: [C14 restores atmosphere, repeats unlimited drinks with its one-hour scope, and retains guest pace](C14.md). Named alcohol types are omitted, including in three generic image descriptions. No Ads eligibility or staging delivery is claimed.
 
 Earlier local-only copy: [C13 restores the production story with well over a decade](C13.md). The quoted sentence identifies C13 despite the owner naming C12; the agreed C12 price/return-guest paragraph remains unchanged. No staging delivery is added.
 

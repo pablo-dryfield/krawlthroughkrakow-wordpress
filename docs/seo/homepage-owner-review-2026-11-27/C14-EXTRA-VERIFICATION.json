@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T16:09:40.907957+00:00",
+  "scope": "LOCAL ONLY: ongoing branch and existing local-preview tunnel",
+  "comparisonReportItem": "C14 extra humour",
+  "workingBaseline": "verified local revision143, still uncommitted when owner requested this further tone change",
+  "comicAdditions": [
+    "Director of Having a Ridiculous Night",
+    "international party committee with absolutely no useful qualifications",
+    "Finally, a meeting worth attending",
+    "just here for the culture",
+    "beautifully unqualified committee"
+  ],
+  "retainedInformation": [
+    "wristband",
+    "Power Hour",
+    "one-hour duration",
+    "unlimited drinks repeated twice in bold",
+    "drinking games and challenges",
+    "chatting with new friends",
+    "drinks your way",
+    "night is yours",
+    "onward Krakow nightlife",
+    "optional upgrades listed separately"
+  ],
+  "checks": 33,
+  "views": 8,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "relatedNodeContracts": 32,
+  "phpHomepageIntegration": "passed",
+  "namedAlcoholTypesInRenderedTextLabelsMetadata": 0,
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "other26CopyTargetsAndOtherBodyHeadMarkupIncludingImageAttributesExact": true,
+  "recipeVersion": "2026-11-28.homepage-owner-17",
+  "localPHP_SHA256": "1a123bcbe479b28eb2779414ef0588b5e940128298ac9fba0c7688c8d7dc0dbd",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "11e615902fb2ccaa7917034e145b8c755b57a41626e9d9e32dda8b4a2955227f",
+    "before-local-edit.zip": "32217e22bc1be9bef7e17fa408f198e1651194e24c8f058595b2b581e4ac654a",
+    "expected-copy.html": "65b387773cda1fcfc9e8d6fa2d6c2671c89001ace938d22dfd9547ac2831389d",
+    "FINAL-VERIFIED.json": "853e811c776ddf08efdc47761137476eded7357df647a140cf73585aae7e10d1",
+    "related-contracts.log": "719614a2cf56eaa6cb0052000768e244b56689694877a22b68b49d4655076a85"
+  }
+}
