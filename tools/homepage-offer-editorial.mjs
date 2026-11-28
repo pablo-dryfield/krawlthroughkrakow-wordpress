@@ -30,12 +30,12 @@ export async function loadHomepageOfferRevision(){
  let html=await readFile(new URL('./content/homepage-offer.html',import.meta.url),'utf8');
  for(const [key,value] of Object.entries(values))html=html.replaceAll('{{'+key+'}}',value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#039;'));
  if(/\{\{|\}\}/.test(html))throw Error('Unresolved offer fact');
- return {sourceHtml,html,reviewedOn:facts.regular.price.reviewedOn,version:'2026-11-28.homepage-owner-27',sourceSha256:'3c4b3dd94697bcd942e20420aa136f973929412eb772132347f10fc752041d7e'};
+ return {sourceHtml,html,reviewedOn:facts.regular.price.reviewedOn,version:'2026-11-28.homepage-owner-28',sourceSha256:'3c4b3dd94697bcd942e20420aa136f973929412eb772132347f10fc752041d7e'};
 }
 
 export function reviseHomepageOffer(revision){
  if(!revision)return [];
- if(revision.version!=='2026-11-28.homepage-owner-27'||revision.reviewedOn!=='2026-11-27'||revision.sourceSha256!=='3c4b3dd94697bcd942e20420aa136f973929412eb772132347f10fc752041d7e'||typeof revision.sourceHtml!=='string'||!revision.sourceHtml.includes('main-content')||typeof revision.html!=='string')throw Error('Reviewed homepage offer source identity required');
+ if(revision.version!=='2026-11-28.homepage-owner-28'||revision.reviewedOn!=='2026-11-27'||revision.sourceSha256!=='3c4b3dd94697bcd942e20420aa136f973929412eb772132347f10fc752041d7e'||typeof revision.sourceHtml!=='string'||!revision.sourceHtml.includes('main-content')||typeof revision.html!=='string')throw Error('Reviewed homepage offer source identity required');
  const source=new DOMParser().parseFromString(revision.sourceHtml,'text/html');
  const templates=new DOMParser().parseFromString(revision.html,'text/html');
  const allowed=new Set(['.et_pb_blurb_3 .et_pb_module_header','.et_pb_blurb_3 .et_pb_blurb_description','.et_pb_blurb_4 .et_pb_blurb_description','.et_pb_blurb_5 .et_pb_blurb_description','.et_pb_blurb_6 .et_pb_module_header','.et_pb_blurb_7 .et_pb_module_header','.et_pb_text_3 .et_pb_text_inner','.et_pb_text_4 .et_pb_text_inner','.et_pb_text_5 .et_pb_text_inner','.et_pb_text_8 .et_pb_text_inner','.et_pb_text_10 .et_pb_text_inner','.et_pb_text_11 .et_pb_text_inner > :is(h2,h3)','.et_pb_text_12 .et_pb_text_inner','.et_pb_text_13 .et_pb_text_inner','.et_pb_text_15 .et_pb_text_inner','.et_pb_text_16 .et_pb_text_inner','.et_pb_blurb_8 .et_pb_module_header','.et_pb_blurb_11 .et_pb_blurb_description','.et_pb_blurb_12 .et_pb_blurb_description','.et_pb_blurb_13 .et_pb_module_header','.et_pb_blurb_13 .et_pb_blurb_description','.et_pb_text_24 .et_pb_text_inner','.et_pb_text_30 .et_pb_text_inner','.et_pb_text_33 .et_pb_text_inner']);
@@ -56,11 +56,12 @@ export function reviseHomepageOffer(revision){
   }
   const original=source.querySelectorAll('#main-content '+selector),current=document.querySelectorAll('#main-content '+selector);
   if(original.length!==1||current.length!==1)throw Error('Homepage offer target missing or ambiguous');
-  const target=current[0],html=template.innerHTML.trim();
-  if(!normalize(template.content.textContent)||target.closest('.et_pb_section_0')||target.querySelector('img,svg,iframe,script,style,form,input,button,[id],a[name]'))throw Error('Unexpected content inside homepage copy target');
+  const target=current[0],html=template.innerHTML.trim(),removeModule=selector==='.et_pb_text_13 .et_pb_text_inner'&&html==='';
+  if((!normalize(template.content.textContent)&&!removeModule)||target.closest('.et_pb_section_0')||target.querySelector('img,svg,iframe,script,style,form,input,button,[id],a[name]'))throw Error('Unexpected content inside homepage copy target');
+  if(removeModule&&(!target.parentElement.matches('.et_pb_module.et_pb_text.et_pb_text_13')||target.parentElement.children.length!==1||target.parentElement.hasAttribute('id')))throw Error('Unexpected homepage text module removal');
   if(target.innerHTML!==html&&normalize(target.textContent)!==normalize(original[0].textContent))throw Error('Homepage copy changed since source review');
-  pending.push({selector,target,html});
+  pending.push({selector,target,html,removeModule});
  }
- for(const {target,html} of pending)target.innerHTML=html;
- return pending.map(({selector})=>({selector,reviewedOn:revision.reviewedOn}));
+ for(const {target,html,removeModule} of pending)if(removeModule)target.parentElement.remove();else target.innerHTML=html;
+ return pending.map(({selector,removeModule})=>({selector,reviewedOn:revision.reviewedOn,...(removeModule?{action:'remove-text-module'}:{})}));
 }

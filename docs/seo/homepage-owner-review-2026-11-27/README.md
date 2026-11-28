@@ -1,6 +1,8 @@
 **Current scope: LOCAL ONLY.** Continue on the open branch with ordinary local commits and the shareable local preview tunnel. Do not upload to staging, install hosting helpers, purge caches, deploy, push, open a PR or merge for this review phase without a new owner instruction. The C01/C02 staging publication below already happened before this correction; it is retained as historical evidence. Leave staging untouched now, with no automatic rollback.
 
-Latest **local-only** items: [C15 production heading and C16 production paragraph with all named games bold](C15-C16.md). The venue range is explicitly4–5 more AFTER the open bar. C17 remains unchanged; no staging delivery is added.
+Latest **local-only** edit: [C17 repeated route paragraph and its text-only module removed](C17.md). C15/C16 and all bold games remain exact. No staging delivery is added.
+
+Earlier **local-only** items: [C15 production heading and C16 production paragraph with all named games bold](C15-C16.md). The venue range is explicitly4–5 more AFTER the open bar. C17 remains unchanged; no staging delivery is added.
 
 Earlier local-only sentence: [C14 says a special Pub Crawl cocktail menu will be provided at the open bar venue](C14-SPECIAL-MENU.md). All other copy remains unchanged. No staging delivery is added.
 
