@@ -26,3 +26,5 @@ Additional28November local decisions: Google count2,500+ in both homepage widget
 28 November terminology decision: call the main product **pub crawl**, without **regular**, throughout homepage visitor-facing copy and accessible labels. C11 plus eight other modules are updated locally. NYE retains its distinct event details; internal technical `regular` identifiers remain unchanged. See [scope and verification](C11.md).
 
 28 November follow-up: C12’s price opening is restored with **120 zł** bold, superseding the earlier omit-price choice for this paragraph. Both exact “The Original & the best Pub Crawl in Krakow since 2008” headings are black. Other heading colours remain selected as before. See [verification and trade-offs](C12-PRICE.md).
+
+28 November hero/naming follow-up: use **Pub Crawl in Krakow** in the top banner. Fresh local/public-local-preview text, accessible-label and metadata audits confirm the earlier removal of **regular** throughout the homepage; no further qualifier removal is needed. Internal technical identifiers retain their names. See [verification](HERO-NAMING.md).

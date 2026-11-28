@@ -259,7 +259,7 @@ $font_resilience_hash = substr( hash_file( 'sha256', ABSPATH . '/staging/wp-cont
 ktk_test_check( false === strpos( $body, 'ktk-hero-panel--pink' ), 'The default NYE campaign must retain the dark regular panel' );
 ktk_test_check( 1 === $xpath->query( '//a[@data-book="hero-nye"]' )->length, 'The default campaign must render the NYE booking link' );
 ktk_test_check( 1 === substr_count( $body, 'ktk-hero-banner--first' ) && 1 === substr_count( $body, 'ktk-hero-banner--last' ), 'Both halves of the shared poster caption must render exactly once' );
-ktk_test_check( false !== strpos( $body, 'The original &amp; best' ) && false !== strpos( $body, 'Pubcrawl in Krakow' ), 'The original cross-panel caption must remain selectable HTML' );
+ktk_test_check( false !== strpos( $body, 'The original &amp; best' ) && false !== strpos( $body, 'Pub Crawl in Krakow' ), 'The original cross-panel caption must remain selectable HTML' );
 foreach ( array( 'hero-statue-regular.svg', 'hero-statue-seasonal.svg' ) as $statue_asset ) {
     ktk_test_check( 1 === substr_count( $body, $statue_asset ), 'Original Illustrator artwork missing or duplicated: ' . $statue_asset );
 }

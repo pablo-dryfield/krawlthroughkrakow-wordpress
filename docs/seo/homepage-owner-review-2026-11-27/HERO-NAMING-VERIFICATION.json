@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T15:37:19.410726+00:00",
+  "scope": "LOCAL ONLY: ongoing branch and existing local-preview tunnel",
+  "bannerBefore": "Pubcrawl in Krakow",
+  "bannerAfter": "Pub Crawl in Krakow",
+  "checks": 23,
+  "views": 6,
+  "viewportWidths": [
+    320,
+    390,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "phpSyntax": "passed",
+  "phpHomepageIntegration": "passed",
+  "remainingRegularQualifiersInTextAccessibleLabelsAndMetadata": 0,
+  "additionalTerminologyEditsRequired": 0,
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "allOtherBodyHeadMarkupAnd27MaintainedCopyTargetsExact": true,
+  "heroPHP_SHA256": "147758ebe42d1dc12a17618d6a2470b4a36f5500613248e37f66e744d7a9f9ea",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "6fc0134ee486df11739a1ffc87bddac91e3dd10380c3ae5cdc4046e6b295c0d1",
+    "before-local-edit.zip": "2b061d09e0e5f2fcbb084fba6ad50dcc6b7f65a7cafe018b0cdebf705c932b29",
+    "LOCAL-VERIFIED.json": "fc77bc48a43517f9eaeb83d125a8cab02aa16fa9552638a5fc34a45df66bcfeb",
+    "NAMING-AUDIT.json": "d04018a5015d19a4ab8d53a71c5bbec3f0f1c29203a9a967d04ec6dafb86ed51"
+  }
+}

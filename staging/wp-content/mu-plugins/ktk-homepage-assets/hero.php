@@ -135,7 +135,7 @@ function ktk_homepage_seasonal_hero( $timestamp = null ) {
         </article>
         <article class="ktk-hero-panel ktk-hero-panel--seasonal ktk-hero-panel--<?php echo esc_attr( $campaign ); ?>" data-campaign="<?php echo esc_attr( $campaign ); ?>"<?php if ( $nye ) : ?> data-event-date="<?php echo esc_attr( $offers['nyeDate'] ); ?>" data-event-timezone="Europe/Warsaw" data-ktk-event-promotion="nye" data-ktk-promotion-ends="<?php echo esc_attr( $offers['nyePromotionEndsTimestamp'] ); ?>" data-ktk-promotion-state="<?php echo $expired ? 'expired' : 'current'; ?>"<?php endif; ?> aria-labelledby="ktk-hero-season-title">
             <?php echo ktk_homepage_hero_rays( true ); ?>
-            <p class="ktk-hero-banner ktk-hero-banner--last">Pubcrawl in Krakow</p>
+            <p class="ktk-hero-banner ktk-hero-banner--last">Pub Crawl in Krakow</p>
             <div class="ktk-hero-copy">
                 <h2 id="ktk-hero-season-title" class="ktk-hero-heading"><span class="ktk-hero-occasion"><?php echo $nye ? 'NYE' : 'Halloweekend'; ?></span> <span class="ktk-hero-brand"><?php echo esc_html( $offers['brand'] ); ?></span> <span class="ktk-hero-city">Krakow</span> <span class="ktk-hero-season-name"><span class="ktk-hero-season-pub">Pub</span> <span class="ktk-hero-season-crawl">Crawl</span></span></h2>
                 <?php if ( $nye ) : ?>

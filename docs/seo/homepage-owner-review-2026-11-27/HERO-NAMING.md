@@ -1,0 +1,13 @@
+# Local homepage hero spelling and naming audit
+
+**LOCAL ONLY — 28 November 2026.** The owner selects **Pub Crawl in Krakow** for the top cross-panel banner, replacing **Pubcrawl in Krakow**. This is a spacing/capitalisation correction for consistency, with no claimed search-performance gain. The main H1 already uses Krakow Pub Crawl and is unchanged. The existing uppercase visual treatment remains.
+
+The owner also reiterates that the main product should be named pub crawl, without regular, throughout the homepage. “Pub craw” in that follow-up is treated as the same intended pub crawl naming, not a request to introduce a misspelling. The earlier C11 terminology cleanup already removed all public regular qualifiers. A fresh audit of the local homepage and its normal public local-preview response finds none in body text, accessible labels, title or meta values. No additional terminology edit is needed; technical regular keys/classes/selectors remain untouched.
+
+Exactly one application file changes: the maintained hero PHP. Its existing integration-test caption witness is updated. All other 2,479 tracked application files remain exact, including CSS and generated homepage content. Inverting the single banner-text substitution restores all other body/head markup, the 27 maintained copy targets, links, artwork and accepted price/colour choices. No stylesheet or layout change is required.
+
+PHP syntax and homepage integration pass. The focused browser report passes 23 checks across six views at 320/390/1440px with JavaScript enabled and disabled: exact text, preserved main heading, no caption overlap/clipping/overflow/floating-tab coverage, original uppercase treatment and full-width page/header. No uncaught browser errors or external/nonread requests occur. A normal tunnel read confirms the corrected banner. The separate naming audit passes with zero remaining public qualifiers. Phone and desktop captures are retained below.
+
+[Phone hero](hero-naming-phone.png), [desktop hero](hero-naming-desktop.png), [verification](HERO-NAMING-VERIFICATION.json). Private evidence: `C:/Users/pjcam/.codex/tmp/ktk-homepage-owner-review-20261127/hero-pub-crawl-spelling/`.
+
+No hosting connection/helper/upload, staging/production mutation, cache purge, push, PR, merge or CI dispatch occurs. This local review adds no staging delivery. Historical totals remain 90 verified staging website deliveries / 94 records, eight completed finite batches and 40 unchanged original statuses/criteria. Production/D08, protected commerce/forms/functional consent, retained data, consumed approvals and closed/discarded decisions keep their scopes.
