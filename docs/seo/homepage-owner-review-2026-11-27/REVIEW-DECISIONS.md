@@ -21,12 +21,17 @@ Current review scope is **local only**: the existing branch, ordinary local comm
 | C17 | Remove the complete repeated route paragraph and its text-only module | [Local removal](C17.md) |
 | C18 | Restore exact production venue and photographer wording; retain guide link elsewhere | [Local copy and assessment](C18-C19.md) |
 | C19 | Restore exact production mission and closing text, including original line break | [Local copy and assessment](C18-C19.md) |
+| C20 | Use5+ in heading and sentence; minimum total includes opening venue | [Local copy](C20-C24.md) |
+| C21 | Restore production different-venues/entrance-fees description | [Local copy](C20-C24.md) |
+| C22 | Restore production prize sentence; retain krawl after withdrawn correction | [Local copy](C20-C24.md) |
+| C23 | Use PROFESSIONAL FUN GUIDES | [Local copy](C20-C24.md) |
+| C24 | Restore production best-parties description | [Local copy](C20-C24.md) |
 
 C07 retains the established since-2008 history without the original unsupported number-one assertion. This approval requires no application edit or rebuild. It preserves the existing heading element and all page structure. No ranking/conversion gain is claimed.
 
 The earlier C01/C02 changes were already published to staging before the owner corrected the scope to local-only. Preserve that dated history; this register does not relabel it or authorise rollback. Subsequent C04/C06 edits are local-only. Historical staging counts remain90 verified website deliveries/94records; C07 approval adds no delivery and changes none of the40 original workstream statuses/criteria.
 
-Items C08–C09 and C20–C27 have no whole-copy owner decision recorded in this local review register. The homepage-wide terminology cleanup below does not approve their complete wording. Continue the requested detailed pros/cons assessment before selecting later wording.
+Items C08–C09 and C25–C27 have no whole-copy owner decision recorded in this local review register. The homepage-wide terminology cleanup below does not approve their complete wording. Continue the requested detailed pros/cons assessment before selecting later wording.
 
 Additional28November local decisions: Google count2,500+ in both homepage widgets; quoted Discover/Explore headings black, with the inline nightlife link underlined. See [local verification](LOCAL-2026-11-28.md).
 

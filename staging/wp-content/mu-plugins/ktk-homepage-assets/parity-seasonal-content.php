@@ -679,8 +679,8 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				<div class="et_pb_blurb_content">
 					
 					<div class="et_pb_blurb_container">
-						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4">4-5 DIFFERENT VENUES</h3>
-						<div class="et_pb_blurb_description"><p>We will visit 4 to 5 different bars/clubs</p></div>
+						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4">5+ DIFFERENT VENUES</h3>
+						<div class="et_pb_blurb_description"><p>We will visit 5+ different bars/clubs</p></div>
 					</div>
 				</div>
 			</div>
@@ -758,7 +758,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 					
 					<div class="et_pb_blurb_container">
 						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4"><span>PRICELESS NIGHT OUT</span></h3>
-						<div class="et_pb_blurb_description"><p>Entry is included; the route can vary by night.</p></div>
+						<div class="et_pb_blurb_description"><p><span>Every night we go to different venues! Entrance fees included!</span></p></div>
 					</div>
 				</div>
 			</div>
@@ -782,7 +782,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 					
 					<div class="et_pb_blurb_container">
 						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4"><span>CONTESTS &amp; GAMES</span></h3>
-						<div class="et_pb_blurb_description"><p>Meet fellow travellers through optional games.</p></div>
+						<div class="et_pb_blurb_description"><p>Win our pub krawl t-shirts and much more!</p></div>
 					</div>
 				</div>
 			</div>
@@ -805,8 +805,8 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				<div class="et_pb_blurb_content">
 					
 					<div class="et_pb_blurb_container">
-						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4">PROFESSIONAL GUIDES</h3>
-						<div class="et_pb_blurb_description"><p>Follow the guides between bars and clubs.</p></div>
+						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4">PROFESSIONAL FUN GUIDES</h3>
+						<div class="et_pb_blurb_description"><p>We will bring you to the best&nbsp; parties in town!</p></div>
 					</div>
 				</div>
 			</div>
