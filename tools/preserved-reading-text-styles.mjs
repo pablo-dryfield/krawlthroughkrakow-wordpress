@@ -10,7 +10,7 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ".et_pb_text_7 .et_pb_text_inner",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "4d61cdf33ece5218d01fa2c11acd7421e767fb054dbfb69e64d9f85514da8ebb"
+    "bodySHA256": "5fe325ba99908e303801389d0e7f52d9a6ec4e73d1eb9a9bce2c9f92e8b0129a"
   },
   {
     "key": "blog",
@@ -24,7 +24,7 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ".et_pb_cta_0 .et_pb_promo_description",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "3dfe1772f8c09a99d0f14aa1b9ec1e82dc4dc4211ca958870c9ea5e986b6610f"
+    "bodySHA256": "2b11ec03c4349e03cb863b8f9761c773dd1d2011a8835c381087305fcc296b7e"
   },
   {
     "key": "krakow-hen-do",

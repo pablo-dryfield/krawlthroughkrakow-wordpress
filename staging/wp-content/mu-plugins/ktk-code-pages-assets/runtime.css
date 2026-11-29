@@ -908,3 +908,10 @@ body.ktk-code-page[data-ktk-page="post-welcome-to-alcohol"] #main-content form.w
 body.ktk-code-page[data-ktk-page="stagshens"] #main-content form.wpcf7-form[data-route-key="stagshens"][data-ktk-owned-enquiry="true"] .wpcf7-form-control-wrap { display: block; max-width: 100%; min-width: 0; }
 body.ktk-code-page[data-ktk-page="stagshens"] #main-content form.wpcf7-form[data-route-key="stagshens"][data-ktk-owned-enquiry="true"] .wpcf7-form-control:is(.wpcf7-text,.wpcf7-email,.wpcf7-textarea,.wpcf7-number,.wpcf7-date) { box-sizing: border-box; max-width: 100%; min-width: 0; }
 /* END Stagshens enquiry field containment */
+
+/* BEGIN Non-blog owner layout */
+@media (max-width: 980px) {
+  body.ktk-code-page[data-ktk-page="about-us"] #main-content .et_pb_section_0 { padding-top: 48px !important; }
+  body.ktk-code-page[data-ktk-page="about-us"] #main-content .et_pb_row_1 > .et_pb_column:first-child { margin-bottom: 66px !important; }
+}
+/* END Non-blog owner layout */

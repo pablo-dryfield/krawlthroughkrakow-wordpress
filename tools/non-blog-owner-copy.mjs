@@ -1,4 +1,4 @@
-import {readFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
 
 // Final, local owner wording overrides. Earlier technical/editorial recipes keep
 // their source witnesses; these exact text-node edits preserve their DOM.
@@ -16,16 +16,23 @@ export async function loadNonBlogOwnerCopy() {
       if(typeof change.before!=='string'||!change.before||typeof change.after!=='string'||change.before===change.after||!Number.isSafeInteger(change.count)||change.count<1||texts.has(change.before))throw Error('Exact unique owner text and occurrence count required');
       texts.add(change.before);
     }
+    const selectors=new Set();
+    for(const edit of row.content||[]){
+      const allowed=row.key==='about-us'?['.et_pb_text_4 h3','.et_pb_text_5 .et_pb_text_inner','.et_pb_text_12 .et_pb_text_inner > p:nth-of-type(2)','[data-ktk-operator-details]']:row.key==='how-to-join'?['.et_pb_text_1 .et_pb_text_inner']:[];
+      if(!allowed.includes(edit.selector)||selectors.has(edit.selector)||!['html','remove'].includes(edit.mode)||typeof edit.beforeHTML!=='string'||edit.mode==='html'&&typeof edit.html!=='string'||edit.mode==='remove'&&edit.selector!=='[data-ktk-operator-details]')throw Error('Explicit owner prose target required');
+      selectors.add(edit.selector);
+    }
   }
   return data.pages;
 }
 
 export function reviseNonBlogOwnerCopy({key,revision}) {
-  if(!revision||!revision.changes.length)return [];
+  if(!revision||!revision.changes.length&&!revision.content?.length)return [];
   if(revision.key!==key||key==='blog'||/^(?:post-|archive-)/.test(key))throw Error('Non-blog owner-copy identity required');
   const mains=document.querySelectorAll('#main-content');
   if(mains.length!==1)throw Error('One owner-copy main required');
-  const walker=document.createTreeWalker(mains[0],NodeFilter.SHOW_TEXT),nodes=[];
+  const candidate=mains[0].cloneNode(true);
+  const walker=document.createTreeWalker(candidate,NodeFilter.SHOW_TEXT),nodes=[];
   let node;
   while(node=walker.nextNode())if(!node.parentElement.closest('form,script,style,noscript'))nodes.push(node);
   const plans=[];
@@ -37,5 +44,39 @@ export function reviseNonBlogOwnerCopy({key,revision}) {
   // Validate every source node before making any edit. Text-only writes retain
   // links, semantic markup, media, accessibility attributes and form controls.
   for(const plan of plans)plan.target.data=plan.after;
-  return plans.map(()=>({type:'owner-non-blog-visible-copy'}));
+  for(const edit of revision.content||[]){
+    const matches=candidate.querySelectorAll(edit.selector);
+    if(matches.length!==1)throw Error('One owner prose target required: '+edit.selector);
+    const target=matches[0];
+    if(target.closest('form,nav,details,button,a')||target.querySelector('img,iframe,video,form,input,select,textarea,button,script,style')||(edit.mode==='remove'?target.outerHTML:target.innerHTML)!==edit.beforeHTML)throw Error('Exact inert owner prose source required: '+key+' '+edit.selector);
+    if(edit.mode==='remove'){target.remove();continue;}
+    const replacement=target.cloneNode(false);replacement.innerHTML=edit.html;
+    for(const n of replacement.querySelectorAll('*')){
+      if(!['P','A','STRONG','B','SPAN','EM','I','BR'].includes(n.tagName)||[...n.attributes].some(a=>n.tagName!=='A'||!['href','target','rel'].includes(a.name))||n.tagName==='A'&&!/^__KTK_HOME_URL__[a-z0-9/#-]+$/.test(n.getAttribute('href')||''))throw Error('Inert owner prose and portable internal links required');
+    }
+    target.innerHTML=replacement.innerHTML;
+  }
+  // A late prose mismatch never leaves a partially edited build document.
+  mains[0].replaceWith(candidate);
+  return [...plans.map(()=>({type:'owner-non-blog-visible-copy'})),...(revision.content||[]).map(edit=>({type:'owner-non-blog-report-choice',selector:edit.selector,id:edit.id}))];
+}
+
+export const nonBlogOwnerStyles='/* BEGIN Non-blog owner layout */\n@media (max-width: 980px) {\n  body.ktk-code-page[data-ktk-page="about-us"] #main-content .et_pb_section_0 { padding-top: 48px !important; }\n  body.ktk-code-page[data-ktk-page="about-us"] #main-content .et_pb_row_1 > .et_pb_column:first-child { margin-bottom: 66px !important; }\n}\n/* END Non-blog owner layout */\n';
+
+// Existing typography/form builders require their own exact final postlude.
+// Remove only this exact owner postlude before that pipeline and restore it last.
+export async function prepareNonBlogOwnerStyles(file){
+  const source=await readFile(file,'utf8');
+  if(!source.includes('/* BEGIN Non-blog owner layout */')&&!source.includes('/* END Non-blog owner layout */'))return;
+  if(source.split('/* BEGIN Non-blog owner layout */').length!==2||source.split('/* END Non-blog owner layout */').length!==2||!source.endsWith('\n'+nonBlogOwnerStyles))throw Error('Exact owner layout postlude required before rebuild');
+  await writeFile(file,source.slice(0,-nonBlogOwnerStyles.length-1));
+}
+
+export async function buildNonBlogOwnerStyles(file){
+  const source=await readFile(file,'utf8');
+  if(source.includes('/* BEGIN Non-blog owner layout */')||source.includes('/* END Non-blog owner layout */')){
+    if(source.split('/* BEGIN Non-blog owner layout */').length!==2||source.split('/* END Non-blog owner layout */').length!==2||!source.endsWith(nonBlogOwnerStyles))throw Error('Owner layout style drift');
+    return;
+  }
+  await writeFile(file,source+'\n'+nonBlogOwnerStyles);
 }

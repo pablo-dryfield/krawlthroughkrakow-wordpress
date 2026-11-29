@@ -22,6 +22,35 @@
           "after": "For the pub crawl, see the ",
           "count": 1
         }
+      ],
+      "content": [
+        {
+          "id": "P01-C02",
+          "mode": "html",
+          "selector": ".et_pb_text_4 h3",
+          "beforeHTML": "Read our guest reviews",
+          "html": "The Highest Rated Reviews don’t lie"
+        },
+        {
+          "id": "P01-C03",
+          "mode": "html",
+          "selector": ".et_pb_text_5 .et_pb_text_inner",
+          "beforeHTML": "<p>See what other travellers say about their nights with Krawl Through Krakow. Follow the platform links below to read their experiences in their own words.</p>",
+          "html": "<p><span>Who says you can’t trust everything you read online? Our glowing reviews are the real deal, and they’re here to shout from the rooftops about the blast you’re gonna have with us! We’re not just tooting our own horn; our fans are doing it for us! Dive into the sea of five-star raves, and you’ll know exactly why choosing us for your night out is a no-brainer.</span></p>"
+        },
+        {
+          "id": "P01-C04",
+          "mode": "html",
+          "selector": ".et_pb_text_12 .et_pb_text_inner > p:nth-of-type(2)",
+          "beforeHTML": "Our guides lead the group between venues and help you find the next stop. Check the joining information before heading out, and tell the team about questions or requirements relevant to your plans.",
+          "html": "Our guides make sure that <strong>everyone</strong> of our pub crawlers is kept safe as they explode into the nightlife culture of Poland and Krakow and all its awesome little nooks and crannies."
+        },
+        {
+          "id": "P01-C05",
+          "mode": "remove",
+          "selector": "[data-ktk-operator-details]",
+          "beforeHTML": "<section data-ktk-operator-details=\"2026-11-15.operator-trust-1\" aria-labelledby=\"ktk-operator-title\">\n<h2 id=\"ktk-operator-title\">Operator details</h2>\n<p>Krawl Through Krakow is operated by <strong>KRAKTIVITY SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</strong>.</p>\n<dl>\n<dt>Registered office</dt><dd>ul. Cegielniana 4A/27, 30-404 Kraków, Poland</dd>\n<dt>KRS</dt><dd>0001084157</dd>\n<dt>NIP</dt><dd>6762661275</dd>\n</dl>\n<p><a href=\"https://rejestr.io/krs/1084157/kraktivity\">Company registration details</a></p>\n<p>For the pub crawl, see the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting point and joining directions</a>.</p>\n</section>"
+        }
       ]
     },
     {
@@ -38,6 +67,15 @@
           "before": "The regular crawl starts at ",
           "after": "The pub crawl starts at ",
           "count": 1
+        }
+      ],
+      "content": [
+        {
+          "id": "P02-C01",
+          "mode": "html",
+          "selector": ".et_pb_text_1 .et_pb_text_inner",
+          "beforeHTML": "<p>Choose your date on the <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">Krakow pub crawl booking page</a>, check availability and the current price, and complete your booking online. Keep your booking confirmation handy.</p>\n  <p>The pub crawl starts at <strong>9 PM</strong> by Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Look for the guides and their pink umbrella. See the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting-point directions</a> before setting off.</p>\n  <p>Guests must be <strong>18 or over</strong>. Bringing a valid ID is recommended.</p>\n  <p>Coming back for another night? For a cash return booking, speak with the pub crawl leader to confirm you joined a previous crawl.</p>\n  <p>For online return bookings, show your previous booking confirmation to the leader to receive a discount code, or use the code shared in the previous day's WhatsApp group.</p>\n  <p>New Year's Eve has separate groups at 5 PM and 7:30 PM, with meeting points to be announced. Use the <a href=\"__KTK_HOME_URL__new-years-eve/\">NYE event details</a> for that night, rather than the regular meeting instructions.</p>\n  <p>Read our <a href=\"__KTK_HOME_URL__faqs/\">pub crawl FAQs</a> or <a href=\"__KTK_HOME_URL__contact/\">contact the local team</a> if you have questions before booking.</p>",
+          "html": "\n<p>Joining the Crawl is easy! To automatically guarantee a place on the crawl just <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">buy your ticket</a> online. It costs 120 zl and there’s discounts for returning customers.</p>\n<p>The pub crawl starts at <strong>9 PM</strong> by Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Look for the guides and their pink umbrella. See the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting-point directions</a> before setting off.</p>\n<p>If you do have any questions at all, or are interested in the <a href=\"__KTK_HOME_URL__other-tours/\" target=\"_blank\" rel=\"noopener noreferrer\">other activities</a> we offer, feel free to ask away and we’ll get straight back to you. You can also check out our <a href=\"__KTK_HOME_URL__faqs/\" target=\"_blank\" rel=\"noopener noreferrer\">FAQ’s page</a></p>\n<p>Guests must be <strong>18 or over</strong>. Bringing a valid ID is recommended.</p>\n"
         }
       ]
     },

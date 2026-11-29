@@ -81,13 +81,14 @@ import {prepareNyePromotion} from './nye-promotion.mjs';
 import {buildNyePromotionStyles} from './nye-promotion-styles.mjs';
 import {verifyNyeBackgroundImage,optimizeNyeBackgroundCss} from './nye-background-image.mjs';
 import {loadProductionBlogCopy,reviseProductionBlogCopy,productionBlogCopyHash} from './blog-production-copy.mjs';
-import {loadNonBlogOwnerCopy,reviseNonBlogOwnerCopy} from './non-blog-owner-copy.mjs';
+import {loadNonBlogOwnerCopy,reviseNonBlogOwnerCopy,buildNonBlogOwnerStyles,prepareNonBlogOwnerStyles} from './non-blog-owner-copy.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require(path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const root = path.resolve('.');
 const assets = path.join(root, 'staging/wp-content/mu-plugins/ktk-code-pages-assets');
 const codeOwnedEnquiryForms = await loadCodeOwnedEnquiryForms(root);
 const h01BusinessLegal = await loadH01BusinessLegalEditorial();
+await prepareNonBlogOwnerStyles(path.join(assets,'runtime.css'));
 await prepareH01CompetitionFormBuild(path.join(assets,'runtime.css'));
 await verifyNyeBackgroundImage();
 await buildMemorialStyles(path.join(assets,'runtime.css'));
@@ -488,6 +489,7 @@ try {
   }
   if(!partial&&!report.errors.length&&!report.missing.length){await buildPreservedReadingTextStyles(path.join(assets,'runtime.css'));}
   if(!partial&&!report.errors.length&&!report.missing.length){await buildShortViewportBookingStyles(path.join(assets,'runtime.css'));}
+  if(!partial&&!report.errors.length&&!report.missing.length){await buildNonBlogOwnerStyles(path.join(assets,'runtime.css'));}
   if ((!report.errors.length && !report.missing.length) || partial) {
     const redirects = {};
     for (const alias of manifest.aliases) {

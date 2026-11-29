@@ -2,7 +2,11 @@
 
 29 November 2026. This continues the owner review on `codex/staging-homepage-owner-review-20261127`. Changes stay local, with ordinary commits and no source push, PR, merge, CI dispatch, hosting upload, deployment or cache purge.
 
-## Product naming
+## Current page choices
+
+[About Us and How to Join decisions, layout fixes and verification](P01-P02.md) continue from local naming commit `4013ff9`. The comparison report and screenshots remain the original production/staging baseline.
+
+## Initial product-naming delivery
 
 The owner requests “pub crawl” in place of “regular pub crawl” throughout P01–P20. All 20 pages were checked. Twelve contain changes: P01, P02, P03, P04, P06, P08, P09, P13, P16, P17, P18 and P20. Thirty-one text fragments now use the requested name, including the equivalent “regular crawl”, “regular Krakow pub crawl” and “regular-crawl” labels. P02 and P09 descriptions also use the name consistently in metadata and structured data. The eight other page bodies already satisfy this naming request.
 
