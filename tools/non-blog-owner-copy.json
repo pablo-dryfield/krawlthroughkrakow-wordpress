@@ -76,6 +76,20 @@
           "selector": ".et_pb_text_1 .et_pb_text_inner",
           "beforeHTML": "<p>Choose your date on the <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">Krakow pub crawl booking page</a>, check availability and the current price, and complete your booking online. Keep your booking confirmation handy.</p>\n  <p>The pub crawl starts at <strong>9 PM</strong> by Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Look for the guides and their pink umbrella. See the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting-point directions</a> before setting off.</p>\n  <p>Guests must be <strong>18 or over</strong>. Bringing a valid ID is recommended.</p>\n  <p>Coming back for another night? For a cash return booking, speak with the pub crawl leader to confirm you joined a previous crawl.</p>\n  <p>For online return bookings, show your previous booking confirmation to the leader to receive a discount code, or use the code shared in the previous day's WhatsApp group.</p>\n  <p>New Year's Eve has separate groups at 5 PM and 7:30 PM, with meeting points to be announced. Use the <a href=\"__KTK_HOME_URL__new-years-eve/\">NYE event details</a> for that night, rather than the regular meeting instructions.</p>\n  <p>Read our <a href=\"__KTK_HOME_URL__faqs/\">pub crawl FAQs</a> or <a href=\"__KTK_HOME_URL__contact/\">contact the local team</a> if you have questions before booking.</p>",
           "html": "\n<p>Joining the Crawl is easy! To automatically guarantee a place on the crawl just <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">buy your ticket</a> online. It costs 120 zl and there’s discounts for returning customers.</p>\n<p>The pub crawl starts at <strong>9 PM</strong> by Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Look for the guides and their pink umbrella. See the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting-point directions</a> before setting off.</p>\n<p>If you do have any questions at all, or are interested in the <a href=\"__KTK_HOME_URL__other-tours/\" target=\"_blank\" rel=\"noopener noreferrer\">other activities</a> we offer, feel free to ask away and we’ll get straight back to you. You can also check out our <a href=\"__KTK_HOME_URL__faqs/\" target=\"_blank\" rel=\"noopener noreferrer\">FAQ’s page</a></p>\n<p>Guests must be <strong>18 or over</strong>. Bringing a valid ID is recommended.</p>\n"
+        },
+        {
+          "id": "P02-C02",
+          "mode": "html",
+          "selector": ".et_pb_blurb_2 .et_pb_module_header > span",
+          "beforeHTML": "TICKETS ONLINE",
+          "html": "120 zl"
+        },
+        {
+          "id": "P02-C03",
+          "mode": "html",
+          "selector": ".et_pb_cta_0 .et_pb_promo_description > [data-ktk-offer-copy]",
+          "beforeHTML": "<p>Book online, then meet the guides and their pink umbrella by Adam Statue in Krakow's Main Market Square for the regular 9 PM start.</p>\n  <p>For New Year's Eve, follow the <a href=\"__KTK_HOME_URL__new-years-eve/\">separate event times and meeting updates</a>.</p>",
+          "html": "<p><span>Buy your ticket online and we will be waiting for you at 9pm in front of Adam Statue, in the main market square. The guides will be there with a pink umbrella!</span></p>"
         }
       ]
     },

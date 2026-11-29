@@ -66,7 +66,7 @@ foreach (ktk_pages_registry()['routes'] as $route => $entry) {
 }
 $_SERVER['REQUEST_URI'] = '/staging/about-us/how-to-join/';
 $body = ktk_pages_static_body();
-foreach (array('HOW TO JOIN THE PUB CRAWL', '9 PM EVERY NIGHT', 'ADAM STATUE', 'TICKETS ONLINE', 'RESERVE YOUR SPOT!', 'THE MEETING POINT', 'Follow us!', 'Contact us:') as $text) {
+foreach (array('HOW TO JOIN THE PUB CRAWL', '9 PM EVERY NIGHT', 'ADAM STATUE', '120 zl', 'RESERVE YOUR SPOT!', 'THE MEETING POINT', 'Follow us!', 'Contact us:') as $text) {
     check(str_contains($body, $text), 'Complete content: ' . $text);
 }
 check(str_contains($body, '18 or over') && str_contains($body, 'Bringing a valid ID is recommended'), 'Confirmed eligibility is rendered without inventing mandatory ID');

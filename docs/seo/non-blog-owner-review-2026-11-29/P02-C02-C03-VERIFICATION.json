@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-29",
+  "environment": "local-only",
+  "baselineCommit": "2f6b341e7eb4506fd89fb671a998c73bfafc7602",
+  "decisions": {
+    "P02-C02": "production price label: 120 zl",
+    "P02-C03": "production CTA with pink umbrella",
+    "P02-C04": "keep-staging",
+    "P02-C05": "keep-staging",
+    "P02-C06": "keep-staging",
+    "P02-C07": "keep-staging",
+    "P02-C08": "keep-staging",
+    "P02-C09": "keep-staging",
+    "P02-C10": "keep-staging"
+  },
+  "buildRoutes": 116,
+  "buildChecks": 2320,
+  "relatedContracts": 24,
+  "phpChecks": 894,
+  "localViews": 18,
+  "localChecks": 82,
+  "localPassed": true,
+  "changedApplicationFiles": [
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/how-to-join.html"
+  ],
+  "otherApplicationFilesExact": 2479,
+  "blockedRequests": [],
+  "evidenceFiles": {
+    "BASELINE.json": "84eef351b8a23614c7304fa8ade231b9dad1c1c36244ceab17304aede31f24cf",
+    "BUILD.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "BUILD-VERIFICATION.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4",
+    "CONTRACTS.log": "0757e0c9fc6f861bc194245f08e7c414c947b814b2786b9d5f4558e2ed1f38f5",
+    "PHP.log": "2292706f53b411c70779d6ceb039929bbff98e39d2ec1b32538a412f9d797dc9",
+    "LOCAL-VERIFIED.json": "3582e9ba892c8bbd1a1996f7dccdfb23a801c894fe9be7c8a0627f1d4da7e83c"
+  }
+}

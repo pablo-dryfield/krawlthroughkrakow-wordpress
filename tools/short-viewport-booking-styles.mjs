@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 
 export const shortViewportBookingScope='body.ktk-code-page #ktk-cta';
-export const shortViewportBookingHeadingBodySHA256='2b11ec03c4349e03cb863b8f9761c773dd1d2011a8835c381087305fcc296b7e';
+export const shortViewportBookingHeadingBodySHA256='fee36b073476b73b671718ddb5cfb0a373f67bd4febb64acf9961879d48c753d';
 export const shortViewportBookingHeadingTargets=Object.freeze([
   {key:'how-to-join',selector:'.et_pb_blurb_4 .et_pb_module_header',bodySHA256:shortViewportBookingHeadingBodySHA256},
   {key:'contact',selector:'.et_pb_text_3 .et_pb_text_inner > h2',bodySHA256:'5deb37416064b833f4e0a4719e4fd58c730449ff065a38b78b0f7bca37ea913a'},

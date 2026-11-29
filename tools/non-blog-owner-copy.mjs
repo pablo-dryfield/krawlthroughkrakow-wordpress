@@ -18,7 +18,7 @@ export async function loadNonBlogOwnerCopy() {
     }
     const selectors=new Set();
     for(const edit of row.content||[]){
-      const allowed=row.key==='about-us'?['.et_pb_text_4 h3','.et_pb_text_5 .et_pb_text_inner','.et_pb_text_12 .et_pb_text_inner > p:nth-of-type(2)','[data-ktk-operator-details]']:row.key==='how-to-join'?['.et_pb_text_1 .et_pb_text_inner']:[];
+      const allowed=row.key==='about-us'?['.et_pb_text_4 h3','.et_pb_text_5 .et_pb_text_inner','.et_pb_text_12 .et_pb_text_inner > p:nth-of-type(2)','[data-ktk-operator-details]']:row.key==='how-to-join'?['.et_pb_text_1 .et_pb_text_inner','.et_pb_blurb_2 .et_pb_module_header > span','.et_pb_cta_0 .et_pb_promo_description > [data-ktk-offer-copy]']:[];
       if(!allowed.includes(edit.selector)||selectors.has(edit.selector)||!['html','remove'].includes(edit.mode)||typeof edit.beforeHTML!=='string'||edit.mode==='html'&&typeof edit.html!=='string'||edit.mode==='remove'&&edit.selector!=='[data-ktk-operator-details]')throw Error('Explicit owner prose target required');
       selectors.add(edit.selector);
     }
