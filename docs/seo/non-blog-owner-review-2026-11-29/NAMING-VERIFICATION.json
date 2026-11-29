@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-29",
+  "environment": "local-only",
+  "baselineCommit": "91c56ff87035d86ebd8bf2eb67ce84969c55a916",
+  "pagesReviewed": 20,
+  "pagesWithVisibleChanges": 12,
+  "textFragments": 31,
+  "metadataPages": [
+    "P02",
+    "P09"
+  ],
+  "localViews": 40,
+  "localChecks": 213,
+  "localPassed": true,
+  "applicationFiles": 2480,
+  "changedApplicationFiles": 14,
+  "otherApplicationFilesExact": 2466,
+  "perPage": [
+    {
+      "id": "P01",
+      "key": "about-us",
+      "route": "/about-us/",
+      "textFragments": 3
+    },
+    {
+      "id": "P02",
+      "key": "how-to-join",
+      "route": "/about-us/how-to-join/",
+      "textFragments": 2
+    },
+    {
+      "id": "P03",
+      "key": "contact",
+      "route": "/contact/",
+      "textFragments": 4
+    },
+    {
+      "id": "P04",
+      "key": "faqs",
+      "route": "/faqs/",
+      "textFragments": 8
+    },
+    {
+      "id": "P05",
+      "key": "gallery",
+      "route": "/gallery/",
+      "textFragments": 0
+    },
+    {
+      "id": "P06",
+      "key": "krakow-hen-do",
+      "route": "/krakow-hen-do/",
+      "textFragments": 1
+    },
+    {
+      "id": "P07",
+      "key": "krakow-nightlife",
+      "route": "/krakow-nightlife/",
+      "textFragments": 0
+    },
+    {
+      "id": "P08",
+      "key": "krakow-stag-do",
+      "route": "/krakow-stag-do/",
+      "textFragments": 2
+    },
+    {
+      "id": "P09",
+      "key": "meeting-point",
+      "route": "/meeting-point/",
+      "textFragments": 2
+    },
+    {
+      "id": "P10",
+      "key": "new-years-eve",
+      "route": "/new-years-eve/",
+      "textFragments": 0
+    },
+    {
+      "id": "P11",
+      "key": "other-tours",
+      "route": "/other-tours/",
+      "textFragments": 0
+    },
+    {
+      "id": "P12",
+      "key": "otherbarcrawls",
+      "route": "/otherbarcrawls/",
+      "textFragments": 0
+    },
+    {
+      "id": "P13",
+      "key": "privacy-policy",
+      "route": "/privacy-policy/",
+      "textFragments": 1
+    },
+    {
+      "id": "P14",
+      "key": "pub-crawl-drinking-games",
+      "route": "/pub-crawl-drinking-games/",
+      "textFragments": 0
+    },
+    {
+      "id": "P15",
+      "key": "pub-crawl-jobs",
+      "route": "/pub-crawl-jobs/",
+      "textFragments": 0
+    },
+    {
+      "id": "P16",
+      "key": "stagshens",
+      "route": "/stagshens/",
+      "textFragments": 3
+    },
+    {
+      "id": "P17",
+      "key": "student-trips-poland",
+      "route": "/student-trips-poland/",
+      "textFragments": 2
+    },
+    {
+      "id": "P18",
+      "key": "terms-and-conditions",
+      "route": "/terms-and-conditions/",
+      "textFragments": 1
+    },
+    {
+      "id": "P19",
+      "key": "testimonials",
+      "route": "/testimonials/",
+      "textFragments": 0
+    },
+    {
+      "id": "P20",
+      "key": "tour-service-disclaimer",
+      "route": "/tour-service-disclaimer/",
+      "textFragments": 2
+    }
+  ],
+  "evidenceFiles": {
+    "BASELINE.json": "8f751f4da38ed435fe4773d78d68e9e24c10aefd5a942cebf2c1ecf9901e5319",
+    "LOCAL-TEXT-INVERSE.json": "ed8d0b4a095c95646cfa917725dc30f37709e258aef7259adee8abcbabf1a429",
+    "LOCAL-VERIFIED.json": "e7b5154cb31bc3a8ac041319367bbc692fcb0b62cd03d195c0a5fcbe09fe65f8",
+    "BUILD.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "CONTRACTS.log": "9a812c0728181ff070c7945e823d1beca43a05d04743a05bc7671e76411713ca",
+    "PHP-INTEGRATION.log": "2292706f53b411c70779d6ceb039929bbff98e39d2ec1b32538a412f9d797dc9",
+    "BUILD-VERIFICATION.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4"
+  },
+  "buildRoutes": 116,
+  "buildChecks": 2320,
+  "buildPassed": 2320,
+  "relatedContracts": 24,
+  "phpIntegrationChecks": 894
+}

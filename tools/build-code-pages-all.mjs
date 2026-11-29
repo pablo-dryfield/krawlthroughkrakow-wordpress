@@ -81,6 +81,7 @@ import {prepareNyePromotion} from './nye-promotion.mjs';
 import {buildNyePromotionStyles} from './nye-promotion-styles.mjs';
 import {verifyNyeBackgroundImage,optimizeNyeBackgroundCss} from './nye-background-image.mjs';
 import {loadProductionBlogCopy,reviseProductionBlogCopy,productionBlogCopyHash} from './blog-production-copy.mjs';
+import {loadNonBlogOwnerCopy,reviseNonBlogOwnerCopy} from './non-blog-owner-copy.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require(path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const root = path.resolve('.');
@@ -191,6 +192,7 @@ validateSeoRoutes(manifest.routes.map(row => row.route));
 // Code-page display snapshots are independent of homepage-only owner revisions.
 const reviewCounts=JSON.parse(await readFile(new URL('./code-page-review-snapshot.json',import.meta.url),'utf8'));
 const productionBlogCopy=await loadProductionBlogCopy();
+const nonBlogOwnerCopy=await loadNonBlogOwnerCopy();
 const seoBaseline=JSON.parse(await readFile('docs/code-pages/production-readiness/production-seo-baseline.json','utf8'));
 if(seoBaseline.errors.length||seoBaseline.routes.length!==manifest.routes.length)throw new Error('Complete read-only production SEO baseline required');
 const productionSeo=new Map(seoBaseline.routes.map(row=>[row.key,row]));
@@ -448,6 +450,8 @@ try {
         contentRevisions.push(...await page.evaluate(reviseProductionBlogCopy,{key:route.key,revision:productionCopy}));
         report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};
       }
+      const ownerCopy=await page.evaluate(reviseNonBlogOwnerCopy,{key:route.key,revision:nonBlogOwnerCopy.find(row=>row.key===route.key)});
+      if(ownerCopy.length){contentRevisions.push(...ownerCopy);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
       const portable=await page.evaluate(()=>document.body.innerHTML);
       const [shell, main] = portable.split('\n__KTK_SPLIT_MAIN__\n');
       if (!main || !shell.includes('__KTK_PAGE_MAIN_CONTENT__')) throw new Error('Template split failed');

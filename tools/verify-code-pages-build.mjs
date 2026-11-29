@@ -6,6 +6,7 @@ import path from 'node:path';
 import {reviseCodePageContent} from './code-pages-content-revisions.mjs';
 import {loadH01BusinessLegalEditorial,reviseH01BusinessLegalEditorial,h01CompetitionSummary,reviseH01CompetitionSummary} from './h01-business-legal-editorial.mjs';
 import {loadProductionBlogCopy,reviseProductionBlogCopy} from './blog-production-copy.mjs';
+import {loadNonBlogOwnerCopy,reviseNonBlogOwnerCopy} from './non-blog-owner-copy.mjs';
 import {codePageDescription, validateSeoRoutes} from './code-pages-seo.mjs';
 import {reviseSemanticHeadings} from './semantic-headings.mjs';
 import {buildCodePageSchema,codePageSchemaFacts} from './code-pages-schema.mjs';
@@ -110,6 +111,7 @@ validateSeoRoutes(manifest.routes.map(row=>row.route));
 const seoBaseline=JSON.parse(await readFile('docs/code-pages/production-readiness/production-seo-baseline.json','utf8'));
 const reviewCounts=JSON.parse(await readFile(new URL('./code-page-review-snapshot.json',import.meta.url),'utf8'));
 const productionBlogCopy=await loadProductionBlogCopy();
+const nonBlogOwnerCopy=await loadNonBlogOwnerCopy();
 const definitions=JSON.parse(execFileSync('php',['-r',"define('ABSPATH', __DIR__); $data=array(); foreach(glob($argv[1].'/pages/*.php') as $file){$p=require $file;$data[$p['key']]=$p;} echo json_encode($data);",base],{maxBuffer:20*1024*1024}).toString());
 const checks=[];const check=(key,name,pass,detail)=>checks.push({key,name,pass:!!pass,detail});
 const browser=await chromium.launch({channel:'chrome',headless:true});
@@ -179,6 +181,7 @@ async function facts(html,revision){
   // The real builder strips captured MediaElement controls before serialization.
   await page.evaluate(()=>document.querySelectorAll('#main-content .mejs-controls,#main-content .mejs-layers').forEach(n=>n.remove()));
   await page.evaluate(reviseProductionBlogCopy,{key:revision.key,revision:productionBlogCopy.find(row=>row.key===revision.key),sourceReference:true});
+  await page.evaluate(reviseNonBlogOwnerCopy,{key:revision.key,revision:nonBlogOwnerCopy.find(row=>row.key===revision.key)});
  }
  return page.evaluate(()=>{const root=document.querySelector('#main-content');root.querySelectorAll('script,style,noscript,.mejs-controls,.mejs-layers,video a,[data-single-product-id],[data-ktk-booking-product]').forEach(e=>e.remove());return {text:root.textContent.replace(/\s+/g,' ').trim(),missingAlt:root.querySelectorAll('img:not([alt])').length,sections:root.querySelectorAll('.et_pb_section').length,headings:[...root.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(e=>({tag:e.tagName,text:e.textContent.trim()})),primary:root.querySelectorAll('h1').length,forms:root.querySelectorAll('form.et_pb_contact_form,form.wpcf7-form').length,scripts:root.querySelectorAll('script').length,handlers:[...root.querySelectorAll('*')].flatMap(e=>[...e.attributes].filter(a=>/^on/i.test(a.name)).map(a=>a.name))};});
 }

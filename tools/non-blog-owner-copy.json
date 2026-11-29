@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-29",
+  "pages": [
+    {
+      "id": "P01",
+      "key": "about-us",
+      "route": "/about-us/",
+      "changes": [
+        {
+          "before": "Krawl Through Krakow has been bringing travellers together for nights out in Krakow since 2008. Join the regular pub crawl for a shared evening with other visitors and our guides.",
+          "after": "Krawl Through Krakow has been bringing travellers together for nights out in Krakow since 2008. Join the pub crawl for a shared evening with other visitors and our guides.",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl meets at 9 PM by Adam Mickiewicz Monument in Krakow's Main Market Square. Look for our pink umbrella. Read ",
+          "after": "The pub crawl meets at 9 PM by Adam Mickiewicz Monument in Krakow's Main Market Square. Look for our pink umbrella. Read ",
+          "count": 1
+        },
+        {
+          "before": "For the regular pub crawl, see the ",
+          "after": "For the pub crawl, see the ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "key": "how-to-join",
+      "route": "/about-us/how-to-join/",
+      "changes": [
+        {
+          "before": "regular Krakow pub crawl booking page",
+          "after": "Krakow pub crawl booking page",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl starts at ",
+          "after": "The pub crawl starts at ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "key": "contact",
+      "route": "/contact/",
+      "changes": [
+        {
+          "before": "Regular-crawl meeting information",
+          "after": "Pub crawl meeting information",
+          "count": 1
+        },
+        {
+          "before": "Book your regular Krakow pub crawl",
+          "after": "Book your Krakow pub crawl",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl meets at ",
+          "after": "The pub crawl meets at ",
+          "count": 1
+        },
+        {
+          "before": "For the regular pub crawl, see the ",
+          "after": "For the pub crawl, see the ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "key": "faqs",
+      "route": "/faqs/",
+      "changes": [
+        {
+          "before": "current prices and available dates for the regular pub crawl",
+          "after": "current prices and available dates for the pub crawl",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl is for guests aged ",
+          "after": "The pub crawl is for guests aged ",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl starts at 9 PM. Check ",
+          "after": "The pub crawl starts at 9 PM. Check ",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl includes entry to 4-5 bars and clubs. The route can vary from night to night, so follow your guides rather than planning around a guaranteed list of named venues.",
+          "after": "The pub crawl includes entry to 4-5 bars and clubs. The route can vary from night to night, so follow your guides rather than planning around a guaranteed list of named venues.",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl starts at 9 PM, with a 1-hour open bar before continuing between venues. Ask your leader about that night's route and timings.",
+          "after": "The pub crawl starts at 9 PM, with a 1-hour open bar before continuing between venues. Ask your leader about that night's route and timings.",
+          "count": 1
+        },
+        {
+          "before": "A photographer is part of the regular crawl. Ask the team about photos from the night you joined.",
+          "after": "A photographer is part of the pub crawl. Ask the team about photos from the night you joined.",
+          "count": 1
+        },
+        {
+          "before": "Join the regular crawl at 9 PM by Adam Statue, with a 1-hour open bar and entry to 4-5 venues. ",
+          "after": "Join the pub crawl at 9 PM by Adam Statue, with a 1-hour open bar and entry to 4-5 venues. ",
+          "count": 1
+        },
+        {
+          "before": "Book the regular pub crawl online",
+          "after": "Book the pub crawl online",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "key": "gallery",
+      "route": "/gallery/",
+      "changes": []
+    },
+    {
+      "id": "P06",
+      "key": "krakow-hen-do",
+      "route": "/krakow-hen-do/",
+      "changes": [
+        {
+          "before": " the regular pub crawl brings together other travellers. If your group wants a private activity or space, ask what can be arranged rather than assuming exclusivity.",
+          "after": " the pub crawl brings together other travellers. If your group wants a private activity or space, ask what can be arranged rather than assuming exclusivity.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "key": "krakow-nightlife",
+      "route": "/krakow-nightlife/",
+      "changes": []
+    },
+    {
+      "id": "P08",
+      "key": "krakow-stag-do",
+      "route": "/krakow-stag-do/",
+      "changes": [
+        {
+          "before": " the regular pub crawl is a social night with other travellers. Ask about private arrangements and activity-specific group requirements before committing.",
+          "after": " the pub crawl is a social night with other travellers. Ask about private arrangements and activity-specific group requirements before committing.",
+          "count": 1
+        },
+        {
+          "before": "For the regular crawl, participants must be 18 or older; bringing valid ID is recommended. See ",
+          "after": "For the pub crawl, participants must be 18 or older; bringing valid ID is recommended. See ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "key": "meeting-point",
+      "route": "/meeting-point/",
+      "changes": [
+        {
+          "before": "For the regular Krakow pub crawl, meet at ",
+          "after": "For the Krakow pub crawl, meet at ",
+          "count": 1
+        },
+        {
+          "before": "bookable regular-crawl dates",
+          "after": "bookable pub crawl dates",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "key": "new-years-eve",
+      "route": "/new-years-eve/",
+      "changes": []
+    },
+    {
+      "id": "P11",
+      "key": "other-tours",
+      "route": "/other-tours/",
+      "changes": []
+    },
+    {
+      "id": "P12",
+      "key": "otherbarcrawls",
+      "route": "/otherbarcrawls/",
+      "changes": []
+    },
+    {
+      "id": "P13",
+      "key": "privacy-policy",
+      "route": "/privacy-policy/",
+      "changes": [
+        {
+          "before": "For the regular pub crawl, see the ",
+          "after": "For the pub crawl, see the ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "key": "pub-crawl-drinking-games",
+      "route": "/pub-crawl-drinking-games/",
+      "changes": []
+    },
+    {
+      "id": "P15",
+      "key": "pub-crawl-jobs",
+      "route": "/pub-crawl-jobs/",
+      "changes": []
+    },
+    {
+      "id": "P16",
+      "key": "stagshens",
+      "route": "/stagshens/",
+      "changes": [
+        {
+          "before": "Planning a stag or hen celebration in Krakow? Choose a shared night with other travellers on the regular pub crawl, or tell us which group activities you would like to compare. Start with what suits the people in your group and leave time between plans.",
+          "after": "Planning a stag or hen celebration in Krakow? Choose a shared night with other travellers on the pub crawl, or tell us which group activities you would like to compare. Start with what suits the people in your group and leave time between plans.",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl starts at 9 PM and is for participants aged 18 or older. Bringing valid ID is recommended. Read ",
+          "after": "The pub crawl starts at 9 PM and is for participants aged 18 or older. Bringing valid ID is recommended. Read ",
+          "count": 1
+        },
+        {
+          "before": "Check venue entry and dress requirements before choosing outfits or activities. Ask about any private arrangements instead of assuming the regular public crawl includes exclusive space, guaranteed admission or priority entry.",
+          "after": "Check venue entry and dress requirements before choosing outfits or activities. Ask about any private arrangements instead of assuming the pub crawl includes exclusive space, guaranteed admission or priority entry.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "key": "student-trips-poland",
+      "route": "/student-trips-poland/",
+      "changes": [
+        {
+          "before": "The regular ",
+          "after": "The ",
+          "count": 1
+        },
+        {
+          "before": "Decide whether you want the social regular pub crawl or wish to enquire about private plans. They are not the same booking.",
+          "after": "Decide whether you want the social pub crawl or wish to enquire about private plans. They are not the same booking.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "P18",
+      "key": "terms-and-conditions",
+      "route": "/terms-and-conditions/",
+      "changes": [
+        {
+          "before": "For the regular pub crawl, see the ",
+          "after": "For the pub crawl, see the ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "P19",
+      "key": "testimonials",
+      "route": "/testimonials/",
+      "changes": []
+    },
+    {
+      "id": "P20",
+      "key": "tour-service-disclaimer",
+      "route": "/tour-service-disclaimer/",
+      "changes": [
+        {
+          "before": "For the regular pub crawl, see the ",
+          "after": "For the pub crawl, see the ",
+          "count": 1
+        },
+        {
+          "before": "For the regular crawl, read ",
+          "after": "For the pub crawl, read ",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

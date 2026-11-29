@@ -3,14 +3,14 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 
 export const shortViewportBookingScope='body.ktk-code-page #ktk-cta';
-export const shortViewportBookingHeadingBodySHA256='2e28998154f19b8d625f1c4d1f22a03ea42431f038334336e2e8db3c087b15eb';
+export const shortViewportBookingHeadingBodySHA256='3dfe1772f8c09a99d0f14aa1b9ec1e82dc4dc4211ca958870c9ea5e986b6610f';
 export const shortViewportBookingHeadingTargets=Object.freeze([
   {key:'how-to-join',selector:'.et_pb_blurb_4 .et_pb_module_header',bodySHA256:shortViewportBookingHeadingBodySHA256},
-  {key:'contact',selector:'.et_pb_text_3 .et_pb_text_inner > h2',bodySHA256:'00f06aa289be5f09bcedc016d230e96a96d53d8e0c281a00a24877a5a3bede6a'},
-  {key:'faqs',selector:'.et_pb_text_3 .et_pb_text_inner > h2',bodySHA256:'ba00cc51ac5b11b2a99167de92a99510bdbb29ee2229a1983ca5b02e21b0a039'},
+  {key:'contact',selector:'.et_pb_text_3 .et_pb_text_inner > h2',bodySHA256:'5deb37416064b833f4e0a4719e4fd58c730449ff065a38b78b0f7bca37ea913a'},
+  {key:'faqs',selector:'.et_pb_text_3 .et_pb_text_inner > h2',bodySHA256:'3b57a98ab69fb3582e70a0903d57f8e9d564d8fc3fcfc7915425ead93ad88ca4'},
   {key:'krakow-nightlife',selector:'.et_pb_text_9 .et_pb_text_inner > h2',bodySHA256:'773eccde5d0eb77c7a49f340056c0ab768fb91405a6a44e73c677ecb57918e39'},
   {key:'blog',selector:'.et_pb_text_0 .et_pb_text_inner > h2',bodySHA256:'0d55825365fe3d8b341cf28861af9000d9c8f9057ce0c912bd2f0d497036b728'},
-  {key:'tour-service-disclaimer',selector:'.et_pb_text_2 .et_pb_text_inner > h2',bodySHA256:'acc92eb41bfb7012c40a9c89c0eb8ac758ade9807e0a14501156ca100397a036'}
+  {key:'tour-service-disclaimer',selector:'.et_pb_text_2 .et_pb_text_inner > h2',bodySHA256:'be87f32a94a7d51172e3ce06a557652633988ac41bbb178132a425073304270c'}
 ].map(Object.freeze));
 export const shortViewportBookingHeadingScope=':is('+shortViewportBookingHeadingTargets.map(t=>'body.ktk-code-page[data-ktk-page="'+t.key+'"] #main-content '+t.selector).join(',')+')';
 export const shortViewportBookingStyles='/* BEGIN Short viewport booking control */\n'+shortViewportBookingScope+' { right: 26px; }\n@media (max-height: 300px) {\n  '+shortViewportBookingScope+' { top: 8px; right: 23px; font-size: clamp(10px, 10vh, 20px); line-height: 20px; padding: 12px; }\n}\n@media (max-height: 300px) and (max-width: 600px) {\n  '+shortViewportBookingHeadingScope+' { padding-right: 32px; }\n}\n'+shortViewportBookingScope+':focus-visible { outline: 3px solid #fff; outline-offset: -3px; }\n/* END Short viewport booking control */\n';

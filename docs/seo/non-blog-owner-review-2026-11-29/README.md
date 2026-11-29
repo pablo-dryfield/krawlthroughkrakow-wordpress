@@ -1,0 +1,26 @@
+# P01–P20 local owner review
+
+29 November 2026. This continues the owner review on `codex/staging-homepage-owner-review-20261127`. Changes stay local, with ordinary commits and no source push, PR, merge, CI dispatch, hosting upload, deployment or cache purge.
+
+## Product naming
+
+The owner requests “pub crawl” in place of “regular pub crawl” throughout P01–P20. All 20 pages were checked. Twelve contain changes: P01, P02, P03, P04, P06, P08, P09, P13, P16, P17, P18 and P20. Thirty-one text fragments now use the requested name, including the equivalent “regular crawl”, “regular Krakow pub crawl” and “regular-crawl” labels. P02 and P09 descriptions also use the name consistently in metadata and structured data. The eight other page bodies already satisfy this naming request.
+
+This makes the main product name consistent and removes an unnecessary qualifier. Explicit NYE event names, times and separate instructions preserve the practical distinction between events. This wording choice does not establish a ranking or conversion gain. Other uses of “regular” that describe meeting arrangements or distinguish items in an offer list are outside this phrase replacement.
+
+The maintained final text pass in `tools/non-blog-owner-copy.mjs` and its 20-page recipe preserve the previous technical recipes. It requires exact source text and occurrence counts, validates every edit before applying it, and changes text nodes only. The two maintained SEO-description strings are updated at source. Typography witness hashes are refreshed; their stylesheet output stays exact.
+
+## Verification
+
+- Full 116-page rebuild: zero missing pages or errors; 2,320/2,320 independent build checks pass.
+- Existing related contracts: 24/24 pass. PHP integration: 894/894 pass.
+- Local review: 213/213 checks across 40 desktop/phone views, including all 20 routes, correct primary headings, product naming, metadata and no horizontal page overflow.
+- All 20 generated bodies equal their original bodies with only the approved text operations applied. Twelve deliberate late source mismatches are rejected before any partial edit.
+- Only 14 of 2,480 tracked application files change: twelve HTML bodies and two PHP page definitions. The other 2,466 files remain byte-exact, including blogs, homepage, shared styles/scripts, commerce and forms. Original link destinations, semantic markup, media, accessibility attributes and form controls are preserved by the exact text-only comparison.
+- Zero collection requests, form submissions or real emails occur. The existing non-blog comparison HTML and screenshots remain the dated production/staging baseline; they are not relabelled as screenshots of this local candidate.
+
+An early build was interrupted before completion to reload the refreshed typography witnesses; its partial asset-manifest write was restored exactly from the baseline before the successful full build. The ensuing manifest-guard failure and the initial missing Node dependency-path test failure remain in the private evidence folder. The final runs above use the complete manifest and existing dependency path; no dependencies were installed.
+
+Machine-readable summary: [NAMING-VERIFICATION.json](NAMING-VERIFICATION.json). Original baseline, exact inverse results, local browser results and command logs are retained at `C:/Users/pjcam/.codex/tmp/ktk-nonblog-owner-review-20261129/`.
+
+This is local review work, not a new staging delivery. Both operational roadmaps retain revision158, 93 verified staging website deliveries and 97 records. Production/D08, retained data, functional consent and previously closed decisions keep their existing boundaries.

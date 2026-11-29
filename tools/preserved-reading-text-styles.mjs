@@ -10,7 +10,7 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ".et_pb_text_7 .et_pb_text_inner",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "ea0ad0f5f16c4a425328da4120184243a67115c12a1cadd57c55893d2426d22c"
+    "bodySHA256": "4d61cdf33ece5218d01fa2c11acd7421e767fb054dbfb69e64d9f85514da8ebb"
   },
   {
     "key": "blog",
@@ -24,14 +24,14 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ".et_pb_cta_0 .et_pb_promo_description",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "2e28998154f19b8d625f1c4d1f22a03ea42431f038334336e2e8db3c087b15eb"
+    "bodySHA256": "3dfe1772f8c09a99d0f14aa1b9ec1e82dc4dc4211ca958870c9ea5e986b6610f"
   },
   {
     "key": "krakow-hen-do",
     "selector": ":is(.et_pb_text_0,.et_pb_text_1,.et_pb_text_2,.et_pb_text_3,.et_pb_text_4,.et_pb_text_5,.et_pb_text_6) .et_pb_text_inner",
     "roots": 7,
     "align": "preserve",
-    "bodySHA256": "3bb4cd504717036fb65f4addaa731a344448ec56f481e4e68832c50bd8a599e0"
+    "bodySHA256": "78244b7f063902dc23e03079a1d5c5266c4859e47911e36c3d3aca3b07ad8abc"
   },
   {
     "key": "other-tours",
@@ -59,14 +59,14 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ".et_pb_text_2 [data-ktk-group-planning-review=\"2026-11-14\"]",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "83ee2e42f4397128ed23f8ea85e92429660dd466db23c060928bff9966789287"
+    "bodySHA256": "c0b0e0b298b389217f00acececafea43d2728d1b672fa85102cbd2d163b72aa0"
   },
   {
     "key": "tour-service-disclaimer",
     "selector": ".et_pb_text_1 .et_pb_text_inner",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "acc92eb41bfb7012c40a9c89c0eb8ac758ade9807e0a14501156ca100397a036"
+    "bodySHA256": "be87f32a94a7d51172e3ce06a557652633988ac41bbb178132a425073304270c"
   }
 ].map(Object.freeze));
 export const preservedReadingScope=':is('+preservedReadingTargets.map(t=>'body.ktk-code-page[data-ktk-page="'+t.key+'"] #main-content '+t.selector).join(',')+')';
