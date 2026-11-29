@@ -10,6 +10,8 @@
 
 [Contact decisions, owner batch three](P03.md) keep C01/C02 and C04–C09, removing only the added C03 operator section.
 
+[FAQ decisions, owner batch four](P04.md) apply C01–C15 with the owner’s clarified times, contact-based discounts and omitted numerical claims; C16–C21 improvements remain.
+
 ## Initial product-naming delivery
 
 The owner requests “pub crawl” in place of “regular pub crawl” throughout P01–P20. All 20 pages were checked. Twelve contain changes: P01, P02, P03, P04, P06, P08, P09, P13, P16, P17, P18 and P20. Thirty-one text fragments now use the requested name, including the equivalent “regular crawl”, “regular Krakow pub crawl” and “regular-crawl” labels. P02 and P09 descriptions also use the name consistently in metadata and structured data. The eight other page bodies already satisfy this naming request.

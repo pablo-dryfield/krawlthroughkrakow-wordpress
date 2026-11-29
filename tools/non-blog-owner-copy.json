@@ -173,6 +173,123 @@
           "after": "Book the pub crawl online",
           "count": 1
         }
+      ],
+      "content": [
+        {
+          "id": "P04-C01",
+          "mode": "html",
+          "selector": ".et_pb_text_1 .et_pb_text_inner",
+          "beforeHTML": "<p>Planning your night with Krawl Through Krakow? Find answers about booking, the regular meeting point, returning for another crawl and what to expect with the group.</p>\n  <p>The regular offer includes a 1-hour open bar, entry to 4-5 bars and clubs, welcome shots, guides and a photographer. Check your selected date and any optional extras on the booking page. New Year's Eve has a separate offer and meeting arrangements.</p>",
+          "html": "\n<p><span>Welcome to the FAQ page of Krawl Through Krakow, your ultimate guide to exploring <a href=\"__KTK_HOME_URL__krakow-nightlife/\">Krakow nightlife</a> with our professional guides.</span><span></span></p>\n<p><span>Our mission is to ensure that every traveler gets the most out of their visit, which is why we’ve compiled a comprehensive list of frequently asked questions to assist you in planning your adventure. We’re here to help you experience Krakow like never before. Let’s party together!</span></p>\n"
+        },
+        {
+          "id": "P04-C02",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_0 .et_pb_toggle_content",
+          "beforeHTML": "<p>See <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">current prices and available dates for the pub crawl</a>. Check the inclusions and any selected extras before checkout; special events have their own offer.</p>\n  <p>Coming back for another night? For a cash return booking, speak with the pub crawl leader to confirm you joined a previous crawl.</p>\n  <p>For online return bookings, show your previous booking confirmation to the leader to receive a discount code, or use the code shared in the previous day's WhatsApp group.</p>",
+          "html": "<p>120 zl per person. Coming back for another night? <a href=\"__KTK_HOME_URL__contact/\">Contact us</a> about discounts for returning customers.</p>"
+        },
+        {
+          "id": "P04-C03",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_1 .et_pb_toggle_content",
+          "beforeHTML": "<p><a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">Choose your date and book online</a>, then keep your booking confirmation for the night. An enquiry message is not an automatic booking confirmation.</p>\n  <p>The pub crawl is for guests aged <strong>18 and over</strong>. Bringing a valid ID is recommended. Read <a href=\"__KTK_HOME_URL__about-us/how-to-join/\">how to join</a> for meeting details and the return-visit discount procedure.</p>\n  <p>Need to cancel or change your date? Read the cancellation policy shown with your selected offer and at checkout, and our <a href=\"__KTK_HOME_URL__terms-and-conditions/\">booking changes and event-minimum terms</a>. Contact the team about your booking.</p>",
+          "html": "<p>See our <a href=\"__KTK_HOME_URL__about-us/how-to-join/\">How to Join page</a> for booking and meeting-point details.</p>"
+        },
+        {
+          "id": "P04-C04",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_2 .et_pb_toggle_content",
+          "beforeHTML": "<p>The pub crawl starts at 9 PM. Check <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">bookable dates and availability</a> for the night you want to join.</p>\n  <p>Our pub crawls need at least four participants in total for the event to run. You can book for fewer than four people. This minimum applies to pub-crawl offers only; see the <a href=\"__KTK_HOME_URL__terms-and-conditions/\">booking changes and event-minimum terms</a> for details.</p>\n  <p>For New Year's Eve, use the <a href=\"__KTK_HOME_URL__new-years-eve/\">separate NYE event</a>: groups start at 5 PM or 7:30 PM, with meeting points to be announced.</p>",
+          "html": "<p>Yes we’re there for Pub Crawl every single night of the year. If there’s people up for partying we’ll be running!</p>"
+        },
+        {
+          "id": "P04-C05",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_3 .et_pb_toggle_content",
+          "beforeHTML": "<p>The regular meeting is at 9 PM by Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Look for the guides and their pink umbrella.</p>\n  <p>Open the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting-point page</a> for directions and check your booking confirmation. NYE guests should follow the separate event's meeting updates.</p>",
+          "html": "<p>We meet every day at the Adam Mickiewicz statue in the main market square at 9pm. We have a pink umbrella so it’s easy to spot us. Open our <a href=\"https://maps.app.goo.gl/S3kQZC5rdABdpA1G9\">meeting point on Google Maps</a> for directions.</p>"
+        },
+        {
+          "id": "P04-C06",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_4 .et_pb_toggle_content",
+          "beforeHTML": "<p>Contact the team using the details in your booking confirmation or our <a href=\"__KTK_HOME_URL__contact/\">contact page</a>. Ask where to join the group rather than relying on a bar or route from a previous night.</p>",
+          "html": "<p>If you’re going to be late drop us a message and we’ll let you know where the starting bar is. It’s probably better to message us through WhatsApp to the number <a href=\"https://wa.me/48791847981\">+48791847981</a> as it’s harder to check the emails once we’re out partying.</p>"
+        },
+        {
+          "id": "P04-C07",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_5 .et_pb_toggle_content",
+          "beforeHTML": "<p>The pub crawl includes entry to 4-5 bars and clubs. The route can vary from night to night, so follow your guides rather than planning around a guaranteed list of named venues.</p>\n  <p>Our <a href=\"__KTK_HOME_URL__krakow-nightlife/\">Krakow nightlife guide</a> covers wider options in the city; its recommendations are not a fixed crawl itinerary.</p>",
+          "html": "<p>The Pub Crawl co-operates with well over 20 bars and clubs in town. We can’t usually say which one’s we’ll be visiting on a certain night as we let out party guides choose the destinations on the evenings. This really separates us from other Pub Crawls as most don’t give their guides this freedom. Our way the guides can pick the best possible venues each night based on the type of crowd and their amazing knowledge of Krakow’s events and nightlife.</p>"
+        },
+        {
+          "id": "P04-C08",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_6 .et_pb_toggle_content",
+          "beforeHTML": "<p>The pub crawl starts at 9 PM, with a 1-hour open bar before continuing between venues. Ask your leader about that night's route and timings.</p>\n  <p>A particular finishing time or a club staying open until the following morning is not part of the confirmed regular offer. Check the arrangements for the night you join.</p>",
+          "html": "<p>We start at 9 PM and usually get to the final club around 1:30 AM. Some of the clubs in Krakow stay open into the next morning, so the party can carry on after the crawl. In reality, the party lasts as long as the guests want!</p>"
+        },
+        {
+          "id": "P04-C09",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_7 .et_pb_toggle_content",
+          "beforeHTML": "<p>Our regular meeting point is in the Old Town's Main Market Square. The route can vary, so stay with the guides between stops. If walking distance or a particular return plan matters to you, <a href=\"__KTK_HOME_URL__contact/\">ask the team before booking</a>.</p>",
+          "html": "<p>Yes. We don't have to go far between the bars and clubs around the historic Old Town. Stick with your guides as we move between stops!</p>"
+        },
+        {
+          "id": "P04-C10",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_8 .et_pb_toggle_content",
+          "beforeHTML": "<p>Solo travellers are welcome, as are friends and groups. The opening bar gives you time to meet fellow krawlers, and optional games can help break the ice. You can join in at your own pace.</p>",
+          "html": "<p><span>The pub crawl is a great activity if you are a solo traveller, not only will you meet other solo travellers but the majority of our guides have been or are currently solo travelling so they know what it is like to be a solo traveller and do everything they can to bring the whole group together, The one hour of free drinks along with some drinking games is also the perfect way to get everyone in the group mingling and whether you come as a solo traveller or with a group of friends you are sure to leave the night with a tonne of new friends and some great memories! </span></p>"
+        },
+        {
+          "id": "P04-C11",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_9 .et_pb_toggle_content",
+          "beforeHTML": "<p>Choose an outfit for a night out and footwear you are comfortable walking in. If you plan fancy dress or a costume, ask the team about the night's venue entry requirements before you join and bring an alternative if needed.</p>",
+          "html": "<p><span>There’s no dress code for the pubcrawl you can come in whatever you are comfortable in, some of our guests like to dress up while some of our guests prefer to be casual. A good guide is to wear what you would wear on a night out at home. There are some limitations sadly with fancy dress or costumes as some clubs we visit wont allow this, We would recommend in this case bringing a spare set of clothes or some clothes underneath the costume in case you are asked to remove it.</span></p>"
+        },
+        {
+          "id": "P04-C12",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_10 .et_pb_toggle_content",
+          "beforeHTML": "<p>A photographer is part of the pub crawl. Ask the team about photos from the night you joined.</p>\n  <p>You can also browse our <a href=\"https://www.facebook.com/krawlthroughkrakow/photos\">Facebook photos</a>, <a href=\"https://www.instagram.com/krawlthroughkrakow/\">Instagram</a> and <a href=\"__KTK_HOME_URL__gallery/\">pub crawl gallery</a> to see nights with the group.</p>",
+          "html": "<p><span>The photos are uploaded to our Facebook page here : </span><span><a href=\"https://www.facebook.com/krawlthroughkrakow/photos\">https://www.facebook.com/krawlthroughkrakow/photos</a></span><span>. Photos from your night are edited and uploaded within 48 hours. You can also check out our Instagram page if you are looking for photos to check out what a night on the pub crawl looks like : </span><span><a href=\"https://www.instagram.com/krawlthroughkrakow/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://www.instagram.com/krawlthroughkrakow/</a></span></p>"
+        },
+        {
+          "id": "P04-C13",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_11 .et_pb_toggle_content",
+          "beforeHTML": "<p>Yes. Read guests' experiences on <a href=\"https://www.google.com/maps/place/Krawl+Through+Krakow+-+Pub+crawl/@50.0614569,19.9380167,17z/data=!3m1!4b1!4m6!3m5!1s0x47165bf213d4292f:0xb4d3277c5ab6ea20!8m2!3d50.0614569!4d19.9380167!16s%2Fg%2F11t9kqj0yw\">Google</a>, <a href=\"https://www.tripadvisor.com/Attraction_Review-g274772-d2725527-Reviews-Krawl_Through_Krakow_Pub_Crawl-Krakow_Lesser_Poland_Province_Southern_Poland.html\">Tripadvisor</a> and <a href=\"https://www.getyourguide.com/krakow-l40/krakow-pub-crawl-1h-open-bar-vip-entry-welcome-shots-t443425/\">GetYourGuide</a>. Compare what guests say about the experience and the inclusions that matter to your night.</p>",
+          "html": "<p>A: Absolutely! We love hearing about your nights with us. Dive into the feedback on <a href=\"https://www.tripadvisor.com/Attraction_Review-g274772-d2725527-Reviews-Krawl_Through_Krakow_Pub_Crawl-Krakow_Lesser_Poland_Province_Southern_Poland.html\">Our Tripadvisor Page</a> and <a href=\"https://www.google.com/maps/place/Krawl+Through+Krakow+-+Pub+crawl/@50.0614569,19.9380167,17z/data=!3m1!4b1!4m6!3m5!1s0x47165bf213d4292f:0xb4d3277c5ab6ea20!8m2!3d50.0614569!4d19.9380167!16s%2Fg%2F11t9kqj0yw\">Google Reviews</a>, and see what guests say on <a href=\"https://www.getyourguide.com/krakow-l40/krakow-pub-crawl-1h-open-bar-vip-entry-welcome-shots-t443425/\">GetYourGuide</a>.</p><p>For a detailed review, check out this feature on our pub crawl: <a href=\"https://medium.com/@nightlifetales/best-pub-crawl-krakow-5bd26f85b54c\">https://medium.com/@nightlifetales/best-pub-crawl-krakow-5bd26f85b54c</a>. Cheers to an amazing night ahead!</p>"
+        },
+        {
+          "id": "P04-C14",
+          "mode": "html",
+          "selector": ".et_pb_text_2 .et_pb_text_inner",
+          "beforeHTML": "<p>Join the pub crawl at 9 PM by Adam Statue, with a 1-hour open bar and entry to 4-5 venues. <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">Check dates, inclusions and current prices</a> before booking.</p>\n  <p>For 5 PM or 7:30 PM on New Year's Eve, follow the <a href=\"__KTK_HOME_URL__new-years-eve/\">separate NYE details and meeting updates</a>.</p>",
+          "html": "\n<p><span>Our Pub Crawl runs every single night of the year, starting at 9pm from the Adam’s Statue in the main market square. If you would like to get involved </span><a href=\"__KTK_HOME_URL__about-us/how-to-join/\">click here</a><span>&nbsp;or read on below for more details!</span></p>\n<p>The price is only 120 zl and there are discounts for guests crazy enough to make it out a second night. <a href=\"__KTK_HOME_URL__contact/\">Contact us</a> to find out more!</p>\n"
+        },
+        {
+          "id": "P04-C15",
+          "mode": "html",
+          "selector": ".et_pb_text_5 .et_pb_text_inner",
+          "beforeHTML": "<p><a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">Book the pub crawl online</a> and keep your confirmation. Look for the pink umbrella at Adam Statue for the regular 9 PM meeting.</p>\n  <p>Guests must be 18 or over; bringing a valid ID is recommended. For another night with us, speak with your leader about the confirmed return-visit procedure above.</p>",
+          "html": "\n<p><span>To automatically guarantee a place on the crawl </span><a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">buy your ticket</a><span>&nbsp;online. </span></p>\n<p><span>For only 120 zl you will have an incredible night with amazing people.</span></p>\n<p>Look <span>out for the pink umbrella and pub crawl guides!</span></p>\n"
+        }
+      ],
+      "externalLinks": [
+        "https://maps.app.goo.gl/S3kQZC5rdABdpA1G9",
+        "https://wa.me/48791847981",
+        "https://www.facebook.com/krawlthroughkrakow/photos",
+        "https://www.instagram.com/krawlthroughkrakow/",
+        "https://www.tripadvisor.com/Attraction_Review-g274772-d2725527-Reviews-Krawl_Through_Krakow_Pub_Crawl-Krakow_Lesser_Poland_Province_Southern_Poland.html",
+        "https://www.google.com/maps/place/Krawl+Through+Krakow+-+Pub+crawl/@50.0614569,19.9380167,17z/data=!3m1!4b1!4m6!3m5!1s0x47165bf213d4292f:0xb4d3277c5ab6ea20!8m2!3d50.0614569!4d19.9380167!16s%2Fg%2F11t9kqj0yw",
+        "https://www.getyourguide.com/krakow-l40/krakow-pub-crawl-1h-open-bar-vip-entry-welcome-shots-t443425/",
+        "https://medium.com/@nightlifetales/best-pub-crawl-krakow-5bd26f85b54c"
       ]
     },
     {

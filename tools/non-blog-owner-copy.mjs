@@ -1,5 +1,12 @@
 import {readFile,writeFile} from 'node:fs/promises';
 
+const ownerTargets={
+  'about-us':['.et_pb_text_4 h3','.et_pb_text_5 .et_pb_text_inner','.et_pb_text_12 .et_pb_text_inner > p:nth-of-type(2)','[data-ktk-operator-details]'],
+  'how-to-join':['.et_pb_text_1 .et_pb_text_inner','.et_pb_blurb_2 .et_pb_module_header > span','.et_pb_cta_0 .et_pb_promo_description > [data-ktk-offer-copy]'],
+  contact:['[data-ktk-operator-details]'],
+  faqs:['.et_pb_text_1 .et_pb_text_inner',...Array.from({length:12},(_,i)=>'.et_pb_accordion_item_'+i+' .et_pb_toggle_content'),'.et_pb_text_2 .et_pb_text_inner','.et_pb_text_5 .et_pb_text_inner']
+};
+
 // Final, local owner wording overrides. Earlier technical/editorial recipes keep
 // their source witnesses; these exact text-node edits preserve their DOM.
 export async function loadNonBlogOwnerCopy() {
@@ -18,9 +25,15 @@ export async function loadNonBlogOwnerCopy() {
     }
     const selectors=new Set();
     for(const edit of row.content||[]){
-      const allowed=row.key==='about-us'?['.et_pb_text_4 h3','.et_pb_text_5 .et_pb_text_inner','.et_pb_text_12 .et_pb_text_inner > p:nth-of-type(2)','[data-ktk-operator-details]']:row.key==='how-to-join'?['.et_pb_text_1 .et_pb_text_inner','.et_pb_blurb_2 .et_pb_module_header > span','.et_pb_cta_0 .et_pb_promo_description > [data-ktk-offer-copy]']:row.key==='contact'?['[data-ktk-operator-details]']:[];
+      const allowed=ownerTargets[row.key]||[];
       if(!allowed.includes(edit.selector)||selectors.has(edit.selector)||!['html','remove'].includes(edit.mode)||typeof edit.beforeHTML!=='string'||edit.mode==='html'&&typeof edit.html!=='string'||edit.mode==='remove'&&edit.selector!=='[data-ktk-operator-details]')throw Error('Explicit owner prose target required');
       selectors.add(edit.selector);
+    }
+    if(row.externalLinks!==undefined&&(!Array.isArray(row.externalLinks)||row.key!=='faqs'||new Set(row.externalLinks).size!==row.externalLinks.length))throw Error('Explicit FAQ external destinations required');
+    for(const href of row.externalLinks||[]){
+      const u=new URL(href),fixed=['https://wa.me/48791847981','https://maps.app.goo.gl/S3kQZC5rdABdpA1G9','https://www.facebook.com/krawlthroughkrakow/photos','https://www.instagram.com/krawlthroughkrakow/','https://medium.com/@nightlifetales/best-pub-crawl-krakow-5bd26f85b54c'];
+      const profile=u.hostname==='www.google.com'&&u.pathname.startsWith('/maps/place/Krawl+Through+Krakow+-+Pub+crawl/')&&u.pathname.includes('b4d3277c5ab6ea20')||u.hostname==='www.tripadvisor.com'&&u.pathname==='/Attraction_Review-g274772-d2725527-Reviews-Krawl_Through_Krakow_Pub_Crawl-Krakow_Lesser_Poland_Province_Southern_Poland.html'||u.hostname==='www.getyourguide.com'&&u.pathname==='/krakow-l40/krakow-pub-crawl-1h-open-bar-vip-entry-welcome-shots-t443425/';
+      if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||u.hash||!fixed.includes(href)&&!profile)throw Error('Reviewed operator destination without tracking required');
     }
   }
   return data.pages;
@@ -52,7 +65,8 @@ export function reviseNonBlogOwnerCopy({key,revision}) {
     if(edit.mode==='remove'){target.remove();continue;}
     const replacement=target.cloneNode(false);replacement.innerHTML=edit.html;
     for(const n of replacement.querySelectorAll('*')){
-      if(!['P','A','STRONG','B','SPAN','EM','I','BR'].includes(n.tagName)||[...n.attributes].some(a=>n.tagName!=='A'||!['href','target','rel'].includes(a.name))||n.tagName==='A'&&!/^__KTK_HOME_URL__[a-z0-9/#-]+$/.test(n.getAttribute('href')||''))throw Error('Inert owner prose and portable internal links required');
+      const href=n.getAttribute('href')||'';
+      if(!['P','A','STRONG','B','SPAN','EM','I','BR'].includes(n.tagName)||[...n.attributes].some(a=>n.tagName!=='A'||!['href','target','rel'].includes(a.name))||n.tagName==='A'&&!/^__KTK_HOME_URL__[a-z0-9/#-]+$/.test(href)&&!(revision.externalLinks||[]).includes(href))throw Error('Inert owner prose and reviewed destinations required');
     }
     target.innerHTML=replacement.innerHTML;
   }

@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-29",
+  "environment": "local-only",
+  "baselineCommit": "3cc511366a1039737f230d301ec0565601cfd5ee",
+  "ownerBatch": 4,
+  "editedProseRoots": 15,
+  "keptItems": [
+    "P04-C16",
+    "P04-C17",
+    "P04-C18",
+    "P04-C19",
+    "P04-C20",
+    "P04-C21"
+  ],
+  "clarifications": {
+    "finalClubArrival": "around 1:30 AM",
+    "licenceAndReviewCounts": "omitted",
+    "returnGuestDiscounts": "contact the team",
+    "photoCopy": "within 48 hours"
+  },
+  "buildRoutes": 116,
+  "buildChecks": 2320,
+  "relatedContracts": 24,
+  "phpChecks": 894,
+  "localViews": 12,
+  "visibleAnswerStates": 144,
+  "localChecks": 268,
+  "localPassed": true,
+  "changedApplicationFiles": [
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/faqs.html"
+  ],
+  "otherApplicationFilesExact": 2479,
+  "blockedBrowserRequests": [],
+  "evidenceFiles": {
+    "BASELINE.json": "e56ef05b0b4ab2948eeba253f9253113b21d13c4a7e4381ccd02661312f857bf",
+    "SOURCE-ROOTS.json": "42aa1817041ae12d54bfeeee4c2065748af31d84293ab5d24cfe85b3ee98e128",
+    "COPY-CHOICES.json": "22a815bb55dfb36e634c465c75b37961c9727b2f93bf6516f25d116cbe0a7725",
+    "DESTINATION-READS.json": "aec78ef78c597af6370ebf373bb50d92f6016cfc7be6c7e981927f3d9099a049",
+    "BUILD.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "BUILD-VERIFICATION.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4",
+    "CONTRACTS.log": "bc8660975f1809222c1c724c39ec9262618b8e115efff1e800fddececb895243",
+    "PHP.log": "2292706f53b411c70779d6ceb039929bbff98e39d2ec1b32538a412f9d797dc9",
+    "LOCAL-VERIFIED.json": "16b0d6c4dd922ce4acf8f90f385f7065078b8c4eb0354f77918b472fd70391e7"
+  }
+}
