@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-29T02:14:39.129709+00:00",
+  "reportSHA256": "8b958649fc3dcef62d749489740b50acb690343d6eb5caccbb1b23220f6b5335",
+  "reportBytes": 111747151,
+  "zipSHA256": "c615ddc117de2c6bfc121d957f52f3f521d29df5ed51bc61ee8cca6657a63f09",
+  "zipBytes": 67724223,
+  "zipCRCAndMemberHashesExact": true,
+  "members": {
+    "report.html": {
+      "bytes": 111747151,
+      "sha256": "8b958649fc3dcef62d749489740b50acb690343d6eb5caccbb1b23220f6b5335"
+    },
+    "README.md": {
+      "bytes": 6701,
+      "sha256": "30d1bf4cde8948e6c718e811bf213d8dcac74631817a07cad00b5a120e5f5444"
+    },
+    "evidence-summary.json": {
+      "bytes": 37740,
+      "sha256": "a8cc3e6d2d59703c3da9e1e3d699cc3b5fbbd92c45c2476f942ab612e9f089be"
+    },
+    "page-inventory.csv": {
+      "bytes": 15539,
+      "sha256": "1793e077b9c1bf57e70113e7d21fc8a19beefdbec99203399a669fa70e1d355b"
+    }
+  },
+  "browserChecks": 125,
+  "integrityChecks": 3002,
+  "applicationFilesUnchanged": 2480,
+  "previousPackageSHA256": "3b4ba94966166b4ff07cbef79f78d0b26c7eee51ad036f47a6c03bd04d7510cc"
+}

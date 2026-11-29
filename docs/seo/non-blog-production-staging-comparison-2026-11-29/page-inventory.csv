@@ -1,0 +1,79 @@
+﻿Report ID,Title,Route,Family,Production URL,Staging URL,Copy groups,Assessed groups
+P01,About Us,/about-us/,content,https://krawlthroughkrakow.com/about-us/,https://krawlthroughkrakow.com/staging/about-us/,6,11
+P02,How to Join,/about-us/how-to-join/,content,https://krawlthroughkrakow.com/about-us/how-to-join/,https://krawlthroughkrakow.com/staging/about-us/how-to-join/,5,10
+P03,Contact,/contact/,content,https://krawlthroughkrakow.com/contact/,https://krawlthroughkrakow.com/staging/contact/,3,9
+P04,FAQs,/faqs/,content,https://krawlthroughkrakow.com/faqs/,https://krawlthroughkrakow.com/staging/faqs/,16,21
+P05,Gallery,/gallery/,content,https://krawlthroughkrakow.com/gallery/,https://krawlthroughkrakow.com/staging/gallery/,0,5
+P06,Krakow Hen Do,/krakow-hen-do/,content,https://krawlthroughkrakow.com/krakow-hen-do/,https://krawlthroughkrakow.com/staging/krakow-hen-do/,8,14
+P07,Krakow Nightlife,/krakow-nightlife/,content,https://krawlthroughkrakow.com/krakow-nightlife/,https://krawlthroughkrakow.com/staging/krakow-nightlife/,9,14
+P08,Krakow Stag Do,/krakow-stag-do/,content,https://krawlthroughkrakow.com/krakow-stag-do/,https://krawlthroughkrakow.com/staging/krakow-stag-do/,20,26
+P09,Meeting Point,/meeting-point/,content,https://krawlthroughkrakow.com/meeting-point/,https://krawlthroughkrakow.com/staging/meeting-point/,2,7
+P10,New Year’s Eve,/new-years-eve/,content,https://krawlthroughkrakow.com/new-years-eve/,https://krawlthroughkrakow.com/staging/new-years-eve/,0,5
+P11,Other Tours,/other-tours/,content,https://krawlthroughkrakow.com/other-tours/,https://krawlthroughkrakow.com/staging/other-tours/,0,5
+P12,Bar Crawls Around the World,/otherbarcrawls/,content,https://krawlthroughkrakow.com/otherbarcrawls/,https://krawlthroughkrakow.com/staging/otherbarcrawls/,0,5
+P13,Privacy Policy,/privacy-policy/,content,https://krawlthroughkrakow.com/privacy-policy/,https://krawlthroughkrakow.com/staging/privacy-policy/,2,7
+P14,Pub Crawl Drinking Games,/pub-crawl-drinking-games/,content,https://krawlthroughkrakow.com/pub-crawl-drinking-games/,https://krawlthroughkrakow.com/staging/pub-crawl-drinking-games/,5,10
+P15,Pub Crawl Jobs,/pub-crawl-jobs/,content,https://krawlthroughkrakow.com/pub-crawl-jobs/,https://krawlthroughkrakow.com/staging/pub-crawl-jobs/,2,8
+P16,Stags & Hens,/stagshens/,content,https://krawlthroughkrakow.com/stagshens/,https://krawlthroughkrakow.com/staging/stagshens/,3,9
+P17,Student Trips Poland,/student-trips-poland/,content,https://krawlthroughkrakow.com/student-trips-poland/,https://krawlthroughkrakow.com/staging/student-trips-poland/,9,15
+P18,Terms and Conditions,/terms-and-conditions/,content,https://krawlthroughkrakow.com/terms-and-conditions/,https://krawlthroughkrakow.com/staging/terms-and-conditions/,2,7
+P19,Testimonials,/testimonials/,content,https://krawlthroughkrakow.com/testimonials/,https://krawlthroughkrakow.com/staging/testimonials/,2,7
+P20,Tour Service Disclaimer,/tour-service-disclaimer/,content,https://krawlthroughkrakow.com/tour-service-disclaimer/,https://krawlthroughkrakow.com/staging/tour-service-disclaimer/,4,9
+P21,/how-to-join/,/how-to-join/,alias,https://krawlthroughkrakow.com/how-to-join/,https://krawlthroughkrakow.com/staging/how-to-join/,0,1
+P22,/krakow-activities,/krakow-activities,alias,https://krawlthroughkrakow.com/krakow-activities,https://krawlthroughkrakow.com/staging/krakow-activities,0,1
+P23,/project/vodka-tasting-tour/,/project/vodka-tasting-tour/,alias,https://krawlthroughkrakow.com/project/vodka-tasting-tour/,https://krawlthroughkrakow.com/staging/project/vodka-tasting-tour/,0,1
+P24,/terms-and-conditions,/terms-and-conditions,alias,https://krawlthroughkrakow.com/terms-and-conditions,https://krawlthroughkrakow.com/staging/terms-and-conditions,0,1
+P25,/krakow-activities/,/krakow-activities/,alias,https://krawlthroughkrakow.com/krakow-activities/,https://krawlthroughkrakow.com/staging/krakow-activities/,0,1
+P26,/project/life-drawing-session/,/project/life-drawing-session/,alias,https://krawlthroughkrakow.com/project/life-drawing-session/,https://krawlthroughkrakow.com/staging/project/life-drawing-session/,0,1
+P27,Store,/store/,page-record,https://krawlthroughkrakow.com/store/,https://krawlthroughkrakow.com/staging/store/,0,2
+P28,Custom storefront catalogue,/store2/,storefront,https://krawlthroughkrakow.com/store2/,https://krawlthroughkrakow.com/staging/store2/,0,3
+P29,Airport Transfer,/store2/airport-transfer-42/,product,https://krawlthroughkrakow.com/store2/airport-transfer-42/,https://krawlthroughkrakow.com/staging/store2/airport-transfer-42/,0,3
+P30,Beauty & the Beast Stag,/store2/beauty-the-beast-stag-45/,product,https://krawlthroughkrakow.com/store2/beauty-the-beast-stag-45/,https://krawlthroughkrakow.com/staging/store2/beauty-the-beast-stag-45/,0,3
+P31,Boat Party,/store2/boat-party-41/,product,https://krawlthroughkrakow.com/store2/boat-party-41/,https://krawlthroughkrakow.com/staging/store2/boat-party-41/,0,3
+P32,Bottomless Brunch,/store2/bottomless-brunch-29/,product,https://krawlthroughkrakow.com/store2/bottomless-brunch-29/,https://krawlthroughkrakow.com/staging/store2/bottomless-brunch-29/,0,3
+P33,Brewery Tour,/store2/brewery-tour-40/,product,https://krawlthroughkrakow.com/store2/brewery-tour-40/,https://krawlthroughkrakow.com/staging/store2/brewery-tour-40/,0,3
+P34,Bubble Football,/store2/bubble-football-43/,product,https://krawlthroughkrakow.com/store2/bubble-football-43/,https://krawlthroughkrakow.com/staging/store2/bubble-football-43/,0,3
+P35,Cycle Tour,/store2/cycle-tour-50/,product,https://krawlthroughkrakow.com/store2/cycle-tour-50/,https://krawlthroughkrakow.com/staging/store2/cycle-tour-50/,0,3
+P36,Dwarf Arrest,/store2/dwarf-arrest-38/,product,https://krawlthroughkrakow.com/store2/dwarf-arrest-38/,https://krawlthroughkrakow.com/staging/store2/dwarf-arrest-38/,0,3
+P37,Food Tour Krakow,/store2/food-tour-krakow-48/,product,https://krawlthroughkrakow.com/store2/food-tour-krakow-48/,https://krawlthroughkrakow.com/staging/store2/food-tour-krakow-48/,0,3
+P38,Go-Karting,/store2/go-karting-30/,product,https://krawlthroughkrakow.com/store2/go-karting-30/,https://krawlthroughkrakow.com/staging/store2/go-karting-30/,0,3
+P39,Halloween Pub Crawl,/store2/halloween-pub-crawl-51/,product,https://krawlthroughkrakow.com/store2/halloween-pub-crawl-51/,https://krawlthroughkrakow.com/staging/store2/halloween-pub-crawl-51/,0,3
+P40,Kazimierz Pub Crawl,/store2/kazimierz-pub-crawl-33/,product,https://krawlthroughkrakow.com/store2/kazimierz-pub-crawl-33/,https://krawlthroughkrakow.com/staging/store2/kazimierz-pub-crawl-33/,0,3
+P41,Kidnapping Stag Prank,/store2/kidnapping-stag-prank-39/,product,https://krawlthroughkrakow.com/store2/kidnapping-stag-prank-39/,https://krawlthroughkrakow.com/staging/store2/kidnapping-stag-prank-39/,0,3
+P42,Krakow: Late Night Bites Polish Street Food and Drinks Tour,/store2/krakow-late-night-bites-polish-street-food-and-drinks-tour-49/,product,https://krawlthroughkrakow.com/store2/krakow-late-night-bites-polish-street-food-and-drinks-tour-49/,https://krawlthroughkrakow.com/staging/store2/krakow-late-night-bites-polish-street-food-and-drinks-tour-49/,0,3
+P43,Life Drawing Session,/store2/life-drawing-session-37/,product,https://krawlthroughkrakow.com/store2/life-drawing-session-37/,https://krawlthroughkrakow.com/staging/store2/life-drawing-session-37/,0,3
+P44,Morning Wake Up,/store2/morning-wake-up-47/,product,https://krawlthroughkrakow.com/store2/morning-wake-up-47/,https://krawlthroughkrakow.com/staging/store2/morning-wake-up-47/,0,3
+P45,NYE Pub Crawl,/store2/nye-pub-crawl-32/,product,https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/,https://krawlthroughkrakow.com/staging/store2/nye-pub-crawl-32/,0,3
+P46,Paintball,/store2/paintball-35/,product,https://krawlthroughkrakow.com/store2/paintball-35/,https://krawlthroughkrakow.com/staging/store2/paintball-35/,0,3
+P47,Party Bus,/store2/party-bus-46/,product,https://krawlthroughkrakow.com/store2/party-bus-46/,https://krawlthroughkrakow.com/staging/store2/party-bus-46/,0,3
+P48,Polish Vodka Tasting,/store2/polish-vodka-tasting-44/,product,https://krawlthroughkrakow.com/store2/polish-vodka-tasting-44/,https://krawlthroughkrakow.com/staging/store2/polish-vodka-tasting-44/,0,3
+P49,Private Pub Crawl,/store2/private-pub-crawl-31/,product,https://krawlthroughkrakow.com/store2/private-pub-crawl-31/,https://krawlthroughkrakow.com/staging/store2/private-pub-crawl-31/,0,3
+P50,Pub Crawl,/store2/pub-crawl-28/,product,https://krawlthroughkrakow.com/store2/pub-crawl-28/,https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/,0,3
+P51,Shooting Range,/store2/shooting-range-34/,product,https://krawlthroughkrakow.com/store2/shooting-range-34/,https://krawlthroughkrakow.com/staging/store2/shooting-range-34/,0,3
+P52,Strip Club,/store2/strip-club-36/,product,https://krawlthroughkrakow.com/store2/strip-club-36/,https://krawlthroughkrakow.com/staging/store2/strip-club-36/,0,3
+P53,2 Hour Bottomless Brunch with 3 Course Meal And Drinks | Krawl Through Krakow,/store/2-Hour-Bottomless-Brunch-with-3-Course-Meal-And-Drinks-p808765006,legacy-store,https://krawlthroughkrakow.com/store/2-Hour-Bottomless-Brunch-with-3-Course-Meal-And-Drinks-p808765006,https://krawlthroughkrakow.com/staging/store/2-Hour-Bottomless-Brunch-with-3-Course-Meal-And-Drinks-p808765006,0,2
+P54,Airport Transfer - Limo & Stripper | Krawl Through Krakow,/store/Airport-Transfer-Limo-&-Stripper-p726406492,legacy-store,https://krawlthroughkrakow.com/store/Airport-Transfer-Limo-&-Stripper-p726406492,https://krawlthroughkrakow.com/staging/store/Airport-Transfer-Limo-&-Stripper-p726406492,0,2
+P55,Airport Transfer - Normal | Krawl Through Krakow,/store/Airport-Transfer-Normal-p740813107,legacy-store,https://krawlthroughkrakow.com/store/Airport-Transfer-Normal-p740813107,https://krawlthroughkrakow.com/staging/store/Airport-Transfer-Normal-p740813107,0,2
+P56,Beauty & the Beast Stag | Krawl Through Krakow,/store/Beauty-&-the-Beast-Stag-p816624537,legacy-store,https://krawlthroughkrakow.com/store/Beauty-&-the-Beast-Stag-p816624537,https://krawlthroughkrakow.com/staging/store/Beauty-&-the-Beast-Stag-p816624537,0,2
+P57,Boat Party / Private Boat | Krawl Through Krakow,/store/Boat-Party-Private-Boat-p637239272,legacy-store,https://krawlthroughkrakow.com/store/Boat-Party-Private-Boat-p637239272,https://krawlthroughkrakow.com/staging/store/Boat-Party-Private-Boat-p637239272,0,2
+P58,Brewery Tour | Krawl Through Krakow,/store/Brewery-Tour-p637056338,legacy-store,https://krawlthroughkrakow.com/store/Brewery-Tour-p637056338,https://krawlthroughkrakow.com/staging/store/Brewery-Tour-p637056338,0,2
+P59,Bubble Football | Krawl Through Krakow,/store/Bubble-Football-p637225330,legacy-store,https://krawlthroughkrakow.com/store/Bubble-Football-p637225330,https://krawlthroughkrakow.com/staging/store/Bubble-Football-p637225330,0,2
+P60,Cycle Tour | Krawl Through Krakow,/store/Cycle-Tour-p850960793,legacy-store,https://krawlthroughkrakow.com/store/Cycle-Tour-p850960793,https://krawlthroughkrakow.com/staging/store/Cycle-Tour-p850960793,0,2
+P61,Dwarf Arrest | Krawl Through Krakow,/store/Dwarf-Arrest-p808765256,legacy-store,https://krawlthroughkrakow.com/store/Dwarf-Arrest-p808765256,https://krawlthroughkrakow.com/staging/store/Dwarf-Arrest-p808765256,0,2
+P62,Gift card | Krawl Through Krakow,/store/Gift-card-p797667243,legacy-store,https://krawlthroughkrakow.com/store/Gift-card-p797667243,https://krawlthroughkrakow.com/staging/store/Gift-card-p797667243,0,2
+P63,Hen Do Activities | Krawl Through Krakow,/store/Hen-Do-Activities-c165232789,legacy-store,https://krawlthroughkrakow.com/store/Hen-Do-Activities-c165232789,https://krawlthroughkrakow.com/staging/store/Hen-Do-Activities-c165232789,0,2
+P64,Kidnapping Stag Prank | Krawl Through Krakow,/store/Kidnapping-Stag-Prank-p740772463,legacy-store,https://krawlthroughkrakow.com/store/Kidnapping-Stag-Prank-p740772463,https://krawlthroughkrakow.com/staging/store/Kidnapping-Stag-Prank-p740772463,0,2
+P65,Krakow Food Tour | Krawl Through Krakow,/store/Krakow-Food-Tour-p637227366,legacy-store,https://krawlthroughkrakow.com/store/Krakow-Food-Tour-p637227366,https://krawlthroughkrakow.com/staging/store/Krakow-Food-Tour-p637227366,0,2
+P66,Krakow Go-Karting | Krawl Through Krakow,/store/Krakow-Go-Karting-p637221989,legacy-store,https://krawlthroughkrakow.com/store/Krakow-Go-Karting-p637221989,https://krawlthroughkrakow.com/staging/store/Krakow-Go-Karting-p637221989,0,2
+P67,Krakow Paintball | Krawl Through Krakow,/store/Krakow-Paintball-p637240753,legacy-store,https://krawlthroughkrakow.com/store/Krakow-Paintball-p637240753,https://krawlthroughkrakow.com/staging/store/Krakow-Paintball-p637240753,0,2
+P68,Krakow Pub Crawl with Krawl Through Krakow | Krawl Through Krakow,/store/Krakow-Pub-Crawl-with-Krawl-Through-Krakow-p637047413,legacy-store,https://krawlthroughkrakow.com/store/Krakow-Pub-Crawl-with-Krawl-Through-Krakow-p637047413,https://krawlthroughkrakow.com/staging/store/Krakow-Pub-Crawl-with-Krawl-Through-Krakow-p637047413,0,2
+P69,Krakow Shooting Range Package | Krawl Through Krakow,/store/Krakow-Shooting-Range-Package-p637227393,legacy-store,https://krawlthroughkrakow.com/store/Krakow-Shooting-Range-Package-p637227393,https://krawlthroughkrakow.com/staging/store/Krakow-Shooting-Range-Package-p637227393,0,2
+P70,Life Drawing Session | Krawl Through Krakow,/store/Life-Drawing-Session-p637227458,legacy-store,https://krawlthroughkrakow.com/store/Life-Drawing-Session-p637227458,https://krawlthroughkrakow.com/staging/store/Life-Drawing-Session-p637227458,0,2
+P71,Morning Wake Up | Krawl Through Krakow,/store/Morning-Wake-Up-p828444580,legacy-store,https://krawlthroughkrakow.com/store/Morning-Wake-Up-p828444580,https://krawlthroughkrakow.com/staging/store/Morning-Wake-Up-p828444580,0,2
+P72,New Years Eve Krakow Pub Crawl | Krawl Through Krakow,/store/New-Years-Eve-Krakow-Pub-Crawl-p800134329,legacy-store,https://krawlthroughkrakow.com/store/New-Years-Eve-Krakow-Pub-Crawl-p800134329,https://krawlthroughkrakow.com/staging/store/New-Years-Eve-Krakow-Pub-Crawl-p800134329,0,2
+P73,Party Bus | Krawl Through Krakow,/store/Party-Bus-p821424470,legacy-store,https://krawlthroughkrakow.com/store/Party-Bus-p821424470,https://krawlthroughkrakow.com/staging/store/Party-Bus-p821424470,0,2
+P74,Polish Vodka Tasting | Krawl Through Krakow,/store/Polish-Vodka-Tasting-p637205219,legacy-store,https://krawlthroughkrakow.com/store/Polish-Vodka-Tasting-p637205219,https://krawlthroughkrakow.com/staging/store/Polish-Vodka-Tasting-p637205219,0,2
+P75,Private Pub Crawl | Krawl Through Krakow,/store/Private-Pub-Crawl-p835613122,legacy-store,https://krawlthroughkrakow.com/store/Private-Pub-Crawl-p835613122,https://krawlthroughkrakow.com/staging/store/Private-Pub-Crawl-p835613122,0,2
+P76,Stag Do Activities | Krawl Through Krakow,/store/Stag-Do-Activities-c165236286,legacy-store,https://krawlthroughkrakow.com/store/Stag-Do-Activities-c165236286,https://krawlthroughkrakow.com/staging/store/Stag-Do-Activities-c165236286,0,2
+P77,Strip Club | Krawl Through Krakow,/store/Strip-Club-p637239277,legacy-store,https://krawlthroughkrakow.com/store/Strip-Club-p637239277,https://krawlthroughkrakow.com/staging/store/Strip-Club-p637239277,0,2
+P78,404 Not Found | Krawl Through Krakow,/store/Bottomless-Brunch-p661114244,legacy-store,https://krawlthroughkrakow.com/store/Bottomless-Brunch-p661114244,https://krawlthroughkrakow.com/staging/store/Bottomless-Brunch-p661114244,0,2

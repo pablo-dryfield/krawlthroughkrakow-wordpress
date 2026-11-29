@@ -1,0 +1,1191 @@
+{
+  "generatedAt": "2026-11-29T02:12:35.177963+00:00",
+  "reviewDate": "2026-11-29",
+  "scope": "All discovered public non-blog page presentations, excluding already-reviewed homepage and97 reverted blog routes; protected transaction/account states accounted for without exercising them",
+  "reportSHA256": "8b958649fc3dcef62d749489740b50acb690343d6eb5caccbb1b23220f6b5335",
+  "reportBytes": 111747151,
+  "routes": 78,
+  "contentPages": 20,
+  "customProductPages": 24,
+  "customCatalogPages": 1,
+  "legacyStoreSurfaces": 27,
+  "nonBlogAliases": 6,
+  "comparisonEntries": 345,
+  "copyChangeGroups": 98,
+  "baseCapturedViews": 288,
+  "faqOpenStates": 48,
+  "sharedStates": 8,
+  "uniqueEmbeddedScreenshots": 344,
+  "markedScreenshotPanels": 1964,
+  "sourceCommit": "78c2dbfedfa31836750d3d835678fc7802686eb1",
+  "sourceFilesBound": 70,
+  "loadedStagingSourcesMatched": 25,
+  "unchangedTrackedApplicationFiles": 2480,
+  "browserChecks": 125,
+  "integrityChecks": 3002,
+  "qaWidths": [
+    1440,
+    768,
+    390
+  ],
+  "reportExternalAssetRequests": 0,
+  "websiteChanges": 0,
+  "formSubmissions": 0,
+  "orders": 0,
+  "payments": 0,
+  "realEmails": 0,
+  "sourcePushes": 0,
+  "pullRequests": 0,
+  "ciDispatches": 0,
+  "explicitCachePurges": 0,
+  "sourceReferences": {
+    "tools/operator-trust-editorial.mjs": {
+      "sha256": "662940c9ca3847e31aada55ab6c197509f31d9669e38474641f3830f411f9ed3",
+      "bytes": 20871,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/about-operator-trust.html": {
+      "sha256": "002ab2487207ef2f24c5169a5931b28ce8362d6d7d40bced112825ee8ce3acad",
+      "bytes": 1178,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/operator-trust-2026-11-15/README.md": {
+      "sha256": "354ff3ac200911d54c9c0c62b79bd13b5103a44b17622801c68ad65b63108d33",
+      "bytes": 12660,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/semantic-headings.mjs": {
+      "sha256": "28a1facb7759093a6535700ceedf6be009866faa36973c22b68a787057215d6d",
+      "bytes": 4927,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "staging/wp-content/mu-plugins/ktk-code-pages.php": {
+      "sha256": "c6aea572980add0ac26320e03bf52bb23769d498e9bfb9cf25336f3e53fbc290",
+      "bytes": 11216,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/native-accessibility-2026-11-22/README.md": {
+      "sha256": "5192e1fa6fb429f243c9240c31f6a34d24f1b002da1c6d1bf69cc59820ee922a",
+      "bytes": 10653,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/runtime.css": {
+      "sha256": "c8da09e17472c9f5617c443496609031782f3d55cf75ca62a99eb2d7f9ec33e6",
+      "bytes": 101998,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/preserved-reading-text-styles.mjs": {
+      "sha256": "59581e3c6b899a3d2ca5a88409db4006ff6e213868a251a103b44e17214801f6",
+      "bytes": 5414,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/short-viewport-booking-styles.mjs": {
+      "sha256": "aef248f05419f680ed7de285ab6642e7f884f299f5ff4df167bfc660cbab1681",
+      "bytes": 3057,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/canonical-links.mjs": {
+      "sha256": "a5e7ca20e0e94e6cd23b7d244c6e3df906993eacce4c8e2dc455f1ac758af52f",
+      "bytes": 2709,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/booking-destinations.mjs": {
+      "sha256": "5e407db8caa46d7b0cf03fd9601c4f3a9b56cfc89dac6d3f5be617fa6bf5a4de",
+      "bytes": 2932,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/rendered-internal-links-2026-11-20/README.md": {
+      "sha256": "6ada220c78622fbf911493021b97961abd8b7d1ed9c7e9531aa23c3f9b53eeb7",
+      "bytes": 8587,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/embed-fallbacks.mjs": {
+      "sha256": "d8beba0311234c270548452b15b9897cf3afc11569f9918eb1dc88c7a32f206b",
+      "bytes": 14171,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/runtime.js": {
+      "sha256": "39e1738d8b4ecf68b9bf0b18011870067ae1724088ae26234ede81af6d6cbf90",
+      "bytes": 37243,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content-image-descriptions.json": {
+      "sha256": "23162958488261e61cd66f336f7c1616fb0c253ee41686bf278e5dd309c4449a",
+      "bytes": 18352,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/blocked-embed-census-2026-11-15/README.md": {
+      "sha256": "e92f411bd6a1db7eb8bc434223a8b129ddde1185b3aad25555d77de261ee07a2",
+      "bytes": 16173,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/code-pages-seo.json": {
+      "sha256": "3a89bcc18581df3971d26cf0c6a9d8b0517e0c1d36711501176b801df8b24ea5",
+      "bytes": 22156,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/code-page-sharing.mjs": {
+      "sha256": "f9c87dd103a76941ab259d6309d4ee462b8b12d04e24ba5a9b8719455aabab96",
+      "bytes": 6635,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/code-pages-schema.mjs": {
+      "sha256": "7cdf73e31ddf65b969c0957f60e36c4220fb5fac1b2fc4f5c44c099f5d0d0eef",
+      "bytes": 5909,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/offer-pages-editorial.mjs": {
+      "sha256": "2cbd9c5f2bb8ca2d86b4ac38e6454db23300f8805b89356b96eaa48e1d2bba89",
+      "bytes": 7235,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/offer-how-to-join.html": {
+      "sha256": "68d1ba1269252e8caf22dec7f39d28e75dd1bd51c323fc446138a6494886b936",
+      "bytes": 1626,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/confirmed-offers-2026-11-13/README.md": {
+      "sha256": "40436e74f7748bb6c38aac0fb389e0c9116048c7b912ed67204cf12ffbf987af",
+      "bytes": 5933,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/contact-details-editorial.mjs": {
+      "sha256": "f9fc8ba2415988e81cd2f73170d1c4ff08e4ea4096cd947afe1f4c5b495a89f4",
+      "bytes": 8229,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/contact-details.html": {
+      "sha256": "f0adf1df66d16427e4cc90d9114e972b1ff76972b66f8a9c00c4fb2f0c37a88c",
+      "bytes": 983,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/code-owned-enquiries-2026-11-22/README.md": {
+      "sha256": "21c1db0c9f071632edb65afde127586979bd86e12bd9f7935420f8a4b9dcca96",
+      "bytes": 9416,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/code-owned-enquiry-forms.mjs": {
+      "sha256": "d3c1437d7833bc91ce3c2cb1f118804c1e93611e306c9b2e252414eb7cbec1f3",
+      "bytes": 2772,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/form-feedback-accessibility-2026-11-26/README.md": {
+      "sha256": "a98e4a901ef9e7d3d849dfc69274bec906a6d6657401177cc929c450ce2c5900",
+      "bytes": 5991,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/offer-faqs.html": {
+      "sha256": "5f4c0b09949b9412ea73c280ab037a54cb41379e2c04f81373febb56b6717adc",
+      "bytes": 6587,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/h01-business-legal-editorial.mjs": {
+      "sha256": "7c912ce461512e32bfe1e6ad8ed2d1de75a34bd7b4decf875a92b178f3be844a",
+      "bytes": 12505,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/booking-terms-review-2026-11-26/README.md": {
+      "sha256": "4714520ad5779409288d0bcc1fa6292bac38d14deeb3774baa596845cbb5a018",
+      "bytes": 9477,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/group-planning-editorial.mjs": {
+      "sha256": "8cf9394b8aa6d6be871d8cb985d48492afe57fd19b8e535fa1670a7da90d3b2d",
+      "bytes": 6797,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/group-activities-editorial.mjs": {
+      "sha256": "8ba19de282f883cb3e54158c64ad0cf50cde8a889ecac7bf6c54828cff94401a",
+      "bytes": 6141,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/hen-activity-enquiries.mjs": {
+      "sha256": "527ddff18c2c6e5171437e9c73b7004fa3945c7573cea178d984ec4df9a31999",
+      "bytes": 4692,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/hen-activity-enquiries.html": {
+      "sha256": "2b05b54ca7cc996a82245d7134af87c0380163139a4704e6a2942ede6f046065",
+      "bytes": 2661,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/group-planning-2026-11-14/README.md": {
+      "sha256": "c5bbfeafd242525cab8305128cfcf75ed44aa6be70e7e428fd9863bb78c03d26",
+      "bytes": 9610,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/group-activities-2026-11-14/README.md": {
+      "sha256": "2f0f40b00c5183b8c2bb03201cf62602cefd25345018e46ed47fd1e273946a3e",
+      "bytes": 9285,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/hen-activity-owner-review-2026-11-19/README.md": {
+      "sha256": "5e21621bcbbfb0a0aff4afdf1713e44dfb90a3dc8c2b50f25139ee20d4978953",
+      "bytes": 7879,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/nightlife-editorial.mjs": {
+      "sha256": "7f19584fc70883e62c099d267078449f6d4d80262563c686a2c6aefb6621406e",
+      "bytes": 6079,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/nightlife-hub.html": {
+      "sha256": "7bbfb5007e7491d49a544fdb7007b9b556983c6fc4c4fd886175995af35003e0",
+      "bytes": 5967,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/nightlife-venues-2026-11-13/RESEARCH.md": {
+      "sha256": "d0261a22c7753d2c6e79203a95fa807d783b975dddb5adb6a12d7fdbcd544b9c",
+      "bytes": 9631,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/nightlife-venues-2026-11-13/README.md": {
+      "sha256": "f10fff95dc210acc140c24b9d36eaee53912158cc4d8173b2ab416ae1da3d739",
+      "bytes": 8818,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/stag-activity-clarity.mjs": {
+      "sha256": "e7d0e56f3584d21938b09ea816bf3bd617f266aa63435208660c147c545d3061",
+      "bytes": 6866,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/stag-activity-clarity.html": {
+      "sha256": "081aef92e027088fb4bae02f4fc6d3d97cc882c99da42ccdc3bdd22bd47b9bb7",
+      "bytes": 8785,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/stag-activity-clarity-2026-11-15/README.md": {
+      "sha256": "a07a5cfa92c181a73b611b9dc11100e790335bf3815dc3c4c709cf07df0ab88e",
+      "bytes": 19561,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/offer-meeting-point.html": {
+      "sha256": "09f379d7085b3c31103b7f9157ef4f38c6845f33bc5cef2bb915aeaefc032324",
+      "bytes": 800,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/h01-privacy-policy.html": {
+      "sha256": "195f23c6cf8c95fe7147bb66d68f58041c115367ad75abba8731007caa0b97c7",
+      "bytes": 16217,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/h01-owner-decisions-2026-11-24/LEGAL-CONTENT-REVIEW.md": {
+      "sha256": "01b0a88db70a497754e183e763090a9aef41f30568817726eb2ab988bdf4a2ea",
+      "bytes": 13156,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/games-resource-editorial.mjs": {
+      "sha256": "2d4c8e46469e094221c7825ff8aaa574617b977fdd79a4b2b17bb3412d15b220",
+      "bytes": 10751,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/games-resource-guidance-2026-11-14/README.md": {
+      "sha256": "d6616577b696a70a3566cf91ef56c8c6b8a91fa8b8ed753beef3edc87aff26ac",
+      "bytes": 15593,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/games-resource-review-2026-11-13/README.md": {
+      "sha256": "2519fb3a617dceec0f08c602d320afa61181986c238c5f05e68b011d3cd1a1e4",
+      "bytes": 3106,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/jobs-page-accessibility.mjs": {
+      "sha256": "16212f139c92478496116bf199dc5a977a724e5aee03b1ec3a3ae368ef5137c1",
+      "bytes": 7506,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/blog-group-editorial.mjs": {
+      "sha256": "c70ec288a9a9b7127933265190831ec631d9350551177db0da082deab603bf31",
+      "bytes": 10795,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/group-enquiry-overview.html": {
+      "sha256": "ed9b3c29eee1175fe0c7c1752af50c33972f111f42c64d9a8f1b81a5d685176b",
+      "bytes": 1797,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/blog-group-copy-2026-11-15/README.md": {
+      "sha256": "727bc26b7685dc04d626a65c543988dd7f665c7aa8e65ff6e8548878d66e39eb",
+      "bytes": 12590,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/group-planning-student.html": {
+      "sha256": "5a133a3e6ea831c61a4ccad1c038100e8f34c4c0b188f5bd210d65caf729753c",
+      "bytes": 3045,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/h01-terms-and-conditions.html": {
+      "sha256": "9a1b0a70b76fb4c558875ee1d2c0d6aafc6e61598954bfc80e167279606ca8d9",
+      "bytes": 6297,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/testimonial-platform-links.html": {
+      "sha256": "bd6565e5d1028ab2ccae825ddabf83370d5a81e35b63e86eabc4ceb00000870e",
+      "bytes": 555,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/content/h01-tour-service-disclaimer.html": {
+      "sha256": "de3837b337f7a48a0ccf1e70fcbb521ac882ca281ca2643dac82451606103096",
+      "bytes": 1370,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "staging/wp-content/plugins/ktk-storefront/frontend/src/legacy-fallback.js": {
+      "sha256": "5ae0d3fe89c07befe3706af8cbfbfe2f535166fdb320681bcfe7bbad3a6936f8",
+      "bytes": 3273,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "staging/wp-content/plugins/ktk-storefront/frontend/src/main.jsx": {
+      "sha256": "6689fb29f2abe2adcbed9d80f68fd8d7879e382ae7f65399cf1cbc4e50ae76e8",
+      "bytes": 115744,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "staging/wp-content/plugins/ktk-storefront/frontend/src/ProductConfigurator.jsx": {
+      "sha256": "8d57d57d1ed4f7be106e97bd8748a615735d34d4db8556bd2ae1a3e6b107a361",
+      "bytes": 50243,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "staging/wp-content/plugins/ktk-storefront/README.md": {
+      "sha256": "c2e75fa467395caef159089398dcebb20eac45cd744b171417c30e452ccc0e8c",
+      "bytes": 3024,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront-public-content.php": {
+      "sha256": "355cfe0b63d852e9f2b7aae645479bba94de242d94e828f3051e4849b1ef4aee",
+      "bytes": 14141,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/booking-friction-2026-11-14/README.md": {
+      "sha256": "4138c8645277cb81284d7ad943fd3d5ce58abb93e052cf3bf0703b2883079756",
+      "bytes": 18214,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/navigation-resilience-2026-11-15/README.md": {
+      "sha256": "dad61f0a69a2379f3de5b2dcad9e8fbfebac11c059b748ed68fe051e0f513c13",
+      "bytes": 28217,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "tools/build-code-pages-all.mjs": {
+      "sha256": "49e5f6acb612a0ff04a451fdae103aef98aa705c9d299212cb598ba8adb97702",
+      "bytes": 47474,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "staging/wp-content/mu-plugins/ktk-clarity.php": {
+      "sha256": "93fadd0b1d9521134e75dc0e4d88a0278b2f3039d5c47d0860098ed604c1e24e",
+      "bytes": 4439,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "staging/wp-content/mu-plugins/ktk-homepage-assets/integrations.php": {
+      "sha256": "527c543823ca3a33c56b5f2eff16b995c31d6a99a64a0b7a89edf16dceccbd75",
+      "bytes": 18508,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/seo/b07-monitoring-review-2026-11-20/README.md": {
+      "sha256": "a0429cde3e1eb4192b625434e8d74109396e19e908ecb4ba66b9f277f21b846b",
+      "bytes": 7037,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    },
+    "docs/clarity-project-switch/README.md": {
+      "sha256": "a6c5b314eb50769bde427c76e5ec627e16d6953a07c1af56894f2ad98c968574",
+      "bytes": 9101,
+      "commit": "78c2dbfedfa31836750d3d835678fc7802686eb1"
+    }
+  },
+  "pages": [
+    {
+      "id": "P01",
+      "key": "about-us",
+      "route": "/about-us/",
+      "title": "About Us",
+      "family": "content",
+      "copyGroups": 6,
+      "changeGroups": 11,
+      "textHunks": 3
+    },
+    {
+      "id": "P02",
+      "key": "how-to-join",
+      "route": "/about-us/how-to-join/",
+      "title": "How to Join",
+      "family": "content",
+      "copyGroups": 5,
+      "changeGroups": 10,
+      "textHunks": 5
+    },
+    {
+      "id": "P03",
+      "key": "contact",
+      "route": "/contact/",
+      "title": "Contact",
+      "family": "content",
+      "copyGroups": 3,
+      "changeGroups": 9,
+      "textHunks": 2
+    },
+    {
+      "id": "P04",
+      "key": "faqs",
+      "route": "/faqs/",
+      "title": "FAQs",
+      "family": "content",
+      "copyGroups": 16,
+      "changeGroups": 21,
+      "textHunks": 5
+    },
+    {
+      "id": "P05",
+      "key": "gallery",
+      "route": "/gallery/",
+      "title": "Gallery",
+      "family": "content",
+      "copyGroups": 0,
+      "changeGroups": 5,
+      "textHunks": 0
+    },
+    {
+      "id": "P06",
+      "key": "krakow-hen-do",
+      "route": "/krakow-hen-do/",
+      "title": "Krakow Hen Do",
+      "family": "content",
+      "copyGroups": 8,
+      "changeGroups": 14,
+      "textHunks": 7
+    },
+    {
+      "id": "P07",
+      "key": "krakow-nightlife",
+      "route": "/krakow-nightlife/",
+      "title": "Krakow Nightlife",
+      "family": "content",
+      "copyGroups": 9,
+      "changeGroups": 14,
+      "textHunks": 5
+    },
+    {
+      "id": "P08",
+      "key": "krakow-stag-do",
+      "route": "/krakow-stag-do/",
+      "title": "Krakow Stag Do",
+      "family": "content",
+      "copyGroups": 20,
+      "changeGroups": 26,
+      "textHunks": 18
+    },
+    {
+      "id": "P09",
+      "key": "meeting-point",
+      "route": "/meeting-point/",
+      "title": "Meeting Point",
+      "family": "content",
+      "copyGroups": 2,
+      "changeGroups": 7,
+      "textHunks": 1
+    },
+    {
+      "id": "P10",
+      "key": "new-years-eve",
+      "route": "/new-years-eve/",
+      "title": "New Year’s Eve",
+      "family": "content",
+      "copyGroups": 0,
+      "changeGroups": 5,
+      "textHunks": 1
+    },
+    {
+      "id": "P11",
+      "key": "other-tours",
+      "route": "/other-tours/",
+      "title": "Other Tours",
+      "family": "content",
+      "copyGroups": 0,
+      "changeGroups": 5,
+      "textHunks": 1
+    },
+    {
+      "id": "P12",
+      "key": "otherbarcrawls",
+      "route": "/otherbarcrawls/",
+      "title": "Bar Crawls Around the World",
+      "family": "content",
+      "copyGroups": 0,
+      "changeGroups": 5,
+      "textHunks": 0
+    },
+    {
+      "id": "P13",
+      "key": "privacy-policy",
+      "route": "/privacy-policy/",
+      "title": "Privacy Policy",
+      "family": "content",
+      "copyGroups": 2,
+      "changeGroups": 7,
+      "textHunks": 8
+    },
+    {
+      "id": "P14",
+      "key": "pub-crawl-drinking-games",
+      "route": "/pub-crawl-drinking-games/",
+      "title": "Pub Crawl Drinking Games",
+      "family": "content",
+      "copyGroups": 5,
+      "changeGroups": 10,
+      "textHunks": 5
+    },
+    {
+      "id": "P15",
+      "key": "pub-crawl-jobs",
+      "route": "/pub-crawl-jobs/",
+      "title": "Pub Crawl Jobs",
+      "family": "content",
+      "copyGroups": 2,
+      "changeGroups": 8,
+      "textHunks": 4
+    },
+    {
+      "id": "P16",
+      "key": "stagshens",
+      "route": "/stagshens/",
+      "title": "Stags & Hens",
+      "family": "content",
+      "copyGroups": 3,
+      "changeGroups": 9,
+      "textHunks": 2
+    },
+    {
+      "id": "P17",
+      "key": "student-trips-poland",
+      "route": "/student-trips-poland/",
+      "title": "Student Trips Poland",
+      "family": "content",
+      "copyGroups": 9,
+      "changeGroups": 15,
+      "textHunks": 5
+    },
+    {
+      "id": "P18",
+      "key": "terms-and-conditions",
+      "route": "/terms-and-conditions/",
+      "title": "Terms and Conditions",
+      "family": "content",
+      "copyGroups": 2,
+      "changeGroups": 7,
+      "textHunks": 1
+    },
+    {
+      "id": "P19",
+      "key": "testimonials",
+      "route": "/testimonials/",
+      "title": "Testimonials",
+      "family": "content",
+      "copyGroups": 2,
+      "changeGroups": 7,
+      "textHunks": 1
+    },
+    {
+      "id": "P20",
+      "key": "tour-service-disclaimer",
+      "route": "/tour-service-disclaimer/",
+      "title": "Tour Service Disclaimer",
+      "family": "content",
+      "copyGroups": 4,
+      "changeGroups": 9,
+      "textHunks": 3
+    },
+    {
+      "id": "P21",
+      "key": "surface-4b5ca9e717d5",
+      "route": "/how-to-join/",
+      "title": "/how-to-join/",
+      "family": "alias",
+      "copyGroups": 0,
+      "changeGroups": 1,
+      "textHunks": 0
+    },
+    {
+      "id": "P22",
+      "key": "surface-412868a56d24",
+      "route": "/krakow-activities",
+      "title": "/krakow-activities",
+      "family": "alias",
+      "copyGroups": 0,
+      "changeGroups": 1,
+      "textHunks": 0
+    },
+    {
+      "id": "P23",
+      "key": "surface-39f3f0359d48",
+      "route": "/project/vodka-tasting-tour/",
+      "title": "/project/vodka-tasting-tour/",
+      "family": "alias",
+      "copyGroups": 0,
+      "changeGroups": 1,
+      "textHunks": 0
+    },
+    {
+      "id": "P24",
+      "key": "surface-2012a6c4308c",
+      "route": "/terms-and-conditions",
+      "title": "/terms-and-conditions",
+      "family": "alias",
+      "copyGroups": 0,
+      "changeGroups": 1,
+      "textHunks": 0
+    },
+    {
+      "id": "P25",
+      "key": "surface-db9eccc44460",
+      "route": "/krakow-activities/",
+      "title": "/krakow-activities/",
+      "family": "alias",
+      "copyGroups": 0,
+      "changeGroups": 1,
+      "textHunks": 0
+    },
+    {
+      "id": "P26",
+      "key": "surface-51f7cb7c6137",
+      "route": "/project/life-drawing-session/",
+      "title": "/project/life-drawing-session/",
+      "family": "alias",
+      "copyGroups": 0,
+      "changeGroups": 1,
+      "textHunks": 0
+    },
+    {
+      "id": "P27",
+      "key": "surface-41777c84196c",
+      "route": "/store/",
+      "title": "Store",
+      "family": "page-record",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 21
+    },
+    {
+      "id": "P28",
+      "key": "surface-f0ece9a123d0",
+      "route": "/store2/",
+      "title": "Custom storefront catalogue",
+      "family": "storefront",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 1
+    },
+    {
+      "id": "P29",
+      "key": "surface-d9365c774075",
+      "route": "/store2/airport-transfer-42/",
+      "title": "Airport Transfer",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P30",
+      "key": "surface-fba94f081add",
+      "route": "/store2/beauty-the-beast-stag-45/",
+      "title": "Beauty & the Beast Stag",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P31",
+      "key": "surface-2fca3630f144",
+      "route": "/store2/boat-party-41/",
+      "title": "Boat Party",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P32",
+      "key": "surface-c0f3f7fc9c12",
+      "route": "/store2/bottomless-brunch-29/",
+      "title": "Bottomless Brunch",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P33",
+      "key": "surface-eae507b36546",
+      "route": "/store2/brewery-tour-40/",
+      "title": "Brewery Tour",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P34",
+      "key": "surface-9e77841a6732",
+      "route": "/store2/bubble-football-43/",
+      "title": "Bubble Football",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P35",
+      "key": "surface-2c5b71edf119",
+      "route": "/store2/cycle-tour-50/",
+      "title": "Cycle Tour",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P36",
+      "key": "surface-502d07713a2a",
+      "route": "/store2/dwarf-arrest-38/",
+      "title": "Dwarf Arrest",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P37",
+      "key": "surface-3cf853602dc4",
+      "route": "/store2/food-tour-krakow-48/",
+      "title": "Food Tour Krakow",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 1
+    },
+    {
+      "id": "P38",
+      "key": "surface-7d4c39d4df58",
+      "route": "/store2/go-karting-30/",
+      "title": "Go-Karting",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P39",
+      "key": "surface-84b029818b54",
+      "route": "/store2/halloween-pub-crawl-51/",
+      "title": "Halloween Pub Crawl",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 4
+    },
+    {
+      "id": "P40",
+      "key": "surface-0dabe992480c",
+      "route": "/store2/kazimierz-pub-crawl-33/",
+      "title": "Kazimierz Pub Crawl",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P41",
+      "key": "surface-3f1f5c0130b3",
+      "route": "/store2/kidnapping-stag-prank-39/",
+      "title": "Kidnapping Stag Prank",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P42",
+      "key": "surface-02f2cc3aaefc",
+      "route": "/store2/krakow-late-night-bites-polish-street-food-and-drinks-tour-49/",
+      "title": "Krakow: Late Night Bites Polish Street Food and Drinks Tour",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 3
+    },
+    {
+      "id": "P43",
+      "key": "surface-7f15dba5c993",
+      "route": "/store2/life-drawing-session-37/",
+      "title": "Life Drawing Session",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P44",
+      "key": "surface-d47c5906432e",
+      "route": "/store2/morning-wake-up-47/",
+      "title": "Morning Wake Up",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P45",
+      "key": "surface-6eda3fdb6153",
+      "route": "/store2/nye-pub-crawl-32/",
+      "title": "NYE Pub Crawl",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P46",
+      "key": "surface-89133b5df074",
+      "route": "/store2/paintball-35/",
+      "title": "Paintball",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P47",
+      "key": "surface-fc9beb0e02fb",
+      "route": "/store2/party-bus-46/",
+      "title": "Party Bus",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P48",
+      "key": "surface-4a78ff993554",
+      "route": "/store2/polish-vodka-tasting-44/",
+      "title": "Polish Vodka Tasting",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P49",
+      "key": "surface-a234ba7e95da",
+      "route": "/store2/private-pub-crawl-31/",
+      "title": "Private Pub Crawl",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P50",
+      "key": "surface-c892466f570e",
+      "route": "/store2/pub-crawl-28/",
+      "title": "Pub Crawl",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 1
+    },
+    {
+      "id": "P51",
+      "key": "surface-f55d6de73625",
+      "route": "/store2/shooting-range-34/",
+      "title": "Shooting Range",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P52",
+      "key": "surface-be52eaa32d89",
+      "route": "/store2/strip-club-36/",
+      "title": "Strip Club",
+      "family": "product",
+      "copyGroups": 0,
+      "changeGroups": 3,
+      "textHunks": 0
+    },
+    {
+      "id": "P53",
+      "key": "surface-b3a5e8c7f794",
+      "route": "/store/2-Hour-Bottomless-Brunch-with-3-Course-Meal-And-Drinks-p808765006",
+      "title": "2 Hour Bottomless Brunch with 3 Course Meal And Drinks | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 3
+    },
+    {
+      "id": "P54",
+      "key": "surface-ac66b6988ce0",
+      "route": "/store/Airport-Transfer-Limo-&-Stripper-p726406492",
+      "title": "Airport Transfer - Limo & Stripper | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P55",
+      "key": "surface-44de0c37297f",
+      "route": "/store/Airport-Transfer-Normal-p740813107",
+      "title": "Airport Transfer - Normal | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P56",
+      "key": "surface-57ada823914a",
+      "route": "/store/Beauty-&-the-Beast-Stag-p816624537",
+      "title": "Beauty & the Beast Stag | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P57",
+      "key": "surface-64f3399480bf",
+      "route": "/store/Boat-Party-Private-Boat-p637239272",
+      "title": "Boat Party / Private Boat | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P58",
+      "key": "surface-29ae5b8e8251",
+      "route": "/store/Brewery-Tour-p637056338",
+      "title": "Brewery Tour | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P59",
+      "key": "surface-9fc5a7348303",
+      "route": "/store/Bubble-Football-p637225330",
+      "title": "Bubble Football | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P60",
+      "key": "surface-d84de9f6d7f6",
+      "route": "/store/Cycle-Tour-p850960793",
+      "title": "Cycle Tour | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P61",
+      "key": "surface-3956d38e35d7",
+      "route": "/store/Dwarf-Arrest-p808765256",
+      "title": "Dwarf Arrest | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 3
+    },
+    {
+      "id": "P62",
+      "key": "surface-1c2da3a043ec",
+      "route": "/store/Gift-card-p797667243",
+      "title": "Gift card | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P63",
+      "key": "surface-67782e8d9610",
+      "route": "/store/Hen-Do-Activities-c165232789",
+      "title": "Hen Do Activities | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P64",
+      "key": "surface-1b2c42c746f8",
+      "route": "/store/Kidnapping-Stag-Prank-p740772463",
+      "title": "Kidnapping Stag Prank | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P65",
+      "key": "surface-ec694c8720e8",
+      "route": "/store/Krakow-Food-Tour-p637227366",
+      "title": "Krakow Food Tour | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P66",
+      "key": "surface-9567c16d6c75",
+      "route": "/store/Krakow-Go-Karting-p637221989",
+      "title": "Krakow Go-Karting | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P67",
+      "key": "surface-c7fb20ed41dd",
+      "route": "/store/Krakow-Paintball-p637240753",
+      "title": "Krakow Paintball | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P68",
+      "key": "surface-9c1877bf8eb4",
+      "route": "/store/Krakow-Pub-Crawl-with-Krawl-Through-Krakow-p637047413",
+      "title": "Krakow Pub Crawl with Krawl Through Krakow | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 3
+    },
+    {
+      "id": "P69",
+      "key": "surface-e26509284d91",
+      "route": "/store/Krakow-Shooting-Range-Package-p637227393",
+      "title": "Krakow Shooting Range Package | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P70",
+      "key": "surface-d7b7acc38740",
+      "route": "/store/Life-Drawing-Session-p637227458",
+      "title": "Life Drawing Session | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P71",
+      "key": "surface-150228394fec",
+      "route": "/store/Morning-Wake-Up-p828444580",
+      "title": "Morning Wake Up | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P72",
+      "key": "surface-5e8b4fa74ab9",
+      "route": "/store/New-Years-Eve-Krakow-Pub-Crawl-p800134329",
+      "title": "New Years Eve Krakow Pub Crawl | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 2
+    },
+    {
+      "id": "P73",
+      "key": "surface-aaccc8720b6a",
+      "route": "/store/Party-Bus-p821424470",
+      "title": "Party Bus | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P74",
+      "key": "surface-086c8333fb22",
+      "route": "/store/Polish-Vodka-Tasting-p637205219",
+      "title": "Polish Vodka Tasting | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P75",
+      "key": "surface-af73cd447794",
+      "route": "/store/Private-Pub-Crawl-p835613122",
+      "title": "Private Pub Crawl | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 3
+    },
+    {
+      "id": "P76",
+      "key": "surface-64d5adb37e64",
+      "route": "/store/Stag-Do-Activities-c165236286",
+      "title": "Stag Do Activities | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P77",
+      "key": "surface-09f7fa8564ad",
+      "route": "/store/Strip-Club-p637239277",
+      "title": "Strip Club | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    },
+    {
+      "id": "P78",
+      "key": "surface-4e79c6414fff",
+      "route": "/store/Bottomless-Brunch-p661114244",
+      "title": "404 Not Found | Krawl Through Krakow",
+      "family": "legacy-store",
+      "copyGroups": 0,
+      "changeGroups": 2,
+      "textHunks": 1
+    }
+  ],
+  "captureRequestMethods": {
+    "GET": 6087
+  },
+  "blockedRequestReasons": {
+    "collection/vendor": 674,
+    "unapproved external origin": 376
+  },
+  "nonReadRequestsForwarded": 0,
+  "proofSHA256": {
+    "SCOPE.json": "b5038691f5f2679320c5dab760b509ff5bb982eb221299f11cd75d2cf3541ca9",
+    "REPORT-BUILD.json": "fe3dc0416541da30515a23f75315320ec4e45c85981347d57e86e10e1ce60a3c",
+    "REPORT-BROWSER-VERIFIED.json": "210404179c681beee6af3f1f4b563b1cf32780bb9ff01fb6af3746d5625c6797",
+    "REPORT-INTEGRITY-VERIFIED.json": "71c3ff68412ff526ecaf5bbafc9adc3f2523e4a8dea9af77e15250fd573da8dd",
+    "FAQ-STATES-ACCEPTED.json": "d98ee4438596bddd21e96477737d4da0423093243f43c2e11d3a70ca7a27780f",
+    "SHARED-STATES.json": "01e55b49e7c0113e4a9b416159fab8a84d5fb068a298bb19ad9c800e40c11808"
+  }
+}
