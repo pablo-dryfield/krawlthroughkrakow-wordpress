@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-29T16:43:01.389Z",
+  "startedAt": "2026-11-29T16:59:58.390Z",
   "built": [
     "post-2020-krakow-nightlife-guide",
     "post-all-you-need-to-know-about-visiting-auschwitz",
@@ -10362,6 +10362,11 @@
         },
         {
           "type": "owner-non-blog-visible-copy"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": "[data-ktk-operator-details]",
+          "id": "P03-C03"
         }
       ],
       "bookings": [
@@ -14226,5 +14231,5 @@
       "targetStatus": 200
     }
   ],
-  "finishedAt": "2026-11-29T16:44:28.469Z"
+  "finishedAt": "2026-11-29T17:01:26.831Z"
 }

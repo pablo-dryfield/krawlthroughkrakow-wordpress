@@ -118,6 +118,14 @@
           "after": "For the pub crawl, see the ",
           "count": 1
         }
+      ],
+      "content": [
+        {
+          "id": "P03-C03",
+          "mode": "remove",
+          "selector": "[data-ktk-operator-details]",
+          "beforeHTML": "<section data-ktk-operator-details=\"2026-11-15.operator-trust-1\" aria-labelledby=\"ktk-operator-title\">\n<h2 id=\"ktk-operator-title\">Operator details</h2>\n<p>Krawl Through Krakow is operated by <strong>KRAKTIVITY SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</strong>.</p>\n<dl>\n<dt>Registered office</dt><dd>ul. Cegielniana 4A/27, 30-404 Kraków, Poland</dd>\n<dt>KRS</dt><dd>0001084157</dd>\n<dt>NIP</dt><dd>6762661275</dd>\n</dl>\n<p><a href=\"https://rejestr.io/krs/1084157/kraktivity\">Company registration details</a></p>\n<p>For the pub crawl, see the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting point and joining directions</a>.</p>\n</section>"
+        }
       ]
     },
     {

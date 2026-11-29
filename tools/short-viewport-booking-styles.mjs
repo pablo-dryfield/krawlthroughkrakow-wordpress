@@ -6,7 +6,7 @@ export const shortViewportBookingScope='body.ktk-code-page #ktk-cta';
 export const shortViewportBookingHeadingBodySHA256='fee36b073476b73b671718ddb5cfb0a373f67bd4febb64acf9961879d48c753d';
 export const shortViewportBookingHeadingTargets=Object.freeze([
   {key:'how-to-join',selector:'.et_pb_blurb_4 .et_pb_module_header',bodySHA256:shortViewportBookingHeadingBodySHA256},
-  {key:'contact',selector:'.et_pb_text_3 .et_pb_text_inner > h2',bodySHA256:'5deb37416064b833f4e0a4719e4fd58c730449ff065a38b78b0f7bca37ea913a'},
+  {key:'contact',selector:'.et_pb_text_3 .et_pb_text_inner > h2',bodySHA256:'8a7de2cae5d2195272ac63b41534967967b6ae4ef1064874281c53295060e649'},
   {key:'faqs',selector:'.et_pb_text_3 .et_pb_text_inner > h2',bodySHA256:'3b57a98ab69fb3582e70a0903d57f8e9d564d8fc3fcfc7915425ead93ad88ca4'},
   {key:'krakow-nightlife',selector:'.et_pb_text_9 .et_pb_text_inner > h2',bodySHA256:'773eccde5d0eb77c7a49f340056c0ab768fb91405a6a44e73c677ecb57918e39'},
   {key:'blog',selector:'.et_pb_text_0 .et_pb_text_inner > h2',bodySHA256:'0d55825365fe3d8b341cf28861af9000d9c8f9057ce0c912bd2f0d497036b728'},
