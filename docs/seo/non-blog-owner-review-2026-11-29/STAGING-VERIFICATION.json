@@ -732,5 +732,23 @@
     "Testimonials390 title/divider overlap",
     "Gallery existing hidden grid; social links visible"
   ],
-  "sourceWorkflow": "Normal push/PR/required CI authorised; staging proof does not claim those later steps have already completed."
+  "sourceWorkflow": "Normal push/PR/required CI authorised; staging proof does not claim those later steps have already completed.",
+  "sourceSecretScanFollowup": {
+    "pullRequest": 148,
+    "firstRun": 46481976690,
+    "publicFalsePositives": 56,
+    "exactEvidencePaths": 2,
+    "targetedDetector": "generic-api-key",
+    "trackedFilesScanned": 4264,
+    "finalTrackedFindings": 0,
+    "configSHA256": "f148e9d5ec118aed3538193e94b309afbc87c55c6e41316030e0e0c1df9d7161",
+    "publicDefaultControlsDetected": 2,
+    "publicConfiguredControlsDetected": 0,
+    "negativeDefaultControlsDetected": 4,
+    "negativeConfiguredControlsDetected": 4,
+    "controlProofSHA256": "aedb6339b3dcbc2f7d051d10228b84b1f69bcaeff614d72328a77e647a55e074",
+    "applicationChanges": 0,
+    "newWholeFileExceptions": 0,
+    "newDisabledDetectors": 0
+  }
 }

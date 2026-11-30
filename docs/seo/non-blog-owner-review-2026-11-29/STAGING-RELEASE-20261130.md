@@ -54,3 +54,13 @@ Machine-readable counts, target hashes and proof digests: [STAGING-VERIFICATION.
 ![Staging About Us tablet, progressive navigation and photo/title clearance](STAGING-about-tablet.png)
 
 ![Staging Terms production-style text and retained styling](STAGING-terms-desktop.png)
+
+## Source-only CI follow-up on PR148
+
+The first GitHub secret-scan job reports56 generic-key matches in two newly tracked public evidence files:55 generated `surface-` identifiers in the unchanged original comparison summary and the exact official `ecwid_check_api_cache` function checksum in the earlier blog acceptance. These are not account credentials. The actual checksum-verified8.30.1 scanner reproduces all56 against the4264-file tracked checkout.
+
+Two exceptions now require the exact evidence path, detector and matched JSON field/value. They target only `generic-api-key`, retaining the other default detectors. A complete tracked-checkout scan then reports zero findings. An executable CI boundary check first proves both allowed public leaves are detected by defaults, then checks their precise exemption. Four changed-value/foreign-path controls remain detected, including credential-shaped data in each same evidence file. No application file, original comparison evidence or public acceptance record is altered.
+
+The first control attempt rejects an intermediate global-path draft because it would skip other values in those files. A targeted line-regex draft then correctly refuses the full multiline evidence. Both failed observations are retained; the final implementation uses targeted exact finding matches, as supported by the [pinned scanner configuration](https://github.com/gitleaks/gitleaks/blob/v8.30.1/README.md#configuration). The new control is part of the normal Secret Scan job. Initial broad local scans were stopped in favour of a read-only exact tracked-path fixture; ignored local reports are not CI inputs. No baseline of accepted leaks, detector disablement or whole-file new exception is introduced.
+
+This is a source/test correction on the same consolidated [PR148](https://github.com/pablo-dryfield/krawlthroughkrakow-wordpress/pull/148), not another website delivery, hosting operation or cache purge. The four normal GitHub jobs must pass on the final head. Both roadmaps remain revision159/94 verified staging deliveries/98 records.

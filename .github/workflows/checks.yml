@@ -293,3 +293,5 @@ jobs:
           tar -xzf gitleaks_8.30.1_linux_x64.tar.gz gitleaks
       - name: Scan checkout without printing secret values
         run: '"$RUNNER_TEMP/gitleaks" dir . --redact --no-banner'
+      - name: Verify public-evidence exception boundaries with real detection
+        run: python3 tools/test-secret-scan-exceptions.py --gitleaks "$RUNNER_TEMP/gitleaks"
