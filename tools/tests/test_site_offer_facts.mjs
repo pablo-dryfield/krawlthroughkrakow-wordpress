@@ -67,7 +67,8 @@ test('only three reviewed descriptions expand known offer facts without mutating
  const changed=Object.keys(source.pages).filter(route=>source.pages[route].description!==expanded.pages[route].description);
  assert.deepEqual(changed.sort(),['/about-us/how-to-join/','/meeting-point/','/new-years-eve/']);
  assert.match(expanded.pages['/meeting-point/'].description,/Adam Statue at 9 PM.*pink umbrella/);
- assert.match(expanded.pages['/about-us/how-to-join/'].description,/regular.*9 PM.*New Year's Eve/);
+ assert.match(expanded.pages['/about-us/how-to-join/'].description,/Krakow pub crawl.*9 PM.*separate New Year's Eve/);
+ assert.doesNotMatch(expanded.pages['/about-us/how-to-join/'].description,/regular pub crawl/i);
  assert.match(expanded.pages['/new-years-eve/'].description,/31 December 2026.*5 PM or 7:30 PM/);
  for(const [route,description] of [['/about-us/','{{regularTime}}'],['/meeting-point/','{{coupon}}'],['/new-years-eve/','{{nyeEarly'],['/meeting-point/','{{ regularTime }}']]){
   const candidate=structuredClone(source);candidate.pages[route].description=description;assert.throws(()=>expandOfferMetadata(candidate,facts));

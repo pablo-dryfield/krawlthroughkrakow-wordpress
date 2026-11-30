@@ -1,3 +1,7 @@
+# Current staging acceptance — 30 November2026
+
+The owner concluded this review and authorised staging publication followed by normal tests/push/PR. [Delivery94 is verified](STAGING-RELEASE-20261130.md), with [machine-readable proof](STAGING-VERIFICATION.json). Both roadmaps are revision159:94 verified staging website deliveries/98 records. The dated local-only records below remain historical evidence.
+
 # P01–P20 local owner review
 
 29 November 2026. This continues the owner review on `codex/staging-homepage-owner-review-20261127`. Changes stay local, with ordinary commits and no source push, PR, merge, CI dispatch, hosting upload, deployment or cache purge.
