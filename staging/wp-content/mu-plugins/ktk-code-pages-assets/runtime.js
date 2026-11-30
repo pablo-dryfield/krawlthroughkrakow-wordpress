@@ -416,6 +416,58 @@
   });
 })();
 
+/* BEGIN owner progressive navigation */
+(function initializeOwnerNavigation(){
+ function initialize(){
+  if(window.__KTK_OWNER_NAVIGATION__)return;
+  const header=document.querySelector('#main-header'),container=header?.querySelector(':scope > .container'),logo=header?.querySelector('#logo'),nav=header?.querySelector('#et-top-navigation'),top=nav?.querySelector('#top-menu'),menu=nav?.querySelector('#mobile_menu'),toggle=nav?.querySelector('.mobile_menu_bar');
+  if(!header||!container||!logo||!nav||!top||!menu||!toggle)return;
+  const items=[...top.children],overflow=[...menu.children];
+  if(!items.length||items.length!==overflow.length||items.some((n,i)=>n.querySelector(':scope > a')?.textContent.trim()!==overflow[i].querySelector(':scope > a')?.textContent.trim()))return;
+  window.__KTK_OWNER_NAVIGATION__=true;
+  const mobile=matchMedia('(max-width: 980px)');let scheduled=false,previous=-1;
+  const close=()=>{if(toggle.getAttribute('aria-expanded')==='true')toggle.click();};
+  function update(){
+   scheduled=false;
+   const active=document.activeElement,topIndex=items.findIndex(n=>n.contains(active)),menuIndex=overflow.findIndex(n=>n.contains(active));
+   for(const n of [...items,...overflow])n.hidden=false;
+   // Preserve the original namespace/breakpoint header height.
+   delete nav.dataset.ktkProgressiveNav;
+   nav.style.setProperty('--ktk-owner-header-height',container.getBoundingClientRect().height+'px');
+   let count=0;
+   if(!mobile.matches){
+    const rect=container.getBoundingClientRect(),logoRight=logo.getBoundingClientRect().right;
+    nav.style.setProperty('--ktk-owner-logo-space',Math.ceil(logoRight-rect.left+24)+'px');
+    nav.dataset.ktkProgressiveNav='true';nav.dataset.ktkNavOverflow='true';
+    const style=getComputedStyle(nav),space=nav.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),gap=parseFloat(getComputedStyle(top).columnGap)||0,widths=items.map(n=>n.getBoundingClientRect().width);
+    const full=widths.reduce((a,b)=>a+b,0)+gap*(items.length-1);
+    if(full<=space)count=items.length;
+    else{const allowance=space-44-16;let used=0;for(const width of widths){const next=used+(count?gap:0)+width;if(next>allowance)break;used=next;count++;}}
+   }else nav.dataset.ktkProgressiveNav='true';
+   items.forEach((n,i)=>n.hidden=i>=count);overflow.forEach((n,i)=>n.hidden=i<count);
+   nav.dataset.ktkNavOverflow=String(count<items.length);nav.dataset.ktkVisibleLinks=String(count);
+   toggle.setAttribute('aria-label',toggle.getAttribute('aria-expanded')==='true'?'Close menu':count?'More navigation options':'Open menu');
+   if(previous!==count){
+    close();
+    if(topIndex>=count&&topIndex!==-1)toggle.focus({preventScroll:true});
+    else if(menuIndex!==-1&&menuIndex<count)(items[menuIndex].querySelector('a[href]')||toggle).focus({preventScroll:true});
+    else if(active===toggle&&count===items.length)items.at(-1).querySelector('a[href]')?.focus({preventScroll:true});
+   }
+   previous=count;
+  }
+  const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}};
+  // The old ArrowDown handler selected the first item even when it was hidden.
+  toggle.addEventListener('keydown',event=>{if(event.key!=='ArrowDown')return;event.preventDefault();event.stopImmediatePropagation();if(toggle.getAttribute('aria-expanded')!=='true')toggle.click();menu.querySelector(':scope > li:not([hidden]) a[href]')?.focus();},true);
+  toggle.addEventListener('click',()=>{if(toggle.getAttribute('aria-expanded')!=='true')toggle.setAttribute('aria-label',Number(nav.dataset.ktkVisibleLinks)?'More navigation options':'Open menu');});
+  addEventListener('resize',schedule);mobile.addEventListener('change',schedule);
+  if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(schedule);observer.observe(container);observer.observe(logo);}
+  document.fonts?.ready.then(schedule);document.fonts?.addEventListener('loadingdone',schedule);
+  update();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();
+})();
+/* END owner progressive navigation */
+
 /* BEGIN shared event promotion runtime */
 (function initializeEventPromotions(){
  if(window.__KTK_EVENT_PROMOTIONS_INITIALIZED__)return;

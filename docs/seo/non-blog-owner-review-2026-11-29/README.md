@@ -36,6 +36,8 @@ All seventeen items retain their current reviewed implementation, including earl
 
 See [Terms, Testimonials and Disclaimer decisions, owner batches eighteen–twenty](P18-P20.md). P18-C01–C03 restore production wording and heading tags under the final explicit instruction; C04–C07 remain. All P19 items remain. P20 restores C01–C03 with the common 120 zl price and renamed guides; unmentioned C04 and C05–C09 remain.
 
+[Shared navigation, booking tab and footer decisions, owner batches twenty-one–twenty-six](G-C01-C06.md) implement progressive navigation, BOOK NOW flush against the right edge with rounded left/square right corners, and the 2026 copyright. G-C03–C05 remain; all page/blog body choices stay exact.
+
 ## Deferred content notes
 
 - 30 November 2026, owner note for later: create an AI-assisted blog about **New Year's Eve in Krakow 2027**. This is a future content idea; confirm the intended event date when preparing its brief.

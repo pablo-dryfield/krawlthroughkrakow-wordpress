@@ -14,6 +14,7 @@ import {buildHomepageIconFontStyles} from './homepage-icon-font.mjs';
 import {buildHomepageSocialFontStyles} from './homepage-social-font.mjs';
 import {buildHomepageCompactMenuFocusStyles} from './compact-menu-focus-styles.mjs';
 import {loadHomepageOfferRevision,reviseHomepageOffer,buildHomepageOfferStyles,removeHomepageLowerSections,removeHomepageReserveTab} from './homepage-offer-editorial.mjs';
+import {reviseOwnerCopyright,buildGlobalOwnerAssets} from './global-owner-review.mjs';
 
 // Build a local, code-owned snapshot from the read-only production capture.
 const require = createRequire(import.meta.url);
@@ -31,6 +32,7 @@ await buildHomepageSocialFontStyles(assets);
 await buildContentAccessibilityStyles(path.join(assets,'parity-runtime.css'));
 await buildHomepageOfferStyles(path.join(assets,'parity-runtime.css'));
 await buildHomepageCompactMenuFocusStyles(assets);
+await buildGlobalOwnerAssets(assets,{homepage:true});
 const origin = 'https://krawlthroughkrakow.com/';
 const html = await readFile(path.join(sourceDir, 'production-source-rendered-1920.html'), 'utf8');
 const offerRevision=await loadHomepageOfferRevision();
@@ -193,6 +195,7 @@ try {
   data.sectionRemovals=lowerSections.removed;
   data.photoRelocation=lowerSections.moved;
   data.reserveTabRemoval=await page.evaluate(removeHomepageReserveTab,offerRevision);
+  await page.evaluate(reviseOwnerCopyright);
   data.html=await page.evaluate(()=>document.body.innerHTML);
   data.links=await page.evaluate(()=>[...document.querySelectorAll('a[href],[data-parity-href]')].flatMap(e=>['href','data-parity-href'].filter(attribute=>e.hasAttribute(attribute)).map(attribute=>({attribute,url:e.getAttribute(attribute)}))));
 } finally { await browser.close(); }

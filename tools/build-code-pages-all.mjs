@@ -82,6 +82,7 @@ import {buildNyePromotionStyles} from './nye-promotion-styles.mjs';
 import {verifyNyeBackgroundImage,optimizeNyeBackgroundCss} from './nye-background-image.mjs';
 import {loadProductionBlogCopy,reviseProductionBlogCopy,productionBlogCopyHash} from './blog-production-copy.mjs';
 import {loadNonBlogOwnerCopy,reviseNonBlogOwnerCopy,buildNonBlogOwnerStyles,prepareNonBlogOwnerStyles} from './non-blog-owner-copy.mjs';
+import {reviseOwnerCopyright,buildGlobalOwnerAssets} from './global-owner-review.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require(path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const root = path.resolve('.');
@@ -459,6 +460,7 @@ try {
       // Read the final DOM rather than retaining the pre-owner wording.
       if(ownerCopy.length)schema=buildCodePageSchema({route:route.route,kind:route.kind,description,
         facts:await page.evaluate(codePageSchemaFacts),routes:manifest.routes,inherited:capture.metadata.schema});
+      await page.evaluate(reviseOwnerCopyright);
       const portable=await page.evaluate(()=>document.body.innerHTML);
       const [shell, main] = portable.split('\n__KTK_SPLIT_MAIN__\n');
       if (!main || !shell.includes('__KTK_PAGE_MAIN_CONTENT__')) throw new Error('Template split failed');
@@ -496,6 +498,7 @@ try {
   if(!partial&&!report.errors.length&&!report.missing.length){await buildPreservedReadingTextStyles(path.join(assets,'runtime.css'));}
   if(!partial&&!report.errors.length&&!report.missing.length){await buildShortViewportBookingStyles(path.join(assets,'runtime.css'));}
   if(!partial&&!report.errors.length&&!report.missing.length){await buildNonBlogOwnerStyles(path.join(assets,'runtime.css'));}
+  if(!partial&&!report.errors.length&&!report.missing.length){await buildGlobalOwnerAssets(assets);}
   if ((!report.errors.length && !report.missing.length) || partial) {
     const redirects = {};
     for (const alias of manifest.aliases) {

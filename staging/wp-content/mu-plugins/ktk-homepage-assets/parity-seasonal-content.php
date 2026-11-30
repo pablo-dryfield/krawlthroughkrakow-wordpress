@@ -1034,7 +1034,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 		</a>
 	</li>
 
-</ul><div id="footer-info">Copyright © 2018 Krawl Through Krakow Events</div>					</div>
+</ul><div id="footer-info">Copyright © 2026 Krawl Through Krakow Events</div>					</div>
 				</div>
 			</footer>
 		</div>
