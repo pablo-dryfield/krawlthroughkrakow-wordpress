@@ -4,6 +4,7 @@ const ownerTargets={
   gallery:['.et_pb_heading_0'],
   'meeting-point':['.et_pb_text_1 .et_pb_text_inner'],
   'pub-crawl-drinking-games':[...Array.from({length:5},(_,i)=>'.et_pb_text_'+i+' .et_pb_text_inner'),'.et_pb_heading_1 h2'],
+  stagshens:Array.from({length:3},(_,i)=>'.et_pb_text_'+(i+1)+' .et_pb_text_inner'),
   'about-us':['.et_pb_text_4 h3','.et_pb_text_5 .et_pb_text_inner','.et_pb_text_12 .et_pb_text_inner > p:nth-of-type(2)','[data-ktk-operator-details]'],
   'how-to-join':['.et_pb_text_1 .et_pb_text_inner','.et_pb_blurb_2 .et_pb_module_header > span','.et_pb_cta_0 .et_pb_promo_description > [data-ktk-offer-copy]'],
   contact:['[data-ktk-operator-details]'],

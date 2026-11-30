@@ -52,7 +52,7 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ".et_pb_text_1 .et_pb_text_inner",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "274c9197273c6ad49cb08bc26ca3f72c01e3ff07179a3226c63be6fc20d14e7e"
+    "bodySHA256": "7bcf3ffaa8ac8af40a2b0d512a9b3309884b852460c80b8371852b3ba02747e7"
   },
   {
     "key": "student-trips-poland",

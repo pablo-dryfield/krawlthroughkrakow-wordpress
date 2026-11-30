@@ -30,6 +30,8 @@ All seventeen items retain their current reviewed implementation, including earl
 
 [Drinking Games decisions, owner batch fourteen](P14.md) restore C02–C05 production wording and revise C01 around breaking the ice and the selected Jenga-block challenges. C06–C10 technical improvements remain, including direct PDF/guide links and the PDF size notice.
 
+[Jobs and Stags/Hens decisions, owner batches fifteen/sixteen](P15-P16.md) expand the Jobs brand phrase and restore three Stags/Hens passages with the revised experience duration, complete Scotsmen-sentence removal and “pub crawl guides” label. Forms and the remaining technical implementation stay unchanged.
+
 ## Deferred content notes
 
 - 30 November 2026, owner note for later: create an AI-assisted blog about **New Year's Eve in Krakow 2027**. This is a future content idea; confirm the intended event date when preparing its brief.

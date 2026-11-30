@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-30",
+  "environment": "local-only",
+  "baselineCommit": "dc7f87adab9e89b861cf6ad70983155221dc625f",
+  "ownerBatches": [
+    15,
+    16
+  ],
+  "P15": "one brand phrase expanded; C02-C08 current",
+  "P16-C01": "production with well over one and a half decades",
+  "P16-C02": "production minus full Scotsmen sentence; pub crawl guides replaces drunk guides",
+  "P16-C03": "production words",
+  "P16-C04-C08": "current; final repeated P15 range interpreted as P16",
+  "P16-C09": "unmentioned, left untouched without inferred owner acceptance",
+  "sourceSentenceVariant": "captured original said legless; whole sentence removed despite quoted cheerful/merry variant",
+  "buildRoutes": 116,
+  "buildChecks": 2320,
+  "relatedContracts": 26,
+  "phpChecks": 894,
+  "localChecks": 137,
+  "focusedViews": 24,
+  "changedApplicationFiles": [
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/pub-crawl-jobs.html",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/stagshens.html"
+  ],
+  "otherApplicationFilesExact": 2478,
+  "blockedBrowserRequests": [],
+  "browserScriptErrors": [],
+  "formsChangedOrSubmitted": false,
+  "evidenceFiles": {
+    "BASELINE.json": "11921ffa1da5f736b59e72913cfce249d0495fb474bcabb86c82c49b2fa27692",
+    "ORIGINAL-pub-crawl-jobs.html": "274c9197273c6ad49cb08bc26ca3f72c01e3ff07179a3226c63be6fc20d14e7e",
+    "ORIGINAL-stagshens.html": "667b0e94c5e5d45d96238e8b8afdba5577bb86444bf4166ad7a4633521607f31",
+    "FINAL-CHOICES.json": "b83d0193997cc71d8b35a7b61fedde59f7b6f0dbeef88a147702a0420a736678",
+    "PRODUCTION-CHOICES.json": "33b0f1c4e9e46f9db45c5a37f9397152b90dcc283acad0a8d92197a42b05b8d7",
+    "BUILD.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "BUILD-VERIFICATION.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4",
+    "CONTRACTS.log": "29dd349936f63daf0c703e4f002c9a3a76d3fdb236fa51f76e05c7ca5cc2b469",
+    "PHP.log": "2292706f53b411c70779d6ceb039929bbff98e39d2ec1b32538a412f9d797dc9",
+    "LOCAL-VERIFIED.json": "715634b72f83660bcd2c87e923bfc31381a60cd1bae6338fdfabd3fe1712d167",
+    "LOCAL-ENTITY-OBSERVER.log": "617d66c0532dbd4c865984520943386b7d1cccd18d0c2b2d9dee290a45341f5a"
+  }
+}

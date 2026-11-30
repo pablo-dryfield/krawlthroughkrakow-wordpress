@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-30T15:27:18.757Z",
+  "startedAt": "2026-11-30T15:40:34.851Z",
   "built": [
     "post-2020-krakow-nightlife-guide",
     "post-all-you-need-to-know-about-visiting-auschwitz",
@@ -12896,6 +12896,9 @@
           "type": "jobs-accessibility",
           "selector": ".et_pb_blurb_10 .et_pb_blurb_container",
           "version": "2026-11-15.jobs-accessibility-1"
+        },
+        {
+          "type": "owner-non-blog-visible-copy"
         }
       ],
       "bookings": [
@@ -13097,6 +13100,21 @@
         },
         {
           "type": "owner-non-blog-visible-copy"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_1 .et_pb_text_inner",
+          "id": "P16-C01"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_2 .et_pb_text_inner",
+          "id": "P16-C02"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_3 .et_pb_text_inner",
+          "id": "P16-C03"
         }
       ],
       "bookings": [
@@ -14541,5 +14559,5 @@
       "targetStatus": 200
     }
   ],
-  "finishedAt": "2026-11-30T15:28:52.851Z"
+  "finishedAt": "2026-11-30T15:42:18.530Z"
 }
