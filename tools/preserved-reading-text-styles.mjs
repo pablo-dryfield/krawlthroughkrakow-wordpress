@@ -31,7 +31,7 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ":is(.et_pb_text_0,.et_pb_text_1,.et_pb_text_2,.et_pb_text_3,.et_pb_text_4,.et_pb_text_5,.et_pb_text_6) .et_pb_text_inner",
     "roots": 7,
     "align": "preserve",
-    "bodySHA256": "78244b7f063902dc23e03079a1d5c5266c4859e47911e36c3d3aca3b07ad8abc"
+    "bodySHA256": "23f125205c74b4b4debf1f69c64f28e769126ee879ee04ac5cc1db85e559ba41"
   },
   {
     "key": "other-tours",

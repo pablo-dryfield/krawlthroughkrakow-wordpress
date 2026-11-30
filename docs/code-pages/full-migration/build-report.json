@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-29T17:48:54.997Z",
+  "startedAt": "2026-11-30T14:22:41.723Z",
   "built": [
     "post-2020-krakow-nightlife-guide",
     "post-all-you-need-to-know-about-visiting-auschwitz",
@@ -10807,6 +10807,11 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_heading_0",
+          "id": "P05-General"
         }
       ],
       "bookings": [
@@ -11021,6 +11026,46 @@
         },
         {
           "type": "owner-non-blog-visible-copy"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_0 .et_pb_text_inner",
+          "id": "P06-C01"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_1 .et_pb_text_inner",
+          "id": "P06-C02"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_2 .et_pb_text_inner",
+          "id": "P06-C03"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_3 .et_pb_text_inner",
+          "id": "P06-C05"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_4 .et_pb_text_inner",
+          "id": "P06-C06"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_5 .et_pb_text_inner",
+          "id": "P06-C07"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_6 .et_pb_text_inner",
+          "id": "P06-C08"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_heading_3 h2",
+          "id": "P06-C04"
         }
       ],
       "bookings": [
@@ -14306,5 +14351,5 @@
       "targetStatus": 200
     }
   ],
-  "finishedAt": "2026-11-29T17:50:31.654Z"
+  "finishedAt": "2026-11-30T14:24:18.154Z"
 }
