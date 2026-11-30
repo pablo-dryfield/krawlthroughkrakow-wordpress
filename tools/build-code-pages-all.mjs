@@ -10,7 +10,7 @@ import {rewriteBookingLinks} from './booking-destinations.mjs';
 import {reviseCodePageContent} from './code-pages-content-revisions.mjs';
 import {codePageDescription, seoMetadata, validateSeoRoutes} from './code-pages-seo.mjs';
 import {preserveHeadingCss,reviseSemanticHeadings} from './semantic-headings.mjs';
-import {canonicalLinkPolicy,rewriteCanonicalLinks} from './canonical-links.mjs';
+import {canonicalLinkPolicy,rewriteCanonicalLinks,rewriteOwnedSnapshotLinks} from './canonical-links.mjs';
 import {buildCodePageSchema,codePageSchemaFacts} from './code-pages-schema.mjs';
 import {reviseAccessibilitySemantics} from './accessibility-semantics.mjs';
 import {buildContentAccessibilityStyles} from './content-accessibility-styles.mjs';
@@ -80,12 +80,17 @@ import {buildEventPromotionRuntime} from './event-promotion-runtime.mjs';
 import {prepareNyePromotion} from './nye-promotion.mjs';
 import {buildNyePromotionStyles} from './nye-promotion-styles.mjs';
 import {verifyNyeBackgroundImage,optimizeNyeBackgroundCss} from './nye-background-image.mjs';
+import {loadProductionBlogCopy,reviseProductionBlogCopy,productionBlogCopyHash} from './blog-production-copy.mjs';
+import {loadNonBlogOwnerCopy,reviseNonBlogOwnerCopy,buildNonBlogOwnerStyles,prepareNonBlogOwnerStyles} from './non-blog-owner-copy.mjs';
+import {reviseOwnerCopyright,buildGlobalOwnerAssets,prepareGlobalOwnerStyles} from './global-owner-review.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require(path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const root = path.resolve('.');
 const assets = path.join(root, 'staging/wp-content/mu-plugins/ktk-code-pages-assets');
 const codeOwnedEnquiryForms = await loadCodeOwnedEnquiryForms(root);
 const h01BusinessLegal = await loadH01BusinessLegalEditorial();
+await prepareGlobalOwnerStyles(path.join(assets,'runtime.css'));
+await prepareNonBlogOwnerStyles(path.join(assets,'runtime.css'));
 await prepareH01CompetitionFormBuild(path.join(assets,'runtime.css'));
 await verifyNyeBackgroundImage();
 await buildMemorialStyles(path.join(assets,'runtime.css'));
@@ -187,7 +192,10 @@ const embedFallbacks=await loadEmbedFallbacks();
 const jobsAccessibility=await loadJobsPageAccessibility();
 const campaignFacts=campaignTemplateValues(await loadOfferFacts());
 validateSeoRoutes(manifest.routes.map(row => row.route));
-const reviewCounts=JSON.parse(execFileSync('php',['-r',"define('ABSPATH', __DIR__); require $argv[1]; echo json_encode(array_column(ktk_homepage_review_sources(), 'count', 'name'));",path.join(root,'staging/wp-content/mu-plugins/ktk-homepage-assets/reviews.php')],{encoding:'utf8'}));
+// Code-page display snapshots are independent of homepage-only owner revisions.
+const reviewCounts=JSON.parse(await readFile(new URL('./code-page-review-snapshot.json',import.meta.url),'utf8'));
+const productionBlogCopy=await loadProductionBlogCopy();
+const nonBlogOwnerCopy=await loadNonBlogOwnerCopy();
 const seoBaseline=JSON.parse(await readFile('docs/code-pages/production-readiness/production-seo-baseline.json','utf8'));
 if(seoBaseline.errors.length||seoBaseline.routes.length!==manifest.routes.length)throw new Error('Complete read-only production SEO baseline required');
 const productionSeo=new Map(seoBaseline.routes.map(row=>[row.key,row]));
@@ -428,7 +436,7 @@ try {
       if(contentRevisions.length||bookingRevisions.length)report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};
       const schemaFacts=await page.evaluate(codePageSchemaFacts);
       const title=codePageTitle(route.route,capture.title),description=codePageHeadDescription(route.route,codePageDescription(route.route,capture.metadata.description));
-      const schema=buildCodePageSchema({route:route.route,kind:route.kind,
+      let schema=buildCodePageSchema({route:route.route,kind:route.kind,
         description,facts:schemaFacts,
         routes:manifest.routes,inherited:capture.metadata.schema});
       const hasFeaturedSchemaImage=schema.some(item=>(item['@graph']||[item]).some(entity=>entity['@type']==='BlogPosting'&&entity.image));
@@ -438,6 +446,22 @@ try {
       const h01Revisions = await page.evaluate(reviseH01BusinessLegalEditorial,{key:route.key,revision:h01BusinessLegal.find(row=>row.key===route.key)});
       h01Revisions.push(...await page.evaluate(reviseH01CompetitionSummary,{key:route.key,revision:h01CompetitionSummary}));
       if(h01Revisions.length){contentRevisions.push(...h01Revisions);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
+      const productionCopy=productionBlogCopy.find(row=>row.key===route.key);
+      if(productionCopy){
+        const beforeCopy=await page.evaluate(()=>document.querySelector('#main-content').outerHTML);
+        if(productionBlogCopyHash(beforeCopy)!==productionCopy.beforeSha256)throw Error('Complete pre-copy blog skeleton changed: '+route.key);
+        contentRevisions.push(...await page.evaluate(reviseProductionBlogCopy,{key:route.key,revision:productionCopy}));
+        report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};
+      }
+      const ownerCopy=await page.evaluate(reviseNonBlogOwnerCopy,{key:route.key,revision:nonBlogOwnerCopy.find(row=>row.key===route.key)});
+      if(ownerCopy.length){contentRevisions.push(...ownerCopy);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
+      const snapshotLinks=await rewriteOwnedSnapshotLinks(page);
+      if(snapshotLinks.length){contentRevisions.push(...snapshotLinks.map(row=>({type:'owned-snapshot-link',...row})));report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
+      // A reviewed owner headline also labels its WebPage and final breadcrumb.
+      // Read the final DOM rather than retaining the pre-owner wording.
+      if(ownerCopy.length)schema=buildCodePageSchema({route:route.route,kind:route.kind,description,
+        facts:await page.evaluate(codePageSchemaFacts),routes:manifest.routes,inherited:capture.metadata.schema});
+      await page.evaluate(reviseOwnerCopyright);
       const portable=await page.evaluate(()=>document.body.innerHTML);
       const [shell, main] = portable.split('\n__KTK_SPLIT_MAIN__\n');
       if (!main || !shell.includes('__KTK_PAGE_MAIN_CONTENT__')) throw new Error('Template split failed');
@@ -474,6 +498,8 @@ try {
   }
   if(!partial&&!report.errors.length&&!report.missing.length){await buildPreservedReadingTextStyles(path.join(assets,'runtime.css'));}
   if(!partial&&!report.errors.length&&!report.missing.length){await buildShortViewportBookingStyles(path.join(assets,'runtime.css'));}
+  if(!partial&&!report.errors.length&&!report.missing.length){await buildNonBlogOwnerStyles(path.join(assets,'runtime.css'));}
+  if(!partial&&!report.errors.length&&!report.missing.length){await buildGlobalOwnerAssets(assets);}
   if ((!report.errors.length && !report.missing.length) || partial) {
     const redirects = {};
     for (const alias of manifest.aliases) {

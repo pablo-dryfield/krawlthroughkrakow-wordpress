@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T16:21:11.054732+00:00",
+  "scope": "LOCAL ONLY: ongoing branch and existing local-preview tunnel",
+  "comparisonReportItem": "C14 owner first paragraph",
+  "paragraph": "It all begins with a seemingly innocent brightly coloured wristband. We kickstart our night with a truly unbeatable drinks deal: ‘THE KRAWL THROUGH KRAKOW’S POWER HOUR’. It’s an hour of Unlimited Drinks in one of the best bars in town. Meet your fellow krawlers and form an international party committee with absolutely no useful qualifications. Yes, unlimited drinks for the whole hour. Finally, a meeting worth attending!",
+  "boldPhrases": [
+    "THE KRAWL THROUGH KRAKOW’S POWER HOUR",
+    "an hour of Unlimited Drinks",
+    "Yes, unlimited drinks for the whole hour."
+  ],
+  "punctuationAdjustment": "Full stop after town",
+  "supersededParentheticalOmitted": true,
+  "secondParagraphAndAllOtherHTMLExactAfterKnownLocalRefreshFingerprintNormalisation": true,
+  "checks": 17,
+  "views": 4,
+  "viewportWidths": [
+    320,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "offerNodeContracts": 11,
+  "phpHomepageIntegration": "passed",
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "recipeVersion": "2026-11-28.homepage-owner-19",
+  "localPHP_SHA256": "6ce697d0586fc87756a971dc49d0bc4fc7e33d548f68644f2d4771f804bcd8e4",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "5fa60ee7e72099e78d90313e5c7d93b82e50dd3785bbf5d9c45b3f377d6b2e4a",
+    "before-local-edit.zip": "0244147737a191cf53a044274b68b79fc85b69c25635e9bbb6601fe67f084cbb",
+    "EXPECTED.json": "c33eaaf6d8d993321f0363615205080cfd6aa3542541ccdd44daf7ebbca7deb8",
+    "expected-paragraph.html": "f1b64321e683b1107e5e6525f3aa2c983b1374bbdd439a0adcfcde340d7e6437",
+    "FINAL-VERIFIED.json": "ee0c72bf253a391a8fd8f3c28bf81342daf706a44da98b8b3207f61c34781428",
+    "offer-contracts.log": "f6d197870ec7da7464f7430ead8b963018021a077b82f53509ccc7ff1304c77f"
+  }
+}

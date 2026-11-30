@@ -1,3 +1,31 @@
+## Verified30November non-blog/global owner review
+
+Delivery94 uses one118-URL native refresh (116 content routes, existing homepage-canonical alias and staging homepage),103 exact staging prefixes split100+3 and16 exact homepage URL/device objects. All2225 origin,6193 normal,6193 warmed and48 homepage/alias checks pass; all348 warmed content responses are HITs. Final source/protected-file/backup/component witness passes; every helper is removed. No repeat, production/global/rule/account/security purge or change occurs. See [accepted release](../seo/non-blog-owner-review-2026-11-29/STAGING-RELEASE-20261130.md).
+
+## Verified28November all-blog article delivery
+
+Delivery93 refreshes only55 changed staging article URLs with one native call and55 edge prefixes. All56 origin reads and336 normal reads/168 warmed HITs pass, alongside842 isolated hosted checks. Final installed/protected/backup/component-state readback passes; every helper is removed. The unchanged medical route is verified without upload/purge. No production/global/asset purge or account/rule change occurs. See [article acceptance](../seo/blog-production-copy-2026-11-28/STAGING-ARTICLES-ACCEPTED.md).
+
+## Verified28November blog listing delivery
+
+Delivery92 accepts the40 listing routes after one scoped native40-URL refresh and23 staging edge prefixes. Normal listing360/360 checks and120 warmed HITs pass. The final state gate is resolved by exact read-only normalization of one automatic Ecwid cache-check timestamp; all other selected114-option/281-post state and2361 protected file hashes remain exact. No repeat purge/deployment or production/global/asset/rule/account change occurs. See [acceptance](../seo/blog-production-copy-2026-11-28/STAGING-LISTINGS-ACCEPTED.md).
+
+##28November blog listing cache checkpoint
+
+One native refresh covers only40 staging listing URLs; Cloudflare accepts23 specific staging author/category/tag/Blog prefixes including their pagination/device variants. All360 normal listing checks and120 warmed HITs pass; no production/global/asset purge or rule/account change occurs. File/copy proof passes, but a later unclassified selected WordPress aggregate difference holds final delivery acceptance. See [checkpoint](../seo/blog-production-copy-2026-11-28/STAGING-LISTINGS-20261128.md).
+
+## Verified28November final homepage scope
+
+Delivery91 publishes the final owner-reviewed four-file homepage cohort. A bounded native staging-home refresh,16 exact homepage URL/device objects and only the exact staging `parity-runtime.css` prefix are purged. Normal HTTP138/138 with three repeat HTML/three CSS HITs and128 hosted checks/14actual stylesheet HITs pass. Final installed readback, selected WordPress state and2,397 other captured hosting files remain exact; all helpers are removed. Production/global/rule/account/provider changes remain excluded. See [staging verification](../seo/homepage-owner-review-2026-11-27/STAGING-RELEASE-20261128.md).
+
+## Verified27November homepage comparison C01/C02 copy scope
+
+Delivery90 changes one staging homepage PHP body. The guarded native `rocket_clean_home` call and16 exact homepage URL/device objects are refreshed; no asset prefix/global/production purge or account/rule change occurs. All54 normal HTTP checks/three repeat HTML HITs and127 hosted checks pass. Installed/final readback preserves2,400 other captured files and selected WordPress state; all helpers are removed. See [verified copy decision](../seo/homepage-owner-review-2026-11-27/C01-C02.md).
+
+## Verified27November homepage owner-revision scope
+
+Delivery89 changes only the staging homepage body and `hero.css`. A bounded authenticated `rocket_clean_home` call refreshes only the staging home; helper removal and selected WordPress/protected-file equality pass. Authenticated Cloudflare purges cover only the four existing staging homepage URL forms with default/desktop/mobile/tablet variants (16 URL objects) and the exact staging `hero.css` prefix. All66 normal HTTP checks pass, including three initial HTML MISSes and three repeat HTML/three stylesheet HITs;378 hosted browser checks/14exact stylesheet HITs pass. No production/global purge, rule/DNS/security/account/provider setting or retained-recovery action occurred. See [delivery evidence](../seo/homepage-owner-review-2026-11-27/README.md).
+
 ## Verified26November enquiry feedback scope
 
 Delivery88 uses the existing guarded staging transaction for runtime.js/runtime.css, followed by a one-JS value-free correction. Each native purge is limited to the seven exact enquiry page URLs; both helpers are removed. Nine initial staging edge prefixes and eight corrective prefixes are accepted. Final normal HTTP372/372 checks,21 warmed HTML/six asset HITs and2004 hosted intercepted feedback checks pass. No production/global purge, account/rule/security/DNS/provider change or retained-recovery operation occurred. See [verification](../seo/form-feedback-accessibility-2026-11-26/STAGING-VERIFICATION.md).

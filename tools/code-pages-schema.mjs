@@ -11,11 +11,17 @@ const authorTypes = new Map([
 export function codePageSchemaFacts() {
   const root = document.querySelector('#main-content');
   const titles = [...root.querySelectorAll('h1')];
-  if (titles.length !== 1 || !titles[0].textContent.trim()) throw new Error('One visible page headline required');
+  const productionTermsTitle=root.querySelector('.et_pb_text_0 .et_pb_text_inner > p');
+  const originalTermsH1s=['ORGANISING A STUDENT TRIP TO KRAKOW?','Follow us!','Contact us:'];
+  const ownerProductionTerms=root.getAttribute('data-ktk-owner-production-headings')==='terms-2026-11-30'&&!!root.querySelector('article#post-7885')&&JSON.stringify(titles.map(n=>n.textContent.trim()))===JSON.stringify(originalTermsH1s)&&productionTermsTitle?.textContent.trim()==='TERMS AND CONDITIONS'&&root.querySelectorAll('.et_pb_text_1 h3').length===1&&root.querySelectorAll('.et_pb_text_1 h4').length===19;
+  // Explicit P18-C03 owner exception: keep the same schema name while rendering
+  // this page's paragraph/H3/H4 structure and three promotional/footer H1s.
+  // Every other page still requires one nonempty H1.
+  if (!ownerProductionTerms&&(titles.length !== 1 || !titles[0].textContent.trim())) throw new Error('One visible page headline required');
   const author = root.querySelector('.post-meta .author a');
   const image = root.querySelector('.et_post_meta_wrapper > img, .et_post_meta_wrapper > picture > img');
   return {
-    headline: titles[0].textContent,
+    headline: ownerProductionTerms?productionTermsTitle.textContent:titles[0].textContent,
     published: root.querySelector('.post-meta .published')?.textContent ?? '',
     author: author ? {name: author.textContent, url: author.getAttribute('href')} : null,
     image: image ? {src: image.getAttribute('src'), width: image.getAttribute('width'), height: image.getAttribute('height'), alt: image.getAttribute('alt')} : null,

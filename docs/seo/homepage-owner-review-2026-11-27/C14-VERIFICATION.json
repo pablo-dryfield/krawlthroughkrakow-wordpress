@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T16:01:06.665736+00:00",
+  "scope": "LOCAL ONLY: ongoing branch and existing local-preview tunnel",
+  "comparisonReportItem": "C14",
+  "copy": "It all begins with a brightly coloured wristband and **Krawl Through Krakow's Power Hour**! That's **1 full hour of unlimited drinks** to kick off the night. Meet your fellow krawlers, get into the party spirit and enjoy the opening stop. **Yes, unlimited drinks for the whole hour!**\n\nYour night, your pace. Join an optional game, chat with new friends or enjoy a soft drink before we head into Krakow nightlife. Optional upgrades, where available, are shown separately on the booking page.",
+  "boldUnlimitedStatements": 2,
+  "hourLimitExplicitInBoth": true,
+  "namedAlcoholTypesInRenderedTextLabelsMetadata": 0,
+  "imageDescriptionsChanged": 3,
+  "imagePixelsAndOtherImageAttributesExact": true,
+  "checks": 34,
+  "views": 8,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "relatedNodeContracts": 32,
+  "phpHomepageIntegration": "passed",
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "other26CopyTargetsAndOtherBodyHeadMarkupExactAfterC14AndThreeAltInverses": true,
+  "recipeVersion": "2026-11-28.homepage-owner-15",
+  "localPHP_SHA256": "7fef5efb50af05dc80a5ea99a5f9c17149f3990957d887c6bb1ee853349e70c4",
+  "googleAdsEligibilityVerified": false,
+  "policyReferences": [
+    "https://support.google.com/adspolicy/answer/6012382?hl=en",
+    "https://support.google.com/adspolicy/answer/16427712?hl=en"
+  ],
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "e159c473d0ec7334ca8bea04a4f381cc16a7806f8fd6d4978ee42fe64065d505",
+    "before-local-edit.zip": "e4eee45e90719dc520ed844ae5a546667fd2eabb91c6774a678fde396e73a62f",
+    "before-wording-correction.zip": "a86d9c99a007c4583557af630afea71196027389a0fbb21a60a94cb3d3190881",
+    "generic-wording-intermediate.zip": "50c01b3b885213c81ffcc27f1a7704d9c2cc232ba226965a8458c38a745965e2",
+    "expected-copy-unlimited.html": "b45f74aa88217220f147280f9f042d3c3103ce401eb4b5a9f50baf007e9c9dc0",
+    "image-description-bindings.json": "8c92e2939103c20558218658a5d79ebbfdd90de302aca04e074a85cfbd57eaac",
+    "FINAL-VERIFIED.json": "060a67b362beff6b80345e34509597e5d50610c8c0bfdbafa9c2d076edf82ecc",
+    "FINAL-OWNER-WORDING-VERIFIED.json": "5756cbd7e0e5b46860f3ac308dea4cc1f5665f5522f3ccaa52a288c789029bc7",
+    "FINAL-UNLIMITED-VERIFIED.json": "521cf6810011214e0ea87c532a5e1ed46460a98d498ae471a94731a65bd03338",
+    "related-contracts-unlimited.log": "6de737a2edd4118fbf62b3bc2d7167b8c130670ff1cc221eadf8bb340a9439a0"
+  }
+}

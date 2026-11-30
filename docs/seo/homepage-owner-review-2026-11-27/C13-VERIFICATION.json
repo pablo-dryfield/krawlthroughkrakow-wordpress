@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T15:43:02.206189+00:00",
+  "scope": "LOCAL ONLY: ongoing branch and existing local-preview tunnel",
+  "comparisonReportItem": "C13",
+  "ownerReferredToItemAs": "C12; unique almost-a-decade quotation identifies C13",
+  "opening": "We, the Krawl Through Krakow have run for well over a decade.",
+  "productionVisibleTextExactExceptTenure": true,
+  "productionLinks": {
+    "Best underground bars and clubs": "/krakow-nightclubs/",
+    "Join us tonight": "/about-us/how-to-join/"
+  },
+  "checks": 31,
+  "views": 8,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "relatedNodeContracts": 32,
+  "phpHomepageIntegration": "passed",
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "other26CopyTargetsAndOtherBodyHeadMarkupExact": true,
+  "C12PriceAndReturnGuestCopyRetained": true,
+  "recipeVersion": "2026-11-28.homepage-owner-12",
+  "localPHP_SHA256": "8f96a3b0d14af5204789e2b04e2c70a5a40bcf94cc5f8b4796173448334a3d64",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "45a329bbe1dc52dda264981fdaca0704ff081df46fc74af4a29a551b5ba960a9",
+    "before-local-edit.zip": "f6be4431815faa378bfdc4a6178256c26d6950c3b8784f06ec7a512c3af41c2d",
+    "expected-production.html": "ed010f8c73769ff4ecd76e3aef5811c2e23c64b2859e3b43eec0f67121a7ee57",
+    "FINAL-LOCAL-VERIFIED.json": "a1ec1786cb242ca941941626c903f098ee57f4aaaf833cf88488accba9c97ab0",
+    "FINAL-VERIFIED.json": "164e2476c0d3d1544f9dc9b240fdec6f6833d9f7806ab35ac0d69d355e4a241c",
+    "related-contracts.log": "3bc11ecace5cf0de087b51b084da16eaae505010ac9128e3e9eee5886d881907"
+  }
+}

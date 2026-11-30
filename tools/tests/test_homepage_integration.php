@@ -203,7 +203,7 @@ $document = new DOMDocument();
 $document->loadHTML( '<!doctype html><html><body>' . $body . '</body></html>', LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
 $xpath = new DOMXPath( $document );
 $sections = $xpath->query( '//*[contains(concat(" ", normalize-space(@class), " "), " et_pb_section ")]' );
-ktk_test_check( 13 === $sections->length, 'The hero replacement must preserve exactly 13 production sections' );
+ktk_test_check( 8 === $sections->length, 'The owner-reviewed homepage must retain exactly eight sections' );
 $hero_sections = $xpath->query( '//*[contains(concat(" ", normalize-space(@class), " "), " et_pb_section_0 ")]' );
 ktk_test_check( 1 === $hero_sections->length, 'The replacement hero must retain section index zero exactly once' );
 $hero_links = $xpath->query( './/a[@data-book]', $hero_sections->item( 0 ) );
@@ -242,24 +242,22 @@ foreach ( $review_links as $index => $anchor ) {
     ktk_test_check( '' === $logo->getAttribute( 'alt' ) && '40' === $logo->getAttribute( 'width' ) && '40' === $logo->getAttribute( 'height' ), 'Platform logos need reserved dimensions without redundant announcements' );
     ktk_test_check( '_blank' === $anchor->getAttribute( 'target' ) && 'noopener noreferrer' === $anchor->getAttribute( 'rel' ), 'External review links must open securely' );
 }
-ktk_test_check( '2,400+' === $review_sources[0]['count'], 'Google count must use the owner-requested display' );
+ktk_test_check( '2,500+' === $review_sources[0]['count'], 'Google count must use the owner-requested display' );
 ktk_test_check( false === strpos( $review_rows->item( 0 )->textContent, 'Ratings checked' ), 'The review row must omit the checked-date text as requested' );
 ktk_test_check( false === strpos( $review_rows->item( 0 )->textContent, '5.0/5' ), 'Whole-number ratings must not retain zero decimals' );
 $legacy_review_widgets = $xpath->query( '//div[contains(concat(" ", normalize-space(@class), " "), " cont_TA ")]' );
-ktk_test_check( 2 === $legacy_review_widgets->length, 'Both lower review widgets must remain present' );
-$sources_by_name = array_column( $review_sources, null, 'name' );
-foreach ( $legacy_review_widgets as $widget ) {
-    $platform = false !== stripos( $widget->textContent, 'Tripadvisor' ) ? 'Tripadvisor' : 'Google';
-    ktk_test_check( false !== strpos( $widget->textContent, $sources_by_name[$platform]['count'] . ' reviews' ), 'Lower review widgets must share the hero counts' );
-}
-ktk_test_check( false !== strpos( $body, 'Take a look at 3,000+ reviews from our krawlers on TripAdvisor.' ), 'The story must use the shared Tripadvisor count without an unsupported positive-review claim' );
+ktk_test_check( 0 === $legacy_review_widgets->length, 'The owner-removed lower review widgets must stay absent' );
+ktk_test_check( false === strpos( $body, 'Take a look at 3,000+ reviews from our krawlers on TripAdvisor.' ), 'The owner-removed story review prompt must stay absent' );
+$photo_rows = $xpath->query( '//*[contains(concat(" ", normalize-space(@class), " "), " et_pb_section_5 ")]/*[contains(concat(" ", normalize-space(@class), " "), " et_pb_row_20 ")]' );
+ktk_test_check( 1 === $photo_rows->length, 'The social photo row must move beneath the feature grid exactly once' );
+ktk_test_check( 4 === $xpath->query( './/img', $photo_rows->item( 0 ) )->length, 'All four original social photos must remain' );
 ktk_test_check( false === strpos( $body, '__KTK_REVIEW_COUNT_' ), 'Review-count tokens must be resolved in the rendered HTML' );
 $hero_css_hash = substr( hash_file( 'sha256', ABSPATH . '/staging/wp-content/mu-plugins/ktk-homepage-assets/hero.css' ), 0, 12 );
 $font_resilience_hash = substr( hash_file( 'sha256', ABSPATH . '/staging/wp-content/mu-plugins/ktk-homepage-assets/font-resilience.css' ), 0, 12 );
 ktk_test_check( false === strpos( $body, 'ktk-hero-panel--pink' ), 'The default NYE campaign must retain the dark regular panel' );
 ktk_test_check( 1 === $xpath->query( '//a[@data-book="hero-nye"]' )->length, 'The default campaign must render the NYE booking link' );
 ktk_test_check( 1 === substr_count( $body, 'ktk-hero-banner--first' ) && 1 === substr_count( $body, 'ktk-hero-banner--last' ), 'Both halves of the shared poster caption must render exactly once' );
-ktk_test_check( false !== strpos( $body, 'The original &amp; best' ) && false !== strpos( $body, 'Pubcrawl in Krakow' ), 'The original cross-panel caption must remain selectable HTML' );
+ktk_test_check( false !== strpos( $body, 'The original &amp; best' ) && false !== strpos( $body, 'Pub Crawl in Krakow' ), 'The original cross-panel caption must remain selectable HTML' );
 foreach ( array( 'hero-statue-regular.svg', 'hero-statue-seasonal.svg' ) as $statue_asset ) {
     ktk_test_check( 1 === substr_count( $body, $statue_asset ), 'Original Illustrator artwork missing or duplicated: ' . $statue_asset );
 }
@@ -284,15 +282,22 @@ ktk_test_check( false !== strpos( ktk_homepage_asset( 'hero.css' ), '?v=' . $her
 ktk_test_check( false !== strpos( ktk_homepage_asset( 'font-resilience.css' ), '?v=' . $font_resilience_hash ), 'Embedded font stylesheet must use its content hash for cache invalidation' );
 ktk_test_check( false !== strpos( $body, 'https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/#book' ), 'Book links leave the staging store' );
 ktk_test_check( 1 === substr_count( $body, 'id="ktk-cta"' ), 'Production floating CTA must render exactly once' );
+ktk_test_check( 0 === $xpath->query( '//*[contains(concat(" ", normalize-space(@class), " "), " et_pb_text_1 ")]' )->length, 'The owner-removed pink reserve tab must stay absent' );
 ktk_test_check( false === strpos( $body, '<script' ), 'Captured content must not reintroduce production scripts' );
 foreach ( array( 'data-cmp-info=', 'data-suppressedsrc=', '_iub_cs_activate' ) as $runtime_state ) {
     ktk_test_check( false === strpos( $body, $runtime_state ), 'Captured consent runtime state remains: ' . $runtime_state );
 }
 ktk_test_check( false === strpos( $body, '__KTK_' ), 'Unresolved portable URL marker' );
-foreach ( range( 0, 12 ) as $section ) {
-    ktk_test_check( 1 === preg_match( '/\bet_pb_section_' . $section . '\b/', $body ), 'Missing production section ' . $section );
+foreach ( array( 0, 1, 2, 3, 4, 5, 11, 12 ) as $section ) {
+    ktk_test_check( 1 === preg_match( '/\bet_pb_section_' . $section . '\b/', $body ), 'Missing retained homepage section ' . $section );
 }
-foreach ( array( 'main-header', 'mobile_menu', 'main-content', 'et_pb_gallery', 'player.vimeo.com/video/892352668', 'maps/d/embed' ) as $required ) {
+foreach ( range( 6, 10 ) as $section ) {
+    ktk_test_check( 0 === preg_match( '/\bet_pb_section_' . $section . '\b/', $body ), 'Owner-removed homepage section remains: ' . $section );
+}
+foreach ( array( 'player.vimeo.com/video/892352668', 'maps/d/embed' ) as $removed_embed ) {
+    ktk_test_check( false === strpos( $body, $removed_embed ), 'Owner-removed embed remains: ' . $removed_embed );
+}
+foreach ( array( 'main-header', 'mobile_menu', 'main-content', 'et_pb_gallery', 'Hungry and Thirsty?' ) as $required ) {
     ktk_test_check( false !== strpos( $body, $required ), 'Missing production content: ' . $required );
 }
 ktk_test_check( false !== strpos( $body, '/staging/wp-content/mu-plugins/ktk-homepage-assets/parity/' ), 'Production images are not localized' );

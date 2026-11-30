@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T17:05:20.095520+00:00",
+  "scope": "LOCAL ONLY",
+  "comparisonReportItem": "C17",
+  "paragraphAndTextOnlyModuleRemoved": true,
+  "remaining26TargetsAndOtherBodyHeadExact": true,
+  "C15C16Exact": true,
+  "gamesAllBold": true,
+  "additionalVenueRange": "4-5 AFTER the open bar",
+  "checks": 20,
+  "views": 4,
+  "viewportWidths": [
+    320,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "offerNodeContracts": 11,
+  "phpHomepageIntegration": "passed",
+  "boundedRemovalNegativeChecks": 2,
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "recipeVersion": "2026-11-28.homepage-owner-28",
+  "parentCommit": "5c160f719f78d7f702ae2047ca42c9b3efc9e596",
+  "localPHP_SHA256": "0c1bc562023cfc697c2a6d380c540bfc805d3d372363b069729a087b5fe28c1f",
+  "newStagingDeliveries": 0,
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "evidenceSHA256": {
+    "BEFORE.json": "fd0d71559b2afc9f6f6c65a2c39b4e4653e7b9519eeb900e879d2502b01b9bda",
+    "before-preview.html": "a5dec2966e8504e0d99a1acb797923cf664ada7e4d7a59cd422a2687786d6df5",
+    "candidate-preview.html": "c647342dc75996236c6cb2159f0d8290207ef4af710145b6121a0090bac08373",
+    "VERIFIED.json": "79cc63126199cc7fb732fa73566d38f6bb2cc162f1a978708aa986e255eb4aca",
+    "before-edit-from-git.zip": "c46ed28f94e0bfd5731cdfd0d26b10480dee9f77312e4c9a26375b7911db01fb"
+  }
+}

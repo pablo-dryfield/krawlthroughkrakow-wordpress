@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-30",
+  "environment": "local-only",
+  "baselineCommit": "497d73a6aefc669696740c12ea35263792e4b192",
+  "ownerBatches": [
+    5,
+    6
+  ],
+  "gallery": "four configured social profile links added",
+  "hen": "C01-C08 production wording; C09-C14 current improvements retained",
+  "notesImplemented": false,
+  "stagUnchangedAtThisDelivery": true,
+  "buildRoutes": 116,
+  "buildChecks": 2320,
+  "relatedContracts": 24,
+  "phpChecks": 894,
+  "localViews": 24,
+  "localChecks": 148,
+  "localPassed": true,
+  "changedApplicationFiles": [
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/gallery.html",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/krakow-hen-do.html"
+  ],
+  "otherApplicationFilesExact": 2478,
+  "blockedBrowserRequests": [],
+  "existingGalleryGrid": "zero visible images in candidate and unmodified baseline; preserved for future content review",
+  "evidenceFiles": {
+    "BASELINE.json": "7bad5f4198ae99fa474c30fa3451a3f8dd822a089f6b30f7b09971a0b5c8a97b",
+    "HEN-PRODUCTION-ROOTS.json": "b4a40e5f8cf4066d820ac8522e294b2a7ef2a6551676fd3411cac64b29c95064",
+    "FINAL-HEN-CHOICES.json": "d187c40628e3721cc69b9e6b4f1e7165c8bc7c7ec6408c8bd92727208ec33fe6",
+    "BUILD.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "BUILD-VERIFICATION.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4",
+    "CONTRACTS.log": "33a107adcbe1bad7b9940be3289ec2d56cf848a80eb959b6fa902d412fe3930a",
+    "PHP.log": "2292706f53b411c70779d6ceb039929bbff98e39d2ec1b32538a412f9d797dc9",
+    "LOCAL-VERIFIED.json": "7a92e6c13fb946e84ada5618a70c4b6c79b5be32611081dc98284b53e747d165"
+  }
+}

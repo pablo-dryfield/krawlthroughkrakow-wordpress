@@ -5,6 +5,9 @@ import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 import {reviseCodePageContent} from './code-pages-content-revisions.mjs';
 import {loadH01BusinessLegalEditorial,reviseH01BusinessLegalEditorial,h01CompetitionSummary,reviseH01CompetitionSummary} from './h01-business-legal-editorial.mjs';
+import {loadProductionBlogCopy,reviseProductionBlogCopy} from './blog-production-copy.mjs';
+import {loadNonBlogOwnerCopy,reviseNonBlogOwnerCopy} from './non-blog-owner-copy.mjs';
+import {rewriteOwnedSnapshotLinks} from './canonical-links.mjs';
 import {codePageDescription, validateSeoRoutes} from './code-pages-seo.mjs';
 import {reviseSemanticHeadings} from './semantic-headings.mjs';
 import {buildCodePageSchema,codePageSchemaFacts} from './code-pages-schema.mjs';
@@ -107,7 +110,9 @@ const imageReview=JSON.parse(await readFile('tools/content-image-descriptions.js
 const sharingImage=await loadSharingImagePolicy({expectedManifestSha256:imageReview.assetManifestSha256});
 validateSeoRoutes(manifest.routes.map(row=>row.route));
 const seoBaseline=JSON.parse(await readFile('docs/code-pages/production-readiness/production-seo-baseline.json','utf8'));
-const reviewCounts=JSON.parse(execFileSync('php',['-r',"define('ABSPATH', __DIR__); require $argv[1]; echo json_encode(array_column(ktk_homepage_review_sources(), 'count', 'name'));",'staging/wp-content/mu-plugins/ktk-homepage-assets/reviews.php'],{encoding:'utf8'}));
+const reviewCounts=JSON.parse(await readFile(new URL('./code-page-review-snapshot.json',import.meta.url),'utf8'));
+const productionBlogCopy=await loadProductionBlogCopy();
+const nonBlogOwnerCopy=await loadNonBlogOwnerCopy();
 const definitions=JSON.parse(execFileSync('php',['-r',"define('ABSPATH', __DIR__); $data=array(); foreach(glob($argv[1].'/pages/*.php') as $file){$p=require $file;$data[$p['key']]=$p;} echo json_encode($data);",base],{maxBuffer:20*1024*1024}).toString());
 const checks=[];const check=(key,name,pass,detail)=>checks.push({key,name,pass:!!pass,detail});
 const browser=await chromium.launch({channel:'chrome',headless:true});
@@ -174,8 +179,13 @@ async function facts(html,revision){
   await page.evaluate(reviseHalloweenNeutralGuide,{key:revision.key,revision:halloweenNeutral,sourceReference:true});
   await page.evaluate(reviseH01BusinessLegalEditorial,{key:revision.key,revision:h01BusinessLegal.find(row=>row.key===revision.key),sourceReference:true});
   await page.evaluate(reviseH01CompetitionSummary,{key:revision.key,revision:h01CompetitionSummary,sourceReference:true});
+  // The real builder strips captured MediaElement controls before serialization.
+  await page.evaluate(()=>document.querySelectorAll('#main-content .mejs-controls,#main-content .mejs-layers').forEach(n=>n.remove()));
+  await page.evaluate(reviseProductionBlogCopy,{key:revision.key,revision:productionBlogCopy.find(row=>row.key===revision.key),sourceReference:true});
+  await page.evaluate(reviseNonBlogOwnerCopy,{key:revision.key,revision:nonBlogOwnerCopy.find(row=>row.key===revision.key)});
+  await rewriteOwnedSnapshotLinks(page);
  }
- return page.evaluate(()=>{const root=document.querySelector('#main-content');root.querySelectorAll('script,style,noscript,.mejs-controls,.mejs-layers,video a,[data-single-product-id],[data-ktk-booking-product]').forEach(e=>e.remove());return {text:root.textContent.replace(/\s+/g,' ').trim(),missingAlt:root.querySelectorAll('img:not([alt])').length,sections:root.querySelectorAll('.et_pb_section').length,headings:[...root.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(e=>({tag:e.tagName,text:e.textContent.trim()})),primary:root.querySelectorAll('h1').length,forms:root.querySelectorAll('form.et_pb_contact_form,form.wpcf7-form').length,scripts:root.querySelectorAll('script').length,handlers:[...root.querySelectorAll('*')].flatMap(e=>[...e.attributes].filter(a=>/^on/i.test(a.name)).map(a=>a.name))};});
+ return page.evaluate(()=>{const root=document.querySelector('#main-content');root.querySelectorAll('script,style,noscript,.mejs-controls,.mejs-layers,video a,[data-single-product-id],[data-ktk-booking-product]').forEach(e=>e.remove());return {text:root.textContent.replace(/\s+/g,' ').trim(),missingAlt:root.querySelectorAll('img:not([alt])').length,sections:root.querySelectorAll('.et_pb_section').length,headings:[...root.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(e=>({tag:e.tagName,text:e.textContent.trim()})),primary:root.querySelectorAll('h1').length,ownerProductionTerms:root.getAttribute('data-ktk-owner-production-headings')==='terms-2026-11-30'&&!!root.querySelector('article#post-7885'),paragraphTitle:root.querySelector('.et_pb_text_0 .et_pb_text_inner > p')?.textContent.trim(),forms:root.querySelectorAll('form.et_pb_contact_form,form.wpcf7-form').length,scripts:root.querySelectorAll('script').length,handlers:[...root.querySelectorAll('*')].flatMap(e=>[...e.attributes].filter(a=>/^on/i.test(a.name)).map(a=>a.name))};});
 }
 try{
  for(const route of manifest.routes){
@@ -185,8 +195,9 @@ try{
   check(route.key,'complete visible content',a.text===b.text,a.text===b.text?undefined:{sourceLength:a.text.length,candidateLength:b.text.length});
   check(route.key,'all sections',b.sections===route.expectedSections);
   check(route.key,'reviewed heading labels and levels',JSON.stringify(a.headings)===JSON.stringify(b.headings));
-  check(route.key,'one nonempty primary heading',b.primary===1&&b.headings.filter(row=>row.tag==='H1').every(row=>row.text));
-  check(route.key,'no skipped heading levels',b.headings.every((row,index)=>Number(row.tag.slice(1))<=(index?Number(b.headings[index-1].tag.slice(1)):0)+1));
+  const ownerTerms=route.key==='terms-and-conditions'&&nonBlogOwnerCopy.find(row=>row.key===route.key)?.legacyTermsHeadings===true;
+  check(route.key,ownerTerms?'owner-selected production Terms title':'one nonempty primary heading',ownerTerms?b.ownerProductionTerms&&b.primary===3&&b.paragraphTitle==='TERMS AND CONDITIONS'&&JSON.stringify(b.headings.filter(row=>row.tag==='H1').map(row=>row.text))===JSON.stringify(['ORGANISING A STUDENT TRIP TO KRAKOW?','Follow us!','Contact us:']):b.primary===1&&b.headings.filter(row=>row.tag==='H1').every(row=>row.text));
+  check(route.key,ownerTerms?'owner-selected production Terms heading levels':'no skipped heading levels',ownerTerms?b.ownerProductionTerms&&JSON.stringify(a.headings)===JSON.stringify(b.headings):b.headings.every((row,index)=>Number(row.tag.slice(1))<=(index?Number(b.headings[index-1].tag.slice(1)):0)+1));
   check(route.key,'form contracts preserved',a.forms===b.forms);
   check(route.key,'missing alt limited to unchanged explicit medical hold',b.missingAlt===(route.key==='post-hostel-hangover-cure'?a.missingAlt:0));
   check(route.key,'title matches captured or reviewed archive identity',definition.title===codePageTitle(route.route,capture.title));

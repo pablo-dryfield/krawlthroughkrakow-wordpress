@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T17:14:39.990524+00:00",
+  "scope": "LOCAL ONLY",
+  "comparisonReportItems": [
+    "C18",
+    "C19"
+  ],
+  "exactProductionHTMLRestored": true,
+  "C19Paragraphs": 2,
+  "C19LineBreaks": 1,
+  "BRException": "Attribute-free BR only in C19; other targets and attributes rejected",
+  "remaining25TargetsAndOtherBodyHeadExact": true,
+  "C17RemovalAndBoldGamesPreserved": true,
+  "businessClaims": "Owner-selected production wording; photo delivery and absolute guest outcomes not independently verified",
+  "checks": 21,
+  "views": 4,
+  "viewportWidths": [
+    320,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "offerNodeContracts": 11,
+  "phpHomepageIntegration": "passed",
+  "markupBoundaryNegativeChecks": 2,
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "recipeVersion": "2026-11-28.homepage-owner-30",
+  "parentCommit": "87ccf2248399de665bdce5f14abc2296ee8bfa7c",
+  "localPHP_SHA256": "ef788e27b7e748739f250ebaba5e3b8572ea9d79dd65ebc27d51468b99ddbcf7",
+  "newStagingDeliveries": 0,
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "evidenceSHA256": {
+    "BEFORE.json": "357a27588533c9477abae6febeea31064659ba0d31140caf3b1b3a9da9f40674",
+    "before-preview.html": "c647342dc75996236c6cb2159f0d8290207ef4af710145b6121a0090bac08373",
+    "before-c19-preview.html": "9a4418e684e5a7d6cdbffb5ba0f8ddba138db8eeca95dd4ded9abf085ac7d1ec",
+    "candidate-preview.html": "d4d383d9284491f7a763a8bdcd9299fde78faa8bd5a27e127310a765be57d52e",
+    "VERIFIED.json": "d7ac50a9a96cb9875f540dfce6253b5702f63275ca2b69a238c91ebc8b0bc060",
+    "before-edit-from-git.zip": "d8b6cce9000f827d8da8dc3f9e5772e9cf000e928eddb429893558add2fc6b35"
+  },
+  "earlierC18OnlyReportSHA256": "758491301a1fbefe1f4ee3bf53e08a2d8f91805bc72fc95971b5cc069979450d"
+}

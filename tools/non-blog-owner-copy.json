@@ -1,0 +1,963 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-11-29",
+  "pages": [
+    {
+      "id": "P01",
+      "key": "about-us",
+      "route": "/about-us/",
+      "changes": [
+        {
+          "before": "Krawl Through Krakow has been bringing travellers together for nights out in Krakow since 2008. Join the regular pub crawl for a shared evening with other visitors and our guides.",
+          "after": "Krawl Through Krakow has been bringing travellers together for nights out in Krakow since 2008. Join the pub crawl for a shared evening with other visitors and our guides.",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl meets at 9 PM by Adam Mickiewicz Monument in Krakow's Main Market Square. Look for our pink umbrella. Read ",
+          "after": "The pub crawl meets at 9 PM by Adam Mickiewicz Monument in Krakow's Main Market Square. Look for our pink umbrella. Read ",
+          "count": 1
+        },
+        {
+          "before": "For the regular pub crawl, see the ",
+          "after": "For the pub crawl, see the ",
+          "count": 1
+        }
+      ],
+      "content": [
+        {
+          "id": "P01-C02",
+          "mode": "html",
+          "selector": ".et_pb_text_4 h3",
+          "beforeHTML": "Read our guest reviews",
+          "html": "The Highest Rated Reviews don’t lie"
+        },
+        {
+          "id": "P01-C03",
+          "mode": "html",
+          "selector": ".et_pb_text_5 .et_pb_text_inner",
+          "beforeHTML": "<p>See what other travellers say about their nights with Krawl Through Krakow. Follow the platform links below to read their experiences in their own words.</p>",
+          "html": "<p><span>Who says you can’t trust everything you read online? Our glowing reviews are the real deal, and they’re here to shout from the rooftops about the blast you’re gonna have with us! We’re not just tooting our own horn; our fans are doing it for us! Dive into the sea of five-star raves, and you’ll know exactly why choosing us for your night out is a no-brainer.</span></p>"
+        },
+        {
+          "id": "P01-C04",
+          "mode": "html",
+          "selector": ".et_pb_text_12 .et_pb_text_inner > p:nth-of-type(2)",
+          "beforeHTML": "Our guides lead the group between venues and help you find the next stop. Check the joining information before heading out, and tell the team about questions or requirements relevant to your plans.",
+          "html": "Our guides make sure that <strong>everyone</strong> of our pub crawlers is kept safe as they explode into the nightlife culture of Poland and Krakow and all its awesome little nooks and crannies."
+        },
+        {
+          "id": "P01-C05",
+          "mode": "remove",
+          "selector": "[data-ktk-operator-details]",
+          "beforeHTML": "<section data-ktk-operator-details=\"2026-11-15.operator-trust-1\" aria-labelledby=\"ktk-operator-title\">\n<h2 id=\"ktk-operator-title\">Operator details</h2>\n<p>Krawl Through Krakow is operated by <strong>KRAKTIVITY SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</strong>.</p>\n<dl>\n<dt>Registered office</dt><dd>ul. Cegielniana 4A/27, 30-404 Kraków, Poland</dd>\n<dt>KRS</dt><dd>0001084157</dd>\n<dt>NIP</dt><dd>6762661275</dd>\n</dl>\n<p><a href=\"https://rejestr.io/krs/1084157/kraktivity\">Company registration details</a></p>\n<p>For the pub crawl, see the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting point and joining directions</a>.</p>\n</section>"
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "key": "how-to-join",
+      "route": "/about-us/how-to-join/",
+      "changes": [
+        {
+          "before": "regular Krakow pub crawl booking page",
+          "after": "Krakow pub crawl booking page",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl starts at ",
+          "after": "The pub crawl starts at ",
+          "count": 1
+        }
+      ],
+      "content": [
+        {
+          "id": "P02-C01",
+          "mode": "html",
+          "selector": ".et_pb_text_1 .et_pb_text_inner",
+          "beforeHTML": "<p>Choose your date on the <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">Krakow pub crawl booking page</a>, check availability and the current price, and complete your booking online. Keep your booking confirmation handy.</p>\n  <p>The pub crawl starts at <strong>9 PM</strong> by Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Look for the guides and their pink umbrella. See the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting-point directions</a> before setting off.</p>\n  <p>Guests must be <strong>18 or over</strong>. Bringing a valid ID is recommended.</p>\n  <p>Coming back for another night? For a cash return booking, speak with the pub crawl leader to confirm you joined a previous crawl.</p>\n  <p>For online return bookings, show your previous booking confirmation to the leader to receive a discount code, or use the code shared in the previous day's WhatsApp group.</p>\n  <p>New Year's Eve has separate groups at 5 PM and 7:30 PM, with meeting points to be announced. Use the <a href=\"__KTK_HOME_URL__new-years-eve/\">NYE event details</a> for that night, rather than the regular meeting instructions.</p>\n  <p>Read our <a href=\"__KTK_HOME_URL__faqs/\">pub crawl FAQs</a> or <a href=\"__KTK_HOME_URL__contact/\">contact the local team</a> if you have questions before booking.</p>",
+          "html": "\n<p>Joining the Crawl is easy! To automatically guarantee a place on the crawl just <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">buy your ticket</a> online. It costs 120 zl and there’s discounts for returning customers.</p>\n<p>The pub crawl starts at <strong>9 PM</strong> by Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Look for the guides and their pink umbrella. See the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting-point directions</a> before setting off.</p>\n<p>If you do have any questions at all, or are interested in the <a href=\"__KTK_HOME_URL__other-tours/\" target=\"_blank\" rel=\"noopener noreferrer\">other activities</a> we offer, feel free to ask away and we’ll get straight back to you. You can also check out our <a href=\"__KTK_HOME_URL__faqs/\" target=\"_blank\" rel=\"noopener noreferrer\">FAQ’s page</a></p>\n<p>Guests must be <strong>18 or over</strong>. Bringing a valid ID is recommended.</p>\n"
+        },
+        {
+          "id": "P02-C02",
+          "mode": "html",
+          "selector": ".et_pb_blurb_2 .et_pb_module_header > span",
+          "beforeHTML": "TICKETS ONLINE",
+          "html": "120 zl"
+        },
+        {
+          "id": "P02-C03",
+          "mode": "html",
+          "selector": ".et_pb_cta_0 .et_pb_promo_description > [data-ktk-offer-copy]",
+          "beforeHTML": "<p>Book online, then meet the guides and their pink umbrella by Adam Statue in Krakow's Main Market Square for the regular 9 PM start.</p>\n  <p>For New Year's Eve, follow the <a href=\"__KTK_HOME_URL__new-years-eve/\">separate event times and meeting updates</a>.</p>",
+          "html": "<p><span>Buy your ticket online and we will be waiting for you at 9pm in front of Adam Statue, in the main market square. The guides will be there with a pink umbrella!</span></p>"
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "key": "contact",
+      "route": "/contact/",
+      "changes": [
+        {
+          "before": "Regular-crawl meeting information",
+          "after": "Pub crawl meeting information",
+          "count": 1
+        },
+        {
+          "before": "Book your regular Krakow pub crawl",
+          "after": "Book your Krakow pub crawl",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl meets at ",
+          "after": "The pub crawl meets at ",
+          "count": 1
+        },
+        {
+          "before": "For the regular pub crawl, see the ",
+          "after": "For the pub crawl, see the ",
+          "count": 1
+        }
+      ],
+      "content": [
+        {
+          "id": "P03-C03",
+          "mode": "remove",
+          "selector": "[data-ktk-operator-details]",
+          "beforeHTML": "<section data-ktk-operator-details=\"2026-11-15.operator-trust-1\" aria-labelledby=\"ktk-operator-title\">\n<h2 id=\"ktk-operator-title\">Operator details</h2>\n<p>Krawl Through Krakow is operated by <strong>KRAKTIVITY SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</strong>.</p>\n<dl>\n<dt>Registered office</dt><dd>ul. Cegielniana 4A/27, 30-404 Kraków, Poland</dd>\n<dt>KRS</dt><dd>0001084157</dd>\n<dt>NIP</dt><dd>6762661275</dd>\n</dl>\n<p><a href=\"https://rejestr.io/krs/1084157/kraktivity\">Company registration details</a></p>\n<p>For the pub crawl, see the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting point and joining directions</a>.</p>\n</section>"
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "key": "faqs",
+      "route": "/faqs/",
+      "changes": [
+        {
+          "before": "current prices and available dates for the regular pub crawl",
+          "after": "current prices and available dates for the pub crawl",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl is for guests aged ",
+          "after": "The pub crawl is for guests aged ",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl starts at 9 PM. Check ",
+          "after": "The pub crawl starts at 9 PM. Check ",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl includes entry to 4-5 bars and clubs. The route can vary from night to night, so follow your guides rather than planning around a guaranteed list of named venues.",
+          "after": "The pub crawl includes entry to 4-5 bars and clubs. The route can vary from night to night, so follow your guides rather than planning around a guaranteed list of named venues.",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl starts at 9 PM, with a 1-hour open bar before continuing between venues. Ask your leader about that night's route and timings.",
+          "after": "The pub crawl starts at 9 PM, with a 1-hour open bar before continuing between venues. Ask your leader about that night's route and timings.",
+          "count": 1
+        },
+        {
+          "before": "A photographer is part of the regular crawl. Ask the team about photos from the night you joined.",
+          "after": "A photographer is part of the pub crawl. Ask the team about photos from the night you joined.",
+          "count": 1
+        },
+        {
+          "before": "Join the regular crawl at 9 PM by Adam Statue, with a 1-hour open bar and entry to 4-5 venues. ",
+          "after": "Join the pub crawl at 9 PM by Adam Statue, with a 1-hour open bar and entry to 4-5 venues. ",
+          "count": 1
+        },
+        {
+          "before": "Book the regular pub crawl online",
+          "after": "Book the pub crawl online",
+          "count": 1
+        }
+      ],
+      "content": [
+        {
+          "id": "P04-C01",
+          "mode": "html",
+          "selector": ".et_pb_text_1 .et_pb_text_inner",
+          "beforeHTML": "<p>Planning your night with Krawl Through Krakow? Find answers about booking, the regular meeting point, returning for another crawl and what to expect with the group.</p>\n  <p>The regular offer includes a 1-hour open bar, entry to 4-5 bars and clubs, welcome shots, guides and a photographer. Check your selected date and any optional extras on the booking page. New Year's Eve has a separate offer and meeting arrangements.</p>",
+          "html": "\n<p><span>Welcome to the FAQ page of Krawl Through Krakow, your ultimate guide to exploring <a href=\"__KTK_HOME_URL__krakow-nightlife/\">Krakow nightlife</a> with our professional guides.</span><span></span></p>\n<p><span>Our mission is to ensure that every traveler gets the most out of their visit, which is why we’ve compiled a comprehensive list of frequently asked questions to assist you in planning your adventure. We’re here to help you experience Krakow like never before. Let’s party together!</span></p>\n"
+        },
+        {
+          "id": "P04-C02",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_0 .et_pb_toggle_content",
+          "beforeHTML": "<p>See <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">current prices and available dates for the pub crawl</a>. Check the inclusions and any selected extras before checkout; special events have their own offer.</p>\n  <p>Coming back for another night? For a cash return booking, speak with the pub crawl leader to confirm you joined a previous crawl.</p>\n  <p>For online return bookings, show your previous booking confirmation to the leader to receive a discount code, or use the code shared in the previous day's WhatsApp group.</p>",
+          "html": "<p>120 zl per person. Coming back for another night? <a href=\"__KTK_HOME_URL__contact/\">Contact us</a> about discounts for returning customers.</p>"
+        },
+        {
+          "id": "P04-C03",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_1 .et_pb_toggle_content",
+          "beforeHTML": "<p><a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">Choose your date and book online</a>, then keep your booking confirmation for the night. An enquiry message is not an automatic booking confirmation.</p>\n  <p>The pub crawl is for guests aged <strong>18 and over</strong>. Bringing a valid ID is recommended. Read <a href=\"__KTK_HOME_URL__about-us/how-to-join/\">how to join</a> for meeting details and the return-visit discount procedure.</p>\n  <p>Need to cancel or change your date? Read the cancellation policy shown with your selected offer and at checkout, and our <a href=\"__KTK_HOME_URL__terms-and-conditions/\">booking changes and event-minimum terms</a>. Contact the team about your booking.</p>",
+          "html": "<p>See our <a href=\"__KTK_HOME_URL__about-us/how-to-join/\">How to Join page</a> for booking and meeting-point details.</p>"
+        },
+        {
+          "id": "P04-C04",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_2 .et_pb_toggle_content",
+          "beforeHTML": "<p>The pub crawl starts at 9 PM. Check <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">bookable dates and availability</a> for the night you want to join.</p>\n  <p>Our pub crawls need at least four participants in total for the event to run. You can book for fewer than four people. This minimum applies to pub-crawl offers only; see the <a href=\"__KTK_HOME_URL__terms-and-conditions/\">booking changes and event-minimum terms</a> for details.</p>\n  <p>For New Year's Eve, use the <a href=\"__KTK_HOME_URL__new-years-eve/\">separate NYE event</a>: groups start at 5 PM or 7:30 PM, with meeting points to be announced.</p>",
+          "html": "<p>Yes we’re there for Pub Crawl every single night of the year. If there’s people up for partying we’ll be running!</p>"
+        },
+        {
+          "id": "P04-C05",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_3 .et_pb_toggle_content",
+          "beforeHTML": "<p>The regular meeting is at 9 PM by Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Look for the guides and their pink umbrella.</p>\n  <p>Open the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting-point page</a> for directions and check your booking confirmation. NYE guests should follow the separate event's meeting updates.</p>",
+          "html": "<p>We meet every day at the Adam Mickiewicz statue in the main market square at 9pm. We have a pink umbrella so it’s easy to spot us. Open our <a href=\"https://maps.app.goo.gl/S3kQZC5rdABdpA1G9\">meeting point on Google Maps</a> for directions.</p>"
+        },
+        {
+          "id": "P04-C06",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_4 .et_pb_toggle_content",
+          "beforeHTML": "<p>Contact the team using the details in your booking confirmation or our <a href=\"__KTK_HOME_URL__contact/\">contact page</a>. Ask where to join the group rather than relying on a bar or route from a previous night.</p>",
+          "html": "<p>If you’re going to be late drop us a message and we’ll let you know where the starting bar is. It’s probably better to message us through WhatsApp to the number <a href=\"https://wa.me/48791847981\">+48791847981</a> as it’s harder to check the emails once we’re out partying.</p>"
+        },
+        {
+          "id": "P04-C07",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_5 .et_pb_toggle_content",
+          "beforeHTML": "<p>The pub crawl includes entry to 4-5 bars and clubs. The route can vary from night to night, so follow your guides rather than planning around a guaranteed list of named venues.</p>\n  <p>Our <a href=\"__KTK_HOME_URL__krakow-nightlife/\">Krakow nightlife guide</a> covers wider options in the city; its recommendations are not a fixed crawl itinerary.</p>",
+          "html": "<p>The Pub Crawl co-operates with well over 20 bars and clubs in town. We can’t usually say which one’s we’ll be visiting on a certain night as we let out party guides choose the destinations on the evenings. This really separates us from other Pub Crawls as most don’t give their guides this freedom. Our way the guides can pick the best possible venues each night based on the type of crowd and their amazing knowledge of Krakow’s events and nightlife.</p>"
+        },
+        {
+          "id": "P04-C08",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_6 .et_pb_toggle_content",
+          "beforeHTML": "<p>The pub crawl starts at 9 PM, with a 1-hour open bar before continuing between venues. Ask your leader about that night's route and timings.</p>\n  <p>A particular finishing time or a club staying open until the following morning is not part of the confirmed regular offer. Check the arrangements for the night you join.</p>",
+          "html": "<p>We start at 9 PM and usually get to the final club around 1:30 AM. Some of the clubs in Krakow stay open into the next morning, so the party can carry on after the crawl. In reality, the party lasts as long as the guests want!</p>"
+        },
+        {
+          "id": "P04-C09",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_7 .et_pb_toggle_content",
+          "beforeHTML": "<p>Our regular meeting point is in the Old Town's Main Market Square. The route can vary, so stay with the guides between stops. If walking distance or a particular return plan matters to you, <a href=\"__KTK_HOME_URL__contact/\">ask the team before booking</a>.</p>",
+          "html": "<p>Yes. We don't have to go far between the bars and clubs around the historic Old Town. Stick with your guides as we move between stops!</p>"
+        },
+        {
+          "id": "P04-C10",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_8 .et_pb_toggle_content",
+          "beforeHTML": "<p>Solo travellers are welcome, as are friends and groups. The opening bar gives you time to meet fellow krawlers, and optional games can help break the ice. You can join in at your own pace.</p>",
+          "html": "<p><span>The pub crawl is a great activity if you are a solo traveller, not only will you meet other solo travellers but the majority of our guides have been or are currently solo travelling so they know what it is like to be a solo traveller and do everything they can to bring the whole group together, The one hour of free drinks along with some drinking games is also the perfect way to get everyone in the group mingling and whether you come as a solo traveller or with a group of friends you are sure to leave the night with a tonne of new friends and some great memories! </span></p>"
+        },
+        {
+          "id": "P04-C11",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_9 .et_pb_toggle_content",
+          "beforeHTML": "<p>Choose an outfit for a night out and footwear you are comfortable walking in. If you plan fancy dress or a costume, ask the team about the night's venue entry requirements before you join and bring an alternative if needed.</p>",
+          "html": "<p><span>There’s no dress code for the pubcrawl you can come in whatever you are comfortable in, some of our guests like to dress up while some of our guests prefer to be casual. A good guide is to wear what you would wear on a night out at home. There are some limitations sadly with fancy dress or costumes as some clubs we visit wont allow this, We would recommend in this case bringing a spare set of clothes or some clothes underneath the costume in case you are asked to remove it.</span></p>"
+        },
+        {
+          "id": "P04-C12",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_10 .et_pb_toggle_content",
+          "beforeHTML": "<p>A photographer is part of the pub crawl. Ask the team about photos from the night you joined.</p>\n  <p>You can also browse our <a href=\"https://www.facebook.com/krawlthroughkrakow/photos\">Facebook photos</a>, <a href=\"https://www.instagram.com/krawlthroughkrakow/\">Instagram</a> and <a href=\"__KTK_HOME_URL__gallery/\">pub crawl gallery</a> to see nights with the group.</p>",
+          "html": "<p><span>The photos are uploaded to our Facebook page here : </span><span><a href=\"https://www.facebook.com/krawlthroughkrakow/photos\">https://www.facebook.com/krawlthroughkrakow/photos</a></span><span>. Photos from your night are edited and uploaded within 48 hours. You can also check out our Instagram page if you are looking for photos to check out what a night on the pub crawl looks like : </span><span><a href=\"https://www.instagram.com/krawlthroughkrakow/\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">https://www.instagram.com/krawlthroughkrakow/</a></span></p>"
+        },
+        {
+          "id": "P04-C13",
+          "mode": "html",
+          "selector": ".et_pb_accordion_item_11 .et_pb_toggle_content",
+          "beforeHTML": "<p>Yes. Read guests' experiences on <a href=\"https://www.google.com/maps/place/Krawl+Through+Krakow+-+Pub+crawl/@50.0614569,19.9380167,17z/data=!3m1!4b1!4m6!3m5!1s0x47165bf213d4292f:0xb4d3277c5ab6ea20!8m2!3d50.0614569!4d19.9380167!16s%2Fg%2F11t9kqj0yw\">Google</a>, <a href=\"https://www.tripadvisor.com/Attraction_Review-g274772-d2725527-Reviews-Krawl_Through_Krakow_Pub_Crawl-Krakow_Lesser_Poland_Province_Southern_Poland.html\">Tripadvisor</a> and <a href=\"https://www.getyourguide.com/krakow-l40/krakow-pub-crawl-1h-open-bar-vip-entry-welcome-shots-t443425/\">GetYourGuide</a>. Compare what guests say about the experience and the inclusions that matter to your night.</p>",
+          "html": "<p>A: Absolutely! We love hearing about your nights with us. Dive into the feedback on <a href=\"https://www.tripadvisor.com/Attraction_Review-g274772-d2725527-Reviews-Krawl_Through_Krakow_Pub_Crawl-Krakow_Lesser_Poland_Province_Southern_Poland.html\">Our Tripadvisor Page</a> and <a href=\"https://www.google.com/maps/place/Krawl+Through+Krakow+-+Pub+crawl/@50.0614569,19.9380167,17z/data=!3m1!4b1!4m6!3m5!1s0x47165bf213d4292f:0xb4d3277c5ab6ea20!8m2!3d50.0614569!4d19.9380167!16s%2Fg%2F11t9kqj0yw\">Google Reviews</a>, and see what guests say on <a href=\"https://www.getyourguide.com/krakow-l40/krakow-pub-crawl-1h-open-bar-vip-entry-welcome-shots-t443425/\">GetYourGuide</a>.</p><p>For a detailed review, check out this feature on our pub crawl: <a href=\"https://medium.com/@nightlifetales/best-pub-crawl-krakow-5bd26f85b54c\">https://medium.com/@nightlifetales/best-pub-crawl-krakow-5bd26f85b54c</a>. Cheers to an amazing night ahead!</p>"
+        },
+        {
+          "id": "P04-C14",
+          "mode": "html",
+          "selector": ".et_pb_text_2 .et_pb_text_inner",
+          "beforeHTML": "<p>Join the pub crawl at 9 PM by Adam Statue, with a 1-hour open bar and entry to 4-5 venues. <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">Check dates, inclusions and current prices</a> before booking.</p>\n  <p>For 5 PM or 7:30 PM on New Year's Eve, follow the <a href=\"__KTK_HOME_URL__new-years-eve/\">separate NYE details and meeting updates</a>.</p>",
+          "html": "\n<p><span>Our Pub Crawl runs every single night of the year, starting at 9pm from the Adam’s Statue in the main market square. If you would like to get involved </span><a href=\"__KTK_HOME_URL__about-us/how-to-join/\">click here</a><span>&nbsp;or read on below for more details!</span></p>\n<p>The price is only 120 zl and there are discounts for guests crazy enough to make it out a second night. <a href=\"__KTK_HOME_URL__contact/\">Contact us</a> to find out more!</p>\n"
+        },
+        {
+          "id": "P04-C15",
+          "mode": "html",
+          "selector": ".et_pb_text_5 .et_pb_text_inner",
+          "beforeHTML": "<p><a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">Book the pub crawl online</a> and keep your confirmation. Look for the pink umbrella at Adam Statue for the regular 9 PM meeting.</p>\n  <p>Guests must be 18 or over; bringing a valid ID is recommended. For another night with us, speak with your leader about the confirmed return-visit procedure above.</p>",
+          "html": "\n<p><span>To automatically guarantee a place on the crawl </span><a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">buy your ticket</a><span>&nbsp;online. </span></p>\n<p><span>For only 120 zl you will have an incredible night with amazing people.</span></p>\n<p>Look <span>out for the pink umbrella and pub crawl guides!</span></p>\n"
+        }
+      ],
+      "externalLinks": [
+        "https://maps.app.goo.gl/S3kQZC5rdABdpA1G9",
+        "https://wa.me/48791847981",
+        "https://www.facebook.com/krawlthroughkrakow/photos",
+        "https://www.instagram.com/krawlthroughkrakow/",
+        "https://www.tripadvisor.com/Attraction_Review-g274772-d2725527-Reviews-Krawl_Through_Krakow_Pub_Crawl-Krakow_Lesser_Poland_Province_Southern_Poland.html",
+        "https://www.google.com/maps/place/Krawl+Through+Krakow+-+Pub+crawl/@50.0614569,19.9380167,17z/data=!3m1!4b1!4m6!3m5!1s0x47165bf213d4292f:0xb4d3277c5ab6ea20!8m2!3d50.0614569!4d19.9380167!16s%2Fg%2F11t9kqj0yw",
+        "https://www.getyourguide.com/krakow-l40/krakow-pub-crawl-1h-open-bar-vip-entry-welcome-shots-t443425/",
+        "https://medium.com/@nightlifetales/best-pub-crawl-krakow-5bd26f85b54c"
+      ]
+    },
+    {
+      "id": "P05",
+      "key": "gallery",
+      "route": "/gallery/",
+      "changes": [],
+      "content": [
+        {
+          "id": "P05-General",
+          "mode": "after",
+          "selector": ".et_pb_heading_0",
+          "beforeHTML": "<div class=\"et_pb_module et_pb_heading et_pb_heading_0 et_pb_bg_layout_\">\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t<div class=\"et_pb_heading_container\"><h1 class=\"et_pb_module_heading\">Gallery</h1></div>\n\t\t\t</div>",
+          "html": "<p>For our latest photos, videos and nights out, follow Krawl Through Krakow on <a href=\"https://www.instagram.com/krawlthroughkrakow/\" target=\"_blank\" rel=\"noopener noreferrer\">Instagram</a>, <a href=\"https://www.facebook.com/krawlthroughkrakow\" target=\"_blank\" rel=\"noopener noreferrer\">Facebook</a>, <a href=\"https://www.tiktok.com/@krawlthroughkrakow\" target=\"_blank\" rel=\"noopener noreferrer\">TikTok</a> and <a href=\"https://www.youtube.com/@krawlthroughkrakow\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube</a>.</p>"
+        }
+      ],
+      "externalLinks": [
+        "https://www.instagram.com/krawlthroughkrakow/",
+        "https://www.facebook.com/krawlthroughkrakow",
+        "https://www.tiktok.com/@krawlthroughkrakow",
+        "https://www.youtube.com/@krawlthroughkrakow"
+      ],
+      "reviewedOn": "2026-11-30"
+    },
+    {
+      "id": "P06",
+      "key": "krakow-hen-do",
+      "route": "/krakow-hen-do/",
+      "changes": [
+        {
+          "before": " the regular pub crawl brings together other travellers. If your group wants a private activity or space, ask what can be arranged rather than assuming exclusivity.",
+          "after": " the pub crawl brings together other travellers. If your group wants a private activity or space, ask what can be arranged rather than assuming exclusivity.",
+          "count": 1
+        }
+      ],
+      "content": [
+        {
+          "id": "P06-C01",
+          "mode": "html",
+          "selector": ".et_pb_text_0 .et_pb_text_inner",
+          "beforeHTML": "<p>A Krakow hen weekend should suit the bride and the whole group, whether you want food, a creative activity or an evening out. Browse the ideas below and <a href=\"#hen_do_form\">send a hen-group enquiry</a> with the options you would like to compare.</p>\n<h2>Make the plans clear before booking</h2>\n<ul>\n<li><strong>Your dates and group:</strong> share arrival and departure dates, the expected number of guests and any activities or meals already booked.</li>\n<li><strong>The kind of celebration:</strong> explain your preferred pace, budget per person and anything you would rather leave out. Tell us about dietary or access needs relevant to your plans.</li>\n<li><strong>Shared or private:</strong> the pub crawl brings together other travellers. If your group wants a private activity or space, ask what can be arranged rather than assuming exclusivity.</li>\n<li><strong>The written details:</strong> your individual quote sets out the total, inclusions, minimum group requirements, private arrangements, booking lead times, deposits, payment dates and cancellation terms. Confirm duration, transport, meeting details and how headcount changes are handled.</li>\n</ul>\n<p>For a regular evening out, read <a href=\"__KTK_HOME_URL__about-us/how-to-join/\">how the Krakow pub crawl works</a>. It starts at 9 PM; participants must be 18 or older and bringing valid ID is recommended. Follow the separate event information for NYE.</p>\n<p>Pick one organiser to coordinate replies and leave room between activities. Our team replies by email after reviewing your enquiry. An enquiry is a request to discuss the plans, not confirmation that a venue, time or private arrangement is reserved.</p>",
+          "html": "\n<p><span>Embark on an unforgettable adventure in Krakow, the perfect backdrop for the ultimate Hen Do Party event!</span></p>\n<p><span> Krakow offers an enchanting setting for brides-to-be and their closest friends to celebrate in style. Whether you’re looking to indulge in luxurious spa treatments, enjoy exclusive dining experiences, or dance the night away in the city’s lively clubs and bars, Krakow promises a memorable escape filled with laughter, joy, and unforgettable moments. </span></p>\n<p><span>Gather your squad and prepare for an epic Hen Do that combines the charm of Polish culture with the excitement of modern celebrations, ensuring your pre-wedding festivities are nothing short of spectacular.</span></p>\n"
+        },
+        {
+          "id": "P06-C02",
+          "mode": "html",
+          "selector": ".et_pb_text_1 .et_pb_text_inner",
+          "beforeHTML": "<p>A life drawing session is a creative option for a Krakow hen weekend. You do not need drawing experience: tell us what kind of session the group would enjoy and ask about the available tutor, model and venue.</p>\n<p>Room hire, workshop duration, food and drinks depend on the arrangement quoted for your group. A photo or previous package description does not confirm a private room, a two-hour session or unlimited drinks for your date.</p>\n<h3>Confirm in your individual quote:</h3>\n<ul>\n<li>The workshop duration, group size and venue location.</li>\n<li>Whether the room is private to your group.</li>\n<li>The model, tutor, drawing materials and activities included.</li>\n<li>Any food or drink options, dietary needs and extra charges.</li>\n<li>Access requirements, arrival instructions and transport.</li>\n<li>The total, deposit, payment dates and cancellation terms.</li>\n</ul>",
+          "html": "\n<p>In a 2 hour session, let our life drawing tutor guide you and the girls with fun drawing activities and games while our professional male model strikes pose after pose. You don’t need to be an artist to enjoy this, you only need to come with enthusiasm and be prepared to give it a go.</p>\n<p>Throughout your experience your hens will be treated to a delicious food platter in your private room located in the center of Krakow old town, as well as your free flowing beverage package if you choose to cool down the blushes.</p>\n<h3>Includes:</h3>\n<ul><li>2 hour private room hire in the center of Krakow</li><li>2 hour life drawing workshop</li><li>Professional Male model and Art tutor</li><li>Drawing lessons and Art Accessories</li><li>2 hours Drink Package available</li><li>Delicious Food Platters</li></ul>\n"
+        },
+        {
+          "id": "P06-C03",
+          "mode": "html",
+          "selector": ".et_pb_text_2 .et_pb_text_inner",
+          "beforeHTML": "<p>Interested in a Polish vodka tasting for your hen group? Send your preferred date, group size and the kind of experience you would enjoy.</p>\n<p>Ask about the venue, session length, number and size of samples, snacks and options for non-drinkers. Confirm the format, any participation requirements and the exact inclusions in your individual quote before adding it to your plans. Use the hen-group enquiry form below to share your preferences.</p>",
+          "html": "\n<p style=\"text-align: justify;\"><span>When visiting the beautiful city of Kraków, trying out the amazing local vodka is simply a must. The spirit is very different to what you’d expect back home and like whiskey in Ireland or Scotland there’s regional varieties, controversy over the perfect ingredients and whole lot of history and culture that makes the beverage incredibly special. Whether it’s the purest of clear vodkas, ancient herbal infusions or a wild array of finely crafted flavoured varieties; the Poles have it covered.</span></p>\n<ul><li>Includes 7 tastings of the very best of a variety of Polish Vodkas.</li><li>Everything from the oldest and most traditional clear vodkas down to the more modern and incredibly tasty flavoured varieties.</li><li>A crash course in the history, production, evolution and drinking culture of vodka plus all the funny stories that go with it.</li><li>Tasty Polish Tapas snacks to soak up vodka and free softs to clear the palate.</li><li>A mini vodka cocktail-making masterclass with a prize cocktail giveaway.</li><li>Amazing tips on all the best of Krakow’s fantastic food, drink, activities, and nightlife.</li></ul>\n\n\n\n\n\n"
+        },
+        {
+          "id": "P06-C05",
+          "mode": "html",
+          "selector": ".et_pb_text_3 .et_pb_text_inner",
+          "beforeHTML": "<p>For group transport, share your pickup and destination, dates and times, passenger count, luggage and any access requirements. Say whether you are asking about an airport transfer or a journey during your stay.</p>\n<p>Your individual quote should identify the vehicle, passenger capacity, journey or hire duration, total price and any agreed extras. Confirm those details before arranging the rest of the group’s schedule. Use the enquiry form below to describe the transport you need.</p>",
+          "html": "\n<p>So you’re planning a crazy stag do for a mate and you need to kick the party off in style. How are you going to get from the airport in to town? Grab one of the overpriced airport cabs? Get on a bus and pray it’s going in the right direction? How about get picked up from the doorstep of the airport by a STRETCH HUMMER with Polish STRIPPERS and CHAMPAGNE. And for a cost per person of a basic cab ride back in your home town.</p>\n<p>The basic package includes the 15 or 20 seater Hummer, driver and two bottles of complementary Champagne. You can then add in one or two beautiful Polish strip dancers. If you’d like more than a couple of bottles of bubbly we can also load the Hummer up with booze.</p>\n"
+        },
+        {
+          "id": "P06-C06",
+          "mode": "html",
+          "selector": ".et_pb_text_4 .et_pb_text_inner",
+          "beforeHTML": "<p>Interested in a cocktail-making session? Tell us your preferred date, group size and the type of session you would enjoy, including whether anyone would prefer non-alcoholic drinks.</p>\n<p>Ask about the venue, instructor, duration, ingredients, equipment, drinks and any private arrangements. Confirm the workshop format and inclusions in your individual quote. Send your preferences through the hen-group enquiry form below.</p>",
+          "html": "<p><span>Cocktail making classes for a hen do offer a delightful blend of fun and learning, providing the perfect opportunity for the bride-to-be and her friends to master the art of mixology. In these sessions, participants get hands-on experience crafting their favorite cocktails, guided by professional mixologists. It’s a creative and interactive way to celebrate, creating lasting memories and skills to impress at future parties. This activity combines entertainment with a touch of sophistication, making it an ideal choice for a memorable hen party.</span></p>"
+        },
+        {
+          "id": "P06-C07",
+          "mode": "html",
+          "selector": ".et_pb_text_5 .et_pb_text_inner",
+          "beforeHTML": "<p>If you would like to include a spa or beauty appointment in the weekend, tell us which options interest your group, your preferred date and the number of guests.</p>\n<p>Ask about available treatments, the venue, appointment lengths, access arrangements and the provider’s requirements. Confirm the quoted services, price and terms before planning around an appointment. Use the enquiry form below to explain your preferences.</p>",
+          "html": "<p><span>A spa day and beauty treatment offer the perfect opportunity for relaxation and pampering during a hen do. It’s a serene and luxurious experience, allowing the bride-to-be and her guests to unwind and indulge in a range of treatments, from massages to facials, manicures, and more. This tranquil escape not only rejuvenates the body but also provides a peaceful setting for the party to bond and reflect before the big day, ensuring everyone looks and feels their best.</span></p>"
+        },
+        {
+          "id": "P06-C08",
+          "mode": "html",
+          "selector": ".et_pb_text_6 .et_pb_text_inner",
+          "beforeHTML": "<p>For a food-focused group outing, tell us whether you are interested in tastings, a meal or a walk with food stops. Share your preferred date, group size and any dietary, allergy or access needs you want to discuss.</p>\n<p>Ask about the venues, food and drinks, route, walking time and how the venues can address your requirements. Confirm the itinerary, inclusions and total in your individual quote before making plans. Send your preferences through the hen-group enquiry form below.</p>",
+          "html": "<p><span>Embark on a Polish Food Tour around Krakow’s Old Town and Kazimierz to dive into the rich flavors of Poland’s culinary heritage. This immersive experience lets you taste classic Polish dishes, from savory pierogi to heartwarming żurek, while exploring the historic streets. It’s a journey through Poland’s food culture, offering a deeper understanding of traditional recipes and culinary techniques, all within the picturesque settings of Krakow’s most storied neighborhoods.</span></p>"
+        },
+        {
+          "id": "P06-C04",
+          "mode": "html",
+          "selector": ".et_pb_heading_3 h2",
+          "beforeHTML": "Group Transport",
+          "html": "Stretch Hummer with Strippers and Champagne"
+        }
+      ],
+      "reviewedOn": "2026-11-30"
+    },
+    {
+      "id": "P07",
+      "key": "krakow-nightlife",
+      "route": "/krakow-nightlife/",
+      "changes": [],
+      "content": [
+        {
+          "id": "P07-C01",
+          "mode": "html",
+          "selector": ".et_pb_text_0 > .et_pb_text_inner",
+          "beforeHTML": "\n<h1>Krakow nightlife: where to go after dark</h1>\n",
+          "html": "<h1>What’s so special about Kraków nightlife?</h1>"
+        },
+        {
+          "id": "P07-C02",
+          "mode": "html",
+          "selector": ".et_pb_text_1 > .et_pb_text_inner",
+          "beforeHTML": "\n<p>A good night out in Krakow starts with the kind of evening you actually want: a conversation over drinks, a club programme worth planning around, or a group to explore with. Start with the Old Town around the Main Market Square, then choose a few places rather than trying to fit the whole city into one night.</p>\n<p><strong>Our local shortlist:</strong> updated on <time datetime=\"2026-11-13\">13 November 2026</time> using Krawl Through Krakow team recommendations and the venue sources linked below. Check current programmes, menus and entry conditions before heading out.</p>\n",
+          "html": "<p>First came the Slavic tribes and their mythical dragon slayer. Then came the Bohemian dukes and the ambitious monarchs of the Piast Dynasty. Then came the Polish kings and queens of the city’s so-called Golden Age, raising the looming Gothic spires and gilded palaces seen today around the Market Square and Wawel Hill. Krakow then weathered world wars and communist rule alike, finally emerging as the cultural capital of Poland in the 21st century; a place of enthralling museums and mysterious churches, age-old fortifications and criss-crossing cobblestone streets.</p>"
+        },
+        {
+          "id": "P07-C03",
+          "mode": "html",
+          "selector": ".et_pb_text_2 > .et_pb_text_inner",
+          "beforeHTML": "\n<p>Choose your starting point:</p>\n<ul>\n<li><a href=\"__KTK_HOME_URL__wheres-the-cheap-places-to-drink-in-krakow/\">Budget drinks:</a> compare named menu items, serving sizes and the full cost of the evening.</li>\n<li><a href=\"__KTK_HOME_URL__krakow-nightclubs/\">Clubs:</a> check the actual event, door time and admission conditions for your date.</li>\n<li><a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">A guided Krakow pub crawl:</a> see the current Krawl Through Krakow inclusions and available dates before booking.</li>\n</ul>\n",
+          "html": "<p><strong>Oh yeah, and the basements turned to bars, the medieval homes transformed into booming clubs, the onetime mansions of merchant guilds became rowdy beer halls, neon lights and karaoke erupted between the squares, and something else beautiful and brilliant and downright debaucherous was born:<em> Krakow nightlife</em>.</strong></p>"
+        },
+        {
+          "id": "P07-C04",
+          "mode": "html",
+          "selector": ".et_pb_text_3 > .et_pb_text_inner",
+          "beforeHTML": "\n<h2>Where to start: Old Town or Kazimierz?</h2>\n<p>The Old Town is a useful base if you want several central venues within the same area. Our recommendations include places on Szewska, Sławkowska, Szpitalna and Bracka, as well as around the Main Market Square. Check the exact entrance: a venue's postal address and the door you use are not always the same.</p>\n<p>Kazimierz is another option for an evening around its bars and cultural venues. Choose a specific destination and check its current programme rather than assuming every venue has live music or the same closing time. Allow travel time between neighbourhoods; the route depends on where you actually start and finish.</p>\n",
+          "html": "\n<h2><span>The highest concentration of bars and clubs in Europe</span></h2>\n<p>One popular urban myth has it that this humble city of just one million, sat on the far-flung fringes of the Eastern EU, boasts the highest concentration of cafes, pubs, clubs and bars than any other city on the continent. And while no one’s counting (especially not after a round of deceptively crystal-clear Żubrówka), there’s little doubt that the multitude of dive joints, thumping dance floors and Slavic party haunts here makes for a shindig that you’re not likely to forget (or one that you’re certain to, depending on the Żubrówka!).</p>\n<p>Krakow’s Old Town is the centre of the action. Once the heart of the medieval city, this maze of stony streets, open squares and hidden alleys is now loaded with more hedonistic potential than any other city in Europe (sorry Budapest, and back off Rome!). The locals know how to party, and there are bucket-list bars by the bucket load.</p>\n"
+        },
+        {
+          "id": "P07-C05",
+          "mode": "html",
+          "selector": ".et_pb_text_4 > .et_pb_text_inner",
+          "beforeHTML": "\n<h3>Places on our team's shortlist</h3>\n<p>For a first comparison, these venues publish useful details about what they offer:</p>\n<ul>\n<li><a href=\"https://banialuka.com/index.php/home/\">Banialuka</a> lists branches on Szewska, plac Szczepański and Floriańska, with a published drinks and food menu.</li>\n<li><a href=\"https://www.chicasgorillas.pl/menu\">Chicas &amp; Gorillas</a> lists Krakow branches in Pasaż Bielaka and on plac Szczepański. Check the menu for the branch you choose.</li>\n<li><a href=\"https://oldsmobilpub.pl/\">Oldsmobil</a>, on Św. Tomasza 31, describes its mix of rock music, drinks and food.</li>\n<li><a href=\"https://www.klub.krakow.pl/\">N'Joy and Guapo</a> publish details for the Bracka 4 complex: games and billiards at N'Joy, and a Latin-music club format at Guapo.</li>\n<li><a href=\"https://www.prozakclub.com/\">Prozak 2.0</a>, at plac Dominikański 6, has a published events programme. Choose by the lineup, not just the club name.</li>\n<li><a href=\"https://rinclub.makro.bar/?lang=en\">RIN</a>, at Szewska 14, and <a href=\"https://cococlub.pl/en/\">COCO</a> also publish their own club information and contact details.</li>\n</ul>\n<p>Our wider shortlist includes Albo Tak Cafe, Bubble Toast, La Bodega Del Ron, Chicago, Space and Soho. We also recommend <strong>Frantic at Sławkowska 6a</strong> and <strong>Aura on Szpitalna</strong>. Check each venue's own current listing before heading out; these recommendations are not a fixed crawl itinerary or a promise of admission.</p>\n<p>Travelling with friends? See our <a href=\"__KTK_HOME_URL__stagshens/\">group-trip options</a> or <a href=\"__KTK_HOME_URL__contact/\">ask the local KTK team</a> about your plans.</p>\n",
+          "html": "\n<h3><span>Something for everyone</span></h3>\n<p>So, whether you’re craving a quiet cocktail in a smoky Slavic jazz bar, a larynx-busting karaoke sesh beneath the cobbles of the Market Square, or a rambunctious blowout in the company of Erasmus students from Spain, backpackers from Belarus, the ubiquitous UK gap yearers, Aussies so tanned they look like Vegemite, chatty local Poles and keg-standing spring breakers from the US, Krakow’s nightlife has you covered!</p>\n<p>Want some help exploring Krakow’s nightlife? Why not come on one of our epic <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">Krakow pub crawls</a>? They’ve become pretty famous, winning awards from TripAdvisor 16 years running. We guarantee you won’t regret it &nbsp;😉</p>\n<p>For checking out the local drinking culture we’d also recommend getting yourself on one of the <a href=\"__KTK_HOME_URL__store2/polish-vodka-tasting-44/#book\" target=\"_blank\" rel=\"noopener noreferrer\">amazing Polish vodka tasting experiences or tours</a></p>\n"
+        },
+        {
+          "id": "P07-C06",
+          "mode": "html",
+          "selector": ".et_pb_text_5 > .et_pb_text_inner",
+          "beforeHTML": "\n<p>Save your accommodation address and plan the return journey before leaving. For public transport, use <a href=\"https://ztp.krakow.pl/en/public-transport\">Krakow's transport authority</a> for timetables, maps and ticket information. Check the route for the actual date and time; don't assume your daytime service runs unchanged overnight. If booking a taxi or a ride, confirm the pickup point and fare information with the provider.</p>\n",
+          "html": "<p><span>Krakow’s vibrant nightlife is predominantly centered in two bustling areas: the historic Old Town and the culturally rich district of Kazimierz. These neighborhoods, merely a 15-minute walk apart, offer a seamless bar-hopping experience, with numerous bars and clubs nestled closely together. This proximity means that adventurers can easily traverse the heart of Krakow’s nightlife on foot, moving from one lively venue to the next with minimal effort.</span></p>"
+        },
+        {
+          "id": "P07-C07",
+          "mode": "html",
+          "selector": ".et_pb_text_6 > .et_pb_text_inner",
+          "beforeHTML": "\n<p>Check which payment methods the venue accepts before ordering. Confirm that the terminal amount matches your bill, and keep the receipt if you need it. Don't rely on an old guide's exchange rate or assume a venue accepts foreign cash.</p>\n",
+          "html": "\n\n\n\n\n\n\n\n\n\n<p>In Krakow, nearly all nightlife venues accept credit cards, offering a hassle-free night out. However, for those rare cash payments, it’s best to use small bills. Bartenders may find it challenging to break large notes due to frequent change shortages, potentially leading to unintentional larger tips. Carrying smaller denominations can smooth over these transactions, keeping your tipping intentional and manageable.</p>\n\n\n\n\n\n\n\n\n\n"
+        },
+        {
+          "id": "P07-C08",
+          "mode": "html",
+          "selector": ".et_pb_text_7 > .et_pb_text_inner",
+          "beforeHTML": "\n<p>Ask for the menu and specify the drink, brand and serving size you want. Check whether a quoted offer has a time limit, an entry charge or other conditions. Our <a href=\"__KTK_HOME_URL__wheres-the-cheap-places-to-drink-in-krakow/\">budget-drinks guide</a> explains how to compare prices without relying on old happy-hour promises. Alcohol-free choices can be part of the evening too.</p>\n",
+          "html": "<p><span>When at clubs in Krakow, clarity is key while ordering drinks. Failing to specify can often lead to bartenders serving the priciest options available. To avoid this, it’s a wise strategy to proactively ask for the most budget-friendly choices. This approach not only keeps your expenses in check but also ensures your night out remains enjoyable without the surprise of an inflated tab.</span></p>"
+        }
+      ],
+      "reviewedOn": "2026-11-30"
+    },
+    {
+      "id": "P08",
+      "key": "krakow-stag-do",
+      "route": "/krakow-stag-do/",
+      "changes": [
+        {
+          "before": " the regular pub crawl is a social night with other travellers. Ask about private arrangements and activity-specific group requirements before committing.",
+          "after": " the pub crawl is a social night with other travellers. Ask about private arrangements and activity-specific group requirements before committing.",
+          "count": 1
+        },
+        {
+          "before": "For the regular crawl, participants must be 18 or older; bringing valid ID is recommended. See ",
+          "after": "For the pub crawl, participants must be 18 or older; bringing valid ID is recommended. See ",
+          "count": 1
+        }
+      ],
+      "content": [
+        {
+          "id": "P08-C01",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_0 > .et_pb_text_inner",
+          "beforeHTML": "<p>Planning a stag do in Krakow? Start with your travel dates, group size and the activities the groom actually wants. Browse the ideas below, then <a href=\"#stag_trip_form\">send a stag-group enquiry</a> with your shortlist rather than trying to fit everything into one weekend.</p>\n<h2>Plan the booking around your group</h2>\n<ul>\n<li><strong>Dates and numbers:</strong> include your arrival and departure dates, expected headcount and any fixed plans. Flag if the final number may change.</li>\n<li><strong>Shared night or private plans:</strong> the pub crawl is a social night with other travellers. Ask about private arrangements and activity-specific group requirements before committing.</li>\n<li><strong>Budget and inclusions:</strong> give a budget per person and ask for the total, duration, meeting arrangements, transport and any optional extras for your chosen activities.</li>\n<li><strong>Before paying:</strong> your individual quote confirms minimum group requirements, any private arrangements, booking lead times, deposits, payment dates and cancellation terms. Check the total, availability and what happens if guest numbers change before paying.</li>\n</ul>\n<p>For the pub crawl, participants must be 18 or older; bringing valid ID is recommended. See <a href=\"__KTK_HOME_URL__about-us/how-to-join/\">how to join the Krakow pub crawl</a> for the 9 PM meeting instructions and current booking options. NYE is a separate event.</p>\n<p>Choose one organiser as the contact and mention access needs or preferences relevant to the activity. Our team replies by email after reviewing your enquiry. Sending the enquiry is not a confirmed reservation; check the agreed details before booking travel around it.</p>",
+          "html": "\n<p>Embark on a legendary stag do in Krakow with a mix of adrenaline-packed activities, cultural excursions, and unforgettable nightlife experiences. From daytime adventures to evening escapades in the city’s vibrant bars and clubs, ensure the groom’s last days of bachelorhood are celebrated in extraordinary fashion.</p>\n<p>KTK has been organizing events for groups big and small for well over half a decade. Over these years thousands of Stags and Hen’s have joined in with the crawl. It turns out that partying with young, fun-loving, international crowds and guides in awesome local bars totally checks the box.</p>\n\n<p>There’s no getting lost or sucked into shady or scammy bars. There’s no queuing outside in the cold for hours to get into premium clubs. There are no expensive cover fees for entrance or getting turned away by overly picky bouncers.</p>\n\n\n\n<p>And with the crazy amount of experience we’ve had in Poland, from talking to and partying with Stags and Hen’s week-in and week-out, we’ve built up a better insight than anybody as to what makes a mind-blowing, stress-free trip of a lifetime.</p>\n<p>We have great connections with hundreds of local companies, which means we can also help plan everything from stepping off the plane to getting back on. There’s nothing too big or small for us to deal with. Airport transfers, accommodation, and a host of different activities are all sorted with a simple email. We’re also extremely flexible and more than happy for people to pick and choose from the various things on offer. To see some examples just scroll below.</p>\n\n\n"
+        },
+        {
+          "id": "P08-C02",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_1 > .et_pb_text_inner",
+          "beforeHTML": "<p>Interested in a Polish vodka tasting for your stag group? Tell us your date, headcount and preferred time, and whether you would like to focus on clear vodka, flavoured varieties or a mixture. Ask about the host, language and tasting format so you can choose an experience that suits your group.</p>\n<p>Before booking, confirm the number and size of samples, duration, venue and total price. Food, soft drinks, cocktail-making and prizes are not automatically included. Mention dietary needs and anyone who will not be drinking when you enquire, so the available alternatives can be checked.</p>",
+          "html": "\n<p><span>When visiting the beautiful city of Kraków, trying out the amazing local vodka is simply a must. The spirit is very different to what you’d expect back home and like whiskey in Ireland or Scotland there’s regional varieties, controversy over the perfect ingredients and whole lot of history and culture that makes the beverage incredibly special. Whether it’s the purest of clear vodkas, ancient herbal infusions or a wild array of finely crafted flavoured varieties; the Poles have it covered.</span></p>\n<ul><li>Includes 7 tastings of the very best of a variety of Polish Vodkas.</li><li>Everything from the oldest and most traditional clear vodkas down to the more modern and incredibly tasty flavoured varieties.</li><li>A crash course in the history, production, evolution and drinking culture of vodka plus all the funny stories that go with it.</li><li>Tasty Polish Tapas snacks to soak up vodka and free softs to clear the palate.</li><li>A mini vodka cocktail-making masterclass with a prize cocktail giveaway.</li><li>Amazing tips on all the best of Krakow’s fantastic food, drink, activities, and nightlife.</li></ul>\n\n\n\n\n\n"
+        },
+        {
+          "id": "P08-C03",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_2 > .et_pb_text_inner",
+          "beforeHTML": "<p>Bubble football is an option to discuss if your group wants an active team session. Share your dates, group size and preferred playing time, then ask about the pitch, team rotation and how much of the session is spent playing.</p>\n<p>Confirm whether the proposed session is indoors or outdoors, what happens in poor weather and which equipment and instruction are included. Ask the operator about participation requirements and any access needs before booking. Your quote should also make the location, duration, transport arrangements and total clear.</p>",
+          "html": "\n<p>Add a crazy twist to the worlds most popular game with bubble football! Immersed in a giant inflatable bubble you can run, bounce and roll your away around the pitch. This activity is absolutely hilarious to get involved with and can be played either indoors or outdoors depending on weather.</p>\n<p>And don’t worry if you’re a non-footballer, you could probably be Lionel Messi and not have much of an advantage. That’s what makes bubble football such a good activity for groups of friends. It’s all about being on the pitch and having a laugh with your mates.</p>\n"
+        },
+        {
+          "id": "P08-C04",
+          "mode": "html",
+          "selector": ".et_pb_heading_3 h2",
+          "beforeHTML": "Stretch Hummer Enquiries",
+          "html": "Stretch Hummer with Strippers and Champagne"
+        },
+        {
+          "id": "P08-C05",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_3 > .et_pb_text_inner",
+          "beforeHTML": "<p>Considering a stretch Hummer for your group? Use the enquiry form to ask which vehicle and route, if any, are available for your dates. For an airport pickup, include your flight details, passenger count and luggage requirements; a vehicle's passenger capacity does not settle whether it suits your bags and route.</p>\n<p>Get the actual vehicle, seating, pickup point, journey or hire duration and total confirmed in writing. Drinks, Champagne and adult entertainment are optional requests to discuss, not promised inclusions. Confirm which requested add-ons can be arranged and their prices before you make travel plans.</p>",
+          "html": "\n<p>So you’re planning a crazy stag do for a mate and you need to kick the party off in style. How are you going to get from the airport in to town? Grab one of the overpriced airport cabs? Get on a bus and pray it’s going in the right direction? How about get picked up from the doorstep of the airport by a STRETCH HUMMER with Polish STRIPPERS and CHAMPAGNE. And for a cost per person of a basic cab ride back in your home town.</p>\n<p>The basic package includes the 15 or 20 seater Hummer, driver and two bottles of complementary Champagne. You can then add in one or two beautiful Polish strip dancers. If you’d like more than a couple of bottles of bubbly we can also load the Hummer up with booze.</p>\n"
+        },
+        {
+          "id": "P08-C06",
+          "mode": "html",
+          "selector": ".et_pb_text_4 > .et_pb_text_inner > .et_pb_text_1 > .et_pb_text_inner",
+          "beforeHTML": "<p>A beer-hall meal can give your group a shared starting point for the evening. Tell us your date, headcount, preferred time and budget, then ask which venue and seating arrangement are available. A restaurant meal and the separately described Brewery Tour are different arrangements.</p>\n<p>Confirm the proposed menu, drinks, portions, dietary options and total before booking. If you want a group platter or a special meal, request it explicitly and wait for confirmation. Ask for the menu and any special-order options for your date, with dietary needs agreed before you reserve.</p>",
+          "html": "\n<p>Feast in style in Krakow’s oldest brewery-restaurant. Built in to historic underground cellars, the in-house micro-brewery serves up a variety of traditional Austro-Hungarian style beer fresh from tank to tap. Whether you want a stein or a yard of ale, there’s a beer for everyone here.</p>\n<p>Equal to the quality of the beer is the restaurant’s famous Polish and Bavarian style mountain food. We’re talking beer roasted pork knuckle, wild boar, huge pork schnitzels, steak, ribs etc etc. It’s even possible to have a whole delicious stuffed and roasted pig for a large group. Alongside its famous selection of meat dishes, there’s plenty of lighter snacks and vegetarian options available.</p>\n<p>\n</p>\n"
+        },
+        {
+          "id": "P08-C06",
+          "mode": "html",
+          "selector": ".et_pb_text_4 > .et_pb_text_inner > .et_pb_text_2 > .et_pb_text_inner",
+          "beforeHTML": "<p>Planning a brewery meal around a match or a private room? Ask which venue and space are available for your dates, whether your chosen fixture will be shown and how many guests the proposed room accommodates. Your individual quote confirms the room, menu, location and any minimum group requirement; this page does not reserve a room or promise a particular broadcast.</p>",
+          "html": "\n<p>The restaurant is spacious and air-conditioned, with a style reminiscent to an old Austrian fort. Sports are shown on T.V when available so you don’t have to worry about missing your game. There’s also two private rooms (The Hunting room and the Knights’ Hall) for up to 30 people each. The venue is perfectly located just 5 minutes walk from the center of the main square.</p>\n"
+        },
+        {
+          "id": "P08-C07",
+          "mode": "html",
+          "selector": ".et_pb_heading_5 h2",
+          "beforeHTML": "Krakow Shooting Range",
+          "html": "Krakow AK47 Shooting Range Package"
+        },
+        {
+          "id": "P08-C08",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_5 > .et_pb_text_inner",
+          "beforeHTML": "<p>If a shooting-range session is on your stag itinerary, ask about the available format for your date and group size. Confirm the range, briefing, supervision, equipment and participation requirements directly in the proposed arrangements before deciding.</p>\n<p>Your quote should specify the firearms and ammunition, session duration, any optional extras and whether transport is included. Confirm any equipment substitutions with the range before booking. Follow the range's instructions and participation rules, and plan any drinking for after the session.</p>",
+          "html": "\n<p>Unlike many other activities available abroad, this is something you will simply NEVER be allowed to do back home. Krakow is the ultimate chance to try your aim with the world’s most famous weapon. Our mixed shooting package includes not only the Kalashnikov, but also a Glock pistol, pump-action shotgun, and the Eastern European equivalent of the Uzi sub-machine gun.</p>\n<p>It’s a really fun experience and you can enjoy it safe in the knowledge that you’re being taught and watched over by some of the most experienced and professional instructors in the country. You also don’t have to worry about finding your way to the range as door-to-door transport is included in the price.</p>\n<p>If there’s any spare time at the range it’s often possible to pay a little extra and have a go on other weapons such as an M4, MP5, or Dessert Eagle. What is it that makes the AK47 so special though? We’ll leave it to none other than Nicholas Cage to explain.</p>\n"
+        },
+        {
+          "id": "P08-C09",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_6 > .et_pb_text_inner",
+          "beforeHTML": "<p>A football match can add an active break to a Krakow stag weekend. Tell us your dates, group size and preferred playing time, then ask about pitch availability, the surface, equipment and changing facilities. Confirm the hire duration, whether the pitch is exclusively yours and any transport in your individual quote before making plans around the match.</p>",
+          "html": "<p><span>For an unforgettable stag do experience, consider renting a football pitch with us at Krakow through Krawl Through Krakow. This option offers a fun, active way to bond with your mates, playing the beloved game in a private setting. Perfect for football fans looking to add a competitive yet friendly match to their stag weekend, it’s an excellent way to make memorable moments. </span></p>"
+        },
+        {
+          "id": "P08-C10",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_7 > .et_pb_text_inner",
+          "beforeHTML": "<p>Want to include Krawl Through Krakow's Pub Crawl in your stag weekend? Tell us your date and group size, and ask whether joining the public crawl or arranging a separate group plan would suit you. A private arrangement needs its own confirmation.</p>\n<p>Check the current meeting instructions, start time, participation requirements and inclusions before booking. Ask how your group will join and what happens if someone arrives late. A group enquiry does not reserve places or guarantee a particular bar, club, game or private guide.</p>",
+          "html": "<p><span>The Pub Crawl offered by Krawl Through Krakow is an exhilarating journey through the heart of Krakow’s vibrant nightlife. Participants are guided to some of the city’s best bars and clubs, where they can enjoy a range of drinking games, socialize with fellow travelers, and experience the local party culture. It’s an ideal way to discover Krakow’s lively night scene, meet new people, and have an unforgettable night out!</span></p>"
+        },
+        {
+          "id": "P08-C11",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_8 > .et_pb_text_inner",
+          "beforeHTML": "<p>Interested in a Brewery Tour rather than a restaurant meal or a pub-based tasting? Review the linked Brewery Tour option and ask which venue, visit format and dates are available for your group. Confirm whether the proposed visit includes access to brewing areas or a hosted tasting.</p>\n<h3>Before you book</h3>\n<ul>\n<li>Confirm the host, language, location and duration.</li>\n<li>Check the number and size of beer samples and any non-drinking alternatives.</li>\n<li>Ask whether food, transport or other extras are included in the total.</li>\n<li>Wait for confirmation before expecting hands-on brewing, pouring from a tank, a particular menu or discounts.</li>\n</ul>",
+          "html": "\n<p>Embark on a brewery experience that stands apart from the rest. Join our master brewer as they lead you through the intricate beer crafting journey at one of Krakow’s premier craft breweries.</p>\n<p>This tour is unparalleled and fully immersive. You’ll get hands-on with the brewing machinery, sample the raw ingredients, and even draw your own beer directly from the brewing tank.</p>\n<p>The adventure continues as you sample a selection of 8 freshly brewed beers, each perfectly paired with a sumptuous Polish BBQ feast.</p>\n<h3>Includes:</h3>\n<ul><li>Guided Brewery Tour led by a Master Brewer</li><li>Explore the production secrets</li><li>Taste the raw ingredients and pour your own beers from the vat</li><li>Try 8 unique freshly brewed craft beers</li><li>Indulge in delicious traditional Polish food to soak up the beer</li><li>Insider tips and discounts at Krakow’s best beer gardens and beer pubs</li></ul>\n\n\n\n\n\n"
+        },
+        {
+          "id": "P08-C12",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_9 > .et_pb_text_inner",
+          "beforeHTML": "<p>An escape-room session is an option for groups who want to work through a challenge together. Share your dates, headcount and preferred language, then ask which rooms and time slots can accommodate your group. Larger groups may need a different team arrangement; confirm the actual setup.</p>\n<p>Ask about the theme, session length, difficulty, age requirements, access needs and arrival time before choosing. Your confirmation should identify the venue, room or format, team allocation and total. An enquiry does not hold a room or guarantee that everyone can play in one team.</p>",
+          "html": "<p><span>Escape Rooms, where puzzle-solving meets adventure in a race against the clock. Teams are locked in a themed room and must work together to discover clues, solve puzzles, and unlock the secrets to escape before time runs out. It’s a perfect blend of teamwork, challenge, and excitement, ideal for friends and team-building events. Experience the rush of adrenaline, the joy of discovery, and the satisfaction of solving complex puzzles with your team.</span></p>"
+        },
+        {
+          "id": "P08-C13",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_10 > .et_pb_text_inner",
+          "beforeHTML": "<p>For a beer tasting, start by deciding whether you prefer a seated session or a visit involving more than one stop. Tell us your dates, group size and beer interests so the available options can be checked. A beer tasting and a visit to a working brewery are not interchangeable bookings.</p>\n<p>Confirm the venue or route, host, language, duration and number and size of samples. Ask about food, dietary needs, non-drinking alternatives and transport where relevant. The final arrangements should state exactly what your group is paying for; no particular brewery, pub or beer selection is promised here.</p>",
+          "html": "<p><span>Embark on a beer tasting tour in Krakow to explore the rich tapestry of local brews and the city’s brewing heritage. This guided journey takes you through some of Krakow’s finest breweries and pubs, where you can savor a variety of beers, learn about the brewing process, and discover the stories behind the brews. It’s an ideal way to combine cultural exploration with the pleasure of tasting distinct and flavorful beers, perfect for beer aficionados and casual drinkers alike.</span></p>"
+        },
+        {
+          "id": "P08-C14",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_11 > .et_pb_text_inner",
+          "beforeHTML": "<p>Thinking about axe throwing for your stag group? Ask which sessions are available for your dates and headcount, how the group is divided between lanes or targets and how much playing time the proposed format provides.</p>\n<p>Confirm the briefing, supervision, equipment, footwear and participation requirements with the operator before booking. Mention access needs and check the venue's rules on alcohol, arrival and late guests. Your individual confirmation should identify the venue, session length, group arrangement and total, including any separately priced extras.</p>",
+          "html": "<p><span>Want to Discover your inner Viking? Axe Throwing, a unique blend of skill, concentration, and raw excitement. Perfect for groups looking for an adventurous outing, this activity challenges participants to throw axes at wooden targets, aiming for accuracy and technique. It’s not just about strength; it’s about finding your rhythm and honing your focus. Axe Throwing has quickly become a favorite for those seeking a thrilling, yet approachable, new sport. Gather your friends and see who has what it takes to hit the bullseye!</span></p>"
+        },
+        {
+          "id": "P08-C15",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_12 > .et_pb_text_inner",
+          "beforeHTML": "<p>If your group wants to attend a football match, send your travel dates and headcount so the relevant fixture and ticket options can be checked. Confirm the actual date and kickoff time before planning the rest of your day around it.</p>\n<p>Ask whether tickets are available together, where the proposed seats are, and which ticket-holder, identification and entry requirements apply. Confirm the ticket price, any additional service or transport and the terms if the fixture changes. An enquiry is not a ticket reservation or a promise that a match will take place during your trip.</p>",
+          "html": "<p><span>Attending a football match in Krakow as part of a stag event offers an electrifying experience. It’s an opportunity to immerse in the local culture, cheer alongside passionate fans, and enjoy the thrill of live sports. This activity adds a unique and memorable twist to the traditional stag itinerary, combining the excitement of the game with the camaraderie of your group. Perfect for sports enthusiasts looking to capture the spirit of Krakow while celebrating.</span></p>"
+        },
+        {
+          "id": "P08-C16",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_13 > .et_pb_text_inner",
+          "beforeHTML": "<p>For paintball, tell us your date, group size and preferred style of session, then ask about the venue, game format and team arrangements. Check how the quoted time is divided between arrival, briefing and play so it fits your itinerary.</p>\n<p>Confirm the equipment and protective clothing, included ammunition, refill costs, participation requirements and transport before booking. Ask what happens in poor weather and mention any access needs. Session length, ammunition quantities, exclusive use and a costume for the stag must be agreed in your actual arrangements; they are not automatic extras.</p>",
+          "html": "\n<p><span>Paintball offers an action-packed adventure that combines strategy, teamwork, and sheer adrenaline. Dive into diverse game scenarios that mimic real-life combat situations, but with the fun and excitement of a competitive sport. It’s the perfect way to add some high-energy fun to your Krakow trip, challenging friends to outmaneuver and outplay in a colorful battlefield. Ideal for those seeking a physical and thrilling activity, paintball provides an unforgettable experience where every shot counts and every strategy can lead to victory.</span></p>\n<p><span></span></p>\n<p>Paintball is pretty much the most fun you can have with your clothes on. There’s nothing better than lining your mate up in the sights and peppering him with a torrent of paintballs.</p>\n<p>The package includes 2 hours of game time, high-powered CO2 paintball guns, 200 rounds of ammunition, masks, combat outfits and door to door transport. There’s various game scenarios available so feel free to let us know if you fancy something specific.</p>\n<p>BONUS: If the group is for a stag do we can throw in a surprise fancy dress costume for the lucky guy, so everyone knows exactly who he is in the arena!</p>\n"
+        },
+        {
+          "id": "P08-C17",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_14 > .et_pb_text_inner",
+          "beforeHTML": "<p>A boat trip on the Vistula is an option to discuss for your stag weekend. A shared boat party and a private charter are different arrangements: ask which is available for your date and group size. Your individual quote should confirm the vessel, capacity, boarding point, duration, music, drink inclusions and any weather-related changes. Do not assume exclusive use, drinks or a specific departure are included until confirmed.</p>",
+          "html": "<p><span>Enjoy a Private Boat Party for your stag trip in Krakow, where the Vistula River becomes your exclusive playground. This unique experience combines scenic views with high-energy music, drinks, and celebration, offering the ultimate backdrop for an unforgettable stag do. It’s a chance to party in style, enjoying privacy and customization options that cater specifically to your group’s preferences, ensuring a memorable day or evening out on the water. Perfect for those seeking a blend of adventure and luxury.</span></p>"
+        },
+        {
+          "id": "P08-C18",
+          "mode": "html",
+          "selector": ".et_pb_column > .et_pb_text_15 > .et_pb_text_inner",
+          "beforeHTML": "<p>Before choosing an adult-entertainment venue, read the <a href=\"https://www.gov.uk/foreign-travel-advice/poland/safety-and-security\">official Poland safety advice</a>. It warns about drink spiking and overcharging in bars and clubs. Check prices and your itemised bill, and do not leave drinks unattended.</p>\n<p>You can leave this activity out of your plans. An enquiry does not confirm admission, a particular venue or what is included, and a guided visit is not a guarantee of safety. Ask for clear written arrangements before deciding.</p>",
+          "html": "<p><span>In Krakow, while exploring the nightlife, it’s crucial to be aware that some strip clubs might not offer the safest environment for tourists, sometimes involving scams. Our service ensures guests are guided to reputable and safe venues, guaranteeing a secure and enjoyable experience. We prioritize your safety and satisfaction, steering clear of potential pitfalls to ensure your night remains memorable for the right reasons.</span></p>"
+        },
+        {
+          "id": "P08-C19",
+          "mode": "html",
+          "selector": ".et_pb_text_16 > .et_pb_text_inner > .et_pb_text_1 > .et_pb_text_inner",
+          "beforeHTML": "<p>Go-karting can bring some friendly competition to a Krakow stag weekend. Share your dates, headcount and preferred race format so the available options can be checked. Ask about the track, kart type, session length, equipment, eligibility requirements and how results are recorded. Your individual quote confirms the actual format and inclusions; a previous package description is not a current offer.</p>",
+          "html": "\n<p><span>Krakow’s Go-Karting arena is a modern, indoor track that’s open all year round. The 8-horsepower Sodi carts are quick and a lot of fun to swing around the technical indoor track. A professional time measurement system (AMB) and competition managing software (Karting Manager) enable some awesome competitive races with your mates. For groups of 15 or more, we can book the entire track and run a Grand Prix-style 3x8min race with a free beer for the winner at the end. Pizza or BBQs are available and the track has its own bar for you to get stuck into while waiting between rounds or spectating.</span></p>\n<p>Equal to the quality of the beer is the restaurant’s famous Polish and Bavarian style mountain food. We’re talking beer roasted pork knuckle, wild boar, huge pork schnitzels, steak, ribs etc etc. It’s even possible to have a whole delicious stuffed and roasted pig for a large group. Alongside its famous selection of meat dishes, there’s plenty of lighter snacks and vegetarian options available.</p>\n<p>\n</p>\n"
+        },
+        {
+          "id": "P08-C19",
+          "mode": "html",
+          "selector": ".et_pb_text_16 > .et_pb_text_inner > .et_pb_text_2 > .et_pb_text_inner",
+          "beforeHTML": "<p>Confirm whether your group will share the track or have exclusive use, the required group size, transport and the total before paying. Food, drinks and prizes are not automatically included. Plan any drinking for after driving and follow the operator's participation rules.</p>",
+          "html": "\n<p>The restaurant is spacious and air-conditioned, with a style reminiscent to an old Austrian fort. Sports are shown on T.V when available so you don’t have to worry about missing your game. There’s also two private rooms (The Hunting room and the Knights’ Hall) for up to 30 people each. The venue is perfectly located just 5 minutes walk from the center of the main square.</p>\n"
+        },
+        {
+          "id": "P08-C20",
+          "mode": "html",
+          "selector": ".et_pb_text_17 > .et_pb_text_inner > .et_pb_text_1 > .et_pb_text_inner",
+          "beforeHTML": "<p>Interested in airsoft for your group? Send your dates, headcount and experience level, then ask which venue and game format are available. Confirm how teams are organised and what the session involves before choosing it for your itinerary.</p>\n<p>Ask the operator about participation requirements, briefing, supervision, protective equipment, hire equipment and ammunition. Check the terrain, weather arrangements, session length, transport and total. Have the hire equipment, ammunition allowance and any extra costs listed in your confirmation.</p>",
+          "html": "\n\n\n<p>Airsoft combat is the more realistic brother of paintballing. Players are kitted out with replica airsoft weapons, firing BB’s (6mm plastic balls) at a rate of up to 15 rounds per second. The game scenarios involve careful planning, stealth, cunning and surprise. It can be fast and furious, but most of all it’s exciting and great FUN!</p>\n\n\n<p>\n</p>\n<p>It’s a really fun experience and you can enjoy it safe in the knowledge that you’re being taught and watched over by some of the most experienced and professional instructors in the country. You also don’t have to worry about finding your way to the range as door-to-door transport is included in the price.</p>\n<p>If there’s any spare time at the range it’s often possible to pay a little extra and have a go on other weapons such as an M4, MP5, or Dessert Eagle.</p>\n"
+        }
+      ],
+      "reviewedOn": "2026-11-30"
+    },
+    {
+      "id": "P09",
+      "key": "meeting-point",
+      "route": "/meeting-point/",
+      "changes": [
+        {
+          "before": "For the regular Krakow pub crawl, meet at ",
+          "after": "For the Krakow pub crawl, meet at ",
+          "count": 1
+        },
+        {
+          "before": "bookable regular-crawl dates",
+          "after": "bookable pub crawl dates",
+          "count": 1
+        }
+      ],
+      "content": [
+        {
+          "id": "P09-C01",
+          "mode": "html",
+          "selector": ".et_pb_text_1 .et_pb_text_inner",
+          "beforeHTML": "<p>For the Krakow pub crawl, meet at <strong>9 PM</strong> by <strong>Adam Mickiewicz Monument</strong> (Adam Statue) in Krakow's Main Market Square. Look for the guides and their <strong>pink umbrella</strong>.</p>\n  <p>Check your booking confirmation before heading out. You can find <a href=\"__KTK_HOME_URL__about-us/how-to-join/\">joining information</a> and <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">bookable pub crawl dates</a> online.</p>\n  <p><strong>New Year's Eve is a separate event:</strong> groups start at 5 PM or 7:30 PM, and meeting points are to be announced. Follow the <a href=\"__KTK_HOME_URL__new-years-eve/\">NYE event information</a>, not this regular 9 PM meeting.</p>",
+          "html": "\n<p>We will be waiting for you at 9pm in front of <a href=\"https://maps.app.goo.gl/S3kQZC5rdABdpA1G9\" target=\"_blank\" rel=\"noopener noreferrer\">Adam Statue</a>, in the main market square.</p>\n<p>The guides will be there with a pink umbrella!</p>\n"
+        }
+      ],
+      "reviewedOn": "2026-11-30",
+      "externalLinks": [
+        "https://maps.app.goo.gl/S3kQZC5rdABdpA1G9"
+      ]
+    },
+    {
+      "id": "P10",
+      "key": "new-years-eve",
+      "route": "/new-years-eve/",
+      "changes": []
+    },
+    {
+      "id": "P11",
+      "key": "other-tours",
+      "route": "/other-tours/",
+      "changes": []
+    },
+    {
+      "id": "P12",
+      "key": "otherbarcrawls",
+      "route": "/otherbarcrawls/",
+      "changes": []
+    },
+    {
+      "id": "P13",
+      "key": "privacy-policy",
+      "route": "/privacy-policy/",
+      "changes": [
+        {
+          "before": "For the regular pub crawl, see the ",
+          "after": "For the pub crawl, see the ",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "key": "pub-crawl-drinking-games",
+      "route": "/pub-crawl-drinking-games/",
+      "changes": [],
+      "content": [
+        {
+          "id": "P14-C01",
+          "mode": "html",
+          "selector": ".et_pb_text_0 .et_pb_text_inner",
+          "beforeHTML": "<p><small>Games and download links reviewed <time datetime=\"2026-11-14\">14 November 2026</time>.</small></p><p>KTK Drunken Jenga brings a wobbly tower and a stack of party prompts to the table. Pull a block, read the prompt and keep the tower standing while the rest of the group watches your next move. The taller it gets, the more suspense you have between turns.</p><p>Get our <a href=\"__KTK_HOME_URL__wp-content/uploads/2020/04/Jenga.pdf\">KTK Drunken Jenga rules (PDF, 47.8 MB)</a>, set up the tower and bring your group together for a game full of conversation and unexpected moments. Find more ideas in our <a href=\"__KTK_HOME_URL__best-drinking-games/\">KTK party-game guide</a>.</p>",
+          "html": "<p>Definitely a fan favorite of our pub crawl guides and guests, Jenga is a great way to <strong>BREAK THE ICE</strong> and get to know everyone! A super easy game to set up and enjoy, the rules are the same as Jenga but with a challenge written on each block. These challenges range from a <strong>thumb war</strong> to <strong>telling your wildest fantasies</strong>.</p>\n<p>Take a look at the official <a href=\"__KTK_HOME_URL__wp-content/uploads/2020/04/Jenga.pdf\">Krawl Through Krakow Jenga rules (PDF, 47.8 MB)</a> and find more ideas in our <a href=\"__KTK_HOME_URL__best-drinking-games/\">KTK party-game guide</a>.</p>"
+        },
+        {
+          "id": "P14-C02",
+          "mode": "html",
+          "selector": ".et_pb_text_1 .et_pb_text_inner",
+          "beforeHTML": "<p>A deck of cards, a table and a group of friends are the starting point for King's Cup. Each card brings a new rule, from a quick category round to a rhyme or a change in direction.</p><p>Keep the rules where everyone can see them, draw a card in turn and see who can keep up with the changing game. Categories and rhymes are especially good for getting the whole table talking.</p>",
+          "html": "<p><span>King’s Cup (also known as Ring of Fire) is a popular drinking game that involves a deck of cards placed around a large cup. Each card is assigned a rule that dictates who drinks, how much, and in what manner. Players take turns drawing cards and performing the actions associated with those cards, leading to a variety of outcomes including social interaction, humorous scenarios, and of course, drinking. </span></p>\n<p><span>The game culminates when the King’s Cup is filled and must be consumed by a player, often as dictated by the drawing of the final King card.</span></p>"
+        },
+        {
+          "id": "P14-C03",
+          "mode": "html",
+          "selector": ".et_pb_text_2 .et_pb_text_inner",
+          "beforeHTML": "<p>Split into teams and line up your cups on a table. Each player flips a cup from the edge, trying to land it upside down before the next teammate takes over.</p><p>For a simple skill round, use empty cups and count successful landings. A stable table and enough space make it easier to follow the action and cheer on your team.</p>",
+          "html": "<p><span>Flip Cup is a team-based drinking game where players take turns trying to flip their cups from the edge of the table so they land upside down, following a successful drink. Teams line up on opposite sides of a table, with each participant having a cup filled with a set amount of drink. </span></p>\n<p><span>After drinking from the cup, the player places the cup at the edge of the table and tries to flip it to land upside down. The game continues down the line, and the first team to finish wins. </span></p>\n<p><span>It’s a fast-paced game that combines skill, speed, and teamwork, making it a popular choice at parties and pub crawls for an energizing and competitive experience.</span></p>"
+        },
+        {
+          "id": "P14-C04",
+          "mode": "html",
+          "selector": ".et_pb_text_3 .et_pb_text_inner",
+          "beforeHTML": "<p>Start a statement with \"Never have I ever...\" and discover which friends have a story to tell. Missed trains, surprising travel experiences and kitchen disasters can turn a simple question into a whole conversation.</p><p>Keep a few prompts ready so the next person has something to work with. The best moments often come from the story behind an answer.</p>",
+          "html": "<p><span>“Never Have I Ever” is a classic party game where players take turns announcing something they’ve never done. If someone in the group has done it, they must take a drink or perform a predetermined action. </span></p>\n<p><span>It starts with someone saying, “Never have I ever…” followed by a statement. The game encourages sharing secrets and funny anecdotes, making it a great way to get to know people better. </span></p>"
+        },
+        {
+          "id": "P14-C05",
+          "mode": "html",
+          "selector": ".et_pb_text_4 .et_pb_text_inner",
+          "beforeHTML": "<p>Start with \"I'm going on a picnic and I'm bringing...\" and name an item. The next person repeats the list and adds something new. A perfectly ordinary picnic can quickly turn into a wonderfully strange collection as the round grows.</p><p>Try a theme such as food, travel essentials or things beginning with the same letter. This one needs no equipment, just a good memory. For the night out afterwards, see <a href=\"__KTK_HOME_URL__about-us/how-to-join/\">how to join the Krawl Through Krakow pub crawl</a>.</p>",
+          "html": "<p><span>“I’m Going on a Picnic” is a memory game that’s perfect for groups, fostering creativity and testing recall abilities. </span></p>\n<p><span>The game starts with one person saying, “I’m going on a picnic and I’m bringing…” followed by an item of their choice. The next player repeats the phrase with the previous items and adds their own. The list grows with each turn, challenging players to remember the growing list of picnic items. It’s a fun and engaging way to pass time, perfect for road trips, parties, or casual gatherings.</span></p>"
+        },
+        {
+          "id": "P14-C01",
+          "mode": "html",
+          "selector": ".et_pb_heading_1 h2",
+          "beforeHTML": "Drunk Jenga",
+          "html": "Jenga"
+        }
+      ],
+      "reviewedOn": "2026-11-30"
+    },
+    {
+      "id": "P15",
+      "key": "pub-crawl-jobs",
+      "route": "/pub-crawl-jobs/",
+      "changes": [
+        {
+          "before": "Working with Krawl Through Krakow during the night & promoting and leading the pub crawl and other fun events we run during the day.",
+          "after": "Working with Krawl Through Krakow Pub Crawl during the night & promoting and leading the pub crawl and other fun events we run during the day.",
+          "count": 1
+        }
+      ],
+      "reviewedOn": "2026-11-30"
+    },
+    {
+      "id": "P16",
+      "key": "stagshens",
+      "route": "/stagshens/",
+      "changes": [
+        {
+          "before": "Planning a stag or hen celebration in Krakow? Choose a shared night with other travellers on the regular pub crawl, or tell us which group activities you would like to compare. Start with what suits the people in your group and leave time between plans.",
+          "after": "Planning a stag or hen celebration in Krakow? Choose a shared night with other travellers on the pub crawl, or tell us which group activities you would like to compare. Start with what suits the people in your group and leave time between plans.",
+          "count": 1
+        },
+        {
+          "before": "The regular crawl starts at 9 PM and is for participants aged 18 or older. Bringing valid ID is recommended. Read ",
+          "after": "The pub crawl starts at 9 PM and is for participants aged 18 or older. Bringing valid ID is recommended. Read ",
+          "count": 1
+        },
+        {
+          "before": "Check venue entry and dress requirements before choosing outfits or activities. Ask about any private arrangements instead of assuming the regular public crawl includes exclusive space, guaranteed admission or priority entry.",
+          "after": "Check venue entry and dress requirements before choosing outfits or activities. Ask about any private arrangements instead of assuming the pub crawl includes exclusive space, guaranteed admission or priority entry.",
+          "count": 1
+        }
+      ],
+      "content": [
+        {
+          "id": "P16-C01",
+          "mode": "html",
+          "selector": ".et_pb_text_1 .et_pb_text_inner",
+          "beforeHTML": "<p>Planning a stag or hen celebration in Krakow? Choose a shared night with other travellers on the pub crawl, or tell us which group activities you would like to compare. Start with what suits the people in your group and leave time between plans.</p><p data-ktk-contextual-links=\"stagshens\">Plan your <a href=\"__KTK_HOME_URL__krakow-stag-do/\">stag do in Krakow</a> or <a href=\"__KTK_HOME_URL__krakow-hen-do/\">hen party in Krakow</a>.</p>",
+          "html": "<p>\nKTK has been organizing events for groups big and small for well over one and a half decades. Over these years thousands of Stags and Hen’s have joined in with the crawl. It turns out partying with young, fun-loving, international crowds and guides in awesome local bars totally kicks the ass of a clueless wander around the town or one of the lonely tours organised by corporate Stag companies.\n</p>"
+        },
+        {
+          "id": "P16-C02",
+          "mode": "html",
+          "selector": ".et_pb_text_2 .et_pb_text_inner",
+          "beforeHTML": "<p>The pub crawl starts at 9 PM and is for participants aged 18 or older. Bringing valid ID is recommended. Read <a href=\"__KTK_HOME_URL__about-us/how-to-join/\">how to join the Krakow pub crawl</a> for the meeting instructions, current inclusions and booking options. NYE has separate event arrangements.</p>\n<p>Check venue entry and dress requirements before choosing outfits or activities. Ask about any private arrangements instead of assuming the pub crawl includes exclusive space, guaranteed admission or priority entry.</p>",
+          "html": "\n<p>There’s no getting lost or sucked in to shady or scammy bars. There’s no queuing outside in the cold for hours to get in to premium clubs. There’s no expensive cover fee’s for entrance or getting turned away by overly picky bouncers.</p>\n<p> There’s an awesome mix of the best local bars and clubs in town. There’s a fantastic social atmosphere. Most importantly there’s our professional pub crawl guides who seriously know how to have a good time in Krakow.</p>\n"
+        },
+        {
+          "id": "P16-C03",
+          "mode": "html",
+          "selector": ".et_pb_text_3 .et_pb_text_inner",
+          "beforeHTML": "<p>Use the enquiry form below to share your dates, expected headcount, budget and activity shortlist. Include relevant access or dietary needs and identify one organiser to coordinate replies. The listed activities are enquiry options; ask what is available for your dates.</p>\n<p>Your individual quote confirms minimum group requirements, private arrangements, booking lead times, inclusions, deposits, payment dates and cancellation terms. Check the total, duration, meeting details, transport and how guest-number changes are handled before paying.</p>\n<p>Our team replies by email after reviewing your enquiry. Sending the form is a request to discuss your plans; it does not confirm a reservation, accommodation, airport transfer or activity booking.</p>",
+          "html": "\n<p>\nAnd with the crazy amount of experience we’ve had in Poland, from talking to and partying with Stags and Hen’s week in week out, we’ve built up a better insight than anybody as to what makes a mind-blowing, stress-free trip of a life time. </p>\n<p>We have great connections with hundreds of other local companies, which means we can also help plan everything between stepping off the plane to getting back on. There’s nothing too big or small for us to deal with. Airport transfers, accommodation and a host of different activities all sorted with a simple email. We’re also extremely flexible and more than happy for people to pick and choose from the various things on offer. Too see some examples just scroll below\n</p>\n"
+        }
+      ],
+      "reviewedOn": "2026-11-30"
+    },
+    {
+      "id": "P17",
+      "key": "student-trips-poland",
+      "route": "/student-trips-poland/",
+      "changes": [
+        {
+          "before": "The regular ",
+          "after": "The ",
+          "count": 1
+        },
+        {
+          "before": "Decide whether you want the social regular pub crawl or wish to enquire about private plans. They are not the same booking.",
+          "after": "Decide whether you want the social pub crawl or wish to enquire about private plans. They are not the same booking.",
+          "count": 1
+        }
+      ],
+      "content": [
+        {
+          "id": "P17-C01",
+          "mode": "html",
+          "selector": ".et_pb_text_2 .et_pb_text_inner",
+          "beforeHTML": "<p>Organising a Krakow trip for a university society, sports team or group of friends? Start with your dates, headcount and budget, then use the <a href=\"#et_pb_contact_form_0\">student-trip enquiry form</a> to explain what your group wants to do.</p>\n<h2>Give your organiser a useful starting point</h2>\n<ul>\n<li><strong>Who is travelling:</strong> tell us the group size, age range and whether numbers are provisional. Include your society or university and one contact person.</li>\n<li><strong>Your timetable:</strong> share arrival and departure dates, fixed commitments and the time you want available for sightseeing, meals and group activities.</li>\n<li><strong>Your budget and priorities:</strong> give a budget per person and explain what it should cover. Ask which costs, transport and extras are included in any proposal.</li>\n<li><strong>Before confirming:</strong> your individual quote confirms minimum numbers, shared or private arrangements, booking lead times, deposits, payment dates and cancellation terms. Check availability and how changes to guest numbers are handled.</li>\n</ul>\n<p>The <a href=\"__KTK_HOME_URL__about-us/how-to-join/\">Krakow pub crawl</a> is an evening option for guests aged 18 and over; bringing valid ID is recommended. It starts at 9 PM and is a shared night with other travellers, not an automatically private student event. NYE has separate arrangements.</p>\n<p>For other plans, <a href=\"__KTK_HOME_URL__other-tours/\">compare the current tour options</a>. Our team replies by email after reviewing your enquiry. An enquiry does not reserve places or guarantee a student discount; confirm the selected offer and its terms before collecting money from the group.</p>",
+          "html": "<p>If you’re looking&nbsp;to organise an unforgettable and stress-free trip for your society group, class, sports team or if you are just students travelling to Krakow then look no further. At Krawl Through Krakow Student Trips Poland we have unique offers for students!</p><p><a href=\"#et_pb_contact_name_0\">Tell us about your student trip using the form below.</a></p>"
+        },
+        {
+          "id": "P17-C02",
+          "mode": "html",
+          "selector": ".et_pb_blurb_0 .et_pb_module_header > span",
+          "beforeHTML": "ONE GROUP CONTACT",
+          "html": "24/7 UNBEATABLE SUPPORT."
+        },
+        {
+          "id": "P17-C03",
+          "mode": "html",
+          "selector": ".et_pb_blurb_0 .et_pb_blurb_description",
+          "beforeHTML": "<p>Nominate an organiser to share dates, guest numbers and the activity shortlist, keeping the group working from the same agreed plan.</p>",
+          "html": "<p>We will be always available to help you and assist you, no matter what.</p>"
+        },
+        {
+          "id": "P17-C04",
+          "mode": "html",
+          "selector": ".et_pb_blurb_1 .et_pb_module_header > span",
+          "beforeHTML": "COMPARE THE FULL COST",
+          "html": "CRAZY DISCOUNTS &amp; OFFERS!"
+        },
+        {
+          "id": "P17-C05",
+          "mode": "html",
+          "selector": ".et_pb_blurb_1 .et_pb_blurb_description",
+          "beforeHTML": "<p>Check the total price and exactly what it covers. Ask about optional extras and any student offer rather than assuming a discount applies.</p>",
+          "html": "<p>We will provide you the best activities at the lowest price possible.</p>"
+        },
+        {
+          "id": "P17-C06",
+          "mode": "html",
+          "selector": ".et_pb_blurb_2 .et_pb_module_header > span",
+          "beforeHTML": "CHECK THE DETAILS",
+          "html": "OUR EXPERIENCE."
+        },
+        {
+          "id": "P17-C07",
+          "mode": "html",
+          "selector": ".et_pb_blurb_2 .et_pb_blurb_description",
+          "beforeHTML": "<p>Confirm meeting arrangements, activity duration, payment dates and cancellation terms before making the group commitment.</p>",
+          "html": "<p>In the past 18 years we organised trips for more than 50,000 students!</p>"
+        },
+        {
+          "id": "P17-C08",
+          "mode": "html",
+          "selector": ".et_pb_blurb_3 .et_pb_module_header > span",
+          "beforeHTML": "CHOOSE YOUR EVENING",
+          "html": "WE ARE THE FUN!"
+        },
+        {
+          "id": "P17-C09",
+          "mode": "html",
+          "selector": ".et_pb_blurb_3 .et_pb_blurb_description",
+          "beforeHTML": "<p>Decide whether you want the social pub crawl or wish to enquire about private plans. They are not the same booking.</p>",
+          "html": "<p>We have founded one of the best Pub Crawls in Europe, we know the game, especially here in Krakow! 😉&nbsp;</p>"
+        }
+      ],
+      "reviewedOn": "2026-11-30"
+    },
+    {
+      "id": "P18",
+      "key": "terms-and-conditions",
+      "route": "/terms-and-conditions/",
+      "changes": [
+        {
+          "before": "For the regular pub crawl, see the ",
+          "after": "For the pub crawl, see the ",
+          "count": 1
+        }
+      ],
+      "content": [
+        {
+          "id": "P18-C01",
+          "mode": "html",
+          "selector": ".et_pb_text_1 .et_pb_text_inner",
+          "beforeHTML": "<p style=\"text-align: left;\">Krawl Through Krakow is operated by the company identified above. These terms explain use of our website and how to contact us about our services.</p>\n<h2 style=\"text-align: left;\">Enquiries and bookings</h2>\n<p style=\"text-align: left;\">Send your preferred date, group size and requirements when asking about a group activity. We confirm availability, the format, inclusions and the individual quote with you. An enquiry is not a confirmed booking.</p>\n<p style=\"text-align: left;\">Before booking, check the selected offer's current price, date, inclusions and applicable booking terms. The terms supplied for your booking and any changes validly agreed with you continue to apply. This page does not replace agreed booking terms or create a new cancellation charge.</p>\n<h2 style=\"text-align: left;\">Online bookings and date changes</h2>\n<p style=\"text-align: left;\">The same cancellation policy applies to all online offers. Read the cancellation policy shown with your selected offer and at checkout before booking. Contact us on +48791847981 or at <a href=\"mailto:pubthroughkrakow@gmail.com\">pubthroughkrakow@gmail.com</a> to cancel or ask about a cancellation.</p>\n<p style=\"text-align: left;\">Contact KTK if you would like to change your booking date. We change dates only at the customer's request or if a pub crawl cannot run because the minimum of four total participants is not met.</p>\n<p style=\"text-align: left;\">The four-person minimum applies only to our pub-crawl offers: the regular, private, Kazimierz, NYE and Halloween pub crawls. It is the total needed for the event to run; you can book for fewer than four people. Other online activities are not subject to this pub-crawl minimum.</p>\n<p style=\"text-align: left;\">For individually quoted group arrangements, check the payment and cancellation terms supplied in your written booking details.</p>\n<h2 style=\"text-align: left;\">Communications and personal data</h2>\n<p style=\"text-align: left;\">We use the details you provide to handle your enquiry, application or competition entry and contact you about it. Sending one of these forms does not automatically subscribe you to newsletters or other marketing. Marketing requires a separate choice.</p>\n<p style=\"text-align: left;\">Our <a href=\"__KTK_HOME_URL__privacy-policy/\">Privacy Policy</a> explains our handling of personal data. Reading this website or sending a form is not blanket consent to unrelated processing. The KTK team handles privacy, access and deletion requests at <a href=\"mailto:pubthroughkrakow@gmail.com\">pubthroughkrakow@gmail.com</a>.</p>\n<h2 style=\"text-align: left;\">Competition entries and submitted stories</h2>\n<p style=\"text-align: left;\">Read the current instructions on <a href=\"__KTK_HOME_URL__welcome-to-alcohol/\">The Big Prize Competition</a> page before entering. The KTK team judges stories for originality and entertainment at the end of each month. The prize must be used in the following month, and the winner is contacted by email.</p>\n<p style=\"text-align: left;\">Sending a story allows us to read and assess it and contact you about your entry. It does not automatically give us permission to publish it. If we would like to publish your story, we agree that permission and attribution with you separately. You retain your rights in your submitted material.</p>\n<p style=\"text-align: left;\">Submit your own original work and avoid disclosing another person's private details without their permission. Sending a private enquiry, complaint, job application or feedback does not transfer ownership of it to KTK or grant a general publication licence.</p>\n<h2 style=\"text-align: left;\">Website content and acceptable use</h2>\n<p style=\"text-align: left;\">KTK's website content and material supplied by its licensors remain protected by applicable intellectual-property rights. Contact us before using material where permission is required.</p>\n<p style=\"text-align: left;\">Use the website lawfully. Do not submit unlawful or deliberately misleading material, interfere with its operation, attempt unauthorised access or misuse forms to send spam. These website-use conditions do not remove rights under an agreement already made.</p>\n<h2 style=\"text-align: left;\">Safety and responsibility</h2>\n<p style=\"text-align: left;\">Pub-crawl guests must be at least 18 years old. Bringing valid identification is recommended. Follow reasonable safety instructions and venue rules, respect other guests, and do not drink excessively or take part in dangerous activities. Tell the guide if you need assistance.</p>\n<p style=\"text-align: left;\">KTK remains responsible for its services as required by applicable law. Nothing in these terms excludes or restricts liability or consumer rights that cannot lawfully be excluded or restricted. See the <a href=\"__KTK_HOME_URL__tour-service-disclaimer/\">tour safety and service information</a> for further practical guidance.</p>\n<h2 style=\"text-align: left;\">Website changes and external links</h2>\n<p style=\"text-align: left;\">We may maintain or update this website and its information. Changes to the website or these terms do not retrospectively change an existing booking or remove rights under an agreement already made.</p>\n<p style=\"text-align: left;\">External websites have their own information and terms. Follow their links deliberately and review the information relevant to your use. An external link does not remove any responsibility KTK has for its own services.</p>\n<h2 style=\"text-align: left;\">Governing law</h2>\n<p style=\"text-align: left;\">These terms are governed by Polish law. This does not restrict any mandatory consumer protections or rights to bring a claim before a court that apply under the relevant law.</p>\n<h2 style=\"text-align: left;\">Contact, complaints and copyright concerns</h2>\n<p style=\"text-align: left;\">Contact the KTK team at <a href=\"mailto:pubthroughkrakow@gmail.com\">pubthroughkrakow@gmail.com</a> or at the registered address above. For a booking issue, include the booking reference if available, explain the issue and tell us what resolution you seek. You can also use this address to raise a concern about content or copyright; identify the material and explain your concern.</p>",
+          "html": "\n<p style=\"text-align: left;\">Welcome to Krawl Through Krakow (“Company”, “we”, “our”, “us”)</p>\n<p style=\"text-align: left;\">These Terms of Service (“Terms”, “Terms of Service”) govern your use of our website located at krawlthroughkrakow.com (together or individually “Service”) operated by Krawl Through Krakow. Our Privacy Policy also governs your use of our Service and explains how we collect, safeguard and disclose information that results from your use of our web pages. Your agreement with us includes these Terms and our Privacy Policy (“Agreements”). You acknowledge that you have read and understood Agreements, and agree to be bound of them. If you do not agree with (or cannot comply with) Agreements, then you may not use the Service, but please let us know by emailing at <a href=\"mailto:pubthroughkrakow@gmail.com\">pubthroughkrakow@gmail.com</a> so we can try to find a solution. These Terms apply to all visitors, users and others who wish to access or use Service.</p>\n<h3 style=\"text-align: left;\">Conditions of the licence</h3>\n<h4 style=\"text-align: left;\"><strong>1. Communications</strong></h4>\n<p style=\"text-align: left;\">By using our Service, you agree to subscribe to newsletters, marketing or promotional materials and other information we may send. However, you may opt out of receiving any, or all, of these communications from us by following the unsubscribe link or by emailing us at <a href=\"mailto:pubthroughkrakow@gmail.com\">pubthroughkrakow@gmail.com</a>.</p>\n<h4 style=\"text-align: left;\">‍<strong>2. Contests, Sweepstakes and Promotions</strong>\n</h4>\n<p style=\"text-align: left;\">Any contests, sweepstakes or other promotions (collectively, “Promotions”) made available through Service may be governed by rules that are separate from these Terms of Service. If you participate in any Promotions, please review the applicable rules as well as our Privacy Policy. If the rules for a Promotion conflict with these Terms of Service, Promotion rules will apply.</p>\n<h4 style=\"text-align: left;\">‍<strong>3. Content</strong>\n</h4>\n<p style=\"text-align: left;\">Our Service allows you to post, link, store, share and otherwise make available certain information, text, graphics, videos, or other material (“Content”). You are responsible for Content that you post on or through Service, including its legality, reliability, and appropriateness.By posting Content on or through Service, You represent and warrant that: (i) Content is yours (you own it) and/or you have the right to use it and the right to grant us the rights and license as provided in these Terms, and (ii) that the posting of your Content on or through Service does not violate the privacy rights, publicity rights, copyrights, contract rights or any other rights of any person or entity. We reserve the right to terminate the account of anyone found to be infringing on a copyright.You retain any and all of your rights to any Content you submit, post or display on or through Service and you are responsible for protecting those rights. We take no responsibility and assume no liability for Content you or any third party posts on or through Service. However, by posting Content using Service you grant us the right and license to use, modify, publicly perform, publicly display, reproduce, and distribute such Content on and through Service. You agree that this license includes the right for us to make your Content available to other users of Service, who may also use your Content subject to these Terms. Krawl Through Krakow has the right but not the obligation to monitor and edit all Content provided by users.In addition, Content found on or through this Service are the property of Krawl Through Krakow or used with permission. You may not distribute, modify, transmit, reuse, download, repost, copy, or use said Content, whether in whole or in part, for commercial purposes or for personal gain, without express advance written permission from us.</p>\n<h4 style=\"text-align: left;\">‍<strong>4. Prohibited Uses</strong>\n</h4>\n<p style=\"text-align: left;\">You may use Service only for lawful purposes and in accordance with Terms. You agree not to use Service:</p>\n<p style=\"text-align: left;\">0.1. In any way that violates any applicable national or international law or regulation.</p>\n<p style=\"text-align: left;\">0.2. For the purpose of exploiting, harming, or attempting to exploit or harm minors in any way by exposing them to inappropriate content or otherwise.</p>\n<p style=\"text-align: left;\">0.3. To transmit, or procure the sending of, any advertising or promotional material, including any “junk mail”, “chain letter,” “spam,” or any other similar solicitation.</p>\n<p style=\"text-align: left;\">0.4. To impersonate or attempt to impersonate Company, a Company employee, another user, or any other person or entity.</p>\n<p style=\"text-align: left;\">0.5. In any way that infringes upon the rights of others, or in any way is illegal, threatening, fraudulent, or harmful, or in connection with any unlawful, illegal, fraudulent, or harmful purpose or activity.</p>\n<p style=\"text-align: left;\">0.6. To engage in any other conduct that restricts or inhibits anyone’s use or enjoyment of Service, or which, as determined by us, may harm or offend Company or users of Service or expose them to liability.</p>\n<p style=\"text-align: left;\"><strong>Additionally, you agree not to:</strong></p>\n<p style=\"text-align: left;\">0.1. Use Service in any manner that could disable, overburden, damage, or impair Service or interfere with any other party’s use of Service, including their ability to engage in real time activities through Service.</p>\n<p style=\"text-align: left;\">0.2. Use any robot, spider, or other automatic device, process, or means to access Service for any purpose, including monitoring or copying any of the material on Service.</p>\n<p style=\"text-align: left;\">0.3. Use any manual process to monitor or copy any of the material on Service or for any other unauthorized purpose without our prior written consent.</p>\n<p style=\"text-align: left;\">0.4. Use any device, software, or routine that interferes with the proper working of Service.</p>\n<p style=\"text-align: left;\">0.5. Introduce any viruses, trojan horses, worms, logic bombs, or other material which is malicious or technologically harmful.</p>\n<p style=\"text-align: left;\">0.6. Attempt to gain unauthorized access to, interfere with, damage, or disrupt any parts of Service, the server on which Service is stored, or any server, computer, or database connected to Service.</p>\n<p style=\"text-align: left;\">0.7. Attack Service via a denial-of-service attack or a distributed denial-of-service attack.</p>\n<p style=\"text-align: left;\">0.8. Take any action that may damage or falsify Company rating.</p>\n<p style=\"text-align: left;\">0.9. Otherwise attempt to interfere with the proper working of Service.</p>\n<h4 style=\"text-align: left;\">‍<strong>5. Analytics</strong>\n</h4>\n<p style=\"text-align: left;\">We may use third-party Service Providers to monitor and analyze the use of our Service.7. No Use By MinorsService is intended only for access and use by individuals at least eighteen (18) years old. By accessing or using Service, you warrant and represent that you are at least eighteen (18) years of age and with the full authority, right, and capacity to enter into this agreement and abide by all of the terms and conditions of Terms. If you are not at least eighteen (18) years old, you are prohibited from both the access and usage of Service.</p>\n<h4 style=\"text-align: left;\">‍<strong>8. Accounts</strong>\n</h4>\n<p style=\"text-align: left;\">When you create an account with us, you guarantee that you are above the age of 18, and that the information you provide us is accurate, complete, and current at all times. Inaccurate, incomplete, or obsolete information may result in the immediate termination of your account on Service.You are responsible for maintaining the confidentiality of your account and password, including but not limited to the restriction of access to your computer and/or account. You agree to accept responsibility for any and all activities or actions that occur under your account and/or password, whether your password is with our Service or a third-party service. You must notify us immediately upon becoming aware of any breach of security or unauthorized use of your account.You may not use as a username the name of another person or entity or that is not lawfully available for use, a name or trademark that is subject to any rights of another person or entity other than you, without appropriate authorization. You may not use as a username any name that is offensive, vulgar or obscene.We reserve the right to refuse service, terminate accounts, remove or edit content, or cancel orders in our sole discretion.</p>\n<h4 style=\"text-align: left;\">‍<strong>9. Intellectual Property</strong>\n</h4>\n<p style=\"text-align: left;\">Service and its original content (excluding Content provided by users), features and functionality are and will remain the exclusive property of Krawl Through Krakow and its licensors. Service is protected by copyright, trademark, and other laws of and foreign countries. Our trademarks may not be used in connection with any product or service without the prior written consent of Krawl Through Krakow.</p>\n<h4 style=\"text-align: left;\">‍<strong>10. Copyright Policy</strong>\n</h4>\n<p style=\"text-align: left;\">We respect the intellectual property rights of others. It is our policy to respond to any claim that Content posted on Service infringes on the copyright or other intellectual property rights (“Infringement”) of any person or entity.If you are a copyright owner, or authorized on behalf of one, and you believe that the copyrighted work has been copied in a way that constitutes copyright infringement, please submit your claim via email to <a href=\"mailto:pubthroughkrakow@gmail.com\">pubthroughkrakow@gmail.com</a> with the subject line: “Copyright Infringement” and include in your claim a detailed description of the alleged Infringement as detailed below, under “DMCA Notice and Procedure for Copyright Infringement Claims”You may be held accountable for damages (including costs and attorneys’ fees) for misrepresentation or bad-faith claims on the infringement of any Content found on and/or through Service on your copyright.</p>\n<h4 style=\"text-align: left;\">‍<strong>11. DMCA Notice and Procedure for Copyright Infringement Claims</strong>\n</h4>\n<p style=\"text-align: left;\">You may submit a notification pursuant to the Digital Millennium Copyright Act (DMCA) by providing our Copyright Agent with the following information in writing (see 17 U.S.C 512(c)(3) for further detail):0.1. an electronic or physical signature of the person authorized to act on behalf of the owner of the copyright’s interest;0.2. a description of the copyrighted work that you claim has been infringed, including the URL (i.e., web page address) of the location where the copyrighted work exists or a copy of the copyrighted work;0.3. identification of the URL or other specific location on Service where the material that you claim is infringing is located;0.4. your address, telephone number, and email address;0.5. a statement by you that you have a good faith belief that the disputed use is not authorized by the copyright owner, its agent, or the law;0.6. a statement by you, made under penalty of perjury, that the above information in your notice is accurate and that you are the copyright owner or authorized to act on the copyright owner’s behalf.You can contact our Copyright Agent via email at <a href=\"mailto:pubthroughkrakow@gmail.com\">pubthroughkrakow@gmail.com</a>.</p>\n<h4 style=\"text-align: left;\">‍<strong>12. Error Reporting and Feedback</strong>\n</h4>\n<p style=\"text-align: left;\">You may provide us either directly at <a href=\"mailto:pubthroughkrakow@gmail.com\">pubthroughkrakow@gmail.com</a> or via third party sites and tools with information and feedback concerning errors, suggestions for improvements, ideas, problems, complaints, and other matters related to our Service (“Feedback”). You acknowledge and agree that: (i) you shall not retain, acquire or assert any intellectual property right or other right, title or interest in or to the Feedback; (ii) Company may have development ideas similar to the Feedback; (iii) Feedback does not contain confidential information or proprietary information from you or any third party; and (iv) Company is not under any obligation of confidentiality with respect to the Feedback. In the event the transfer of the ownership to the Feedback is not possible due to applicable mandatory laws, you grant Company and its affiliates an exclusive, transferable, irrevocable, free-of-charge, sub-licensable, unlimited and perpetual right to use (including copy, modify, create derivative works, publish, distribute and commercialize) Feedback in any manner and for any purpose.</p>\n<h4 style=\"text-align: left;\">‍<strong>13. Links To Other Web Sites</strong>\n</h4>\n<p style=\"text-align: left;\">Our Service may contain links to third party web sites or services that are not owned or controlled by Krawl Through Krakow. Krawl Through Krakow has no control over, and assumes no responsibility for the content, privacy policies, or practices of any third party web sites or services. We do not warrant the offerings of any of these entities/individuals or their websites.YOU ACKNOWLEDGE AND AGREE THAT COMPANY SHALL NOT BE RESPONSIBLE OR LIABLE, DIRECTLY OR INDIRECTLY, FOR ANY DAMAGE OR LOSS CAUSED OR ALLEGED TO BE CAUSED BY OR IN CONNECTION WITH USE OF OR RELIANCE ON ANY SUCH CONTENT, GOODS OR SERVICES AVAILABLE ON OR THROUGH ANY SUCH THIRD PARTY WEB SITES OR SERVICES.WE STRONGLY ADVISE YOU TO READ THE TERMS OF SERVICE AND PRIVACY POLICIES OF ANY THIRD PARTY WEB SITES OR SERVICES THAT YOU VISIT.</p>\n<h4 style=\"text-align: left;\">‍<strong>14. Disclaimer Of Warranty</strong>\n</h4>\n<p style=\"text-align: left;\">THESE SERVICES ARE PROVIDED BY COMPANY ON AN “AS IS” AND “AS AVAILABLE” BASIS. COMPANY MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, AS TO THE OPERATION OF THEIR SERVICES, OR THE INFORMATION, CONTENT OR MATERIALS INCLUDED THEREIN. YOU EXPRESSLY AGREE THAT YOUR USE OF THESE SERVICES, THEIR CONTENT, AND ANY SERVICES OR ITEMS OBTAINED FROM US IS AT YOUR SOLE RISK.NEITHER COMPANY NOR ANY PERSON ASSOCIATED WITH COMPANY MAKES ANY WARRANTY OR REPRESENTATION WITH RESPECT TO THE COMPLETENESS, SECURITY, RELIABILITY, QUALITY, ACCURACY, OR AVAILABILITY OF THE SERVICES. WITHOUT LIMITING THE FOREGOING, NEITHER COMPANY NOR ANYONE ASSOCIATED WITH COMPANY REPRESENTS OR WARRANTS THAT THE SERVICES, THEIR CONTENT, OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE SERVICES WILL BE ACCURATE, RELIABLE, ERROR-FREE, OR UNINTERRUPTED, THAT DEFECTS WILL BE CORRECTED, THAT THE SERVICES OR THE SERVER THAT MAKES IT AVAILABLE ARE FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS OR THAT THE SERVICES OR ANY SERVICES OR ITEMS OBTAINED THROUGH THE SERVICES WILL OTHERWISE MEET YOUR NEEDS OR EXPECTATIONS.COMPANY HEREBY DISCLAIMS ALL WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, NON-INFRINGEMENT, AND FITNESS FOR PARTICULAR PURPOSE.THE FOREGOING DOES NOT AFFECT ANY WARRANTIES WHICH CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.</p>\n<h4 style=\"text-align: left;\">‍<strong>15. Limitation Of Liability</strong>\n</h4>\n<p style=\"text-align: left;\">EXCEPT AS PROHIBITED BY LAW, YOU WILL HOLD US AND OUR OFFICERS, DIRECTORS, EMPLOYEES, AND AGENTS HARMLESS FOR ANY INDIRECT, PUNITIVE, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGE, HOWEVER IT ARISES (INCLUDING ATTORNEYS’ FEES AND ALL RELATED COSTS AND EXPENSES OF LITIGATION AND ARBITRATION, OR AT TRIAL OR ON APPEAL, IF ANY, WHETHER OR NOT LITIGATION OR ARBITRATION IS INSTITUTED), WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE, OR OTHER TORTIOUS ACTION, OR ARISING OUT OF OR IN CONNECTION WITH THIS AGREEMENT, INCLUDING WITHOUT LIMITATION ANY CLAIM FOR PERSONAL INJURY OR PROPERTY DAMAGE, ARISING FROM THIS AGREEMENT AND ANY VIOLATION BY YOU OF ANY FEDERAL, STATE, OR LOCAL LAWS, STATUTES, RULES, OR REGULATIONS, EVEN IF COMPANY HAS BEEN PREVIOUSLY ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. EXCEPT AS PROHIBITED BY LAW, IF THERE IS LIABILITY FOUND ON THE PART OF COMPANY, IT WILL BE LIMITED TO THE AMOUNT PAID FOR THE PRODUCTS AND/OR SERVICES, AND UNDER NO CIRCUMSTANCES WILL THERE BE CONSEQUENTIAL OR PUNITIVE DAMAGES. SOME STATES DO NOT ALLOW THE EXCLUSION OR LIMITATION OF PUNITIVE, INCIDENTAL OR CONSEQUENTIAL DAMAGES, SO THE PRIOR LIMITATION OR EXCLUSION MAY NOT APPLY TO YOU.</p>\n<h4 style=\"text-align: left;\">‍<strong>16. Termination</strong>\n</h4>\n<p style=\"text-align: left;\">We may terminate or suspend your account and bar access to Service immediately, without prior notice or liability, under our sole discretion, for any reason whatsoever and without limitation, including but not limited to a breach of Terms.If you wish to terminate your account, you may simply discontinue using Service.All provisions of Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.</p>\n<h4 style=\"text-align: left;\">‍<strong>17. Governing Law</strong>\n</h4>\n<p style=\"text-align: left;\">These Terms shall be governed and construed in accordance with the laws of USA, which governing law applies to agreement without regard to its conflict of law provisions.Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect. These Terms constitute the entire agreement between us regarding our Service and supersede and replace any prior agreements we might have had between us regarding Service.</p>\n<h4 style=\"text-align: left;\">‍<strong>18. Changes To Service</strong>\n</h4>\n<p style=\"text-align: left;\">We reserve the right to withdraw or amend our Service, and any service or material we provide via Service, in our sole discretion without notice. We will not be liable if for any reason all or any part of Service is unavailable at any time or for any period. From time to time, we may restrict access to some parts of Service, or the entire Service, to users, including registered users.</p>\n<h4 style=\"text-align: left;\">‍<strong>19. Amendments To Terms</strong>\n</h4>\n<p style=\"text-align: left;\">We may amend Terms at any time by posting the amended terms on this site. It is your responsibility to review these Terms periodically.Your continued use of the Platform following the posting of revised Terms means that you accept and agree to the changes. You are expected to check this page frequently so you are aware of any changes, as they are binding on you.By continuing to access or use our Service after any revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, you are no longer authorized to use Service.</p>\n<h4 style=\"text-align: left;\">20. Waiver And Severability</h4>\n<p style=\"text-align: left;\">No waiver by Company of any term or condition set forth in Terms shall be deemed a further or continuing waiver of such term or condition or a waiver of any other term or condition, and any failure of Company to assert a right or provision under Terms shall not constitute a waiver of such right or provision.If any provision of Terms is held by a court or other tribunal of competent jurisdiction to be invalid, illegal or unenforceable for any reason, such provision shall be eliminated or limited to the minimum extent such that the remaining provisions of Terms will continue in full force and effect.21. Acknowledgement<br>BY USING SERVICE OR OTHER SERVICES PROVIDED BY US, YOU ACKNOWLEDGE THAT YOU HAVE READ THESE TERMS OF SERVICE AND AGREE TO BE BOUND BY THEM.</p>\n<h4 style=\"text-align: left;\">‍<strong>22. Contact Us</strong>\n</h4>\n<p style=\"text-align: left;\">Please send your feedback, comments, requests for technical support by email: <a href=\"mailto:pubthroughkrakow@gmail.com\">pubthroughkrakow@gmail.com</a>.</p>\n"
+        },
+        {
+          "id": "P18-C02",
+          "mode": "remove",
+          "selector": "[data-ktk-operator-details]",
+          "beforeHTML": "<section data-ktk-operator-details=\"2026-11-15.operator-trust-1\" aria-labelledby=\"ktk-operator-title\">\n<h2 id=\"ktk-operator-title\">Operator details</h2>\n<p>Krawl Through Krakow is operated by <strong>KRAKTIVITY SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</strong>.</p>\n<dl>\n<dt>Registered office</dt><dd>ul. Cegielniana 4A/27, 30-404 Kraków, Poland</dd>\n<dt>KRS</dt><dd>0001084157</dd>\n<dt>NIP</dt><dd>6762661275</dd>\n</dl>\n<p><a href=\"https://rejestr.io/krs/1084157/kraktivity\">Company registration details</a></p>\n<p>For the pub crawl, see the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting point and joining directions</a>.</p>\n</section>"
+        },
+        {
+          "id": "P18-C03",
+          "mode": "html",
+          "selector": ".et_pb_text_0 .et_pb_text_inner",
+          "beforeHTML": "<h1 style=\"text-align: left;\" data-ktk-heading-origin=\"p\">TERMS AND CONDITIONS</h1>",
+          "html": "<p style=\"text-align: left;\">TERMS AND CONDITIONS</p>"
+        }
+      ],
+      "reviewedOn": "2026-11-30",
+      "legacyTermsHeadings": true
+    },
+    {
+      "id": "P19",
+      "key": "testimonials",
+      "route": "/testimonials/",
+      "changes": []
+    },
+    {
+      "id": "P20",
+      "key": "tour-service-disclaimer",
+      "route": "/tour-service-disclaimer/",
+      "changes": [
+        {
+          "before": "For the regular pub crawl, see the ",
+          "after": "For the pub crawl, see the ",
+          "count": 1
+        },
+        {
+          "before": "For the regular crawl, read ",
+          "after": "For the pub crawl, read ",
+          "count": 1
+        }
+      ],
+      "content": [
+        {
+          "id": "P20-C01",
+          "mode": "html",
+          "selector": ".et_pb_text_1 .et_pb_text_inner",
+          "beforeHTML": "<p style=\"text-align: left;\" data-ktk-id-guidance-review=\"2026-11-15.operator-trust-1\"><strong>1.</strong> Customers must be at least 18 years old. Bringing valid identification is recommended for this event.</p>\n<p style=\"text-align: left;\">2. Check the selected offer's current inclusions and booking terms before booking. The guide leads the group and provides joining and venue information. Purchases you make directly with a venue may have separate terms; this does not remove KTK's responsibility for its own services.</p>\n<p style=\"text-align: left;\">3. A night out can involve risks. Consider whether you can take part safely, follow reasonable safety instructions and venue rules, and tell the guide if you need assistance.</p>\n<p style=\"text-align: left;\">4. Respect other guests. Do not drink excessively or take part in dangerous activities. A guide may stop or restrict participation where reasonably necessary for safety. This statement does not decide your rights or remedies in a particular case.</p>\n<p style=\"text-align: left;\">KTK remains responsible for its services as required by applicable law. Nothing in this information excludes or restricts liability or consumer rights that cannot lawfully be excluded or restricted.</p>\n<p style=\"text-align: left;\">Thank you. We look forward to welcoming you.</p>",
+          "html": "\n<p style=\"text-align: left;\"><strong>1.</strong> Customer must be at least 18 years old and have valid identification in order to participate in this event.</p>\n<p style=\"text-align: left;\"><strong>2.</strong> The price includes going with a “Pilot” to one or more venues. The Pilot will recommend and show the Customer certain venues and assist the customer in availing of special deals which would otherwise be unavailable in the various venues. The Customer’s contractual relationship with the<br>various venues is entirely independent and separate from the customer’s contractual relationship with the event organisers.<br><strong></strong></p>\n<p style=\"text-align: left;\"><strong>3.</strong> The event has been designed to provide the Customer with an exposure to the true nature of the environment visited and therefore involve an element of potential risk and exposure to potential hazards. All bookings are accepted on the understanding that such risk and hazards are appreciated<br>by the Customer and that they undertake all tours at their own volition.<br><strong></strong></p>\n<p style=\"text-align: left;\"><strong>4.</strong> All Customers are expected to satisfy themselves prior to booking that they are fit and able to complete the itinerary of this event. Customers agree to accept the authority and decisions of event Pilot whilst taking part in the event. If, in the opinion of the event Pilot, the health or conduct of a<br>customer before or after the departure appears likely to endanger the safe, comfortable or happy progress of the event, the customer may be excluded from all or part of the event. This event may (at the customer’s own discretion) involve large quantities of alcohol are being consumed. All customers are responsible for their own safety and wellbeing. The event<br>organiser does not encourage any Customer to engage in any dangerous activity or to drink excessively.</p>\n<p style=\"text-align: left;\"><strong>The event organiser cannot accept any </strong><strong>responsibility if the customer drinks too much or engages in dangerous activities and suffers injury, illness, death, loss or damage as a result.</strong></p>\n<p>Thank you And we are looking forward to partying with you!</p>\n"
+        },
+        {
+          "id": "P20-C03",
+          "mode": "remove",
+          "selector": "[data-ktk-operator-details]",
+          "beforeHTML": "<section data-ktk-operator-details=\"2026-11-15.operator-trust-1\" aria-labelledby=\"ktk-operator-title\">\n<h2 id=\"ktk-operator-title\">Operator details</h2>\n<p>Krawl Through Krakow is operated by <strong>KRAKTIVITY SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</strong>.</p>\n<dl>\n<dt>Registered office</dt><dd>ul. Cegielniana 4A/27, 30-404 Kraków, Poland</dd>\n<dt>KRS</dt><dd>0001084157</dd>\n<dt>NIP</dt><dd>6762661275</dd>\n</dl>\n<p><a href=\"https://rejestr.io/krs/1084157/kraktivity\">Company registration details</a></p>\n<p>For the pub crawl, see the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting point and joining directions</a>.</p>\n</section>"
+        },
+        {
+          "id": "P20-C02",
+          "mode": "html",
+          "selector": ".et_pb_text_4 .et_pb_text_inner",
+          "beforeHTML": "<p><a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">Check current Krakow pub crawl tickets</a> for prices, available dates and inclusions before booking.</p>\n<p>For the pub crawl, read <a href=\"__KTK_HOME_URL__about-us/how-to-join/\">how to join</a> for the meeting instructions and practical details. NYE has separate event arrangements.</p>",
+          "html": "<p>To automatically guarantee a place on the crawl <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">buy your ticket</a> online. For only 120 zl, you will have an incredible night with amazing people. Look out for the pink umbrella and pro pub crawl guides!</p>"
+        }
+      ],
+      "reviewedOn": "2026-11-30"
+    }
+  ]
+}

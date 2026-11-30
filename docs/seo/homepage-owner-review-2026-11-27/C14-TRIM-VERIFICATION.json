@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T16:13:59.799804+00:00",
+  "scope": "LOCAL ONLY: ongoing branch and existing local-preview tunnel",
+  "comparisonReportItem": "C14 sentence removal",
+  "removedSentence": "Whether you join the drinking games and challenges, chat with new friends or enjoy your drinks your way, the night is yours.",
+  "allOtherHTMLExactAfterKnownLocalRefreshFingerprintNormalisation": true,
+  "checks": 17,
+  "views": 4,
+  "viewportWidths": [
+    320,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "offerNodeContracts": 11,
+  "phpHomepageIntegration": "passed",
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "bothUnlimitedClaimsAndRemainingComicCopyRetained": true,
+  "recipeVersion": "2026-11-28.homepage-owner-18",
+  "localPHP_SHA256": "f2aa33c06143bf4bb4160c361bc04641f5c15efef1db9cd70ab9ee23e8865f9d",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "12e4529203dc933b9eaad946a5bb23527165d1f24aaaa0605d39f308971363a7",
+    "before-local-edit.zip": "10183341150abe87a2a239df900617f24da0cabf964987ab0806108636cf7804",
+    "FINAL-VERIFIED.json": "28c4bc69fd86aa29b9129f0b0b3c835344a64840df1a11580a991387bc9eb6e0",
+    "offer-contracts.log": "dd68898feb4c7afba67220377ffa07e11316e735c67b37ef801539e0b162d7e3"
+  }
+}

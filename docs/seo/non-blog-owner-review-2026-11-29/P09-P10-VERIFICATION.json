@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-30",
+  "environment": "local-only",
+  "baselineCommit": "845b5133bccb5c0633b6edb85623433ea66da600",
+  "ownerBatches": [
+    9,
+    10
+  ],
+  "P09": "C01 production wording with pink umbrella and Google Maps; all other items unchanged",
+  "P10": "C01-C05 current implementation, apart from one requested direct internal article href",
+  "archiveLinksBefore": 1,
+  "archiveLinksAfter": 0,
+  "sourceTextFiles": 750,
+  "sourceLinkAttributes": 8184,
+  "sourceHomepageIncluded": true,
+  "renderedContentRoutes": 116,
+  "renderedLinkAttributes": 9375,
+  "buildRoutes": 116,
+  "buildChecks": 2320,
+  "relatedContracts": 26,
+  "phpChecks": 894,
+  "localChecks": 340,
+  "focusedViews": 24,
+  "changedApplicationFiles": [
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/meeting-point.html",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/new-years-eve.html"
+  ],
+  "otherApplicationFilesExact": 2478,
+  "blockedBrowserRequests": [],
+  "historicalEvidencePreserved": true,
+  "publicArticleReadStatus": 200,
+  "googleMapReadStatus": 200,
+  "evidenceFiles": {
+    "BASELINE.json": "2b7b913ed9605f20b452c31f5a5e1db6dde93a6c2bac19804f41148d2c230606",
+    "FINAL-MEETING-CHOICE.json": "7943c86417a3ca0cf9c0dabf16bb917a87cb487d42017bf74aeb3b10dae893e5",
+    "SOURCE-LINK-INVENTORY-BEFORE.json": "57f3e05bddb0a16f8b84af3b870dff8f96e8f7d8ea3c37aecae1d5abace567e7",
+    "SOURCE-LINK-INVENTORY-AFTER.json": "33c4386b2cb4fed13c2cc6b6a3f67b9c9493609ccb4f5ce4d7408d75ed8082fe",
+    "LIVE-LINK-READS.json": "1b1cf57232d118b5264e552cb479772f2bbb79c25a5a6abf243adada72eb6c84",
+    "BUILD.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "BUILD-VERIFICATION.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4",
+    "CONTRACTS.log": "c48e7786e2826950310a9b7141a06fadd575baf917b85aa0358864adf7fdd826",
+    "PHP.log": "2292706f53b411c70779d6ceb039929bbff98e39d2ec1b32538a412f9d797dc9",
+    "LOCAL-VERIFIED.json": "cb47aa5a92fbbeb7b7a69b9984eaebaf2ce1a34d42581668bc17e1ec744e321b"
+  }
+}

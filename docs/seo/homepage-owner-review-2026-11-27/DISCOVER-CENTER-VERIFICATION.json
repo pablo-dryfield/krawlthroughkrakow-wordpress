@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T17:33:54.278583+00:00",
+  "scope": "LOCAL ONLY",
+  "heading": "Discover the best Bars & Clubs in Krakow !",
+  "selector": ".et_pb_text_21 .et_pb_text_inner > h2",
+  "change": "text-align: center",
+  "all28CopyTargetsAndBodyHeadExact": true,
+  "otherStylesExactAfterRemovingOneRule": true,
+  "earlierLinkedHeadingUnchanged": true,
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "checks": 14,
+  "views": 4,
+  "viewportWidths": [
+    320,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "offerNodeContracts": 11,
+  "initialStylesheetFixtureCountUpdated": true,
+  "parentCommit": "b53844d2883d2884518252073d597478a3c41b81",
+  "runtimeCSS_SHA256": "5b568b80dba6a47e26cf4331ee61c9dadb849be3d48d13752b088a240eb9c9d6",
+  "newStagingDeliveries": 0,
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "evidenceSHA256": {
+    "BEFORE.json": "9417fe70569e0819a5774e3255aa9208b6c4acb28ac6bd7f84c833e743caccf2",
+    "before-preview.html": "c92d7e653263e67cfa7643d4f3138159670444588d40a518ee6a10603cb059d4",
+    "candidate-preview.html": "8433aa6fc77bacd4fcd9e3e7711926d32315fbf9e1bfc3396cd3e342f56bd99a",
+    "VERIFIED.json": "be0895f0e8c6bca81ac3dfca8e84511f1ed33ad230b95d139f1ec488bd75d93a",
+    "tunnel-runtime.css": "5b568b80dba6a47e26cf4331ee61c9dadb849be3d48d13752b088a240eb9c9d6",
+    "before-edit-from-git.zip": "aca11056aa1d70b96e920276a7076671cca43fa4796962defb54c3390745350d"
+  }
+}

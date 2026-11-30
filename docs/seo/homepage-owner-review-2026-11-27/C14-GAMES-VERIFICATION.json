@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T16:06:12.353701+00:00",
+  "scope": "LOCAL ONLY: ongoing branch and existing local-preview tunnel",
+  "comparisonReportItem": "C14 wording follow-up",
+  "sentence": "Whether you join the drinking games and challenges, chat with new friends or enjoy your drinks your way, the night is yours.",
+  "checks": 33,
+  "views": 8,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "relatedNodeContracts": 32,
+  "phpHomepageIntegration": "passed",
+  "firstParagraphAndTwoBoldUnlimitedClaimsRetained": true,
+  "namedAlcoholTypesInRenderedTextLabelsMetadata": 0,
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "other26CopyTargetsAndOtherBodyHeadMarkupIncludingAllImageAttributesExact": true,
+  "recipeVersion": "2026-11-28.homepage-owner-16",
+  "localPHP_SHA256": "07590dfee6eff6f5b78ba25443546fc7f187c30c0da326f1a46cef4ebd2111a9",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "2b525d9af891b5a0b459c7688b1b800728ce5c5baab282ace65697ed5eebba9a",
+    "before-local-edit.zip": "d73555f99e55e0d62c3e9c71fd3e8998ae13ddb47310dd41a1a2d795ec3c2af7",
+    "expected-copy.html": "69c862242ffeb4969042ef2e13b48bba5d5a378b1a468f932e9c858ab49ff465",
+    "FINAL-VERIFIED.json": "f0a42a091bf508610166dc65ea7c44e4bbda333895f06cb312ef4b7f64c15eee",
+    "related-contracts.log": "018f61e4f18abc68e4b1c01a9b33040d82cb112cc664b416337fe4d44f66cd8b"
+  }
+}

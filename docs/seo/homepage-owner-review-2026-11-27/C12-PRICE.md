@@ -1,0 +1,23 @@
+# Local C12 price opening and quoted heading colour
+
+**LOCAL ONLY.** On 28 November the owner adds the price back to the C12 introduction, then requests bold on the amount. This supersedes the preceding “omit repeated price” choice for this module. The owner also selects black for “The Original & the best Pub Crawl in Krakow since 2008”. Both matching homepage instances receive that colour; their wording stays unchanged.
+
+Current local C12 copy:
+
+> The pub crawl price is only **120 zł** and there are discounts for guests crazy enough to make it out a second night. Ready for round two? Ask your pub crawl leader about coming back for more!
+
+The opening uses the existing shared `regularPriceBadge` value rather than a new hard-coded amount. The price remains 120 PLN, displayed as 120 zł consistently with the selected badge notation. Only the amount is wrapped in `strong`; the surrounding paragraph keeps its existing style. The atmospheric second-night invitation is retained verbatim apart from lowercasing “there” after “and”. The age/ID sentence and wristband aside remain omitted. How to Join retains the practical eligibility and cash/online return rules unchanged.
+
+Assessment: putting the amount in the sales sentence makes the proposition explicit at this point; “only” is the owner's chosen value framing. The trade-offs are repetition of the nearby badge, a longer paragraph and static-price maintenance if the actual offer changes. The shared fact reduces the chance of these two display prices drifting apart. Bold makes the amount easy to scan without emphasizing the whole paragraph. No price, discount or booking rule changes. No measured search-ranking or conversion gain is claimed.
+
+Black gives the two quoted headings a consistent body-section appearance. The scoped rule adds only `.et_pb_text_7`'s second h2 and `.et_pb_text_23`'s h2 to the existing owner-selected black group. The magenta KRAWL THROUGH KRAKOW heading, separate history-heading palette and all other heading/link colours remain unchanged. Before/after browser comparisons confirm unchanged heading wording, font and geometry. This is a visual choice, not an SEO requirement.
+
+Only C12's inner copy changes; the other 26 maintained copy targets and all other body/head markup are exact after its inverse. Runtime CSS is exact outside the two added selectors and its explanatory comment. Two generated local application files change (`parity-seasonal-content.php` and `parity-runtime.css`); the other 2,478 tracked application files remain exact. The source recipe is `2026-11-28.homepage-owner-11` with the original source hash and target guard retained.
+
+Canonical build, 32 related Node contracts, PHP integration and 49 final checks across eight 320/390/768/1440px JavaScript/no-JavaScript views pass. They cover exact copy, a single bold 120 zł with computed weight at least 700, both exact black headings, unchanged fonts/geometry/other heading colours, no clipping/overflow/floating-tab coverage, preserved adjacent time/joining and lower price information, and no uncaught browser errors or external/nonread requests. A normal tunnel read confirms the exact C12 module and runtime stylesheet. Earlier unbolded and bold-only candidates remain dated intermediate evidence. The first heading-colour observer compared different scroll/enhancement states and failed when the element lists differed. Its report and diagnostic are retained; the final comparison uses the same scroll position and frame settling for both stylesheets, without changing application code to resolve that observer failure. A no-JavaScript observer frame wait was stopped after a standalone probe reproduced its stall; the final observer waits for animation frames only in JavaScript-enabled contexts.
+
+[Phone price](C12-price-phone.png), [desktop price](C12-price-desktop.png), [verification](C12-PRICE-VERIFICATION.json). Heading captures are linked below. Private evidence: `C:/Users/pjcam/.codex/tmp/ktk-homepage-owner-review-20261127/c12-price/`.
+
+No hosting connection/helper/upload, staging/production mutation, cache purge, push, PR, merge or CI dispatch occurs. Historical totals remain 90 verified staging website deliveries / 94 records, eight completed finite batches and 40 original statuses/criteria unchanged. This local candidate adds no staging delivery. Production/D08, protected commerce/forms/functional consent, retained data, consumed approvals and closed/discarded decisions keep their scopes.
+
+[Heading C12-heading-390-0.png](C12-heading-390-0.png), [Heading C12-heading-390-1.png](C12-heading-390-1.png), [Heading C12-heading-1440-0.png](C12-heading-1440-0.png), [Heading C12-heading-1440-1.png](C12-heading-1440-1.png).

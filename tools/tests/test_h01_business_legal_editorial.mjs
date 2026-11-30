@@ -4,6 +4,8 @@ import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';
 import path from 'node:path';import {tmpdir} from 'node:os';import {createHash} from 'node:crypto';
 import {loadH01BusinessLegalEditorial,reviseH01BusinessLegalEditorial,h01CompetitionSummary,reviseH01CompetitionSummary,buildH01CompetitionFormStyles,prepareH01CompetitionFormBuild,h01CompetitionFormStyles,h01CompetitionFormScope} from '../h01-business-legal-editorial.mjs';
 import {buildContentAccessibilityStyles} from '../content-accessibility-styles.mjs';
+import {prepareNonBlogOwnerStyles} from '../non-blog-owner-copy.mjs';
+import {prepareGlobalOwnerStyles} from '../global-owner-review.mjs';
 
 test('H01 source inputs retain exact four page boundaries and six text-only modules',async()=>{
   const rows=await loadH01BusinessLegalEditorial();
@@ -46,7 +48,11 @@ test('metadata describes monthly competition without altering URL identity',asyn
 test('competition field-fit rules preserve all old CSS and reject partial, changed and broadened input',async()=>{
   const folder=await mkdtemp(path.join(tmpdir(),'ktk-h01-field-fit-'));
   try{
-    const file=path.join(folder,'runtime.css'),current=await readFile(new URL('../../staging/wp-content/mu-plugins/ktk-code-pages-assets/runtime.css',import.meta.url),'utf8'),base=current.endsWith(h01CompetitionFormStyles)?current.slice(0,-h01CompetitionFormStyles.length):current;
+    const file=path.join(folder,'runtime.css'),current=await readFile(new URL('../../staging/wp-content/mu-plugins/ktk-code-pages-assets/runtime.css',import.meta.url),'utf8');
+    // Replay the canonical preparers on a private fixture. The independently
+    // reviewed owner blocks are removed exactly; the H01 base hash stays fixed.
+    await writeFile(file,current);await prepareNonBlogOwnerStyles(file);await prepareGlobalOwnerStyles(file);
+    const prepared=await readFile(file,'utf8');assert.ok(prepared.endsWith(h01CompetitionFormStyles));const base=prepared.slice(0,-h01CompetitionFormStyles.length);
     assert.equal(createHash('sha256').update(base).digest('hex'),'46fa696e314f789a757d4a6c748ae22089e7d3f88ecf18be06a32b09126199ab');
     await writeFile(file,base);await buildH01CompetitionFormStyles(file);const once=await readFile(file,'utf8');assert.equal(once,base+h01CompetitionFormStyles);await buildH01CompetitionFormStyles(file);assert.equal(await readFile(file,'utf8'),once);
     await prepareH01CompetitionFormBuild(file);assert.equal(await readFile(file,'utf8'),base);await prepareH01CompetitionFormBuild(file);assert.equal(await readFile(file,'utf8'),base);

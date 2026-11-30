@@ -1,5 +1,6 @@
 """Offline shared-style generation, color and preserved-source contracts."""
 import re
+import json
 import subprocess
 import unittest
 from pathlib import Path
@@ -17,11 +18,15 @@ class ContentAccessibilityTests(unittest.TestCase):
     def test_shared_style_blocks_are_exact_and_unique(self):
         source = (ROOT / 'tools/content-accessibility.css').read_text().strip()
         guide = (ROOT / 'tools/halloween-neutral-guide.css').read_text().strip()
-        following = subprocess.check_output(
+        postludes = json.loads(subprocess.check_output(
             ['node', '--input-type=module', '-e',
-             "import {h01CompetitionFormStyles} from './tools/h01-business-legal-editorial.mjs'; process.stdout.write(h01CompetitionFormStyles);"],
+             "import {h01CompetitionFormStyles} from './tools/h01-business-legal-editorial.mjs'; "
+             "import {nonBlogOwnerStyles} from './tools/non-blog-owner-copy.mjs'; "
+             "process.stdout.write(JSON.stringify({competition:h01CompetitionFormStyles,owner:nonBlogOwnerStyles}));"],
             cwd=ROOT,
-        ).decode('utf-8')
+        ).decode('utf-8'))
+        following = postludes['competition']
+        owner_layout = postludes['owner']
         expected_styles = {
             'ktk-homepage-assets/parity-runtime.css': source,
             'ktk-code-pages-assets/runtime.css': source + '\n' + guide,
@@ -32,16 +37,23 @@ class ContentAccessibilityTests(unittest.TestCase):
             block = css.split('/* BEGIN shared content accessibility */')[1]
             self.assertEqual(block.split('/* END shared content accessibility */')[0].strip(), expected, name)
             tail = block.split('/* END shared content accessibility */')[1]
-            expected_tail = '\n' + following if name == 'ktk-code-pages-assets/runtime.css' else '\n'
+            expected_tail = ('\n' + following + '\n' + owner_layout
+                             if name == 'ktk-code-pages-assets/runtime.css' else '\n')
             self.assertEqual(tail, expected_tail, name)
             if name == 'ktk-code-pages-assets/runtime.css':
-                # Only the reviewed competition postlude is allowed. Broader,
-                # duplicated, changed or additional trailing rules still fail.
+                # Only the exact reviewed competition and About Us postludes
+                # are allowed. Broader or changed trailing rules still fail.
+                self.assertEqual(tail.count('/* BEGIN Non-blog owner layout */'), 1)
                 for changed in (
                         tail + '\na {color:red}', tail + following,
+                        tail + owner_layout,
                         tail.replace('width: 100%', 'width: 120%'),
                         tail.replace('[data-ktk-page="post-welcome-to-alcohol"]', ''),
-                        tail.replace('/* END H01 competition field fit */', 'missing')):
+                        tail.replace('/* END H01 competition field fit */', 'missing'),
+                        tail.replace('[data-ktk-page="about-us"]', ''),
+                        tail.replace('padding-top: 48px', 'padding-top: 49px'),
+                        tail.replace('margin-bottom: 66px', 'margin-bottom: 67px'),
+                        tail.replace('/* END Non-blog owner layout */', 'missing')):
                     with self.subTest(tail=changed[-90:]):
                         with self.assertRaises(AssertionError):
                             self.assertEqual(changed, expected_tail)

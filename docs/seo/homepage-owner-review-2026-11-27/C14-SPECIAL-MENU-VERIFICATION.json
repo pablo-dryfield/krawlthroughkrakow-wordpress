@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T16:45:15.417385+00:00",
+  "scope": "LOCAL ONLY: ongoing branch and existing local-preview tunnel",
+  "comparisonReportItem": "C14 special menu sentence",
+  "before": "Check out the cocktail menu at the venue hosting our open bar and choose from the options available there.",
+  "after": "A special Pub Crawl cocktail menu will be provided at the open bar venue.",
+  "earlierPhraseOnlyInstructionSupersededBeforeImplementation": true,
+  "grammarAdjustments": [
+    "menu spelling",
+    "indefinite article A"
+  ],
+  "allOtherHTMLExactAfterKnownLocalRefreshFingerprintNormalisation": true,
+  "checks": 17,
+  "views": 4,
+  "viewportWidths": [
+    320,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "offerNodeContracts": 11,
+  "phpHomepageIntegration": "passed",
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "recipeVersion": "2026-11-28.homepage-owner-23",
+  "localPHP_SHA256": "c86d1c8b34046fb3d89a7f96320cb34aafd980fd1de9b74eb7b86ce62b9bb9e8",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "19176f1677585733ab0ba8278484194f1cecdf7c3337cfd330da9c6ecbb0ef6c",
+    "before-local-edit.zip": "df3f759be5fe3920375b1f1576788bc2de3876e7d257f5872ae36eafe5c7de78",
+    "EXPECTED.json": "5415b18117ad19fad3897117d9254c5fd6ba54cf231dcda15fc2a02b1166b307",
+    "FINAL-VERIFIED.json": "13afa7e7cd038f98a22333c7df2089e296a73dbef14432cd9ad675ebe5b08ce2",
+    "offer-contracts.log": "23a3eb90c648ffef4bb07160cf997c57e7b236393856dd183b0c2b54064d8f97"
+  }
+}

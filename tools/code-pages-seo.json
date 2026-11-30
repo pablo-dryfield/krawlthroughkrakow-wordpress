@@ -8,11 +8,11 @@
     },
     "/about-us/how-to-join/": {
       "role": "Practical joining and booking instructions",
-      "description": "Book the regular Krakow pub crawl, starting at {{regularTime}} by {{meetingShort}}. Find joining instructions, return-guest guidance and separate New Year's Eve details."
+      "description": "Book the Krakow pub crawl, starting at {{regularTime}} by {{meetingShort}}. Find joining instructions, return-guest guidance and separate New Year's Eve details."
     },
     "/meeting-point/": {
       "role": "Regular crawl meeting instructions, not NYE",
-      "description": "Find the regular Krakow pub crawl at {{meetingShort}} at {{regularTime}}. Look for the {{lookFor}}; New Year's Eve has separate times and meeting-point updates."
+      "description": "Find the Krakow pub crawl at {{meetingShort}} at {{regularTime}}. Look for the {{lookFor}}; New Year's Eve has separate times and meeting-point updates."
     },
     "/new-years-eve/": {
       "role": "Current NYE pub crawl sales page; product 32 handles booking",

@@ -212,8 +212,8 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				<div class="et_pb_blurb_content">
 					<div class="et_pb_main_blurb_image"><span class="et_pb_image_wrap"><span class="et_pb_animation_top et_pb_animation_top_tablet et_pb_animation_top_phone et-pb-icon">N</span></span></div>
 					<div class="et_pb_blurb_container">
-						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4">4-5 VENUES</h3>
-						<div class="et_pb_blurb_description"><p>Entry to 4-5 bars and clubs is included.</p></div>
+						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4">PRICELESS NIGHT OUT: 4-5 VENUES</h3>
+						<div class="et_pb_blurb_description"><p>Every night we go to different venues! Free VIP entrance included.</p></div>
 					</div>
 				</div>
 			</div><div class="et_pb_module et_pb_blurb et_pb_blurb_4 et_pb_text_align_left et_pb_blurb_position_left et_pb_bg_layout_light">
@@ -237,7 +237,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 					<div class="et_pb_main_blurb_image"><span class="et_pb_image_wrap"><span class="et_pb_animation_top et_pb_animation_top_tablet et_pb_animation_top_phone et-pb-icon">N</span></span></div>
 					<div class="et_pb_blurb_container">
 						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4"><span>contests &amp; games</span></h3>
-						<div class="et_pb_blurb_description"><p>Get to know fellow travellers through optional games.</p></div>
+						<div class="et_pb_blurb_description"><p>Get to know fellow travellers through optional drinking games and challenges.</p></div>
 					</div>
 				</div>
 			</div><div class="et_pb_module et_pb_cta_0 et_pb_promo et_pb_text_align_center et_pb_bg_layout_light">
@@ -307,7 +307,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				<div class="et_pb_blurb_content">
 					<div class="et_pb_main_blurb_image"><span class="et_pb_image_wrap"><span class="et_pb_animation_off et_pb_animation_off_tablet et_pb_animation_off_phone et-pb-icon"></span></span></div>
 					<div class="et_pb_blurb_container">
-						<h2 class="et_pb_module_header">REGULAR START: 9 PM</h2>
+						<h2 class="et_pb_module_header">WE RUN EVERY NIGHT!</h2>
 						
 					</div>
 				</div>
@@ -319,7 +319,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				<div class="et_pb_blurb_content">
 					<div class="et_pb_main_blurb_image"><span class="et_pb_image_wrap"><span class="et_pb_animation_off et_pb_animation_off_tablet et_pb_animation_off_phone et-pb-icon"></span></span></div>
 					<div class="et_pb_blurb_container">
-						<p class="et_pb_module_header" data-ktk-heading-origin="h2">TICKETS ONLINE</p>
+						<p class="et_pb_module_header" data-ktk-heading-origin="h2">120 zł</p>
 						
 					</div>
 				</div>
@@ -335,13 +335,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_sticky--has-transform et_pb_module et_pb_text et_pb_text_1 et_pb_sticky_module et_clickable et_pb_text_align_center et_pb_bg_layout_light" style="">
 				
-				
-				
-				
-				<div class="et_pb_text_inner"><p>RESERVE YOUR SPOT</p></div>
-			<a href="__KTK_HOME_URL__store2/pub-crawl-28/#book" target="_self" class="ktk-parity-module-link" aria-label="RESERVE YOUR SPOT" style="position: absolute; inset: 0px; z-index: 1;"></a></div>
 			</div>
 				
 				
@@ -365,23 +359,20 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>A night out is better with people to share it with. Join Krawl Through Krakow for a guided Krakow pub crawl, from the first bar to the city's nightlife.</p>
-  <p>The regular crawl includes a 1-hour open bar, entry to 4-5 bars and clubs, welcome shots, guides and a photographer. Explore the offer, pick a bookable date and meet your group.</p></div>
+				<div class="et_pb_text_inner"><p><strong>A night out is better with people to share it with.</strong> Imagine exploring Krakow's best bars and clubs, meeting awesome people from all over the world and having an amazing night out!</p>
+  <p>If that sounds fun to you, Krawl Through Krakow is simply unmissable. It's the ultimate tour of <a href="__KTK_HOME_URL__krakow-nightlife/">Krakow nightlife</a>, led by our friendly, professional pub crawl guides. From backpackers and travellers to local students, come ready to meet your crowd and make a night of it!</p></div>
 			</div><div class="et_pb_module et_pb_text et_pb_text_4 et_pb_text_align_center et_pb_bg_layout_light">
 				
 				
 				
 				
-				<div class="et_pb_text_inner"><p>We've been bringing people together since 2008. The regular crawl starts at <strong>9 PM</strong> at Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Read <a href="__KTK_HOME_URL__about-us/how-to-join/">how to join</a> before heading out.</p></div>
+				<div class="et_pb_text_inner"><p><strong>We've been bringing people together since 2008.</strong> With years of crazy nights behind us, we know how to throw a party in Krakow! Our pub crawl kicks off at <strong>9 PM</strong> by the Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Want in? <a href="__KTK_HOME_URL__about-us/how-to-join/">Here's how to join the fun</a>.</p></div>
 			</div><div class="et_pb_module et_pb_text et_pb_text_5 et_pb_text_align_center et_pb_bg_layout_light">
 				
 				
 				
 				
-				<div class="et_pb_text_inner"><p><strong><a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">Check dates, availability and current prices</a></strong> on the booking page. Special events can have different start times and meeting arrangements.</p>
-  <p>The regular pub crawl is for guests aged <strong>18 and over</strong>. Bringing a valid ID is recommended.</p>
-  <p>Coming back for another night? For a cash return booking, speak with the pub crawl leader to confirm you joined a previous crawl.</p>
-  <p>For online return bookings, show your previous booking confirmation to the leader to receive a discount code, or use the code shared in the previous day's WhatsApp group.</p></div>
+				<div class="et_pb_text_inner"><p>The pub crawl price is only <strong>120 zł</strong> and there are discounts for guests crazy enough to make it out a second night. Ready for round two? Ask your pub crawl leader about coming back for more!</p></div>
 			</div>
 			</div>
 				
@@ -446,8 +437,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>Whether you're travelling solo, with a friend or as a group, a Krakow pub crawl brings you together for a shared night out. Our guides organise the route, and the opening bar gives you time to meet other travellers before moving on.</p>
-  <p>Curious about the wider city? Explore our <a href="__KTK_HOME_URL__krakow-nightlife/">Krakow nightlife guide</a>, or go straight to <a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">regular pub-crawl dates and tickets</a>.</p></div>
+				<div class="et_pb_text_inner"><p>We, the Krawl Through Krakow have run for well over a decade. In that time we have concocted a recipe for the most outrageous night out you will ever live through. Scenes from the Hangover set in the backdrop of Medieval Europe are what you should picture. <a href="__KTK_HOME_URL__krakow-nightclubs/">Best underground bars and clubs</a>, toasting with local nutters and punishing your friends in drinking games. It’s any fun person’s wet dream of a night out! What are you waiting for? <a href="__KTK_HOME_URL__about-us/how-to-join/">Join us tonight</a> for the best Pub Crawl experience you’ll probably forget.</p></div>
 			</div>
 			</div>
 				
@@ -471,8 +461,8 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>The regular crawl begins with a 1-hour open bar, with spirits, beer and soft drinks. Settle in, meet your fellow krawlers and enjoy the first stop at your own pace.</p>
-  <p>Optional upgrades, where available, are shown separately on the booking page so you can choose the night that's right for you.</p></div>
+				<div class="et_pb_text_inner"><p>It all begins with a seemingly innocent brightly coloured wristband. We kickstart our night with a truly unbeatable drinks deal: ‘<strong>THE KRAWL THROUGH KRAKOW’S POWER HOUR</strong>’. It’s <strong>an hour of Unlimited Drinks</strong> in one of the best bars in town. Meet your fellow krawlers and form an international party committee with absolutely no useful qualifications. <strong>Yes, unlimited drinks for the whole hour.</strong> Finally, a meeting worth attending!</p>
+  <p>Give your Power Hour a little extra flair with the <strong>Cocktails upgrade</strong>. That means <strong>unlimited cocktails during your included hour</strong>. A special Pub Crawl cocktail menu will be provided at the open bar venue. <a href="__KTK_HOME_URL__store2/pub-crawl-28/#book"><strong>Look for the upgrade when you book.</strong></a></p></div>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_10 et_pb_css_mix_blend_mode_passthrough et-last-child">
 				
@@ -514,19 +504,13 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><h3 style="text-align: center;">Games, new people and a shared night out</h3></div>
+				<div class="et_pb_text_inner"><h3 style="text-align: center;">Krakow Pub Crawl drinking games, prizes and contests:</h3></div>
 			</div><div class="et_pb_module et_pb_text et_pb_text_12 et_pb_text_align_justified et_pb_bg_layout_light">
 				
 				
 				
 				
-				<div class="et_pb_text_inner"><p>Games can help break the ice, but you don't have to join every round. Take part in what you enjoy, chat with the group or choose a soft drink.</p></div>
-			</div><div class="et_pb_module et_pb_text et_pb_text_13 et_pb_text_align_justified et_pb_bg_layout_light">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><p>Entry to 4-5 bars and clubs is included in the regular crawl. The route can vary, so it isn't a guaranteed list of particular venues. Follow the guides between stops and check with the team if you need help finding the group.</p></div>
+				<div class="et_pb_text_inner"><p>Also featured during the Power Hour: drinking games (too many to list but some of our favourites are <strong>horse race</strong>, <strong>King's Cup (Ring of Fire)</strong>, <strong>Ride the Bus</strong> and <strong>drinking Jenga</strong>). Our prize giveaways include our special Krawl Through Krakow pub crawl t-shirts for people who successfully pass challenges set by our Pub Crawl Guides. It’s the perfect way to break the ice at the start of the night and get the party going in Krakow! After all of this (and I know it sounds like a lot for the first hour), we hit up <strong>4‑5 more</strong> of Krakow’s top bars and clubs. The selection of bars and clubs varies from night to night. It is totally up to our skilled guides to sniff out where the best party will be. They can smell a good time like a hammerhead shark can find a bleeding diver. You will be treated to welcome shots upon entry to each bar and club and there’s no waiting in line as we skip the queue at each venue. We do NOT believe in pause buttons. We are the original and the best Pub Crawl in Krakow.<a href="__KTK_HOME_URL__about-us/how-to-join/"> Join us</a> tonight!</p></div>
 			</div>
 			</div>
 				
@@ -550,15 +534,14 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<div class="et_pb_text_inner"><p>Want a night out without choosing each stop yourself? Our guides bring the group between venues, with welcome shots included on arrival. A photographer is part of the regular offer; ask the team about photos from your night.</p>
-  <p>For a particular music style or an independent night out, use the <a href="__KTK_HOME_URL__krakow-nightlife/">nightlife guide</a> to explore your options. Recommended venues in our guides aren't a fixed pub-crawl itinerary.</p></div>
+				<div class="et_pb_text_inner"><p>The types of venues we tend to find ourselves in vary. They range from cool Polish shot bars and clubs, to funky Disco era underground pubs with a stripper pole on the dance floor to grind away on, or kicking karaoke clubs. We end each night in a pumping club where you can party the night away till the early hours. And all the while our professional photographer will record your night with the kind of clarity your pickled hippocampus won’t allow you to. From start to finish the adventures will be set into digital history, and uploaded to our Facebook profile. Freeze frames to testify to a well night well partied in one of the most beautiful european cities.</p></div>
 			</div><div class="et_pb_module et_pb_text et_pb_text_16 et_pb_text_align_justified et_pb_bg_layout_light">
 				
 				
 				
 				
-				<div class="et_pb_text_inner"><p>Keep your belongings with you, stay aware of the group and ask your guides if you need assistance. Join the games if you feel like it, and take the night at your own pace.</p>
-  <p><strong>Local guides. New people. A night in Krakow.</strong></p></div>
+				<div class="et_pb_text_inner"><p>Our main tenets are thus: – To make sure that EVERY one of our pubcrawlers is kept safe as they explode into the nightlife culture of Poland and Krakow and all it’s awesome little nooks and crannies. – To make sure that Every one of our pubcrawlers has an amazing time and looks back on their night out as the best part of their days spent in the city.</p>
+<p>We take Partying Seriously.<br>We are Krawl Through Krakow Pub Crawl.</p></div>
 			</div><div class="et_pb_module et_pb_cta_1 et_hover_enabled et_pb_promo et_pb_text_align_center et_pb_bg_layout_light et_pb_no_bg">
 				
 				
@@ -690,8 +673,8 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				<div class="et_pb_blurb_content">
 					
 					<div class="et_pb_blurb_container">
-						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4">4-5 DIFFERENT VENUES</h3>
-						<div class="et_pb_blurb_description"><p>We will visit 4 to 5 different bars/clubs</p></div>
+						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4">5+ DIFFERENT VENUES</h3>
+						<div class="et_pb_blurb_description"><p>We will visit 5+ different bars/clubs</p></div>
 					</div>
 				</div>
 			</div>
@@ -705,7 +688,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<span class="et_pb_image_wrap"><img decoding="async" width="2000" height="2000" src="__KTK_PARITY_ASSETS__parity/72c3f1b41f53-jgqte2id3waqv2vs8edd_compressed_compressed.webp" alt="White line drawing of a frothy beer mug on a solid pink circular background." title="jgqte2id3waqv2vs8edd_compressed_compressed" class="wp-image-8706 entered lazyloaded" sizes="(max-width: 980px) 40vw, 12vw" srcset="__KTK_PARITY_ASSETS__parity/72c3f1b41f53-jgqte2id3waqv2vs8edd_compressed_compressed.webp 2000w, __KTK_PARITY_ASSETS__parity/ca0c2ddf80e8-jgqte2id3waqv2vs8edd_compressed_compressed-1280x1280.webp 1280w, __KTK_PARITY_ASSETS__parity/d48bd5111bdc-jgqte2id3waqv2vs8edd_compressed_compressed-980x980.webp 980w, __KTK_PARITY_ASSETS__parity/cf508a974f4e-jgqte2id3waqv2vs8edd_compressed_compressed-480x480.webp 480w" loading="lazy"></span>
+				<span class="et_pb_image_wrap"><img decoding="async" width="2000" height="2000" src="__KTK_PARITY_ASSETS__parity/72c3f1b41f53-jgqte2id3waqv2vs8edd_compressed_compressed.webp" alt="White line drawing of a frothy drink in a mug on a solid pink circular background." title="jgqte2id3waqv2vs8edd_compressed_compressed" class="wp-image-8706 entered lazyloaded" sizes="(max-width: 980px) 40vw, 12vw" srcset="__KTK_PARITY_ASSETS__parity/72c3f1b41f53-jgqte2id3waqv2vs8edd_compressed_compressed.webp 2000w, __KTK_PARITY_ASSETS__parity/ca0c2ddf80e8-jgqte2id3waqv2vs8edd_compressed_compressed-1280x1280.webp 1280w, __KTK_PARITY_ASSETS__parity/d48bd5111bdc-jgqte2id3waqv2vs8edd_compressed_compressed-980x980.webp 980w, __KTK_PARITY_ASSETS__parity/cf508a974f4e-jgqte2id3waqv2vs8edd_compressed_compressed-480x480.webp 480w" loading="lazy"></span>
 			</div><div class="et_pb_module et_pb_blurb et_pb_blurb_9 et_pb_text_align_center et_pb_blurb_position_top et_pb_bg_layout_light">
 				
 				
@@ -769,7 +752,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 					
 					<div class="et_pb_blurb_container">
 						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4"><span>PRICELESS NIGHT OUT</span></h3>
-						<div class="et_pb_blurb_description"><p>Entry is included; the route can vary by night.</p></div>
+						<div class="et_pb_blurb_description"><p><span>Every night we go to different venues! Entrance fees included!</span></p></div>
 					</div>
 				</div>
 			</div>
@@ -783,7 +766,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<span class="et_pb_image_wrap"><img decoding="async" width="2000" height="2000" src="__KTK_PARITY_ASSETS__parity/e9142a191f69-ccz58hmwdrzaaktxvokp_compressed_compressed.webp" alt="A ping pong ball is shown in mid-air above six arranged cups, representing the game of beer pong, on a solid pink background." title="ccz58hmwdrzaaktxvokp_compressed_compressed" class="wp-image-8710 entered lazyloaded" sizes="(max-width: 980px) 40vw, 12vw" srcset="__KTK_PARITY_ASSETS__parity/e9142a191f69-ccz58hmwdrzaaktxvokp_compressed_compressed.webp 2000w, __KTK_PARITY_ASSETS__parity/019c1116f563-ccz58hmwdrzaaktxvokp_compressed_compressed-1280x1280.webp 1280w, __KTK_PARITY_ASSETS__parity/1e2b778a6bc6-ccz58hmwdrzaaktxvokp_compressed_compressed-980x980.webp 980w, __KTK_PARITY_ASSETS__parity/63c3b5125f7b-ccz58hmwdrzaaktxvokp_compressed_compressed-480x480.webp 480w" loading="lazy"></span>
+				<span class="et_pb_image_wrap"><img decoding="async" width="2000" height="2000" src="__KTK_PARITY_ASSETS__parity/e9142a191f69-ccz58hmwdrzaaktxvokp_compressed_compressed.webp" alt="A ping pong ball is shown in mid-air above six arranged cups for a party game on a solid pink background." title="ccz58hmwdrzaaktxvokp_compressed_compressed" class="wp-image-8710 entered lazyloaded" sizes="(max-width: 980px) 40vw, 12vw" srcset="__KTK_PARITY_ASSETS__parity/e9142a191f69-ccz58hmwdrzaaktxvokp_compressed_compressed.webp 2000w, __KTK_PARITY_ASSETS__parity/019c1116f563-ccz58hmwdrzaaktxvokp_compressed_compressed-1280x1280.webp 1280w, __KTK_PARITY_ASSETS__parity/1e2b778a6bc6-ccz58hmwdrzaaktxvokp_compressed_compressed-980x980.webp 980w, __KTK_PARITY_ASSETS__parity/63c3b5125f7b-ccz58hmwdrzaaktxvokp_compressed_compressed-480x480.webp 480w" loading="lazy"></span>
 			</div><div class="et_pb_module et_pb_blurb et_pb_blurb_12 et_pb_text_align_center et_pb_blurb_position_top et_pb_bg_layout_light">
 				
 				
@@ -793,7 +776,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 					
 					<div class="et_pb_blurb_container">
 						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4"><span>CONTESTS &amp; GAMES</span></h3>
-						<div class="et_pb_blurb_description"><p>Meet fellow travellers through optional games.</p></div>
+						<div class="et_pb_blurb_description"><p>Win our pub krawl t-shirts and much more!</p></div>
 					</div>
 				</div>
 			</div>
@@ -816,8 +799,8 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				<div class="et_pb_blurb_content">
 					
 					<div class="et_pb_blurb_container">
-						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4">PROFESSIONAL GUIDES</h3>
-						<div class="et_pb_blurb_description"><p>Follow the guides between bars and clubs.</p></div>
+						<h3 class="et_pb_module_header" data-ktk-heading-origin="h4">PROFESSIONAL FUN GUIDES</h3>
+						<div class="et_pb_blurb_description"><p>We will bring you to the best&nbsp; parties in town!</p></div>
 					</div>
 				</div>
 			</div>
@@ -828,144 +811,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 			</div>
 				
-				<div class="et_pb_bottom_inside_divider" style=""></div>
-			</div><div class="et_pb_section et_pb_section_6 et_section_regular section_has_divider et_pb_bottom_divider et_pb_top_divider">
-				
-				
-				
-				
-				
-				
-				<div class="et_pb_row et_pb_row_16">
-				<div class="et_pb_column et_pb_column_4_4 et_pb_column_25 et_pb_css_mix_blend_mode_passthrough et-last-child">
-				
-				
-				
-				
-				<div class="et_pb_module et_pb_text et_pb_text_22 et_pb_text_align_center et_pb_bg_layout_light">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><h2 style="text-align: center;">KRAKOW PUB CRAWL SINCE 2008</h2></div>
-			</div>
-			</div>
-				
-				
-				
-				
-			</div><div class="et_pb_row et_pb_row_17">
-				<div class="et_pb_column et_pb_column_3_5 et_pb_column_26 et_pb_css_mix_blend_mode_passthrough">
-				
-				
-				
-				
-				<div class="et_pb_module et_pb_text et_pb_text_23 et_pb_text_align_center et_pb_bg_layout_light">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><h2 style="text-align: left;">The Original &amp; the best Pub Crawl in Krakow since 2008</h2></div>
-			</div><div class="et_pb_module et_pb_text et_pb_text_24 et_pb_text_align_left et_pb_bg_layout_light">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><p>Krawl Through Krakow has organised nights out since 2008. Meet new people, explore Krakow nightlife and let the guides lead the way between venues.</p>
-  <p>Find out <a href="__KTK_HOME_URL__about-us/how-to-join/">how to join the regular crawl</a> and what to expect at the meeting point. For New Year's Eve, use the <a href="__KTK_HOME_URL__new-years-eve/">separate NYE offer and confirmed start times</a>.</p></div>
-			</div><div class="et_pb_module et_pb_text et_pb_text_25 et_pb_text_align_left et_pb_bg_layout_light">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><p>Not convinced yet? Take a look at __KTK_REVIEW_COUNT_TRIPADVISOR__ reviews from our krawlers on TripAdvisor.</p></div>
-			</div>
-			</div><div class="et_pb_column et_pb_column_2_5 et_pb_column_27 et_pb_css_mix_blend_mode_passthrough et-last-child et_had_animation">
-				
-				
-				
-				
-				<div class="et_pb_module et_pb_code et_pb_code_0 et_clickable et_pb_text_align_left et_pb_text_align_center-phone">
-				
-				
-				
-				
-				<div class="et_pb_code_inner"><div class="cont_TA"><div class="TA_image"> <img decoding="async" width="150px" height="100px" src="__KTK_PARITY_ASSETS__parity/9ed41528feac-instagram4.jpg" class="TA_image entered lazyloaded" loading="lazy" alt=""> </div><div class="TA_text"> <p class="TA_H">Check us out on Tripadvisor</p> <div class="div_dot"> <span class="dot"></span> <span class="dot"></span> <span class="dot"></span> <span class="dot"></span> <span class="dot"></span> <p class="rev">__KTK_REVIEW_COUNT_TRIPADVISOR__ reviews</p>  </div></div></div></div>
-			<a href="https://www.tripadvisor.com/Attraction_Review-g274772-d2725527-Reviews-Krawl_Through_Krakow_Pub_Crawl-Krakow_Lesser_Poland_Province_Southern_Poland.html" target="_blank" class="ktk-parity-module-link" aria-label="Check us out on Tripadvisor __KTK_REVIEW_COUNT_TRIPADVISOR__ reviews" style="position: absolute; inset: 0px; z-index: 1;" rel="noopener noreferrer"></a></div><div class="et_pb_module et_pb_code et_pb_code_1 et_clickable et_pb_text_align_left et_pb_text_align_center-phone">
-				
-				
-				
-				
-				<div class="et_pb_code_inner"><div class="cont_TA"><div class="TA_image"> <img decoding="async" width="150px" height="100px" src="__KTK_PARITY_ASSETS__parity/34c4a15dc6e9-rev_google.jpg" class="TA_image entered lazyloaded" loading="lazy" alt=""> </div><div class="TA_text"> <p class="TA_H">Check us out on Google</p><div class="div_dot"> <span class="dot2">⭐</span> <span class="dot2">⭐</span> <span class="dot2">⭐</span> <span class="dot2">⭐</span> <span class="dot2">⭐</span> <p class="rev">__KTK_REVIEW_COUNT_GOOGLE__ reviews</p>  </div></div></div></div>
-			<a href="https://www.google.com/search?sca_esv=b5608bee10f15177&amp;sxsrf=AHTn8zrXe7mS4xuL9QH7FkZ6xZet3u2HXA:1745670227187&amp;q=krawl+through+krakow&amp;si=APYL9bs7Hg2KMLB-4tSoTdxuOx8BdRvHbByC_AuVpNyh0x2KzXQmvRlWLkxwGZiAdPkzPfSgl_NMTNnJG5adiy7TIOJjpMUeBZ_0k5pxYh4YCswWXdoL0zE%3D&amp;uds=ABqPDvw-jKaQoDjbMXKjrQ0xZpdqi4pcSjnDQmczq2nOTZzMRqpWNInL1ZJIDCqHhNuurzfndcCXcyXyM5hGdZ6NMOJcCaSsatI-G-QY7nAJ82Wypip9lcY&amp;sa=X&amp;ved=2ahUKEwi-gKWu2PWMAxUtcvEDHf3qFWMQ3PALegQIGhAE&amp;biw=1536&amp;bih=695&amp;dpr=1.25" target="_blank" class="ktk-parity-module-link" aria-label="Check us out on Google ⭐ ⭐ ⭐ ⭐ ⭐ __KTK_REVIEW_COUNT_GOOGLE__ reviews" style="position: absolute; inset: 0px; z-index: 1;" rel="noopener noreferrer"></a></div>
-			</div>
-				
-				
-				
-				
-			</div>
-				
-				<div class="et_pb_bottom_inside_divider" style=""></div>
-			</div><div class="et_pb_section et_pb_section_7 et_pb_with_background et_section_regular">
-				
-				
-				
-				
-				
-				
-				<div class="et_pb_row et_pb_row_18">
-				<div class="et_pb_column et_pb_column_4_4 et_pb_column_28 et_pb_css_mix_blend_mode_passthrough et-last-child">
-				
-				
-				
-				
-				<div class="et_pb_module et_pb_text et_pb_text_26 et_pb_text_align_left et_pb_bg_layout_light">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><h2 data-ktk-heading-origin="h1">EXPERIENCE</h2></div>
-			</div><div class="et_pb_module et_pb_text et_pb_text_27 et_clickable et_pb_text_align_left et_pb_bg_layout_light">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><p>@krawlthroughkrakow</p></div>
-			<a href="https://www.instagram.com/krawlthroughkrakow/" target="_blank" class="ktk-parity-module-link" aria-label="@krawlthroughkrakow" style="position: absolute; inset: 0px; z-index: 1;" rel="noopener noreferrer"></a></div>
-			</div>
-				
-				
-				
-				
-			</div>
-				
-				
-			</div><div class="et_pb_section et_pb_section_8 et_section_regular">
-				
-				
-				
-				
-				
-				
-				<div class="et_pb_row et_pb_row_19">
-				<div class="et_pb_column et_pb_column_4_4 et_pb_column_29 et_pb_css_mix_blend_mode_passthrough et-last-child">
-				
-				
-				
-				
-				<div class="et_pb_module et_pb_text et_pb_text_28 et_pb_text_align_left et_pb_bg_layout_light">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><h2 data-ktk-heading-origin="h1">Krawl with us!</h2></div>
-			</div>
-			</div>
-				
-				
-				
-				
-			</div><div class="et_pb_row et_pb_row_20 et_pb_equal_columns et_pb_gutters2 et_pb_row_4col">
+				<div class="et_pb_row et_pb_row_20 et_pb_equal_columns et_pb_gutters2 et_pb_row_4col">
 				<div class="et_pb_column et_pb_column_1_4 et_pb_column_30 et_pb_css_mix_blend_mode_passthrough">
 				
 				
@@ -976,7 +822,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<span class="et_pb_image_wrap"><img decoding="async" width="1600" height="1066" src="__KTK_PARITY_ASSETS__parity/fd24d5bd49fb-qjfkytgsbnnjmkmkcfrc_compressed_compressed.webp" alt="A large group of people pose together at night in a city square with historic buildings and lights in the background." title="qjfkytgsbnnjmkmkcfrc_compressed_compressed" class="wp-image-8699 entered lazyloaded" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) and (max-width: 980px) 980px, (min-width: 981px) and (max-width: 1280px) 1280px, (min-width: 1281px) 1600px, 100vw" srcset="__KTK_PARITY_ASSETS__parity/fd24d5bd49fb-qjfkytgsbnnjmkmkcfrc_compressed_compressed.webp 1600w, __KTK_PARITY_ASSETS__parity/f779559175aa-qjfkytgsbnnjmkmkcfrc_compressed_compressed-1280x853.webp 1280w, __KTK_PARITY_ASSETS__parity/a57c7e404afd-qjfkytgsbnnjmkmkcfrc_compressed_compressed-980x653.webp 980w, __KTK_PARITY_ASSETS__parity/40385998b7e6-qjfkytgsbnnjmkmkcfrc_compressed_compressed-480x320.webp 480w" loading="lazy"></span>
+				<span class="et_pb_image_wrap"><img decoding="async" width="1600" height="1066" src="__KTK_PARITY_ASSETS__parity/fd24d5bd49fb-qjfkytgsbnnjmkmkcfrc_compressed_compressed.webp" alt="A large group of people pose together at night in a city square with historic buildings and lights in the background." title="qjfkytgsbnnjmkmkcfrc_compressed_compressed" class="wp-image-8699 entered lazyloaded" sizes="(max-width: 767px) 40vw, 20vw" srcset="__KTK_PARITY_ASSETS__parity/fd24d5bd49fb-qjfkytgsbnnjmkmkcfrc_compressed_compressed.webp 1600w, __KTK_PARITY_ASSETS__parity/f779559175aa-qjfkytgsbnnjmkmkcfrc_compressed_compressed-1280x853.webp 1280w, __KTK_PARITY_ASSETS__parity/a57c7e404afd-qjfkytgsbnnjmkmkcfrc_compressed_compressed-980x653.webp 980w, __KTK_PARITY_ASSETS__parity/40385998b7e6-qjfkytgsbnnjmkmkcfrc_compressed_compressed-480x320.webp 480w" loading="lazy"></span>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_4 et_pb_column_31 et_pb_css_mix_blend_mode_passthrough">
 				
@@ -988,7 +834,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<a href="https://www.instagram.com/p/CvZ5ysIomNc/?img_index=1" target="_blank" rel="noopener noreferrer"><span class="et_pb_image_wrap"><img decoding="async" width="1600" height="1066" src="__KTK_PARITY_ASSETS__parity/8729ac67e483-zpw5fk7iqtdgmiaw7dgz_compressed_compressed.webp" alt="A woman with red hair is singing into a microphone at a lively indoor event, with a crowd of people in the background enjoying the performance." title="zpw5fk7iqtdgmiaw7dgz_compressed_compressed" class="wp-image-8700 entered lazyloaded" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) and (max-width: 980px) 980px, (min-width: 981px) and (max-width: 1280px) 1280px, (min-width: 1281px) 1600px, 100vw" srcset="__KTK_PARITY_ASSETS__parity/8729ac67e483-zpw5fk7iqtdgmiaw7dgz_compressed_compressed.webp 1600w, __KTK_PARITY_ASSETS__parity/24f425d21bda-zpw5fk7iqtdgmiaw7dgz_compressed_compressed-1280x853.webp 1280w, __KTK_PARITY_ASSETS__parity/d7b8d4729eb7-zpw5fk7iqtdgmiaw7dgz_compressed_compressed-980x653.webp 980w, __KTK_PARITY_ASSETS__parity/a28902579e99-zpw5fk7iqtdgmiaw7dgz_compressed_compressed-480x320.webp 480w" loading="lazy"></span></a>
+				<a href="https://www.instagram.com/p/CvZ5ysIomNc/?img_index=1" target="_blank" rel="noopener noreferrer"><span class="et_pb_image_wrap"><img decoding="async" width="1600" height="1066" src="__KTK_PARITY_ASSETS__parity/8729ac67e483-zpw5fk7iqtdgmiaw7dgz_compressed_compressed.webp" alt="A woman with red hair is singing into a microphone at a lively indoor event, with a crowd of people in the background enjoying the performance." title="zpw5fk7iqtdgmiaw7dgz_compressed_compressed" class="wp-image-8700 entered lazyloaded" sizes="(max-width: 767px) 40vw, 20vw" srcset="__KTK_PARITY_ASSETS__parity/8729ac67e483-zpw5fk7iqtdgmiaw7dgz_compressed_compressed.webp 1600w, __KTK_PARITY_ASSETS__parity/24f425d21bda-zpw5fk7iqtdgmiaw7dgz_compressed_compressed-1280x853.webp 1280w, __KTK_PARITY_ASSETS__parity/d7b8d4729eb7-zpw5fk7iqtdgmiaw7dgz_compressed_compressed-980x653.webp 980w, __KTK_PARITY_ASSETS__parity/a28902579e99-zpw5fk7iqtdgmiaw7dgz_compressed_compressed-480x320.webp 480w" loading="lazy"></span></a>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_4 et_pb_column_32 et_pb_css_mix_blend_mode_passthrough">
 				
@@ -1000,7 +846,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<a href="https://www.instagram.com/p/CvAGC0yo8ne/" target="_blank" rel="noopener noreferrer"><span class="et_pb_image_wrap"><img decoding="async" width="1600" height="1066" src="__KTK_PARITY_ASSETS__parity/497076d54b5c-yc8ustcnde5yv2eusy3f_compressed_compressed.webp" alt="A woman tilts her head back as another person pours a blue liquid into her mouth at what appears to be a social gathering." title="yc8ustcnde5yv2eusy3f_compressed_compressed" class="wp-image-8701 entered lazyloaded" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) and (max-width: 980px) 980px, (min-width: 981px) and (max-width: 1280px) 1280px, (min-width: 1281px) 1600px, 100vw" srcset="__KTK_PARITY_ASSETS__parity/497076d54b5c-yc8ustcnde5yv2eusy3f_compressed_compressed.webp 1600w, __KTK_PARITY_ASSETS__parity/2c998d89553d-yc8ustcnde5yv2eusy3f_compressed_compressed-1280x853.webp 1280w, __KTK_PARITY_ASSETS__parity/6c0d18373196-yc8ustcnde5yv2eusy3f_compressed_compressed-980x653.webp 980w, __KTK_PARITY_ASSETS__parity/242de66a14c9-yc8ustcnde5yv2eusy3f_compressed_compressed-480x320.webp 480w" loading="lazy"></span></a>
+				<a href="https://www.instagram.com/p/CvAGC0yo8ne/" target="_blank" rel="noopener noreferrer"><span class="et_pb_image_wrap"><img decoding="async" width="1600" height="1066" src="__KTK_PARITY_ASSETS__parity/497076d54b5c-yc8ustcnde5yv2eusy3f_compressed_compressed.webp" alt="A woman tilts her head back as another person pours a blue liquid into her mouth at what appears to be a social gathering." title="yc8ustcnde5yv2eusy3f_compressed_compressed" class="wp-image-8701 entered lazyloaded" sizes="(max-width: 767px) 40vw, 20vw" srcset="__KTK_PARITY_ASSETS__parity/497076d54b5c-yc8ustcnde5yv2eusy3f_compressed_compressed.webp 1600w, __KTK_PARITY_ASSETS__parity/2c998d89553d-yc8ustcnde5yv2eusy3f_compressed_compressed-1280x853.webp 1280w, __KTK_PARITY_ASSETS__parity/6c0d18373196-yc8ustcnde5yv2eusy3f_compressed_compressed-980x653.webp 980w, __KTK_PARITY_ASSETS__parity/242de66a14c9-yc8ustcnde5yv2eusy3f_compressed_compressed-480x320.webp 480w" loading="lazy"></span></a>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_4 et_pb_column_33 et_pb_css_mix_blend_mode_passthrough et-last-child">
 				
@@ -1012,151 +858,14 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<a href="https://www.instagram.com/p/Cr6N394MjfW/" target="_blank" rel="noopener noreferrer"><span class="et_pb_image_wrap"><img decoding="async" width="1600" height="1066" src="__KTK_PARITY_ASSETS__parity/9be25dad3b69-xzchknqpkekxh5rbedmd_compressed_compressed.webp" alt="A group of people sitting around a table react excitedly as a man performs a card trick in a cozy, stone-walled room." title="xzchknqpkekxh5rbedmd_compressed_compressed" class="wp-image-8702 entered lazyloaded" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) and (max-width: 980px) 980px, (min-width: 981px) and (max-width: 1280px) 1280px, (min-width: 1281px) 1600px, 100vw" srcset="__KTK_PARITY_ASSETS__parity/9be25dad3b69-xzchknqpkekxh5rbedmd_compressed_compressed.webp 1600w, __KTK_PARITY_ASSETS__parity/f7e095a2e534-xzchknqpkekxh5rbedmd_compressed_compressed-1280x853.webp 1280w, __KTK_PARITY_ASSETS__parity/71352efc945c-xzchknqpkekxh5rbedmd_compressed_compressed-980x653.webp 980w, __KTK_PARITY_ASSETS__parity/33242f47466c-xzchknqpkekxh5rbedmd_compressed_compressed-480x320.webp 480w" loading="lazy"></span></a>
+				<a href="https://www.instagram.com/p/Cr6N394MjfW/" target="_blank" rel="noopener noreferrer"><span class="et_pb_image_wrap"><img decoding="async" width="1600" height="1066" src="__KTK_PARITY_ASSETS__parity/9be25dad3b69-xzchknqpkekxh5rbedmd_compressed_compressed.webp" alt="A group of people sitting around a table react excitedly as a man performs a card trick in a cozy, stone-walled room." title="xzchknqpkekxh5rbedmd_compressed_compressed" class="wp-image-8702 entered lazyloaded" sizes="(max-width: 767px) 40vw, 20vw" srcset="__KTK_PARITY_ASSETS__parity/9be25dad3b69-xzchknqpkekxh5rbedmd_compressed_compressed.webp 1600w, __KTK_PARITY_ASSETS__parity/f7e095a2e534-xzchknqpkekxh5rbedmd_compressed_compressed-1280x853.webp 1280w, __KTK_PARITY_ASSETS__parity/71352efc945c-xzchknqpkekxh5rbedmd_compressed_compressed-980x653.webp 980w, __KTK_PARITY_ASSETS__parity/33242f47466c-xzchknqpkekxh5rbedmd_compressed_compressed-480x320.webp 480w" loading="lazy"></span></a>
 			</div>
 			</div>
 				
 				
 				
 				
-			</div><div class="et_pb_row et_pb_row_21">
-				<div class="et_pb_column et_pb_column_4_4 et_pb_column_34 et_pb_css_mix_blend_mode_passthrough et-last-child">
-				
-				
-				
-				
-				<div class="et_pb_module et_pb_text et_pb_text_29 et_clickable et_pb_text_align_left et_pb_bg_layout_dark">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><h2 data-ktk-heading-origin="h1">CHECK OUT MORE:</h2></div>
-			<a href="https://www.instagram.com/krawlthroughkrakow/" target="_self" class="ktk-parity-module-link" aria-label="CHECK OUT MORE:" style="position: absolute; inset: 0px; z-index: 1;"></a></div><ul class="et_pb_module et_pb_social_media_follow et_pb_social_media_follow_0 clearfix et_pb_text_align_left et_pb_bg_layout_dark">
-				
-				
-				
-				
-				<li class="et_pb_social_media_follow_network_0 et_pb_social_icon et_pb_social_network_link et-social-instagram"><a href="https://www.instagram.com/krawlthroughkrakow/" class="icon et_pb_with_border" title="Follow on Instagram" target="_blank" rel="noopener noreferrer"><span class="et_pb_social_media_follow_network_name" aria-hidden="true">Follow</span></a></li><li class="et_pb_social_media_follow_network_1 et_pb_social_icon et_pb_social_network_link et-social-facebook"><a href="https://www.facebook.com/krawlthroughkrakow" class="icon et_pb_with_border" title="Follow on Facebook" target="_blank" rel="noopener noreferrer"><span class="et_pb_social_media_follow_network_name" aria-hidden="true">Follow</span></a></li><li class="et_pb_social_media_follow_network_2 et_pb_social_icon et_pb_social_network_link et-social-tripadvisor et-pb-social-fa-icon"><a href="https://www.tripadvisor.com/Attraction_Review-g274772-d2725527-Reviews-Krawl_Through_Krakow_Pub_Crawl-Krakow_Lesser_Poland_Province_Southern_Poland.html" class="icon et_pb_with_border" title="Follow on TripAdvisor" target="_blank" rel="noopener noreferrer"><span class="et_pb_social_media_follow_network_name" aria-hidden="true">Follow</span></a></li><li class="et_pb_social_media_follow_network_3 et_pb_social_icon et_pb_social_network_link et-social-tiktok et-pb-social-fa-icon"><a href="https://www.tiktok.com/@krawlthroughkrakow" class="icon et_pb_with_border" title="Follow on TikTok" target="_blank" rel="noopener noreferrer"><span class="et_pb_social_media_follow_network_name" aria-hidden="true">Follow</span></a></li><li class="et_pb_social_media_follow_network_4 et_pb_social_icon et_pb_social_network_link et-social-youtube"><a href="https://www.youtube.com/@krawlthroughkrakow" class="icon et_pb_with_border" title="Follow on Youtube" target="_blank" rel="noopener noreferrer"><span class="et_pb_social_media_follow_network_name" aria-hidden="true">Follow</span></a></li>
-			</ul>
-			</div>
-				
-				
-				
-				
-			</div><div class="et_pb_row et_pb_row_22">
-				<div class="et_pb_column et_pb_column_1_2 et_pb_column_35 et_pb_css_mix_blend_mode_passthrough">
-				
-				
-				
-				
-				<div class="et_pb_module et_pb_text et_pb_text_30 et_pb_text_align_left et_pb_bg_layout_light">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><p>Come for the bars and clubs, stay for the people you meet. Our guides bring the group together for a shared Krakow night out.</p>
-  <p>The regular meeting is at 9 PM by Adam Statue. Check the <a href="__KTK_HOME_URL__meeting-point/">meeting-point directions</a> and your booking details before setting off.</p></div>
-			</div>
-			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_36 et_pb_css_mix_blend_mode_passthrough et-last-child">
-				
-				
-				
-				
-				<div class="et_pb_module et_pb_code et_pb_code_2">
-				
-				
-				
-				
-				<div class="et_pb_code_inner"><div class="fluid-width-video-wrapper" style="padding-top: 56.25%;"><iframe title="vimeo-player" src="https://player.vimeo.com/video/892352668?h=df4cdc75d0" frameborder="0" loading="lazy" allowfullscreen="" data-ll-status="loaded" class="entered exited lazyloaded" name="fitvid0" data-cmp-vendor="117" data-iub-purposes="3,s"></iframe></div></div>
-			</div>
-			</div>
-				
-				
-				
-				
-			</div>
-				
-				
-			</div><div class="et_pb_section et_pb_section_9 et_pb_with_background et_section_regular">
-				
-				
-				
-				
-				
-				
-				<div class="et_pb_row et_pb_row_23">
-				<div class="et_pb_column et_pb_column_4_4 et_pb_column_37 et_pb_css_mix_blend_mode_passthrough et-last-child">
-				
-				
-				
-				
-				<div class="et_pb_module et_pb_text et_pb_text_31 et_pb_text_align_left et_pb_bg_layout_light">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><h2 style="text-align: center;" data-ktk-heading-origin="h1">ORGANISING A STUDENT TRIP TO KRAKOW?</h2></div>
-			</div><div class="et_pb_button_module_wrapper et_pb_button_4_wrapper et_pb_button_alignment_center et_pb_module">
-				<a class="et_pb_button et_pb_button_4 et_pb_bg_layout_light" href="__KTK_HOME_URL__student-trips-poland/" data-icon="E">GET A SPECIAL OFFER!</a>
-			</div>
-			</div>
-				
-				
-				
-				
-			</div>
-				
-				
-			</div><div class="et_pb_section et_pb_section_10 et_section_regular section_has_divider et_pb_bottom_divider et_pb_top_divider">
-				
-				
-				
-				
-				
-				
-				<div class="et_pb_row et_pb_row_24">
-				<div class="et_pb_column et_pb_column_1_2 et_pb_column_38 et_pb_css_mix_blend_mode_passthrough">
-				
-				
-				
-				
-				<div class="et_pb_module et_pb_code et_pb_code_3">
-				
-				
-				
-				
-				<div class="et_pb_code_inner"><iframe loading="lazy" src="https://www.google.com/maps/d/embed?mid=1_Pv-09EbFJQWehlbyeS1V3xMofKCz-g&amp;ehbc=2E312F" width="640" height="480" data-ll-status="loaded" class="entered lazyloaded" title="Krawl Through Krakow meeting point map"></iframe></div>
-			</div>
-			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_39 et_pb_css_mix_blend_mode_passthrough et-last-child">
-				
-				
-				
-				
-				<div class="et_pb_module et_pb_text et_pb_text_32 et_pb_text_align_left et_pb_bg_layout_light">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><h2 data-ktk-heading-origin="h1">Ready to Party?</h2></div>
-			</div><div class="et_pb_module et_pb_text et_pb_text_33 et_pb_text_align_left et_pb_bg_layout_light">
-				
-				
-				
-				
-				<div class="et_pb_text_inner"><p><a href="__KTK_HOME_URL__store2/pub-crawl-28/#book">Choose your date and book the regular pub crawl online</a>. Availability and the current price are shown before checkout.</p>
-  <p>Look for the pink umbrella and the guides at Adam Statue for the regular 9 PM start. Keep your booking confirmation handy.</p>
-  <p>New Year's Eve is a separate event with 5 PM and 7:30 PM groups and meeting points to be announced. Check the <a href="__KTK_HOME_URL__new-years-eve/">NYE details</a> rather than using the regular meeting instructions.</p></div>
-			</div><div class="et_pb_button_module_wrapper et_pb_button_5_wrapper et_pb_button_alignment_left et_pb_module">
-				<a class="et_pb_button et_pb_button_5 et_pb_bg_layout_light" href="__KTK_HOME_URL__store2/pub-crawl-28/#book" data-icon="E">Book now!</a>
-			</div>
-			</div>
-				
-				
-				
-				
-			</div>
-				
-				<div class="et_pb_bottom_inside_divider" style=""></div>
+			</div><div class="et_pb_bottom_inside_divider" style=""></div>
 			</div><div class="et_pb_section et_pb_section_11 et_section_regular section_has_divider et_pb_bottom_divider et_pb_top_divider">
 				<div class="et_pb_top_inside_divider" style=""></div>
 				
@@ -1175,7 +884,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 				
 				
 				
-				<span class="et_pb_image_wrap has-box-shadow-overlay"><div class="box-shadow-overlay"></div><img decoding="async" width="720" height="480" src="__KTK_PARITY_ASSETS__parity/77580470338e-khiybjyfrsplomnthxoe_compressed_compressed.webp" alt="Three people clink colorful cocktails together in a lively bar, with other patrons and drinks visible in the background." title="khiybjyfrsplomnthxoe_compressed_compressed" class="wp-image-8704 entered lazyloaded" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 720px, 100vw" srcset="__KTK_PARITY_ASSETS__parity/77580470338e-khiybjyfrsplomnthxoe_compressed_compressed.webp 720w, __KTK_PARITY_ASSETS__parity/9b5952530d97-khiybjyfrsplomnthxoe_compressed_compressed-480x320.webp 480w" loading="lazy"></span>
+				<span class="et_pb_image_wrap has-box-shadow-overlay"><div class="box-shadow-overlay"></div><img decoding="async" width="720" height="480" src="__KTK_PARITY_ASSETS__parity/77580470338e-khiybjyfrsplomnthxoe_compressed_compressed.webp" alt="Three people clink colorful drinks together in a lively bar, with other patrons and drinks visible in the background." title="khiybjyfrsplomnthxoe_compressed_compressed" class="wp-image-8704 entered lazyloaded" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 720px, 100vw" srcset="__KTK_PARITY_ASSETS__parity/77580470338e-khiybjyfrsplomnthxoe_compressed_compressed.webp 720w, __KTK_PARITY_ASSETS__parity/9b5952530d97-khiybjyfrsplomnthxoe_compressed_compressed-480x320.webp 480w" loading="lazy"></span>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_2 et_pb_column_41 et_pb_css_mix_blend_mode_passthrough et-last-child">
 				
@@ -1325,7 +1034,7 @@ function ktk_homepage_static_body($event_timestamp = null) {
 		</a>
 	</li>
 
-</ul><div id="footer-info">Copyright © 2018 Krawl Through Krakow Events</div>					</div>
+</ul><div id="footer-info">Copyright © 2026 Krawl Through Krakow Events</div>					</div>
 				</div>
 			</footer>
 		</div>

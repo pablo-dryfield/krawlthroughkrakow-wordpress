@@ -1,0 +1,355 @@
+{
+  "date": "2026-11-30",
+  "environment": "local-only",
+  "baselineCommit": "92e2e8d80a0d5e1f446aeb45de8bbd0559f24cdf",
+  "ownerBatches": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "choices": {
+    "G-C01": "Measured progressive navigation; all options in mobile dropdown at <=980px",
+    "G-C02": "Floating BOOK NOW flush right; visible rounded left corners 8px and square right corners, per owner follow-up",
+    "G-C03": "Retain no-JavaScript navigation/media alternatives",
+    "G-C04": "Retain local assets/fonts/motion",
+    "G-C05": "Retain functional consent/provider behaviour",
+    "G-C06": "Retain footer links/contact; copyright 2026"
+  },
+  "buildRoutes": 116,
+  "buildChecks": 2320,
+  "relatedContracts": 34,
+  "phpChecks": 894,
+  "homepagePhpIntegrationPassed": true,
+  "localChecks": 746,
+  "edgeChecks": 27,
+  "totalFocusedChecks": 773,
+  "browserViews": 42,
+  "shortViewportViews": 8,
+  "serverFooterRoutes": 116,
+  "homepageFooterVerified": true,
+  "articleBodiesExact": 116,
+  "headerHeightControls": [
+    {
+      "width": 1920,
+      "before": 140,
+      "after": 140,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "before": 140,
+      "after": 140,
+      "pass": true
+    },
+    {
+      "width": 1200,
+      "before": 80,
+      "after": 80,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "before": 80,
+      "after": 80,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "before": 80,
+      "after": 80,
+      "pass": true
+    }
+  ],
+  "changedExistingApplicationFiles": [
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/about-us.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-dpbowman-page-2.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-dpbowman-page-3.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-dpbowman-page-4.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-dpbowman-page-5.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-dpbowman-page-6.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-dpbowman-page-7.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-dpbowman-page-8.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-dpbowman-page-9.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-dpbowman.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-jessie.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-pubthroughkrakow-page-2.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-pubthroughkrakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-author-thirsty.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-drinking-games.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-hen-do.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-krakow-guides-page-2.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-krakow-guides-page-3.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-krakow-guides.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-krakow-nightlife-page-2.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-krakow-nightlife.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-party-tips-page-2.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-party-tips.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-stag-do.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-uncategorized-page-2.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-uncategorized-page-3.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-uncategorized-page-4.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-uncategorized-page-5.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-category-uncategorized.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-tag-drinking-games.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-tag-krakow-food.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-tag-krakow-nightlife.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-tag-krakow-party.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-tag-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-tag-krawl-through-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-tag-party-ideas.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-tag-pub-crawl.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-tag-tips.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-tag-to-do-list.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/archive-tag-why-choose-us.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/blog.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/contact.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/faqs.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/gallery.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/how-to-join.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/krakow-hen-do.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/krakow-nightlife.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/krakow-stag-do.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/meeting-point.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/new-years-eve.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/other-tours.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/otherbarcrawls.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-2020-krakow-nightlife-guide.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-all-you-need-to-know-about-visiting-auschwitz.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-bachelor-party-organisers-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-best-drinking-games.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-best-hotels-in-krakow-2019-2020.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-best-places-to-eat.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-best-pub-crawls-in-europe.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-budapest-or-krakow-nightlife.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-escape-rooms-for-a-stag-do-in-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-go-karting-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-hen-do-ideas-abroad.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-hostel-etiquette-tips.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-hostel-hangover-cure.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-irish-bars-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-is-krakow-safe-for-stag.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-jazz-bars-in-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-karaoke-bars-in-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-bars-jewish-quarter.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-budget-activities.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-food-truck-parks.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-free-activities-2.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-go-karting.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-hen-party-reviews.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-live-music.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-milkbars.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-money-saving-tips.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-new-years-eve.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-nightclubs.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-safety-guide.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-shooting-range.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-shot-bar.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-stag-activities.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-team-building-activities.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-techno-clubs-2.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-techno-clubs.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-weather-guide.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-wine-bars.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krakow-winter-activities.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-krawl-through-krakow-winter-newsletter.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-life-professional-drunk.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-new-years-eve-in-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-party-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-six-reasons-you-need-to-party-with-the-krawl-through-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-spa-hotels-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-spooktacular-krakow-unveil-the-mysteries-of-halloween.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-sports-bar-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-stag-do-costume.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-stag-pranks.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-stages-of-drunkenness.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-survive-pub-crawl.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-the-ultimate-guide-to-dating-in-nightlife-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-travel-krakow-your-comprehensive-city-guide.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-weekend-in-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-welcome-to-alcohol.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/post-wheres-the-cheap-places-to-drink-in-krakow.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/privacy-policy.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/pub-crawl-drinking-games.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/pub-crawl-jobs.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/stagshens.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/student-trips-poland.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/terms-and-conditions.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/testimonials.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/tour-service-disclaimer.php",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/runtime.css",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/runtime.js",
+    "staging/wp-content/mu-plugins/ktk-homepage-assets/parity-runtime.css",
+    "staging/wp-content/mu-plugins/ktk-homepage-assets/parity-seasonal-content.php",
+    "staging/wp-content/mu-plugins/ktk-homepage-assets/parity.js"
+  ],
+  "otherExistingApplicationFilesExact": 2359,
+  "newShells": {
+    "shells/09db7df1f0acfa2742ff.html": {
+      "previous": "shells/5145a633790d29de82e9.html",
+      "sha256": "09db7df1f0acfa2742ff58558677d385ca2a3394181f01c8000d16aaeafcbb0b"
+    },
+    "shells/079ceaff659059f802e2.html": {
+      "previous": "shells/52ae5ea9f02891eb6090.html",
+      "sha256": "079ceaff659059f802e28db8e4381512eebf1bb7d0547c0a6dcad9fde2f21316"
+    },
+    "shells/754ddeb568f313f1f1e6.html": {
+      "previous": "shells/3659c21f04bf372b8a8a.html",
+      "sha256": "754ddeb568f313f1f1e65f0a2bb1078e1c1a2cb1c6c62aa0a049f9b8371f8f0b"
+    },
+    "shells/6445eeb233405a4e4ec4.html": {
+      "previous": "shells/7e770b5aa0cf76639ec7.html",
+      "sha256": "6445eeb233405a4e4ec432897bb59a973ec731b05350e9c486b3440e2708bd87"
+    },
+    "shells/628cf17ad41f2a7cd517.html": {
+      "previous": "shells/7d987fdd44d5f0adc7a8.html",
+      "sha256": "628cf17ad41f2a7cd5172bd2fbb898849624240302e24b0c5937687daaef9d73"
+    },
+    "shells/9a34b47c1a89bcb5b309.html": {
+      "previous": "shells/f64f462b3d06c9ac4049.html",
+      "sha256": "9a34b47c1a89bcb5b3099a8c5130a7d6bbde74034887574c83353fba87b48069"
+    },
+    "shells/39af08dd1e7e797a4969.html": {
+      "previous": "shells/17b3356b9ea42d234ba4.html",
+      "sha256": "39af08dd1e7e797a4969c21ce04eba2b1961480cef08b6ed6eebe8d6731f92ae"
+    },
+    "shells/80927ded8bef48a8392e.html": {
+      "previous": "shells/affaae2d69ccfd68ed8c.html",
+      "sha256": "80927ded8bef48a8392e434c1f4b2c630d8680feadc21f5165b679baa2c500a5"
+    },
+    "shells/05641f733381e3711e7e.html": {
+      "previous": "shells/e4aee4a19b5eefe371c1.html",
+      "sha256": "05641f733381e3711e7e50f3682c414d1b8442c4332b20a3e7a02cdcff202aa8"
+    },
+    "shells/fc5e9446de92abfa1ef1.html": {
+      "previous": "shells/8356401a352082bd1a82.html",
+      "sha256": "fc5e9446de92abfa1ef1102be1b49b0970b69812286493b54f68a1d4e1d18a77"
+    },
+    "shells/c2a929a167a5e9af56f5.html": {
+      "previous": "shells/ea723f0f81a1114af9b7.html",
+      "sha256": "c2a929a167a5e9af56f5695e8d9692f639700bdd1e8b4f7ebab18fba7c7a7c5c"
+    },
+    "shells/f87ff4d309c3432c9df8.html": {
+      "previous": "shells/7f490f48bedf68f7ea3a.html",
+      "sha256": "f87ff4d309c3432c9df890cb2a4ab8900b1ecb56728768e49d0b1d73393bbc0d"
+    },
+    "shells/ab0696cef96f7e568628.html": {
+      "previous": "shells/5e29581a880acd0e5ca8.html",
+      "sha256": "ab0696cef96f7e56862834b424548360ed743609fc4d6d533d8d91ffbd9ecb50"
+    },
+    "shells/e902898356c917edc9d2.html": {
+      "previous": "shells/7c7ca47beb132e57ef87.html",
+      "sha256": "e902898356c917edc9d2a864ea79bf4b15b68aea21103e860ef0d9a79d216abb"
+    },
+    "shells/4223dc3917771f03c88b.html": {
+      "previous": "shells/00cb208f1a3e751e0e0e.html",
+      "sha256": "4223dc3917771f03c88b5de53d92ee19bd1b211156c1cb203e693d6bbe111352"
+    },
+    "shells/958cf2a522be97da6302.html": {
+      "previous": "shells/0fa1a3945ae6617dd7b2.html",
+      "sha256": "958cf2a522be97da630204d6a8132985414048740446794899fb3d528bdaea98"
+    },
+    "shells/ffb5e531c880274f1fe2.html": {
+      "previous": "shells/f376793d950b15e76828.html",
+      "sha256": "ffb5e531c880274f1fe2726b19773be5a0052bb543b090d48a98be6114c0fa5e"
+    },
+    "shells/59a51f228fddc339d643.html": {
+      "previous": "shells/e91a677fc70db046b1d3.html",
+      "sha256": "59a51f228fddc339d6438a3b3060164d7db824864048999d470c0b2e88a10559"
+    },
+    "shells/4bf5e870b64853924fa3.html": {
+      "previous": "shells/3a8512ef26e9567dfa08.html",
+      "sha256": "4bf5e870b64853924fa3706297193d61fe2ecd960bbbb1615a387f6d60f12842"
+    },
+    "shells/9cd80963e178bf697fc2.html": {
+      "previous": "shells/6b567d90c487807d4d33.html",
+      "sha256": "9cd80963e178bf697fc2525b61dbf7545efc2e8c58603a7cbbf93f7b3bb85b29"
+    },
+    "shells/3e1b692ed6abc135c1d5.html": {
+      "previous": "shells/59a5f5fa92cee9739abe.html",
+      "sha256": "3e1b692ed6abc135c1d5e602c3e885f8c1b9e3db92bbf7168fe77c3e7969b1e7"
+    }
+  },
+  "allOtherApplicationChangesForbidden": true,
+  "existingRuntimeOutsideInjectedBlockExact": true,
+  "existingStylesOutsideInjectedBlockExact": true,
+  "pageDefinitionChanges": "shell_file only",
+  "homepageBodyChange": "copyright sentence only",
+  "remoteRequestsForwarded": 0,
+  "formSubmissions": 0,
+  "realMessages": 0,
+  "evidenceFiles": {
+    "ASSETS-OBSERVED.json": "2bc79a9c5205acf1ca9459c19741d320807b7ac288da6c1708d0bebff0d46d68",
+    "BASELINE.json": "fceb6abaf54be4943a4b1453e0e8f2ef527e91fd164ce10b10c9a66544b87ff7",
+    "BEFORE-CORNER-CLARIFICATION-PROGRESS.json": "9e4f20e1102ddfa1285ad1bbb4c9473443d2e8d985e6bc0e78fe6fb37cb726e3",
+    "BUILD-VERIFICATION-BEFORE-CORNER-CLARIFICATION.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4",
+    "BUILD-VERIFICATION.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4",
+    "BUILD.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "CONTRACTS.log": "cb541493b4872e21099fa712773af5adec90b8f852632d27633e6d11d8cff2e5",
+    "DOM-BASELINE.json": "f2ffa3ff6645fee0c4366e1c1d5a66b88de85ca06281e452df5ed6bee5693e51",
+    "EDGE-BEFORE-CORNER-CLARIFICATION.log": "30f022ffec5867e4ed7bfb5e8b52716c002afd387f36299faea500f4d14cc4f8",
+    "EDGE-VERIFIED.json": "7098bf1501a213978a6739635c1b5fde3a0b16e8c3deaaada424678cce703d86",
+    "EDGE.log": "30f022ffec5867e4ed7bfb5e8b52716c002afd387f36299faea500f4d14cc4f8",
+    "FRESH-PAGE-390.png": "0ad58d235d5f34b51f19fe0649a86ca541c9c4d0fd39304ad42d463881da9f39",
+    "HEADER-HEIGHT-CONTROL.json": "6d2b294606a0badc8a1c7e13778f876541c80242f566181ae834e2face88fff3",
+    "HOME-BUILD.log": "1548b778b868634343709b4d2f53a789697e2ce1ab279afb2e86a95fcb79250c",
+    "home-MENU-1024.png": "1315047f3bb34c88cf72f89a61de980041f870678c840537c570ef5951334919",
+    "home-MENU-1200.png": "28661a73d1e3dcf7cb5a2bbbceae5fbef50a7a6040989eac2d4f229d2e6f4518",
+    "home-MENU-1440.png": "a156bd24c0fd1d0a581e6c026d07d2c38cc2cfce114ce7085ed4c0344eb1c6d2",
+    "home-MENU-390.png": "968a2b6eabc62499c8550336df9e3c5564e51b5d85e0a2e8570cda221001e69d",
+    "HOME-PHP.log": "0cc4ba545e3d95acfeecf44a8f2f9597e9da1465c837d719e58d8952959ab7d2",
+    "HOME-PREVIEW-ERROR.log": "3e48dbb00647dd5c775f746e055fdf8b875c80d2f8cf36ceaa9d61217f0e6883",
+    "HOME-PREVIEW-OUT.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "home-SHORT-1024x300.png": "7e1612f16566a072ee7a7b6434284f307b170e4234b03f9801c95b95af1054d9",
+    "home-SHORT-320x200.png": "0cb9047994327d5a569fdaeca3ab09fb25f917b8d655b91a4d6eba908f6f0b8b",
+    "home-SHORT-568x250.png": "bcbb1b3d34c0cd84b0a2983142be81ef59877258e4781c5c64069434e349281f",
+    "home-SHORT-844x390.png": "ec7391e23fb7194c835f08f367500db1fb9ac24eb85cb61ecd3349d6364be055",
+    "home-TOP-1024.png": "a706ee98af862e956d1eebecfa86c6d0f8b08854e95616169fba0fe8fa68ddad",
+    "home-TOP-1200.png": "46c0ecb73ebf26324624fdb5e0af1dc33cd43637660abc563794cffe29b8d88f",
+    "home-TOP-1440.png": "6271e70b004f75fbaa9117d5245a0435b7d223909b108554a7af5f355ec69d4d",
+    "home-TOP-1920.png": "4521edf97c8e70846ee4ac4ed3f29e68d09a6cdd365062458453d70669061bbf",
+    "home-TOP-390.png": "904e6377e15363ec8026daf6b1642f9839a84e795f238abd723705462a85272b",
+    "LAYOUT-BEFORE.json": "bc621e9ba3878c9acef89d8df3c9a9f4887ceb4188df784ec17e1e17f41842ce",
+    "LOCAL-BEFORE-CORNER-CLARIFICATION.log": "af5099fdd25b500eeb9a2467bf4f7168a96d2e7ed57c7088365a61c7927cf5e9",
+    "LOCAL-HOME-PREVIEW-NOINDEX.log": "9a7d42dc084fae42b164dc083b4b6fe18748068e95e84755722ada3628d2dbc3",
+    "LOCAL-NOJS-FRAME-WAIT.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LOCAL-VERIFIED.json": "6cefbcf972ef5a797ab73d972f4ffd3335e8416fdcb0ec0ca1206f85e656eb0d",
+    "LOCAL.log": "af5099fdd25b500eeb9a2467bf4f7168a96d2e7ed57c7088365a61c7927cf5e9",
+    "page-MENU-1024.png": "b653dc65a03a912fa0c0544b755e8a20768aeabdc434b32ffd131ac80dc81079",
+    "page-MENU-1200.png": "6f9f6e43c01d708fe2e4f7c6da61a0d30121fe13320c537b4341b0e95d951278",
+    "page-MENU-390.png": "be958706347f29b7061c8fb818a045789eb85f6b11f467f2abdc01d3e884e76d",
+    "page-SHORT-1024x300.png": "06c977fac6f3732092d2bd25c5f12ead16a4b80254beee94d1c7361f674e120c",
+    "page-SHORT-320x200.png": "ae6c0f10607459fd810cad5962ce490ef71355ecf16a06179c62b7d12feb10df",
+    "page-SHORT-568x250.png": "ea89524893b5f390d4448f5d81f2a18f68f4068598359d3a76ead45d357b8e59",
+    "page-SHORT-844x390.png": "7a4a4551ecf6e63597948fa7463ae14652ae34ddc830733682dd1cf2134f7351",
+    "page-TOP-1024.png": "4e95357f191f5e111e1cc03cc8d5c52febc36d2598d11ea2a7104082d59ae346",
+    "page-TOP-1200.png": "1914898e6f098c5afb6bb4b36218c4f35bdd27613d3e70ab67103d0ab2c9537f",
+    "page-TOP-1440.png": "1367ea4c70fc5ebc6d8d81ae61317622eaa95eb4e893e3d2ef16c1a07f4b0596",
+    "page-TOP-1920.png": "476f7e466ac6e9f726255669a66128824f573adb64e271a8eb1bade337abef7e",
+    "page-TOP-390.png": "737230d6fe2fbcdce656d4d3250ac203feba743dbb40b2d1b6585cbda2b12350",
+    "PHP.log": "2292706f53b411c70779d6ceb039929bbff98e39d2ec1b32538a412f9d797dc9",
+    "PROGRESS.json": "9e4f20e1102ddfa1285ad1bbb4c9473443d2e8d985e6bc0e78fe6fb37cb726e3",
+    "INHERITED-WHITESPACE.json": "9639b4e2c0b73cbaa88518a127f53e55f3a19b0e18b6c2d92e7cd41dd9cdc8ec",
+    "STAGED-WHITESPACE.log": "a94e7da2f462334487081a5c20ae9d875249eb3d224dbf666a8fa0a4d9eca230"
+  },
+  "originalComparisonSha256": "8b958649fc3dcef62d749489740b50acb690343d6eb5caccbb1b23220f6b5335",
+  "unchangedRoadmapsSha256": {
+    "docs/seo/ROADMAP.md": "d3835c303fc883e439754f9a4093297b76a87f2db4c477006ac0fd2dc8302746",
+    "docs/seo/ROADMAP.html": "97c0de4aeb193c7ec40a3cd14179b7d43778dd89921c1d3744a4672683c4a33e",
+    "docs/seo/SEO-AND-WEBSITE-IMPROVEMENT-PLAN.md": "e6f5b3b73b7802c62118a55f8d194f5994a0aca67f923295b1f3ef89f5864de1"
+  },
+  "roadmapRevision": 158,
+  "verifiedStagingWebsiteDeliveries": 93,
+  "roadmapRecords": 97,
+  "productionChanged": false,
+  "hostingChanged": false,
+  "pushPrMergeCi": false,
+  "whitespace": {
+    "standardCheckExitCode": 2,
+    "exactInheritedShellWarnings": 189,
+    "newOrUnclassifiedWarnings": 0
+  }
+}

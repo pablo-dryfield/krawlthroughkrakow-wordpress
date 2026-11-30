@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-27T16:04:22.246252+00:00",
+  "scope": "LOCAL ONLY: existing branch and shareable local preview tunnel",
+  "comparisonReportItems": {
+    "C03": {
+      "decision": "keep current wording",
+      "text": "Meet the group, follow the guides and enjoy the night."
+    },
+    "C04": {
+      "decision": "add drinking games and challenges, retain optional participation",
+      "text": "Get to know fellow travellers through optional drinking games and challenges."
+    }
+  },
+  "checks": 55,
+  "views": 8,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "browserErrors": 0,
+  "relatedNodeContracts": 32,
+  "phpHomepageIntegration": "passed",
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "allOther26CopyTargetsAndBodyHeadMarkupExact": true,
+  "localPHP_SHA256": "c7a0910517669e69a6665006f9652f0aef7f1a4ef4dfa0d2ce35d0d6952ec9fd",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "productionOrStagingUploads": 0,
+  "remotePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "websiteDeliveryCountChange": 0,
+  "localEvidenceSHA256": {
+    "LOCAL-VERIFIED.json": "3cf2a5959ce492e490f818e89016aa481eebb3abcdcfc45a0a602ed45357bbbf",
+    "BEFORE.json": "7223abdd616ad1ba8188af3d960a8f450d499161980c297e3aef4ec44571a10e",
+    "before-local-edit.zip": "003822754646411132ffdeb6282027ca9a17c70d9ab265c6c5ed25da5ff023ad",
+    "related-contracts.log": "874c292bc8e94da31f9553d024f4962a8719a9510f29392cd8969754b63c30ff"
+  }
+}

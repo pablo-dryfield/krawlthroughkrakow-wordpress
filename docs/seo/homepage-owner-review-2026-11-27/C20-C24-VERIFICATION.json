@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T17:27:35.493083+00:00",
+  "scope": "LOCAL ONLY",
+  "comparisonReportItems": [
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24"
+  ],
+  "C20": {
+    "heading": "5+ DIFFERENT VENUES",
+    "description": "We will visit 5+ different bars/clubs",
+    "meaning": "Full-night minimum including open-bar venue;4-5 additional stops remain unchanged",
+    "derivedFromSharedMinimumPlusOpeningVenue": true
+  },
+  "C21ExactProductionHTML": true,
+  "C22ExactProductionHTML": "krawl retained; spelling correction withdrawn before implementation",
+  "C23": "PROFESSIONAL FUN GUIDES",
+  "C24ExactProductionHTML": true,
+  "businessClaims": "Owner-selected marketing copy; prize fulfilment, wholly unique nightly routes and objective best-party ranking not independently verified",
+  "checks": 31,
+  "views": 4,
+  "viewportWidths": [
+    320,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "offerNodeContracts": 11,
+  "phpHomepageIntegration": "passed",
+  "maintainedTargets": 28,
+  "changedTargets": 6,
+  "remaining22TargetsAndOtherBodyHeadExact": true,
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "recipeVersion": "2026-11-28.homepage-owner-34",
+  "parentCommit": "2c5946c14133e28456cb46e57cd1cc2cfac94f3f",
+  "localPHP_SHA256": "870372563662e85351c069bc25ad2f77b777b997354aa9825049710d789c6129",
+  "newStagingDeliveries": 0,
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "evidenceSHA256": {
+    "BEFORE.json": "7cf7e1c77e8c3a34e86fbd64f815acf67cd22d1441ac6bf8b2f1c587a3fbb5a1",
+    "before-preview.html": "d4d383d9284491f7a763a8bdcd9299fde78faa8bd5a27e127310a765be57d52e",
+    "before-c24-preview.html": "0314d4d20b9a0f05f2a1a6571d4107b50fd34896b64bd2a116525968a47ba9e3",
+    "candidate-preview.html": "c92d7e653263e67cfa7643d4f3138159670444588d40a518ee6a10603cb059d4",
+    "VERIFIED.json": "6a88d8448f7b973ecb745489b332f8bfd5a6ca457e0e209a88d5e286a9c52c30",
+    "before-edit-from-git.zip": "1eb5d9b3fd8eb505c2d67be877655dd15735a97a47aa810c7a9fb9a586d2fb23"
+  },
+  "earlierReportsSHA256": {
+    "c20-c22": "24c34929bb4c38f911d7e938c0ae34b0ad0cd8bf919686a2101d3b5b6a0a6e45",
+    "c20-c23": "5aa19d34b9fdf1e9b6e30d2eee068978d914e9b7e23662444bf343ce09af9e7f"
+  }
+}

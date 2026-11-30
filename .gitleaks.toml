@@ -26,3 +26,23 @@ condition = "AND"
 paths = ['''docs/code-pages/full-migration/captures/[^/]+/production-(?:1920|390)\.json$''']
 regexTarget = "match"
 regexes = ['''^(?:input\.gwt-PasswordTextBox|div\.ecwid-Checkout-PasswordBlock div\.ecwid-form|div\.ecwid-ProductBrowser-auth-anonim), [a-z]+\.[A-Za-z0-9_.-]+ $''']
+
+# These generated identifiers name public comparison surfaces, not API keys.
+# Only the exact evidence file and matched JSON leaf/value are exempted.
+[[allowlists]]
+description = "Public comparison surface identifiers"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''docs/seo/non-blog-production-staging-comparison-2026-11-29/evidence-summary\.json$''']
+regexTarget = "match"
+regexes = ['''^key": "surface-[a-f0-9]{12}"$''']
+
+# A retained function checksum binds the read-only Ecwid maintenance review.
+# Keep the exact public hash; other values/fields/files remain scanned.
+[[allowlists]]
+description = "Exact official Ecwid cache-check function checksum"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''docs/seo/blog-production-copy-2026-11-28/STAGING-LISTINGS-ACCEPTANCE\.json$''']
+regexTarget = "match"
+regexes = ['''^ecwid_check_api_cache": "0113f475aa4d67a6890d84570ee667538bd95ab93f5c5e40d43e207743241e3c"$''']

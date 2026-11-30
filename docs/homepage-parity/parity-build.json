@@ -1,10 +1,10 @@
 {
   "capturedSource": "production-source-rendered-1920.html",
-  "builtAt": "2026-11-14T13:46:17.066Z",
+  "builtAt": "2026-11-30T16:58:24.469Z",
   "bodyClass": "home wp-singular page-template-default page page-id-278 custom-background wp-theme-Divi et_pb_button_helper_class et_fullwidth_nav et_fullwidth_secondary_nav et_non_fixed_nav et_show_nav et_primary_nav_dropdown_animation_slide et_secondary_nav_dropdown_animation_fade et_header_style_left et_pb_footer_columns1 et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_no_sidebar et_divi_theme et-db",
   "title": "Krawl Through Krakow | Best Pub Crawl in Krakow",
   "description": "",
-  "htmlBytes": 78855,
+  "htmlBytes": 66145,
   "cssBytes": 352718,
   "files": {
     "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/vietnamese/900/italic.woff2": {
@@ -935,113 +935,141 @@
   "offerRevisions": [
     {
       "selector": ".et_pb_blurb_3 .et_pb_module_header",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_blurb_3 .et_pb_blurb_description",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_blurb_4 .et_pb_blurb_description",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_blurb_5 .et_pb_blurb_description",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_blurb_6 .et_pb_module_header",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_blurb_7 .et_pb_module_header",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_text_2 .et_pb_text_inner > :first-child",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_text_18 .et_pb_text_inner > :is(h2,h3)",
-      "reviewedOn": "2026-11-13"
-    },
-    {
-      "selector": ".et_pb_text_22 .et_pb_text_inner > :is(h2,h3)",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_text_3 .et_pb_text_inner",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_text_4 .et_pb_text_inner",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_text_5 .et_pb_text_inner",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_text_8 .et_pb_text_inner",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_text_10 .et_pb_text_inner",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_text_11 .et_pb_text_inner > :is(h2,h3)",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_text_12 .et_pb_text_inner",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_text_13 .et_pb_text_inner",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27",
+      "action": "remove-text-module"
     },
     {
       "selector": ".et_pb_text_15 .et_pb_text_inner",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_text_16 .et_pb_text_inner",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_blurb_8 .et_pb_module_header",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
+    },
+    {
+      "selector": ".et_pb_blurb_8 .et_pb_blurb_description",
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_blurb_11 .et_pb_blurb_description",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_blurb_12 .et_pb_blurb_description",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_blurb_13 .et_pb_module_header",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     },
     {
       "selector": ".et_pb_blurb_13 .et_pb_blurb_description",
-      "reviewedOn": "2026-11-13"
-    },
-    {
-      "selector": ".et_pb_text_24 .et_pb_text_inner",
-      "reviewedOn": "2026-11-13"
-    },
-    {
-      "selector": ".et_pb_text_30 .et_pb_text_inner",
-      "reviewedOn": "2026-11-13"
-    },
-    {
-      "selector": ".et_pb_text_33 .et_pb_text_inner",
-      "reviewedOn": "2026-11-13"
+      "reviewedOn": "2026-11-27"
     }
   ],
+  "sectionRemovals": [
+    {
+      "selector": ".et_pb_section_6",
+      "action": "remove-section",
+      "reviewedOn": "2026-11-28"
+    },
+    {
+      "selector": ".et_pb_section_7",
+      "action": "remove-section",
+      "reviewedOn": "2026-11-28"
+    },
+    {
+      "selector": ".et_pb_section_8",
+      "action": "remove-section",
+      "reviewedOn": "2026-11-28"
+    },
+    {
+      "selector": ".et_pb_section_9",
+      "action": "remove-section",
+      "reviewedOn": "2026-11-28"
+    },
+    {
+      "selector": ".et_pb_section_10",
+      "action": "remove-section",
+      "reviewedOn": "2026-11-28"
+    }
+  ],
+  "photoRelocation": {
+    "selector": ".et_pb_row_20",
+    "from": ".et_pb_section_8",
+    "to": ".et_pb_section_5",
+    "images": 4,
+    "sizes": "(max-width: 767px) 40vw, 20vw"
+  },
+  "reserveTabRemoval": {
+    "selector": ".et_pb_text_1.et_pb_sticky_module",
+    "action": "remove-reserve-tab",
+    "reviewedOn": "2026-11-28"
+  },
   "mediaRevisions": [
     {
       "src": "https://krawlthroughkrakow.com/wp-content/uploads/2025/04/hayrc73kcachi3b8n7t8_compressed_compressed.webp",
@@ -1224,6 +1252,23 @@
       "src": "https://krawlthroughkrakow.com/wp-content/uploads/2025/04/ygkzrcl8zu8ybudwpmys_compressed_compressed.webp",
       "previous": "(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) and (max-width: 980px) 980px, (min-width: 981px) and (max-width: 1280px) 1280px, (min-width: 1281px) 2000px, 100vw",
       "sizes": "(max-width: 980px) 40vw, 12vw"
+    }
+  ],
+  "imageDescriptionRevisions": [
+    {
+      "src": "https://krawlthroughkrakow.com/wp-content/uploads/2025/04/jgqte2id3waqv2vs8edd_compressed_compressed.webp",
+      "before": "White line drawing of a frothy beer mug on a solid pink circular background.",
+      "after": "White line drawing of a frothy drink in a mug on a solid pink circular background."
+    },
+    {
+      "src": "https://krawlthroughkrakow.com/wp-content/uploads/2025/04/ccz58hmwdrzaaktxvokp_compressed_compressed.webp",
+      "before": "A ping pong ball is shown in mid-air above six arranged cups, representing the game of beer pong, on a solid pink background.",
+      "after": "A ping pong ball is shown in mid-air above six arranged cups for a party game on a solid pink background."
+    },
+    {
+      "src": "https://krawlthroughkrakow.com/wp-content/uploads/2025/04/khiybjyfrsplomnthxoe_compressed_compressed.webp",
+      "before": "Three people clink colorful cocktails together in a lively bar, with other patrons and drinks visible in the background.",
+      "after": "Three people clink colorful drinks together in a lively bar, with other patrons and drinks visible in the background."
     }
   ],
   "accessibilityRevisions": [

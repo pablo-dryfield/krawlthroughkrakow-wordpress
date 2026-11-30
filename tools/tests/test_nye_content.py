@@ -1,5 +1,7 @@
 """Offline generated-content contracts for the bounded NYE corrections."""
 import unittest
+import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -38,15 +40,74 @@ class NyeContentTests(unittest.TestCase):
                              for link in page.links))
         self.assertIn('__KTK_HOME_URL__store2/nye-pub-crawl-32/#book', page.links)
 
-    def test_unconfirmed_promises_not_replaced_with_new_operational_guesses(self):
-        article = ''.join(Content((ASSETS / 'post-new-years-eve-in-krakow.html').read_text(encoding='utf-8')).text)
-        self.assertNotIn('An enormous stage hosts', article)
-        self.assertNotIn('including whisky, rum, gin, vodka, beer, and champagne', article)
-        self.assertNotIn('usually between 100 and 200zl', article)
-        self.assertIn('A city-centre stage, public countdown or fireworks display is not confirmed', article)
-        guide = ''.join(Content((ASSETS / 'post-krakow-new-years-eve.html').read_text(encoding='utf-8')).text)
-        self.assertNotIn('\u00a315', guide)
-        self.assertIn('Check current lift-pass prices', guide)
+    def test_owner_restored_historical_articles_match_every_approved_prose_root(self):
+        recipe = json.loads((ROOT / 'tools/blog-production-copy.json').read_text(encoding='utf-8'))
+        self.assertEqual(recipe['version'], '2026-11-28.production-blog-copy-1')
+        for key in ['post-new-years-eve-in-krakow', 'post-krakow-new-years-eve']:
+            row, = [r for r in recipe['pages'] if r['key'] == key]
+            roots = ProseRoots((ASSETS / (key + '.html')).read_text(encoding='utf-8')).roots
+            self.assertTrue(row['changes'])
+            for change in row['changes']:
+                self.assertEqual(change['mode'], 'article-html')
+                actual, = roots[change['selector']]
+                expected = change['expectedText']
+                self.assertEqual(normalize(actual), expected, key + ' ' + change['selector'])
+                # The owner selected the old article wording, not arbitrary new
+                # prose or a certification of its historical operational claims.
+
+    def test_current_event_copy_does_not_inherit_historical_city_promises(self):
+        event = ''.join(Content((ASSETS / 'new-years-eve.html').read_text(encoding='utf-8')).text)
+        self.assertNotIn('An enormous stage hosts', event)
+        self.assertNotIn('including whisky, rum, gin, vodka, beer, and champagne', event)
+        self.assertNotIn('usually between 100 and 200zl', event)
+
+
+def normalize(value):
+    return re.sub(r'\s+', ' ', value).strip()
+
+
+class ProseRoots(HTMLParser):
+    """Select only the bounded leaf-root shapes accepted by the copy recipe."""
+    void = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
+            'link', 'meta', 'param', 'source', 'track', 'wbr'}
+
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.roots = {}
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        classes = dict(attrs).get('class', '').split()
+        selector = '.entry-content' if 'entry-content' in classes else None
+        if 'et_pb_text_inner' in classes:
+            module = next((name for frame in reversed(self.stack) for name in frame['classes']
+                           if re.fullmatch(r'et_pb_text_\d+', name)), None)
+            if module:
+                selector = '.' + module + ' .et_pb_text_inner'
+        frame = {'tag': tag, 'classes': classes, 'selector': selector, 'text': []}
+        if tag not in self.void:
+            self.stack.append(frame)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in self.void:
+            self.handle_endtag(tag)
+
+    def handle_data(self, data):
+        for frame in self.stack:
+            if frame['selector']:
+                frame['text'].append(data)
+
+    def handle_endtag(self, tag):
+        position = next((i for i in range(len(self.stack) - 1, -1, -1)
+                         if self.stack[i]['tag'] == tag), None)
+        if position is None:
+            return
+        for frame in self.stack[position:]:
+            if frame['selector']:
+                self.roots.setdefault(frame['selector'], []).append(''.join(frame['text']))
+        del self.stack[position:]
 
 
 if __name__ == '__main__':

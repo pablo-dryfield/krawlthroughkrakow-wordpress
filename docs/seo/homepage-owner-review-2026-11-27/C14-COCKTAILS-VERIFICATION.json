@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-28T16:40:33.530046+00:00",
+  "scope": "LOCAL ONLY: ongoing branch and existing local-preview tunnel",
+  "comparisonReportItem": "C14 Cocktails sales paragraph",
+  "firstParagraphAndAllOtherHTMLExact": true,
+  "iconProposalWithdrawn": true,
+  "withdrawnProposalChecks": 67,
+  "withdrawnProposalWasNotAStagingDelivery": true,
+  "noIconSectionHelperOrStylesRemain": true,
+  "ownerException": "Cocktails/cocktail wording specifically approved for the C14 upgrade; other alcohol-type wording restrictions unchanged",
+  "menuLocationSource": "Owner-confirmed: cocktail menu and available options at the venue hosting the open bar",
+  "publicCatalogueEvidence": {
+    "url": "https://omni-lodge.com/api/storefront/products/pub-crawl-28",
+    "readAt": "2026-11-28T16:23:46.494850+00:00",
+    "status": 200,
+    "sha256": "69fd55751089871f592fc28a2f1b2996b1b9f131f9f23c7bbb94cc2185942fa9",
+    "productId": 28,
+    "addonId": 1
+  },
+  "selectedNightsNoteShown": false,
+  "wristbandApprovalLineRemoved": true,
+  "checks": 23,
+  "views": 4,
+  "viewportWidths": [
+    320,
+    1440
+  ],
+  "javaScriptStates": [
+    "enabled",
+    "disabled"
+  ],
+  "offerNodeContracts": 11,
+  "phpHomepageIntegration": "passed",
+  "applicationFilesChanged": 1,
+  "otherTrackedApplicationFilesExact": 2479,
+  "CSSAndBookingLogicExact": true,
+  "recipeVersion": "2026-11-28.homepage-owner-22",
+  "localPHP_SHA256": "3d1b7d8346b7b8af84d8285ba81f2f9adb9029a5d850286a80601e4cf40a3299",
+  "hostingOperations": 0,
+  "cachePurges": 0,
+  "stagingOrProductionUploads": 0,
+  "sourcePushes": 0,
+  "PRs": 0,
+  "CIDispatches": 0,
+  "newStagingDeliveries": 0,
+  "privateEvidenceSHA256": {
+    "BEFORE.json": "3607349959d1c47fbe6d3ad9f6bb7adf29a944c537af173c6bf711cade5f5b4e",
+    "before-local-edit.zip": "b46a141b5cf4464241870f94eba935356f4a2eb7d37cd70d3d7c8462822c266d",
+    "public-product.json": "69fd55751089871f592fc28a2f1b2996b1b9f131f9f23c7bbb94cc2185942fa9",
+    "WITHDRAWAL.json": "ae50961e25b0f41d1ec58eae4c328dad20b531ec10ea281ea706774cbe99cace",
+    "sales-before-menu-revision.zip": "fb336e2daa45ca8b40cd91aa18eacd97056e79856bc78cdd027b1328e0c89bc0",
+    "expected-paragraph-final.html": "a512dfb3fbb9d6592ec69d84b55f24a9cc78e0da4028d6bfd98fb5141bf9d712",
+    "FINAL-VERIFIED.json": "87dfe22281d57498dac645ced5c31c7aea308b36e99e9566eb98946871a01f73",
+    "FINAL-MENU-VERIFIED.json": "9b8a926d5126fccb590d628412b28d473277da06846d5583154b41aadbb0eef8",
+    "offer-contracts-final.log": "9f6efc1e33255b239b8d04057bae1d547a7f55d580a58e5f8f2aab40f1e3d516"
+  }
+}
