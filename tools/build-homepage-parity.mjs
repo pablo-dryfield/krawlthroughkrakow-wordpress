@@ -14,7 +14,7 @@ import {buildHomepageIconFontStyles} from './homepage-icon-font.mjs';
 import {buildHomepageSocialFontStyles} from './homepage-social-font.mjs';
 import {buildHomepageCompactMenuFocusStyles} from './compact-menu-focus-styles.mjs';
 import {loadHomepageOfferRevision,reviseHomepageOffer,buildHomepageOfferStyles,removeHomepageLowerSections,removeHomepageReserveTab} from './homepage-offer-editorial.mjs';
-import {reviseOwnerCopyright,buildGlobalOwnerAssets} from './global-owner-review.mjs';
+import {reviseOwnerCopyright,buildGlobalOwnerAssets,prepareGlobalOwnerStyles} from './global-owner-review.mjs';
 
 // Build a local, code-owned snapshot from the read-only production capture.
 const require = createRequire(import.meta.url);
@@ -25,6 +25,7 @@ try { ({ chromium } = require('playwright')); } catch {
 const root = path.resolve('.');
 const sourceDir = path.join(root, 'docs/homepage-parity');
 const assets = path.join(root, 'staging/wp-content/mu-plugins/ktk-homepage-assets');
+await prepareGlobalOwnerStyles(path.join(assets,'parity-runtime.css'));
 await buildHeroOfferFacts(path.join(assets,'hero.php'));
 await buildEventPromotionRuntime(path.join(assets,'parity.js'));
 await buildHomepageIconFontStyles(assets);

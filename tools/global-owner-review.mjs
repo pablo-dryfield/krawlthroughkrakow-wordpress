@@ -76,3 +76,13 @@ export async function buildGlobalOwnerAssets(directory,{homepage=false}={}){
  if(beforeCss!==nextCss)await writeFile(cssFile,nextCss);
  if(beforeJs!==nextJs)await writeFile(jsFile,nextJs);
 }
+
+// Font builders reposition their blocks relative to the offer anchor. Remove
+// only our exact style block before that pipeline, then reinstall it last.
+export async function prepareGlobalOwnerStyles(file){
+ const source=await readFile(file,'utf8'),start='/* BEGIN global owner review */',end='/* END global owner review */';
+ if(!source.includes(start)&&!source.includes(end))return;
+ const block=start+'\n'+(await readFile(new URL('./global-owner-review.css',import.meta.url),'utf8')).trim()+'\n'+end+'\n\n';
+ if(source.split(start).length!==2||source.split(end).length!==2||source.split(block).length!==2)throw Error('Exact global owner style block required before rebuild');
+ await writeFile(file,source.replace(block,''));
+}
