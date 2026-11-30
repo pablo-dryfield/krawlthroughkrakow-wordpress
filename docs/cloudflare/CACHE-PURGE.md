@@ -1,3 +1,7 @@
+## Verified reviewed website production release
+
+One native refresh covers only116 content URLs, the existing homepage alias and homepage. Seven authenticated edge requests cover534 precise page/static-resource prefixes across canonical/www hosts and8 exact homepage/device objects. There is no global, staging, commerce, DNS, rules or account purge/change. Normal/warmed source verification and independent selected-state/readback checks pass. See [production verification](../seo/production-before-after-2026-11-30/README.md).
+
 ## Verified30November non-blog/global owner review
 
 Delivery94 uses one118-URL native refresh (116 content routes, existing homepage-canonical alias and staging homepage),103 exact staging prefixes split100+3 and16 exact homepage URL/device objects. All2225 origin,6193 normal,6193 warmed and48 homepage/alias checks pass; all348 warmed content responses are HITs. Final source/protected-file/backup/component witness passes; every helper is removed. No repeat, production/global/rule/account/security purge or change occurs. See [accepted release](../seo/non-blog-owner-review-2026-11-29/STAGING-RELEASE-20261130.md).

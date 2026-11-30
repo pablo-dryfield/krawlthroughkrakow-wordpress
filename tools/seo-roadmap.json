@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "updatedOn": "2026-11-30",
-  "websiteProductionReleases": 1,
+  "websiteProductionReleases": 2,
   "remainingWork": {
-    "revision": 159,
-    "scope": "Completed non-blog/global owner review verified on staging; all20 P pages and the shared navigation/booking-tab/footer choices are accounted for. The all-blog wording goal remains complete at97/97 routes/eight BR batches. Production/D08 stay excluded. Original criteria, recurring/owner dependencies, retained data and closed/discarded decisions retain their scopes. Normal source PR/CI is separately authorised.",
-    "changeRule": "Revision159 records verified staging delivery94 after the completed owner review. All40 original statuses/criteria, eight original SEO batches, existing gates/recurring/deferred requirements and protected boundaries remain unchanged; source push/PR/CI does not add another website delivery.",
+    "revision": 160,
+    "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
+    "changeRule": "Revision160 adds only the verified production website delivery and release counter. All40 original ticket states/criteria and the eight historical SEO batches remain unchanged. Private analytics/report files stay outside public Git history.",
     "batches": [
       {
         "id": "B01",
@@ -201,7 +201,7 @@
           "G03"
         ],
         "owner": "KTK operations / owner / appropriate specialist",
-        "next": "Verified staging date-change/event-minimum copy and owner cancellation decisions: docs/seo/booking-terms-review-2026-11-26/README.md. The current shared credit policy remains by explicit owner decision; the refund-only proposal is declined and closed, with no repeat request. Date/minimum/all-online scope facts are answered. PR146 candidate/main CI, exact merged source and delivery87 source closure are verified. No source work remains for this delivery. Recurring KTK-team review, genuine future case-specific purposes/lawful bases and retention decisions, and separately reviewed Gmail/export/backup disposal/restoration remain distinct from the delivered default-disabled active-enquiry control. All eight internal tests are retained under the recorded purpose with manual review on1December2026 or earlier owner evidence review; no deletion/activation is authorised. Discarded provider/hosting-account checks remain omitted: docs/seo/h01-provider-account-review-2026-11-24/DISCARDED-CHECKS.md. Private winner instructions are resolved: docs/seo/h01-owner-decisions-2026-11-24/WINNER-INSTRUCTIONS-DECISION-2026-11-26.md. No full H01/legal certification or production/D08 promotion is claimed."
+        "next": "Verified staging date-change/event-minimum copy and owner cancellation decisions: docs/seo/booking-terms-review-2026-11-26/README.md. The current shared credit policy remains by explicit owner decision; the refund-only proposal is declined and closed, with no repeat request. Date/minimum/all-online scope facts are answered. PR146 candidate/main CI, exact merged source and delivery87 source closure are verified. No source work remains for this delivery. Recurring KTK-team review, genuine future case-specific purposes/lawful bases and retention decisions, and separately reviewed Gmail/export/backup disposal/restoration remain distinct from the delivered default-disabled active-enquiry control. All eight internal tests are retained under the recorded purpose with manual review on1December2026 or earlier owner evidence review; no deletion/activation is authorised. Discarded provider/hosting-account checks remain omitted: docs/seo/h01-provider-account-review-2026-11-24/DISCARDED-CHECKS.md. Private winner instructions are resolved: docs/seo/h01-owner-decisions-2026-11-24/WINNER-INSTRUCTIONS-DECISION-2026-11-26.md. No full H01/legal certification or production/D08 promotion is claimed. Later production release2 is a separately authorised reviewed-website exception to the earlier website exclusion; it does not change this gate's specific account, cancellation-policy, disposal, consent or D08 limits."
       },
       {
         "id": "H02",
@@ -221,7 +221,7 @@
           "D02"
         ],
         "owner": "Owner with the relevant accounts",
-        "next": "Read-only M03 diagnosis is complete at its scope: correct captured staging identity/date, positive main-stream controls, empty staging/event-across-streams reports, empty current create/edit rules and native one-filter Internal Traffic/Testing table. No active filter or account-setting cause is established. Google receipt remains unverified. After the documented processing window, use the existing exact26November report after28November2026 at13:30 Warsaw; this is a proposed manual checkpoint, not a scheduled job. No new event/collector replay, account/filter/stream/tag/consent edit, scope expansion or reused send approval is authorised. Keep the exact consumed reservation. See docs/seo/ga4-receipt-diagnostics-2026-11-26/README.md. PR145/PR147 source closures and M02/M04/R02 retain their scopes; production/D08 excluded and discarded checks closed."
+        "next": "Read-only M03 diagnosis is complete at its scope: correct captured staging identity/date, positive main-stream controls, empty staging/event-across-streams reports, empty current create/edit rules and native one-filter Internal Traffic/Testing table. No active filter or account-setting cause is established. Google receipt remains unverified. The read-only30November checkpoint is completed: all four queries return200, exact event/stream and broader staging reports remain empty, and the property positive control returns560 events. Receipt is still unverified and cause unknown; the former proposed checkpoint is no longer pending. No new event was sent. No new event/collector replay, account/filter/stream/tag/consent edit, scope expansion or reused send approval is authorised. Keep the exact consumed reservation. See docs/seo/ga4-receipt-diagnostics-2026-11-26/README.md. PR145/PR147 source closures and M02/M04/R02 retain their scopes; production/D08 excluded and discarded checks closed. Later production release2 is a separately authorised reviewed-website exception to the earlier website exclusion; it does not change this gate's specific account, cancellation-policy, disposal, consent or D08 limits."
       },
       {
         "id": "H03",
@@ -255,40 +255,17 @@
       },
       {
         "id": "H07",
-        "title": "Production review and release approval",
+        "title": "Remaining production criteria and source closure",
         "status": "waiting",
         "workstreams": [
-          "G02",
           "T02",
-          "T03",
           "T04",
-          "T05",
-          "T06",
           "T07",
-          "T08",
-          "T09",
           "T10",
-          "C01",
-          "C02",
-          "C03",
-          "C04",
-          "C05",
-          "C06",
-          "C07",
-          "C08",
-          "C09",
-          "C10",
-          "D01",
-          "D02",
-          "D03",
-          "D04",
-          "D05",
-          "D06",
-          "D07",
-          "G01"
+          "G02"
         ],
         "owner": "KTK owner / release owner",
-        "next": "Production is explicitly excluded by the current owner instruction. Preserve the separate future exact-source/backups/release gate; do not ask to promote or change production while that exclusion applies."
+        "next": "The owner authorised the reviewed website release, and production release2 is verified; that release approval is fulfilled, not pending or requested again. T02/T04/T07/T10/G02 retain their original wider acceptance criteria. Use the matched report for canonical, historical-route, sitemap and monitoring qualifications; exact-source/main closure is tracked in PR149. This is remaining evidence/workstream acceptance, not another permission gate for the already delivered website. Commerce, account settings, functional consent, real-message/order limits and D08 remain protected."
       }
     ],
     "recurring": [
@@ -334,8 +311,24 @@
       }
     ]
   },
-  "current": "Delivery94 publishes the completed P01-P20/global owner review to staging from candidate8ab6ba5. The exact159-file cohort restores the selected production-style copy, retains the reviewed SEO/back-end improvements and explicit P18 heading exception, adds progressive navigation and the flush floating BOOK NOW tab, and updates the shared copyright to2026. Canonical rebuild reproduces all2501 application files;2320 build checks,513 supported Node contracts,894 PHP checks,6 publication-guard tests and732 isolated hosted checks/95views pass. Full HTTP verification passes2225 origin and6193 normal/6193 warmed checks, including348 warmed HTML HITs; homepage/alias48 checks pass. Final independent readback verifies159 installed files,2263 other captured files and299 backup members. All113 other selected option components and281 posts remain exact; only the officially verified Ecwid store-use timestamp moves during read-only store views, alongside its already classified cache-check clock. All helpers are removed. One118-URL native refresh,103 precise staging prefixes and16 homepage URL/device objects are purged without repetition. Both roadmaps are revision159:94 verified staging website deliveries/98records. Original40 statuses/criteria/eight SEO batches, production/D08, commerce/forms/functional consent, retained data and closed decisions stay protected. The owner authorises normal source push/PR/CI after the prior local-only review; source workflow closure is tracked separately from this staging delivery.",
+  "current": "Production release 2 publishes the reviewed website from application commit 43c1412 with 481 exact file changes (463 content/18 homepage), 235 additions and no deletion or activation write. All 2,382 compiled payload files, 481 independent FTP readbacks, 1,917 other captured files and 250 retained backup members verify. Seventeen narrow environment variants preserve all seven live form roots/definitions, the production handler/browser protocol and production SVG URL. Complete exact-tree CI covers 1,353 offline cases at their supported platform scopes, including the full production HTTP/rollback protocol. Hosted verification passes 757 checks across 98 views and origin/normal/warmed HTTP checks pass. One 118-URL native refresh and seven scoped edge requests (534 exact page/static prefixes and 8 homepage/device objects) complete without global, staging or commerce purge. The installer/native refresh preserve the pinned selected state. Final raw database state differs in exactly five source-bound automatic Ecwid cache/use components and one Divi font-cache observation; all other selected data is exact. The strict installer guard is unchanged and no live value is restored. Every temporary helper is removed. Both roadmaps are revision 160: 94 verified staging website deliveries, 2 production releases and 99 records. Original 40 ticket statuses/criteria, eight historical SEO batches, D08, commerce/accounts/functional consent, real-message/order boundaries, retained data and discarded decisions retain their scopes. One private local HTML report brings together SEO, Google, Ahrefs, PageSpeed/Lighthouse/CrUX and screenshot analysis with individual capture timestamps; immediate deployment is not proof of ranking/conversion or field-metric gains.",
   "deliveries": [
+    {
+      "id": "reviewed-website-production-20261130",
+      "title": "Reviewed website and production compatibility verified live",
+      "workstreams": [
+        "T01",
+        "C03",
+        "D03",
+        "G02"
+      ],
+      "stage": "live_verified",
+      "environment": "website",
+      "verifiedOn": "2026-11-30",
+      "summary": "Production release 2 publishes the reviewed website from application commit 43c1412 with 481 exact file changes (463 content/18 homepage), 235 additions and no deletion or activation write. All 2,382 compiled payload files, 481 independent FTP readbacks, 1,917 other captured files and 250 retained backup members verify. Seventeen narrow environment variants preserve all seven live form roots/definitions, the production handler/browser protocol and production SVG URL. Complete exact-tree CI covers 1,353 offline cases at their supported platform scopes, including the full production HTTP/rollback protocol. Hosted verification passes 757 checks across 98 views and origin/normal/warmed HTTP checks pass. One 118-URL native refresh and seven scoped edge requests (534 exact page/static prefixes and 8 homepage/device objects) complete without global, staging or commerce purge. The installer/native refresh preserve the pinned selected state. Final raw database state differs in exactly five source-bound automatic Ecwid cache/use components and one Divi font-cache observation; all other selected data is exact. The strict installer guard is unchanged and no live value is restored. Every temporary helper is removed. Both roadmaps are revision 160: 94 verified staging website deliveries, 2 production releases and 99 records. Original 40 ticket statuses/criteria, eight historical SEO batches, D08, commerce/accounts/functional consent, real-message/order boundaries, retained data and discarded decisions retain their scopes. One private local HTML report brings together SEO, Google, Ahrefs, PageSpeed/Lighthouse/CrUX and screenshot analysis with individual capture timestamps; immediate deployment is not proof of ranking/conversion or field-metric gains.",
+      "remaining": "Production website files and protected-state verification are accepted at this recorded scope. Interpret the private matched audit with its dated Google/Ahrefs/field limitations; retain original remaining criteria, known owner exceptions, D08 and protection/retention decisions. Normal exact-source/main closure is tracked in PR149, independently of this website acceptance record.",
+      "evidence": "production-before-after-2026-11-30/README.md"
+    },
     {
       "id": "non-blog-global-owner-review-20261130",
       "title": "Completed non-blog owner copy and shared navigation verified on staging",

@@ -1,0 +1,73 @@
+{
+  "verified": true,
+  "environment": "production website",
+  "verifiedOn": "2026-11-30",
+  "applicationCommit": "43c141270d538f1f98d1c6195809ec7edfb3e134",
+  "releaseToolsCommit": "0ed1a18c341d9b29677004d9b18c1f0414304941",
+  "requiredCI": "https://github.com/pablo-dryfield/krawlthroughkrakow-wordpress/actions/runs/46512955554",
+  "completeOfflineCases": 1353,
+  "supportedPassedCases": 1332,
+  "platformSkips": 21,
+  "fullProductionHTTPProtocolPassedExactlyOnce": true,
+  "applicationFilesChanged": 481,
+  "addedFiles": 235,
+  "removedFiles": 0,
+  "compiledPayloadFiles": 2382,
+  "environmentVariants": 17,
+  "independentFTPReadbacks": 481,
+  "otherCapturedFilesExact": 1917,
+  "backupMembers": 250,
+  "selectedRows": {
+    "posts": 867,
+    "postmeta": 7793,
+    "options": 119,
+    "terms": 51,
+    "term_taxonomy": 51,
+    "term_relationships": 361,
+    "termmeta": 0
+  },
+  "rawDatabaseExact": false,
+  "qualifiedAutomaticComponents": [
+    "ecwid_last_api_cache_check",
+    "ecwid_store_shortcode_used",
+    "ecwid_plugin_data.products_cache_valid_from",
+    "ecwid_plugin_data.profile_cache_valid_from",
+    "ecwid_plugin_data.pages_valid_from",
+    "postmeta.75503.et_enqueued_post_fonts"
+  ],
+  "allOtherSelectedDatabaseComponentsExact": true,
+  "explicitDatabaseWrites": 0,
+  "activationWrites": 0,
+  "commerceWrites": 0,
+  "realMessages": 0,
+  "orders": 0,
+  "nativeRefreshURLs": 118,
+  "edgeRequests": 7,
+  "edgePrefixes": 534,
+  "exactHomeDeviceObjects": 8,
+  "hostedChecks": 757,
+  "hostedViews": 98,
+  "http": {
+    "origin": {
+      "checks": 6889,
+      "responses": 348,
+      "assets": 119,
+      "proofSHA256": "4d75c7a1c901076bb4a6fd0eabe2334938946e885cc51314a6f6fcf5ba9027ef"
+    },
+    "normal": {
+      "checks": 6889,
+      "responses": 348,
+      "assets": 119,
+      "proofSHA256": "2e4f1fdc7b29fc8000f2c4ed0ade790c19eae79bcc29e6465a8dd5e2f6d08c05"
+    },
+    "warm": {
+      "checks": 7237,
+      "responses": 348,
+      "assets": 119,
+      "proofSHA256": "6d98f725f3fff46085b6535a084046c4768125ed5751e026d6a0dbb98b4d1717"
+    }
+  },
+  "temporaryHelpersRemoved": true,
+  "privateAnalyticsExcludedFromGit": true,
+  "sourceWorkflow": "PR149 current candidate CI accepted; final documentation/main source closure tracked independently."
+}
