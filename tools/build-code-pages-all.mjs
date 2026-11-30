@@ -434,7 +434,7 @@ try {
       if(contentRevisions.length||bookingRevisions.length)report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};
       const schemaFacts=await page.evaluate(codePageSchemaFacts);
       const title=codePageTitle(route.route,capture.title),description=codePageHeadDescription(route.route,codePageDescription(route.route,capture.metadata.description));
-      const schema=buildCodePageSchema({route:route.route,kind:route.kind,
+      let schema=buildCodePageSchema({route:route.route,kind:route.kind,
         description,facts:schemaFacts,
         routes:manifest.routes,inherited:capture.metadata.schema});
       const hasFeaturedSchemaImage=schema.some(item=>(item['@graph']||[item]).some(entity=>entity['@type']==='BlogPosting'&&entity.image));
@@ -453,6 +453,10 @@ try {
       }
       const ownerCopy=await page.evaluate(reviseNonBlogOwnerCopy,{key:route.key,revision:nonBlogOwnerCopy.find(row=>row.key===route.key)});
       if(ownerCopy.length){contentRevisions.push(...ownerCopy);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
+      // A reviewed owner headline also labels its WebPage and final breadcrumb.
+      // Read the final DOM rather than retaining the pre-owner wording.
+      if(ownerCopy.length)schema=buildCodePageSchema({route:route.route,kind:route.kind,description,
+        facts:await page.evaluate(codePageSchemaFacts),routes:manifest.routes,inherited:capture.metadata.schema});
       const portable=await page.evaluate(()=>document.body.innerHTML);
       const [shell, main] = portable.split('\n__KTK_SPLIT_MAIN__\n');
       if (!main || !shell.includes('__KTK_PAGE_MAIN_CONTENT__')) throw new Error('Template split failed');

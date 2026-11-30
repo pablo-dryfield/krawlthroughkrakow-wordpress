@@ -6,6 +6,13 @@ const ownerTargets={
   'how-to-join':['.et_pb_text_1 .et_pb_text_inner','.et_pb_blurb_2 .et_pb_module_header > span','.et_pb_cta_0 .et_pb_promo_description > [data-ktk-offer-copy]'],
   contact:['[data-ktk-operator-details]'],
   'krakow-hen-do':[...Array.from({length:7},(_,i)=>'.et_pb_text_'+i+' .et_pb_text_inner'),'.et_pb_heading_3 h2'],
+  'krakow-nightlife':Array.from({length:8},(_,i)=>'.et_pb_text_'+i+' > .et_pb_text_inner'),
+  'krakow-stag-do':[
+    ...Array.from({length:16},(_,i)=>i).filter(i=>i!==4).map(i=>'.et_pb_column > .et_pb_text_'+i+' > .et_pb_text_inner'),
+    '.et_pb_heading_3 h2','.et_pb_heading_5 h2',
+    ...[4,16].flatMap(i=>[1,2].map(j=>'.et_pb_text_'+i+' > .et_pb_text_inner > .et_pb_text_'+j+' > .et_pb_text_inner')),
+    '.et_pb_text_17 > .et_pb_text_inner > .et_pb_text_1 > .et_pb_text_inner'
+  ],
   faqs:['.et_pb_text_1 .et_pb_text_inner',...Array.from({length:12},(_,i)=>'.et_pb_accordion_item_'+i+' .et_pb_toggle_content'),'.et_pb_text_2 .et_pb_text_inner','.et_pb_text_5 .et_pb_text_inner']
 };
 
@@ -73,7 +80,8 @@ export function reviseNonBlogOwnerCopy({key,revision}) {
     for(const n of replacement.querySelectorAll('*')){
       const href=n.getAttribute('href')||'';
       const paragraphStyle=key==='krakow-hen-do'&&n.tagName==='P';
-      if(!['P','A','STRONG','B','SPAN','EM','I','BR',...(key==='krakow-hen-do'?['H3','UL','LI']:[])].includes(n.tagName)||[...n.attributes].some(a=>!(n.tagName==='A'&&['href','target','rel'].includes(a.name)||paragraphStyle&&a.name==='style'&&a.value==='text-align: justify;'))||n.tagName==='A'&&!/^__KTK_HOME_URL__[a-z0-9/#-]+$/.test(href)&&!(revision.externalLinks||[]).includes(href))throw Error('Inert owner prose and reviewed destinations required');
+      const semanticTags=key==='krakow-nightlife'?['H1','H2','H3']:['krakow-hen-do','krakow-stag-do'].includes(key)?['H3','UL','LI']:[];
+      if(!['P','A','STRONG','B','SPAN','EM','I','BR',...semanticTags].includes(n.tagName)||[...n.attributes].some(a=>!(n.tagName==='A'&&['href','target','rel'].includes(a.name)||paragraphStyle&&a.name==='style'&&a.value==='text-align: justify;'))||n.tagName==='A'&&!/^__KTK_HOME_URL__[a-z0-9/#-]+$/.test(href)&&!(revision.externalLinks||[]).includes(href))throw Error('Inert owner prose and reviewed destinations required');
     }
     if(edit.mode==='after')target.insertAdjacentHTML('afterend',replacement.innerHTML);else target.innerHTML=replacement.innerHTML;
   }

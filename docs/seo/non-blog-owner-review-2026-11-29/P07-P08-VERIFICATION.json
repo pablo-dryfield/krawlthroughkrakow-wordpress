@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-30",
+  "environment": "local-only",
+  "baselineCommit": "42568f350b7500884c128ebf57a1371ebc707841",
+  "ownerBatches": [
+    7,
+    8
+  ],
+  "P07": "C01-C08 production; C05 16 years running; C07 nearly all; C09-C14 current",
+  "P08": "C01-C20 production wording; C21 current SEO structure; C22-C26 current",
+  "awardClaim": "owner confirms 16 consecutive award years; not independently substantiated",
+  "notesImplemented": false,
+  "buildRoutes": 116,
+  "buildChecks": 2320,
+  "relatedContracts": 24,
+  "phpChecks": 894,
+  "localChecks": 209,
+  "localViews": 24,
+  "localPassed": true,
+  "changedApplicationFiles": [
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/krakow-nightlife.html",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/krakow-stag-do.html",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/pages/krakow-nightlife.php"
+  ],
+  "otherApplicationFilesExact": 2477,
+  "schemaCorrection": "only Nightlife WebPage name and final breadcrumb label match its restored visible H1",
+  "unchangedAssets": "shared styles/scripts, media/gallery/form/booking markup and other page definitions",
+  "blockedBrowserRequests": [],
+  "browserScriptErrors": [],
+  "stagKeyboardCarouselsPerJsView": 9,
+  "stagOtherUnchangedGalleries": 6,
+  "existingStagTitleIssue": "320px JS BOOK NOW overlaps unchanged H1 edge; identical baseline geometry in four JS/no-JS controls; retained under C22 keep instruction",
+  "evidenceFiles": {
+    "BASELINE.json": "1cae164237dc9539ce986237536ad94534cb45e2790e71336e8bf771c00c8165",
+    "FINAL-CHOICES.json": "8658a5fa7ff89489e8c0b3c9f1074163bb8a3bae77e250a71f2160324b92297a",
+    "krakow-nightlife-ROOTS.json": "0309a857bf8041d4495892e2f493a1c990fc361b59a855ac1d4871c59978f2e3",
+    "krakow-stag-do-ROOTS.json": "51dd1c0ad79e0d19311ca750d95f59626bd7327b70244f55f1e40d9c106f2b14",
+    "BUILD.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "BUILD-VERIFICATION.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4",
+    "CONTRACTS.log": "d1635cf162b114c14a0c247d1c4b33189957421756764b8746a859bfd426a457",
+    "PHP.log": "2292706f53b411c70779d6ceb039929bbff98e39d2ec1b32538a412f9d797dc9",
+    "LOCAL-VERIFIED.json": "c680f44e1d64817dc616fe9c8fac61a1e74ac76a65ab96805fa286c83a891840",
+    "EXISTING-TITLE-CONTROL.json": "30648c46bfddca2997e394f0ac6ceafede040fc2b69f2808535a34b4f32fa08f"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-30T14:22:41.723Z",
+  "startedAt": "2026-11-30T14:41:50.310Z",
   "built": [
     "post-2020-krakow-nightlife-guide",
     "post-all-you-need-to-know-about-visiting-auschwitz",
@@ -11200,6 +11200,46 @@
         {
           "type": "social-link-name",
           "label": "X"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_0 > .et_pb_text_inner",
+          "id": "P07-C01"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_1 > .et_pb_text_inner",
+          "id": "P07-C02"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_2 > .et_pb_text_inner",
+          "id": "P07-C03"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_3 > .et_pb_text_inner",
+          "id": "P07-C04"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_4 > .et_pb_text_inner",
+          "id": "P07-C05"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_5 > .et_pb_text_inner",
+          "id": "P07-C06"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_6 > .et_pb_text_inner",
+          "id": "P07-C07"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_7 > .et_pb_text_inner",
+          "id": "P07-C08"
         }
       ],
       "bookings": [
@@ -11697,6 +11737,116 @@
         },
         {
           "type": "owner-non-blog-visible-copy"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_0 > .et_pb_text_inner",
+          "id": "P08-C01"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_1 > .et_pb_text_inner",
+          "id": "P08-C02"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_2 > .et_pb_text_inner",
+          "id": "P08-C03"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_heading_3 h2",
+          "id": "P08-C04"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_3 > .et_pb_text_inner",
+          "id": "P08-C05"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_4 > .et_pb_text_inner > .et_pb_text_1 > .et_pb_text_inner",
+          "id": "P08-C06"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_4 > .et_pb_text_inner > .et_pb_text_2 > .et_pb_text_inner",
+          "id": "P08-C06"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_heading_5 h2",
+          "id": "P08-C07"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_5 > .et_pb_text_inner",
+          "id": "P08-C08"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_6 > .et_pb_text_inner",
+          "id": "P08-C09"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_7 > .et_pb_text_inner",
+          "id": "P08-C10"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_8 > .et_pb_text_inner",
+          "id": "P08-C11"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_9 > .et_pb_text_inner",
+          "id": "P08-C12"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_10 > .et_pb_text_inner",
+          "id": "P08-C13"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_11 > .et_pb_text_inner",
+          "id": "P08-C14"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_12 > .et_pb_text_inner",
+          "id": "P08-C15"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_13 > .et_pb_text_inner",
+          "id": "P08-C16"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_14 > .et_pb_text_inner",
+          "id": "P08-C17"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_column > .et_pb_text_15 > .et_pb_text_inner",
+          "id": "P08-C18"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_16 > .et_pb_text_inner > .et_pb_text_1 > .et_pb_text_inner",
+          "id": "P08-C19"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_16 > .et_pb_text_inner > .et_pb_text_2 > .et_pb_text_inner",
+          "id": "P08-C19"
+        },
+        {
+          "type": "owner-non-blog-report-choice",
+          "selector": ".et_pb_text_17 > .et_pb_text_inner > .et_pb_text_1 > .et_pb_text_inner",
+          "id": "P08-C20"
         }
       ],
       "bookings": [
@@ -14351,5 +14501,5 @@
       "targetStatus": 200
     }
   ],
-  "finishedAt": "2026-11-30T14:24:18.154Z"
+  "finishedAt": "2026-11-30T14:43:35.696Z"
 }

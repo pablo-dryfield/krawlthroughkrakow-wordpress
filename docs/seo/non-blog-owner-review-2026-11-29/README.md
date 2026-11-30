@@ -14,6 +14,8 @@
 
 [Gallery and Hen decisions, owner batches five/six](P05-P06.md) add four social links and restore P06-C01–C08 to production wording. The proposed Hen/Stag sales rewrites remain notes.
 
+[Nightlife and Stag decisions, owner batches seven/eight](P07-P08.md) restore P07-C01–C08 and P08-C01–C20 wording with the confirmed P07 phrase changes. P08-C21’s current SEO structure and C22–C26 remain; later Stag notes stay deferred.
+
 ## Initial product-naming delivery
 
 The owner requests “pub crawl” in place of “regular pub crawl” throughout P01–P20. All 20 pages were checked. Twelve contain changes: P01, P02, P03, P04, P06, P08, P09, P13, P16, P17, P18 and P20. Thirty-one text fragments now use the requested name, including the equivalent “regular crawl”, “regular Krakow pub crawl” and “regular-crawl” labels. P02 and P09 descriptions also use the name consistently in metadata and structured data. The eight other page bodies already satisfy this naming request.
