@@ -6,8 +6,9 @@ PHP=shutil.which('php')
 sha=lambda b:hashlib.sha256(b).hexdigest()
 DRIVER=r'''<?php
 define('KTK_PRODUCTION_HOME_FILES_ALLOWED',true);require $argv[1];$c=json_decode(file_get_contents($argv[2]),true);$calls=0;$fault=$argv[4]??'';
-$guard=static function()use(&$calls,$c,$fault){$calls++;if($fault==='foreign-before-rename'&&$calls===3){file_put_contents($c['target'].'/ktk-homepage-assets/a.css','foreign');}if($fault==='journal-change'&&$calls===3){file_put_contents($c['private'].'/journal.json','foreign journal');}return$fault==='protected-change'?'different':str_repeat('a',64);};
-try{$tx=new KTK_Production_Homepage_Files($c['source'],$c['target'],$c['private'],$c['plan'],$guard,str_repeat('a',64));$result=$tx->{$argv[3]}();echo json_encode(array('ok'=>true,'result'=>$result),JSON_THROW_ON_ERROR);}catch(Throwable$e){echo json_encode(array('ok'=>false,'error'=>$e->getMessage()),JSON_THROW_ON_ERROR);}
+$privateTemporaryObserved=false;
+$guard=static function()use(&$calls,$c,$fault,&$privateTemporaryObserved){$calls++;if($fault==='foreign-before-rename'&&$calls===3){file_put_contents($c['target'].'/ktk-homepage-assets/a.css','foreign');}if($fault==='journal-change'&&$calls===3){file_put_contents($c['private'].'/journal.json','foreign journal');}if($fault==='strict-inventory'){$privateTemporaryObserved=$privateTemporaryObserved||count(glob($c['private'].'/replacement-*.tmp'))>0;$files=array();foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($c['target'],FilesystemIterator::SKIP_DOTS))as$f)if($f->isFile()){$n=str_replace('\\','/',substr($f->getPathname(),strlen($c['target'])+1));if(!isset($c['plan'][$n]))$files[$n]=hash_file('sha256',$f->getPathname());}ksort($files);if($files!==$c['protected'])return'changed-public-inventory';}return$fault==='protected-change'?'different':str_repeat('a',64);};
+try{$tx=new KTK_Production_Homepage_Files($c['source'],$c['target'],$c['private'],$c['plan'],$guard,str_repeat('a',64));$result=$tx->{$argv[3]}();echo json_encode(array('ok'=>true,'result'=>$result,'privateTemporaryObserved'=>$privateTemporaryObserved),JSON_THROW_ON_ERROR);}catch(Throwable$e){echo json_encode(array('ok'=>false,'error'=>$e->getMessage()),JSON_THROW_ON_ERROR);}
 '''
 @unittest.skipUnless(PHP,'PHP required for filesystem fixture')
 class HomepageFileTransactionTests(unittest.TestCase):
@@ -41,5 +42,9 @@ class HomepageFileTransactionTests(unittest.TestCase):
  def test_other_namespaces_and_traversal_are_rejected(self):
   for name in ['ktk-code-pages.php','ktk-homepage-assets/../secret','../wp-config.php','ktk-homepage-assets//file']:
    old=self.config['plan'];self.config['plan']={name:{'before':None,'after':sha(b'new')}};self.assertFalse(self.call('prepare')['ok']);self.config['plan']=old;self.assert_original()
+ def test_full_public_inventory_guard_never_sees_the_owned_private_replacement(self):
+  foreign=self.target/'unrelated.php';foreign.write_bytes(b'protected unrelated bytes');self.config['protected']={'unrelated.php':sha(foreign.read_bytes())}
+  self.assertTrue(self.call('prepare','strict-inventory')['ok']);applied=self.call('apply','strict-inventory');self.assertTrue(applied['ok'],applied);self.assertTrue(applied['privateTemporaryObserved']);self.assertFalse(list(self.private.glob('replacement-*.tmp')))
+  rolled=self.call('rollback','strict-inventory');self.assertTrue(rolled['ok'],rolled);self.assertTrue(rolled['privateTemporaryObserved']);self.assertEqual(foreign.read_bytes(),b'protected unrelated bytes');self.assertFalse(list(self.private.glob('replacement-*.tmp')))
 
 if __name__=='__main__':unittest.main()
