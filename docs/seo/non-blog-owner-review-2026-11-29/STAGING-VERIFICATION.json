@@ -750,5 +750,82 @@
     "applicationChanges": 0,
     "newWholeFileExceptions": 0,
     "newDisabledDetectors": 0
+  },
+  "sourceStyleContractFollowup": {
+    "run": 46483906115,
+    "module": "tools.tests.test_content_accessibility",
+    "observedGroupTests": 664,
+    "observedGroupFailures": 1,
+    "observedExistingSkips": 7,
+    "correctedFocusedTests": 4,
+    "correctedFocusedPasses": 4,
+    "originalSharedCSSExact": true,
+    "approvedPostludes": [
+      "competition/group containment",
+      "About Us owner layout"
+    ],
+    "applicationChanges": 0
+  },
+  "sourceAdditionalContractFollowup": {
+    "run": 46483906115,
+    "observedGroupTests": 664,
+    "observedExistingSkips": 14,
+    "observedErrors": 1,
+    "observedFailures": 1,
+    "correctedModules": [
+      "tools.tests.test_content_accessibility",
+      "tools.tests.test_nye_content",
+      "tools.tests.test_seo_discovery_publisher"
+    ],
+    "focusedTests": 20,
+    "focusedPasses": 20,
+    "historicalArticleRootsSourceBound": true,
+    "publisherGuardUnchanged": true,
+    "changedFixtureDefinitionRejected": true,
+    "applicationChanges": 0
+  },
+  "currentDiscoveryReadOnlyProof": {
+    "requests": [
+      {
+        "path": "sitemap.xml",
+        "status": 200,
+        "sha256": "fc5f7c2d8c6b6437f7ab581d4d412741582ddb2d864d2bd93404f4c491de94e4",
+        "entries": 2,
+        "noindex": true,
+        "noStore": true,
+        "cache": "BYPASS"
+      },
+      {
+        "path": "content.xml",
+        "status": 200,
+        "sha256": "e608fe841d063bd38cd2552e4d5b544756625ed36239fbc2df6147080d0b9d4f",
+        "entries": 116,
+        "noindex": true,
+        "noStore": true,
+        "cache": "BYPASS"
+      },
+      {
+        "path": "storefront.xml",
+        "status": 200,
+        "sha256": "cfb927dd1d1fcd34507617e07132a8e1682a7aa6f89340316300da4d8e880a82",
+        "entries": 7,
+        "noindex": true,
+        "noStore": true,
+        "cache": "BYPASS"
+      },
+      {
+        "path": "robots.txt",
+        "status": 200,
+        "sha256": "df092723ed1bd1984911d9330c90623e211210151d1396e0aa8cb32ad27b62cd",
+        "entries": 0,
+        "noindex": true,
+        "noStore": true,
+        "cache": "BYPASS"
+      }
+    ],
+    "proofSHA256": "6bc6b2953b43c54a696cfedf2ff42e7d8ab835a5f5adc4940d88981d39d91d42",
+    "applicationChanges": 0,
+    "catalogExpansion": false,
+    "publicationOrPurge": false
   }
 }

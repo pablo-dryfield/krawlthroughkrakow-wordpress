@@ -16,6 +16,29 @@ module = importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(module)
 
 
 class PublisherTests(unittest.TestCase):
+    def fresh_local_fixture(self, directory):
+        """Bind a synthetic publisher payload to actual current definitions.
+
+        Retained historical build data is not fresh publication evidence. Keep
+        its real refusal intact while testing freshness in an isolated payload.
+        """
+        local = Path(directory) / 'fixture-owned'
+        data = json.loads((module.LOCAL / module.FILES[1]).read_text())
+        self.assertEqual(len(data['sourceHashes']), 117)
+        for name in data['sourceHashes']:
+            self.assertRegex(name, r'^ktk-code-pages-assets/(?:registry\.php|pages/[a-z0-9-]+\.php)$')
+            source = (module.LOCAL / name).read_bytes()
+            target = local / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(source)
+            data['sourceHashes'][name] = module.sha(source)
+        for name in module.FILES:
+            target = local / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((module.LOCAL / name).read_bytes())
+        (local / module.FILES[1]).write_text(json.dumps(data))
+        return local
+
     def test_targets_are_only_three_owned_staging_files(self):
         for name in module.FILES: self.assertTrue(module.remote_path(name).startswith('/public_html/staging/'))
         for name in ['../wp-config.php','ktk-code-pages.php','/public_html/robots.txt','ktk-seo-sitemap-assets/../a.php']:
@@ -39,15 +62,29 @@ class PublisherTests(unittest.TestCase):
 
     def test_fresh_payload_evidence_required(self):
         with tempfile.TemporaryDirectory(dir=module.ROOT / 'docs/seo') as directory, patch.object(module,'OUT',Path(directory)):
-            report = self.write_evidence(directory)
-            self.assertEqual(set(module.local_payload()),set(module.FILES))
-            for field in ['dataSha256','policySha256']:
-                broken = copy.deepcopy(report); broken[field] = 'invalid'
-                (Path(directory) / 'build.json').write_text(json.dumps(broken))
-                with self.subTest(field=field), self.assertRaises(RuntimeError): module.local_payload()
-            report['checkedAt'] = (datetime.now(timezone.utc)-timedelta(days=2)).isoformat()
-            (Path(directory) / 'build.json').write_text(json.dumps(report))
-            with self.assertRaises(RuntimeError): module.local_payload()
+            fixture = self.fresh_local_fixture(directory)
+            with patch.object(module, 'LOCAL', fixture):
+                report = self.write_evidence(directory)
+                self.assertEqual(set(module.local_payload()),set(module.FILES))
+                for field in ['dataSha256','policySha256']:
+                    broken = copy.deepcopy(report); broken[field] = 'invalid'
+                    (Path(directory) / 'build.json').write_text(json.dumps(broken))
+                    with self.subTest(field=field), self.assertRaises(RuntimeError): module.local_payload()
+                report['checkedAt'] = (datetime.now(timezone.utc)-timedelta(days=2)).isoformat()
+                (Path(directory) / 'build.json').write_text(json.dumps(report))
+                with self.assertRaises(RuntimeError): module.local_payload()
+
+    def test_changed_definition_still_refuses_a_freshly_bound_fixture(self):
+        with tempfile.TemporaryDirectory(dir=module.ROOT / 'docs/seo') as directory, patch.object(module, 'OUT', Path(directory)):
+            fixture = self.fresh_local_fixture(directory)
+            with patch.object(module, 'LOCAL', fixture):
+                self.write_evidence(directory)
+                module.local_payload()
+                data = json.loads((fixture / module.FILES[1]).read_text())
+                target = fixture / next(iter(data['sourceHashes']))
+                target.write_bytes(target.read_bytes() + b'\n/* changed fixture */\n')
+                with self.assertRaisesRegex(RuntimeError, 'Content definitions changed'):
+                    module.local_payload()
 
     def test_redirect_noindex_unknown_status_evidence_cannot_pass(self):
         for field,value in [('status',301),('status',404),('canonical','https://krawlthroughkrakow.com/other/')]:
