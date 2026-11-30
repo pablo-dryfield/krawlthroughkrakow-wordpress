@@ -28,6 +28,8 @@ Owner batches eleven–thirteen, accepted on 30 November 2026:
 
 All seventeen items retain their current reviewed implementation, including earlier owner-approved product naming. This is a local decision record with no application-file change or new staging delivery. The existing local-only release scope and operational roadmap counts remain unchanged.
 
+[Drinking Games decisions, owner batch fourteen](P14.md) restore C02–C05 production wording and revise C01 around breaking the ice and the selected Jenga-block challenges. C06–C10 technical improvements remain, including direct PDF/guide links and the PDF size notice.
+
 ## Deferred content notes
 
 - 30 November 2026, owner note for later: create an AI-assisted blog about **New Year's Eve in Krakow 2027**. This is a future content idea; confirm the intended event date when preparing its brief.

@@ -3,6 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 const ownerTargets={
   gallery:['.et_pb_heading_0'],
   'meeting-point':['.et_pb_text_1 .et_pb_text_inner'],
+  'pub-crawl-drinking-games':[...Array.from({length:5},(_,i)=>'.et_pb_text_'+i+' .et_pb_text_inner'),'.et_pb_heading_1 h2'],
   'about-us':['.et_pb_text_4 h3','.et_pb_text_5 .et_pb_text_inner','.et_pb_text_12 .et_pb_text_inner > p:nth-of-type(2)','[data-ktk-operator-details]'],
   'how-to-join':['.et_pb_text_1 .et_pb_text_inner','.et_pb_blurb_2 .et_pb_module_header > span','.et_pb_cta_0 .et_pb_promo_description > [data-ktk-offer-copy]'],
   contact:['[data-ktk-operator-details]'],
@@ -84,9 +85,10 @@ export function reviseNonBlogOwnerCopy({key,revision}) {
     const replacement=target.cloneNode(false);replacement.innerHTML=edit.html;
     for(const n of replacement.querySelectorAll('*')){
       const href=n.getAttribute('href')||'';
+      const existingGamesPdf=key==='pub-crawl-drinking-games'&&href==='__KTK_HOME_URL__wp-content/uploads/2020/04/Jenga.pdf';
       const paragraphStyle=key==='krakow-hen-do'&&n.tagName==='P';
       const semanticTags=key==='krakow-nightlife'?['H1','H2','H3']:['krakow-hen-do','krakow-stag-do'].includes(key)?['H3','UL','LI']:[];
-      if(!['P','A','STRONG','B','SPAN','EM','I','BR',...semanticTags].includes(n.tagName)||[...n.attributes].some(a=>!(n.tagName==='A'&&['href','target','rel'].includes(a.name)||paragraphStyle&&a.name==='style'&&a.value==='text-align: justify;'))||n.tagName==='A'&&!/^__KTK_HOME_URL__[a-z0-9/#-]+$/.test(href)&&!(revision.externalLinks||[]).includes(href))throw Error('Inert owner prose and reviewed destinations required');
+      if(!['P','A','STRONG','B','SPAN','EM','I','BR',...semanticTags].includes(n.tagName)||[...n.attributes].some(a=>!(n.tagName==='A'&&['href','target','rel'].includes(a.name)||paragraphStyle&&a.name==='style'&&a.value==='text-align: justify;'))||n.tagName==='A'&&!/^__KTK_HOME_URL__[a-z0-9/#-]+$/.test(href)&&!existingGamesPdf&&!(revision.externalLinks||[]).includes(href))throw Error('Inert owner prose and reviewed destinations required');
     }
     if(edit.mode==='after')target.insertAdjacentHTML('afterend',replacement.innerHTML);else target.innerHTML=replacement.innerHTML;
   }

@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-30",
+  "environment": "local-only",
+  "baselineCommit": "0af966988c29075419333aa97aff6653a595e57e",
+  "ownerBatch": 14,
+  "C01": "production-style icebreaker/block challenges; thumb war and wildest fantasies; no drunk/downing-shot wording; direct named PDF and guide retained",
+  "C02-C05": "production words restored exactly",
+  "C06-C10": "current technical improvements retained",
+  "relatedLabel": "Jenga heading remains H2; download label also omits Drunken",
+  "deadCommentInvitation": "replaced by existing guide onward link because no comment form exists",
+  "buildRoutes": 116,
+  "buildChecks": 2320,
+  "relatedContracts": 26,
+  "phpChecks": 894,
+  "localChecks": 156,
+  "focusedViews": 12,
+  "changedApplicationFiles": [
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/pub-crawl-drinking-games.html"
+  ],
+  "otherApplicationFilesExact": 2479,
+  "blockedBrowserRequests": [],
+  "browserScriptErrors": [],
+  "pdfDownloadedOrChanged": false,
+  "evidenceFiles": {
+    "BASELINE.json": "4dbb23dccc8a351a0f5cb0a94fe728a026ed42212464a60c01710bbcdfc73016",
+    "ORIGINAL.html": "687f23277ea15c520e84bfc60ccfd335637fc30009fae68e550b2a5122287082",
+    "FINAL-CHOICES.json": "e4f92b0ec666aa31e5bab71fcd98b9d66da700228b28188907ed5e80531e7e23",
+    "PRODUCTION-CHOICES.json": "d4b73f9c4aa722e0c1c16c4f3b02ca0c40031c6b70349a3d419efe277f30e354",
+    "BUILD.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "BUILD-VERIFICATION.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4",
+    "CONTRACTS.log": "a084cecaa7fcb72f6fdae49f739c15a7cc3934fa40d41e0690a62758a2b845c8",
+    "PHP.log": "2292706f53b411c70779d6ceb039929bbff98e39d2ec1b32538a412f9d797dc9",
+    "LOCAL-VERIFIED.json": "89b11b8e41cb8c1e2d00a39a4e296a0c1560f5aacab8977eeb8359eb6aad9b10"
+  }
+}
