@@ -27,6 +27,27 @@ def encode_definition(data):
     value=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('\\','\\\\').replace("'","\\'")
     return (PREFIX+"'"+value+"', true);\n").encode('utf-8')
 
+def production_svg_dispatcher(value):
+    before=b'~^/staging/wp-content/mu-plugins/ktk-homepage-assets/hero-statue-(regular|seasonal)[.]svg$~D'
+    after=b'~^/wp-content/mu-plugins/ktk-homepage-assets/hero-statue-(regular|seasonal)[.]svg$~D'
+    if value.count(before)!=1 or after in value:raise ValueError('One exact staging SVG route guard required')
+    result=value.replace(before,after)
+    if result.replace(after,before)!=value:raise ValueError('SVG environment substitution inverse failed')
+    return result
+
+def preserve_production_form_runtime(candidate,original):
+    marker=b"  document.querySelectorAll('form[data-ktk-form]').forEach("
+    def region(value):
+        if value.count(marker)!=1:raise ValueError('One exact form initializer required')
+        start=value.index(marker);end=re.search(rb'^\}\)\(\);\s*$',value[start:],re.M)
+        if not end:raise ValueError('Exact main runtime closure required')
+        stop=start+end.start();block=value[start:stop]
+        if not block.endswith(b'  });\n'):raise ValueError('Form initializer must be the final main-runtime operation')
+        return start,stop,block
+    begin,end,new=region(candidate);_,_,old=region(original);result=candidate[:begin]+old+candidate[end:]
+    if result[:begin]+new+result[begin+len(old):]!=candidate:raise ValueError('Form runtime inverse failed')
+    return result
+
 def preserve_form(candidate, original, new_definition, old_definition, key):
     if key not in KEYS: raise ValueError('Exact seven registered form keys only')
     fresh=definition(new_definition);prior=definition(old_definition)
@@ -65,10 +86,12 @@ def main():
     # Keep the existing production handler byte for byte. It keeps both the
     # current Divi mail transport and the existing CF7 API; no OmniLodge switch.
     handler='ktk-code-pages-assets/forms.php';overrides[handler]=captured(handler)
+    runtime='ktk-code-pages-assets/runtime.js';overrides[runtime]=preserve_production_form_runtime((local/runtime).read_bytes(),captured(runtime))
+    svg='ktk-homepage-assets/svg-delivery.php';overrides[svg]=production_svg_dispatcher((local/svg).read_bytes())
     destination.mkdir(parents=True)
     for name,value in overrides.items():
         output=destination/'variants'/name;output.parent.mkdir(parents=True,exist_ok=True);output.write_bytes(value);payload[name]={'source':str(output),'sha256':sha(value),'variant':True}
-    report={'schemaVersion':1,'applicationCommit':subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip(),'sourceMuPluginFiles':len(names),'payload':payload,'productionInputs':proof_inputs,'preservedFormKeys':list(KEYS),'variantFiles':len(overrides),'productionWrites':0,'databaseWrites':0,'realMessages':0,'boundary':'Website content/home assets only; seven production form roots, definitions and transport retained. No storefront, account, global integration or consent configuration promotion.'}
+    report={'schemaVersion':1,'applicationCommit':subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip(),'sourceMuPluginFiles':len(names),'payload':payload,'productionInputs':proof_inputs,'preservedFormKeys':list(KEYS),'variantFiles':len(overrides),'productionSvgRouteVariant':True,'productionWrites':0,'databaseWrites':0,'realMessages':0,'boundary':'Website content/home assets only; seven production form roots, definitions and transport retained; SVG dispatcher accepts the production asset route. No storefront, account, global integration or consent configuration promotion.'}
     (destination/'manifest.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps({k:v for k,v in report.items()if k not in ('payload','productionInputs')}|{'payloadFiles':len(payload)}))
 
 if __name__=='__main__':main()

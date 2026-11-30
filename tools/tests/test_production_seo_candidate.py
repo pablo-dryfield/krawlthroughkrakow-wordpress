@@ -32,5 +32,13 @@ class ProductionCandidateTests(unittest.TestCase):
         root=Path(__file__).resolve().parents[2]/'staging/wp-content/mu-plugins/ktk-code-pages-assets/pages'
         for key in m.KEYS:
             data=m.definition((root/(key+'.php')).read_bytes());self.assertEqual(data['key'],key);self.assertEqual(m.definition(m.encode_definition(data)),data)
+    def test_svg_environment_variant_is_exact_and_rejects_ambiguous_routes(self):
+        path=Path(__file__).resolve().parents[2]/'staging/wp-content/mu-plugins/ktk-homepage-assets/svg-delivery.php';original=path.read_bytes();value=m.production_svg_dispatcher(original);self.assertNotEqual(value,original);self.assertEqual(value.replace(b'~^/wp-content/',b'~^/staging/wp-content/'),original)
+        for invalid in [b'no matching route',original+original,value]:
+            with self.assertRaises(ValueError):m.production_svg_dispatcher(invalid)
+    def test_existing_form_runtime_is_preserved_without_reverting_navigation(self):
+        before=b"const old=true;\n  document.querySelectorAll('form[data-ktk-form]').forEach(form=>{\n oldForm();\n  });\n})();\n";after=b"const reviewed=true;\n  document.querySelectorAll('form[data-ktk-form]').forEach((form,i)=>{\n newForm();\n  });\n})();\n/* progressive navigation retained */\n";result=m.preserve_production_form_runtime(after,before);self.assertEqual(result,after.replace(b'forEach((form,i)=>{\n newForm();',b'forEach(form=>{\n oldForm();'))
+        for invalid in [b'no initializer',before+before,before.replace(b'})();',b'missing closure')]:
+            with self.assertRaises(ValueError):m.preserve_production_form_runtime(after,invalid)
 
 if __name__=='__main__':unittest.main()
