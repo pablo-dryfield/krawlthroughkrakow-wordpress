@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-30",
+  "environment": "local-only",
+  "baselineCommit": "3480e41681aa7e58fc84fa1d77382c9a5f295bd3",
+  "ownerBatch": 17,
+  "choices": "C01-C09 production plus requested corrections; C10-C15 current technical implementation retained",
+  "figures": "owner-provided 18 years and more than 50,000 students; no independent census",
+  "referral": "Studtrips removed; descriptive same-page link to #et_pb_contact_name_0",
+  "nativeFocusCases": 24,
+  "activationModes": [
+    "mouse",
+    "keyboard"
+  ],
+  "javaScriptStates": [
+    true,
+    false
+  ],
+  "scrollGeometryToleranceCssPixels": 1,
+  "syntheticTokenGets": 12,
+  "remoteRequestsForwarded": 0,
+  "formSubmissions": 0,
+  "buildRoutes": 116,
+  "buildChecks": 2320,
+  "relatedContracts": 26,
+  "phpChecks": 894,
+  "localChecks": 173,
+  "changedApplicationFiles": [
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/student-trips-poland.html"
+  ],
+  "otherApplicationFilesExact": 2479,
+  "formMarkupChanged": false,
+  "sharedRuntimeChanged": false,
+  "sharedStylesChanged": false,
+  "evidenceFiles": {
+    "BASELINE.json": "a184f1f73111737a32a829394115da692e1e27f88aedd05d0fa5e10987b3c6dc",
+    "ORIGINAL.html": "c0b0e0b298b389217f00acececafea43d2728d1b672fa85102cbd2d163b72aa0",
+    "FINAL-CHOICES.json": "af4ad9156fb26f4a9ee57cc6be047a55bf868c57e39a52672248e75cb4512f92",
+    "PREPARED-GRAMMAR-WRAPPERS.json": "fe668eb175921bb2b858fef64f0408af2486f55b38e55851b29352b0a425ba41",
+    "FOCUS-PREFLIGHT.json": "2b4e384aa05b2fbbf697912b6dc82c7ff313071c4a13485bf43b36b048262f34",
+    "FOCUS-LINK-DIAGNOSTIC.json": "9feb85c350d2e747a1dad838864686dde105abc01b16a64ae2562f2e5983f1c9",
+    "BUILD-FIRST.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "BUILD.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "BUILD-VERIFICATION.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4",
+    "BUILD-VERIFICATION-FORM-METADATA.log": "1241dffd1a7e9fa09a40a2f4f9b9b413fc8be6a7484039d4718d22fd492584ad",
+    "CONTRACTS.log": "6ffa7628185a72ae3154ef409fbebdcb61fb047b261ef4d94cdb765b930d047b",
+    "PHP.log": "2292706f53b411c70779d6ceb039929bbff98e39d2ec1b32538a412f9d797dc9",
+    "LOCAL-VERIFIED.json": "962208c020307978059f123de3f9aae389a54ca1dcb5b91e79b292a0796fa265",
+    "LOCAL-SUBPIXEL-SCROLL.log": "fe31d2fde0d790272ee0c5fd873e1bf95dc6673bb9169aa1521b39aa606f2e77",
+    "EXISTING-SEND-CLEARANCE-CONTROL.json": "725f8f4b212154c51ec451f0cff605ed86141346da06ef5e7eeb843e6336627f"
+  },
+  "existingLayoutObservation": "At 320px the existing BOOK NOW tab partly covers Send at Name focus; old/new prose control has identical rectangles within one CSS pixel; kept under C11 styling choice."
+}

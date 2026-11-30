@@ -32,6 +32,8 @@ All seventeen items retain their current reviewed implementation, including earl
 
 [Jobs and Stags/Hens decisions, owner batches fifteen/sixteen](P15-P16.md) expand the Jobs brand phrase and restore three Stags/Hens passages with the revised experience duration, complete Scotsmen-sentence removal and “pub crawl guides” label. Forms and the remaining technical implementation stay unchanged.
 
+[Student Trips decisions, owner batch seventeen](P17.md) restore C01–C09 with the selected spelling, heading and experience-figure changes. The external Studtrips referral becomes a native link that scrolls to and focuses the existing Name field; C10–C15 improvements remain.
+
 ## Deferred content notes
 
 - 30 November 2026, owner note for later: create an AI-assisted blog about **New Year's Eve in Krakow 2027**. This is a future content idea; confirm the intended event date when preparing its brief.

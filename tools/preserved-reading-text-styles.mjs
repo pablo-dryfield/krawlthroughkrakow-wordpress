@@ -59,7 +59,7 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ".et_pb_text_2 [data-ktk-group-planning-review=\"2026-11-14\"]",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "c0b0e0b298b389217f00acececafea43d2728d1b672fa85102cbd2d163b72aa0"
+    "bodySHA256": "43910802cf6207c2ff269fa349dc83746d4417230bd8af17cc95373128536cd3"
   },
   {
     "key": "tour-service-disclaimer",
