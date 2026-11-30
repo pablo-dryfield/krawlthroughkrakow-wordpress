@@ -18,6 +18,16 @@
 
 [Meeting Point, NYE and snapshot-link review, owner batches nine/ten](P09-P10.md) restore P09-C01 with a pink umbrella and Google Maps link, retain P10's current implementation apart from its direct article link, and audit every registered content route plus application/homepage templates for archive/cache wrappers.
 
+Owner batches eleven–thirteen, accepted on 30 November 2026:
+
+| Page | Comparison items | Owner choice |
+|---|---|---|
+| P11 — Other Tours | C01–C05 | Keep staging |
+| P12 — Other Bar Crawls | C01–C05 | Keep staging |
+| P13 — Privacy Policy | C01–C07 | Keep staging |
+
+All seventeen items retain their current reviewed implementation, including earlier owner-approved product naming. This is a local decision record with no application-file change or new staging delivery. The existing local-only release scope and operational roadmap counts remain unchanged.
+
 ## Deferred content notes
 
 - 30 November 2026, owner note for later: create an AI-assisted blog about **New Year's Eve in Krakow 2027**. This is a future content idea; confirm the intended event date when preparing its brief.
