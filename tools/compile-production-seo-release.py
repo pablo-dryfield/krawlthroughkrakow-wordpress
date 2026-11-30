@@ -7,6 +7,32 @@ MODULES={'FULL_STATE':'production-protected-state-core.php','FINGERPRINT':'produ
 APPLICATION='43c141270d538f1f98d1c6195809ec7edfb3e134'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 
+def production_ordered_source(name,source):
+    """Specialize ordering only; preserve the reviewed engine safety logic exactly."""
+    if name=='code-pages-update-engine.php':
+        old=b"$rank = static fn($name) => $name === self::RENDERER ? 2 : ($name === self::ASSETS . '/registry.php' ? 1 : 0);"
+        new=b"""$rank = static function(string $name): int {
+                if ($name === self::RENDERER) { return 5; }
+                if ($name === self::ASSETS . '/registry.php') { return 4; }
+                if (str_starts_with($name,self::ASSETS . '/pages/')) { return 3; }
+                if (str_starts_with($name,self::ASSETS . '/content/')) { return 2; }
+                return preg_match('/[.](?:css|js|mjs|php)$/iD',$name) ? 1 : 0;
+            };"""
+    elif name=='production-homepage-files.php':
+        old=b"$rank=static fn($n)=>$n==='ktk-homepage-shortcode.php'?4:(in_array(basename($n),array('svg-delivery.php','nojs-navigation.php','integrations.php'),true)?1:(str_ends_with($n,'.php')?2:0));"
+        new=b"""$rank=static function(string $n): int {
+            if($n==='ktk-homepage-shortcode.php'){return 5;}
+            if(basename($n)==='.htaccess'){return 4;}
+            if(in_array(basename($n),array('svg-delivery.php','nojs-navigation.php','integrations.php'),true)){return 2;}
+            if(str_ends_with($n,'.php')){return 3;}
+            return preg_match('/[.](?:css|js|mjs)$/iD',$n)?1:0;
+        };"""
+    else:return source
+    if source.count(old)!=1 or new in source:raise ValueError('One exact reviewed dependency ordering substitution required')
+    result=source.replace(old,new)
+    if result.replace(new,old)!=source:raise ValueError('Dependency ordering inverse failed')
+    return result
+
 def owned(name,home=False):
     pattern=r'^(?:ktk-homepage-shortcode\.php|ktk-homepage-assets/[A-Za-z0-9._/-]+)$'if home else r'^(?:ktk-code-pages\.php|ktk-code-pages-assets/[A-Za-z0-9._/-]+)$'
     return isinstance(name,str)and re.fullmatch(pattern,name)is not None and not set(name.split('/'))&{'','.','..'}
@@ -52,7 +78,7 @@ def compile_helper(packet,token,basename,expires,now=None):
     if not isinstance(token,str)or not re.fullmatch('[A-Za-z0-9_-]{43}',token)or not re.fullmatch(r'ktk-production-transaction-update-[a-f0-9]{32}\.php',basename)or type(expires)is not int or not now<expires<=now+7200:raise ValueError('Fresh bounded helper authentication required')
     text=(ROOT/'tools/production-seo-release-template.php').read_text(encoding='utf-8')
     for marker,name in MODULES.items():
-        source=(ROOT/'tools'/name).read_text(encoding='utf-8');assert source.startswith('<?php\n');anchor='/* __KTK_'+marker+'__ */'
+        source=production_ordered_source(name,(ROOT/'tools'/name).read_bytes()).decode('utf-8').replace('\r\n','\n');assert source.startswith('<?php\n');anchor='/* __KTK_'+marker+'__ */'
         if text.count(anchor)!=1:raise ValueError('Exact module insertion required')
         text=text.replace(anchor,source.removeprefix('<?php\n'))
     raw=json.dumps(packet,separators=(',',':'),ensure_ascii=True).encode()

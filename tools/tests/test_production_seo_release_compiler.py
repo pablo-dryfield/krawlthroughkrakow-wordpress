@@ -1,5 +1,5 @@
 """Exact-cohort/authentication compilation and pure PHP guard contracts, offline only."""
-import base64,copy,hashlib,importlib.util,json,shutil,subprocess,unittest
+import base64,copy,hashlib,importlib.util,json,shutil,subprocess,tempfile,unittest
 from pathlib import Path
 SPEC=importlib.util.spec_from_file_location('production_compiler',Path(__file__).resolve().parents[1]/'compile-production-seo-release.py');m=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(m)
 sha=lambda b:hashlib.sha256(b).hexdigest()
@@ -24,6 +24,13 @@ class CompilerTests(unittest.TestCase):
  def test_fresh_helper_identity_token_and_expiry_are_required(self):
   for token,name,expires in [('short','ktk-production-transaction-update-'+'2'*32+'.php',200),('z'*43,'../helper.php',200),('z'*43,'ktk-production-transaction-update-'+'2'*32+'.php',100),('z'*43,'ktk-production-transaction-update-'+'2'*32+'.php',7301)]:
    with self.subTest(tokenLength=len(token),name=name,expires=expires),self.assertRaises(ValueError):m.compile_helper(packet(),token,name,expires,100)
+ @unittest.skipUnless(shutil.which('php'),'PHP required for actual compiled ordering')
+ def test_production_compilation_installs_resources_before_pages_and_rewrite(self):
+  with tempfile.TemporaryDirectory()as directory:
+   root=Path(directory);engine=root/'engine.php';home=root/'home.php';engine.write_bytes(m.production_ordered_source('code-pages-update-engine.php',(m.ROOT/'tools/code-pages-update-engine.php').read_bytes()));home.write_bytes(m.production_ordered_source('production-homepage-files.php',(m.ROOT/'tools/production-homepage-files.php').read_bytes()));driver=root/'driver.php';driver.write_text("<?php define('KTK_UPDATE_ENGINE_ALLOWED',true);define('KTK_PRODUCTION_HOME_FILES_ALLOWED',true);require $argv[1];require $argv[2];$names=json_decode($argv[3],true);$r=new ReflectionMethod('KTK_Active_Content_Transaction','order');$a=$r->invoke(null,$names['content']);$c=new ReflectionClass('KTK_Production_Homepage_Files');$o=$c->newInstanceWithoutConstructor();$p=$c->getProperty('plan');$p->setValue($o,array_fill_keys($names['home'],null));$r=$c->getMethod('order');echo json_encode(array('content'=>$a,'home'=>$r->invoke($o)),JSON_THROW_ON_ERROR);")
+   names={'content':['ktk-code-pages.php','ktk-code-pages-assets/pages/a.php','ktk-code-pages-assets/runtime.js','ktk-code-pages-assets/content/a.html','ktk-code-pages-assets/styles/a.css','ktk-code-pages-assets/media/a.woff2','ktk-code-pages-assets/registry.php'],'home':['ktk-homepage-shortcode.php','ktk-homepage-assets/.htaccess','ktk-homepage-assets/hero.php','ktk-homepage-assets/svg-delivery.php','ktk-homepage-assets/parity.css','ktk-homepage-assets/a.woff2']};result=subprocess.run(['php',str(driver),str(engine),str(home),json.dumps(names)],capture_output=True,text=True);self.assertEqual(result.returncode,0,result.stderr);actual=json.loads(result.stdout);self.assertEqual(actual['content'],['ktk-code-pages-assets/media/a.woff2','ktk-code-pages-assets/runtime.js','ktk-code-pages-assets/styles/a.css','ktk-code-pages-assets/content/a.html','ktk-code-pages-assets/pages/a.php','ktk-code-pages-assets/registry.php','ktk-code-pages.php']);self.assertEqual(actual['home'],['ktk-homepage-assets/a.woff2','ktk-homepage-assets/parity.css','ktk-homepage-assets/svg-delivery.php','ktk-homepage-assets/hero.php','ktk-homepage-assets/.htaccess','ktk-homepage-shortcode.php'])
+   for name in ['code-pages-update-engine.php','production-homepage-files.php']:
+    with self.assertRaises(ValueError):m.production_ordered_source(name,b'changed ordering contract')
  @unittest.skipUnless(shutil.which('php'),'PHP required for pure state contracts')
  def test_actual_php_state_fingerprint_contracts(self):
   result=subprocess.run(['php',str(m.ROOT/'tools/tests/test_production_seo_release_guards.php')],capture_output=True,text=True);self.assertEqual(result.returncode,0,result.stderr);self.assertIn('21/21 passed',result.stdout)
