@@ -10,7 +10,7 @@ import {rewriteBookingLinks} from './booking-destinations.mjs';
 import {reviseCodePageContent} from './code-pages-content-revisions.mjs';
 import {codePageDescription, seoMetadata, validateSeoRoutes} from './code-pages-seo.mjs';
 import {preserveHeadingCss,reviseSemanticHeadings} from './semantic-headings.mjs';
-import {canonicalLinkPolicy,rewriteCanonicalLinks} from './canonical-links.mjs';
+import {canonicalLinkPolicy,rewriteCanonicalLinks,rewriteOwnedSnapshotLinks} from './canonical-links.mjs';
 import {buildCodePageSchema,codePageSchemaFacts} from './code-pages-schema.mjs';
 import {reviseAccessibilitySemantics} from './accessibility-semantics.mjs';
 import {buildContentAccessibilityStyles} from './content-accessibility-styles.mjs';
@@ -453,6 +453,8 @@ try {
       }
       const ownerCopy=await page.evaluate(reviseNonBlogOwnerCopy,{key:route.key,revision:nonBlogOwnerCopy.find(row=>row.key===route.key)});
       if(ownerCopy.length){contentRevisions.push(...ownerCopy);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
+      const snapshotLinks=await rewriteOwnedSnapshotLinks(page);
+      if(snapshotLinks.length){contentRevisions.push(...snapshotLinks.map(row=>({type:'owned-snapshot-link',...row})));report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
       // A reviewed owner headline also labels its WebPage and final breadcrumb.
       // Read the final DOM rather than retaining the pre-owner wording.
       if(ownerCopy.length)schema=buildCodePageSchema({route:route.route,kind:route.kind,description,

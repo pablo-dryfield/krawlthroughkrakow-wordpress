@@ -16,6 +16,8 @@
 
 [Nightlife and Stag decisions, owner batches seven/eight](P07-P08.md) restore P07-C01–C08 and P08-C01–C20 wording with the confirmed P07 phrase changes. P08-C21’s current SEO structure and C22–C26 remain; later Stag notes stay deferred.
 
+[Meeting Point, NYE and snapshot-link review, owner batches nine/ten](P09-P10.md) restore P09-C01 with a pink umbrella and Google Maps link, retain P10's current implementation apart from its direct article link, and audit every registered content route plus application/homepage templates for archive/cache wrappers.
+
 ## Initial product-naming delivery
 
 The owner requests “pub crawl” in place of “regular pub crawl” throughout P01–P20. All 20 pages were checked. Twelve contain changes: P01, P02, P03, P04, P06, P08, P09, P13, P16, P17, P18 and P20. Thirty-one text fragments now use the requested name, including the equivalent “regular crawl”, “regular Krakow pub crawl” and “regular-crawl” labels. P02 and P09 descriptions also use the name consistently in metadata and structured data. The eight other page bodies already satisfy this naming request.

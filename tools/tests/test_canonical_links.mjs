@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {canonicalDestination,canonicalLinkPolicy,canonicalAliases,validateLinkPolicy} from '../canonical-links.mjs';
+import {canonicalDestination,canonicalLinkPolicy,canonicalAliases,validateLinkPolicy,ownedSnapshotDestination} from '../canonical-links.mjs';
 
 test('known aliases go directly to their existing canonical path without dropping attribution or fragments',()=>{
  assert.equal(canonicalDestination('__KTK_HOME_URL__2017/12/13/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/?utm_source=newsletter#clubs'),'__KTK_HOME_URL__krakow-nightclubs/?utm_source=newsletter#clubs');
@@ -26,4 +26,24 @@ test('reviewed broken aliases cannot shadow current routes or silently cross com
   const broken=structuredClone(canonicalLinkPolicy);Object.assign(broken.redirects[0],update);
   assert.throws(()=>validateLinkPolicy(broken,known,[]));
  }
+});
+
+test('owned archive snapshots return registered current content, retaining query and fragment',()=>{
+ for(const stamp of ['20230927053349','20231021131712','20231021131712id_'])assert.equal(ownedSnapshotDestination('https://web.archive.org/web/'+stamp+'/https://krawlthroughkrakow.com/krakow-new-years-eve/'),'__KTK_HOME_URL__krakow-new-years-eve/');
+ assert.equal(ownedSnapshotDestination('https://web.archive.org/web/2023/http://www.krawlthroughkrakow.com/staging/how-to-join/?utm_source=guide#meeting'),'__KTK_HOME_URL__about-us/how-to-join/?utm_source=guide#meeting');
+ assert.equal(ownedSnapshotDestination('https://web.archive.org/web/2023/https://krawlthroughkrakow.com/'),'__KTK_HOME_URL__');
+});
+
+test('snapshot rewriting cannot leave owned public content or cross protected boundaries',()=>{
+ for(const value of [
+  'https://krawlthroughkrakow.com/krakow-new-years-eve/',
+  'https://web.archive.org/web/2023/https://example.com/krakow-new-years-eve/',
+  'https://web.archive.org.evil.test/web/2023/https://krawlthroughkrakow.com/krakow-new-years-eve/',
+  'https://user:password@web.archive.org/web/2023/https://krawlthroughkrakow.com/krakow-new-years-eve/',
+  'https://web.archive.org:444/web/2023/https://krawlthroughkrakow.com/krakow-new-years-eve/',
+  'https://web.archive.org/web/2023/https://user:password@krawlthroughkrakow.com/krakow-new-years-eve/',
+  'https://web.archive.org/web/2023/https://krawlthroughkrakow.com:444/krakow-new-years-eve/',
+  'https://web.archive.org/web/*/https://krawlthroughkrakow.com/krakow-new-years-eve/',
+  ...['store/old-offer','store2/cart/','store2/pub-crawl-28/','wp-admin/','wp-json/','unknown/'].map(route=>'https://web.archive.org/web/2023/https://krawlthroughkrakow.com/'+route)
+ ])assert.equal(ownedSnapshotDestination(value),null,value);
 });

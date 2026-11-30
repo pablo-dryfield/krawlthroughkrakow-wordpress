@@ -2,6 +2,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 
 const ownerTargets={
   gallery:['.et_pb_heading_0'],
+  'meeting-point':['.et_pb_text_1 .et_pb_text_inner'],
   'about-us':['.et_pb_text_4 h3','.et_pb_text_5 .et_pb_text_inner','.et_pb_text_12 .et_pb_text_inner > p:nth-of-type(2)','[data-ktk-operator-details]'],
   'how-to-join':['.et_pb_text_1 .et_pb_text_inner','.et_pb_blurb_2 .et_pb_module_header > span','.et_pb_cta_0 .et_pb_promo_description > [data-ktk-offer-copy]'],
   contact:['[data-ktk-operator-details]'],
@@ -38,8 +39,12 @@ export async function loadNonBlogOwnerCopy() {
       if(!allowed.includes(edit.selector)||selectors.has(edit.selector)||!['html','remove','after'].includes(edit.mode)||typeof edit.beforeHTML!=='string'||['html','after'].includes(edit.mode)&&typeof edit.html!=='string'||edit.mode==='remove'&&edit.selector!=='[data-ktk-operator-details]'||edit.mode==='after'&&row.key!=='gallery')throw Error('Explicit owner prose target required');
       selectors.add(edit.selector);
     }
-    if(row.externalLinks!==undefined&&(!Array.isArray(row.externalLinks)||!['faqs','gallery'].includes(row.key)||new Set(row.externalLinks).size!==row.externalLinks.length))throw Error('Explicit owner external destinations required');
+    if(row.externalLinks!==undefined&&(!Array.isArray(row.externalLinks)||!['faqs','gallery','meeting-point'].includes(row.key)||new Set(row.externalLinks).size!==row.externalLinks.length))throw Error('Explicit owner external destinations required');
     for(const href of row.externalLinks||[]){
+      if(row.key==='meeting-point'){
+        if(href!=='https://maps.app.goo.gl/S3kQZC5rdABdpA1G9')throw Error('Existing KTK meeting-map destination required');
+        continue;
+      }
       if(row.key==='gallery'){
         if(!['https://www.instagram.com/krawlthroughkrakow/','https://www.facebook.com/krawlthroughkrakow','https://www.tiktok.com/@krawlthroughkrakow','https://www.youtube.com/@krawlthroughkrakow'].includes(href))throw Error('Existing KTK social profile required');
         continue;
