@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-30T16:23:49.252Z",
+  "checkedAt": "2026-11-30T16:45:00.215Z",
   "routes": 116,
   "passed": 2320,
   "total": 2320,
@@ -118,9 +118,9 @@
     "ktk-code-pages-assets/content/pub-crawl-jobs.html": "7bcf3ffaa8ac8af40a2b0d512a9b3309884b852460c80b8371852b3ba02747e7",
     "ktk-code-pages-assets/content/stagshens.html": "b7d30d01dc6518aa2d15d39bb9c8234f8ebdde76f63d5c218b8a3b8a2479e20c",
     "ktk-code-pages-assets/content/student-trips-poland.html": "43910802cf6207c2ff269fa349dc83746d4417230bd8af17cc95373128536cd3",
-    "ktk-code-pages-assets/content/terms-and-conditions.html": "b2e081ade91d38199006d9dc0a05bf5c5e11197c3b6d5bc43d79366384ec8f5f",
+    "ktk-code-pages-assets/content/terms-and-conditions.html": "d237935dce7c080124f3ad2b84465c39df84aaec07524411b5b25823db49e8bf",
     "ktk-code-pages-assets/content/testimonials.html": "10e7e365a05db0ff9a460f0f58d52bdd368ede3b9b802d309d28c10c139422e5",
-    "ktk-code-pages-assets/content/tour-service-disclaimer.html": "be87f32a94a7d51172e3ce06a557652633988ac41bbb178132a425073304270c",
+    "ktk-code-pages-assets/content/tour-service-disclaimer.html": "33b8b23de032da77c260f85df9a55425e39d94e9c32f1d4fac2b4bcb28e20c2a",
     "ktk-code-pages-assets/enquiry-forms.json": "ceaa70f6b2764a23b4975365f8692066e6690f0431a93adb59d461f7dc921a6e",
     "ktk-code-pages-assets/enquiry-private-config.php": "02f438abb52bfb11a9e13c559b9626389a45cb2f7991916012da6778d1e24a15",
     "ktk-code-pages-assets/font-resilience.css": "f201564800c2ef0f7d1ef85ac353573e36a29f43971b76a84b4c5fcaa30af662",
@@ -12649,12 +12649,12 @@
     },
     {
       "key": "terms-and-conditions",
-      "name": "one nonempty primary heading",
+      "name": "owner-selected production Terms title",
       "pass": true
     },
     {
       "key": "terms-and-conditions",
-      "name": "no skipped heading levels",
+      "name": "owner-selected production Terms heading levels",
       "pass": true
     },
     {

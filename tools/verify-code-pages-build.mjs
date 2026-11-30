@@ -185,7 +185,7 @@ async function facts(html,revision){
   await page.evaluate(reviseNonBlogOwnerCopy,{key:revision.key,revision:nonBlogOwnerCopy.find(row=>row.key===revision.key)});
   await rewriteOwnedSnapshotLinks(page);
  }
- return page.evaluate(()=>{const root=document.querySelector('#main-content');root.querySelectorAll('script,style,noscript,.mejs-controls,.mejs-layers,video a,[data-single-product-id],[data-ktk-booking-product]').forEach(e=>e.remove());return {text:root.textContent.replace(/\s+/g,' ').trim(),missingAlt:root.querySelectorAll('img:not([alt])').length,sections:root.querySelectorAll('.et_pb_section').length,headings:[...root.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(e=>({tag:e.tagName,text:e.textContent.trim()})),primary:root.querySelectorAll('h1').length,forms:root.querySelectorAll('form.et_pb_contact_form,form.wpcf7-form').length,scripts:root.querySelectorAll('script').length,handlers:[...root.querySelectorAll('*')].flatMap(e=>[...e.attributes].filter(a=>/^on/i.test(a.name)).map(a=>a.name))};});
+ return page.evaluate(()=>{const root=document.querySelector('#main-content');root.querySelectorAll('script,style,noscript,.mejs-controls,.mejs-layers,video a,[data-single-product-id],[data-ktk-booking-product]').forEach(e=>e.remove());return {text:root.textContent.replace(/\s+/g,' ').trim(),missingAlt:root.querySelectorAll('img:not([alt])').length,sections:root.querySelectorAll('.et_pb_section').length,headings:[...root.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(e=>({tag:e.tagName,text:e.textContent.trim()})),primary:root.querySelectorAll('h1').length,ownerProductionTerms:root.getAttribute('data-ktk-owner-production-headings')==='terms-2026-11-30'&&!!root.querySelector('article#post-7885'),paragraphTitle:root.querySelector('.et_pb_text_0 .et_pb_text_inner > p')?.textContent.trim(),forms:root.querySelectorAll('form.et_pb_contact_form,form.wpcf7-form').length,scripts:root.querySelectorAll('script').length,handlers:[...root.querySelectorAll('*')].flatMap(e=>[...e.attributes].filter(a=>/^on/i.test(a.name)).map(a=>a.name))};});
 }
 try{
  for(const route of manifest.routes){
@@ -195,8 +195,9 @@ try{
   check(route.key,'complete visible content',a.text===b.text,a.text===b.text?undefined:{sourceLength:a.text.length,candidateLength:b.text.length});
   check(route.key,'all sections',b.sections===route.expectedSections);
   check(route.key,'reviewed heading labels and levels',JSON.stringify(a.headings)===JSON.stringify(b.headings));
-  check(route.key,'one nonempty primary heading',b.primary===1&&b.headings.filter(row=>row.tag==='H1').every(row=>row.text));
-  check(route.key,'no skipped heading levels',b.headings.every((row,index)=>Number(row.tag.slice(1))<=(index?Number(b.headings[index-1].tag.slice(1)):0)+1));
+  const ownerTerms=route.key==='terms-and-conditions'&&nonBlogOwnerCopy.find(row=>row.key===route.key)?.legacyTermsHeadings===true;
+  check(route.key,ownerTerms?'owner-selected production Terms title':'one nonempty primary heading',ownerTerms?b.ownerProductionTerms&&b.primary===3&&b.paragraphTitle==='TERMS AND CONDITIONS'&&JSON.stringify(b.headings.filter(row=>row.tag==='H1').map(row=>row.text))===JSON.stringify(['ORGANISING A STUDENT TRIP TO KRAKOW?','Follow us!','Contact us:']):b.primary===1&&b.headings.filter(row=>row.tag==='H1').every(row=>row.text));
+  check(route.key,ownerTerms?'owner-selected production Terms heading levels':'no skipped heading levels',ownerTerms?b.ownerProductionTerms&&JSON.stringify(a.headings)===JSON.stringify(b.headings):b.headings.every((row,index)=>Number(row.tag.slice(1))<=(index?Number(b.headings[index-1].tag.slice(1)):0)+1));
   check(route.key,'form contracts preserved',a.forms===b.forms);
   check(route.key,'missing alt limited to unchanged explicit medical hold',b.missingAlt===(route.key==='post-hostel-hangover-cure'?a.missingAlt:0));
   check(route.key,'title matches captured or reviewed archive identity',definition.title===codePageTitle(route.route,capture.title));

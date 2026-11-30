@@ -34,9 +34,12 @@ All seventeen items retain their current reviewed implementation, including earl
 
 [Student Trips decisions, owner batch seventeen](P17.md) restore C01–C09 with the selected spelling, heading and experience-figure changes. The external Studtrips referral becomes a native link that scrolls to and focuses the existing Name field; C10–C15 improvements remain.
 
+See [Terms, Testimonials and Disclaimer decisions, owner batches eighteen–twenty](P18-P20.md). P18-C01–C03 restore production wording and heading tags under the final explicit instruction; C04–C07 remain. All P19 items remain. P20 restores C01–C03 with the common 120 zl price and renamed guides; unmentioned C04 and C05–C09 remain.
+
 ## Deferred content notes
 
 - 30 November 2026, owner note for later: create an AI-assisted blog about **New Year's Eve in Krakow 2027**. This is a future content idea; confirm the intended event date when preparing its brief.
+- 30 November 2026, P19 owner note for later: integrate **OmniLodge reviews into Testimonials**. All P19-C01–C07 currently retain their reviewed implementation; this note is not an implemented integration or authorisation to publish review data.
 
 ## Initial product-naming delivery
 

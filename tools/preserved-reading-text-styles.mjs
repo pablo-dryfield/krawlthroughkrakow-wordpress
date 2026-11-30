@@ -66,7 +66,7 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ".et_pb_text_1 .et_pb_text_inner",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "be87f32a94a7d51172e3ce06a557652633988ac41bbb178132a425073304270c"
+    "bodySHA256": "33b8b23de032da77c260f85df9a55425e39d94e9c32f1d4fac2b4bcb28e20c2a"
   }
 ].map(Object.freeze));
 export const preservedReadingScope=':is('+preservedReadingTargets.map(t=>'body.ktk-code-page[data-ktk-page="'+t.key+'"] #main-content '+t.selector).join(',')+')';

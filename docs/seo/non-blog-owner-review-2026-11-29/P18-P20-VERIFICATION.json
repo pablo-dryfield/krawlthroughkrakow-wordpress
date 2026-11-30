@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-30",
+  "environment": "local-only",
+  "baselineCommit": "8fe8cf031d83a7fface73e52593bb446a4dc5145",
+  "ownerBatches": [
+    18,
+    19,
+    20
+  ],
+  "choices": {
+    "P18": "C01-C03 production wording and heading tags within current renderer; C04-C07 retained",
+    "P19": "C01-C07 retained byte-exact; OmniLodge reviews integration deferred note",
+    "P20": "C01-C03 production with common 120 zl and pro pub crawl guides; C04 unmentioned/untouched; C05-C09 retained"
+  },
+  "termsHeadingException": {
+    "titleTag": "P",
+    "legalH3": 1,
+    "legalH4": 19,
+    "promotionalFooterH1": 3,
+    "currentRendererRetained": true,
+    "currentMainAnchorRetained": true,
+    "schemaName": "TERMS AND CONDITIONS",
+    "schemaGuardNegatives": 6
+  },
+  "ownerCopyAtomicNegativeCases": 14,
+  "buildRoutes": 116,
+  "buildChecks": 2320,
+  "relatedContracts": 26,
+  "phpChecks": 894,
+  "localChecks": 170,
+  "browserViews": 36,
+  "widths": [
+    1440,
+    1024,
+    980,
+    768,
+    390,
+    320
+  ],
+  "javaScriptStates": [
+    true,
+    false
+  ],
+  "changedApplicationFiles": [
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/terms-and-conditions.html",
+    "staging/wp-content/mu-plugins/ktk-code-pages-assets/content/tour-service-disclaimer.html"
+  ],
+  "otherApplicationFilesExact": 2478,
+  "finalBodies": [
+    {
+      "key": "terms-and-conditions",
+      "sha256": "d237935dce7c080124f3ad2b84465c39df84aaec07524411b5b25823db49e8bf"
+    },
+    {
+      "key": "tour-service-disclaimer",
+      "sha256": "33b8b23de032da77c260f85df9a55425e39d94e9c32f1d4fac2b4bcb28e20c2a"
+    }
+  ],
+  "testimonialBodyExact": true,
+  "sharedStylesChanged": false,
+  "sharedRuntimeChanged": false,
+  "phpPageDefinitionsChanged": false,
+  "formSubmissions": 0,
+  "remoteRequestsForwarded": 0,
+  "realMessages": 0,
+  "retainedObservations": [
+    "Initial legal-body-only heading observation corrected: original full Terms has three promotional/footer H1s",
+    "Initial removed runtime anchor caused local rendering failure; current marker retained and missing-anchor case rejects atomically",
+    "Existing Testimonials title/pink-divider overlap at 390px retained under keep-staging choice"
+  ],
+  "evidenceFiles": {
+    "BASELINE.json": "99d07c44718e8117a35a491496ab526af6f729d53572ffe3ae8ca610a1118827",
+    "BUILD-BEFORE-MAIN-ANCHOR.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "BUILD-FIRST-DRAFT-HEADING.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "BUILD-VERIFICATION-BEFORE-MAIN-ANCHOR.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4",
+    "BUILD-VERIFICATION.log": "2b6bc32e56115d1522189dfb2fcbcdd11cf16a850c78d3831cd88db9a10f6cc4",
+    "BUILD.log": "48f649cdde3f7987f2f67f97641634d826d94ddac6aa19de24b25ef134800e05",
+    "CONTRACTS.log": "06f05bb8b64b16e911b3e10cf88bca73a4a5dab4bd0d8ba5c4e99b62cfd2e2a1",
+    "DISCLAIMER-BOOKING-1440.png": "c8f1c00027f7cfdbc6e9b31a7644943b27242709cf6d8bd120f7c1f061ead7c6",
+    "DISCLAIMER-BOOKING-390.png": "c6af161812d6a8c3c154d003fdfd415d2e7bc08680ecf673469d3bcd3ba75838",
+    "FINAL-BODIES.json": "ffe655c3a4f8ee8eebad8861e49f47470eef84d5955ed80c15489228c2cf7150",
+    "FINAL-CHOICES.json": "b7c241edcc7defed0e4f20c2495aedf2d420fa59f4a59087a6ea5f27df93c3d2",
+    "LOCAL-MAIN-ANCHOR.log": "42358d0a8cfa29ffcbcfc4fa2cbd84c7565103c0c0f35db8b7b6dff7455e511f",
+    "LOCAL-VERIFIED.json": "4da0d8eae59ccbdea0e0d14d5378b3f7a5144328e8d5ddcf9b912d687f0c9f9d",
+    "LOCAL.log": "90ed0e17ba1d56418865ed7eb440019d7c73d920c06dd21e661f4c92cb233f89",
+    "PHP.log": "2292706f53b411c70779d6ceb039929bbff98e39d2ec1b32538a412f9d797dc9",
+    "terms-and-conditions-ROOTS.json": "f6572bed81843592db556ad402a06b0b260eb31c59cddb2bfbf7ddc6a939f9c3",
+    "terms-and-conditions-TOP-1440.png": "4254bef837f0e1666bb64c6ec7dc1b99c831a5c22e4a2e7ebba56b4df999d78f",
+    "terms-and-conditions-TOP-390.png": "b38900b473b791e947f9cb79193aa71a71c8869d63cca35b533db01685cfd0c6",
+    "TERMS-FOOTER-1440.png": "74398059e17f2c639cbbcf8f413102da67b073b27a5a21854bc3002481c5c5bb",
+    "TERMS-FOOTER-390.png": "873367741fd276940a76fec6218b296374944e53b8be37f9d452eda1b419a857",
+    "TERMS-LEGAL-1440.png": "4254bef837f0e1666bb64c6ec7dc1b99c831a5c22e4a2e7ebba56b4df999d78f",
+    "TERMS-LEGAL-390.png": "4d425b69bad9c3f20225c5b9536da4caec6ca50217084cb0f9912e924098c81f",
+    "testimonials-TOP-1440.png": "a308e6573fded16bf2716ceaa1b64073c44106fd4f3a0fdc0c85976e26111591",
+    "testimonials-TOP-390.png": "38dbb7f015a96d74d286c6e64983a33934a894f6152b877ba825a171ea646c32",
+    "tour-service-disclaimer-ROOTS.json": "8c4eac519c4a1b977673a3411db4e50bf8fb2df07e5bb604dc87496b3199c35d",
+    "tour-service-disclaimer-TOP-1440.png": "f45b322d8724c851cefd2f30a42d4e583a2bd46773b6a2d2f0da1190029d226d",
+    "tour-service-disclaimer-TOP-390.png": "853c74ebad26d31d26fb1885e2e723697eae586e4363ce381b4a2cb9ddc0964d"
+  },
+  "originalComparisonSha256": "8b958649fc3dcef62d749489740b50acb690343d6eb5caccbb1b23220f6b5335",
+  "unchangedRoadmapsSha256": {
+    "docs/seo/ROADMAP.md": "d3835c303fc883e439754f9a4093297b76a87f2db4c477006ac0fd2dc8302746",
+    "docs/seo/ROADMAP.html": "97c0de4aeb193c7ec40a3cd14179b7d43778dd89921c1d3744a4672683c4a33e",
+    "docs/seo/SEO-AND-WEBSITE-IMPROVEMENT-PLAN.md": "e6f5b3b73b7802c62118a55f8d194f5994a0aca67f923295b1f3ef89f5864de1"
+  },
+  "roadmapRevision": 158,
+  "verifiedStagingWebsiteDeliveries": 93,
+  "roadmapRecords": 97,
+  "productionChanged": false,
+  "stagingPublished": false,
+  "pushPrMergeCi": false
+}
