@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset="UTF-8"><script class=" _iub_cs_skip" src="https://embeds.iubenda.com/widgets/92c90d2a-9d50-4f09-9c21-bcb72ccc2897.js" type="text/javascript"></script></head><body><main><h1>Isolated consent fixture</h1><form action="/staging/example"><label>Email<input type="email" name="email"></label></form></main><script id="ktk-clarity-consent-bridge">
+		(function (window, document) {
+			if (window.__ktkClarityConsentBridge) return;
+			window.__ktkClarityConsentBridge = true;
+			window.clarity = window.clarity || function () {
+				(window.clarity.q = window.clarity.q || []).push(arguments);
+			};
+
+			var lastConsent = null;
+			function applyConsent(granted) {
+				if (lastConsent === granted) return;
+				lastConsent = granted;
+				window.KTK_ANALYTICS_CONSENT = granted;
+				window.clarity('consentv2', {
+					ad_Storage: 'denied',
+					analytics_Storage: granted ? 'granted' : 'denied'
+				});
+				window.dispatchEvent(new CustomEvent('ktk:analytics-consent', {
+					detail: { analytics: granted }
+				}));
+			}
+
+			function readIubendaCookieConsent() {
+				var cookies = String(document.cookie || '').split(';');
+				for (var index = 0; index < cookies.length; index += 1) {
+					var parts = cookies[index].trim().split('=');
+					var name = parts.shift();
+					if (!name || name.indexOf('_iub_cs-') !== 0 || !parts.length) continue;
+					try {
+						var value = JSON.parse(decodeURIComponent(parts.join('=')));
+						var purposes = value && (value.purposes
+							|| (value.preferences && value.preferences.purposes));
+						if (purposes && Object.prototype.hasOwnProperty.call(purposes, '4')) {
+							return purposes['4'] === true;
+						}
+						if (value && typeof value.consent === 'boolean') return value.consent;
+					} catch (error) {
+						continue;
+					}
+				}
+				return null;
+			}
+
+			function readIubendaConsent() {
+				try {
+					var api = window._iub && window._iub.cs && window._iub.cs.api;
+					if (!api) return readIubendaCookieConsent();
+					var preferences = typeof api.getPreferences === 'function'
+						? api.getPreferences()
+						: null;
+					if (preferences && preferences.purposes
+						&& Object.prototype.hasOwnProperty.call(preferences.purposes, '4')) {
+						return preferences.purposes['4'] === true;
+					}
+					var preferenceId = typeof api.getPreferenceId === 'function'
+						? api.getPreferenceId()
+						: '';
+					if (preferenceId && typeof api.isConsentGiven === 'function') {
+						return api.isConsentGiven() === true;
+					}
+				} catch (error) {
+					return readIubendaCookieConsent();
+				}
+				return readIubendaCookieConsent();
+			}
+
+			function syncConsent() {
+				var consent = readIubendaConsent();
+				if (consent !== null) applyConsent(consent);
+			}
+
+			var initialConsent = readIubendaConsent();
+			applyConsent(initialConsent === true);
+
+			var dataLayer = window.dataLayer = window.dataLayer || [];
+			var originalPush = dataLayer.push;
+			dataLayer.push = function () {
+				for (var index = 0; index < arguments.length; index += 1) {
+					var eventName = arguments[index] && arguments[index].event;
+					if (eventName === 'iubenda_consent_given_purpose_4'
+						|| eventName === 'iubenda_preference_not_needed') {
+						applyConsent(true);
+					} else if (eventName && eventName.indexOf('iubenda_') === 0) {
+						window.setTimeout(syncConsent, 0);
+					}
+				}
+				return originalPush.apply(this, arguments);
+			};
+
+			document.addEventListener('pointerup', function () {
+				window.setTimeout(syncConsent, 100);
+			}, { passive: true });
+			window.addEventListener('focus', syncConsent);
+			var attempts = 0;
+			var consentTimer = window.setInterval(function () {
+				attempts += 1;
+				syncConsent();
+				if (attempts >= 60 || lastConsent !== null) {
+					window.clearInterval(consentTimer);
+				}
+			}, 500);
+		})(window, document);
+		</script><script id="facebook-signal-js" src="https://krawlthroughkrakow.com/staging/wp-content/plugins/official-facebook-pixel/core/../js/facebook_signal.js?ver=5.2.2"></script><script type='text/javascript'>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+</script><script type='text/javascript'>FacebookSignal.init({"held":false,"ajaxUrl":"https:\/\/krawlthroughkrakow.com\/staging\/wp-admin\/admin-ajax.php","releaseAction":"fbpix_release_signals","pixelId":"1018986598176189","attribution":{},"capig":"1"});FacebookSignal.initPixel("1018986598176189",{},{"agent":"wordpress_0-7.1.5-5.2.2","includeCapiIntegration":true});</script><script type='text/javascript'>
+    fbq('track', 'PageView', []);
+  </script></body></html>
