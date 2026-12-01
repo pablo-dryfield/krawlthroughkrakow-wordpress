@@ -1,0 +1,536 @@
+{
+  "verified": true,
+  "verifiedOn": "2026-12-02",
+  "environment": "staging",
+  "applicationCommit": "86599d722452a4b9c4b352d741476588c6e81e08",
+  "applicationTargets": {
+    "ktk-code-pages-assets/runtime.css": [
+      "d4745bd5b64edf6152588618de090dcb30254c2f4140e3012f4b44418ad51e8f",
+      "2da2ee8bd66cf9af479777fef6dcd7306b02b881b0431d1a81a03b2a4148f7a3"
+    ],
+    "ktk-code-pages-assets/variable-fonts.php": [
+      "b5ecebd7265401a8cb8287dea4262e5ffe591d8dae3cf6a954b606c6f7586584",
+      "257991f16c99075898c19f6dd90f80d48fc9abec23e39f00c40376b59a3fffdc"
+    ],
+    "ktk-homepage-assets/google-direct.js": [
+      null,
+      "00d08d1ab91db406493eca06e8faed3f7bca249fbf8a2a0ca225f9db12c6b271"
+    ],
+    "ktk-homepage-assets/montserrat-variable-polish.woff2": [
+      null,
+      "09bbf15aa70e1dfe2b1c634899085b95bb948a70de954b64310e39f59f772044"
+    ],
+    "ktk-homepage-assets/parity-runtime.css": [
+      "ed906d2dd7d03e85ee245ddd866395f22d85c180f0890afe723b0a3e2c32b08f",
+      "d136e5c409e64c11a5475084217c482572add311a5808306252f0a19211ba272"
+    ],
+    "ktk-homepage-assets/parity.css": [
+      "2a17933b4821759fef061a2014404ed4155e9294be2fe5634b1704b02936200d",
+      "3861d9462fc0c42de69058bf61a77b377429b46634049173349b5c463df140e6"
+    ],
+    "ktk-homepage-assets/tag-loading.php": [
+      "91cad5a14057c3f1a3e3bf903c18cfb36e4c44d7b27fd8c7edf1e7886eef0014",
+      "950764cf24036442b0bad91a93ac78bf6a7e3a479fcfe02090b4e6f577797380"
+    ]
+  },
+  "unchangedOriginalApplicationFiles": 2522,
+  "protectedHostingFiles": 2446,
+  "selectedOptions": 114,
+  "selectedPosts": 281,
+  "retainedConsentReceipts": 3,
+  "productionUnchanged": true,
+  "providerSettingsUnchanged": true,
+  "realOrders": 0,
+  "realMessages": 0,
+  "sourceContracts": 30,
+  "phpChecks": 1827,
+  "canonicalPagesBuilt": 116,
+  "localLayoutViews": 44,
+  "hostedViews": 6,
+  "exactFontGlyphAndAdvanceComparisons": 144,
+  "googleStates": 9,
+  "http": {
+    "routes": 118,
+    "responses": 828,
+    "uniqueRequiredResponses": 826,
+    "warmedHits": 354,
+    "assetReads": 8,
+    "encodingQualification": true,
+    "networkRecovery": true,
+    "twoWarmRechecks": true
+  },
+  "cache": {
+    "nativeRefreshes": 1,
+    "contentAndAliasDirectories": 117,
+    "rootIndexFiles": 4,
+    "edgeRequests": 3,
+    "precisePrefixes": 103,
+    "homeDeviceObjects": 16,
+    "productionGlobalStorePurges": 0
+  },
+  "backupMembers": 14,
+  "mobileLabs": {
+    "home": {
+      "before": {
+        "runs": [
+          {
+            "label": "native-before-home-mobile",
+            "run": 1,
+            "origin": "https://krawlthroughkrakow.com/staging/",
+            "variant": "live",
+            "providers": "full",
+            "device": "mobile",
+            "variableFontBlocks": 0,
+            "iconBlocks": 0,
+            "explicitMobileClientHint": "?1",
+            "lighthouseVersion": "13.6.0",
+            "fetchTime": "2026-12-01T22:48:24.557Z",
+            "scores": {
+              "performance": 0.76
+            },
+            "LCP": 4386.38,
+            "FCP": 1337.278,
+            "TBT": 371.9880000000005,
+            "CLS": 0,
+            "bytes": 902107,
+            "requests": 65,
+            "blocked": 7,
+            "forwardedWrites": 0,
+            "errors": [],
+            "benchmark": 2214.5
+          },
+          {
+            "label": "native-before-home-mobile",
+            "run": 2,
+            "origin": "https://krawlthroughkrakow.com/staging/",
+            "variant": "live",
+            "providers": "full",
+            "device": "mobile",
+            "variableFontBlocks": 0,
+            "iconBlocks": 0,
+            "explicitMobileClientHint": "?1",
+            "lighthouseVersion": "13.6.0",
+            "fetchTime": "2026-12-01T22:48:33.948Z",
+            "scores": {
+              "performance": 0.82
+            },
+            "LCP": 3206.4210000000003,
+            "FCP": 1269.9270000000001,
+            "TBT": 447.59199999999987,
+            "CLS": 0,
+            "bytes": 901959,
+            "requests": 65,
+            "blocked": 7,
+            "forwardedWrites": 0,
+            "errors": [],
+            "benchmark": 2172
+          },
+          {
+            "label": "native-before-home-mobile",
+            "run": 3,
+            "origin": "https://krawlthroughkrakow.com/staging/",
+            "variant": "live",
+            "providers": "full",
+            "device": "mobile",
+            "variableFontBlocks": 0,
+            "iconBlocks": 0,
+            "explicitMobileClientHint": "?1",
+            "lighthouseVersion": "13.6.0",
+            "fetchTime": "2026-12-01T22:48:42.664Z",
+            "scores": {
+              "performance": 0.74
+            },
+            "LCP": 3425.817,
+            "FCP": 1275.317,
+            "TBT": 699.5,
+            "CLS": 0,
+            "bytes": 899719,
+            "requests": 65,
+            "blocked": 7,
+            "forwardedWrites": 0,
+            "errors": [],
+            "benchmark": 2066.5
+          }
+        ],
+        "median": {
+          "LCP": 3425.817,
+          "FCP": 1275.317,
+          "TBT": 447.59199999999987,
+          "CLS": 0,
+          "bytes": 901959,
+          "benchmark": 2172
+        }
+      },
+      "after": {
+        "runs": [
+          {
+            "label": "native-after-home-mobile",
+            "run": 1,
+            "origin": "https://krawlthroughkrakow.com/staging/",
+            "variant": "live",
+            "providers": "full",
+            "device": "mobile",
+            "variableFontBlocks": 0,
+            "iconBlocks": 0,
+            "explicitMobileClientHint": "?1",
+            "lighthouseVersion": "13.6.0",
+            "fetchTime": "2026-12-01T23:11:16.649Z",
+            "scores": {
+              "performance": 0.73
+            },
+            "LCP": 3580.373499999998,
+            "FCP": 1276.9874999999993,
+            "TBT": 702.8020000000004,
+            "CLS": 0.0021622716972937977,
+            "bytes": 684487,
+            "requests": 62,
+            "blocked": 5,
+            "forwardedWrites": 0,
+            "errors": [],
+            "benchmark": 1911.5
+          },
+          {
+            "label": "native-after-home-mobile",
+            "run": 2,
+            "origin": "https://krawlthroughkrakow.com/staging/",
+            "variant": "live",
+            "providers": "full",
+            "device": "mobile",
+            "variableFontBlocks": 0,
+            "iconBlocks": 0,
+            "explicitMobileClientHint": "?1",
+            "lighthouseVersion": "13.6.0",
+            "fetchTime": "2026-12-01T23:11:28.381Z",
+            "scores": {
+              "performance": 0.73
+            },
+            "LCP": 3101.6130000000003,
+            "FCP": 1268.527,
+            "TBT": 888.3480000000002,
+            "CLS": 0,
+            "bytes": 684560,
+            "requests": 56,
+            "blocked": 5,
+            "forwardedWrites": 0,
+            "errors": [],
+            "benchmark": 1853.5
+          },
+          {
+            "label": "native-after-home-mobile",
+            "run": 3,
+            "origin": "https://krawlthroughkrakow.com/staging/",
+            "variant": "live",
+            "providers": "full",
+            "device": "mobile",
+            "variableFontBlocks": 0,
+            "iconBlocks": 0,
+            "explicitMobileClientHint": "?1",
+            "lighthouseVersion": "13.6.0",
+            "fetchTime": "2026-12-01T23:11:37.902Z",
+            "scores": {
+              "performance": 0.82
+            },
+            "LCP": 3080.398,
+            "FCP": 1276.3980000000001,
+            "TBT": 473,
+            "CLS": 0,
+            "bytes": 684678,
+            "requests": 56,
+            "blocked": 5,
+            "forwardedWrites": 0,
+            "errors": [],
+            "benchmark": 1878
+          }
+        ],
+        "median": {
+          "LCP": 3101.6130000000003,
+          "FCP": 1276.3980000000001,
+          "TBT": 702.8020000000004,
+          "CLS": 0,
+          "bytes": 684560,
+          "benchmark": 1878
+        }
+      }
+    },
+    "join": {
+      "before": {
+        "runs": [
+          {
+            "label": "native-before-join-mobile",
+            "run": 1,
+            "origin": "https://krawlthroughkrakow.com/staging/about-us/how-to-join/",
+            "variant": "live",
+            "providers": "full",
+            "device": "mobile",
+            "variableFontBlocks": 1,
+            "iconBlocks": 1,
+            "explicitMobileClientHint": "?1",
+            "lighthouseVersion": "13.6.0",
+            "fetchTime": "2026-12-01T22:49:03.250Z",
+            "scores": {
+              "performance": 0.91
+            },
+            "LCP": 1233.865,
+            "FCP": 1233.865,
+            "TBT": 375,
+            "CLS": 0.0005668769932215328,
+            "bytes": 573736,
+            "requests": 29,
+            "blocked": 7,
+            "forwardedWrites": 0,
+            "errors": [],
+            "benchmark": 2128.5
+          },
+          {
+            "label": "native-before-join-mobile",
+            "run": 2,
+            "origin": "https://krawlthroughkrakow.com/staging/about-us/how-to-join/",
+            "variant": "live",
+            "providers": "full",
+            "device": "mobile",
+            "variableFontBlocks": 1,
+            "iconBlocks": 1,
+            "explicitMobileClientHint": "?1",
+            "lighthouseVersion": "13.6.0",
+            "fetchTime": "2026-12-01T22:49:11.368Z",
+            "scores": {
+              "performance": 0.94
+            },
+            "LCP": 1248.1570000000002,
+            "FCP": 1248.1570000000002,
+            "TBT": 276,
+            "CLS": 0.0011638060400642517,
+            "bytes": 574521,
+            "requests": 29,
+            "blocked": 7,
+            "forwardedWrites": 0,
+            "errors": [],
+            "benchmark": 1943.5
+          },
+          {
+            "label": "native-before-join-mobile",
+            "run": 3,
+            "origin": "https://krawlthroughkrakow.com/staging/about-us/how-to-join/",
+            "variant": "live",
+            "providers": "full",
+            "device": "mobile",
+            "variableFontBlocks": 1,
+            "iconBlocks": 1,
+            "explicitMobileClientHint": "?1",
+            "lighthouseVersion": "13.6.0",
+            "fetchTime": "2026-12-01T22:49:19.097Z",
+            "scores": {
+              "performance": 0.93
+            },
+            "LCP": 1269.9969999999998,
+            "FCP": 1269.9969999999998,
+            "TBT": 306,
+            "CLS": 0,
+            "bytes": 573128,
+            "requests": 29,
+            "blocked": 7,
+            "forwardedWrites": 0,
+            "errors": [],
+            "benchmark": 1963.5
+          }
+        ],
+        "median": {
+          "LCP": 1248.1570000000002,
+          "FCP": 1248.1570000000002,
+          "TBT": 306,
+          "CLS": 0.0005668769932215328,
+          "bytes": 573736,
+          "benchmark": 1963.5
+        }
+      },
+      "after": {
+        "runs": [
+          {
+            "label": "native-after-join-mobile",
+            "run": 1,
+            "origin": "https://krawlthroughkrakow.com/staging/about-us/how-to-join/",
+            "variant": "live",
+            "providers": "full",
+            "device": "mobile",
+            "variableFontBlocks": 1,
+            "iconBlocks": 1,
+            "explicitMobileClientHint": "?1",
+            "lighthouseVersion": "13.6.0",
+            "fetchTime": "2026-12-01T23:13:16.408Z",
+            "scores": {
+              "performance": 0.97
+            },
+            "LCP": 1234.173,
+            "FCP": 1234.173,
+            "TBT": 191,
+            "CLS": 0.0005668769932215328,
+            "bytes": 416323,
+            "requests": 26,
+            "blocked": 5,
+            "forwardedWrites": 0,
+            "errors": [],
+            "benchmark": 1952
+          },
+          {
+            "label": "native-after-join-mobile",
+            "run": 2,
+            "origin": "https://krawlthroughkrakow.com/staging/about-us/how-to-join/",
+            "variant": "live",
+            "providers": "full",
+            "device": "mobile",
+            "variableFontBlocks": 1,
+            "iconBlocks": 1,
+            "explicitMobileClientHint": "?1",
+            "lighthouseVersion": "13.6.0",
+            "fetchTime": "2026-12-01T23:13:24.721Z",
+            "scores": {
+              "performance": 0.95
+            },
+            "LCP": 1231.312,
+            "FCP": 1231.312,
+            "TBT": 259,
+            "CLS": 0.001982493199802646,
+            "bytes": 416276,
+            "requests": 26,
+            "blocked": 5,
+            "forwardedWrites": 0,
+            "errors": [],
+            "benchmark": 2036.5
+          },
+          {
+            "label": "native-after-join-mobile",
+            "run": 3,
+            "origin": "https://krawlthroughkrakow.com/staging/about-us/how-to-join/",
+            "variant": "live",
+            "providers": "full",
+            "device": "mobile",
+            "variableFontBlocks": 1,
+            "iconBlocks": 1,
+            "explicitMobileClientHint": "?1",
+            "lighthouseVersion": "13.6.0",
+            "fetchTime": "2026-12-01T23:13:32.574Z",
+            "scores": {
+              "performance": 0.94
+            },
+            "LCP": 1211.85,
+            "FCP": 1211.85,
+            "TBT": 285,
+            "CLS": 0.000596929046842719,
+            "bytes": 416376,
+            "requests": 26,
+            "blocked": 5,
+            "forwardedWrites": 0,
+            "errors": [],
+            "benchmark": 1895.5
+          }
+        ],
+        "median": {
+          "LCP": 1231.312,
+          "FCP": 1231.312,
+          "TBT": 259,
+          "CLS": 0.000596929046842719,
+          "bytes": 416323,
+          "benchmark": 1952
+        }
+      }
+    }
+  },
+  "googleControls": {
+    "scope": "Interleaved same-font/current-CSS Home controls; only Google container versus direct bridge differs. Frozen native source, original font cache lifetime, zero upstream forwarding.",
+    "rows": [
+      {
+        "mode": "fonts-only",
+        "runs": [
+          {
+            "mode": "fonts-only",
+            "route": "home",
+            "label": "google-control-fonts-only-1",
+            "LCP": 6800.574999999997,
+            "FCP": 1825.6479999999997,
+            "TBT": 304.5,
+            "CLS": 0.004699349431057633,
+            "bytes": 825715,
+            "benchmark": 2180
+          },
+          {
+            "mode": "fonts-only",
+            "route": "home",
+            "label": "google-control-fonts-only-2",
+            "LCP": 6795.067500000001,
+            "FCP": 1815.1060000000004,
+            "TBT": 324,
+            "CLS": 0.004699349431057633,
+            "bytes": 825715,
+            "benchmark": 2137
+          },
+          {
+            "mode": "fonts-only",
+            "route": "home",
+            "label": "google-control-fonts-only-3",
+            "LCP": 6048.105999999999,
+            "FCP": 1824.2399999999998,
+            "TBT": 151.5,
+            "CLS": 0.004699349431057633,
+            "bytes": 825715,
+            "benchmark": 1927
+          }
+        ],
+        "median": {
+          "LCP": 6795.067500000001,
+          "FCP": 1824.2399999999998,
+          "TBT": 304.5,
+          "CLS": 0.004699349431057633,
+          "bytes": 825715,
+          "benchmark": 2137
+        }
+      },
+      {
+        "mode": "candidate",
+        "runs": [
+          {
+            "mode": "candidate",
+            "route": "home",
+            "label": "google-control-candidate-1",
+            "LCP": 6115.8735,
+            "FCP": 1813.944,
+            "TBT": 332,
+            "CLS": 0.004699349431057633,
+            "bytes": 668950,
+            "benchmark": 2074.5
+          },
+          {
+            "mode": "candidate",
+            "route": "home",
+            "label": "google-control-candidate-2",
+            "LCP": 6129.885499999999,
+            "FCP": 1820.8919999999996,
+            "TBT": 331,
+            "CLS": 0.004699349431057633,
+            "bytes": 668950,
+            "benchmark": 2052.5
+          },
+          {
+            "mode": "candidate",
+            "route": "home",
+            "label": "google-control-candidate-3",
+            "LCP": 6139.433999999999,
+            "FCP": 1827.06,
+            "TBT": 306.462,
+            "CLS": 0.004699349431057633,
+            "bytes": 668950,
+            "benchmark": 2130
+          }
+        ],
+        "median": {
+          "LCP": 6129.885499999999,
+          "FCP": 1820.8919999999996,
+          "TBT": 331,
+          "CLS": 0.004699349431057633,
+          "bytes": 668950,
+          "benchmark": 2074.5
+        }
+      }
+    ]
+  },
+  "qualification": "Chronological native labs and separate frozen controls, not field INP or ranking/conversion proof. Home native blocking time worsens; all slower samples and machine benchmarks remain. Full inline CSS and further lossless SVG/nearby-image trials are rejected. The original no-store font-cache shift, CP1252 observer, reconnect and overlapping-warm failures remain retained. Source closure uses one consolidated PR and its actual required checks; no repeated hosting release is implied."
+}

@@ -8,9 +8,10 @@ const italic='@font-face { font-family: Montserrat; font-style: italic; font-wei
 const before='/* Original selector */ body { font-family: Montserrat; font-weight: 300; }\n'+italic+'\n';
 const after='\n/* Icon, layout and colour declarations */ .icon { font-family: ETmodules; color: pink; }';
 
-test('nine normal weights share five variable subsets without changing styles or italic faces',async()=>{
+test('nine normal weights share reviewed subsets with a narrow Polish face and full character fallback',async()=>{
  const next=await consolidateHomepageMontserrat(before+originalFaces.join('\n')+after);
- assert.ok(next.startsWith(before));assert.ok(next.endsWith(after));assert.equal(next.match(/font-weight: 100 900;/g).length,5);
+ assert.ok(next.startsWith(before));assert.ok(next.endsWith(after));assert.equal(next.match(/font-weight: 100 900;/g).length,6);
+ assert.ok(next.includes('unicode-range: '+manifest.supplementalSubset.range+';'));
  for(const {range}of Object.values(manifest.subsets))assert.equal(next.split('unicode-range: '+range+';').length,2);
  assert.ok(!next.includes('old-'));assert.ok(next.includes(italic));
 });
@@ -24,6 +25,6 @@ test('the compiled homepage retains all italic faces and uses only reviewed norm
  const css=await readFile(new URL('../../staging/wp-content/mu-plugins/ktk-homepage-assets/parity.css',import.meta.url),'utf8');
  const faces=[...css.matchAll(/@font-face\s*\{[^}]*\}/g)].map(m=>m[0]).filter(f=>f.includes('font-family: Montserrat;'));
  assert.equal(faces.filter(f=>f.includes('font-style: italic;')).length,45);
- assert.equal(faces.filter(f=>f.includes('font-style: normal;')).length,5);
+ assert.equal(faces.filter(f=>f.includes('font-style: normal;')).length,6);
  for(const face of faces.filter(f=>f.includes('font-style: normal;'))){assert.ok(face.includes('font-weight: 100 900;'));assert.ok(face.includes('font-display: swap;'));assert.ok(/montserrat-variable-[a-z-]+\.woff2/.test(face));}
 });

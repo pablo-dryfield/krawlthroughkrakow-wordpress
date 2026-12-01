@@ -31,6 +31,8 @@ body:is(.ktk-homepage-standalone,.ktk-code-page) #ktk-cta {
   #et-top-navigation[data-ktk-progressive-nav] #top-menu { display: flex; align-items: center; column-gap: 16px; }
   #et-top-navigation[data-ktk-progressive-nav] #top-menu > li { flex: 0 0 auto; padding-right: 0; }
   #et-top-navigation[data-ktk-progressive-nav] #top-menu > li > a { padding-top: 12px; padding-bottom: 12px; line-height: 24px; white-space: nowrap; }
+  /* The padded link is 48px tall; center the existing 24px icon line box. */
+  #et-top-navigation[data-ktk-progressive-nav] #top-menu > li.menu-item-has-children > a:first-child::after { top: 50%; transform: translateY(-50%); }
   #et-top-navigation[data-ktk-progressive-nav] #et_mobile_nav_menu { display: block !important; flex: 0 0 44px; float: none; margin: 0; }
   #et-top-navigation[data-ktk-progressive-nav][data-ktk-nav-overflow="false"] #et_mobile_nav_menu { display: none !important; }
   #et-top-navigation[data-ktk-progressive-nav] .mobile_menu_bar { display: flex; align-items: center; justify-content: center; width: 44px; min-height: 44px; padding: 0; }

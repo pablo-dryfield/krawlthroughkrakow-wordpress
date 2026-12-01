@@ -3,6 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** Reuse only the exact existing first-party Ads installation on this homepage. */
 function ktk_homepage_effective_head_html( $head ) {
+    $head = ktk_homepage_single_google_head( $head );
     $original = '<script id="ktk-google-ads-loader" class="_iub_cs_skip" async src="https://www.googletagmanager.com/gtag/js?id=AW-956184209"></script>';
     // Unknown/captured third-party snippets are outside this narrow replacement.
     if ( substr_count( $head, $original ) !== 1 ) { return $head; }
@@ -36,6 +37,18 @@ function ktk_homepage_effective_head_html( $head ) {
 </script>
 HTML;
     return str_replace( $original, $replacement, $head );
+}
+
+/** Staging pilot: the existing Google tag owns Ads/linking; retain the exact event mapping. */
+function ktk_homepage_single_google_head( $head ) {
+    if ( ! function_exists( 'home_url' ) || home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/' ) { return $head; }
+    $original = <<<'HTML'
+<script id="ktk-gtm-loader" class="_iub_cs_skip">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PHXGRZ');</script>
+HTML;
+    if ( substr_count( $head, $original ) !== 1 || substr_count( $head, 'id="ktk-gtm-loader"' ) !== 1 ) { return $head; }
+    $bridge = file_get_contents( __DIR__ . '/google-direct.js' );
+    if ( ! is_string( $bridge ) || $bridge === '' || stripos( $bridge, '</script' ) !== false ) { return $head; }
+    return str_replace( $original, '<script id="ktk-google-bridge" class="_iub_cs_skip">' . $bridge . '</script>', $head );
 }
 
 // BEGIN early essential navigation
