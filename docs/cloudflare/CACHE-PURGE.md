@@ -1,3 +1,7 @@
+## Verified content icon-font cache scope - 1 December 2026
+
+One native refresh covers 32 affected staging URLs and one edge request covers their 32 precise prefixes. Existing font binaries and static URLs remain exact; no homepage, store, production, static-asset or global purge occurs. All 116 routes pass origin/normal/warmed device checks, with fresh native byte/MIME/HIT reads of both reused fonts. [Evidence](../seo/content-icon-performance-2026-12-01/README.md).
+
 ## Verified content-template loading scope - 1 December2026
 
 Two distinct frozen candidates use two native content refreshes (113 then116URLs) and three edge requests (105 then98precise staging prefixes). No homepage, static-asset, production, store or global purge occurs in this content batch. Final phone/desktop/tablet normal/warmed HTML checks, separately dated unchanged static-file reads and independent state/source witnesses pass. The provisional font-only startup shift is corrected before delivery acceptance. [Evidence](../seo/mobile-performance-round2-2026-12-01/README.md).

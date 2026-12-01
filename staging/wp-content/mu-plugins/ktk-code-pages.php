@@ -113,6 +113,7 @@ require_once __DIR__ . '/ktk-code-pages-assets/integrations.php';
 require_once __DIR__ . '/ktk-code-pages-assets/forms.php';
 require_once __DIR__ . '/ktk-code-pages-assets/nojs-navigation.php';
 require_once __DIR__ . '/ktk-code-pages-assets/variable-fonts.php';
+require_once __DIR__ . '/ktk-code-pages-assets/icon-fonts.php';
 require_once __DIR__ . '/ktk-homepage-assets/tag-loading.php';
 
 function ktk_pages_staging_brunch_alias($request_uri) {
@@ -167,6 +168,7 @@ add_action('template_redirect', function () {
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('font-resilience.css')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('runtime.css')); ?>">
     <?php echo ktk_pages_variable_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/')); ?>
+    <?php echo ktk_pages_icon_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/'), content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
     <?php echo ktk_homepage_effective_head_html(ktk_pages_required_head_html(ktk_pages_captured_head())); ?>
 </head>
 <body class="<?php echo esc_attr($page['body_class']); ?> ktk-code-page" data-ktk-page="<?php echo esc_attr($page['key'] ?? 'how-to-join'); ?>" data-ktk-form-token-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
