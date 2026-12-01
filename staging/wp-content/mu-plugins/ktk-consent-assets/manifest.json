@@ -1,15 +1,15 @@
 {
   "consent.js": {
-    "bytes": 14601,
-    "sha256": "49eea182bda34c309b1cd6728d9f3c1b4121a0be7292649d797eae34dca0c2bf"
+    "bytes": 14602,
+    "sha256": "5a21a41ee6c0db7f2406bc3ba44214e5c63cef654942c0e95dcfb0982f14b5e5"
   },
   "consent-ui.js": {
     "bytes": 4689,
     "sha256": "16b746a2bfe7c9c6c8ff11edee34846a07065b7ec0b83b572b1bc075b1c6d9d5"
   },
   "consent.min.js": {
-    "bytes": 8941,
-    "sha256": "78ba1e52d7c90964a8a481d6b4eb674ffe245427d11894f26bf32154a77361bd"
+    "bytes": 8949,
+    "sha256": "937d61450993ac158e8b997de363a1c81ddab2b654332ec5ab42211a8c25346c"
   },
   "consent-ui.min.js": {
     "bytes": 3101,

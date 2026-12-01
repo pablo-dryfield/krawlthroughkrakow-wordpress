@@ -55,6 +55,12 @@ test('Malformed API choices do not create or widen consent',()=>{
 test('Purpose selection maps experience, measurement and marketing independently',()=>{
  for(const id of [3,4,5]){const b=browser(),p={1:true,3:false,4:false,5:false};p[id]=true;b.api.setPreferences({purposes:p});const signals=b.window.dataLayer.at(-1)[2];assert.equal(signals.analytics_storage,id===4?'granted':'denied');assert.equal(signals.ad_storage,id===5?'granted':'denied');assert.equal(signals.personalization_storage,id===3?'granted':'denied');}
 });
+
+test('The legacy global consent getter means full consent; measurement-only permission stays independent',()=>{
+ const b=browser(),legacy=b.window._iub.cs.api;assert.equal(legacy.isConsentGiven(),false);assert.equal(Object.hasOwn(legacy.getPreferences(),'consent'),false);
+ for(const id of [3,4,5]){const p={1:true,3:false,4:false,5:false};p[id]=true;b.api.setPreferences({purposes:p});assert.equal(legacy.isConsentGiven(),false);assert.equal(b.window.KTK_ANALYTICS_CONSENT,id===4);}
+ b.api.acceptAll();assert.equal(legacy.isConsentGiven(),true);b.api.rejectAll();assert.equal(legacy.isConsentGiven(),false);
+});
 test('Returned objects cannot mutate the decision, duplicate embeds add no commands, and one failed listener cannot block withdrawal',()=>{
  const b=browser();b.api.acceptAll();b.api.getPreferences().purposes[4]=false;assert.equal(b.api.getPreferences().purposes[4],true);const count=b.window.dataLayer.length;b.rerun();assert.equal(b.window.dataLayer.length,count);let seen=false;b.api.onChange(()=>{throw Error('Integration failure');});b.api.onChange(()=>{seen=true;});b.api.rejectAll();assert.equal(seen,true);assert.equal(b.window.KTK_ANALYTICS_CONSENT,false);
 });

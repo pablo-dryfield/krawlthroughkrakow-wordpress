@@ -102,3 +102,27 @@ verification loads the same pixel exactly once after consent in both versions, w
 no browser event forwarded. Six native document witnesses capture the actual gateway
 injection. The first normal Home pair gives LCP 6.288 to 6.336s, TBT 869 to 155ms and
 transfer 986,856 to 884,558 bytes; this single exploratory pair is not final acceptance.
+
+## Inactive staging installation and final compatibility correction
+
+Preparation and inactive installation from0856f73 pass.14 new files and one new
+folder are installed; the activation file is absent. The new staging-only receipt
+table is ready and empty.2436 protected hosting files,114 selected option components
+and281 posts verify. All six temporary helpers are removed. The19-member retained
+backup/recovery archive passes reopening and exact candidate checks. No frontend
+replacement or roadmap delivery is accepted yet; earlier zero-hosting statements
+above describe the local checkpoint before this operation.
+
+The final API contract adds a necessary correction: `isConsentGiven()` means all
+optional purposes, not measurement alone. The extra legacy `consent` property is
+removed.35 Node tests,36 PHP checks and the observed seven-state native contract
+pass; the additional test fails against0856 exactly as expected. Only the core,
+its minified build and manifest change. These three corrected files still require
+a separate backed-up inactive installation before activation; the0856 phase records
+and original seal remain intact.
+
+Three-pair normal mobile controls: Home median LCP6.342 to6.417s (slightly worse),
+TBT717 to213.9ms, transfer986656 to884558bytes; How to Join LCP2.098 to1.815s,
+TBT910.5 to289.8ms, transfer707014 to605306bytes. These are frozen-provider controls
+for0856; the tiny compatibility correction still receives final staged/native checks.
+Fresh native pre-activation runs of both routes are also retained separately.

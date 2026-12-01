@@ -91,7 +91,7 @@
         }
         state = next; notify('decision'); return preferences();
     }
-    function preferences() { return {purposes:current(), uspr:privacy(), gpc:gpc(), consent:!!state, id:state ? state.id : '', timestamp:state ? new Date(state.at).toISOString() : null}; }
+    function preferences() { return {purposes:current(), uspr:privacy(), gpc:gpc(), id:state ? state.id : '', timestamp:state ? new Date(state.at).toISOString() : null}; }
     function allowed(node) {
         var ids = String(node.getAttribute('data-ktk-purpose') || node.getAttribute('data-iub-purposes') || '').split(',').map(function (id) { return id.trim(); });
         var u = privacy();
@@ -140,7 +140,7 @@
     // A named legacy adapter keeps the existing protected booking readers unchanged.
     w._iub = w._iub || {};
     w._iub.csConfiguration = {cookiePolicyId:config.policy};
-    w._iub.cs = {api:{getPreferences:preferences, getPreferenceId:function () { return state ? state.id : ''; }, isConsentGiven:function () { return !!state && current()[4]; }, setPreferences:api.setPreferences, acceptAll:api.acceptAll, rejectAll:api.rejectAll, showPreferences:api.showPreferences, openPreferences:api.showPreferences}};
+    w._iub.cs = {api:{getPreferences:preferences, getPreferenceId:function () { return state ? state.id : ''; }, isConsentGiven:function () { var p=current();return !!state&&p[3]&&p[4]&&p[5]; }, setPreferences:api.setPreferences, acceptAll:api.acceptAll, rejectAll:api.rejectAll, showPreferences:api.showPreferences, openPreferences:api.showPreferences}};
     // Keep the legacy read-only USP interface current while the larger GPP codec
     // loads asynchronously. No visitor identifier is exposed through either API.
     w.__uspapi = function (command, version, callback) {
