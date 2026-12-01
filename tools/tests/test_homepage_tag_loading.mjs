@@ -24,6 +24,14 @@ test('only the exact owned fallback is transformed; all surrounding consent/conf
  const next=transform(prefix+original+suffix);assert.ok(next.startsWith(prefix));assert.ok(next.endsWith(suffix));
  for(const unknown of [original+original,original.replace('_iub_cs_skip','other'),original.replace('AW-956184209','AW-OTHER'),'<script src="unknown"></script>'])assert.equal(transform(unknown),unknown);
 });
+
+test('the code-page renderer loads the same guarded helper and preserves its surrounding consent/configuration queue',()=>{
+ const root=fileURLToPath(new URL('../../staging/wp-content/mu-plugins/ktk-code-pages.php',import.meta.url));
+ const prefix='<script>consent("default","denied")</script>',suffix='<script>gtag("config","AW-956184209")</script>';
+ const code='define("ABSPATH",__DIR__);function add_action(...$args){}function home_url($p){return "https://krawlthroughkrakow.com/staging".$p;}require $argv[1];echo ktk_homepage_effective_head_html(stream_get_contents(STDIN));';
+ const next=execFileSync('php',['-r',code,root],{input:prefix+original+suffix,encoding:'utf8'});
+ assert.ok(next.startsWith(prefix));assert.ok(next.endsWith(suffix));assert.equal(next.split('ktk-google-ads-direct').length,2);
+});
 test('an exact installed first-party destination reuses its library while retaining failure fallback',()=>{
  const state=run({ids:['AW-956184209'],ready:true});assert.equal(state.inserted.length,0);state.timers.forEach(fn=>fn());assert.equal(state.inserted.length,0);assert.equal(typeof state.handlers.error,'function');
 });

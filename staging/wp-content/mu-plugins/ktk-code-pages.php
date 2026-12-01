@@ -59,7 +59,7 @@ function ktk_pages_asset($file) {
         . '?v=' . (is_file($path) ? substr(hash_file('sha256', $path), 0, 12) : '1');
 }
 function ktk_pages_font_preload_html($page, $asset_base) {
-    if ('post-krakow-safety-guide' !== ($page['key'] ?? '')) { return ''; }
+    if (!isset($page['css']) || !ktk_pages_variable_fonts_enabled($page['css'])) { return ''; }
     $html = '';
     foreach (array('../ktk-homepage-assets/montserrat-variable-latin.woff2') as $font) {
         $html .= '<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="' . esc_url($asset_base . $font) . '">' . "\n";
@@ -113,6 +113,7 @@ require_once __DIR__ . '/ktk-code-pages-assets/integrations.php';
 require_once __DIR__ . '/ktk-code-pages-assets/forms.php';
 require_once __DIR__ . '/ktk-code-pages-assets/nojs-navigation.php';
 require_once __DIR__ . '/ktk-code-pages-assets/variable-fonts.php';
+require_once __DIR__ . '/ktk-homepage-assets/tag-loading.php';
 
 function ktk_pages_staging_brunch_alias($request_uri) {
     if ('https://krawlthroughkrakow.com/staging/' !== home_url('/')
@@ -161,12 +162,12 @@ add_action('template_redirect', function () {
     <meta property="og:description" content="<?php echo esc_attr($page['description']); ?>">
     <meta property="og:url" content="<?php echo esc_url($url); ?>"><?php } else { echo $extra; } ?>
     <?php foreach (($page['schema'] ?? array()) as $schema) { ?><script type="application/ld+json"<?php if ('new-years-eve' === ($page['key'] ?? '')) { ?> data-ktk-event-schema=""<?php } ?>><?php echo str_replace('https://krawlthroughkrakow.com/', home_url('/'), wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP)); ?></script><?php } ?>
+    <?php echo ktk_pages_font_preload_html($page, content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset($css)); ?>">
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('font-resilience.css')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('runtime.css')); ?>">
     <?php echo ktk_pages_variable_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/')); ?>
-    <?php echo ktk_pages_required_head_html(ktk_pages_captured_head()); ?>
-    <?php echo ktk_pages_font_preload_html($page, content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
+    <?php echo ktk_homepage_effective_head_html(ktk_pages_required_head_html(ktk_pages_captured_head())); ?>
 </head>
 <body class="<?php echo esc_attr($page['body_class']); ?> ktk-code-page" data-ktk-page="<?php echo esc_attr($page['key'] ?? 'how-to-join'); ?>" data-ktk-form-token-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
     <a class="ktk-parity-skip-link" href="#main-content">Skip to content</a>

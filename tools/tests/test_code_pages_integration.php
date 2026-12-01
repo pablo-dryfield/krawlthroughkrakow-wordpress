@@ -128,11 +128,11 @@ $base = 'https://krawlthroughkrakow.com/staging/wp-content/mu-plugins/ktk-code-p
 foreach ($font_registry['routes'] as $route => $entry) {
     $page = require $asset . $entry['file'];
     $html = ktk_pages_font_preload_html($page, $base);
-    if ('/krakow-safety-guide/' !== $route) {
+    if (!ktk_pages_variable_fonts_enabled($page['css'] ?? null)) {
         check('' === $html, 'Every other actual route must emit no preload: ' . $route); $font_preserved++; continue;
     }
     $font_targets[] = $route;
-    check('post-krakow-safety-guide' === $page['key'], 'Exact current route identity');
+    check(is_string($page['key']) && is_string($page['css']), 'Exact eligible compiled page identity');
     $dom = new DOMDocument(); @$dom->loadHTML('<!doctype html><html><head>' . $html . '</head><body></body></html>');
     $links = $dom->getElementsByTagName('link'); check(1 === $links->length, 'One native preload reuses the variable file for all original weights');
     foreach ($links as $i => $link) {
@@ -145,6 +145,6 @@ foreach ($font_registry['routes'] as $route => $entry) {
     check(ktk_pages_font_preload_html($page, '/ktk-code-pages-assets/') === str_replace($base, '/ktk-code-pages-assets/', $html), 'Local preview uses identical link attributes and original unversioned URLs');
 }
 foreach (array(array(), array('key' => 'post-krakow-safety-guide-other'), array('key' => 'POST-KRAKOW-SAFETY-GUIDE'), array('key' => 'pub-crawl-28')) as $other) { check('' === ktk_pages_font_preload_html($other, $base), 'Absent, similar or booking page keys emit nothing'); }
-check(count($font_registry['routes']) === 116 && count($font_targets) === 1 && $font_preserved === 115, 'Exact complete route census');
+check(count($font_registry['routes']) === 116 && count($font_targets) === 113 && $font_preserved === 3, 'Exact complete route census; retained archive and Halloween typography');
 
 echo "Code page integration: {$checks}/{$checks} passed\n";
