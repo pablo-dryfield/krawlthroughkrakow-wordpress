@@ -60,7 +60,11 @@
         });
       } catch (_) { /* Non-URL links do not represent a booking handoff. */ }
     }
-    document.querySelectorAll('a[href]').forEach(anchor => { anchor.href = attributedHref(anchor.href); });
+    // A clean landing has no attribution to apply. Preserve native links and
+    // avoid rewriting the whole document during its first layout in that case.
+    if (Object.keys(attribution).length) {
+      document.querySelectorAll('a[href]').forEach(anchor => { anchor.href = attributedHref(anchor.href); });
+    }
     document.addEventListener('click', event => {
       const anchor = closest(event.target, 'a[href]');
       if (!anchor) return;

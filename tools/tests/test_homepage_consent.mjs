@@ -69,8 +69,8 @@ assert.equal(returning.window.KTK_ANALYTICS_CONSENT, false, 'Current Iubenda API
 console.log('Homepage consent tests passed: default denial, grant, withdrawal, stored preference, API preference, and duplicate guard.');
 
 const parityScript = readFileSync(new URL('../../staging/wp-content/mu-plugins/ktk-homepage-assets/parity.js', import.meta.url), 'utf8');
-function bookingClick({ href, productId, position = 'hero', consent = true }) {
-  const location = new URL('https://krawlthroughkrakow.com/staging/?utm_source=booking-test');
+function bookingClick({ href, productId, position = 'hero', consent = true, query = '?utm_source=booking-test', stored = {}, click = true }) {
+  const location = new URL('https://krawlthroughkrakow.com/staging/' + query);
   class Anchor {
     constructor() {
       this.href = new URL(href, location).href;
@@ -84,12 +84,13 @@ function bookingClick({ href, productId, position = 'hero', consent = true }) {
     closest(selector) { return selector === 'a[href]' ? this : null; }
   }
   const anchor = new Anchor();
+  let linkQueries = 0;
   const listeners = [];
   const document = {
     readyState: 'complete',
     body: { classList: { remove() {}, add() {}, toggle() {} } },
     querySelector: () => null,
-    querySelectorAll: selector => selector === 'a[href]' ? [anchor] : [],
+    querySelectorAll: selector => { if (selector === 'a[href]') { linkQueries++; return [anchor]; } return []; },
     addEventListener: (name, callback) => listeners.push({ name, callback }),
   };
   const window = { KTK_ANALYTICS_CONSENT: consent };
@@ -99,13 +100,19 @@ function bookingClick({ href, productId, position = 'hero', consent = true }) {
     window, document, location, URL, URLSearchParams, Element: Anchor,
     navigator: { userAgent: 'Chrome', platform: 'Win32', maxTouchPoints: 0, sendBeacon: unexpectedRequest },
     matchMedia: () => ({ matches: false, addEventListener() {} }),
-    localStorage: { getItem: () => null, setItem() {} },
+    localStorage: { getItem: key => stored[key] || null, setItem() {} },
     fetch: unexpectedRequest,
   });
-  listeners.filter(listener => listener.name === 'click').forEach(listener => listener.callback({ target: anchor, button: 0 }));
+  if (click) listeners.filter(listener => listener.name === 'click').forEach(listener => listener.callback({ target: anchor, button: 0 }));
   assert.equal(requests, 0, 'Booking attribution must not create fetch or beacon requests');
-  return { events: JSON.parse(JSON.stringify(window.dataLayer || [])), href: anchor.href };
+  return { events: JSON.parse(JSON.stringify(window.dataLayer || [])), href: anchor.href, linkQueries };
 }
+const cleanLanding = bookingClick({href:'#main-content', query:'', click:false});
+assert.equal(cleanLanding.linkQueries, 0, 'A clean landing does not scan or rewrite native anchors');
+assert.equal(new URL(cleanLanding.href).hash, '#main-content', 'The native skip-link target remains available');
+const returningLanding = bookingClick({href:'/staging/store2/pub-crawl-28/#book', query:'', stored:{trk_utm_source:'returning'}, click:false});
+assert.equal(returningLanding.linkQueries, 1, 'Stored attribution still decorates booking links at startup');
+assert.equal(new URL(returningLanding.href).searchParams.get('utm_source'), 'returning');
 const nye = bookingClick({ href: '/staging/store2/nye-pub-crawl-32/?utm_medium=existing#book', productId: '32', position: 'hero-nye' });
 assert.deepEqual(nye.events, [{ event: 'ktk_homepage_booking_click', product_id: 32, cta_position: 'hero-nye' }], 'NYE is not mislabeled as product 28');
 assert.equal(new URL(nye.href).hash, '#book', 'Booking attribution retains the booking anchor');

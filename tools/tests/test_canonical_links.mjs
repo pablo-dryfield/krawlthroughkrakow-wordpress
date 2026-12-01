@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {canonicalDestination,canonicalLinkPolicy,canonicalAliases,validateLinkPolicy,ownedSnapshotDestination} from '../canonical-links.mjs';
+import {canonicalDestination,canonicalLinkPolicy,canonicalAliases,validateLinkPolicy,ownedSnapshotDestination,validateReviewedAliasResponse} from '../canonical-links.mjs';
 
 test('known aliases go directly to their existing canonical path without dropping attribution or fragments',()=>{
  assert.equal(canonicalDestination('__KTK_HOME_URL__2017/12/13/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/?utm_source=newsletter#clubs'),'__KTK_HOME_URL__krakow-nightclubs/?utm_source=newsletter#clubs');
@@ -8,6 +8,14 @@ test('known aliases go directly to their existing canonical path without droppin
  assert.equal(canonicalDestination('/krakow-pub-crawl/'),'__KTK_HOME_URL__');
  assert.equal(canonicalDestination('/2019/09/05/2681/'),'__KTK_HOME_URL__all-you-need-to-know-about-visiting-auschwitz/');
  for(const target of Object.values(canonicalAliases))assert.ok(!canonicalAliases[target],'No alias chains or cycles');
+});
+
+test('a published reviewed alias accepts its exact approved redirect while retaining the historical 404 observation',()=>{
+ const alias=canonicalLinkPolicy.redirects[0],target='https://krawlthroughkrakow.com'+alias.target;
+ assert.equal(validateReviewedAliasResponse(alias,new Response(null,{status:404})),true);
+ for(const location of [target,alias.target])assert.equal(validateReviewedAliasResponse(alias,new Response(null,{status:301,headers:{location}})),true);
+ for(const [status,location]of [[200,target],[302,target],[301,'https://foreign.test'+alias.target],[301,target+'?unexpected=1'],[301,target+'#changed'],[301,null],[500,target]])assert.throws(()=>validateReviewedAliasResponse(alias,new Response(null,{status,headers:location?{location}:{}})));
+ assert.equal(alias.sourceStatus,404);
 });
 
 test('foreign origins, private routes and protected legacy store are not rewritten',()=>{

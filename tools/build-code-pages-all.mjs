@@ -10,7 +10,7 @@ import {rewriteBookingLinks} from './booking-destinations.mjs';
 import {reviseCodePageContent} from './code-pages-content-revisions.mjs';
 import {codePageDescription, seoMetadata, validateSeoRoutes} from './code-pages-seo.mjs';
 import {preserveHeadingCss,reviseSemanticHeadings} from './semantic-headings.mjs';
-import {canonicalLinkPolicy,rewriteCanonicalLinks,rewriteOwnedSnapshotLinks} from './canonical-links.mjs';
+import {canonicalLinkPolicy,rewriteCanonicalLinks,rewriteOwnedSnapshotLinks,validateReviewedAliasResponse} from './canonical-links.mjs';
 import {buildCodePageSchema,codePageSchemaFacts} from './code-pages-schema.mjs';
 import {reviseAccessibilitySemantics} from './accessibility-semantics.mjs';
 import {buildContentAccessibilityStyles} from './content-accessibility-styles.mjs';
@@ -511,7 +511,7 @@ try {
     report.reviewedRedirects=[];
     for(const alias of canonicalLinkPolicy.redirects){
       const response=await fetch('https://krawlthroughkrakow.com'+alias.from,{redirect:'manual',signal:AbortSignal.timeout(30000)});
-      if(response.status!==alias.sourceStatus)throw new Error('Review changed broken alias source: '+alias.from);
+      validateReviewedAliasResponse(alias,response);
       const target=await fetch('https://krawlthroughkrakow.com'+alias.target,{redirect:'manual',signal:AbortSignal.timeout(30000)});
       if(target.status!==200)throw new Error('Reviewed alias target must be a current direct page: '+alias.target);
       redirects[alias.from]={status:alias.status,target:alias.target};
