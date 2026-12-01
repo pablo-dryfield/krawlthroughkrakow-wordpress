@@ -19,6 +19,17 @@ export async function buildHomepageEarlyMenu(assets){
   if(source.split(start).length!==2||source.split(end).length!==2||source.slice(source.indexOf(end)+end.length).trim())throw Error('Exact early menu generation boundary required');
   source=source.slice(0,source.indexOf(start)).trimEnd()+'\n';
  }
- const helper=`${start}\nfunction ktk_homepage_early_menu_body( $body ) {\n    // Mobile devices keep their existing deferred startup. Navigation options\n    // still depend on the actual viewport in the shared runtime, never the UA.\n    if ( function_exists( 'wp_is_mobile' ) && wp_is_mobile() ) { return $body; }\n    if ( substr_count( $body, '</header>' ) !== 1 || strpos( $body, 'id="ktk-early-menu"' ) !== false ) { return $body; }\n    $script = <<<'KTK_EARLY_NAVIGATION'\n${script}\nKTK_EARLY_NAVIGATION;\n    return str_replace( '</header>', '</header>' . $script, $body );\n}\n${end}\n`;
+ const mobileGuard=String.raw`    // Match the existing WP Rocket cache buckets: tablets use desktop files.
+    // Unknown/disabled cache integration keeps the original deferred path.
+    if ( ! function_exists( 'get_option' ) ) { return $body; }
+    $settings = get_option( 'wp_rocket_settings', array() );
+    $detector_class = 'WP_Rocket\\Dependencies\\Detection\\MobileDetect';
+    if ( ! is_array( $settings ) || empty( $settings['cache_mobile'] ) || empty( $settings['do_caching_mobile_files'] ) || ! class_exists( $detector_class ) ) { return $body; }
+    try {
+        $detector = new $detector_class();
+        $tablets_mobile = function_exists( 'apply_filters' ) && (bool) apply_filters( 'rocket_cache_mobile_files_tablet', false );
+        if ( $detector->isMobile() && ( $tablets_mobile || ! $detector->isTablet() ) ) { return $body; }
+    } catch ( Throwable $error ) { return $body; }`;
+ const helper=`${start}\nfunction ktk_homepage_early_menu_body( $body ) {\n${mobileGuard}\n    if ( substr_count( $body, '</header>' ) !== 1 || strpos( $body, 'id="ktk-early-menu"' ) !== false ) { return $body; }\n    $script = <<<'KTK_EARLY_NAVIGATION'\n${script}\nKTK_EARLY_NAVIGATION;\n    return str_replace( '</header>', '</header>' . $script, $body );\n}\n${end}\n`;
  await writeFile(file,source+'\n'+helper);
 }

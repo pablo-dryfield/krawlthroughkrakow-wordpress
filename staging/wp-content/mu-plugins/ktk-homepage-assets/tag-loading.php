@@ -40,9 +40,17 @@ HTML;
 
 // BEGIN early essential navigation
 function ktk_homepage_early_menu_body( $body ) {
-    // Mobile devices keep their existing deferred startup. Navigation options
-    // still depend on the actual viewport in the shared runtime, never the UA.
-    if ( function_exists( 'wp_is_mobile' ) && wp_is_mobile() ) { return $body; }
+    // Match the existing WP Rocket cache buckets: tablets use desktop files.
+    // Unknown/disabled cache integration keeps the original deferred path.
+    if ( ! function_exists( 'get_option' ) ) { return $body; }
+    $settings = get_option( 'wp_rocket_settings', array() );
+    $detector_class = 'WP_Rocket\\Dependencies\\Detection\\MobileDetect';
+    if ( ! is_array( $settings ) || empty( $settings['cache_mobile'] ) || empty( $settings['do_caching_mobile_files'] ) || ! class_exists( $detector_class ) ) { return $body; }
+    try {
+        $detector = new $detector_class();
+        $tablets_mobile = function_exists( 'apply_filters' ) && (bool) apply_filters( 'rocket_cache_mobile_files_tablet', false );
+        if ( $detector->isMobile() && ( $tablets_mobile || ! $detector->isTablet() ) ) { return $body; }
+    } catch ( Throwable $error ) { return $body; }
     if ( substr_count( $body, '</header>' ) !== 1 || strpos( $body, 'id="ktk-early-menu"' ) !== false ) { return $body; }
     $script = <<<'KTK_EARLY_NAVIGATION'
 <script id="ktk-early-menu" class="_iub_cs_skip">
