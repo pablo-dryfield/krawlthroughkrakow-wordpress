@@ -258,8 +258,8 @@ ktk_test_check( false === strpos( $body, 'ktk-hero-panel--pink' ), 'The default 
 ktk_test_check( 1 === $xpath->query( '//a[@data-book="hero-nye"]' )->length, 'The default campaign must render the NYE booking link' );
 ktk_test_check( 1 === substr_count( $body, 'ktk-hero-banner--first' ) && 1 === substr_count( $body, 'ktk-hero-banner--last' ), 'Both halves of the shared poster caption must render exactly once' );
 ktk_test_check( false !== strpos( $body, 'The original &amp; best' ) && false !== strpos( $body, 'Pub Crawl in Krakow' ), 'The original cross-panel caption must remain selectable HTML' );
-foreach ( array( 'hero-statue-regular.svg', 'hero-statue-seasonal.svg' ) as $statue_asset ) {
-    ktk_test_check( 1 === substr_count( $body, $statue_asset ), 'Original Illustrator artwork missing or duplicated: ' . $statue_asset );
+foreach ( array( 'hero-statue-regular-compact.svg', 'hero-statue-seasonal-compact.svg' ) as $statue_asset ) {
+    ktk_test_check( 1 === substr_count( $body, $statue_asset ), 'Reviewed compact artwork missing or duplicated: ' . $statue_asset );
 }
 ktk_test_check( 7 === substr_count( ktk_homepage_hero_rays(), '<path ' ), 'Original radial fan must retain its seven vector rays' );
 $_GET['ktk_hero'] = 'halloween';

@@ -49,7 +49,7 @@ function ktk_homepage_hero_rays( $seasonal = false ) {
 function ktk_homepage_hero_art( $theme ) {
     $offers = ktk_homepage_hero_offer_facts();
     $regular = 'regular' === $theme;
-    $statue = $regular ? 'hero-statue-regular.svg' : 'hero-statue-seasonal.svg';
+    $statue = $regular ? 'hero-statue-regular-compact.svg' : 'hero-statue-seasonal-compact.svg';
     $width = $regular ? 490 : 296;
     $height = $regular ? 613 : 617;
     ob_start(); ?>

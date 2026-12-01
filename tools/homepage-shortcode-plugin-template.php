@@ -59,6 +59,7 @@ function ktk_homepage_photo( $name, $alt, $sizes = '(max-width: 767px) 100vw, 50
         . '" width="960" height="' . esc_attr( $height ) . '" loading="lazy" decoding="async" alt="' . esc_attr( $alt ) . '">';
 }
 require_once __DIR__ . '/ktk-homepage-assets/integrations.php';
+require_once __DIR__ . '/ktk-homepage-assets/tag-loading.php';
 require_once __DIR__ . '/ktk-homepage-assets/hero.php';
 require_once __DIR__ . '/ktk-homepage-assets/parity-seasonal-content.php';
 require_once __DIR__ . '/ktk-homepage-assets/nojs-navigation.php';
@@ -113,12 +114,12 @@ add_action( 'template_redirect', function () {
         <link rel="stylesheet" href="<?php echo esc_url( ktk_homepage_asset( 'font-resilience.css' ) ); ?>">
         <link rel="stylesheet" href="<?php echo esc_url( ktk_homepage_asset( 'parity-runtime.css' ) ); ?>">
         <link rel="stylesheet" href="<?php echo esc_url( ktk_homepage_asset( 'hero.css' ) ); ?>">
-        <?php echo ktk_homepage_required_head_html( ktk_homepage_captured_head() ); ?>
+        <?php echo ktk_homepage_effective_head_html( ktk_homepage_required_head_html( ktk_homepage_captured_head() ) ); ?>
     </head>
     <body class="<?php echo esc_attr( ktk_homepage_parity_body_class() ); ?> ktk-homepage-standalone">
         <a class="ktk-parity-skip-link" href="#main-content">Skip to content</a>
         <?php echo ktk_homepage_required_body_open_html(); ?>
-        <?php echo ktk_homepage_nojs_navigation_body(ktk_homepage_static_body(), home_url('/')); ?>
+        <?php echo ktk_homepage_early_menu_body(ktk_homepage_nojs_navigation_body(ktk_homepage_static_body(), home_url('/'))); ?>
         <script src="<?php echo esc_url( ktk_homepage_asset( 'parity.js' ) ); ?>" defer></script>
         <script src="<?php echo esc_url( ktk_homepage_asset( 'journey.js' ) ); ?>" defer></script>
         <?php echo ktk_homepage_captured_footer(); ?>
