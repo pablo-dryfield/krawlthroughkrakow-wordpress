@@ -1,4 +1,4 @@
-# Staging mobile performance batch — 1 December 2026
+# Homepage font and loading delivery verified on staging — 1 December 2026
 
 This candidate keeps the approved homepage artwork, copy, typography, navigation and floating BOOK NOW layout. Only three existing homepage files change; five normal Montserrat variable subsets and their OFL licence are added. The other 2,498 tracked application files remain exact. Production, commerce/Ecwid, real forms, functional consent, provider/account configuration, D08, retained recovery data and discarded decisions remain protected.
 
@@ -14,6 +14,26 @@ All new browser experiments intercept requests before navigation, allow only pub
 
 The full rebuild initially rejected the now-working production redirects for two historically broken aliases. The validator now accepts the recorded original status or the exact already-approved permanent redirect, rejecting foreign, temporary, query/fragment-altered, missing-location or unexpected responses. Historical policy observations remain unchanged, and the generated registry stays byte-exact. The successful 116-page rebuild retains this first failure in private evidence.
 
-Hosting installation and normal-cache acceptance are pending. Both roadmaps remain revision 160 until this batch is verified on staging. Private measurements, request ledgers, snapshots, screenshots and retained originals are kept outside public Git history.
+Hosting installation, normal-cache acceptance and final independent readback pass. Both roadmaps are revision 161: 95 staging website deliveries, two production releases and 100 records. This is a verified font/loading delivery, not completion of the wider D01 performance criterion. Private measurements, request ledgers, snapshots, screenshots and retained originals are kept outside public Git history.
 
 Method references: [LCP optimization](https://web.dev/articles/optimize-lcp), [font loading](https://web.dev/articles/font-best-practices), [third-party JavaScript](https://web.dev/articles/efficiently-load-third-party-javascript), and [request interception](https://pptr.dev/guides/network-interception). Lab measurements are Lighthouse 13.6.0 with isolated Chrome; staging intentionally remains noindex. No immediate ranking, conversion or field Core Web Vitals result is inferred.
+
+Delivery95 verifies the staging homepage performance candidate f8d5186: three existing files change, five Montserrat variable subsets and their licence are added, and 2,498 other tracked application files remain exact. All nine independent FTP readbacks, 2,419 other captured files, 14 retained backup members and the raw selected 114-option/281-post aggregate verify; the exact production file cohort remains unchanged. The 116-page rebuild/2,320 checks, 28 contracts, 894 PHP checks, six transaction-guard tests, 170 local and 170 hosted checks across 14 paired configurations each, and 198 HTTP checks/six warmed HTML HITs pass. One native homepage refresh and two edge requests cover only two staging asset prefixes and 16 homepage/device objects. Thirty accepted isolated lab runs retain their scopes. Native mobile median LCP moves 6.966 to 4.517 seconds and transfer 1,484,584 to 1,384,885 bytes; median score stays52. Later TBT and desktop timings worsen amid a slower machine benchmark, and interleaved controls remain variable. No overall CPU, INP, field, ranking or conversion improvement is certified. All temporary helpers are removed; production, commerce/forms/functional consent, accounts, D08, retained data and discarded decisions remain protected. Both roadmaps are revision161:95 verified staging website deliveries, two production releases and100 records; all40 original ticket states/criteria and eight historical batches remain unchanged. Consolidated source/CI closure follows this staging acceptance.
+
+| Native lab median (three runs per phase/device) | Before | After |
+|---|---:|---:|
+| Mobile LCP | 6.966 s | 4.517 s |
+| Mobile transfer | 1,484,584 B | 1,384,885 B |
+| Mobile TBT | 1,019 ms | 2,101 ms |
+| Mobile score | 52 | 52 |
+| Desktop LCP | 1.539 s | 1.648 s |
+| Desktop TBT | 248 ms | 374 ms |
+| Desktop score | 82 | 70 |
+
+The later machine benchmark is slower (mobile median 2,242 before versus 1,760 after). Six interleaved captured-code controls show substantial blocking variability in both versions; they do not prove an overall CPU gain or rule out every scheduling trade-off. Their document/code responses are intercepted and uncompressed, so their absolute scores/transfer are not native measurements. All native samples, including worse results, remain in the private report. Further work should address the existing consent/tag startup cost and remaining hero payload; mobile lab LCP still exceeds 2.5 seconds. TBT is not field INP.
+
+Provider-suppression experiments are hypothetical: omitting a consent provider can change which tag branches execute. Collection is intercepted in every variant; removing or delaying that provider is not an approved implementation. No provider/account configuration changed. The actual existing provider scripts remain on staging.
+
+The hosted observer first encountered preview asset-namespace differences and Cloudflare’s rotating email mask. Only observer normalization was corrected, validating the exact decoded destination; those failures remain retained. No application correction, repeated installation, repeated purge or relaxed geometry tolerance followed. The same isolated Facebook helper observation appears in both versions because that remote helper is blocked for the owned-layout comparison.
+
+[Public verification summary](VERIFICATION.json). The ignored local `report.html` combines the unchanged 30 November production/SEO/Google/Ahrefs report with this separately dated staging chapter. It retains all previous screenshots/data and adds before/after viewport witnesses. Original report/captures, full state, request ledgers and recovery originals remain private and retained.

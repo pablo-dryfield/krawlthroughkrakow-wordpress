@@ -1,3 +1,7 @@
+## Verified 1 December staging homepage font/loading scope
+
+One native `rocket_clean_home` request refreshes only the staging homepage. Two authenticated edge requests cover the exact staging parity.css/parity.js prefixes and 16 existing homepage/device URL objects. Normal/warmed HTML, byte-exact assets, selected state and independent readback pass. No production/global/commerce purge, DNS/security/rules/account change, SVG-rule change or retained-data cleanup occurs. [Verified delivery and measured limits](../seo/mobile-performance-2026-12-01/README.md).
+
 ## Verified reviewed website production release
 
 One native refresh covers only116 content URLs, the existing homepage alias and homepage. Seven authenticated edge requests cover534 precise page/static-resource prefixes across canonical/www hosts and8 exact homepage/device objects. There is no global, staging, commerce, DNS, rules or account purge/change. Normal/warmed source verification and independent selected-state/readback checks pass. See [production verification](../seo/production-before-after-2026-11-30/README.md).
