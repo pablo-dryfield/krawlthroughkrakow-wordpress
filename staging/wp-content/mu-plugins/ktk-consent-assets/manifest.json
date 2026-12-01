@@ -16,12 +16,12 @@
     "sha256": "9973c9d4112e1086e5f91c33b38747a65b83ed4b54eebd9cff42d09d80cd3741"
   },
   "consent.css": {
-    "bytes": 2555,
-    "sha256": "6a32df1adc4b92543f59909a51ef3683845aadab304fd98b12123a132ca23010"
+    "bytes": 3289,
+    "sha256": "f0a7b37cdc64f47bf308480c0b8996c765e51108f448e533b54392b30aeab3d9"
   },
   "notice.html": {
-    "bytes": 2752,
-    "sha256": "879dc02e771bd809d28d2df84bc20d35ed145049e965a5de5d532318fe50f909"
+    "bytes": 2791,
+    "sha256": "48fb447b3fa5519be972f34921eb13d8f728c57e8944103281ddaeda4aac707d"
   },
   "receipts.js": {
     "bytes": 3805,

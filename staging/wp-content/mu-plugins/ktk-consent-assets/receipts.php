@@ -55,8 +55,11 @@ function ktk_consent_validate_receipt($data, $now) {
     if (!is_string($data['id'] ?? null) || !preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/D', $data['id'])) { return null; }
     if (($data['revision'] ?? null) !== 1 || ($data['policy'] ?? null) !== 42008139 || ($data['policyUpdated'] ?? null) !== 1765027191) { return null; }
     if (!is_int($data['at'] ?? null) || $data['at'] < ($now - 31536000) * 1000 || $data['at'] > ($now + 60) * 1000) { return null; }
-    $notice_hash = hash_file('sha256', __DIR__ . '/notice.html');
-    if (!is_string($data['noticeHash'] ?? null) || !hash_equals($notice_hash, $data['noticeHash'])) { return null; }
+    // The first staged notice differs only in button labels/order. Preserve its
+    // queued receipts and original notice identity during this cosmetic update.
+    $notice_hash = $data['noticeHash'] ?? null;
+    $notice_hashes = array(hash_file('sha256', __DIR__ . '/notice.html'), '879dc02e771bd809d28d2df84bc20d35ed145049e965a5de5d532318fe50f909');
+    if (!is_string($notice_hash) || !in_array($notice_hash, $notice_hashes, true)) { return null; }
     $p = $data['purposes'] ?? null;
     if (!is_array($p) || count($p) !== 4 || array_diff(array_keys($p), array(1,3,4,5)) || ($p[1] ?? null) !== true) { return null; }
     foreach (array(3,4,5) as $id) { if (!is_bool($p[$id] ?? null)) { return null; } }
