@@ -61,7 +61,7 @@ function ktk_pages_asset($file) {
 function ktk_pages_font_preload_html($page, $asset_base) {
     if ('post-krakow-safety-guide' !== ($page['key'] ?? '')) { return ''; }
     $html = '';
-    foreach (array('media/2572f2f33cd7-normal.woff2', 'media/12f984f2f1ea-normal.woff2') as $font) {
+    foreach (array('../ktk-homepage-assets/montserrat-variable-latin.woff2') as $font) {
         $html .= '<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="' . esc_url($asset_base . $font) . '">' . "\n";
     }
     return $html;
@@ -112,6 +112,7 @@ function ktk_pages_static_body() {
 require_once __DIR__ . '/ktk-code-pages-assets/integrations.php';
 require_once __DIR__ . '/ktk-code-pages-assets/forms.php';
 require_once __DIR__ . '/ktk-code-pages-assets/nojs-navigation.php';
+require_once __DIR__ . '/ktk-code-pages-assets/variable-fonts.php';
 
 function ktk_pages_staging_brunch_alias($request_uri) {
     if ('https://krawlthroughkrakow.com/staging/' !== home_url('/')
@@ -163,6 +164,7 @@ add_action('template_redirect', function () {
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset($css)); ?>">
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('font-resilience.css')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('runtime.css')); ?>">
+    <?php echo ktk_pages_variable_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/')); ?>
     <?php echo ktk_pages_required_head_html(ktk_pages_captured_head()); ?>
     <?php echo ktk_pages_font_preload_html($page, content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
 </head>

@@ -134,14 +134,13 @@ foreach ($font_registry['routes'] as $route => $entry) {
     $font_targets[] = $route;
     check('post-krakow-safety-guide' === $page['key'], 'Exact current route identity');
     $dom = new DOMDocument(); @$dom->loadHTML('<!doctype html><html><head>' . $html . '</head><body></body></html>');
-    $links = $dom->getElementsByTagName('link'); check(2 === $links->length, 'Exactly two native link elements');
-    $fonts = array('2572f2f33cd7', '12f984f2f1ea');
+    $links = $dom->getElementsByTagName('link'); check(1 === $links->length, 'One native preload reuses the variable file for all original weights');
     foreach ($links as $i => $link) {
         check('preload' === $link->getAttribute('rel') && 'font' === $link->getAttribute('as') && 'font/woff2' === $link->getAttribute('type') && 'anonymous' === $link->getAttribute('crossorigin'), 'Font destination and matching anonymous CORS');
-        $font = 'media/' . $fonts[$i] . '-normal.woff2';
-        check($base . $font === $link->getAttribute('href') && false === strpos($link->getAttribute('href'), '?'), 'Exact original CSS font URL without duplicate cache variant');
-        $css = file_get_contents($asset . $page['css']); check(false !== strpos($css, '../' . $font), 'Each original font is referenced by the actual target stylesheet');
-        check('wOF2' === substr(file_get_contents($asset . $font), 0, 4), 'Original font format retained');
+        $font = '../ktk-homepage-assets/montserrat-variable-latin.woff2';
+        check($base . $font === $link->getAttribute('href') && false === strpos($link->getAttribute('href'), '?'), 'Exact shared font URL without duplicate cache variant');
+        $css = ktk_pages_variable_font_html($page['css'], $base . '../ktk-homepage-assets/'); check(false !== strpos($css, $base . $font), 'The preload and every normal weight reuse the actual late-face URL');
+        check('wOF2' === substr(file_get_contents($asset . $font), 0, 4), 'Reviewed variable font format retained');
     }
     check(ktk_pages_font_preload_html($page, '/ktk-code-pages-assets/') === str_replace($base, '/ktk-code-pages-assets/', $html), 'Local preview uses identical link attributes and original unversioned URLs');
 }
