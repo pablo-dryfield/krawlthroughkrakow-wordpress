@@ -1,3 +1,7 @@
+## Verified first-party consent staging scope - 1 December2026
+
+Three completed native staging HTML-root refreshes and seven authenticated edge requests cover the original activation,corrected native-path/cache witness and distinct compact-button candidate. Native targets resolve inside the exact staging WP Rocket cache tree,with no symlinks; native callbacks are suppressed for the request. Edge scope is101 compact staging page prefixes(including store/legacy families),16 exact home/device objects and the later two-prefix correction. The button candidate repeats only its own reviewed page/home scope. No production/global/static-prefix purge,rule,DNS or provider setting changes. Final124-route desktop/phone/tablet checks pass12465 checks with366 warmed HITs; earlier failures remain. [Evidence](../seo/first-party-consent-2026-12-01/README.md).
+
 ## Verified content icon-font cache scope - 1 December 2026
 
 One native refresh covers 32 affected staging URLs and one edge request covers their 32 precise prefixes. Existing font binaries and static URLs remain exact; no homepage, store, production, static-asset or global purge occurs. All 116 routes pass origin/normal/warmed device checks, with fresh native byte/MIME/HIT reads of both reused fonts. [Evidence](../seo/content-icon-performance-2026-12-01/README.md).

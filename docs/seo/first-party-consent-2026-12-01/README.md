@@ -1,3 +1,26 @@
+# Verified staging delivery99
+
+Delivery 99 verifies the staging-only first-party consent replacement from15b120e. Fifteen new application files preserve2512 original files and2436 protected hosting files. Current Google advanced consent mode,existing tracking choices,Meta pixel identity/helper ordering,legal links,commerce/forms and provider settings remain. Fresh optional choices stay off; saved choices are respected. Accept all is on the right,with compact readable secondary buttons labelled Reject,Customise,Save and Close.35 Node contracts,36 PHP transforms and30 receipt checks pass; native staged responses pass ten provider states,eleven responsive/receipt scenarios,four button viewports,scoped axe/embed checks and actual Meta SDK ordering with zero forwarded browser events. Earlier16 US/GPC and seven API states retain their scopes; their core assets remain exact. Final HTTP passes12465 checks/124 routes/868 responses with366 warmed HITs. Seven complete forms match on three devices except their three existing rotating hidden values. Seventeen actual receipt endpoint responses and exact readback retain two synthetic records,including the earlier notice identity. Independent final readback verifies all15 files and three reopened archives/39 members. The original strict final guard refusal is retained: only Ecwid's source-verified store-use timestamp changes; its whole original row hash is reproduced,all other113 normalized option components/281 posts match,and six negative qualification cases pass without changing the installer guard or database. All helpers are removed. Three completed native staging HTML refreshes and seven scoped edge requests include the corrected cache witness and distinct button candidate. Three native mobile samples per route give Home median LCP4.597 to3.393s,TBT850.5 to715.5ms,transfer1016661 to901514bytes; How to Join LCP2.091 to1.227s,TBT625 to331.3ms,transfer689242 to574109bytes. Machine benchmarks,slower samples and earlier mixed/worse controls remain; no field INP,ranking,conversion,legal or universal timing certification is claimed. Production,D08,account settings,retained data and discarded decisions remain protected. Both roadmaps are revision165:99 staging website deliveries,two production releases and104records; all40 original ticket states/criteria and eight historical batches remain unchanged.
+
+The final candidate and measured limits are recorded below. The browser and account evidence,all raw lab runs,screenshots and retained originals remain private. Fresh optional categories are not preselected; returning visitors see their saved choice. Reject stays visible,readable and at least44px high. This is technical staging verification,not legal certification.
+
+| Mobile lab median | Home before → after | How to Join before → after |
+| --- | --- | --- |
+| LCP | 4.597 → 3.393s | 2.091 → 1.227s |
+| TBT | 850.5 → 715.5ms | 625 → 331.3ms |
+| Transfer | 1,016,661 → 901,514 bytes | 689,242 → 574,109 bytes |
+| Performance score | 62 → 67 | 82 → 92 |
+
+The last Home blocking sample is slower at1464ms. Median machine benchmark indices change2196→1796(Home) and2206.5→2011.5(Join). Earlier frozen Home LCP was slightly worse; preserve all contexts rather than choosing only favourable samples. TBT is not field INP.
+
+The store-use timestamp advanced from an earlier read to the later store views. Fresh loaded Ecwid7.0.10 files match the retained official source; its shortcode calls update_option with time(). A read-only inverse reproduces the exact original whole row while113 other normalized option components and281 posts remain exact. The failed strict witness and six negative cases are retained; neither the original installer guard nor a database value is changed. Both old and current synthetic receipts retain their original payload and notice hashes.
+
+Source closure uses one consolidated PR with final/main checks. No further hosting action is implied by a source merge.
+
+---
+
+The following chronological checkpoints retain their original scopes.
+
 # First-party consent: local implementation, staging delivery pending
 
 The owner authorises a lightweight replacement for Iubenda's browser consent runtime,
