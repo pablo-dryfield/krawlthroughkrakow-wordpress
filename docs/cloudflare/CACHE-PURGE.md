@@ -1,3 +1,11 @@
+## Verified content-template loading scope - 1 December2026
+
+Two distinct frozen candidates use two native content refreshes (113 then116URLs) and three edge requests (105 then98precise staging prefixes). No homepage, static-asset, production, store or global purge occurs in this content batch. Final phone/desktop/tablet normal/warmed HTML checks, separately dated unchanged static-file reads and independent state/source witnesses pass. The provisional font-only startup shift is corrected before delivery acceptance. [Evidence](../seo/mobile-performance-round2-2026-12-01/README.md).
+
+## Verified 1 December staging performance round two
+
+Three distinct frozen staging candidates require three native homepage refreshes and three16-object home/device invalidations; the first also purges only parity.css/parity.js prefixes. Final desktop/phone/tablet normal/warmed checks pass with cache-aligned startup. Three transactions and all retained originals remain accounted for; no repeated uncertain mutation, global/production/store purge or setting/rule change occurs. The original B04 SVG rule is unchanged. [Evidence](../seo/mobile-performance-round2-2026-12-01/README.md).
+
 ## Verified 1 December staging homepage font/loading scope
 
 One native `rocket_clean_home` request refreshes only the staging homepage. Two authenticated edge requests cover the exact staging parity.css/parity.js prefixes and 16 existing homepage/device URL objects. Normal/warmed HTML, byte-exact assets, selected state and independent readback pass. No production/global/commerce purge, DNS/security/rules/account change, SVG-rule change or retained-data cleanup occurs. [Verified delivery and measured limits](../seo/mobile-performance-2026-12-01/README.md).

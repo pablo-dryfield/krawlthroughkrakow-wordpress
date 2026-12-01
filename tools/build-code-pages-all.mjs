@@ -2,6 +2,7 @@ import { createRequire } from 'node:module';
 import { readFile, writeFile, mkdir, access, copyFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {buildContentMontserratStyles} from './content-variable-fonts.mjs';
 import path from 'node:path';
 import {buildPageIntegrations} from './code-pages-integrations.mjs';
 import {loadCodeOwnedEnquiryForms,reviseCodeOwnedEnquiryForms} from './code-owned-enquiry-forms.mjs';
@@ -524,6 +525,7 @@ try {
   throw error;
 } finally {
   await browser.close(); report.finishedAt = new Date().toISOString();
+  if(!partial&&!report.errors.length&&!report.missing.length){await buildContentMontserratStyles(assets);}
   await writeFile('docs/code-pages/full-migration/build-report.json', JSON.stringify(report,null,2));
   console.log(JSON.stringify({ built:report.built.length, missing:report.missing.length, errors:report.errors },null,2));
   if (report.errors.length || (!partial && report.missing.length)) process.exitCode = 1;

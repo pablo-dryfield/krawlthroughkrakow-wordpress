@@ -137,7 +137,8 @@
     const mobileNav = document.querySelector('#et_mobile_nav_menu .mobile_nav');
     const toggle = mobileNav?.querySelector('.mobile_menu_bar');
     const menu = mobileNav?.querySelector('#mobile_menu');
-    if (toggle && menu) {
+    if (toggle && menu && !window.__ktkHomepageMenuReady) {
+      window.__ktkHomepageMenuReady = true;
       toggle.setAttribute('role', 'button');
       toggle.tabIndex = 0;
       toggle.setAttribute('aria-controls', menu.id);
