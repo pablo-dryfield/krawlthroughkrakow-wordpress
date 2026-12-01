@@ -10,7 +10,7 @@ export async function contentMontserratBlock(){
  const original=await readFile(new URL('ktk-code-pages-assets/how-to-join.css',root),'utf8');
  const css=await consolidateHomepageMontserrat(original);
  const faces=[...css.matchAll(/@font-face\s*\{[^}]*\}/g)].map(m=>m[0]).filter(f=>f.includes('font-family: Montserrat;')&&f.includes('font-style: normal;'));
- if(faces.length!==5)throw Error('Exactly five reviewed variable subsets required');
+ if(faces.length!==6)throw Error('Exactly six reviewed variable subsets required');
  // Exact weight descriptors outrank the earlier static faces while all nine
  // weights share each subset's one variable file and browser network cache.
  const exact=faces.flatMap(face=>Array.from({length:9},(_,i)=>face.replace('font-weight: 100 900;',`font-weight: ${(i+1)*100}; font-variation-settings: "wght" ${(i+1)*100};`)));

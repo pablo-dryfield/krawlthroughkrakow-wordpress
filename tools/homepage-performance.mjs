@@ -19,7 +19,8 @@ export async function consolidateHomepageMontserrat(css){
   if(!weight||Number(weight)%100||Number(weight)<100||Number(weight)>900||!expectedRanges.has(range)||seen.has(weight+':'+range))throw Error('Captured Montserrat weight or character coverage changed');
   seen.add(weight+':'+range);
  }
- const replacement=Object.entries(source.subsets).map(([label,{range}])=>`@font-face { font-family: Montserrat; font-style: normal; font-weight: 100 900; font-display: swap; src: url("montserrat-variable-${label}.woff2") format("woff2"); unicode-range: ${range}; }`).join('\n');
+ const subsets=[...Object.entries(source.subsets),[source.supplementalSubset.label,source.supplementalSubset]];
+ const replacement=subsets.map(([label,{range}])=>`@font-face { font-family: Montserrat; font-style: normal; font-weight: 100 900; font-display: swap; src: url("montserrat-variable-${label}.woff2") format("woff2"); unicode-range: ${range}; }`).join('\n');
  let first=true;
  return css.replace(expression,face=>{
   if(!/font-family: Montserrat;/.test(face)||!/font-style: normal;/.test(face))return face;

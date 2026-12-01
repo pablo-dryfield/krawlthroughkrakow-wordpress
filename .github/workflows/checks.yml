@@ -109,7 +109,7 @@ jobs:
       - name: Homepage full icon font contracts (no conversion or deployment)
         run: node --test tools/tests/test_homepage_icon_font.mjs tools/tests/test_homepage_social_font.mjs
       - name: Homepage font, asset and startup contracts (no deployment)
-        run: node --test tools/tests/test_homepage_performance.mjs tools/tests/test_homepage_css_pruning.mjs tools/tests/test_homepage_tag_loading.mjs tools/tests/test_content_variable_fonts.mjs tools/tests/test_content_icon_fonts.mjs
+        run: node --test tools/tests/test_homepage_performance.mjs tools/tests/test_homepage_css_pruning.mjs tools/tests/test_homepage_tag_loading.mjs tools/tests/test_google_direct_bridge.mjs tools/tests/test_content_variable_fonts.mjs tools/tests/test_content_icon_fonts.mjs
       - name: Memorial visitor-guide source contracts
         run: node --test tools/tests/test_memorial_editorial.mjs
       - name: Memorial phone text contracts
