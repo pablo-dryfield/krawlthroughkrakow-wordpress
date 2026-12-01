@@ -1,0 +1,38 @@
+{
+  "version": "9.000",
+  "url": "https://raw.githubusercontent.com/google/fonts/76fca9fd0bb4ea46583f92e978660f3984ab9442/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
+  "commit": "76fca9fd0bb4ea46583f92e978660f3984ab9442",
+  "sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+  "license": "SIL OFL 1.1",
+  "licenseSha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+  "subsets": {
+    "vietnamese": {
+      "range": "U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB",
+      "reference": "parity/3725f9c50376-normal.woff2"
+    },
+    "latin": {
+      "range": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+      "reference": "parity/d55d685602eb-normal.woff2"
+    },
+    "latin-ext": {
+      "range": "U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF",
+      "reference": "parity/c9d4bb6857b7-normal.woff2"
+    },
+    "cyrillic": {
+      "range": "U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116",
+      "reference": "parity/0e52317e5f65-normal.woff2"
+    },
+    "cyrillic-ext": {
+      "range": "U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F",
+      "reference": "parity/44b98a6c776c-normal.woff2"
+    }
+  },
+  "outputs": {
+    "montserrat-OFL.txt": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+    "montserrat-variable-cyrillic-ext.woff2": "d9b381a9b92725295233e43704a2346afd0f30486aa52f0d9f12058aa3d567a8",
+    "montserrat-variable-cyrillic.woff2": "cd4b13bdbf0be3465e2b530bc6df5398290113de7b1ca235a039bdf51bfdf95b",
+    "montserrat-variable-latin-ext.woff2": "149b2e1eec332f60726aa18aeaaa1020f225ed6f61bf6e5c817bb31e9c6df851",
+    "montserrat-variable-latin.woff2": "b8d2045405eac276464149f823f9cd02d7d41518832b113041b4d37b730bdbb5",
+    "montserrat-variable-vietnamese.woff2": "ad4fe11e67424f3f7e64f2e638acb5bd8fdffef0a9a1c01cf6a5067b60f1cae9"
+  }
+}

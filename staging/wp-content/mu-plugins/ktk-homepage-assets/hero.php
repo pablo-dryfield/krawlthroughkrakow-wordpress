@@ -80,7 +80,7 @@ function ktk_homepage_hero_art( $theme ) {
             <text x="365" y="65" fill="#fff" font-size="65" font-weight="900" text-anchor="middle" dominant-baseline="central" transform="rotate(47 365 65)"><?php echo esc_html( $offers['welcomeYear'] ); ?></text>
         </svg>
         <?php endif; ?>
-        <img class="ktk-hero-statue" src="<?php echo esc_url( ktk_homepage_asset( $statue ) ); ?>" alt="" width="<?php echo $width; ?>" height="<?php echo $height; ?>" decoding="async" fetchpriority="high">
+        <img class="ktk-hero-statue" src="<?php echo esc_url( ktk_homepage_asset( $statue ) ); ?>" alt="" width="<?php echo $width; ?>" height="<?php echo $height; ?>" decoding="async" loading="<?php echo $regular ? 'eager' : 'lazy'; ?>" fetchpriority="<?php echo $regular ? 'high' : 'low'; ?>">
         </div>
         <?php if ( 'halloween' === $theme ) : ?>
         <svg class="ktk-hero-pumpkin" viewBox="0 0 140 130" aria-hidden="true" focusable="false">

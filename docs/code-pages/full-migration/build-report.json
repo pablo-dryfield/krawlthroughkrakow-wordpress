@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-30T16:58:28.263Z",
+  "startedAt": "2026-12-01T00:01:17.837Z",
   "built": [
     "post-2020-krakow-nightlife-guide",
     "post-all-you-need-to-know-about-visiting-auschwitz",
@@ -14624,15 +14624,15 @@
     {
       "from": "/student-trips-and-parties/",
       "target": "/student-trips-poland/",
-      "sourceStatus": 404,
+      "sourceStatus": 301,
       "targetStatus": 200
     },
     {
       "from": "/2019/09/05/2681/",
       "target": "/all-you-need-to-know-about-visiting-auschwitz/",
-      "sourceStatus": 404,
+      "sourceStatus": 301,
       "targetStatus": 200
     }
   ],
-  "finishedAt": "2026-11-30T17:00:03.627Z"
+  "finishedAt": "2026-12-01T00:02:28.237Z"
 }

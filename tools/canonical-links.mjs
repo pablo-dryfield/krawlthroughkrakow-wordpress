@@ -14,6 +14,15 @@ export function validateLinkPolicy(policy,knownRoutes,observedAliases) {
  return true;
 }
 validateLinkPolicy(canonicalLinkPolicy,manifest.routes.map(row=>row.route),manifest.aliases);
+// After publication, a reviewed formerly broken alias may correctly serve its
+// planned redirect. Keep the historical observation and reject any other move.
+export function validateReviewedAliasResponse(alias,response){
+ if(response.status===alias.sourceStatus)return true;
+ const location=response.headers.get('location');
+ let destination;try{destination=location&&new URL(location,'https://krawlthroughkrakow.com'+alias.from).href;}catch{}
+ if(response.status!==alias.status||destination!=='https://krawlthroughkrakow.com'+alias.target)throw Error('Review changed broken alias source: '+alias.from);
+ return true;
+}
 export const canonicalAliases=Object.freeze(Object.fromEntries([...manifest.aliases.map(row=>[row.route,row.target]),...canonicalLinkPolicy.redirects.map(row=>[row.from,row.target])]));
 const incomingProductAliases=Object.freeze({'/store2/pub-crawl-28':'/store2/pub-crawl-28/'});
 
