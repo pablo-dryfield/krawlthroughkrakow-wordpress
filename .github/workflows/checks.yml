@@ -40,6 +40,13 @@ jobs:
         run: python tools/check-repository.py
       - name: Confirmed H01 editorial and protected-route contracts
         run: node --test tools/tests/test_h01_business_legal_editorial.mjs
+      - name: First-party staging consent build and storage contracts
+        run: |
+          npm ci --prefix tools/consent --ignore-scripts --no-audit --no-fund
+          node tools/build-consent.mjs --check
+          node --test tools/tests/test_first_party_consent.mjs tools/tests/test_consent_receipts.mjs
+          php tools/tests/test_first_party_consent.php
+          php tools/tests/test_consent_receipts.php
       - name: Isolated SVG HTTP negotiation contracts (loopback only)
         run: |
           python tools/test-svg-negotiation-local.py --output docs/seo/svg-negotiation-review-2026-11-17/local-http-ci.json

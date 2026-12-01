@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFile} from 'node:fs/promises';
+const source=await readFile(new URL('../../staging/wp-content/mu-plugins/ktk-consent-assets/receipts.js',import.meta.url),'utf8');
+const KEY='ktk_consent_staging_receipts_v1';
+function fixture({queue='[]',receipt=null,fail=false,wrongAck=false}={}){
+ const storage=new Map([[KEY,queue]]),timers=new Map(),events={},calls=[];let next=0,listener,cookies='';
+ const config={policy:42008139,policyUpdated:1765027191,noticeHash:'a'.repeat(64)};
+ const decision={id:'b7490ab8-daaa-499d-bf06-c195c5b3998c',at:Date.now(),revision:1,...config,purposes:{1:true,3:false,4:false,5:false},uspr:{s:true,sh:true,adv:true},gpc:false};
+ const w={KTK_CONSENT_CONFIG:config,KTKConsent:{getReceipt:()=>receipt,onChange:fn=>listener=fn},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},document:{get cookie(){return cookies;},set cookie(v){cookies=v.split(';')[0];}},setTimeout:(fn,delay)=>{timers.set(++next,{fn,delay});return next;},clearTimeout:id=>timers.delete(id),addEventListener:(name,fn)=>events[name]=fn,fetch:async(url,options)=>{calls.push({url,options});if(fail)throw Error('offline');return{ok:true,json:async()=>({ok:true,id:wrongAck?'other':JSON.parse(options.body).id})};}};
+ vm.runInNewContext(source,{window:w,AbortController});
+ return{w,storage,timers,calls,events,decision,decide(value=decision){receipt=value;listener({reason:'decision'});},setFail(value){fail=value;},async run(){const entry=[...timers].find(([,v])=>v.delay!==5000);assert(entry,'Expected scheduled send');timers.delete(entry[0]);await entry[1].fn();},setAck(id){cookies='ktk_consent_staging_receipt_v1='+id;}};
+}
+test('Fresh visitors and read-only legacy decisions create no receipt',()=>{const f=fixture();assert.equal(f.calls.length,0);assert.equal(f.timers.size,0);assert.equal(f.w.KTKConsentReceiptStatus.pending,0);});
+test('Receipt POST omits credentials and removes a row only after exact acknowledgement',async()=>{const f=fixture();f.decide();await f.run();assert.equal(f.calls.length,1);const call=f.calls[0];assert.equal(call.url,'/staging/wp-admin/admin-ajax.php?action=ktk_consent_receipt');assert.equal(call.options.credentials,'omit');assert.equal(call.options.cache,'no-store');assert.equal(call.options.method,'POST');assert.equal(Object.keys(JSON.parse(call.options.body)).length,9);assert.equal(f.storage.get(KEY),'[]');assert.equal(f.w.KTKConsentReceiptStatus.pending,0);});
+test('An uncertain result keeps its immutable row for at most three attempts per page',async()=>{const f=fixture({fail:true});f.decide();await f.run();await f.run();await f.run();assert.equal(f.calls.length,3);assert.equal(new Set(f.calls.map(v=>v.options.body)).size,1);assert.equal(f.w.KTKConsentReceiptStatus.error,'delivery_pending');assert.equal(f.w.KTKConsentReceiptStatus.pending,1);assert.equal(f.timers.size,0);assert.equal(JSON.parse(f.storage.get(KEY))[0].id,f.decision.id);});
+test('An unrelated acknowledgement cannot discard the pending decision',async()=>{const f=fixture({wrongAck:true});f.decide();await f.run();assert.equal(f.w.KTKConsentReceiptStatus.pending,1);assert.equal(f.w.KTKConsentReceiptStatus.error,'delivery_pending');});
+test('Coming online resumes a pending receipt with the same ID',async()=>{const f=fixture({fail:true});f.decide();await f.run();f.setFail(false);await f.events.online();await new Promise(r=>setImmediate(r));assert.equal(f.calls.length,2);assert.equal(f.w.KTKConsentReceiptStatus.pending,0);assert.equal(f.calls[0].options.body,f.calls[1].options.body);});
+test('Earlier unknown queue bytes are retained verbatim',async()=>{const original='["earlier retained record"]',f=fixture({queue:original});f.decide();await f.run();assert.equal(f.storage.get(KEY),original);assert.equal(f.w.KTKConsentReceiptStatus.error,'local_queue_unavailable');});
+test('The own current decision is reconstructed after navigation if its acknowledgement is absent',async()=>{const initial=fixture(),f=fixture({receipt:initial.decision});assert.equal(f.w.KTKConsentReceiptStatus.pending,1);await f.run();assert.equal(f.calls.length,1);assert.equal(f.w.KTKConsentReceiptStatus.pending,0);});
+test('No receipt accepts additional enquiry or contact details',()=>{const f=fixture();f.decide({...f.decision,email:'synthetic@example.test'});assert.equal(f.calls.length,0);assert.equal(f.timers.size,0);assert.equal(f.w.KTKConsentReceiptStatus.error,'invalid_receipt');});
