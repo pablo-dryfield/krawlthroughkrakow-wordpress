@@ -146,5 +146,18 @@ foreach ($font_registry['routes'] as $route => $entry) {
 }
 foreach (array(array(), array('key' => 'post-krakow-safety-guide-other'), array('key' => 'POST-KRAKOW-SAFETY-GUIDE'), array('key' => 'pub-crawl-28')) as $other) { check('' === ktk_pages_font_preload_html($other, $base), 'Absent, similar or booking page keys emit nothing'); }
 check(count($font_registry['routes']) === 116 && count($font_targets) === 113 && $font_preserved === 3, 'Exact complete route census; retained archive and Halloween typography');
+$icon_targets = 0; $full_icon_targets = 0;
+foreach ($font_registry['routes'] as $route => $entry) {
+    $page = require $asset . $entry['file'];
+    $icons = ktk_pages_icon_font_html($page['css'], '/home-fonts/', '/content-fonts/');
+    check(false === strpos($icons, '__KTK_'), 'No unresolved icon font placeholders: ' . $route);
+    check(false === strpos($icons, '<script'), 'Icon delivery is CSS only: ' . $route);
+    if ('' !== $icons) {
+        $icon_targets++;
+        check(1 === substr_count($icons, 'id="ktk-content-icon-fonts"') && false !== strpos($icons, 'unicode-range: U+E07B, U+F262;'), 'One bounded original-glyph declaration: ' . $route);
+        if (false !== strpos($icons, '/home-fonts/etmodules-full.woff2')) { $full_icon_targets++; }
+    }
+}
+check($icon_targets === 32 && $full_icon_targets === 22, 'Exact icon route census; existing smaller subsets retained');
 
 echo "Code page integration: {$checks}/{$checks} passed\n";
