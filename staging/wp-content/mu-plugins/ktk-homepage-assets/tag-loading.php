@@ -40,6 +40,9 @@ HTML;
 
 // BEGIN early essential navigation
 function ktk_homepage_early_menu_body( $body ) {
+    // Mobile devices keep their existing deferred startup. Navigation options
+    // still depend on the actual viewport in the shared runtime, never the UA.
+    if ( function_exists( 'wp_is_mobile' ) && wp_is_mobile() ) { return $body; }
     if ( substr_count( $body, '</header>' ) !== 1 || strpos( $body, 'id="ktk-early-menu"' ) !== false ) { return $body; }
     $script = <<<'KTK_EARLY_NAVIGATION'
 <script id="ktk-early-menu" class="_iub_cs_skip">

@@ -39,3 +39,8 @@ test('early navigation adds only its essential script after the one header and i
  assert.ok(match[0].includes('!window.__ktkHomepageMenuReady'));assert.ok(match[0].includes('window.__KTK_OWNER_NAVIGATION__'));
  for(const unknown of ['<main>no header</main>','<header>one</header><header>two</header>'])assert.equal(apply(unknown),unknown);
 });
+test('mobile devices preserve the original body and deferred navigation path exactly',()=>{
+ const body='<div id="page-container"><header><a href="/">Home</a></header><main><h1>Original copy</h1></main></div>';
+ const result=execFileSync('php',['-r','define("ABSPATH",__DIR__);function wp_is_mobile(){return true;}require $argv[1];echo ktk_homepage_early_menu_body(stream_get_contents(STDIN));',file],{input:body,encoding:'utf8'});
+ assert.equal(result,body);
+});

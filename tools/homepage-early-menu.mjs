@@ -19,6 +19,6 @@ export async function buildHomepageEarlyMenu(assets){
   if(source.split(start).length!==2||source.split(end).length!==2||source.slice(source.indexOf(end)+end.length).trim())throw Error('Exact early menu generation boundary required');
   source=source.slice(0,source.indexOf(start)).trimEnd()+'\n';
  }
- const helper=`${start}\nfunction ktk_homepage_early_menu_body( $body ) {\n    if ( substr_count( $body, '</header>' ) !== 1 || strpos( $body, 'id="ktk-early-menu"' ) !== false ) { return $body; }\n    $script = <<<'KTK_EARLY_NAVIGATION'\n${script}\nKTK_EARLY_NAVIGATION;\n    return str_replace( '</header>', '</header>' . $script, $body );\n}\n${end}\n`;
+ const helper=`${start}\nfunction ktk_homepage_early_menu_body( $body ) {\n    // Mobile devices keep their existing deferred startup. Navigation options\n    // still depend on the actual viewport in the shared runtime, never the UA.\n    if ( function_exists( 'wp_is_mobile' ) && wp_is_mobile() ) { return $body; }\n    if ( substr_count( $body, '</header>' ) !== 1 || strpos( $body, 'id="ktk-early-menu"' ) !== false ) { return $body; }\n    $script = <<<'KTK_EARLY_NAVIGATION'\n${script}\nKTK_EARLY_NAVIGATION;\n    return str_replace( '</header>', '</header>' . $script, $body );\n}\n${end}\n`;
  await writeFile(file,source+'\n'+helper);
 }
