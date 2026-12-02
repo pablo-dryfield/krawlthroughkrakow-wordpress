@@ -108,11 +108,11 @@ final class KTK_Storefront_Public_Content {
 		?><main class="ktk-catalog ktk-public-catalog">
 			<header class="ktk-public-catalog__heading"><h1>Krakow experiences</h1><p>Pub crawls, private chaos and group experiences, built by the people who know Krakow after dark.</p></header>
 			<div class="ktk-product-grid">
-			<?php foreach ( $products as $product ) {
+			<?php $first_image = true; foreach ( array_values( $products ) as $index => $product ) {
 				$url = home_url( '/store2/' . $product['slug'] . '/' );
 				$content = self::resolve( $product ); ?>
 				<article class="ktk-product-card">
-					<?php if ( ! empty( $content['gallery'] ) ) { ?><a class="ktk-product-card__media" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $product['name'] ); ?>"><img src="<?php echo esc_url( ! empty( $product['imageUrl'] ) ? $product['imageUrl'] : $content['gallery'][0] ); ?>" alt="<?php echo esc_attr( $product['name'] . ' experience in Krakow' ); ?>" loading="lazy" decoding="async" width="640" height="420"></a><?php } ?>
+					<?php if ( ! empty( $content['gallery'] ) ) { $cover = ! empty( $product['imageUrl'] ) ? $product['imageUrl'] : $content['gallery'][0]; $priority = $first_image; $first_image = false; ?><a class="ktk-product-card__media" href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $product['name'] ); ?>"><img src="<?php echo esc_url( $cover ); ?>" alt="<?php echo esc_attr( $product['name'] . ' experience in Krakow' ); ?>" loading="<?php echo $priority ? 'eager' : 'lazy'; ?>"<?php echo $priority ? ' fetchpriority="high" data-no-lazy="1"' : ''; ?> decoding="async"<?php echo self::catalog_image_attributes( $product, $cover, $index ); ?>></a><?php } ?>
 					<div class="ktk-product-card__body"><p><?php echo esc_html( $product['productType']['name'] ?? 'Experience' ); ?></p>
 						<h2><a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $product['name'] ); ?></a></h2>
 						<div class="ktk-product-card__footer"><strong><?php echo esc_html( $content['pastCampaign'] ? 'Past event - next dates TBA' : ( self::price( $product ) ? 'From ' . self::price( $product ) : '' ) ); ?></strong><a href="<?php echo esc_url( $url ); ?>">View <span aria-hidden="true">&#8599;</span></a></div>
@@ -121,6 +121,23 @@ final class KTK_Storefront_Public_Content {
 			<?php } ?>
 			</div>
 		</main><?php
+	}
+
+	public static function catalog_image_attributes( $product, $url, $index, $asset_base = '' ) {
+		$fallback = ' width="640" height="420"';
+		if ( ! is_string( $url ) || ! is_int( $index ) || $index < 0 ) { return $fallback; }
+		if ( '' === $asset_base && defined( 'KTK_STOREFRONT_URL' ) ) { $asset_base = KTK_STOREFRONT_URL . 'assets/'; }
+		if ( ! is_string( $asset_base ) || ! str_ends_with( $asset_base, '/' ) || preg_match( '/[\s,]/', $asset_base ) || ! filter_var( $asset_base, FILTER_VALIDATE_URL ) ) { return $fallback; }
+		$parts = parse_url( $asset_base );
+		if ( ! in_array( $parts['scheme'] ?? '', array( 'http', 'https' ), true ) || isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['query'] ) || isset( $parts['fragment'] ) ) { return $fallback; }
+		static $manifest;
+		if ( null === $manifest ) { $manifest = json_decode( @file_get_contents( __DIR__ . '/catalog-image-sizes.json' ) ?: '', true ) ?: array(); }
+		$image = $manifest['images'][ $url ] ?? null;
+		if ( ! is_array( $image ) || ! in_array( $product['id'] ?? null, array( $image['productId'], (string) $image['productId'] ), true ) ) { return $fallback; }
+		$candidates = array();
+		foreach ( $image['variants'] as $variant ) { $candidates[] = $asset_base . $variant['path'] . ' ' . $variant['width'] . 'w'; }
+		$candidates[] = $url . ' ' . $image['width'] . 'w';
+		return ' srcset="' . esc_attr( implode( ', ', $candidates ) ) . '" sizes="' . esc_attr( $manifest['sizes'][ $index % 5 < 2 ? 'featured' : 'normal' ] ) . '" width="' . (int) $image['width'] . '" height="' . (int) $image['height'] . '"';
 	}
 
 	private static function image_attributes( $product, $url, $asset_base = '' ) {

@@ -67,6 +67,21 @@ function ktk_pages_font_preload_html($page, $asset_base) {
     return $html;
 }
 
+/** This page's above-the-fold CSS photograph; AVIF-only hints avoid duplicate fallback downloads. */
+function ktk_pages_image_preload_html($page) {
+    if (($page['key'] ?? '') !== 'new-years-eve') { return ''; }
+    $html = '';
+    foreach (array(
+        array('(max-width: 767px)', 'media/nye-fireworks-1280-1022527171c2.avif'),
+        array('(min-width: 768px)', 'media/nye-fireworks-1916-212eed703f4b.avif'),
+    ) as $image) {
+        $file = __DIR__ . '/ktk-code-pages-assets/' . $image[1];
+        if (!is_file($file) || is_link($file)) { return ''; }
+        $html .= '<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="' . esc_attr($image[0]) . '" href="' . esc_url(content_url('/mu-plugins/ktk-code-pages-assets/' . $image[1])) . '">' . "\n";
+    }
+    return $html;
+}
+
 function ktk_pages_definition($route = null) {
     $route = null === $route ? ktk_pages_request_route() : $route;
     $entry = ktk_pages_registry()['routes'][$route] ?? null;
@@ -163,6 +178,7 @@ add_action('template_redirect', function () {
     <meta property="og:description" content="<?php echo esc_attr($page['description']); ?>">
     <meta property="og:url" content="<?php echo esc_url($url); ?>"><?php } else { echo $extra; } ?>
     <?php foreach (($page['schema'] ?? array()) as $schema) { ?><script type="application/ld+json"<?php if ('new-years-eve' === ($page['key'] ?? '')) { ?> data-ktk-event-schema=""<?php } ?>><?php echo str_replace('https://krawlthroughkrakow.com/', home_url('/'), wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP)); ?></script><?php } ?>
+    <?php echo ktk_pages_image_preload_html($page); ?>
     <?php echo ktk_pages_font_preload_html($page, content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset($css)); ?>">
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('font-resilience.css')); ?>">

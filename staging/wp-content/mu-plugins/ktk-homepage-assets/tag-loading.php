@@ -7,7 +7,12 @@ function ktk_homepage_effective_head_html( $head ) {
     $original = '<script id="ktk-google-ads-loader" class="_iub_cs_skip" async src="https://www.googletagmanager.com/gtag/js?id=AW-956184209"></script>';
     // Unknown/captured third-party snippets are outside this narrow replacement.
     if ( substr_count( $head, $original ) !== 1 ) { return $head; }
-    $replacement = <<<'HTML'
+    return str_replace( $original, ktk_homepage_google_ads_loader_html(), $head );
+}
+
+/** The existing gateway-aware loader, shared without changing its queue or fallback. */
+function ktk_homepage_google_ads_loader_html() {
+    return <<<'HTML'
 <script id="ktk-google-ads-loader" class="_iub_cs_skip">
 (function (w, d) {
     var id = 'AW-956184209', loaded = false, gateway = null;
@@ -44,7 +49,19 @@ function ktk_homepage_effective_head_html( $head ) {
 })(window, document);
 </script>
 HTML;
-    return str_replace( $original, $replacement, $head );
+}
+
+/** Owned public storefront only; all other pages retain their original producer. */
+function ktk_homepage_storefront_google_head_html() {
+    if ( ! class_exists( 'KTK_Storefront' ) || ! method_exists( 'KTK_Storefront', 'performance_assets_enabled' )
+        || ! KTK_Storefront::performance_assets_enabled()
+        || ! defined( 'KTK_SITE_GTM_ID' ) || KTK_SITE_GTM_ID !== 'GTM-PHXGRZ'
+        || ! defined( 'KTK_HOMEPAGE_GOOGLE_ADS_ID' ) || KTK_HOMEPAGE_GOOGLE_ADS_ID !== 'AW-956184209' ) { return null; }
+    $bridge = __DIR__ . '/google-direct.js';
+    if ( ! is_file( $bridge ) || hash_file( 'sha256', $bridge ) !== '00d08d1ab91db406493eca06e8faed3f7bca249fbf8a2a0ca225f9db12c6b271' ) { return null; }
+    return ktk_homepage_google_ads_loader_html()
+        . '<script id="ktk-google-ads-config" class="_iub_cs_skip">window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag(\'js\',new Date());window.gtag(\'config\',\'AW-956184209\');</script>'
+        . '<script id="ktk-google-bridge" class="_iub_cs_skip" nowprocket data-cfasync="false">' . file_get_contents( $bridge ) . '</script>';
 }
 
 /** Staging pilot: the existing Google tag owns Ads/linking; retain the exact event mapping. */

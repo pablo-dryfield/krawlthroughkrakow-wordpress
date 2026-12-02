@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { getCountries, getCountryCallingCode } from 'libphonenumber-js/min';
 import { getProductContent } from './product-content';
 import { responsiveProductImage } from './responsive-product-images';
+import { responsiveCatalogImage, catalogCoverImage } from './responsive-catalog-images';
 import { completePublicContentHandoff, followPublicLink, publicStorefrontHref } from './public-content';
 import ProductConfigurator, {
   CustomSelect,
@@ -722,13 +723,8 @@ function ProductArt({ product, index = 0 }) {
   );
 }
 
-function ProductCardMedia({ product, index }) {
-  const firstImage = Array.isArray(product.images)
-    ? product.images
-      .map((image) => (typeof image === 'string' ? image : image?.url))
-      .find(Boolean)
-    : '';
-  const coverImage = product.imageUrl || firstImage;
+function ProductCardMedia({ product, index, priority = false }) {
+  const coverImage = catalogCoverImage(product);
 
   if (!coverImage) return <ProductArt product={product} index={index} />;
 
@@ -736,8 +732,10 @@ function ProductCardMedia({ product, index }) {
     <div className="ktk-product-card__media">
       <img
         src={coverImage}
+        {...responsiveCatalogImage(product.id, coverImage, index, config.assetBaseUrl)}
         alt={`${product.name} experience in Krakow`}
-        loading="lazy"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
         decoding="async"
       />
       <span>{product.productType?.name || 'Krakow experience'}</span>
@@ -778,6 +776,7 @@ function Catalog({ navigate }) {
     .map((name) => state.products.find((product) => product.name === name))
     .filter(Boolean);
   const firstExperience = featuredProducts[0] ?? state.products[0];
+  const firstImageIndex = state.products.findIndex((product) => Boolean(catalogCoverImage(product)));
   const showCatalog = () => {
     document.getElementById('ktk-catalog-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -1007,7 +1006,7 @@ function Catalog({ navigate }) {
             const pastCampaign = getProductContent(product).pastCampaign;
             return (
             <article className="ktk-product-card" key={product.id}>
-              <ProductCardMedia product={product} index={index} />
+              <ProductCardMedia product={product} index={index} priority={index === firstImageIndex} />
               <div className="ktk-product-card__body">
                 <p>{product.productType?.name || 'Experience'}</p>
                 <h3><StorefrontLink path={product.slug} navigate={navigate}>{product.name}</StorefrontLink></h3>
