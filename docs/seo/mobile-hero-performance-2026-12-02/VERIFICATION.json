@@ -1,0 +1,143 @@
+{
+  "phase": "locally-verified-staging-pending",
+  "date": "2026-12-02",
+  "sourceBase": "b7094def14ad25a7dff0822d19580cb5903e5c76",
+  "goal": "Reproducible mobile LCP <=2500ms in the controlled Lighthouse profile; lab is not field acceptance",
+  "profile": {
+    "lighthouse": "13.6.0",
+    "formFactor": "mobile",
+    "simulationRTTms": 150,
+    "simulationThroughputKbps": 1638.4,
+    "simulationCPUSlowdown": 4,
+    "browser": "installed Chrome 158",
+    "frozenTransport": "HTTP/2",
+    "collection": "All traffic terminates in an owned local proxy; no external collection or writes forwarded"
+  },
+  "cohorts": {
+    "baseline-php": {
+      "samples": [
+        {
+          "label": "paired-final-baseline-php-1",
+          "at": "2026-12-02T10:21:01.479Z",
+          "LCP": 3886.1825,
+          "FCP": 1200.3500000000001,
+          "TBT": 531.5000000000005,
+          "CLS": 0.004699349431057633,
+          "bytes": 665300,
+          "benchmark": 2452.5,
+          "score": 0.75
+        },
+        {
+          "label": "paired-final-baseline-php-2",
+          "at": "2026-12-02T10:21:41.304Z",
+          "LCP": 3926.8294999999994,
+          "FCP": 1232.3819999999996,
+          "TBT": 430.70600000000013,
+          "CLS": 0.004699349431057633,
+          "bytes": 665277,
+          "benchmark": 2303.5,
+          "score": 0.77
+        },
+        {
+          "label": "paired-final-baseline-php-3",
+          "at": "2026-12-02T10:21:54.584Z",
+          "LCP": 3899.5110000000004,
+          "FCP": 1202.881,
+          "TBT": 511.0000000000002,
+          "CLS": 0.004699349431057633,
+          "bytes": 665300,
+          "benchmark": 2021.5,
+          "score": 0.75
+        }
+      ],
+      "medians": {
+        "LCP": 3899.5110000000004,
+        "FCP": 1202.881,
+        "TBT": 511.0000000000002,
+        "CLS": 0.004699349431057633,
+        "bytes": 665300,
+        "benchmark": 2303.5
+      }
+    },
+    "final": {
+      "samples": [
+        {
+          "label": "paired-final-final-1",
+          "at": "2026-12-02T10:21:14.799Z",
+          "LCP": 2362.330500000001,
+          "FCP": 1275.1719999999998,
+          "TBT": 320.0000000000002,
+          "CLS": 0.004699349431057633,
+          "bytes": 503296,
+          "benchmark": 2390,
+          "score": 0.91
+        },
+        {
+          "label": "paired-final-final-2",
+          "at": "2026-12-02T10:21:28.094Z",
+          "LCP": 2404.952,
+          "FCP": 1267.0220000000002,
+          "TBT": 330.8534999999997,
+          "CLS": 0.004699349431057633,
+          "bytes": 503273,
+          "benchmark": 2359.5,
+          "score": 0.9
+        },
+        {
+          "label": "paired-final-final-3",
+          "at": "2026-12-02T10:22:07.870Z",
+          "LCP": 2433.2339999999995,
+          "FCP": 1278.924,
+          "TBT": 389.8844999999999,
+          "CLS": 0.004699349431057633,
+          "bytes": 503296,
+          "benchmark": 2291,
+          "score": 0.88
+        }
+      ],
+      "medians": {
+        "LCP": 2404.952,
+        "FCP": 1275.1719999999998,
+        "TBT": 330.8534999999997,
+        "CLS": 0.004699349431057633,
+        "bytes": 503296,
+        "benchmark": 2359.5
+      }
+    }
+  },
+  "source": {
+    "baselineApplicationFiles": 2533,
+    "protectedExistingFiles": 2531,
+    "changedExistingFiles": 2,
+    "addedFiles": 8,
+    "currentApplicationFiles": 2541,
+    "heroInverseExact": true,
+    "stylesheetOutsideFontBlockExact": true,
+    "originalFullFontFaceExact": true
+  },
+  "localVerification": {
+    "canonicalContentPages": 116,
+    "canonicalChecks": 2320,
+    "nodeContracts": 53,
+    "phpRendererChecks": 1827,
+    "formChecks": 94,
+    "visualViews": 80,
+    "functionalViews": 12,
+    "axeViews": 4,
+    "newAxeViolations": 0,
+    "iconGridGlyphs": 409,
+    "iconGridDensities": [
+      1,
+      2
+    ],
+    "iconFallbackPixelsExact": true
+  },
+  "stagingAccepted": false,
+  "productionWrites": 0,
+  "databaseWrites": 0,
+  "realMessages": 0,
+  "realOrders": 0,
+  "providerSettingsChanged": 0,
+  "fieldLCPClaim": false,
+  "D01CompletionClaim": false
+}

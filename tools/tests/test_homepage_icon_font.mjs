@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {homepageIconFontStyles,buildHomepageIconFontStyles,iconFontFiles} from '../homepage-icon-font.mjs';
+import {homepageIconFontStyles,buildHomepageIconFontStyles,iconFontFiles,criticalIconRange} from '../homepage-icon-font.mjs';
 const root='staging/wp-content/mu-plugins/ktk-homepage-assets/';
 const files={};
 for(const name of Object.keys(iconFontFiles))files[name]=await readFile(root+name);
@@ -14,8 +14,12 @@ test('homepage full font prefers WOFF2 with original display and both original f
  assert.equal(result.replace(/\/\* BEGIN homepage full icon font delivery \*\/[\s\S]*?\/\* END homepage full icon font delivery \*\/\n\n/,''),source);
  assert.equal(homepageIconFontStyles(result,files),result);
  assert.equal(files['etmodules-full.woff2'].length,29392);
+ assert.equal(files['homepage-icons-critical-2418ec749d4d.woff2'].length,1736);
+ assert.equal((result.match(/font-family: "ETmodules";/g)||[]).length,2);
+ assert.ok(result.includes('unicode-range: '+criticalIconRange+';'));
+ assert.ok(result.includes('src: url("homepage-icons-critical-2418ec749d4d.woff2") format("woff2"),\n    url("etmodules-full.woff2") format("woff2"),'));
 });
-test('all three font identities fail closed before a stylesheet is produced',()=>{
+test('all reviewed font identities fail closed before a stylesheet is produced',()=>{
  for(const name of Object.keys(files)){
   const changed={...files,[name]:Buffer.from(files[name])};changed[name][0]^=1;
   assert.throws(()=>homepageIconFontStyles(source,changed),/Review changed homepage font/);
