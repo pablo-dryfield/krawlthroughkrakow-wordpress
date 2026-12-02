@@ -1049,5 +1049,17 @@
     "Production physical-phone review has not been reported; previous staging review retains its date/scope.",
     "Current crawl still has one missing description, one missing canonical, an owner-selected multi-H1 Terms page and duplicate product descriptions."
   ],
-  "providerMaintenance": "The exact version41 Google bridge retains the reviewed Ads/linking/orderId/value mapping. Future GTM account changes require coordinated bridge review; no account publication is imported automatically."
+  "providerMaintenance": "The exact version41 Google bridge retains the reviewed Ads/linking/orderId/value mapping. Future GTM account changes require coordinated bridge review; no account publication is imported automatically.",
+  "sourceToolingFollowup": {
+    "nativeFileCases": 13,
+    "priorToolNegativeRegressions": 2,
+    "applyAndRollbackFileCeiling": 3,
+    "ordering": "Dependencies before known controllers on activation; exact reverse order on rollback.",
+    "productionFilesChangedAfterAcceptance": 0,
+    "earlierBranchRun": {
+      "id": 46926460439,
+      "conclusion": "cancelled for source safety correction",
+      "notAcceptedAsComplete": true
+    }
+  }
 }
