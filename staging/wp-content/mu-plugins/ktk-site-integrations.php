@@ -123,7 +123,12 @@ function ktk_site_verification_head() {
 add_action('wp_head', 'ktk_site_verification_head', 0);
 
 function ktk_site_gtm_head() {
-    if (is_admin() || !ktk_site_is_production()) { return; }
+    if (is_admin()) { return; }
+    if (function_exists('ktk_homepage_storefront_google_head_html')) {
+        $storefront = ktk_homepage_storefront_google_head_html();
+        if (is_string($storefront) && $storefront !== '') { echo $storefront . "\n"; return; }
+    }
+    if (!ktk_site_is_production()) { return; }
     echo '<script id="ktk-gtm-loader" class="_iub_cs_skip">'
         . '(function(w,d,s,l,i){if(w.__ktkSiteGtmLoaded||(w.google_tag_manager&&w.google_tag_manager[i]))return;w.__ktkSiteGtmLoaded=true;'
         . 'w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});'

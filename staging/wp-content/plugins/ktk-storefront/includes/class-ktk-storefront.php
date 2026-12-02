@@ -35,6 +35,8 @@ final class KTK_Storefront {
 		add_filter( 'body_class', array( __CLASS__, 'filter_body_class' ) );
 		add_filter( 'rocket_exclude_css', array( __CLASS__, 'exclude_rocket_css' ) );
 		add_filter( 'style_loader_tag', array( __CLASS__, 'public_style_tag' ), 10, 2 );
+		// Google Fonts optimization runs on rocket_buffer at priority 17, after wp_head.
+		add_filter( 'rocket_buffer', array( __CLASS__, 'performance_head_html' ), PHP_INT_MAX );
 		add_filter( 'rocket_exclude_js', array( __CLASS__, 'exclude_rocket_js' ) );
 		add_filter( 'rocket_exclude_defer_js', array( __CLASS__, 'exclude_rocket_js' ) );
 		add_filter( 'rocket_delay_js_exclusions', array( __CLASS__, 'exclude_rocket_js' ) );
@@ -154,6 +156,47 @@ final class KTK_Storefront {
 	public static function public_html_enabled() {
 		return self::is_storefront_request() && home_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'
 			&& site_url( '/' ) === 'https://krawlthroughkrakow.com/staging/';
+	}
+
+	/** Public GET presentation only; never checkout, saved carts, confirmations or accounts. */
+	public static function performance_assets_enabled() {
+		if ( ! self::public_html_enabled() || ! in_array( $_SERVER['REQUEST_METHOD'] ?? 'GET', array( 'GET', 'HEAD' ), true ) || is_admin() ) { return false; }
+		$path = self::storefront_path();
+		return ( '' === $path || preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $path ) )
+			&& ! in_array( $path, array( 'cart', 'checkout', 'orders', 'saved-carts', 'ongoing-carts', 'order-confirmation', 'account', 'payment', 'login', 'logout', 'api' ), true );
+	}
+
+	/** Remove only the reviewed unused Divi font request when our complete faces are exact. */
+	public static function performance_head_html( $html ) {
+		if ( ! is_string( $html ) || ! self::performance_assets_enabled() || ! class_exists( 'WP_HTML_Tag_Processor' )
+			|| ! str_contains( $html, '/ktk-storefront/assets/storefront.css' ) ) { return $html; }
+		static $fonts_ready;
+		if ( null === $fonts_ready ) {
+			$fonts_ready = true;
+			$files = array( 'storefront.css' => 'ba5dab47a62bd425b9a1f1bf64433f7d698df1aebb2dddc3d07f4a5f56a4da3c', 'storefront-montserrat-latin.woff2' => '06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879', 'storefront-montserrat-latin-ext.woff2' => '54d9a78b7ff60b689ad9f3017ffac8547b5d871afec733f6c1c3ae36577ee504', 'storefront-oswald-latin.woff2' => '571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed', 'storefront-oswald-latin-ext.woff2' => '99016932b273efa7d55b3a0ae9fe4babc6dbdcd7539f58a742697054f89b1142' );
+			foreach ( $files as $name => $hash ) {
+				$file = dirname( __DIR__ ) . '/assets/' . $name;
+				if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== $hash ) { $fonts_ready = false; break; }
+			}
+		}
+		if ( ! $fonts_ready ) { return $html; }
+		return preg_replace_callback( '~<link\b[^>]*>~is', static function ( $match ) {
+			$tag = new WP_HTML_Tag_Processor( $match[0] );
+			if ( ! $tag->next_tag( 'LINK' ) ) { return $match[0]; }
+			$href = $tag->get_attribute( 'href' );
+			$rel = $tag->get_attribute( 'rel' );
+			if ( ! is_string( $href ) || ! ( 'stylesheet' === $rel || ( 'preload' === $rel && 'style' === $tag->get_attribute( 'as' ) ) ) ) { return $match[0]; }
+			$url = parse_url( html_entity_decode( $href, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+			if ( ! is_array( $url ) || ( $url['scheme'] ?? '' ) !== 'https' || ( $url['host'] ?? '' ) !== 'fonts.googleapis.com'
+				|| ( $url['path'] ?? '' ) !== '/css' || isset( $url['user'] ) || isset( $url['pass'] ) || isset( $url['port'] ) || isset( $url['fragment'] ) ) { return $match[0]; }
+			parse_str( $url['query'] ?? '', $query );
+			$display = array_key_exists( 'display', $query );
+			if ( count( explode( '&', $url['query'] ?? '' ) ) !== count( $query ) || ( $display && $query['display'] !== 'swap' ) ) { return $match[0]; }
+			unset( $query['display'] );
+			$known = array( 'family' => 'Passion One:regular,700,900|Montserrat:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic', 'subset' => 'latin,latin-ext' );
+			ksort( $query ); ksort( $known );
+			return $query === $known ? '' : $match[0];
+		}, $html );
 	}
 
 	public static function public_not_found() {

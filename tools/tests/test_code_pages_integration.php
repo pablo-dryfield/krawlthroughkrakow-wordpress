@@ -160,4 +160,8 @@ foreach ($font_registry['routes'] as $route => $entry) {
 }
 check($icon_targets === 32 && $full_icon_targets === 22, 'Exact icon route census; existing smaller subsets retained');
 
+$nye_preload = ktk_pages_image_preload_html(array('key'=>'new-years-eve'));
+check(substr_count($nye_preload, 'rel="preload"') === 2 && substr_count($nye_preload, 'fetchpriority="high"') === 2, 'Only the CSS hero photo gets mutually exclusive priority hints');
+check(str_contains($nye_preload, '(max-width: 767px)') && str_contains($nye_preload, '(min-width: 768px)') && !str_contains($nye_preload, 'image/webp'), 'AVIF hints match CSS breakpoints without duplicating fallback downloads');
+check(ktk_pages_image_preload_html(array('key'=>'how-to-join')) === '' && ktk_pages_image_preload_html(array()) === '', 'No image preload on other pages');
 echo "Code page integration: {$checks}/{$checks} passed\n";

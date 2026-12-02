@@ -337,3 +337,55 @@ body.ktk-homepage-standalone #ktk-cta:focus-visible { outline: 3px solid #fff; o
   /* Keep the NYE times clear of the floating tab without narrowing the page. */
   body.ktk-homepage-standalone #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-times { right: 52px; }
 }
+
+/* Readable poster details retain the original mobile poster composition. */
+#ktk-seasonal-hero .ktk-hero-bottomline,
+#ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-bottomline {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  max-width: 196px;
+}
+@container ktk-hero (max-width: 599px) {
+  #ktk-seasonal-hero .ktk-hero-bottomline,
+  #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-bottomline {
+    font-size: 12px;
+    max-width: none;
+  }
+  #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-date {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-bottomline { max-width: 116px; align-self: flex-start; }
+}
+@container ktk-hero (min-width: 281px) and (max-width: 599px) {
+  body.ktk-homepage-standalone #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-times,
+  #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-times {
+    position: absolute;
+    inset: 54% 8px auto auto;
+    z-index: 3;
+    width: max(108px, 28%);
+    max-width: 140px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    text-shadow: -1px 0 #50001f, 1px 0 #50001f, 0 -1px #50001f, 0 1px #50001f;
+  }
+  #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-times dt {
+    color: #000;
+    font-size: 12px;
+    line-height: 1.25;
+    text-shadow: -1px 0 #d93574, 1px 0 #d93574, 0 -1px #d93574, 0 1px #d93574;
+  }
+  #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-times dd { font-size: 24px; line-height: 1.15; }
+}
+@container ktk-hero (min-width: 281px) and (max-width: 359px) {
+  #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-date { font-size: 13px; }
+  #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-date strong { font-size: 12px; white-space: nowrap; }
+  #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-bottomline { max-width: 104px; }
+  #ktk-seasonal-hero .ktk-hero-panel--nye .ktk-hero-times dd { font-size: 22px; }
+}
