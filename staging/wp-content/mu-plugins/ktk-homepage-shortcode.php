@@ -26,13 +26,6 @@ function ktk_homepage_asset( $file ) {
         . '?v=' . ( is_file( $path ) ? substr( hash_file( 'sha256', $path ), 0, 12 ) : '1' );
     return $urls[ $file ];
 }
-function ktk_homepage_critical_font_hint() {
-    // Match the stylesheet URL exactly so the preload is reused, not downloaded twice.
-    $path = __DIR__ . '/ktk-homepage-assets/montserrat-variable-latin.woff2';
-    if ( ! is_file( $path ) || ! is_readable( $path ) ) { return ''; }
-    return '<link rel="preload" as="font" type="font/woff2" href="'
-        . esc_url( content_url( '/mu-plugins/ktk-homepage-assets/montserrat-variable-latin.woff2' ) ) . '" crossorigin>';
-}
 function ktk_homepage_product_url( $slug = 'pub-crawl-28' ) {
     return home_url( '/store2/' . $slug . '/#book' );
 }
@@ -116,7 +109,6 @@ add_action( 'template_redirect', function () {
     <head>
         <meta charset="<?php bloginfo( 'charset' ); ?>">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-        <?php echo ktk_homepage_critical_font_hint(); ?>
         <?php ktk_homepage_metadata(); ?>
         <link rel="stylesheet" href="<?php echo esc_url( ktk_homepage_asset( 'parity.css' ) ); ?>">
         <link rel="stylesheet" href="<?php echo esc_url( ktk_homepage_asset( 'font-resilience.css' ) ); ?>">
