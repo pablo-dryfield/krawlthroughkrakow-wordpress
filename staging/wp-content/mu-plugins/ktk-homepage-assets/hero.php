@@ -144,7 +144,7 @@ function ktk_homepage_seasonal_hero( $timestamp = null ) {
                 <h1 id="ktk-hero-title" class="ktk-hero-heading"><span class="ktk-hero-city">Krakow</span> <span class="ktk-hero-pub">Pub</span> <span class="ktk-hero-crawl">Crawl</span></h1>
                 <p class="ktk-hero-schedule"><span>Every<br> night</span><strong><?php echo esc_html( $offers['regularTime'] ); ?></strong><span><?php echo esc_html( $meeting_words[0] ); ?><br> <?php echo esc_html( $meeting_words[1] ); ?></span></p>
                 <?php echo ktk_homepage_hero_cta( 'regular', $offers['regularProductId'], $offers['regularSlug'], 'Book now' ); ?>
-                <p class="ktk-hero-bottomline">The night starts here.</p>
+                <p class="ktk-hero-bottomline">The night starts here!</p>
             </div>
             <?php echo ktk_homepage_hero_art( 'regular' ); ?>
         </article>
