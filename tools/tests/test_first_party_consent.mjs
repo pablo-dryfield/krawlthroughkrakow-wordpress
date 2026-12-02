@@ -84,6 +84,29 @@ test('Deleting a first-party decision cannot resurrect an older legacy grant aft
 test('Caller-owned privacy objects cannot alter a stored choice after saving',()=>{
  const b=browser(),u={s:false,sh:true,adv:true};b.api.setPreferences({purposes,uspr:u});u.s=true;assert.equal(b.api.getPreferences().uspr.s,false);
 });
+
+test('Withdrawal during the Meta download precedes initialization and preserves non-consent commands',()=>{
+ const b=browser(),init=['init','1018986598176189',{}],event=['track','PageView',[]],queue=[['consent','grant'],init,event];
+ const pixel=function(){pixel.queue.push(arguments);};pixel.queue=queue;b.window.fbq=pixel;
+ b.api.rejectAll();assert.equal(pixel.queue,queue);assert.equal(queue.length,3);assert.deepEqual(Array.from(queue[0]),['consent','revoke']);assert.equal(queue[1],init);assert.equal(queue[2],event);
+ // The real SDK stops replay at a revoke: no initialization or event may precede it.
+ const executed=[];while(queue.length){const command=queue.shift();executed.push(Array.from(command));if(command[0]==='consent'&&command[1]==='revoke')break;}
+ assert.deepEqual(executed,[['consent','revoke']]);assert.equal(queue[0],init);assert.equal(queue[1],event);
+});
+
+test('The latest pre-SDK grant removes stale consent entries without changing event identity or order',()=>{
+ const b=browser(),init=['init','1018986598176189'],event=['track','PageView',{eventID:'synthetic'}],pixel=function(){pixel.queue.push(arguments);};pixel.queue=[['consent','revoke'],init,['consent','grant'],event];b.window.fbq=pixel;
+ b.api.acceptAll();b.api.rejectAll();b.api.acceptAll();assert.equal(pixel.queue.length,3);assert.deepEqual(Array.from(pixel.queue[0]),['consent','grant']);assert.equal(pixel.queue[1],init);assert.equal(pixel.queue[2],event);
+});
+
+test('US opt-outs and GPC also overtake pending Meta initialization',()=>{
+ for(const privacy of ['s','sh','adv','gpc']){const b=browser(),init=['init','1018986598176189'],pixel=function(){pixel.queue.push(arguments);};pixel.queue=[init];b.window.fbq=pixel;const uspr={s:true,sh:true,adv:true};if(privacy==='gpc')b.window.navigator.globalPrivacyControl=true;else uspr[privacy]=false;b.api.setPreferences({purposes,uspr});assert.deepEqual(Array.from(pixel.queue[0]),['consent','revoke']);assert.equal(pixel.queue[1],init);}
+});
+
+test('An initialized Meta SDK receives its normal consent API calls without queue surgery',()=>{
+ const b=browser(),pending=[['track','PageView']],calls=[],pixel=function(){calls.push(Array.from(arguments));};pixel.callMethod=function(){};pixel.queue=pending;b.window.fbq=pixel;
+ b.api.acceptAll();b.api.rejectAll();assert.deepEqual(calls,[['consent','grant'],['consent','revoke']]);assert.equal(pixel.queue,pending);assert.deepEqual(pending,[['track','PageView']]);
+});
 test('Browsers without randomUUID can still store an unpredictable, valid v4 decision ID',()=>{
  const b=browser();delete b.window.crypto.randomUUID;b.api.acceptAll();assert.match(b.api.getPreferences().id,/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/);assert.equal(b.window.KTK_ANALYTICS_CONSENT,true);
 });
