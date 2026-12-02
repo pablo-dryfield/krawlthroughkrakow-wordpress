@@ -8,7 +8,7 @@ DRIVER=r'''<?php
 define('KTK_PRODUCTION_PERFORMANCE_FILES_ALLOWED',true);$c=json_decode(file_get_contents($argv[2]),true);define('KTK_PRODUCTION_PERFORMANCE_TARGETS',$c['plan']);require $argv[1];$calls=0;$fault=$argv[4]??'';
 $privateTemporaryObserved=false;
 $guard=static function()use(&$calls,$c,$fault,&$privateTemporaryObserved){$calls++;if($fault==='foreign-before-rename'&&$calls===3){file_put_contents($c['target'].'/mu-plugins/ktk-homepage-assets/a.css','foreign');}if($fault==='journal-change'&&$calls===3){file_put_contents($c['private'].'/journal.json','foreign journal');}if($fault==='strict-inventory'){$privateTemporaryObserved=$privateTemporaryObserved||count(glob($c['private'].'/replacement-*.tmp'))>0;$files=array();foreach(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($c['target'],FilesystemIterator::SKIP_DOTS))as$f)if($f->isFile()){$n=str_replace('\\','/',substr($f->getPathname(),strlen($c['target'])+1));if(!isset($c['plan'][$n]))$files[$n]=hash_file('sha256',$f->getPathname());}ksort($files);if($files!==$c['protected'])return'changed-public-inventory';}return$fault==='protected-change'?'different':str_repeat('a',64);};
-try{$tx=new KTK_Production_Performance_Files($c['source'],$c['target'],$c['private'],$c['plan'],$guard,str_repeat('a',64));$result=$tx->{$argv[3]}();echo json_encode(array('ok'=>true,'result'=>$result,'privateTemporaryObserved'=>$privateTemporaryObserved),JSON_THROW_ON_ERROR);}catch(Throwable$e){echo json_encode(array('ok'=>false,'error'=>$e->getMessage()),JSON_THROW_ON_ERROR);}
+try{$tx=new KTK_Production_Performance_Files($c['source'],$c['target'],$c['private'],$c['plan'],$guard,str_repeat('a',64));$result=$argv[3]==='apply-four'?$tx->apply(4):$tx->{$argv[3]}();echo json_encode(array('ok'=>true,'result'=>$result,'privateTemporaryObserved'=>$privateTemporaryObserved),JSON_THROW_ON_ERROR);}catch(Throwable$e){echo json_encode(array('ok'=>false,'error'=>$e->getMessage()),JSON_THROW_ON_ERROR);}
 '''
 @unittest.skipUnless(PHP,'PHP required for filesystem fixture')
 class ProductionPerformanceFileTests(unittest.TestCase):
@@ -32,9 +32,12 @@ class ProductionPerformanceFileTests(unittest.TestCase):
  def test_bounded_steps_retain_intents_and_complete_without_replacing_twice(self):
   for i in range(21):
    name=f'mu-plugins/ktk-homepage-assets/new-{i:02}.css';body=f'asset {i}'.encode();(self.source/name).write_bytes(body);self.config['plan'][name]={'before':None,'after':sha(body)}
-  self.assertTrue(self.call('prepare')['ok']);first=self.call('apply');self.assertTrue(first['ok']);self.assertEqual(first['result']['phase'],'applying');self.assertEqual(len(first['result']['intents']),12)
-  second=self.call('apply');self.assertTrue(second['ok']);self.assertEqual(second['result']['phase'],'applied');self.assertEqual(len(second['result']['intents']),24)
+  self.assertTrue(self.call('prepare')['ok']);first=self.call('apply');self.assertTrue(first['ok']);self.assertEqual(first['result']['phase'],'applying');self.assertEqual(len(first['result']['intents']),3)
+  for count in range(6,25,3):
+   step=self.call('apply');self.assertTrue(step['ok']);self.assertEqual(step['result']['phase'],'applied'if count==24 else'applying');self.assertEqual(len(step['result']['intents']),count)
   self.assertTrue(self.call('rollback')['ok']);self.assert_original()
+ def test_hosting_step_ceiling_refuses_before_any_file_change(self):
+  self.assertTrue(self.call('prepare')['ok']);self.assertFalse(self.call('apply-four')['ok']);self.assert_original()
  def test_changed_source_refuses_before_application_write(self):
   self.assertTrue(self.call('prepare')['ok']);(self.source/'mu-plugins/ktk-homepage-assets/new.svg').write_bytes(b'changed source');self.assertFalse(self.call('apply')['ok']);self.assert_original()
  def test_changed_backup_refuses_before_application_write(self):

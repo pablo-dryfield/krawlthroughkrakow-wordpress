@@ -28,6 +28,14 @@ export function productionConsentPHP(source){
  // Accept their exact complete bodies, rather than a permissive JS pattern.
  source=exact(source,'de332de462c2f02f6db63e5951badcd3d07cc0f348f75ffa648d48cc670dd34f','bb5375a4cf0840a1cc319aa4dc0b78f58009bb459de4c4765381b9a590716df7');
  source=exact(source,"$index = array_search(hash('sha256', $match[2]), $bodies, true);","$index = hash('sha256', $match[2]) === '1615bbfc4ff12ea6f519fd073c07e7653117f998c2d482c30168c0ec4c458f74' ? 1 : array_search(hash('sha256', $match[2]), $bodies, true);");
+ const clarity=String.raw`    $clarityLoader='~<script\b(?=[^>]*\bid=["\']ktk-clarity-loader["\'])([^>]*)>(.*?)</script\s*>~is';
+    if(preg_match_all($clarityLoader,$candidate,$loaders)!==1 || hash('sha256',$loaders[2][0])!=='eb3575bdd6a325645e2318aeb096616861bd758f80ad0ef40f5b8f3e7db54098' || preg_match('~\b(?:src|data-src|data-rocket-src|on[a-z]+)\s*=~i',$loaders[1][0])) { return ktk_consent_recovery_html($html); }
+    $candidate=preg_replace_callback($clarityLoader,static function($m){$attrs=preg_replace('~\s*\btype\s*=\s*(["\']).*?\1~i','',$m[1]);return '<script type="text/plain" data-ktk-purpose="4"'.$attrs.'>'.$m[2].'</script>';},$candidate,1);
+`;
+ source=exact(source,"    $helper='~<script",clarity+"    $helper='~<script");
+ const recovery=String.raw`        if(preg_match('~\bid=["\']ktk-clarity-loader["\']~i',$m[1])) {$attrs=preg_replace('~\s*\btype\s*=\s*(["\']).*?\1~i','',$m[1]);return '<script type="text/plain" data-ktk-purpose="4"'.$attrs.'>'.$m[2].'</script>';}
+`;
+ source=exact(source,"        if(preg_match('~\\b(?:fbq|FacebookSignal)\\b~',$m[2])) {",recovery+"        if(preg_match('~\\b(?:fbq|FacebookSignal)\\b~',$m[2])) {");
  return source;
 }
 export function productionConsentActivation(source){
@@ -56,6 +64,22 @@ export function productionStorefront(source){
  // Zoom follows public_html_enabled(); retain that pilot and its existing
  // staging identity here. There is no independent zoom hostname guard.
  return source;
+}
+
+/** Promote the separately verified public GET renderer; utility routes retain their exclusions. */
+export function productionPublicHTML(source){
+ const start=source.indexOf('\tpublic static function public_html_enabled() {'),end=source.indexOf('\n\tpublic static function public_not_found()',start);
+ if(start<0||end<0)throw Error('Unique public renderer identity required');
+ const before=source.slice(start,end);
+ let after=exact(before,"home_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'","home_url( '/' ) === 'https://krawlthroughkrakow.com/'");
+ after=exact(after,"site_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'","site_url( '/' ) === 'https://krawlthroughkrakow.com/'");
+ return source.slice(0,start)+after+source.slice(end);
+}
+
+/** Use the source-reviewed single Google bridge at the production identity. */
+export function productionTagLoading(source){
+ source=exact(source,'/** Staging pilot: the existing Google tag owns Ads/linking; retain the exact event mapping. */','/** Reviewed production variant: the existing Google tag owns Ads/linking and the unchanged event mapping. */');
+ return exact(source,"home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'","home_url( '/' ) !== 'https://krawlthroughkrakow.com/'");
 }
 
 export async function buildProductionConsent(destination){

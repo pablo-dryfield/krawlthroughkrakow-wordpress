@@ -6,7 +6,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
 import {randomUUID,randomFillSync} from 'node:crypto';
-import {buildProductionConsent,productionConsentPHP,productionStorefront,exact,sha} from '../production-performance-variants.mjs';
+import {buildProductionConsent,productionConsentPHP,productionStorefront,productionPublicHTML,productionTagLoading,exact,sha} from '../production-performance-variants.mjs';
 const root=path.resolve(import.meta.dirname,'../..'),mu=root+'/staging/wp-content/mu-plugins/';
 const temp=await mkdtemp(path.join(os.tmpdir(),'ktk-production-variants-'));
 const bundle=temp+'/consent';await buildProductionConsent(bundle);
@@ -42,11 +42,25 @@ test('Production receipt queue and endpoint never use staging names',async()=>{
 });
 test('Production HTML keeps form roots and refuses protected requests',async()=>{
  const fixture=(await readFile(root+'/tools/tests/fixtures/consent-current.html','utf8')).replaceAll('krawlthroughkrakow.com/staging/','krawlthroughkrakow.com/').replaceAll('cache/min/1/staging/wp-content/','cache/min/1/wp-content/').replaceAll('com\\/staging\\/','com\\/');
- await writeFile(temp+'/fixture.html',fixture);const out=JSON.parse(execFileSync('php',[root+'/tools/tests/test_production_performance_variants.php',bundle,temp+'/fixture.html'],{encoding:'utf8'}));assert(out.passed);assert(out.checks>=25);
+ const loader='<script id="ktk-clarity-loader" class="_iub_cs_skip">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z9d5iuilvn");</script>';
+ await writeFile(temp+'/fixture.html',fixture.replace('</head>',loader+'</head>'));const out=JSON.parse(execFileSync('php',[root+'/tools/tests/test_production_performance_variants.php',bundle,temp+'/fixture.html'],{encoding:'utf8'}));assert(out.passed);assert(out.checks>=25);
 });
 test('Only legacy redirect environment changes; test GA4 and SSR pilot guards remain exact',async()=>{
  const source=await readFile(root+'/staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront.php','utf8'),candidate=productionStorefront(source);
  const a=source.indexOf('\tpublic static function retired_staging_store_destination('),b=source.indexOf('\n\tpublic static function redirect_retired_staging_store()',a);
  assert.equal(candidate.slice(0,a),source.slice(0,a));assert.equal(candidate.slice(candidate.indexOf('\n\tpublic static function redirect_retired_staging_store()',a)),source.slice(b));
  assert.throws(()=>productionStorefront(source.replace("#^/staging/store(?:/|\\?|$)#D",'changed')));
+});
+test('Public production renderer changes only its two environment anchors',async()=>{
+ const source=await readFile(root+'/staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront.php','utf8'),candidate=productionPublicHTML(source);
+ assert.equal(candidate.split("https://krawlthroughkrakow.com/'").length-source.split("https://krawlthroughkrakow.com/'").length,2);
+ assert(candidate.includes('private static function meta_ordering_enabled()'));assert.throws(()=>productionPublicHTML(candidate));
+});
+test('Production Google bridge uses only the exact existing mapping and refuses unknown bootstraps',async()=>{
+ const source=await readFile(mu+'ktk-homepage-assets/tag-loading.php','utf8'),candidate=productionTagLoading(source);await writeFile(temp+'/tag-loading.php',candidate);await writeFile(temp+'/google-direct.js',await readFile(mu+'ktk-homepage-assets/google-direct.js'));
+ const original=source.match(/<script id="ktk-gtm-loader"[^\n]+<\/script>/)[0],head='before'+original+'after';
+ const transform=(html,home)=>execFileSync('php',['-r','define("ABSPATH",__DIR__);function home_url($p){return $GLOBALS["home"];} $GLOBALS["home"]=$argv[2];require $argv[1];echo ktk_homepage_single_google_head(stream_get_contents(STDIN));',temp+'/tag-loading.php',home],{input:html,encoding:'utf8'});
+ assert(transform(head,'https://krawlthroughkrakow.com/').includes('id="ktk-google-bridge"'));
+ for(const home of ['https://krawlthroughkrakow.com/staging/','http://krawlthroughkrakow.com/','https://other.invalid/'])assert.equal(transform(head,home),head);
+ for(const html of [head+original,head.replace('GTM-PHXGRZ','GTM-UNKNOWN'),'unrelated'])assert.equal(transform(html,'https://krawlthroughkrakow.com/'),html);
 });

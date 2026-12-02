@@ -29,4 +29,7 @@ verify_variant(!str_contains($output,'src="https://embeds.iubenda.com/'),'Replac
 verify_variant(str_contains($output,'https://krawlthroughkrakow.com/wp-content/mu-plugins/ktk-consent-assets/'),'Production assets');
 verify_variant(str_contains($output,'"path":"/"'),'Production cookie path');
 verify_variant(!str_contains(ktk_consent_bootstrap_html(),'https://krawlthroughkrakow.com/staging/wp-content/'),'No staging bootstrap endpoint');
+verify_variant(preg_match('~<script type="text/plain" data-ktk-purpose="4"[^>]*id="ktk-clarity-loader"~',$output)===1,'Optional Clarity loader waits for measurement');
+$changed=str_replace('z9d5iuilvn','unknown-project',$input);$recovery=ktk_consent_transform($changed);
+verify_variant(str_contains($recovery,'id="ktk-consent-recovery"')&&preg_match('~<script type="text/plain" data-ktk-purpose="4"[^>]*id="ktk-clarity-loader"~',$recovery)===1,'Changed loader enters denied recovery without executing it');
 echo json_encode(array('passed'=>true,'checks'=>$checks,'networkRequests'=>0,'databaseWrites'=>0)).PHP_EOL;
