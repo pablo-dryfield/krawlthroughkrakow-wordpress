@@ -4,7 +4,7 @@ import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {buildGlobalOwnerAssets,prepareGlobalOwnerStyles} from '../global-owner-review.mjs';
-import {homepageIconFontStyles} from '../homepage-icon-font.mjs';
+import {homepageIconFontStyles,iconFontFiles} from '../homepage-icon-font.mjs';
 import {homepageSocialFontStyles} from '../homepage-social-font.mjs';
 import {buildContentAccessibilityStyles} from '../content-accessibility-styles.mjs';
 import {buildHomepageOfferStyles} from '../homepage-offer-editorial.mjs';
@@ -39,7 +39,7 @@ test('missing, duplicate or displaced CSS boundaries refuse without touching exi
 test('the real homepage font, offer and navigation CSS pipeline repeats without moving or duplicating owner styles',async()=>fixture(async directory=>{
  const css=path.join(directory,'parity-runtime.css'),js=path.join(directory,'parity.js'),assets=new URL('../../staging/wp-content/mu-plugins/ktk-homepage-assets/',import.meta.url);
  await writeFile(css,await readFile(new URL('parity-runtime.css',assets)));await writeFile(js,await readFile(new URL('parity.js',assets)));
- const files=Object.fromEntries(await Promise.all(['etmodules-full.woff2','parity/e5109a227107-modules.woff','parity/4ec95df48507-modules.ttf','social-icons-homepage.woff2','parity/114236a5fb48-fa-brands-400.woff2'].map(async name=>[name,await readFile(new URL(name,assets))])));
+ const files=Object.fromEntries(await Promise.all([...Object.keys(iconFontFiles),'social-icons-homepage.woff2','parity/114236a5fb48-fa-brands-400.woff2'].map(async name=>[name,await readFile(new URL(name,assets))])));
  const rebuild=async()=>{await prepareGlobalOwnerStyles(css);let source=homepageIconFontStyles(await readFile(css,'utf8'),files);source=homepageSocialFontStyles(source,files);await writeFile(css,source);await buildContentAccessibilityStyles(css);await buildHomepageOfferStyles(css);await buildHomepageCompactMenuFocusStyles(directory);await buildGlobalOwnerAssets(directory,{homepage:true});return readFile(css,'utf8');};
  const first=await rebuild();assert.equal(await rebuild(),first);assert.equal(first.split('/* BEGIN global owner review */').length,2);assert.ok(first.indexOf('/* END global owner review */')<first.indexOf('/* BEGIN homepage offer clearance */'));
 }));

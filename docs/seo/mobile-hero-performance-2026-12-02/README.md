@@ -31,3 +31,5 @@ The combined standalone HTML report now retains all previous production, Search 
 Both roadmaps are revision 170: 104 verified staging website deliveries, two historical production releases and 109 records. Original ticket criteria/states and eight historical batches are unchanged. Production, D08, agreed consent/tracking/attribution, active OmniLodge commerce, enquiries, retained historical data, provider/account settings and closed decisions remain protected. No field LCP/INP, ranking, conversion or original D01 completion is claimed. One consolidated PR and normal required PR/main CI remain pending at this dated staging checkpoint.
 
 Private evidence: C:/Users/pjcam/.codex/tmp/ktk-hero-performance-20261202/. Sanitized values and evidence hashes: [VERIFICATION.json](VERIFICATION.json).
+
+The first PR run exposed an incomplete integration-test font fixture; [the dated correction](CI-FIX.md) records its local reproduction and narrowly scoped fix. Application files and the accepted staging delivery remain unchanged. The corrective push stays on the same consolidated PR; normal required PR/main CI follows.
