@@ -1,36 +1,38 @@
 <?php
-/** Inline font delivery must retain all faces and fail back to the original link. */
+/** The critical-font hint must reuse the CSS URL and omit missing dependencies. */
 error_reporting(E_ALL);
 $root = dirname(__DIR__, 2);
 $template = file_get_contents($root . '/tools/homepage-shortcode-plugin-template.php');
-$start = strpos($template, 'function ktk_homepage_font_resilience_styles()');
+$start = strpos($template, 'function ktk_homepage_critical_font_hint()');
 $end = strpos($template, 'function ktk_homepage_product_url(', $start);
 if ($start === false || $end === false) { throw new RuntimeException('Font delivery function missing'); }
 $sandbox = sys_get_temp_dir() . '/ktk-font-delivery-' . bin2hex(random_bytes(12));
 mkdir($sandbox . '/ktk-homepage-assets', 0700, true);
-$file = $sandbox . '/ktk-homepage-assets/font-resilience.css';
+$file = $sandbox . '/ktk-homepage-assets/montserrat-variable-latin.woff2';
+$home = 'https://krawlthroughkrakow.com/staging';
 function esc_url($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); }
-function ktk_homepage_asset($file) { return '/owned/' . $file . '?v=fixture'; }
+function content_url($path) { return $GLOBALS['home'] . '/wp-content' . $path; }
 eval(str_replace('__DIR__', var_export($sandbox, true), substr($template, $start, $end - $start)));
-$source = file_get_contents($root . '/staging/wp-content/mu-plugins/ktk-homepage-assets/font-resilience.css');
-$fallback = '<link rel="stylesheet" href="/owned/font-resilience.css?v=fixture">';
 $checks = 0;
 try {
-    file_put_contents($file, $source);
-    if (ktk_homepage_font_resilience_styles() !== '<style id="ktk-homepage-font-resilience">' . $source . '</style>') {
-        throw new RuntimeException('Every font byte and cascade position must be retained');
-    }
-    $checks++;
-    foreach (array('', str_replace('@font-face', '@invalid-face', $source), $source . '</style><script>unexpected()</script>', $source . str_repeat(' ', 100000)) as $invalid) {
-        file_put_contents($file, $invalid);
-        if (ktk_homepage_font_resilience_styles() !== $fallback) { throw new RuntimeException('Invalid inline font source must use the original link'); }
+    file_put_contents($file, 'fixture');
+    foreach (array('https://krawlthroughkrakow.com/staging', 'https://krawlthroughkrakow.com') as $home) {
+        $url = $home . '/wp-content/mu-plugins/ktk-homepage-assets/montserrat-variable-latin.woff2';
+        if (ktk_homepage_critical_font_hint() !== '<link rel="preload" as="font" type="font/woff2" href="' . $url . '" crossorigin>') {
+            throw new RuntimeException('A versioned or mismatched font URL would download twice');
+        }
         $checks++;
     }
     unlink($file);
-    if (ktk_homepage_font_resilience_styles() !== $fallback) { throw new RuntimeException('Missing source must use the original link'); }
+    if (ktk_homepage_critical_font_hint() !== '') { throw new RuntimeException('Missing font must omit its preload'); }
+    $checks++;
+    mkdir($file);
+    if (ktk_homepage_critical_font_hint() !== '') { throw new RuntimeException('Directory must not produce a font preload'); }
+    rmdir($file);
     $checks++;
 } finally {
     if (is_file($file)) { unlink($file); }
+    if (is_dir($file)) { rmdir($file); }
     rmdir($sandbox . '/ktk-homepage-assets');
     rmdir($sandbox);
 }
