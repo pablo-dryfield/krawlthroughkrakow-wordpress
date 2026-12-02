@@ -197,3 +197,8 @@ No account settings or authentication files were changed. The initial runbook
 was documentation-only; the later approved staging purge is recorded above.
 
 Primary reference: [Cloudflare purge API](https://developers.cloudflare.com/api/resources/cache/methods/purge/).
+
+
+## Compact consent UI - 2 December 2026
+
+Two distinct owner-directed staging candidates (252ceff,then refined b32aa4a) each received one native staging HTML refresh and three successful edge requests:103 exact staging HTML/CSS prefixes in two batches,plus16 homepage/canonical-alias device objects. Their separate request/receipt ledgers are retained under the production-performance task evidence. No successful request was replayed; no global/production cache or account/rule setting changed. Final refined verification passes36 normal responses/18 warmed HITs and six byte-exact actual CSS reads. Production promotion is authorized but not yet performed at this checkpoint.

@@ -45,6 +45,7 @@ jobs:
           npm ci --prefix tools/consent --ignore-scripts --no-audit --no-fund
           node tools/build-consent.mjs --check
           node --test tools/tests/test_first_party_consent.mjs tools/tests/test_consent_receipts.mjs
+          node --test tools/tests/test_production_performance_variants.mjs
           php tools/tests/test_first_party_consent.php
           php tools/tests/test_consent_receipts.php
       - name: Isolated SVG HTTP negotiation contracts (loopback only)
