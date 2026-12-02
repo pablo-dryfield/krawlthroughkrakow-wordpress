@@ -17,6 +17,7 @@ final class KTK_Storefront {
 
 	public static function boot() {
 		self::register_meta_ordering();
+		add_action( 'template_redirect', array( __CLASS__, 'redirect_retired_staging_store' ), -10 );
 		add_action( 'init', array( __CLASS__, 'register_rewrite_rules' ) );
 		add_filter( 'query_vars', array( __CLASS__, 'register_query_vars' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'remove_legacy_ecwid_output' ), 0 );
@@ -61,6 +62,34 @@ final class KTK_Storefront {
 		$vars[] = self::QUERY_FLAG;
 		$vars[] = self::QUERY_PATH;
 		return $vars;
+	}
+
+	/** Incoming legacy links only. No rewrite flush, database edit or checkout retry. */
+	public static function retired_staging_store_destination( $uri, $method = 'GET' ) {
+		if ( home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+			|| ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
+			|| ! in_array( $method, array( 'GET', 'HEAD' ), true )
+			|| ! is_string( $uri ) || preg_match( '/[\x00-\x20\x7f\\\\]/', $uri )
+			|| ! preg_match( '#^/staging/store(?:/|\?|$)#D', $uri ) ) { return null; }
+		$parts = parse_url( $uri );
+		if ( ! is_array( $parts ) || isset( $parts['host'] ) || isset( $parts['scheme'] ) ) { return null; }
+		$map = json_decode( file_get_contents( __DIR__ . '/legacy-product-map.json' ), true );
+		if ( ! is_array( $map ) ) { return null; }
+		$id = preg_match( '#(?:^|[-/])p/?([0-9]+)(?:/|$)#D', $parts['path'] ?? '', $match ) ? $match[1] : null;
+		$slug = $id ? ( $map[$id] ?? null ) : null;
+		$target = home_url( '/store2/' . ( $slug ? $slug . '/' : '' ) );
+		// Same-origin query preservation includes current click IDs and UTMs. The
+		// old fragment is inherited by the browser and handled by the catalog.
+		if ( ! empty( $parts['query'] ) ) { $target .= '?' . $parts['query']; }
+		return $target . ( $slug ? '#book' : '' );
+	}
+
+	public static function redirect_retired_staging_store() {
+		$target = self::retired_staging_store_destination( $_SERVER['REQUEST_URI'] ?? '', $_SERVER['REQUEST_METHOD'] ?? '' );
+		if ( null === $target ) { return; }
+		wp_safe_redirect( $target, 301, 'KTK legacy storefront retirement' );
+		exit;
 	}
 
 	public static function is_storefront_request() {
@@ -201,39 +230,12 @@ final class KTK_Storefront {
 			true
 		);
 
-		$legacy_store_url = 'https://krawlthroughkrakow.com/store/';
-		$legacy_product_urls = array(
-			'airport-transfer-42' => $legacy_store_url . 'Airport-Transfer-Normal-p740813107',
-			'beauty-the-beast-stag-45' => $legacy_store_url . 'Beauty-&-the-Beast-Stag-p816624537',
-			'boat-party-41' => $legacy_store_url . 'Boat-Party-Private-Boat-p637239272',
-			'bottomless-brunch-29' => $legacy_store_url . '2-Hour-Bottomless-Brunch-with-3-Course-Meal-And-Drinks-p808765006',
-			'brewery-tour-40' => $legacy_store_url . 'Brewery-Tour-p637056338',
-			'bubble-football-43' => $legacy_store_url . 'Bubble-Football-p637225330',
-			'cycle-tour-50' => $legacy_store_url . 'Cycle-Tour-p850960793',
-			'dwarf-arrest-38' => $legacy_store_url . 'Dwarf-Arrest-p808765256',
-			'food-tour-krakow-48' => $legacy_store_url . 'Krakow-Food-Tour-p637227366',
-			'go-karting-30' => $legacy_store_url . 'Krakow-Go-Karting-p637221989',
-			'kidnapping-stag-prank-39' => $legacy_store_url . 'Kidnapping-Stag-Prank-p740772463',
-			'life-drawing-session-37' => $legacy_store_url . 'Life-Drawing-Session-p637227458',
-			'morning-wake-up-47' => $legacy_store_url . 'Morning-Wake-Up-p828444580',
-			'nye-pub-crawl-32' => $legacy_store_url . 'New-Years-Eve-Krakow-Pub-Crawl-p800134329',
-			'paintball-35' => $legacy_store_url . 'Krakow-Paintball-p637240753',
-			'party-bus-46' => $legacy_store_url . 'Party-Bus-p821424470',
-			'polish-vodka-tasting-44' => $legacy_store_url . 'Polish-Vodka-Tasting-p637205219',
-			'private-pub-crawl-31' => $legacy_store_url . 'Private-Pub-Crawl-p835613122',
-			'pub-crawl-28' => $legacy_store_url . 'Krakow-Pub-Crawl-with-Krawl-Through-Krakow-p637047413',
-			'shooting-range-34' => $legacy_store_url . 'Krakow-Shooting-Range-Package-p637227393',
-			'strip-club-36' => $legacy_store_url . 'Strip-Club-p637239277',
-		);
-
 		$config = array(
 			'restUrl' => esc_url_raw( rest_url( self::REST_NAMESPACE ) ),
 			'assetBaseUrl' => esc_url_raw( $asset_url ),
 			'baseUrl' => esc_url_raw( home_url( '/store2' ) ),
 			'path' => sanitize_text_field( (string) get_query_var( self::QUERY_PATH ) ),
 			'siteUrl' => esc_url_raw( home_url( '/' ) ),
-			'legacyStoreUrl' => esc_url_raw( $legacy_store_url ),
-			'legacyProductUrls' => array_map( 'esc_url_raw', $legacy_product_urls ),
 			'ga4Purchase' => self::staging_ga4_purchase_config(),
 		);
 

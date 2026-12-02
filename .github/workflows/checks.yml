@@ -209,6 +209,7 @@ jobs:
           php --version
           find staging/wp-content/mu-plugins staging/wp-content/plugins/ktk-storefront -name '*.php' -not -path '*/node_modules/*' -print0 | xargs -0 -n 1 php -l
           php tools/tests/test_storefront_proxy.php
+          php tools/tests/test_storefront_retirement.php
           php tools/tests/test_homepage_integration.php
           php tools/tests/test_code_pages_integration.php
           php tools/tests/test_code_pages_forms.php
@@ -220,7 +221,9 @@ jobs:
           php tools/tests/test_storefront_public_content.php
           php tools/tests/test_storefront_meta_ordering.php
       - name: Build storefront (never uploads or deploys)
-        run: npm run build --prefix staging/wp-content/plugins/ktk-storefront/frontend
+        run: |
+          node tools/build-legacy-store-map.mjs --check
+          npm run build --prefix staging/wp-content/plugins/ktk-storefront/frontend
 
   offline_contracts:
     name: Offline Contract Part Two

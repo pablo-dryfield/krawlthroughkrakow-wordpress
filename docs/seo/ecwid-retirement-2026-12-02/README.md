@@ -1,0 +1,15 @@
+# Staging Ecwid retirement
+
+The owner confirms that KTK has stopped using Ecwid, and asks that no internal links lead to the old store. This supersedes the earlier Ecwid runtime preservation boundary for this staging retirement only. Production and the active OmniLodge checkout remain protected. Ecwid account cancellation, uninstall, historical-data deletion and production changes are outside this delivery.
+
+Fresh public reads found Ecwid still serving `/store/` on production and staging, with the current OmniLodge store at `/store2/`. Six automatic outage/recovery branches in the OmniLodge frontend also still redirected to Ecwid. The candidate removes those branches and their outbound URL configuration. Existing in-place errors, explicit catalog/product retries, cart selections, payment attempt guards, confirmation handling, attribution and conversion payloads remain.
+
+An incoming-only map retains 22 legacy product IDs for 21 current products. On exact staging identity, GET/HEAD requests under `/store/` redirect to `/store2/`, with known product destinations and campaign queries preserved. Old hash links are resolved on the staging catalog before the app mounts. Payment/cart/confirmation routes and ordinary anchors are excluded. There is no rewrite flush or forwarding of an old POST.
+
+Local verification passes 109 frontend tests, 103 PHP routing checks, the existing proxy/public-content/Meta-ordering/content/form contracts, and 19 isolated phone/desktop browser scenarios. Network/HTML/Imunify outages stay in place; a checkout initialization failure produces one POST without an automatic retry. Confirmation recovery produces one unchanged `orderComplete` event. Every browser request is locally fulfilled or blocked; no real checkout or provider event is sent.
+
+The prior native 125-route/375-document corpus has old store links only in the legacy store itself. Retained raw capture templates still contain historical URLs; these are not the current rendered navigation. A fresh complete normal/warmed-page link sweep is required after retirement, including navigation, footer, product links and no-JavaScript HTML.
+
+The read-only hosting audit finds Ecwid 7.0.10 active, no declared dependent plugin, nine active plugins and 223 retained Ecwid-related option rows. Prepared staging retirement uses a backed-up native silent deactivation, suppressing only the two source-audited active-plugin update callbacks for that request to avoid unrelated transient/cache operations. It does not uninstall or remove vendor files. An exact-row, authenticated, expiring recovery operator can restore the original option before ordinary plugins load. The new state witness compares raw components and does not pretend Ecwid functions remain loaded after deactivation; earlier immutable guards and failed evidence remain untouched.
+
+At this checkpoint hosting retirement, normal cache acceptance, actual-phone review, the next roadmap delivery and consolidated PR/CI closure are pending. Existing tracking delivery102 remains separately verified at revision168. Private evidence is retained in `C:/Users/pjcam/.codex/tmp/ktk-ecwid-retirement-20261202/`.
