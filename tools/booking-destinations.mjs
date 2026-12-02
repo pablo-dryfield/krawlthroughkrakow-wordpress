@@ -1,4 +1,4 @@
-// Existing storefront fallback identities, reversed for migrated incoming links.
+// Retained historical product identities for migrated incoming links only.
 export const legacyProductSlugs=Object.freeze({
  '740813107':'airport-transfer-42','816624537':'beauty-the-beast-stag-45','637239272':'boat-party-41',
  '808765006':'bottomless-brunch-29','661114244':'bottomless-brunch-29','637056338':'brewery-tour-40',
@@ -15,7 +15,7 @@ export function bookingDestination(value, home='__KTK_HOME_URL__') {
  if(!['http:','https:'].includes(url.protocol)||url.port)return null;
  let slug;
  if(['krawlthroughkrakow.com','www.krawlthroughkrakow.com'].includes(url.hostname)&&/^\/(?:staging\/)?store(?:\/|$)/.test(url.pathname)){
-  const id=(url.pathname+url.hash).match(/(?:^|[-/])p(\d+)(?:\/|$)/)?.[1];
+  const id=(url.pathname+url.hash).match(/(?:^|[-/])p\/?(\d+)(?:\/|$)/)?.[1];
   slug=id?legacyProductSlugs[id]:null;
  }else if(['fareharbor.com','www.fareharbor.com'].includes(url.hostname)&&url.pathname.startsWith('/embeds/book/krawlthroughkrakow/')){
   const id=url.pathname.match(/\/items\/(\d+)(?:\/|$)/)?.[1];

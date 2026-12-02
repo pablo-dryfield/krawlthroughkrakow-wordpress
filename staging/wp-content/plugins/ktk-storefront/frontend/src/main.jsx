@@ -24,13 +24,8 @@ import { cartItemJourneySnapshot, nextCartItemNumber } from './cart-journey';
 import { singleDiscountCode } from './discount-codes';
 import { reportGoogleAdsOrderComplete } from './google-ads-conversion';
 import { observeGa4Purchase } from './ga4-purchase';
-import {
-  DEFAULT_LEGACY_PRODUCT_URLS,
-  DEFAULT_LEGACY_STORE_URL,
-  isOmniAvailabilityFailure,
-  legacyDestination,
-  legacyUrlWithAttribution,
-} from './legacy-fallback';
+import { isOmniAvailabilityFailure } from './legacy-fallback';
+import { resolveLegacyIncoming } from './legacy-incoming';
 import { normalizeCartExperiences, upsertCartExperience } from './cart-experiences';
 import './storefront.css';
 
@@ -39,9 +34,9 @@ const config = window.KTK_STOREFRONT ?? {
   baseUrl: import.meta.env.DEV ? '/' : '/store2',
   path: null,
   siteUrl: '/',
-  legacyStoreUrl: DEFAULT_LEGACY_STORE_URL,
-  legacyProductUrls: DEFAULT_LEGACY_PRODUCT_URLS,
 };
+
+const incomingLegacyPath = resolveLegacyIncoming(config);
 
 let stripeJsPromise;
 
@@ -178,7 +173,7 @@ function cartAddonEmoji(name) {
 }
 
 function useRoute() {
-  const [path, setPath] = useState(() => normalizeRoutePath(config.path) || getRoutePath());
+  const [path, setPath] = useState(() => incomingLegacyPath ?? (normalizeRoutePath(config.path) || getRoutePath()));
 
   useEffect(() => {
     const handlePopState = () => {
@@ -668,31 +663,6 @@ function getAttribution() {
   };
 }
 
-let legacyRedirectStarted = false;
-
-function redirectToLegacyStore(productSlugs = []) {
-  if (legacyRedirectStarted || getRoutePath() === 'checkout/success') return false;
-
-  const target = legacyDestination(
-    config.legacyStoreUrl || DEFAULT_LEGACY_STORE_URL,
-    config.legacyProductUrls || DEFAULT_LEGACY_PRODUCT_URLS,
-    productSlugs,
-  );
-  if (!target) return false;
-
-  const attribution = captureAttribution();
-  const url = legacyUrlWithAttribution(
-    target,
-    attribution,
-    ATTRIBUTION_KEYS,
-    window.location.origin,
-  );
-
-  legacyRedirectStarted = true;
-  window.location.replace(url);
-  return true;
-}
-
 function Shell({ children, cartCount, navigate }) {
   return (
     <div className="ktk-app">
@@ -794,7 +764,6 @@ function Catalog({ navigate }) {
       .then((payload) => setState({ loading: false, products: payload.products ?? [], error: '' }))
       .catch((error) => {
         if (error.name !== 'AbortError') {
-          if (isOmniAvailabilityFailure(error) && redirectToLegacyStore()) return;
           setState({ loading: false, products: [], error: error.message });
         }
       });
@@ -1105,7 +1074,6 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
       })
       .catch((error) => {
         if (error.name !== 'AbortError') {
-          if (isOmniAvailabilityFailure(error) && redirectToLegacyStore([productSlug])) return;
           setState({
             loading: false,
             product: null,
@@ -1283,7 +1251,7 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
                   )}
                   {content.meetingPoint.mapUrl && (
                     <a href={content.meetingPoint.mapUrl} target="_blank" rel="noreferrer">
-                      Open in Google Maps <span aria-hidden="true">{'↗'}</span>
+                      Open in Google Maps <span aria-hidden="true">{'â†—'}</span>
                     </a>
                   )}
                 </div>
@@ -1624,10 +1592,6 @@ function Cart({
         })
         .catch((requestError) => {
           if (requestError.name !== 'AbortError') {
-            if (
-              isOmniAvailabilityFailure(requestError)
-              && redirectToLegacyStore(cart.map((item) => item.productSlug))
-            ) return;
             setError(requestError.message);
           }
         })
@@ -1921,10 +1885,6 @@ function Cart({
         throw new Error('Stripe payment could not be initialized.');
       }
     } catch (requestError) {
-      if (
-        isOmniAvailabilityFailure(requestError)
-        && redirectToLegacyStore(cart.map((item) => item.productSlug))
-      ) return;
       setPaymentLoading(false);
       setPaymentError(requestError.message);
       setSubmitting(false);
@@ -2719,10 +2679,6 @@ function App() {
       })
       .catch((requestError) => {
         if (requestError.name !== 'AbortError') {
-          if (
-            isOmniAvailabilityFailure(requestError)
-            && redirectToLegacyStore(loadCart().map((item) => item.productSlug))
-          ) return;
           setPreparedCartError(requestError.message);
         }
       })
@@ -2775,10 +2731,6 @@ function App() {
       })
       .catch((requestError) => {
         if (requestError.name !== 'AbortError') {
-          if (
-            isOmniAvailabilityFailure(requestError)
-            && redirectToLegacyStore(loadCart().map((item) => item.productSlug))
-          ) return;
           setRecoveryCartError(requestError.message);
         }
       })

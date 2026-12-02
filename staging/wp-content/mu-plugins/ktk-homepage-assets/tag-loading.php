@@ -12,7 +12,10 @@ function ktk_homepage_effective_head_html( $head ) {
 (function (w, d) {
     var id = 'AW-956184209', loaded = false, gateway = null;
     function direct() {
-        if (loaded) return;
+        if (loaded || w.google_tag_manager && w.google_tag_manager[id]) return;
+        // A failed gateway must not make Google's direct library suppress itself.
+        // Clear only this page's failed first-party marker; retain other tag IDs.
+        if (Array.isArray(w.google_tags_first_party)) w.google_tags_first_party = w.google_tags_first_party.filter(function (value) { return value !== id; });
         loaded = true;
         var script = d.createElement('script');
         script.id = 'ktk-google-ads-direct';
@@ -30,9 +33,14 @@ function ktk_homepage_effective_head_html( $head ) {
     // Keep an independent fallback for an unavailable/failed gateway. Commands
     // stay in the same dataLayer queue; consent/configuration are not changed.
     gateway.addEventListener('error', direct, {once: true});
+    // Same-origin timing can reveal an error that happened before this listener.
+    // Older browsers without responseStatus retain the bounded timer below.
+    try { var timings = w.performance && w.performance.getEntriesByName(gateway.src, 'resource'); if (timings && timings.some(function (entry) { return entry.initiatorType === 'script' && entry.responseEnd > 0 && typeof entry.responseStatus === 'number' && (entry.responseStatus === 0 || entry.responseStatus >= 400); })) { direct(); return; } } catch (error) { /* The bounded timer also covers unavailable timing details. */ }
+    gateway.addEventListener('load', function () { if (!w.google_tag_manager || !w.google_tag_manager[id]) direct(); }, {once: true});
+    // Give a slow mobile download time to finish before adding a second library.
     w.setTimeout(function () {
         if (!w.google_tag_manager || !w.google_tag_manager[id]) direct();
-    }, 2000);
+    }, 5000);
 })(window, document);
 </script>
 HTML;

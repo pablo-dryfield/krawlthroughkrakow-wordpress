@@ -57,6 +57,19 @@
         return {v: REVISION, policy: config.policy, policyUpdated: config.policyUpdated, at: at, id: uuid(), purposes: copy(legacy.purposes), migrated: true};
     }
     function current() { return state ? copy(state.purposes) : copy(DENIED); }
+    function syncMetaConsent() {
+        var pixel = w.fbq;
+        if (typeof pixel !== 'function') return;
+        var p = current(), u = privacy(), grant = p[5] && u.s && u.sh && u.adv;
+        // While the SDK downloads, put the latest decision before initialization.
+        // A revoke pauses Meta's queue, so never put a stale revoke before a grant.
+        if (typeof pixel.callMethod !== 'function' && Array.isArray(pixel.queue)) {
+            for (var i = pixel.queue.length - 1; i >= 0; i--) {
+                if (pixel.queue[i] && pixel.queue[i][0] === 'consent') pixel.queue.splice(i, 1);
+            }
+            pixel.queue.unshift(['consent', grant ? 'grant' : 'revoke']);
+        } else pixel('consent', grant ? 'grant' : 'revoke');
+    }
     function google(p) { var u=privacy();return {analytics_storage: p[4] && u.s ? 'granted' : 'denied', ad_storage: p[5] && u.s && u.sh && u.adv ? 'granted' : 'denied', personalization_storage: p[3] ? 'granted' : 'denied', ad_personalization: p[5] && u.sh && u.adv ? 'granted' : 'denied', ad_user_data: p[5] && u.sh && u.adv ? 'granted' : 'denied'}; }
     // A valid returning decision is reflected in the default, as in the current CMP.
     state = read();
@@ -71,7 +84,7 @@
             w.clarity('consentv2', {ad_Storage:'denied', analytics_Storage:p[4] ? 'granted' : 'denied'});
             w.dispatchEvent(new CustomEvent('ktk:analytics-consent', {detail:{analytics:p[4]}}));
         }
-        if (typeof w.fbq === 'function') w.fbq('consent', p[5] && u.s && u.sh && u.adv ? 'grant' : 'revoke');
+        syncMetaConsent();
         activate();
         listeners.forEach(function (fn) { try { fn({purposes:copy(p), reason:reason}); } catch (e) { /* One integration cannot prevent the others receiving withdrawal. */ } });
         w.dispatchEvent(new CustomEvent('ktk:consent-change', {detail:{purposes:copy(p), reason:reason}}));
@@ -120,7 +133,7 @@
                 var loaded=await new Promise(function(resolve){var timeout=w.setTimeout(function(){resolve(false);},5000);script.addEventListener('load',function(){w.clearTimeout(timeout);resolve(true);},{once:true});script.addEventListener('error',function(){w.clearTimeout(timeout);resolve(false);},{once:true});original.replaceWith(script);});
                 if(dependency)dependencies[dependency]=loaded;
                 if(dependency)rescan=true;
-            }else original.replaceWith(script);
+            }else { original.replaceWith(script); if(original.getAttribute('data-ktk-meta-bootstrap')==='1')syncMetaConsent(); }
         }
         }while(rescan);
         }finally{activating=false;}

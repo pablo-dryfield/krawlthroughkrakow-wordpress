@@ -1,0 +1,1971 @@
+{
+  "verified": true,
+  "commit": "f000ac55fd9101ad356243ff30781ae93ee1bb40",
+  "scope": "Staging only; no uninstall or production/account change",
+  "runtimeFiles": 3,
+  "otherCapturedHostingFiles": 2451,
+  "oldEcwidOptionRowsRetained": 223,
+  "otherActivePlugins": 8,
+  "selectedOtherOptions": 113,
+  "posts": 281,
+  "receipts": 3,
+  "backupMembers": 7,
+  "localBrowserScenarios": 19,
+  "frontendTests": 109,
+  "routingChecks": 103,
+  "routes": 148,
+  "responses": 888,
+  "checks": 8839,
+  "linkAttributes": 68060,
+  "warmHits": 435,
+  "legacyRedirects": 22,
+  "servedOldStoreLinks": 0,
+  "loadedEcwidResources": 0,
+  "automaticMutationRetries": 0,
+  "productionWrites": 0,
+  "realOrders": 0,
+  "realMessages": 0,
+  "sourceClosure": "One consolidated PR/normal CI pending at this staging checkpoint",
+  "physicalPhone": {
+    "verified": true,
+    "evidence": "Owner reports all checked, no problems in response to the physical-phone Home/menu/Join/Book Now/Store/consent-preferences checklist.",
+    "deviceAndBrowser": "Not specified; no field timing or device model inferred.",
+    "newOrderOrFormRequested": false
+  },
+  "summary": "Delivery 103 verifies staging Ecwid retirement from f000ac5 after the owner confirms the platform is no longer used. Three runtime files install the incoming-only legacy map and remove six outbound outage/recovery redirects and their old URL configuration. All 22 historical product IDs reach 21 current products, preserving UTMs/click IDs; old hash links resolve on the staging catalog. Payment/cart/confirmation routes remain excluded. The native silent deactivation removes only Ecwid from active_plugins, retaining all eight other active plugins,223 Ecwid-related option rows,vendor files,historical data and three consent receipts. The 109 frontend tests,103 routing checks,existing public/proxy/Meta/content/form contracts,116-page/2320-check build and19 isolated browser scenarios pass. Uncertain checkout initialization produces one POST without automatic retry; confirmation recovery preserves the original conversion event. All148 routes pass888 normal/warm responses,8839 checks,68060 rendered link attributes,435 warmed HITs,22 native product redirects and an exact public JS read. No served internal legacy-store links or loaded Ecwid resources remain. Independent final readback verifies three installed files,2451 protected hosting files,113 other selected option components/281 posts and the reopened seven-member originals/candidates/option archive. All helpers are removed. A failed runtime-marker preflight is retained; it made no application or settings write. One native staging HTML refresh and three edge requests cover103 precise staging prefixes plus16 homepage/device objects. The storefront bundle saves290 gzip bytes; no universal speed,field INP,ranking,conversion or D01 completion is claimed. Production,active OmniLodge commerce,enquiries,agreed consent/attribution,provider settings,D08,retained data and discarded decisions remain protected. The owner reports the physical-phone menu/booking/catalog/consent review passed, with device/browser unspecified. Both roadmaps are revision169:103 verified staging website deliveries,two historical production releases and108records; original40 criteria/states and eight historical batches remain unchanged.",
+  "evidenceSHA256": {
+    "CHECKS.json": "b742ffbdfabf86dae1dacb8a15d437d8f35db90787b78d382189be26be436042",
+    "BROWSER-LOCAL.json": "540387ba23a6955e5abfe904c073d98f3e4eb73a36c3a994d9af66296ddd3886",
+    "CANONICAL-BUILD-REPORT.json": "9bda358511ce2e0e12e97939fada8dc66c422f76ac9eb97a28a8b337c040fdb2",
+    "HTTP-FINAL.json": "d51ecca539a7b34379d1f3521ed366bb4b7005a029c03d2c14c2893d0ef8599b",
+    "prepare.json": "3e69c622c4070d6f616eb5cf30b188bdae8c09c2bfb911e03631883eb6e80c1f",
+    "prepare-v2.json": "1e019bec65a0fa815449c72fadde970585e91a6f8474b80ee383dbd0060dbb3d",
+    "install-v2.json": "252299c7a75436c7b4d899796b412c3c18bc4e79c765c2ef9bb59b365afd2523",
+    "deactivate-v2.json": "a3487248155b800efe56887a5c4f69f70673a371effc612a09b51a3df40660d4",
+    "witness-v2.json": "8543231b1dc1e1db35fc1130a8e503e5eab7fe6cced7ae7fc424d916e0fb5e24",
+    "cache-preflight.json": "9d3eaf87d81923dbb03a473301ab0e23e5fe87af7373fb5ab778ef562196cfab",
+    "cache-purge.json": "cefb0659085ad20d0ec8fad50a40f97ef87746733739af3672ef3c3f975fdd44",
+    "EDGE-1-RECEIPT.json": "e46e03bfd5cf46f47e29011ba1d341d4bc4b549ef5ff19ce2ad267bcfad4b60e",
+    "EDGE-2-RECEIPT.json": "e46e03bfd5cf46f47e29011ba1d341d4bc4b549ef5ff19ce2ad267bcfad4b60e",
+    "EDGE-3-RECEIPT.json": "e46e03bfd5cf46f47e29011ba1d341d4bc4b549ef5ff19ce2ad267bcfad4b60e"
+  },
+  "combinedReport": {
+    "passed": true,
+    "bytes": 67241799,
+    "sha256": "8413b30ac83a3078e54043479a59da3bbe65fee19ed5bedc0829a8f87b870268",
+    "priorSHA256": "87c4f0126e6289bfcbced09d4168eeed8bde1388e9a9840ae609a399f0493f27",
+    "priorReportPreservedExactly": true,
+    "newChapter": "ecwid-retirement-20261202",
+    "phoneReviewRecorded": true
+  },
+  "reportQA": {
+    "passed": true,
+    "rows": [
+      {
+        "width": 1176,
+        "left": 50,
+        "right": 1230,
+        "scrollWidth": 1176,
+        "rows": 5,
+        "phone": true
+      },
+      {
+        "width": 386,
+        "left": 0,
+        "right": 390,
+        "scrollWidth": 386,
+        "rows": 5,
+        "phone": true
+      }
+    ],
+    "priorInteractiveChapterWorks": true,
+    "forwardedRequests": 0,
+    "errors": []
+  },
+  "roadmapQA": {
+    "checkedAt": "2026-12-02T06:31:02.028Z",
+    "scope": "Offline local roadmap, no website requests/deployment/settings changes",
+    "checks": [
+      {
+        "name": "320 every planned batch visible by default",
+        "pass": true
+      },
+      {
+        "name": "320 source-bound remaining total",
+        "pass": true
+      },
+      {
+        "name": "320 source-bound batch statuses",
+        "pass": true
+      },
+      {
+        "name": "320 remaining list precedes delivery history",
+        "pass": true
+      },
+      {
+        "name": "320 batch criteria open by keyboard",
+        "pass": true
+      },
+      {
+        "name": "320 batch criteria close by keyboard",
+        "pass": true
+      },
+      {
+        "name": "320 separate gates inventory",
+        "pass": true
+      },
+      {
+        "name": "320 gates details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "320 separate recurring inventory",
+        "pass": true
+      },
+      {
+        "name": "320 recurring details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "320 separate deferred inventory",
+        "pass": true
+      },
+      {
+        "name": "320 deferred details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "320 forty source-bound work tiles",
+        "pass": true
+      },
+      {
+        "name": "320 all delivery milestones",
+        "pass": true
+      },
+      {
+        "name": "320 accurate verified milestones",
+        "pass": true
+      },
+      {
+        "name": "320 website releases match maintained source",
+        "pass": true
+      },
+      {
+        "name": "320 no false full-plan percentage",
+        "pass": true
+      },
+      {
+        "name": "320 source-bound delivery counts",
+        "pass": true
+      },
+      {
+        "name": "320 recent deliveries visible",
+        "pass": true
+      },
+      {
+        "name": "320 delivery stages do not override whole-workstream states",
+        "pass": true
+      },
+      {
+        "name": "320 expand shows every delivery",
+        "pass": true
+      },
+      {
+        "name": "320 all expanded evidence and next steps match source",
+        "pass": true
+      },
+      {
+        "name": "320 expanded deliveries no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 320,
+          "scroll": 320,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "320 expanded deliveries controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "320 expanded deliveries actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "320 staging delivery filter is independent",
+        "pass": true
+      },
+      {
+        "name": "320 pressed delivery filter keeps keyboard focus",
+        "pass": true
+      },
+      {
+        "name": "320 live delivery filter keeps environment explicit",
+        "pass": true
+      },
+      {
+        "name": "320 unfinished delivery has no verification date",
+        "pass": true
+      },
+      {
+        "name": "320 reset delivery stage restores recent batches",
+        "pass": true
+      },
+      {
+        "name": "320 actual recent evidence and next steps retained",
+        "pass": true
+      },
+      {
+        "name": "320 correct complete graphics",
+        "pass": true
+      },
+      {
+        "name": "320 correct in_progress graphics",
+        "pass": true
+      },
+      {
+        "name": "320 correct not_started graphics",
+        "pass": true
+      },
+      {
+        "name": "320 correct deferred graphics",
+        "pass": true
+      },
+      {
+        "name": "320 overview no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 320,
+          "scroll": 320,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "320 overview controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "320 overview actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "320 remaining excludes only completed work",
+        "pass": true
+      },
+      {
+        "name": "320 not-started filter",
+        "pass": true
+      },
+      {
+        "name": "320 combined area and status filters",
+        "pass": true
+      },
+      {
+        "name": "320 longest work area label fits its control",
+        "pass": true,
+        "detail": {
+          "text": "Governance & release",
+          "width": 135.6181640625,
+          "available": 250
+        }
+      },
+      {
+        "name": "320 clear restores every workstream",
+        "pass": true
+      },
+      {
+        "name": "320 priority filter",
+        "pass": true
+      },
+      {
+        "name": "320 all workstreams no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 320,
+          "scroll": 320,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "320 all workstreams controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "320 all workstreams actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "320 ID search finds one workstream",
+        "pass": true
+      },
+      {
+        "name": "320 task detail dialog opens",
+        "pass": true
+      },
+      {
+        "name": "320 actual task title and remaining work",
+        "pass": true
+      },
+      {
+        "name": "320 task acceptance criterion retained",
+        "pass": true
+      },
+      {
+        "name": "320 modal fits the viewport",
+        "pass": true,
+        "detail": {
+          "x": 10,
+          "y": 12,
+          "width": 300,
+          "height": 876
+        }
+      },
+      {
+        "name": "320 task details no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 320,
+          "scroll": 320,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "320 task details controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "320 task details actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "320 Escape closes dialog and restores focus",
+        "pass": true
+      },
+      {
+        "name": "320 useful empty state",
+        "pass": true
+      },
+      {
+        "name": "320 completed filter includes only delivered work",
+        "pass": true
+      },
+      {
+        "name": "320 completed detail distinguishes delivered evidence",
+        "pass": true
+      },
+      {
+        "name": "320 native keyboard view navigation",
+        "pass": true
+      },
+      {
+        "name": "320 print command",
+        "pass": true
+      },
+      {
+        "name": "320 print view has no page overflow",
+        "pass": true
+      },
+      {
+        "name": "390 every planned batch visible by default",
+        "pass": true
+      },
+      {
+        "name": "390 source-bound remaining total",
+        "pass": true
+      },
+      {
+        "name": "390 source-bound batch statuses",
+        "pass": true
+      },
+      {
+        "name": "390 remaining list precedes delivery history",
+        "pass": true
+      },
+      {
+        "name": "390 batch criteria open by keyboard",
+        "pass": true
+      },
+      {
+        "name": "390 batch criteria close by keyboard",
+        "pass": true
+      },
+      {
+        "name": "390 separate gates inventory",
+        "pass": true
+      },
+      {
+        "name": "390 gates details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "390 separate recurring inventory",
+        "pass": true
+      },
+      {
+        "name": "390 recurring details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "390 separate deferred inventory",
+        "pass": true
+      },
+      {
+        "name": "390 deferred details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "390 forty source-bound work tiles",
+        "pass": true
+      },
+      {
+        "name": "390 all delivery milestones",
+        "pass": true
+      },
+      {
+        "name": "390 accurate verified milestones",
+        "pass": true
+      },
+      {
+        "name": "390 website releases match maintained source",
+        "pass": true
+      },
+      {
+        "name": "390 no false full-plan percentage",
+        "pass": true
+      },
+      {
+        "name": "390 source-bound delivery counts",
+        "pass": true
+      },
+      {
+        "name": "390 recent deliveries visible",
+        "pass": true
+      },
+      {
+        "name": "390 delivery stages do not override whole-workstream states",
+        "pass": true
+      },
+      {
+        "name": "390 expand shows every delivery",
+        "pass": true
+      },
+      {
+        "name": "390 all expanded evidence and next steps match source",
+        "pass": true
+      },
+      {
+        "name": "390 expanded deliveries no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 390,
+          "scroll": 390,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "390 expanded deliveries controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "390 expanded deliveries actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "390 staging delivery filter is independent",
+        "pass": true
+      },
+      {
+        "name": "390 pressed delivery filter keeps keyboard focus",
+        "pass": true
+      },
+      {
+        "name": "390 live delivery filter keeps environment explicit",
+        "pass": true
+      },
+      {
+        "name": "390 unfinished delivery has no verification date",
+        "pass": true
+      },
+      {
+        "name": "390 reset delivery stage restores recent batches",
+        "pass": true
+      },
+      {
+        "name": "390 actual recent evidence and next steps retained",
+        "pass": true
+      },
+      {
+        "name": "390 correct complete graphics",
+        "pass": true
+      },
+      {
+        "name": "390 correct in_progress graphics",
+        "pass": true
+      },
+      {
+        "name": "390 correct not_started graphics",
+        "pass": true
+      },
+      {
+        "name": "390 correct deferred graphics",
+        "pass": true
+      },
+      {
+        "name": "390 overview no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 390,
+          "scroll": 390,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "390 overview controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "390 overview actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "390 overview no automated accessibility violations",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "390 remaining excludes only completed work",
+        "pass": true
+      },
+      {
+        "name": "390 not-started filter",
+        "pass": true
+      },
+      {
+        "name": "390 combined area and status filters",
+        "pass": true
+      },
+      {
+        "name": "390 longest work area label fits its control",
+        "pass": true,
+        "detail": {
+          "text": "Governance & release",
+          "width": 135.6181640625,
+          "available": 320
+        }
+      },
+      {
+        "name": "390 clear restores every workstream",
+        "pass": true
+      },
+      {
+        "name": "390 priority filter",
+        "pass": true
+      },
+      {
+        "name": "390 all workstreams no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 390,
+          "scroll": 390,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "390 all workstreams controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "390 all workstreams actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "390 workstreams no automated accessibility violations",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "390 ID search finds one workstream",
+        "pass": true
+      },
+      {
+        "name": "390 task detail dialog opens",
+        "pass": true
+      },
+      {
+        "name": "390 actual task title and remaining work",
+        "pass": true
+      },
+      {
+        "name": "390 task acceptance criterion retained",
+        "pass": true
+      },
+      {
+        "name": "390 modal fits the viewport",
+        "pass": true,
+        "detail": {
+          "x": 10,
+          "y": 43.3125,
+          "width": 370,
+          "height": 813.359375
+        }
+      },
+      {
+        "name": "390 task details no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 390,
+          "scroll": 390,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "390 task details controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "390 task details actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "390 task details no automated accessibility violations",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "390 Escape closes dialog and restores focus",
+        "pass": true
+      },
+      {
+        "name": "390 useful empty state",
+        "pass": true
+      },
+      {
+        "name": "390 completed filter includes only delivered work",
+        "pass": true
+      },
+      {
+        "name": "390 completed detail distinguishes delivered evidence",
+        "pass": true
+      },
+      {
+        "name": "390 native keyboard view navigation",
+        "pass": true
+      },
+      {
+        "name": "390 print command",
+        "pass": true
+      },
+      {
+        "name": "390 print view has no page overflow",
+        "pass": true
+      },
+      {
+        "name": "768 every planned batch visible by default",
+        "pass": true
+      },
+      {
+        "name": "768 source-bound remaining total",
+        "pass": true
+      },
+      {
+        "name": "768 source-bound batch statuses",
+        "pass": true
+      },
+      {
+        "name": "768 remaining list precedes delivery history",
+        "pass": true
+      },
+      {
+        "name": "768 batch criteria open by keyboard",
+        "pass": true
+      },
+      {
+        "name": "768 batch criteria close by keyboard",
+        "pass": true
+      },
+      {
+        "name": "768 separate gates inventory",
+        "pass": true
+      },
+      {
+        "name": "768 gates details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "768 separate recurring inventory",
+        "pass": true
+      },
+      {
+        "name": "768 recurring details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "768 separate deferred inventory",
+        "pass": true
+      },
+      {
+        "name": "768 deferred details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "768 forty source-bound work tiles",
+        "pass": true
+      },
+      {
+        "name": "768 all delivery milestones",
+        "pass": true
+      },
+      {
+        "name": "768 accurate verified milestones",
+        "pass": true
+      },
+      {
+        "name": "768 website releases match maintained source",
+        "pass": true
+      },
+      {
+        "name": "768 no false full-plan percentage",
+        "pass": true
+      },
+      {
+        "name": "768 source-bound delivery counts",
+        "pass": true
+      },
+      {
+        "name": "768 recent deliveries visible",
+        "pass": true
+      },
+      {
+        "name": "768 delivery stages do not override whole-workstream states",
+        "pass": true
+      },
+      {
+        "name": "768 expand shows every delivery",
+        "pass": true
+      },
+      {
+        "name": "768 all expanded evidence and next steps match source",
+        "pass": true
+      },
+      {
+        "name": "768 expanded deliveries no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 768,
+          "scroll": 768,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "768 expanded deliveries controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "768 expanded deliveries actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "768 staging delivery filter is independent",
+        "pass": true
+      },
+      {
+        "name": "768 pressed delivery filter keeps keyboard focus",
+        "pass": true
+      },
+      {
+        "name": "768 live delivery filter keeps environment explicit",
+        "pass": true
+      },
+      {
+        "name": "768 unfinished delivery has no verification date",
+        "pass": true
+      },
+      {
+        "name": "768 reset delivery stage restores recent batches",
+        "pass": true
+      },
+      {
+        "name": "768 actual recent evidence and next steps retained",
+        "pass": true
+      },
+      {
+        "name": "768 correct complete graphics",
+        "pass": true
+      },
+      {
+        "name": "768 correct in_progress graphics",
+        "pass": true
+      },
+      {
+        "name": "768 correct not_started graphics",
+        "pass": true
+      },
+      {
+        "name": "768 correct deferred graphics",
+        "pass": true
+      },
+      {
+        "name": "768 overview no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 768,
+          "scroll": 768,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "768 overview controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "768 overview actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "768 remaining excludes only completed work",
+        "pass": true
+      },
+      {
+        "name": "768 not-started filter",
+        "pass": true
+      },
+      {
+        "name": "768 combined area and status filters",
+        "pass": true
+      },
+      {
+        "name": "768 longest work area label fits its control",
+        "pass": true,
+        "detail": {
+          "text": "Governance & release",
+          "width": 135.6181640625,
+          "available": 320
+        }
+      },
+      {
+        "name": "768 clear restores every workstream",
+        "pass": true
+      },
+      {
+        "name": "768 priority filter",
+        "pass": true
+      },
+      {
+        "name": "768 all workstreams no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 768,
+          "scroll": 768,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "768 all workstreams controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "768 all workstreams actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "768 ID search finds one workstream",
+        "pass": true
+      },
+      {
+        "name": "768 task detail dialog opens",
+        "pass": true
+      },
+      {
+        "name": "768 actual task title and remaining work",
+        "pass": true
+      },
+      {
+        "name": "768 task acceptance criterion retained",
+        "pass": true
+      },
+      {
+        "name": "768 modal fits the viewport",
+        "pass": true,
+        "detail": {
+          "x": 94,
+          "y": 117.1875,
+          "width": 580,
+          "height": 665.609375
+        }
+      },
+      {
+        "name": "768 task details no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 768,
+          "scroll": 768,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "768 task details controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "768 task details actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "768 Escape closes dialog and restores focus",
+        "pass": true
+      },
+      {
+        "name": "768 useful empty state",
+        "pass": true
+      },
+      {
+        "name": "768 completed filter includes only delivered work",
+        "pass": true
+      },
+      {
+        "name": "768 completed detail distinguishes delivered evidence",
+        "pass": true
+      },
+      {
+        "name": "768 native keyboard view navigation",
+        "pass": true
+      },
+      {
+        "name": "768 print command",
+        "pass": true
+      },
+      {
+        "name": "768 print view has no page overflow",
+        "pass": true
+      },
+      {
+        "name": "1024 every planned batch visible by default",
+        "pass": true
+      },
+      {
+        "name": "1024 source-bound remaining total",
+        "pass": true
+      },
+      {
+        "name": "1024 source-bound batch statuses",
+        "pass": true
+      },
+      {
+        "name": "1024 remaining list precedes delivery history",
+        "pass": true
+      },
+      {
+        "name": "1024 batch criteria open by keyboard",
+        "pass": true
+      },
+      {
+        "name": "1024 batch criteria close by keyboard",
+        "pass": true
+      },
+      {
+        "name": "1024 separate gates inventory",
+        "pass": true
+      },
+      {
+        "name": "1024 gates details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "1024 separate recurring inventory",
+        "pass": true
+      },
+      {
+        "name": "1024 recurring details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "1024 separate deferred inventory",
+        "pass": true
+      },
+      {
+        "name": "1024 deferred details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "1024 forty source-bound work tiles",
+        "pass": true
+      },
+      {
+        "name": "1024 all delivery milestones",
+        "pass": true
+      },
+      {
+        "name": "1024 accurate verified milestones",
+        "pass": true
+      },
+      {
+        "name": "1024 website releases match maintained source",
+        "pass": true
+      },
+      {
+        "name": "1024 no false full-plan percentage",
+        "pass": true
+      },
+      {
+        "name": "1024 source-bound delivery counts",
+        "pass": true
+      },
+      {
+        "name": "1024 recent deliveries visible",
+        "pass": true
+      },
+      {
+        "name": "1024 delivery stages do not override whole-workstream states",
+        "pass": true
+      },
+      {
+        "name": "1024 expand shows every delivery",
+        "pass": true
+      },
+      {
+        "name": "1024 all expanded evidence and next steps match source",
+        "pass": true
+      },
+      {
+        "name": "1024 expanded deliveries no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 1024,
+          "scroll": 1024,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "1024 expanded deliveries controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1024 expanded deliveries actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "1024 staging delivery filter is independent",
+        "pass": true
+      },
+      {
+        "name": "1024 pressed delivery filter keeps keyboard focus",
+        "pass": true
+      },
+      {
+        "name": "1024 live delivery filter keeps environment explicit",
+        "pass": true
+      },
+      {
+        "name": "1024 unfinished delivery has no verification date",
+        "pass": true
+      },
+      {
+        "name": "1024 reset delivery stage restores recent batches",
+        "pass": true
+      },
+      {
+        "name": "1024 actual recent evidence and next steps retained",
+        "pass": true
+      },
+      {
+        "name": "1024 correct complete graphics",
+        "pass": true
+      },
+      {
+        "name": "1024 correct in_progress graphics",
+        "pass": true
+      },
+      {
+        "name": "1024 correct not_started graphics",
+        "pass": true
+      },
+      {
+        "name": "1024 correct deferred graphics",
+        "pass": true
+      },
+      {
+        "name": "1024 overview no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 1024,
+          "scroll": 1024,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "1024 overview controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1024 overview actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "1024 remaining excludes only completed work",
+        "pass": true
+      },
+      {
+        "name": "1024 not-started filter",
+        "pass": true
+      },
+      {
+        "name": "1024 combined area and status filters",
+        "pass": true
+      },
+      {
+        "name": "1024 longest work area label fits its control",
+        "pass": true,
+        "detail": {
+          "text": "Governance & release",
+          "width": 135.6181640625,
+          "available": 350
+        }
+      },
+      {
+        "name": "1024 clear restores every workstream",
+        "pass": true
+      },
+      {
+        "name": "1024 priority filter",
+        "pass": true
+      },
+      {
+        "name": "1024 all workstreams no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 1024,
+          "scroll": 1024,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "1024 all workstreams controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1024 all workstreams actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "1024 ID search finds one workstream",
+        "pass": true
+      },
+      {
+        "name": "1024 task detail dialog opens",
+        "pass": true
+      },
+      {
+        "name": "1024 actual task title and remaining work",
+        "pass": true
+      },
+      {
+        "name": "1024 task acceptance criterion retained",
+        "pass": true
+      },
+      {
+        "name": "1024 modal fits the viewport",
+        "pass": true,
+        "detail": {
+          "x": 222,
+          "y": 117.1875,
+          "width": 580,
+          "height": 665.609375
+        }
+      },
+      {
+        "name": "1024 task details no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 1024,
+          "scroll": 1024,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "1024 task details controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1024 task details actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "1024 Escape closes dialog and restores focus",
+        "pass": true
+      },
+      {
+        "name": "1024 useful empty state",
+        "pass": true
+      },
+      {
+        "name": "1024 completed filter includes only delivered work",
+        "pass": true
+      },
+      {
+        "name": "1024 completed detail distinguishes delivered evidence",
+        "pass": true
+      },
+      {
+        "name": "1024 work-area navigation",
+        "pass": true
+      },
+      {
+        "name": "1024 native keyboard view navigation",
+        "pass": true
+      },
+      {
+        "name": "1024 print command",
+        "pass": true
+      },
+      {
+        "name": "1024 print view has no page overflow",
+        "pass": true
+      },
+      {
+        "name": "1440 every planned batch visible by default",
+        "pass": true
+      },
+      {
+        "name": "1440 source-bound remaining total",
+        "pass": true
+      },
+      {
+        "name": "1440 source-bound batch statuses",
+        "pass": true
+      },
+      {
+        "name": "1440 remaining list precedes delivery history",
+        "pass": true
+      },
+      {
+        "name": "1440 batch criteria open by keyboard",
+        "pass": true
+      },
+      {
+        "name": "1440 batch criteria close by keyboard",
+        "pass": true
+      },
+      {
+        "name": "1440 separate gates inventory",
+        "pass": true
+      },
+      {
+        "name": "1440 gates details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "1440 separate recurring inventory",
+        "pass": true
+      },
+      {
+        "name": "1440 recurring details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "1440 separate deferred inventory",
+        "pass": true
+      },
+      {
+        "name": "1440 deferred details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "1440 forty source-bound work tiles",
+        "pass": true
+      },
+      {
+        "name": "1440 all delivery milestones",
+        "pass": true
+      },
+      {
+        "name": "1440 accurate verified milestones",
+        "pass": true
+      },
+      {
+        "name": "1440 website releases match maintained source",
+        "pass": true
+      },
+      {
+        "name": "1440 no false full-plan percentage",
+        "pass": true
+      },
+      {
+        "name": "1440 source-bound delivery counts",
+        "pass": true
+      },
+      {
+        "name": "1440 recent deliveries visible",
+        "pass": true
+      },
+      {
+        "name": "1440 delivery stages do not override whole-workstream states",
+        "pass": true
+      },
+      {
+        "name": "1440 expand shows every delivery",
+        "pass": true
+      },
+      {
+        "name": "1440 all expanded evidence and next steps match source",
+        "pass": true
+      },
+      {
+        "name": "1440 expanded deliveries no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 1440,
+          "scroll": 1440,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "1440 expanded deliveries controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1440 expanded deliveries actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "1440 staging delivery filter is independent",
+        "pass": true
+      },
+      {
+        "name": "1440 pressed delivery filter keeps keyboard focus",
+        "pass": true
+      },
+      {
+        "name": "1440 live delivery filter keeps environment explicit",
+        "pass": true
+      },
+      {
+        "name": "1440 unfinished delivery has no verification date",
+        "pass": true
+      },
+      {
+        "name": "1440 reset delivery stage restores recent batches",
+        "pass": true
+      },
+      {
+        "name": "1440 actual recent evidence and next steps retained",
+        "pass": true
+      },
+      {
+        "name": "1440 correct complete graphics",
+        "pass": true
+      },
+      {
+        "name": "1440 correct in_progress graphics",
+        "pass": true
+      },
+      {
+        "name": "1440 correct not_started graphics",
+        "pass": true
+      },
+      {
+        "name": "1440 correct deferred graphics",
+        "pass": true
+      },
+      {
+        "name": "1440 overview no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 1440,
+          "scroll": 1440,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "1440 overview controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1440 overview actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "1440 overview no automated accessibility violations",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1440 remaining excludes only completed work",
+        "pass": true
+      },
+      {
+        "name": "1440 not-started filter",
+        "pass": true
+      },
+      {
+        "name": "1440 combined area and status filters",
+        "pass": true
+      },
+      {
+        "name": "1440 longest work area label fits its control",
+        "pass": true,
+        "detail": {
+          "text": "Governance & release",
+          "width": 135.6181640625,
+          "available": 156
+        }
+      },
+      {
+        "name": "1440 clear restores every workstream",
+        "pass": true
+      },
+      {
+        "name": "1440 priority filter",
+        "pass": true
+      },
+      {
+        "name": "1440 all workstreams no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 1440,
+          "scroll": 1440,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "1440 all workstreams controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1440 all workstreams actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "1440 workstreams no automated accessibility violations",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1440 ID search finds one workstream",
+        "pass": true
+      },
+      {
+        "name": "1440 task detail dialog opens",
+        "pass": true
+      },
+      {
+        "name": "1440 actual task title and remaining work",
+        "pass": true
+      },
+      {
+        "name": "1440 task acceptance criterion retained",
+        "pass": true
+      },
+      {
+        "name": "1440 modal fits the viewport",
+        "pass": true,
+        "detail": {
+          "x": 430,
+          "y": 117.1875,
+          "width": 580,
+          "height": 665.609375
+        }
+      },
+      {
+        "name": "1440 task details no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 1440,
+          "scroll": 1440,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "1440 task details controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1440 task details actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "1440 task details no automated accessibility violations",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1440 Escape closes dialog and restores focus",
+        "pass": true
+      },
+      {
+        "name": "1440 useful empty state",
+        "pass": true
+      },
+      {
+        "name": "1440 completed filter includes only delivered work",
+        "pass": true
+      },
+      {
+        "name": "1440 completed detail distinguishes delivered evidence",
+        "pass": true
+      },
+      {
+        "name": "1440 work-area navigation",
+        "pass": true
+      },
+      {
+        "name": "1440 native keyboard view navigation",
+        "pass": true
+      },
+      {
+        "name": "1440 print command",
+        "pass": true
+      },
+      {
+        "name": "1440 print view has no page overflow",
+        "pass": true
+      },
+      {
+        "name": "1920 every planned batch visible by default",
+        "pass": true
+      },
+      {
+        "name": "1920 source-bound remaining total",
+        "pass": true
+      },
+      {
+        "name": "1920 source-bound batch statuses",
+        "pass": true
+      },
+      {
+        "name": "1920 remaining list precedes delivery history",
+        "pass": true
+      },
+      {
+        "name": "1920 batch criteria open by keyboard",
+        "pass": true
+      },
+      {
+        "name": "1920 batch criteria close by keyboard",
+        "pass": true
+      },
+      {
+        "name": "1920 separate gates inventory",
+        "pass": true
+      },
+      {
+        "name": "1920 gates details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "1920 separate recurring inventory",
+        "pass": true
+      },
+      {
+        "name": "1920 recurring details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "1920 separate deferred inventory",
+        "pass": true
+      },
+      {
+        "name": "1920 deferred details retain actions and owners",
+        "pass": true
+      },
+      {
+        "name": "1920 forty source-bound work tiles",
+        "pass": true
+      },
+      {
+        "name": "1920 all delivery milestones",
+        "pass": true
+      },
+      {
+        "name": "1920 accurate verified milestones",
+        "pass": true
+      },
+      {
+        "name": "1920 website releases match maintained source",
+        "pass": true
+      },
+      {
+        "name": "1920 no false full-plan percentage",
+        "pass": true
+      },
+      {
+        "name": "1920 source-bound delivery counts",
+        "pass": true
+      },
+      {
+        "name": "1920 recent deliveries visible",
+        "pass": true
+      },
+      {
+        "name": "1920 delivery stages do not override whole-workstream states",
+        "pass": true
+      },
+      {
+        "name": "1920 expand shows every delivery",
+        "pass": true
+      },
+      {
+        "name": "1920 all expanded evidence and next steps match source",
+        "pass": true
+      },
+      {
+        "name": "1920 expanded deliveries no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 1920,
+          "scroll": 1920,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "1920 expanded deliveries controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1920 expanded deliveries actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "1920 staging delivery filter is independent",
+        "pass": true
+      },
+      {
+        "name": "1920 pressed delivery filter keeps keyboard focus",
+        "pass": true
+      },
+      {
+        "name": "1920 live delivery filter keeps environment explicit",
+        "pass": true
+      },
+      {
+        "name": "1920 unfinished delivery has no verification date",
+        "pass": true
+      },
+      {
+        "name": "1920 reset delivery stage restores recent batches",
+        "pass": true
+      },
+      {
+        "name": "1920 actual recent evidence and next steps retained",
+        "pass": true
+      },
+      {
+        "name": "1920 correct complete graphics",
+        "pass": true
+      },
+      {
+        "name": "1920 correct in_progress graphics",
+        "pass": true
+      },
+      {
+        "name": "1920 correct not_started graphics",
+        "pass": true
+      },
+      {
+        "name": "1920 correct deferred graphics",
+        "pass": true
+      },
+      {
+        "name": "1920 overview no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 1920,
+          "scroll": 1920,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "1920 overview controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1920 overview actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "1920 remaining excludes only completed work",
+        "pass": true
+      },
+      {
+        "name": "1920 not-started filter",
+        "pass": true
+      },
+      {
+        "name": "1920 combined area and status filters",
+        "pass": true
+      },
+      {
+        "name": "1920 longest work area label fits its control",
+        "pass": true,
+        "detail": {
+          "text": "Governance & release",
+          "width": 135.6181640625,
+          "available": 156
+        }
+      },
+      {
+        "name": "1920 clear restores every workstream",
+        "pass": true
+      },
+      {
+        "name": "1920 priority filter",
+        "pass": true
+      },
+      {
+        "name": "1920 all workstreams no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 1920,
+          "scroll": 1920,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "1920 all workstreams controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1920 all workstreams actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "1920 ID search finds one workstream",
+        "pass": true
+      },
+      {
+        "name": "1920 task detail dialog opens",
+        "pass": true
+      },
+      {
+        "name": "1920 actual task title and remaining work",
+        "pass": true
+      },
+      {
+        "name": "1920 task acceptance criterion retained",
+        "pass": true
+      },
+      {
+        "name": "1920 modal fits the viewport",
+        "pass": true,
+        "detail": {
+          "x": 670,
+          "y": 117.1875,
+          "width": 580,
+          "height": 665.609375
+        }
+      },
+      {
+        "name": "1920 task details no horizontal page overflow",
+        "pass": true,
+        "detail": {
+          "width": 1920,
+          "scroll": 1920,
+          "overflow": [],
+          "logo": true
+        }
+      },
+      {
+        "name": "1920 task details controls contain their contents",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "1920 task details actual brand asset rendered",
+        "pass": true
+      },
+      {
+        "name": "1920 Escape closes dialog and restores focus",
+        "pass": true
+      },
+      {
+        "name": "1920 useful empty state",
+        "pass": true
+      },
+      {
+        "name": "1920 completed filter includes only delivered work",
+        "pass": true
+      },
+      {
+        "name": "1920 completed detail distinguishes delivered evidence",
+        "pass": true
+      },
+      {
+        "name": "1920 work-area navigation",
+        "pass": true
+      },
+      {
+        "name": "1920 native keyboard view navigation",
+        "pass": true
+      },
+      {
+        "name": "1920 print command",
+        "pass": true
+      },
+      {
+        "name": "1920 print view has no page overflow",
+        "pass": true
+      },
+      {
+        "name": "390 full no-JavaScript fallback",
+        "pass": true
+      },
+      {
+        "name": "390 every remaining batch survives without JavaScript",
+        "pass": true
+      },
+      {
+        "name": "390 no-JavaScript remaining count matches source",
+        "pass": true
+      },
+      {
+        "name": "390 no-JavaScript criteria work by keyboard",
+        "pass": true
+      },
+      {
+        "name": "390 delivery progress survives without JavaScript",
+        "pass": true
+      },
+      {
+        "name": "390 no-JavaScript page has no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "1440 full no-JavaScript fallback",
+        "pass": true
+      },
+      {
+        "name": "1440 every remaining batch survives without JavaScript",
+        "pass": true
+      },
+      {
+        "name": "1440 no-JavaScript remaining count matches source",
+        "pass": true
+      },
+      {
+        "name": "1440 no-JavaScript criteria work by keyboard",
+        "pass": true
+      },
+      {
+        "name": "1440 delivery progress survives without JavaScript",
+        "pass": true
+      },
+      {
+        "name": "1440 no-JavaScript page has no horizontal overflow",
+        "pass": true
+      },
+      {
+        "name": "No script errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "Fully offline; no HTTP requests",
+        "pass": true,
+        "detail": []
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "accessibility": [
+      {
+        "name": "390 overview",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "390 workstreams",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "name": "390 task details",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "name": "1440 overview",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "aria-prohibited-attr",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "1440 workstreams",
+        "violations": [],
+        "incomplete": []
+      },
+      {
+        "name": "1440 task details",
+        "violations": [],
+        "incomplete": [
+          {
+            "id": "color-contrast",
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 395,
+      "total": 395
+    }
+  }
+}

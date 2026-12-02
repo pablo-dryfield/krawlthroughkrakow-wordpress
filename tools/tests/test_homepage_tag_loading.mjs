@@ -12,10 +12,10 @@ function renderBody(body,{device='desktop',cache=true,library=true,tabletsMobile
  const code=classifier+String.raw`namespace {define('ABSPATH',__DIR__);$GLOBALS['ktk_device']=$argv[2];$GLOBALS['ktk_cache']=$argv[3]==='yes';$GLOBALS['ktk_tablets']=$argv[4]==='yes';$GLOBALS['ktk_broken']=$argv[5]==='yes';function get_option($key,$default=array()){return array('cache_mobile'=>$GLOBALS['ktk_cache'],'do_caching_mobile_files'=>$GLOBALS['ktk_cache']);}function apply_filters($key,$default){return $GLOBALS['ktk_tablets'];}require $argv[1];echo ktk_homepage_early_menu_body(stream_get_contents(STDIN));}`;
  return execFileSync('php',['-r',code,file,device,cache?'yes':'no',tabletsMobile?'yes':'no',broken?'yes':'no'],{input:body,encoding:'utf8'});
 }
-function run({ids,src='https://krawlthroughkrakow.com/9z78/',ready=false}={}){
+function run({ids,src='https://krawlthroughkrakow.com/9z78/',ready=false,timings=[]}={}){
  const inserted=[],timers=[],handlers={};
  const gateway={src,addEventListener:(name,fn)=>handlers[name]=fn};
- const window={location:{origin:'https://krawlthroughkrakow.com'},google_tags_first_party:ids,google_tag_manager:ready?{'AW-956184209':{}}:{},setTimeout:fn=>timers.push(fn)};
+ const window={location:{origin:'https://krawlthroughkrakow.com'},google_tags_first_party:ids,google_tag_manager:ready?{'AW-956184209':{}}:{},performance:{getEntriesByName:()=>{if(timings==='unavailable')throw Error('Timing unavailable');return timings;}},setTimeout:(fn,delay)=>{fn.delay=delay;timers.push(fn);}};
  const document={scripts:[gateway],createElement:()=>({}),head:{appendChild:s=>inserted.push(s)}};
  vm.runInNewContext(script,{window,document});return {inserted,window,timers,handlers};
 }
@@ -43,6 +43,23 @@ test('missing/unrelated markers or an unexpected gateway load the original direc
 test('a failed/already-failed/slow gateway recovers once; successful initialization prevents the timeout fallback',()=>{
  for(const order of ['error-first','timeout-first']){const state=run({ids:['AW-956184209']});if(order==='error-first')state.handlers.error();state.timers.forEach(fn=>fn());state.handlers.error();assert.equal(state.inserted.length,1);}
  const recovered=run({ids:['AW-956184209']});recovered.window.google_tag_manager['AW-956184209']={};recovered.timers.forEach(fn=>fn());assert.equal(recovered.inserted.length,0);
+});
+
+test('slow gateway downloads retain a five-second grace while explicit errors and missing registration recover immediately',()=>{
+ const slow=run({ids:['AW-956184209']});assert.equal(slow.inserted.length,0);assert.equal(slow.timers[0].delay,5000);
+ slow.handlers.error();assert.equal(slow.inserted.length,1);
+ const empty=run({ids:['AW-956184209']});empty.handlers.load();assert.equal(empty.inserted.length,1);
+ const ready=run({ids:['AW-956184209'],ready:true});ready.handlers.load();ready.handlers.error();assert.equal(ready.inserted.length,0);assert.deepEqual(ready.window.google_tags_first_party,['AW-956184209']);
+});
+
+test('direct recovery removes only its own first-party marker without modifying the shared input array',()=>{
+ const markers=['AW-956184209','G-OTHER','AW-956184209'],state=run({ids:markers});state.handlers.error();
+ assert.deepEqual(Array.from(state.window.google_tags_first_party),['G-OTHER']);assert.deepEqual(markers,['AW-956184209','G-OTHER','AW-956184209']);assert.equal(state.inserted.length,1);
+});
+
+test('an already-recorded same-origin script error recovers before the timer, while success or unavailable status does not',()=>{
+ for(const responseStatus of [0,404,503]){const state=run({ids:['AW-956184209'],timings:[{initiatorType:'script',responseEnd:12,responseStatus}]});assert.equal(state.inserted.length,1);assert.equal(state.timers.length,0);}
+ for(const timings of ['unavailable',[],[{initiatorType:'script',responseEnd:12,responseStatus:200}],[{initiatorType:'script',responseEnd:12}],[{initiatorType:'script',responseEnd:0,responseStatus:0}],[{initiatorType:'fetch',responseEnd:12,responseStatus:404}]]){const state=run({ids:['AW-956184209'],timings});assert.equal(state.inserted.length,0);assert.equal(state.timers[0].delay,5000);state.timers[0]();assert.equal(state.inserted.length,1);}
 });
 test('early navigation adds only its essential script after the one header and is idempotent',()=>{
  const body='<div id="page-container"><header><a href="/">Home</a></header><main><h1>Original copy</h1></main></div>';
