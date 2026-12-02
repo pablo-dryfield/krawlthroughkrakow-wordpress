@@ -77,17 +77,31 @@
     if (hero && floatingBooking) {
       const protectedContent = [...hero.querySelectorAll('.ktk-hero-panel--nye .ktk-hero-times, .ktk-hero-reviews')];
       let floatingUpdatePending = false;
+      let floatingGeometry;
       const updateFloatingBooking = () => {
         floatingUpdatePending = false;
-        floatingBooking.style.removeProperty('top');
-        floatingBooking.style.removeProperty('font-size');
-        let tab = floatingBooking.getBoundingClientRect();
+        // The tab is fixed. Its natural box changes on resize/font/hero
+        // changes, not on scroll; retain it instead of resetting and forcing
+        // a fresh layout on every frame.
+        if (!floatingGeometry) {
+          floatingBooking.style.removeProperty('top');
+          floatingBooking.style.removeProperty('font-size');
+          floatingGeometry = { normal: floatingBooking.getBoundingClientRect(), compact: null };
+        }
+        let tab = floatingGeometry.normal;
+        let compact = false;
+        const heroWidth = hero.clientWidth;
         const regions = protectedContent
-          .filter(element => hero.clientWidth <= (element.classList.contains('ktk-hero-reviews') ? 1099 : 599))
+          .filter(element => heroWidth <= (element.classList.contains('ktk-hero-reviews') ? 1099 : 599))
           .map(element => Object.assign(element.getBoundingClientRect(), { timing: element.classList.contains('ktk-hero-times') }))
           .filter(rect => rect.bottom > 0 && rect.top < innerHeight && rect.right > tab.left && rect.left < tab.right);
         const overlaps = (top, blocked) => blocked.some(rect => top < rect.bottom + 8 && top + tab.height > rect.top - 8);
-        if (!overlaps(tab.top, regions)) return;
+        const apply = top => {
+          const fontSize = compact ? '24px' : '';
+          if (floatingBooking.style.fontSize !== fontSize) floatingBooking.style.fontSize = fontSize;
+          if (floatingBooking.style.top !== top) floatingBooking.style.top = top;
+        };
+        if (!overlaps(tab.top, regions)) { apply(''); return; }
         // Keep the tab visible on the right, shifting only when it would cover text.
         const freePositions = blocked => [8, innerHeight - tab.height - 8, ...blocked.flatMap(rect => [rect.top - tab.height - 8, rect.bottom + 8])]
           .filter(top => top >= 8 && top + tab.height <= innerHeight - 8 && !overlaps(top, blocked))
@@ -97,21 +111,27 @@
         const timingRegions = regions.filter(rect => rect.timing);
         if (!positions.length && timingRegions.length) positions = freePositions(timingRegions);
         if (!positions.length && timingRegions.length) {
-          floatingBooking.style.fontSize = '24px';
-          tab = floatingBooking.getBoundingClientRect();
+          compact = true;
+          if (!floatingGeometry.compact) {
+            floatingBooking.style.removeProperty('top');
+            floatingBooking.style.fontSize = '24px';
+            floatingGeometry.compact = floatingBooking.getBoundingClientRect();
+          }
+          tab = floatingGeometry.compact;
           positions = freePositions(timingRegions);
         }
-        if (positions.length) floatingBooking.style.top = `${25 + (positions[0] - tab.top) / innerHeight * 100}%`;
+        apply(positions.length ? `${25 + (positions[0] - tab.top) / innerHeight * 100}%` : '');
       };
       const scheduleFloatingBooking = () => {
         if (floatingUpdatePending) return;
         floatingUpdatePending = true;
         requestAnimationFrame(updateFloatingBooking);
       };
+      const invalidateFloatingBooking = () => { floatingGeometry = null; scheduleFloatingBooking(); };
       window.addEventListener('scroll', scheduleFloatingBooking, { passive: true });
-      window.addEventListener('resize', scheduleFloatingBooking, { passive: true });
-      if ('ResizeObserver' in window) new ResizeObserver(scheduleFloatingBooking).observe(hero);
-      document.fonts?.ready.then(scheduleFloatingBooking);
+      window.addEventListener('resize', invalidateFloatingBooking, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(invalidateFloatingBooking).observe(hero);
+      document.fonts?.ready.then(invalidateFloatingBooking);
       scheduleFloatingBooking();
     }
 
@@ -478,6 +498,9 @@
         if (!pending) { pending = true; requestAnimationFrame(updateMotion); }
       }
       function measureMotion() {
+        // These modes have a fixed visible state, independent of document
+        // offsets. Avoid walking every offsetParent after font/body changes.
+        if (mobile.matches || motion.matches) { scheduleMotion(); return; }
         motionTargets.forEach(target => {
           let top = 0;
           for (let node = target.element; node; node = node.offsetParent) top += node.offsetTop;
@@ -485,10 +508,12 @@
         });
         scheduleMotion();
       }
-      addEventListener('scroll', scheduleMotion, { passive: true });
+      addEventListener('scroll', () => {
+        if (!mobile.matches && !motion.matches) scheduleMotion();
+      }, { passive: true });
       addEventListener('resize', measureMotion, { passive: true });
       addEventListener('load', measureMotion, { once: true });
-      motion.addEventListener('change', scheduleMotion);
+      motion.addEventListener('change', measureMotion);
       if ('ResizeObserver' in window) new ResizeObserver(measureMotion).observe(document.body);
       document.fonts?.ready.then(measureMotion);
       measureMotion();
@@ -511,13 +536,16 @@
   const close=()=>{if(toggle.getAttribute('aria-expanded')==='true')toggle.click();};
   function update(){
    scheduled=false;
+   // Phones always expose the complete overflow list. Repeated font/resize
+   // notifications cannot change that partition and need no layout probe.
+   if(mobile.matches&&previous===0)return;
    const active=document.activeElement,topIndex=items.findIndex(n=>n.contains(active)),menuIndex=overflow.findIndex(n=>n.contains(active));
-   for(const n of [...items,...overflow])n.hidden=false;
-   // Preserve the original namespace/breakpoint header height.
-   delete nav.dataset.ktkProgressiveNav;
-   nav.style.setProperty('--ktk-owner-header-height',container.getBoundingClientRect().height+'px');
    let count=0;
    if(!mobile.matches){
+    for(const n of [...items,...overflow])n.hidden=false;
+    // Only desktop fitting uses the original namespace/breakpoint height.
+    delete nav.dataset.ktkProgressiveNav;
+    nav.style.setProperty('--ktk-owner-header-height',container.getBoundingClientRect().height+'px');
     const rect=container.getBoundingClientRect(),logoRight=logo.getBoundingClientRect().right;
     nav.style.setProperty('--ktk-owner-logo-space',Math.ceil(logoRight-rect.left+24)+'px');
     nav.dataset.ktkProgressiveNav='true';nav.dataset.ktkNavOverflow='true';
