@@ -202,3 +202,8 @@ Primary reference: [Cloudflare purge API](https://developers.cloudflare.com/api/
 ## Compact consent UI - 2 December 2026
 
 Two distinct owner-directed staging candidates (252ceff,then refined b32aa4a) each received one native staging HTML refresh and three successful edge requests:103 exact staging HTML/CSS prefixes in two batches,plus16 homepage/canonical-alias device objects. Their separate request/receipt ledgers are retained under the production-performance task evidence. No successful request was replayed; no global/production cache or account/rule setting changed. Final refined verification passes36 normal responses/18 warmed HITs and six byte-exact actual CSS reads. Production promotion is authorized but not yet performed at this checkpoint.
+
+
+## Authorized production performance release — 2 December 2026
+
+Three separate frozen production candidates each receive one native refresh of 119 explicit non-root URLs plus four exact homepage index files, with no recursive root purge or provider callback. Their edge operations are separately acknowledged: initial 110 exact prefixes, first follow-up 102 HTML prefixes, final producer correction 103 HTML/JS prefixes; each has 16 precise home/alias/device objects. Three requests per context (nine total) pass; successful requests are never replayed. No global, staging, zone-rule or provider/account setting changes. Final native verification passes 42 normal responses/21 warmed HITs and nine exact CSS HITs. Private request/receipt ledgers: production-edge, production-edge-followup and production-edge-producer under the production-performance task evidence. The earlier hosting runtime refusal and all archives remain retained.
