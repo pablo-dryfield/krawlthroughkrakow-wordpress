@@ -212,6 +212,7 @@ jobs:
           php tools/tests/test_storefront_proxy.php
           php tools/tests/test_storefront_retirement.php
           php tools/tests/test_homepage_integration.php
+          php tools/tests/test_homepage_font_delivery.php
           php tools/tests/test_code_pages_integration.php
           php tools/tests/test_code_pages_forms.php
           php tools/tests/test_code_owned_enquiry_forms.php
