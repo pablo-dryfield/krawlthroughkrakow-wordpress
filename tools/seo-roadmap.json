@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "updatedOn": "2026-12-02",
-  "websiteProductionReleases": 3,
+  "websiteProductionReleases": 4,
   "remainingWork": {
-    "revision": 173,
+    "revision": 175,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision 172 records the verified authorized production performance/consent/Ecwid release. Original ticket criteria, historical batches, closed decisions and dated evidence remain unchanged; field performance and the remaining template/metadata opportunities are not certified complete.",
+    "changeRule": "Revision175 records staging delivery107 and production release4 after final independent verification. Original ticket criteria, historical batches, closed decisions and dated evidence remain unchanged; product timing, field performance and wider opportunities are not certified complete.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,38 @@
       }
     ]
   },
-  "current": "Delivery 106 verifies the mobile hero readability and public storefront/NYE loading batch from f41b262. NYE group times occupy a separate band below the statue; both taglines and the New Year’s Eve label are larger and heavier. Forty local hero states, 24 paired layout views, 14 cached native views and 112 normal responses/56 warmed HITs pass. Public storefronts retain one full Google library plus its 216-byte health check, the exact fallback/bridge and immediate startup; the known redundant font request is removed after Rocket processing. Nineteen catalog photo identities have 43 size candidates with original fallbacks. The NYE photo retains its framing with smaller AVIF/WebP alternatives and matching hints. The 116-page build, 112 frontend tests, related contracts, 1,830 page-renderer checks and 19 isolated booking scenarios pass. Final independent readback verifies 57 unique targets, 2,451 other hosting files, raw selected WordPress state, four retained receipts, three archives and 23 removed staging helpers. The template compatibility and Rocket follow-ups, rejected larger image files, failed observer/preflight and invalid gzip fixture remain recorded. Warm staging catalog transfer is about 39% lower and NYE about 19% lower than current root controls. Native product timings do not establish a gain; a counterbalanced product experiment reduces median blocking slightly. All cold/slower samples and CPU differences remain. No field, universal speed, ranking, conversion or whole-plan completion is claimed. Production promotion and its verification follow; all protected functional/account/data boundaries remain.",
+  "current": "Production release 4 verifies the cumulative hero/readability and four performance priorities, including the owner-corrected phone composition from 29dfe97. Fifty-eight unique targets are independently read in production and staging; 2,450 other original root files and selected database state remain exact. All 32 prior receipt rows are preserved; the later capture contains41 from normal append activity. Nine root and28 staging helpers are independently absent, and seven originals/candidates archives remain. Fourteen native production views, 112 normal responses/56 warmed HITs, ten incoming-link/calendar checks and19 isolated booking scenarios pass without real orders, messages or provider events. Public storefronts retain the exact bridge/fallback with one full library plus its health check; known redundant fonts are removed after Rocket processing. Nineteen catalog photo identities/43 candidates and smaller same-framing NYE images reduce native mobile transfer about39.7% on catalog,18.6% on NYE and20.7% on the product. Median simulated mobile LCP is7.229 to4.932 seconds for catalog and6.790 to5.662 for NYE; Home stays about2.37 seconds. Product LCP worsens3.856 to4.733 seconds and blocking189 to282ms; no product timing gain is claimed. Every slower/cold result and CPU benchmark remains. One incomplete Home row blocks an unexpected static Google loader and is excluded from medians; the finite follow-up narrowly allows that verified public script, with writes/collection still blocked. One combined HTML report preserves every earlier chapter byte for byte. No universal speed, field p75/INP, ranking, conversion, D01 or whole-plan completion is certified. Normal consolidated source PR/main checks follow; protected account/form/commerce/consent/data and discarded-decision boundaries remain.",
   "deliveries": [
+    {
+      "id": "hero-storefront-performance-production-20261202",
+      "title": "Hero readability and public storefront/NYE performance in production",
+      "workstreams": [
+        "D01",
+        "D03",
+        "C02"
+      ],
+      "stage": "production_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-02",
+      "summary": "Production release 4 verifies the cumulative hero/readability and four performance priorities, including the owner-corrected phone composition from 29dfe97. Fifty-eight unique targets are independently read in production and staging; 2,450 other original root files and selected database state remain exact. All 32 prior receipt rows are preserved; the later capture contains41 from normal append activity. Nine root and28 staging helpers are independently absent, and seven originals/candidates archives remain. Fourteen native production views, 112 normal responses/56 warmed HITs, ten incoming-link/calendar checks and19 isolated booking scenarios pass without real orders, messages or provider events. Public storefronts retain the exact bridge/fallback with one full library plus its health check; known redundant fonts are removed after Rocket processing. Nineteen catalog photo identities/43 candidates and smaller same-framing NYE images reduce native mobile transfer about39.7% on catalog,18.6% on NYE and20.7% on the product. Median simulated mobile LCP is7.229 to4.932 seconds for catalog and6.790 to5.662 for NYE; Home stays about2.37 seconds. Product LCP worsens3.856 to4.733 seconds and blocking189 to282ms; no product timing gain is claimed. Every slower/cold result and CPU benchmark remains. One incomplete Home row blocks an unexpected static Google loader and is excluded from medians; the finite follow-up narrowly allows that verified public script, with writes/collection still blocked. One combined HTML report preserves every earlier chapter byte for byte. No universal speed, field p75/INP, ranking, conversion, D01 or whole-plan completion is certified. Normal consolidated source PR/main checks follow; protected account/form/commerce/consent/data and discarded-decision boundaries remain.",
+      "remaining": "Normal source PR/main checks follow. Product timing, field performance and wider metadata opportunities retain their recorded scopes. Original criteria, D08 and closed decisions stay exact.",
+      "evidence": "hero-storefront-performance-2026-12-02/README.md"
+    },
+    {
+      "id": "mobile-hero-owner-correction-staging-20261202",
+      "title": "Original mobile statue composition with larger side timetable",
+      "workstreams": [
+        "D01",
+        "D03",
+        "C02"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-02",
+      "summary": "Delivery 107 supersedes the owner-rejected mobile caption chips and bottom timetable band from delivery106. The original statue position and phone poster height return exactly; larger group times remain beside the statue. Both taglines have transparent backgrounds, larger/heavier type and narrower wrapping, and the regular caption reads THE NIGHT STARTS HERE! Forty final local states, six exact paired phone geometries, 14 actual cached staging views and 112 normal responses/56 warmed HITs pass. Only hero.css and hero.php change relative to delivery106; all other staging files, selected state and four existing receipts remain. Two distinct backed-up file candidates precede one final native Home/alias refresh and two exact edge requests. A pre-connection journal-name refusal and pre-render catalog observer remain retained; the corrected readiness observer passes. Production and source closure follow the same correction without changing original ticket criteria, D08, protected functionality or closed decisions.",
+      "remaining": "Historical delivery106 keeps its dated scope; the owner correction replaces its chips/band. Consolidated source closure follows.",
+      "evidence": "hero-storefront-performance-2026-12-02/README.md"
+    },
     {
       "id": "hero-storefront-performance-staging-20261202",
       "title": "Mobile hero readability and public storefront loading",
@@ -2059,7 +2089,7 @@
     }
   ],
   "view": {
-    "summary": "106 verified staging deliveries / 112 records; three verified production releases. Mobile hero readability, storefront font/Google loading, responsive catalog photos and the NYE image are staging-verified; production verification follows. Cold/slower samples and remaining field limits are retained.",
+    "summary": "107 verified staging deliveries / 114 records; four verified production releases. Mobile hero composition corrected, with catalog/NYE transfer and simulated LCP improvements. Product transfer improves but timing worsens; all samples remain. Normal source closure follows.",
     "focus": [
       "D01",
       "D03",
