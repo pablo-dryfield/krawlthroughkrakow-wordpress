@@ -1,0 +1,320 @@
+{
+  "verified": true,
+  "verifiedOn": "2026-12-02",
+  "environment": "staging",
+  "applicationCommit": "9c15a98fbd3f65c8ba1ccbee11e7bbb00fce613e",
+  "applicationTargets": {
+    "ktk-consent-assets/consent.js": [
+      "5a21a41ee6c0db7f2406bc3ba44214e5c63cef654942c0e95dcfb0982f14b5e5",
+      "7723f5240a610e24befffeb7c399105db62f5d06ec63d17e0a6a9c1dd00c0916"
+    ],
+    "ktk-consent-assets/consent.min.js": [
+      "937d61450993ac158e8b997de363a1c81ddab2b654332ec5ab42211a8c25346c",
+      "667c2bbb6c88c0ea4a2657acdfbf041b638959d70359931fc0f3a440225bebf7"
+    ],
+    "ktk-consent-assets/manifest.json": [
+      "d0f71180a4e27e91ee75dd385f54051ecd48f6d03ae71175818f51eb2431c813",
+      "fbbc4814140994c8e7829fe981e99fcfbdd21df7f56440aad571692ae8ab8775"
+    ],
+    "ktk-homepage-assets/tag-loading.php": [
+      "4668e5379316345e64c7b090f7d13c97d1685b11aed8470dc0ac43d3327723af",
+      "260d4e3ed6b91ebb1f34cd9475f080671e40cbc51e200cae18e25df2d495ad71"
+    ]
+  },
+  "unchangedApplicationFiles": 2525,
+  "protectedHostingFiles": 2449,
+  "selectedOptions": 114,
+  "selectedPosts": 281,
+  "retainedConsentReceipts": 3,
+  "backupMembers": 10,
+  "productionWrites": 0,
+  "providerAccountWrites": 0,
+  "explicitDatabaseWrites": 0,
+  "realMessages": 0,
+  "realOrders": 0,
+  "nodeContracts": 57,
+  "phpConsentChecks": 36,
+  "receiptChecks": 30,
+  "storefrontOrderingChecks": 105,
+  "canonicalPagesBuilt": 116,
+  "phpRendererChecks": 1827,
+  "codeOwnedFormChecks": 94,
+  "metaScenarios": 72,
+  "googleCases": 16,
+  "hostedNativeViews": 6,
+  "hostedConsentOnlyStoreFrames": 6,
+  "http": {
+    "routes": 125,
+    "beforeResponses": 375,
+    "afterResponses": 750,
+    "afterChecks": 13728,
+    "warmedHits": 369,
+    "assetReads": 6
+  },
+  "cache": {
+    "successfulNativeRefreshes": 1,
+    "scope": "Native staging HTML-cache subtree including cached storefront documents; no production or asset-cache clear",
+    "edgeRequests": 3,
+    "precisePrefixes": 105,
+    "homeDeviceObjects": 16
+  },
+  "stateQualification": {
+    "passed": true,
+    "rawDatabaseAggregateExact": false,
+    "selectedStateQualified": true,
+    "changedAutomaticValues": {
+      "ecwid_store_shortcode_used": {
+        "before": "1796184003",
+        "after": "1796188762"
+      }
+    },
+    "otherNormalizedOptionComponentsExact": 113,
+    "postComponentsExact": 281,
+    "databaseWrites": 0,
+    "originalWholeRowHashReproduced": true,
+    "loadedMaintenanceSourcesExact": true,
+    "installerGuardUnchanged": true,
+    "negativeCasesPassed": [
+      "other-option",
+      "other-post",
+      "unloaded-writer",
+      "future-clock",
+      "backward-clock",
+      "altered-row"
+    ]
+  },
+  "strictInitialRefusalRetained": true,
+  "normalStartup": {
+    "home-fresh": {
+      "baseline": {
+        "runs": [
+          {
+            "label": "home-fresh-baseline-1",
+            "LCP": 6038.087,
+            "TBT": 246,
+            "bytes": 669895,
+            "benchmark": 2384
+          },
+          {
+            "label": "home-fresh-baseline-2",
+            "LCP": 6025.204,
+            "TBT": 238,
+            "bytes": 669895,
+            "benchmark": 2240.5
+          },
+          {
+            "label": "home-fresh-baseline-3",
+            "LCP": 6062.522,
+            "TBT": 269,
+            "bytes": 669895,
+            "benchmark": 2264.5
+          }
+        ],
+        "median": {
+          "LCP": 6038.087,
+          "FCP": 1818.314,
+          "TBT": 246,
+          "CLS": 0.004699349431057633,
+          "bytes": 669895,
+          "benchmark": 2264.5
+        }
+      },
+      "candidate": {
+        "runs": [
+          {
+            "label": "home-fresh-candidate-1",
+            "LCP": 6059.2045,
+            "TBT": 251,
+            "bytes": 670420,
+            "benchmark": 2288.5
+          },
+          {
+            "label": "home-fresh-candidate-2",
+            "LCP": 6046.3345,
+            "TBT": 251,
+            "bytes": 670420,
+            "benchmark": 2300
+          },
+          {
+            "label": "home-fresh-candidate-3",
+            "LCP": 6043.959000000001,
+            "TBT": 251,
+            "bytes": 670420,
+            "benchmark": 2304
+          }
+        ],
+        "median": {
+          "LCP": 6046.3345,
+          "FCP": 1819.13,
+          "TBT": 251,
+          "CLS": 0.004699349431057633,
+          "bytes": 670420,
+          "benchmark": 2300
+        }
+      }
+    },
+    "join-fresh": {
+      "baseline": {
+        "runs": [
+          {
+            "label": "join-fresh-baseline-1",
+            "LCP": 1809.6819999999998,
+            "TBT": 244.942,
+            "bytes": 412734,
+            "benchmark": 2299
+          },
+          {
+            "label": "join-fresh-baseline-2",
+            "LCP": 1810.652,
+            "TBT": 224.6869999999999,
+            "bytes": 412734,
+            "benchmark": 2306
+          },
+          {
+            "label": "join-fresh-baseline-3",
+            "LCP": 1665.6930000000002,
+            "TBT": 243.12749999999983,
+            "bytes": 412734,
+            "benchmark": 2270
+          }
+        ],
+        "median": {
+          "LCP": 1809.6819999999998,
+          "FCP": 1809.6819999999998,
+          "TBT": 243.12749999999983,
+          "CLS": 0.0005668769932215328,
+          "bytes": 412734,
+          "benchmark": 2299
+        }
+      },
+      "candidate": {
+        "runs": [
+          {
+            "label": "join-fresh-candidate-1",
+            "LCP": 1814.1640000000002,
+            "TBT": 264.13650000000007,
+            "bytes": 413259,
+            "benchmark": 1724
+          },
+          {
+            "label": "join-fresh-candidate-2",
+            "LCP": 1812.7320000000002,
+            "TBT": 228.97950000000014,
+            "bytes": 413259,
+            "benchmark": 2331
+          },
+          {
+            "label": "join-fresh-candidate-3",
+            "LCP": 1811.009,
+            "TBT": 219.68025000000011,
+            "bytes": 413259,
+            "benchmark": 2328
+          }
+        ],
+        "median": {
+          "LCP": 1812.7320000000002,
+          "FCP": 1812.7320000000002,
+          "TBT": 228.97950000000014,
+          "CLS": 0.0005668769932215328,
+          "bytes": 413259,
+          "benchmark": 2328
+        }
+      }
+    },
+    "home-marketing": {
+      "baseline": {
+        "runs": [
+          {
+            "label": "home-marketing-complete-baseline-1",
+            "LCP": 5971.680500000001,
+            "TBT": 503.5,
+            "bytes": 1016755,
+            "benchmark": 2161
+          },
+          {
+            "label": "home-marketing-complete-baseline-2",
+            "LCP": 6031.186,
+            "TBT": 495.5,
+            "bytes": 1016755,
+            "benchmark": 2344
+          },
+          {
+            "label": "home-marketing-complete-baseline-3",
+            "LCP": 6033.919000000001,
+            "TBT": 460,
+            "bytes": 1016755,
+            "benchmark": 2298
+          }
+        ],
+        "median": {
+          "LCP": 6031.186,
+          "FCP": 1815.3780000000002,
+          "TBT": 495.5,
+          "CLS": 0.004699349431057633,
+          "bytes": 1016755,
+          "benchmark": 2298
+        }
+      },
+      "candidate": {
+        "runs": [
+          {
+            "label": "home-marketing-complete-candidate-1",
+            "LCP": 5988.602999999999,
+            "TBT": 512.5,
+            "bytes": 1017502,
+            "benchmark": 2360
+          },
+          {
+            "label": "home-marketing-complete-candidate-2",
+            "LCP": 6018.688000000001,
+            "TBT": 473.5,
+            "bytes": 1017280,
+            "benchmark": 2269.5
+          },
+          {
+            "label": "home-marketing-complete-candidate-3",
+            "LCP": 6322.45,
+            "TBT": 691,
+            "bytes": 1017948,
+            "benchmark": 1421
+          }
+        ],
+        "median": {
+          "LCP": 6018.688000000001,
+          "FCP": 1812.5580000000002,
+          "TBT": 512.5,
+          "CLS": 0.004699349431057633,
+          "bytes": 1017502,
+          "benchmark": 2269.5
+        }
+      }
+    }
+  },
+  "withdrawalInteraction": {
+    "baseline": {
+      "ScriptMs": 679.4449999999999,
+      "wire": 344463,
+      "decoded": 1210394,
+      "observedMaxEventMs": 176
+    },
+    "candidate": {
+      "ScriptMs": 369.586,
+      "wire": 117921,
+      "decoded": 444437,
+      "observedMaxEventMs": 176
+    }
+  },
+  "qualifications": [
+    "Fixed native documents and static resources, terminated collections, fresh browser per sample.",
+    "Normal loading is essentially unchanged; all slower samples and machine benchmark indices remain.",
+    "The third complete marketing candidate overlaps an unexpectedly broad read-only source search. It is retained, not removed; no universal timing gain is asserted.",
+    "The controlled withdrawal sequence holds the SDK response until after the choice changes. Its transfer/CPU reduction is conditional, not a normal-grant claim.",
+    "Trusted-input timings use a mobile viewport and four-times CPU slowdown, not a physical phone or field INP.",
+    "The Meta SDK can emit an upstream SmartSetup diagnostic for invalid account-provided CSS selectors. PageView payload checks still pass; the diagnostic is retained, locally blocked and outside the protected provider/account-setting scope.",
+    "Six original marketing startup samples lacked the mobile config response and are excluded from accepted startup comparisons.",
+    "INTERACTIONS.json lacks that same response and is excluded; INTERACTIONS-v2.json is complete."
+  ],
+  "physicalPhoneReview": "Pending after final Ecwid-retirement staging candidate",
+  "sourceClosure": "One consolidated PR/CI after the owner-requested Ecwid follow-up; no source push yet",
+  "newOwnerDirection": "Owner confirms Ecwid retired. Fresh public WordPress /store/ still serves Ecwid; active OmniLodge storefront /store2/ has an outbound Ecwid outage fallback. Audit and retire those staging-only routes/fallbacks/plugin runtime while retaining historical data and production."
+}

@@ -1,3 +1,7 @@
+## Verified staging tracking/consent cache scope - 2 December 2026
+
+Delivery102 refreshes only the native staging HTML-cache subtree, including its cached storefront documents because the CMP fix is global to staging HTML. Loaded native function SHA and canonical root/child paths are verified; callbacks are suppressed for the one request. Three edge requests cover105 precise staging prefixes, including legacy/storefront HTML and three exact changed consent asset paths, plus16 homepage/device objects. All125 routes pass750 normal/warm responses,369 warmed HITs and six exact asset reads. There is no repeated successful purge, production/global-zone/asset-cache/rules/DNS/provider/account change, real message/order or retained-data cleanup. [Evidence](../seo/tracking-startup-2026-12-02/README.md).
+
 ## Verified staging responsiveness cache scope - 2 December 2026
 
 One successful native refresh covers 117 content/alias directories and four existing staging-root index files. The initial local profile-file failure occurs before a native cache request; its snapshot helper is removed and the failure retained. Three successful edge requests cover 102 precise staging prefixes (including two exact JavaScript paths) and 16 home/device objects. No application reupload, repeated successful purge, store/production/global/CSS/SVG/rules/DNS/provider/account change or retained-data cleanup occurs. All 118 routes pass 708 normal/warm responses with 354 warmed HITs and four byte-exact script reads. [Evidence](../seo/homepage-responsiveness-2026-12-02/README.md).
