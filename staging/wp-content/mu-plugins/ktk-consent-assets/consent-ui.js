@@ -10,7 +10,7 @@
     cookieIcon.setAttribute('aria-hidden', 'true');
     cookieIcon.setAttribute('focusable', 'false');
     cookieIcon.innerHTML = '<path fill="currentColor" d="M21 12a9 9 0 1 1-9-9 5 5 0 0 0 5 5 5 5 0 0 0 4 4Z"/><g fill="#fd008a"><circle cx="8" cy="8" r="1.2"/><circle cx="7" cy="14" r="1.3"/><circle cx="13" cy="16" r="1.2"/><circle cx="12" cy="11" r="1"/></g>';
-    reopen.textContent = ''; reopen.appendChild(cookieIcon); reopen.title = 'Cookie settings';
+    reopen.textContent = ''; reopen.appendChild(cookieIcon); reopen.title = 'Cookie settings'; reopen.classList.add('ktk-consent-icon');
     var nativeDialog = typeof dialog.showModal === 'function', backdrop=d.createElement('div'), hiddenSiblings=[];
     backdrop.className='ktk-consent-backdrop';backdrop.hidden=true;host.appendChild(backdrop);
     if(!nativeDialog){dialog.classList.add('ktk-consent-fallback');dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');}
