@@ -429,13 +429,16 @@
   const close=()=>{if(toggle.getAttribute('aria-expanded')==='true')toggle.click();};
   function update(){
    scheduled=false;
+   // Phones always expose the complete overflow list. Repeated font/resize
+   // notifications cannot change that partition and need no layout probe.
+   if(mobile.matches&&previous===0)return;
    const active=document.activeElement,topIndex=items.findIndex(n=>n.contains(active)),menuIndex=overflow.findIndex(n=>n.contains(active));
-   for(const n of [...items,...overflow])n.hidden=false;
-   // Preserve the original namespace/breakpoint header height.
-   delete nav.dataset.ktkProgressiveNav;
-   nav.style.setProperty('--ktk-owner-header-height',container.getBoundingClientRect().height+'px');
    let count=0;
    if(!mobile.matches){
+    for(const n of [...items,...overflow])n.hidden=false;
+    // Only desktop fitting uses the original namespace/breakpoint height.
+    delete nav.dataset.ktkProgressiveNav;
+    nav.style.setProperty('--ktk-owner-header-height',container.getBoundingClientRect().height+'px');
     const rect=container.getBoundingClientRect(),logoRight=logo.getBoundingClientRect().right;
     nav.style.setProperty('--ktk-owner-logo-space',Math.ceil(logoRight-rect.left+24)+'px');
     nav.dataset.ktkProgressiveNav='true';nav.dataset.ktkNavOverflow='true';
