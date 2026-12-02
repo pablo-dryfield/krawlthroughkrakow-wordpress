@@ -6,7 +6,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
 import {randomUUID,randomFillSync} from 'node:crypto';
-import {buildProductionConsent,productionConsentPHP,productionStorefront,productionPublicHTML,productionTagLoading,exact,sha} from '../production-performance-variants.mjs';
+import {buildProductionConsent,productionConsentPHP,productionStorefront,productionPublicHTML,productionTagLoading,productionLegacyJS,exact,sha} from '../production-performance-variants.mjs';
 const root=path.resolve(import.meta.dirname,'../..'),mu=root+'/staging/wp-content/mu-plugins/';
 const temp=await mkdtemp(path.join(os.tmpdir(),'ktk-production-variants-'));
 const bundle=temp+'/consent';await buildProductionConsent(bundle);
@@ -43,7 +43,8 @@ test('Production receipt queue and endpoint never use staging names',async()=>{
 test('Production HTML keeps form roots and refuses protected requests',async()=>{
  const fixture=(await readFile(root+'/tools/tests/fixtures/consent-current.html','utf8')).replaceAll('krawlthroughkrakow.com/staging/','krawlthroughkrakow.com/').replaceAll('cache/min/1/staging/wp-content/','cache/min/1/wp-content/').replaceAll('com\\/staging\\/','com\\/');
  const loader='<script id="ktk-clarity-loader" class="_iub_cs_skip">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z9d5iuilvn");</script>';
- await writeFile(temp+'/fixture.html',fixture.replace('</head>',loader+'</head>'));const out=JSON.parse(execFileSync('php',[root+'/tools/tests/test_production_performance_variants.php',bundle,temp+'/fixture.html'],{encoding:'utf8'}));assert(out.passed);assert(out.checks>=25);
+ const gtm=execFileSync('php',['-r','define("ABSPATH",__DIR__);function home_url($p){return "https://krawlthroughkrakow.com/";}function is_admin(){return false;}function add_filter(...$a){}function add_action(...$a){}function esc_js($v){return $v;}$_SERVER["HTTP_HOST"]="krawlthroughkrakow.com";require $argv[1];ktk_site_gtm_head();',mu+'ktk-site-integrations.php'],{encoding:'utf8'});
+ await writeFile(temp+'/fixture.html',fixture.replace('</head>',loader+gtm+'</head>'));const out=JSON.parse(execFileSync('php',[root+'/tools/tests/test_production_performance_variants.php',bundle,temp+'/fixture.html'],{encoding:'utf8'}));assert(out.passed);assert(out.checks>=25);
 });
 test('Only legacy redirect environment changes; test GA4 and SSR pilot guards remain exact',async()=>{
  const source=await readFile(root+'/staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront.php','utf8'),candidate=productionStorefront(source);
@@ -63,4 +64,9 @@ test('Production Google bridge uses only the exact existing mapping and refuses 
  assert(transform(head,'https://krawlthroughkrakow.com/').includes('id="ktk-google-bridge"'));
  for(const home of ['https://krawlthroughkrakow.com/staging/','http://krawlthroughkrakow.com/','https://other.invalid/'])assert.equal(transform(head,home),head);
  for(const html of [head+original,head.replace('GTM-PHXGRZ','GTM-UNKNOWN'),'unrelated'])assert.equal(transform(html,'https://krawlthroughkrakow.com/'),html);
+});
+test('The production legacy fragment variant changes only its two catalog path checks',async()=>{
+ const source=await readFile(root+'/staging/wp-content/plugins/ktk-storefront/assets/storefront.js','utf8'),candidate=productionLegacyJS(source);
+ assert.equal(candidate.length,source.length-16);assert.equal(candidate.replaceAll('!=="/store2"','!=="/staging/store2"'),source);
+ assert.throws(()=>productionLegacyJS(source.replace('d.origin!==c.origin','d.origin===c.origin')));
 });

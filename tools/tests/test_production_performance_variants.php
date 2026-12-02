@@ -29,6 +29,10 @@ verify_variant(!str_contains($output,'src="https://embeds.iubenda.com/'),'Replac
 verify_variant(str_contains($output,'https://krawlthroughkrakow.com/wp-content/mu-plugins/ktk-consent-assets/'),'Production assets');
 verify_variant(str_contains($output,'"path":"/"'),'Production cookie path');
 verify_variant(!str_contains(ktk_consent_bootstrap_html(),'https://krawlthroughkrakow.com/staging/wp-content/'),'No staging bootstrap endpoint');
+verify_variant(substr_count($output,'id="ktk-google-bridge"')===1&&!str_contains($output,'id="ktk-gtm-loader"'),'Actual production GTM producer uses one reviewed bridge');
+verify_variant(substr_count($output,'id="ktk-google-ads-loader"')===1&&substr_count($output,'id="ktk-google-ads-config"')===1,'One AW installation on both CMS and standalone storefront');
+$drift=str_replace('GTM-PHXGRZ','GTM-UNKNOWN',$input);$fallback=ktk_consent_transform($drift);
+verify_variant(str_contains($fallback,'id="ktk-gtm-loader"')&&!str_contains($fallback,'id="ktk-google-bridge"'),'Unknown GTM producer retains original tracking bootstrap');
 verify_variant(preg_match('~<script type="text/plain" data-ktk-purpose="4"[^>]*id="ktk-clarity-loader"~',$output)===1,'Optional Clarity loader waits for measurement');
 $changed=str_replace('z9d5iuilvn','unknown-project',$input);$recovery=ktk_consent_transform($changed);
 verify_variant(str_contains($recovery,'id="ktk-consent-recovery"')&&preg_match('~<script type="text/plain" data-ktk-purpose="4"[^>]*id="ktk-clarity-loader"~',$recovery)===1,'Changed loader enters denied recovery without executing it');

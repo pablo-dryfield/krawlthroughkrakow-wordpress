@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {build} from './consent/node_modules/esbuild/lib/main.js';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {readFileSync} from 'node:fs';
 
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 export const sha=value=>createHash('sha256').update(value).digest('hex');
@@ -33,6 +34,22 @@ export function productionConsentPHP(source){
     $candidate=preg_replace_callback($clarityLoader,static function($m){$attrs=preg_replace('~\s*\btype\s*=\s*(["\']).*?\1~i','',$m[1]);return '<script type="text/plain" data-ktk-purpose="4"'.$attrs.'>'.$m[2].'</script>';},$candidate,1);
 `;
  source=exact(source,"    $helper='~<script",clarity+"    $helper='~<script");
+ const google=String.raw`    $ownedGTM='~<script\b(?=[^>]*\bid=["\']ktk-gtm-loader["\'])([^>]*)>(.*?)</script\s*>~is';
+    $bridgeFile=__DIR__.'/ktk-homepage-assets/google-direct.js';
+    if(preg_match_all($ownedGTM,$candidate,$gtm)===1 && hash('sha256',$gtm[2][0])==='a74f2a41b475f5ab398bc5bc6e40be05a92932b1df2981d62aba285ff0278d44' && !preg_match('~\b(?:src|data-src|data-rocket-src|on[a-z]+)\s*=~i',$gtm[1][0]) && is_file($bridgeFile) && hash_file('sha256',$bridgeFile)==='__GOOGLE_BRIDGE_SHA__') {
+        $ads=substr_count($candidate,'id="ktk-google-ads-loader"');$config=substr_count($candidate,'id="ktk-google-ads-config"');
+        $knownAds=$ads===0&&$config===0;
+        if($ads===1&&$config===1 && preg_match_all('~<script\b(?=[^>]*\bid=["\']ktk-google-ads-loader["\'])([^>]*)>(.*?)</script\s*>~is',$candidate,$aw)===1 && preg_match_all('~<script\b(?=[^>]*\bid=["\']ktk-google-ads-config["\'])([^>]*)>(.*?)</script\s*>~is',$candidate,$awConfig)===1 && hash('sha256',$awConfig[2][0])==='520ee2c4da037eb0ce03a81a26f5955b22a54749fbf13caaa0948b998e0b9338' && !preg_match('~\b(?:src|data-src|data-rocket-src|on[a-z]+)\s*=~i',$awConfig[1][0]) && !preg_match('~\bon[a-z]+\s*=~i',$aw[1][0])) {
+            $knownAds=(hash('sha256',$aw[2][0])==='e8702fb3e16dc9abee75e2392a2f8c739839654541fcf328f1bed290d063aa73' && !preg_match('~\b(?:src|data-src|data-rocket-src|data-suppressedsrc)\s*=~i',$aw[1][0])) || ($aw[2][0]==='' && preg_match_all('~\b(?:src|data-src|data-rocket-src)\s*=~i',$aw[1][0])===1 && preg_match('~\bsrc=["\']https://www\.googletagmanager\.com/gtag/js\?id=AW-956184209["\']~D',$aw[1][0]));
+        }
+        if($knownAds) {
+            $bootstrap=$ads===0?'<script id="ktk-google-ads-loader" class="_iub_cs_skip" nowprocket data-cfasync="false" async src="https://www.googletagmanager.com/gtag/js?id=AW-956184209"></script><script id="ktk-google-ads-config" class="_iub_cs_skip" nowprocket data-cfasync="false">window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag("js",new Date());window.gtag("config","AW-956184209");</script>':'';
+            $replacement=$bootstrap.'<script id="ktk-google-bridge" class="_iub_cs_skip" nowprocket data-cfasync="false">'.file_get_contents($bridgeFile).'</script>';
+            $candidate=preg_replace_callback($ownedGTM,static fn()=>$replacement,$candidate,1);
+        }
+    }
+`;
+ source=exact(source,"    $helper='~<script",google.replace('__GOOGLE_BRIDGE_SHA__',sha(readFileSync(root+'/staging/wp-content/mu-plugins/ktk-homepage-assets/google-direct.js')))+"    $helper='~<script");
  const recovery=String.raw`        if(preg_match('~\bid=["\']ktk-clarity-loader["\']~i',$m[1])) {$attrs=preg_replace('~\s*\btype\s*=\s*(["\']).*?\1~i','',$m[1]);return '<script type="text/plain" data-ktk-purpose="4"'.$attrs.'>'.$m[2].'</script>';}
 `;
  source=exact(source,"        if(preg_match('~\\b(?:fbq|FacebookSignal)\\b~',$m[2])) {",recovery+"        if(preg_match('~\\b(?:fbq|FacebookSignal)\\b~',$m[2])) {");
@@ -82,9 +99,16 @@ export function productionTagLoading(source){
  return exact(source,"home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'","home_url( '/' ) !== 'https://krawlthroughkrakow.com/'");
 }
 
+/** Only the two catalog-path checks change; payment/confirmation and GA4 code stay exact. */
+export function productionLegacyJS(source){
+ const before=String.raw`if(c.origin!=="https://krawlthroughkrakow.com"||d.origin!==c.origin||d.pathname.replace(/\/+$/,"")!=="/staging/store2"||c.pathname.replace(/\/+$/,"")!=="/staging/store2"||!c.hash.startsWith("#!"))return null;`;
+ return exact(source,before,before.replaceAll('"/staging/store2"','"/store2"'));
+}
+
 export async function buildProductionConsent(destination){
  const original=root+'/staging/wp-content/mu-plugins/',dir=path.resolve(destination);
  await mkdir(dir,{recursive:false});await mkdir(dir+'/ktk-consent-assets');
+ await mkdir(dir+'/ktk-homepage-assets');await writeFile(dir+'/ktk-homepage-assets/google-direct.js',await readFile(original+'ktk-homepage-assets/google-direct.js'));
  const variants={};
  for(const name of ['consent.js','consent-ui.js','consent.min.js','consent-ui.min.js','consent.css','notice.html','receipts.js','receipts.min.js','receipts.php','gpp.js','gpp-stub.js','gpp-LICENSE.txt','manifest.json']){
   let value=await readFile(original+'ktk-consent-assets/'+name);
