@@ -1,0 +1,387 @@
+{
+  "phase": "staging-verified-source-closure-pending",
+  "date": "2026-12-02",
+  "sourceBase": "b7094def14ad25a7dff0822d19580cb5903e5c76",
+  "goal": "Reproducible mobile LCP <=2500ms in the controlled Lighthouse profile; lab is not field acceptance",
+  "profile": {
+    "lighthouse": "13.6.0",
+    "formFactor": "mobile",
+    "simulationRTTms": 150,
+    "simulationThroughputKbps": 1638.4,
+    "simulationCPUSlowdown": 4,
+    "browser": "installed Chrome 158",
+    "frozenTransport": "HTTP/2",
+    "collection": "All traffic terminates in an owned local proxy; no external collection or writes forwarded"
+  },
+  "cohorts": {
+    "baseline-php": {
+      "samples": [
+        {
+          "label": "paired-final-baseline-php-1",
+          "at": "2026-12-02T10:21:01.479Z",
+          "LCP": 3886.1825,
+          "FCP": 1200.3500000000001,
+          "TBT": 531.5000000000005,
+          "CLS": 0.004699349431057633,
+          "bytes": 665300,
+          "benchmark": 2452.5,
+          "score": 0.75
+        },
+        {
+          "label": "paired-final-baseline-php-2",
+          "at": "2026-12-02T10:21:41.304Z",
+          "LCP": 3926.8294999999994,
+          "FCP": 1232.3819999999996,
+          "TBT": 430.70600000000013,
+          "CLS": 0.004699349431057633,
+          "bytes": 665277,
+          "benchmark": 2303.5,
+          "score": 0.77
+        },
+        {
+          "label": "paired-final-baseline-php-3",
+          "at": "2026-12-02T10:21:54.584Z",
+          "LCP": 3899.5110000000004,
+          "FCP": 1202.881,
+          "TBT": 511.0000000000002,
+          "CLS": 0.004699349431057633,
+          "bytes": 665300,
+          "benchmark": 2021.5,
+          "score": 0.75
+        }
+      ],
+      "medians": {
+        "LCP": 3899.5110000000004,
+        "FCP": 1202.881,
+        "TBT": 511.0000000000002,
+        "CLS": 0.004699349431057633,
+        "bytes": 665300,
+        "benchmark": 2303.5
+      }
+    },
+    "final": {
+      "samples": [
+        {
+          "label": "paired-final-final-1",
+          "at": "2026-12-02T10:21:14.799Z",
+          "LCP": 2362.330500000001,
+          "FCP": 1275.1719999999998,
+          "TBT": 320.0000000000002,
+          "CLS": 0.004699349431057633,
+          "bytes": 503296,
+          "benchmark": 2390,
+          "score": 0.91
+        },
+        {
+          "label": "paired-final-final-2",
+          "at": "2026-12-02T10:21:28.094Z",
+          "LCP": 2404.952,
+          "FCP": 1267.0220000000002,
+          "TBT": 330.8534999999997,
+          "CLS": 0.004699349431057633,
+          "bytes": 503273,
+          "benchmark": 2359.5,
+          "score": 0.9
+        },
+        {
+          "label": "paired-final-final-3",
+          "at": "2026-12-02T10:22:07.870Z",
+          "LCP": 2433.2339999999995,
+          "FCP": 1278.924,
+          "TBT": 389.8844999999999,
+          "CLS": 0.004699349431057633,
+          "bytes": 503296,
+          "benchmark": 2291,
+          "score": 0.88
+        }
+      ],
+      "medians": {
+        "LCP": 2404.952,
+        "FCP": 1275.1719999999998,
+        "TBT": 330.8534999999997,
+        "CLS": 0.004699349431057633,
+        "bytes": 503296,
+        "benchmark": 2359.5
+      }
+    }
+  },
+  "source": {
+    "baselineApplicationFiles": 2533,
+    "protectedExistingFiles": 2531,
+    "changedExistingFiles": 2,
+    "addedFiles": 8,
+    "currentApplicationFiles": 2541,
+    "heroInverseExact": true,
+    "stylesheetOutsideFontBlockExact": true,
+    "originalFullFontFaceExact": true
+  },
+  "localVerification": {
+    "canonicalContentPages": 116,
+    "canonicalChecks": 2320,
+    "nodeContracts": 53,
+    "phpRendererChecks": 1827,
+    "formChecks": 94,
+    "visualViews": 80,
+    "functionalViews": 12,
+    "axeViews": 4,
+    "newAxeViolations": 0,
+    "iconGridGlyphs": 409,
+    "iconGridDensities": [
+      1,
+      2
+    ],
+    "iconFallbackPixelsExact": true
+  },
+  "stagingAccepted": true,
+  "productionWrites": 0,
+  "databaseWrites": 0,
+  "realMessages": 0,
+  "realOrders": 0,
+  "providerSettingsChanged": 0,
+  "fieldLCPClaim": false,
+  "D01CompletionClaim": false,
+  "delivery": 104,
+  "roadmapRevision": 170,
+  "runtimeCommit": "b0cf1535b136038e272bcfc7cb2df396ccaaaa26",
+  "runtimeApplicationTree": "92a35ea0ec5c9d9558cdaf950e79c907af8a0a9a",
+  "native": {
+    "before": {
+      "medians": {
+        "LCP": 4031.772,
+        "FCP": 1357.353,
+        "TBT": 338.5,
+        "CLS": 0,
+        "bytes": 683940,
+        "score": 79,
+        "benchmark": 2276
+      },
+      "rangeLCP": [
+        4009.353,
+        4106.3565
+      ],
+      "samples": [
+        {
+          "key": "staging-home-mobile-1",
+          "cohort": "native-before",
+          "at": "2026-12-02T10:38:23.188Z",
+          "LCP": 4031.772,
+          "FCP": 1403.772,
+          "TBT": 306,
+          "CLS": 0,
+          "bytes": 684001,
+          "score": 80,
+          "benchmark": 2422.5,
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-home-mobile-2",
+          "cohort": "native-before",
+          "at": "2026-12-02T10:38:31.932Z",
+          "LCP": 4106.3565,
+          "FCP": 1356.3564999999999,
+          "TBT": 338.5,
+          "CLS": 0,
+          "bytes": 683938,
+          "score": 79,
+          "benchmark": 2165,
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-home-mobile-3",
+          "cohort": "native-before",
+          "at": "2026-12-02T10:38:40.074Z",
+          "LCP": 4009.353,
+          "FCP": 1357.353,
+          "TBT": 357.5,
+          "CLS": 0,
+          "bytes": 683940,
+          "score": 79,
+          "benchmark": 2276,
+          "cache": "HIT"
+        }
+      ]
+    },
+    "after": {
+      "medians": {
+        "LCP": 2364.97175,
+        "FCP": 1309.1985,
+        "TBT": 351.5,
+        "CLS": 0.0,
+        "bytes": 516692.0,
+        "score": 89.0,
+        "benchmark": 2318.25
+      },
+      "rangeLCP": [
+        2220.2065000000002,
+        3412.484
+      ],
+      "samples": [
+        {
+          "key": "staging-home-mobile-1",
+          "cohort": "native-after",
+          "at": "2026-12-02T11:03:37.116Z",
+          "LCP": 3412.484,
+          "FCP": 1237.484,
+          "TBT": 378,
+          "CLS": 0,
+          "bytes": 516792,
+          "score": 82,
+          "benchmark": 2323.5,
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-home-mobile-2",
+          "cohort": "native-after",
+          "at": "2026-12-02T11:03:45.766Z",
+          "LCP": 2220.2065000000002,
+          "FCP": 1345.2065,
+          "TBT": 325,
+          "CLS": 0.003842029219871022,
+          "bytes": 516687,
+          "score": 91,
+          "benchmark": 2332,
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-home-mobile-3",
+          "cohort": "native-after",
+          "at": "2026-12-02T11:03:53.982Z",
+          "LCP": 2382.1130000000003,
+          "FCP": 1400.113,
+          "TBT": 205.5,
+          "CLS": 0,
+          "bytes": 515972,
+          "score": 94,
+          "benchmark": 2333,
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-home-mobile-1",
+          "cohort": "native-validation",
+          "at": "2026-12-02T11:07:14.310Z",
+          "LCP": 2361.07,
+          "FCP": 1236.0700000000002,
+          "TBT": 510,
+          "CLS": 0,
+          "bytes": 516787,
+          "score": 85,
+          "benchmark": 2313,
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-home-mobile-2",
+          "cohort": "native-validation",
+          "at": "2026-12-02T11:07:24.204Z",
+          "LCP": 2368.8735,
+          "FCP": 1317.8735000000001,
+          "TBT": 433,
+          "CLS": 0,
+          "bytes": 516635,
+          "score": 87,
+          "benchmark": 2189,
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-home-mobile-3",
+          "cohort": "native-validation",
+          "at": "2026-12-02T11:07:32.378Z",
+          "LCP": 2358.5235000000002,
+          "FCP": 1300.5235,
+          "TBT": 320.5,
+          "CLS": 0,
+          "bytes": 516697,
+          "score": 91,
+          "benchmark": 2105.5,
+          "cache": "HIT"
+        }
+      ]
+    }
+  },
+  "nativeDesktopSingleSamples": {
+    "beforeLCPms": 837.8685,
+    "afterLCPms": 830.563,
+    "beforeBytes": 771280,
+    "afterBytes": 743961
+  },
+  "observedSlow4G": {
+    "beforeLCPms": 5436,
+    "afterLCPms": 2453,
+    "samplesPerPhase": 1,
+    "notPooledWithSimulation": true
+  },
+  "normalHTTP": {
+    "responses": 48,
+    "checks": 108,
+    "warmedHits": 21,
+    "historicalReplica404Responses": 6
+  },
+  "nativeBrowser": {
+    "views": 5,
+    "actualStylesheetHits": 5,
+    "axeViews": 3,
+    "axeViolations": 0,
+    "pageErrors": 0,
+    "forwardedWrites": 0
+  },
+  "hosting": {
+    "runtimeTargets": 10,
+    "protectedOtherFiles": 2452,
+    "selectedOptionComponents": 114,
+    "postComponents": 281,
+    "ecwidOptionRowsRetained": 223,
+    "activePluginsRetained": 8,
+    "consentReceiptsRetained": 3,
+    "backupMembers": 14,
+    "helpersIndependentlyAbsent": 23,
+    "EcwidLoaded": false
+  },
+  "cache": {
+    "nativeDistinctScopes": 2,
+    "edgeRequests": 3,
+    "homeDeviceObjects": 16,
+    "precisePrefixes": 2,
+    "repeatedSuccessfulPurges": 0,
+    "productionPurges": 0,
+    "globalPurges": 0
+  },
+  "retainedLabRows": 48,
+  "combinedReportOriginalSHA256": "ca37ed45fb13233b133978bd13faaa724561f819039ef192ae40b6a7c71bcb83",
+  "reportStageCheckpointSHA256": "5bb23cd7e53466ad8edbdc5c7c240c1eb3a7c1234aec1188012fd177d6a16ba0",
+  "reportInversePreservesAllOriginalBytes": true,
+  "sourceClosure": "One consolidated PR and normal required PR/main CI pending at this dated staging checkpoint",
+  "summary": "Delivery 104 verifies the staging mobile hero and critical icon delivery from b0cf153. The approved artwork, wording, layout, menus, booking, forms, consent and tracking remain. Three matched mobile pairs reach a 2.405-second median LCP, with every final sample below 2.5 seconds and 24.4% less data. Six live staging samples have a 2.365-second median versus 4.032 seconds before; the slower 3.412-second result remains included. Blocking and layout costs did not consistently improve, and no field or universal gain is claimed. Seven responsive AVIFs retain SVG fallback; the small icon face retains all 409 original glyphs through the full-font fallback. The full build, source contracts, visual, accessibility and native-cache checks pass. Only two existing application files change; 2,531 others remain exact. Independent readback preserves 2,452 other hosting files and the selected WordPress, Ecwid-retention and consent state. The 14-member backup reopens and all 23 helpers are independently absent. Two distinct native cache scopes and three narrow edge requests complete without repeating a successful purge. All 48 new lab rows, rejected trials and earlier report chapters remain retained. Both roadmaps are revision 170: 104 verified staging website deliveries, two historical production releases and 109 records. Original ticket criteria, eight historical batches, production, D08, provider settings, historical data and closed decisions stay protected. One consolidated PR and required PR/main CI follow this dated staging checkpoint.",
+  "evidenceSHA256": {
+    "SOURCE-PROOF.json": "4e5b1af3e3497d55385b890461de9e74e28922e81e6ee55273eac8c27034d960",
+    "FUNCTIONAL.json": "9c49847a941e2e6b753216ecca896d07749bd57e5c4855b686c930fb5f8c4020",
+    "PAIRED-FINAL.json": "addca166186b816cbc77eeefd0e30e24a7f63b3ecd8e9654cf014334602b8c1f",
+    "FONT-ROUND.json": "5d5029679b17200cf82fa004c978f9bc1e633c5288cc87f04fe6ccc49504a5d0",
+    "VISUAL-FINAL-nye.json": "465c2c4d6f555a2cec791f175123045cd8140ac0dda28b6ec08938d30afedefa",
+    "VISUAL-FINAL-halloween.json": "ad667a01a4dd32e91363ada46d12543a62bb231d55106f100ed1babcbbb4d68b",
+    "VISUAL-FINAL-nye-expired.json": "ce0688af65685e42e4b2e87012d01684e30a9860e4625e9e1d92022550c8ac24",
+    "VISUAL-FINAL-nye-noavif.json": "dfb1d2cc4a86b8823124f3bb87ace99c1606861eafd9f0d7a54f6d19e53be280",
+    "ICON-BROWSER-PROOF-v2.json": "99c696ea6eda45b6a629f521e6795b8ffdeac568ecc054b21ce1771546852ea3",
+    "NATIVE-SUMMARY.json": "81be167f84fb7faf775be03e54c8565e396f9e44e297189b52e8dbd5aed5c97b",
+    "NATIVE-UI.json": "b61be6b2c8faad1e68bafe9cfe4546000c22621ba1c218d6df127d90a0d8aa04",
+    "NORMAL-HTTP-v2.json": "407e1bfbd4fe278c9e24837b463c7ef70fdf10b992b83cebb71642b597ed6c9a",
+    "prepare.json": "2085bca2b26d0a1b8fe00f963251db306da21b0ea76a593fd0c56e010aadd236",
+    "publish.json": "91e6373cf34da4b781f755a7dd6bcc2df3431b13b405d546efd223dfe361d393",
+    "witness.json": "88d3eb135dcefb07eefab8ea227f9cde4cfd08653fb3994fcda58ae149a7ca7e",
+    "HELPER-ABSENCE.json": "4959a8fcee163b202e6710b306baf3964ea58a829ae2e5a3049e902464bf594a",
+    "cache-preflight.json": "67a4ba5eff7b5e4bf9b72d6b321e8a5bb8b914cbe2a3217fabfa973867b3f2b6",
+    "CACHE-PATH-AUDIT.json": "ce39e2d0281d88c95b95cb060e68accc299dde8a00a303c602c8106e6da4427c",
+    "cache-v2-preflight.json": "86a38e4c4463c2baf0c12cbcae8bf8ff2441cd5d7afa27d735907611cec4a70e",
+    "cache-v2-purge.json": "e9f6d016ada3ae665a5dee43b90bc3f46ed30899ee9ed49682ec7c071045c1b3",
+    "cache-alias-v3-preflight.json": "12300e1ea0c7a4a7ee6baae5f7fb3f732f4f51c06e42fcd65e59d7f8c8c30c09",
+    "cache-alias-v3-purge.json": "7779dc25235ac741467c585fd3832cc2784d095fa5e7d392982b037187730837",
+    "CLOUDFLARE-CSS-PURGE.json": "53f92ce0eca7be5b20b81176f5314f8e73f806042036f7c4c64d09eda4227e14",
+    "CLOUDFLARE-HOME-PURGE.json": "747f0d3b4d0064043fd85b9e1d69f1f9a82883dc6c6bf394d29e2f73b6dfc061",
+    "CLOUDFLARE-ALIAS-PURGE.json": "71947166a7405d601cdcedd7cb50bd373a86146f5f791747b92b6b368ae3df12",
+    "MCP-AFTER-TRACE.json": "bf2c72b8313dfeaca3d0f41c77b9d69d1a4864e6b549551c323f1d9b11ad96fe",
+    "MCP-AFTER-INSIGHTS.json": "835f39926cc4326a534be947b0692d1d7221ad392619497508bc22fb334ed286",
+    "REPORT-BUILD.json": "ef8983ccbf3eca73932eca70eb224b78716f69922e8e19fda3bf8016362854e9",
+    "REPORT-QA.json": "dfa2e276e56b62e179d4219ff82f8ccc4c859b0fe5e4c5ab140b4cfdc6461b2e",
+    "ROADMAP-QA-final.json": "7f1a04ba9a82cf992f26fe255b1963cb4ab17ba3d2e438615b9c1577e30d3430"
+  },
+  "roadmapBrowserChecks": 395,
+  "roadmapBrowserPassed": true
+}

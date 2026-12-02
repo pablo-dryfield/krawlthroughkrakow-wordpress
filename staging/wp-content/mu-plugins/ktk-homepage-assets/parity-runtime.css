@@ -136,6 +136,18 @@ dialog.ktk-parity-lightbox button:focus-visible { outline: 2px solid #fff !impor
     url("parity/e5109a227107-modules.woff") format("woff"),
     url("parity/4ec95df48507-modules.ttf") format("truetype");
 }
+/* Current homepage glyphs; full coverage and original format fallbacks remain. */
+@font-face {
+  font-family: "ETmodules";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("homepage-icons-critical-2418ec749d4d.woff2") format("woff2"),
+    url("etmodules-full.woff2") format("woff2"),
+    url("parity/e5109a227107-modules.woff") format("woff"),
+    url("parity/4ec95df48507-modules.ttf") format("truetype");
+  unicode-range: U+33-35, U+45, U+4D-4E, U+61, U+E052, U+E093-94, U+E09A, U+E0A3, U+E0D8, U+E60A;
+}
 /* END homepage full icon font delivery */
 
 /* BEGIN global owner review */

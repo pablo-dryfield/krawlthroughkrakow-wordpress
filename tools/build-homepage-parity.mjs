@@ -18,6 +18,7 @@ import {reviseOwnerCopyright,buildGlobalOwnerAssets,prepareGlobalOwnerStyles} fr
 import {consolidateHomepageMontserrat} from './homepage-performance.mjs';
 import {buildHomepageCss} from './homepage-css-pruning.mjs';
 import {buildHomepageCompactSvg} from './build-homepage-compact-svg.mjs';
+import {buildHomepageHeroImages} from './homepage-hero-images.mjs';
 import {buildHomepageEarlyMenu} from './homepage-early-menu.mjs';
 
 // Build a local, code-owned snapshot from the read-only production capture.
@@ -47,6 +48,7 @@ const sheets = styles.cssom;
 if (!Array.isArray(sheets) || sheets.some(sheet => sheet.error)) throw new Error('A complete CSSOM snapshot is required.');
 await mkdir(path.join(assets, 'parity'), { recursive: true });
 await buildHomepageCompactSvg();
+await buildHomepageHeroImages();
 const files = new Map();
 async function localize(value, base = origin) {
   if (!value || /^(?:data:|blob:|#)/i.test(value)) return value;

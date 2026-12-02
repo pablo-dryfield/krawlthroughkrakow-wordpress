@@ -52,6 +52,18 @@ function ktk_homepage_hero_art( $theme ) {
     $statue = $regular ? 'hero-statue-regular-compact.svg' : 'hero-statue-seasonal-compact.svg';
     $width = $regular ? 490 : 296;
     $height = $regular ? 613 : 617;
+    $raster_widths = $regular ? array( 560, 840, 1120, 1680 ) : array( 320, 640, 960 );
+    $raster_sources = array();
+    foreach ( $raster_widths as $raster_width ) {
+        $raster_sources[] = ktk_homepage_asset( 'hero-statue-' . ( $regular ? 'regular' : 'seasonal' ) . '-' . $raster_width . '.avif' ) . ' ' . $raster_width . 'w';
+    }
+    // Match the existing scene's width caps. Keep vector artwork on desktop,
+    // very high resolution/zoom displays and browsers without AVIF support.
+    $raster_sizes = $regular
+        ? '(max-width:280px) 174px, (max-width:434px) 68vw, (max-width:599px) 296px, 454px'
+        : ( 'nye' === $theme
+            ? '(max-width:280px) 105px, (max-width:454px) 39vw, (max-width:599px) 178px, 273px'
+            : '(max-width:280px) 105px, (max-width:386px) 46vw, (max-width:599px) 178px, 273px' );
     ob_start(); ?>
     <div class="ktk-hero-art ktk-hero-art--<?php echo esc_attr( $theme ); ?>" aria-hidden="true">
         <?php if ( 'halloween' === $theme ) : ?>
@@ -80,7 +92,10 @@ function ktk_homepage_hero_art( $theme ) {
             <text x="365" y="65" fill="#fff" font-size="65" font-weight="900" text-anchor="middle" dominant-baseline="central" transform="rotate(47 365 65)"><?php echo esc_html( $offers['welcomeYear'] ); ?></text>
         </svg>
         <?php endif; ?>
-        <img class="ktk-hero-statue" src="<?php echo esc_url( ktk_homepage_asset( $statue ) ); ?>" alt="" width="<?php echo $width; ?>" height="<?php echo $height; ?>" decoding="async" loading="<?php echo $regular ? 'eager' : 'lazy'; ?>" fetchpriority="<?php echo $regular ? 'high' : 'low'; ?>">
+        <picture>
+            <source type="image/avif" media="(max-width:1099px) and (max-resolution:3dppx)" srcset="<?php echo esc_attr( implode( ', ', $raster_sources ) ); ?>" sizes="<?php echo esc_attr( $raster_sizes ); ?>">
+            <img class="ktk-hero-statue" src="<?php echo esc_url( ktk_homepage_asset( $statue ) ); ?>" alt="" width="<?php echo $width; ?>" height="<?php echo $height; ?>" decoding="async" loading="<?php echo $regular ? 'eager' : 'lazy'; ?>" fetchpriority="<?php echo $regular ? 'high' : 'low'; ?>">
+        </picture>
         </div>
         <?php if ( 'halloween' === $theme ) : ?>
         <svg class="ktk-hero-pumpkin" viewBox="0 0 140 130" aria-hidden="true" focusable="false">
