@@ -1,3 +1,7 @@
+## Verified staging Ecwid retirement cache scope — 2 December 2026
+
+Delivery103 uses one source/path-bound native staging HTML-subtree refresh after the owner-authorized staging Ecwid deactivation. Three edge requests cover103 precise staging HTML/changed-storefront-JS prefixes plus16 existing homepage/device objects. All148 routes pass888 normal/warm responses,435 warmed HITs and a complete legacy-link/resource sweep. There is no production/global/zone/provider setting change or repeated successful purge. See [retirement evidence](../seo/ecwid-retirement-2026-12-02/README.md).
+
 ## Verified staging tracking/consent cache scope - 2 December 2026
 
 Delivery102 refreshes only the native staging HTML-cache subtree, including its cached storefront documents because the CMP fix is global to staging HTML. Loaded native function SHA and canonical root/child paths are verified; callbacks are suppressed for the one request. Three edge requests cover105 precise staging prefixes, including legacy/storefront HTML and three exact changed consent asset paths, plus16 homepage/device objects. All125 routes pass750 normal/warm responses,369 warmed HITs and six exact asset reads. There is no repeated successful purge, production/global-zone/asset-cache/rules/DNS/provider/account change, real message/order or retained-data cleanup. [Evidence](../seo/tracking-startup-2026-12-02/README.md).
