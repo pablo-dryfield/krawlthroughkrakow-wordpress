@@ -1,3 +1,7 @@
+## Verified mobile hero staging cache scope — 2 December 2026
+
+Delivery104 uses a source/path-bound native home refresh and one distinct active-homepage-alias refresh. Three edge requests cover16 exact home/historical-replica device objects,the active `/staging/krakow-pub-crawl/` prefix and the exact `parity-runtime.css` prefix. The unused historical replica is recorded as404; its empty cache target causes no application change. An initial strict slash-format preflight refuses before any purge; the read-only correction retains all physical/source/host guards. All108 HTTP checks/48responses/21warmed HITs and five native cached browser/CSS views pass. No successful purge is repeated; no production/global/zone/rule/DNS/provider/account change or retained-data cleanup occurs. All23 helpers are independently absent. [Evidence](../seo/mobile-hero-performance-2026-12-02/README.md).
+
 ## Verified staging Ecwid retirement cache scope — 2 December 2026
 
 Delivery103 uses one source/path-bound native staging HTML-subtree refresh after the owner-authorized staging Ecwid deactivation. Three edge requests cover103 precise staging HTML/changed-storefront-JS prefixes plus16 existing homepage/device objects. All148 routes pass888 normal/warm responses,435 warmed HITs and a complete legacy-link/resource sweep. There is no production/global/zone/provider setting change or repeated successful purge. See [retirement evidence](../seo/ecwid-retirement-2026-12-02/README.md).
