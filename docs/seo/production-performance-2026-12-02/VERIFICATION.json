@@ -1,0 +1,1065 @@
+{
+  "phase": "production-verified-source-closure-pending",
+  "date": "2026-12-02",
+  "sourceBase": "62b3ddfb59b349009e7553deb3d6f2faeec05cec",
+  "canonicalUICommit": "b32aa4ab1648e630567c559526562f22b8095544",
+  "productionVariantCommit": "e6f75898f46e142f7cf26b1f99e6121dbcfd452d",
+  "profile": {
+    "lighthouse": "13.6.0",
+    "mobileRTTms": 150,
+    "mobileThroughputKbps": 1638.4,
+    "cpuMultiplier": 4,
+    "requests": "Native TLS-verified normal cached documents/static dependencies and allowlisted public product GETs; all writes, collection and unknown dependencies blocked.",
+    "comparability": "Chronological labs; CPU benchmark differs materially. Do not attribute timing percentages solely to code. Additional static font allowance leaves all454 baseline request classifications unchanged."
+  },
+  "summary": [
+    {
+      "route": "home",
+      "device": "mobile",
+      "beforeCount": 3,
+      "afterCount": 3,
+      "before": {
+        "LCP": 7411.0635,
+        "FCP": 2171.5045,
+        "TBT": 2290.42,
+        "CLS": 0,
+        "speedIndex": 3461.172645083884,
+        "bytes": 1483210,
+        "score": 45,
+        "benchmark": 1298.5
+      },
+      "after": {
+        "LCP": 2179.636,
+        "FCP": 1333.3995,
+        "TBT": 392,
+        "CLS": 0,
+        "speedIndex": 1601.7855648325067,
+        "bytes": 517261,
+        "score": 89,
+        "benchmark": 1959.5
+      }
+    },
+    {
+      "route": "join",
+      "device": "mobile",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "before": {
+        "LCP": 2127.705,
+        "FCP": 2127.705,
+        "TBT": 2837.434,
+        "CLS": 0,
+        "speedIndex": 3338.7193678353533,
+        "bytes": 1062629,
+        "score": 67,
+        "benchmark": 986.5
+      },
+      "after": {
+        "LCP": 1267.518,
+        "FCP": 1267.518,
+        "TBT": 265,
+        "CLS": 0.001982493199802646,
+        "speedIndex": 1267.518,
+        "bytes": 414746,
+        "score": 94,
+        "benchmark": 2022.5
+      }
+    },
+    {
+      "route": "nye",
+      "device": "mobile",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "before": {
+        "LCP": 8505.288499999999,
+        "FCP": 2185.463,
+        "TBT": 2517.499999999999,
+        "CLS": 0.01497142824871199,
+        "speedIndex": 2958.2374834967104,
+        "bytes": 1865861,
+        "score": 44,
+        "benchmark": 1150.5
+      },
+      "after": {
+        "LCP": 5851.722,
+        "FCP": 1257.722,
+        "TBT": 229.5,
+        "CLS": 0,
+        "speedIndex": 1868.9630721338585,
+        "bytes": 1217959,
+        "score": 74,
+        "benchmark": 1815.5
+      }
+    },
+    {
+      "route": "catalog",
+      "device": "mobile",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "before": {
+        "LCP": 7233.084000000001,
+        "FCP": 1862.5839999999998,
+        "TBT": 533.5,
+        "CLS": 0,
+        "speedIndex": 2914.417082011675,
+        "bytes": 1237727,
+        "score": 61,
+        "benchmark": 1555.5
+      },
+      "after": {
+        "LCP": 7425.253500000001,
+        "FCP": 1406.2535,
+        "TBT": 307,
+        "CLS": 0,
+        "speedIndex": 2417.127934390371,
+        "bytes": 1372929,
+        "score": 69,
+        "benchmark": 1883.5
+      }
+    },
+    {
+      "route": "product",
+      "device": "mobile",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "before": {
+        "LCP": 8737.305,
+        "FCP": 1866.3049999999998,
+        "TBT": 866.5,
+        "CLS": 0,
+        "speedIndex": 2061.0010399751663,
+        "bytes": 2656769,
+        "score": 54,
+        "benchmark": 1586.5
+      },
+      "after": {
+        "LCP": 3388.52,
+        "FCP": 1888.52,
+        "TBT": 288.5,
+        "CLS": 0,
+        "speedIndex": 1888.52,
+        "bytes": 1071787,
+        "score": 84,
+        "benchmark": 2012
+      }
+    },
+    {
+      "route": "home",
+      "device": "desktop",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "before": {
+        "LCP": 1616.1770000000001,
+        "FCP": 821.403,
+        "TBT": 368,
+        "CLS": 0.10428211861191373,
+        "speedIndex": 1669.4548471509245,
+        "bytes": 1560505,
+        "score": 72,
+        "benchmark": 928
+      },
+      "after": {
+        "LCP": 870.6725,
+        "FCP": 373.6725,
+        "TBT": 140.5,
+        "CLS": 0.01334990281061203,
+        "speedIndex": 861.8784034940336,
+        "bytes": 744531,
+        "score": 96,
+        "benchmark": 1510.5
+      }
+    }
+  ],
+  "allNewLabRows": [
+    {
+      "cohort": "native-before",
+      "status": "qualified chronological baseline",
+      "key": "production-home-mobile-1",
+      "at": "2026-12-02T14:23:33.510Z",
+      "score": 45,
+      "LCP": 7468.879,
+      "FCP": 2107.673,
+      "TBT": 2290.42,
+      "CLS": 0,
+      "speedIndex": 3099.772536471218,
+      "bytes": 1484200,
+      "benchmark": 1651,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-before",
+      "status": "qualified chronological baseline",
+      "key": "production-home-mobile-2",
+      "at": "2026-12-02T14:23:46.232Z",
+      "score": 45,
+      "LCP": 7411.0635,
+      "FCP": 2171.5045,
+      "TBT": 2148.8589999999995,
+      "CLS": 0,
+      "speedIndex": 3461.172645083884,
+      "bytes": 1483210,
+      "benchmark": 1298.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-before",
+      "status": "qualified chronological baseline",
+      "key": "production-home-mobile-3",
+      "at": "2026-12-02T14:23:58.724Z",
+      "score": 42,
+      "LCP": 6243.8735,
+      "FCP": 2180.8735,
+      "TBT": 5947.9826299999995,
+      "CLS": 0.004699349431057633,
+      "speedIndex": 4758.203075915564,
+      "bytes": 1482464,
+      "benchmark": 1177.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-before",
+      "status": "qualified chronological baseline",
+      "key": "production-join-mobile-1",
+      "at": "2026-12-02T14:24:12.644Z",
+      "score": 67,
+      "LCP": 2127.705,
+      "FCP": 2127.705,
+      "TBT": 2837.434,
+      "CLS": 0,
+      "speedIndex": 3338.7193678353533,
+      "bytes": 1062629,
+      "benchmark": 986.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-before",
+      "status": "qualified chronological baseline",
+      "key": "production-nye-mobile-1",
+      "at": "2026-12-02T14:24:25.082Z",
+      "score": 44,
+      "LCP": 8505.288499999999,
+      "FCP": 2185.463,
+      "TBT": 2517.499999999999,
+      "CLS": 0.01497142824871199,
+      "speedIndex": 2958.2374834967104,
+      "bytes": 1865861,
+      "benchmark": 1150.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-before",
+      "status": "qualified chronological baseline",
+      "key": "production-catalog-mobile-1",
+      "at": "2026-12-02T14:24:36.959Z",
+      "score": 61,
+      "LCP": 7233.084000000001,
+      "FCP": 1862.5839999999998,
+      "TBT": 533.5,
+      "CLS": 0,
+      "speedIndex": 2914.417082011675,
+      "bytes": 1237727,
+      "benchmark": 1555.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-before",
+      "status": "qualified chronological baseline",
+      "key": "production-product-mobile-1",
+      "at": "2026-12-02T14:24:50.778Z",
+      "score": 54,
+      "LCP": 8737.305,
+      "FCP": 1866.3049999999998,
+      "TBT": 866.5,
+      "CLS": 0,
+      "speedIndex": 2061.0010399751663,
+      "bytes": 2656769,
+      "benchmark": 1586.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-before",
+      "status": "qualified chronological baseline",
+      "key": "production-home-desktop-1",
+      "at": "2026-12-02T14:25:01.859Z",
+      "score": 72,
+      "LCP": 1616.1770000000001,
+      "FCP": 821.403,
+      "TBT": 368,
+      "CLS": 0.10428211861191373,
+      "speedIndex": 1669.4548471509245,
+      "bytes": 1560505,
+      "benchmark": 928,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-after",
+      "status": "earlier candidate / incomplete provider dependency; excluded from final comparison",
+      "key": "production-home-mobile-1",
+      "at": "2026-12-02T15:06:57.882Z",
+      "score": 62,
+      "LCP": 3620.8685,
+      "FCP": 1254.8685,
+      "TBT": 1909.0000000000005,
+      "CLS": 0,
+      "speedIndex": 2049.78998358906,
+      "bytes": 675618,
+      "benchmark": 1329,
+      "cache": "HIT",
+      "blockedUnknownDependencies": [
+        {
+          "url": "https://www.clarity.ms/tag/z9d5iuilvn",
+          "method": "GET",
+          "type": "script",
+          "outcome": "blocked-unknown"
+        }
+      ]
+    },
+    {
+      "cohort": "native-after",
+      "status": "earlier candidate / incomplete provider dependency; excluded from final comparison",
+      "key": "production-home-mobile-2",
+      "at": "2026-12-02T15:07:09.859Z",
+      "score": 72,
+      "LCP": 2436.9435,
+      "FCP": 1236.9434999999999,
+      "TBT": 1363,
+      "CLS": 0,
+      "speedIndex": 1729.8067143382568,
+      "bytes": 675550,
+      "benchmark": 1307,
+      "cache": "HIT",
+      "blockedUnknownDependencies": [
+        {
+          "url": "https://www.clarity.ms/tag/z9d5iuilvn",
+          "method": "GET",
+          "type": "script",
+          "outcome": "blocked-unknown"
+        }
+      ]
+    },
+    {
+      "cohort": "native-after",
+      "status": "earlier candidate / incomplete provider dependency; excluded from final comparison",
+      "key": "production-home-mobile-3",
+      "at": "2026-12-02T15:07:21.742Z",
+      "score": 70,
+      "LCP": 2446.773,
+      "FCP": 1246.7730000000001,
+      "TBT": 1842.5,
+      "CLS": 0,
+      "speedIndex": 1676.1812060913353,
+      "bytes": 675474,
+      "benchmark": 1174,
+      "cache": "HIT",
+      "blockedUnknownDependencies": [
+        {
+          "url": "https://www.clarity.ms/tag/z9d5iuilvn",
+          "method": "GET",
+          "type": "script",
+          "outcome": "blocked-unknown"
+        }
+      ]
+    },
+    {
+      "cohort": "native-after",
+      "status": "earlier candidate / incomplete provider dependency; excluded from final comparison",
+      "key": "production-join-mobile-1",
+      "at": "2026-12-02T15:07:33.746Z",
+      "score": 77,
+      "LCP": 1244.471,
+      "FCP": 1244.471,
+      "TBT": 1062.9999999999995,
+      "CLS": 0.0005668769932215328,
+      "speedIndex": 1244.471,
+      "bytes": 573183,
+      "benchmark": 1136.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": [
+        {
+          "url": "https://www.clarity.ms/tag/z9d5iuilvn",
+          "method": "GET",
+          "type": "script",
+          "outcome": "blocked-unknown"
+        }
+      ]
+    },
+    {
+      "cohort": "native-after",
+      "status": "earlier candidate / incomplete provider dependency; excluded from final comparison",
+      "key": "production-nye-mobile-1",
+      "at": "2026-12-02T15:07:43.765Z",
+      "score": 53,
+      "LCP": 8168.366,
+      "FCP": 1259.366,
+      "TBT": 1044,
+      "CLS": 0.001651503024365251,
+      "speedIndex": 1451.7510138143125,
+      "bytes": 1376403,
+      "benchmark": 1247,
+      "cache": "HIT",
+      "blockedUnknownDependencies": [
+        {
+          "url": "https://www.clarity.ms/tag/z9d5iuilvn",
+          "method": "GET",
+          "type": "script",
+          "outcome": "blocked-unknown"
+        }
+      ]
+    },
+    {
+      "cohort": "native-after",
+      "status": "earlier candidate / incomplete provider dependency; excluded from final comparison",
+      "key": "production-catalog-mobile-1",
+      "at": "2026-12-02T15:07:55.045Z",
+      "score": 56.99999999999999,
+      "LCP": 7454.804,
+      "FCP": 1989.304,
+      "TBT": 698.5,
+      "CLS": 0,
+      "speedIndex": 2695.2607116884965,
+      "bytes": 1272108,
+      "benchmark": 1159,
+      "cache": "HIT",
+      "blockedUnknownDependencies": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Passion%20One%3Aregular%2C700%2C900%7CMontserrat%3A100%2C200%2C300%2Cregular%2C500%2C600%2C700%2C800%2C900%2C100italic%2C200italic%2C300italic%2Citalic%2C500italic%2C600italic%2C700italic%2C800italic%2C900italic&subset=latin%2Clatin-ext&display=swap",
+          "method": "GET",
+          "type": "stylesheet",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/500/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/700/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/800/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        }
+      ]
+    },
+    {
+      "cohort": "native-after",
+      "status": "earlier candidate / incomplete provider dependency; excluded from final comparison",
+      "key": "production-product-mobile-1",
+      "at": "2026-12-02T15:08:09.473Z",
+      "score": 56.00000000000001,
+      "LCP": 6210.288500000001,
+      "FCP": 2020.2885,
+      "TBT": 878,
+      "CLS": 0,
+      "speedIndex": 2020.2885,
+      "bytes": 953754,
+      "benchmark": 1175.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Passion%20One%3Aregular%2C700%2C900%7CMontserrat%3A100%2C200%2C300%2Cregular%2C500%2C600%2C700%2C800%2C900%2C100italic%2C200italic%2C300italic%2Citalic%2C500italic%2C600italic%2C700italic%2C800italic%2C900italic&subset=latin%2Clatin-ext&display=swap",
+          "method": "GET",
+          "type": "stylesheet",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/500/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/700/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/800/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin-ext/500/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        }
+      ]
+    },
+    {
+      "cohort": "native-after",
+      "status": "earlier candidate / incomplete provider dependency; excluded from final comparison",
+      "key": "production-home-desktop-1",
+      "at": "2026-12-02T15:08:19.783Z",
+      "score": 99,
+      "LCP": 750.6279999999999,
+      "FCP": 364.628,
+      "TBT": 101.99999999999994,
+      "CLS": 1.556890815165047e-05,
+      "speedIndex": 739.1729941801402,
+      "bytes": 1089027,
+      "benchmark": 1214,
+      "cache": "HIT",
+      "blockedUnknownDependencies": [
+        {
+          "url": "https://www.clarity.ms/tag/z9d5iuilvn",
+          "method": "GET",
+          "type": "script",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/9z78/?fps=fe",
+          "method": "GET",
+          "type": "script",
+          "outcome": "blocked-unknown"
+        }
+      ]
+    },
+    {
+      "cohort": "native-final",
+      "status": "qualified earlier intermediate candidate; not current release",
+      "key": "production-home-mobile-1",
+      "at": "2026-12-02T15:41:20.520Z",
+      "score": 74,
+      "LCP": 2290.1215,
+      "FCP": 1240.1215,
+      "TBT": 1212.0000000000002,
+      "CLS": 0,
+      "speedIndex": 1606.833031952156,
+      "bytes": 675684,
+      "benchmark": 1672.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-final",
+      "status": "qualified earlier intermediate candidate; not current release",
+      "key": "production-home-mobile-2",
+      "at": "2026-12-02T15:41:32.583Z",
+      "score": 70,
+      "LCP": 2187.017,
+      "FCP": 1241.017,
+      "TBT": 2047,
+      "CLS": 0.06442161226463393,
+      "speedIndex": 1691.4757706034452,
+      "bytes": 674836,
+      "benchmark": 896.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-final",
+      "status": "qualified earlier intermediate candidate; not current release",
+      "key": "production-home-mobile-3",
+      "at": "2026-12-02T15:41:44.140Z",
+      "score": 75,
+      "LCP": 2366.5515,
+      "FCP": 1241.5515,
+      "TBT": 1119.9999999999995,
+      "CLS": 0.0009711636886905587,
+      "speedIndex": 1541.4918094047805,
+      "bytes": 675747,
+      "benchmark": 1361,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-final",
+      "status": "qualified earlier intermediate candidate; not current release",
+      "key": "production-join-mobile-1",
+      "at": "2026-12-02T15:41:54.299Z",
+      "score": 88,
+      "LCP": 1234.772,
+      "FCP": 1234.772,
+      "TBT": 488,
+      "CLS": 0.0011638060400642517,
+      "speedIndex": 1234.772,
+      "bytes": 573333,
+      "benchmark": 1377.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-final",
+      "status": "qualified earlier intermediate candidate; not current release",
+      "key": "production-nye-mobile-1",
+      "at": "2026-12-02T15:42:03.540Z",
+      "score": 55.00000000000001,
+      "LCP": 7995.55,
+      "FCP": 1268.05,
+      "TBT": 908,
+      "CLS": 0,
+      "speedIndex": 2239.6721335190186,
+      "bytes": 1376344,
+      "benchmark": 1235.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-final",
+      "status": "earlier candidate / incomplete provider dependency; excluded from final comparison",
+      "key": "production-catalog-mobile-1",
+      "at": "2026-12-02T15:42:13.847Z",
+      "score": 56.00000000000001,
+      "LCP": 7280.871999999999,
+      "FCP": 2053.872,
+      "TBT": 699.5,
+      "CLS": 0,
+      "speedIndex": 3253.09199804096,
+      "bytes": 1274707,
+      "benchmark": 1078,
+      "cache": "HIT",
+      "blockedUnknownDependencies": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Passion%20One%3Aregular%2C700%2C900%7CMontserrat%3A100%2C200%2C300%2Cregular%2C500%2C600%2C700%2C800%2C900%2C100italic%2C200italic%2C300italic%2Citalic%2C500italic%2C600italic%2C700italic%2C800italic%2C900italic&subset=latin%2Clatin-ext&display=swap",
+          "method": "GET",
+          "type": "stylesheet",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/500/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/700/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/800/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        }
+      ]
+    },
+    {
+      "cohort": "native-final",
+      "status": "earlier candidate / incomplete provider dependency; excluded from final comparison",
+      "key": "production-product-mobile-1",
+      "at": "2026-12-02T15:42:27.028Z",
+      "score": 62,
+      "LCP": 4293.807,
+      "FCP": 1139.807,
+      "TBT": 1196.4999999999998,
+      "CLS": 0,
+      "speedIndex": 1602.8451529681304,
+      "bytes": 932565,
+      "benchmark": 1548,
+      "cache": "HIT",
+      "blockedUnknownDependencies": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Passion%20One%3Aregular%2C700%2C900%7CMontserrat%3A100%2C200%2C300%2Cregular%2C500%2C600%2C700%2C800%2C900%2C100italic%2C200italic%2C300italic%2Citalic%2C500italic%2C600italic%2C700italic%2C800italic%2C900italic&subset=latin%2Clatin-ext&display=swap",
+          "method": "GET",
+          "type": "stylesheet",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/500/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/800/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/passion-one/5.2.8/latin/900/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/700/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin-ext/500/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        }
+      ]
+    },
+    {
+      "cohort": "native-final",
+      "status": "qualified earlier intermediate candidate; not current release",
+      "key": "production-home-desktop-1",
+      "at": "2026-12-02T15:42:36.661Z",
+      "score": 99,
+      "LCP": 846.155,
+      "FCP": 358.155,
+      "TBT": 91.5,
+      "CLS": 0.01334990281061203,
+      "speedIndex": 733.1453285750763,
+      "bytes": 902702,
+      "benchmark": 1660.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-accepted",
+      "status": "qualified current release",
+      "key": "production-home-mobile-1",
+      "at": "2026-12-02T16:19:13.029Z",
+      "score": 89,
+      "LCP": 2162.3995,
+      "FCP": 1333.3995,
+      "TBT": 392,
+      "CLS": 0,
+      "speedIndex": 1565.9011374428842,
+      "bytes": 517618,
+      "benchmark": 1987.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-accepted",
+      "status": "qualified current release",
+      "key": "production-home-mobile-2",
+      "at": "2026-12-02T16:19:22.533Z",
+      "score": 89,
+      "LCP": 2179.636,
+      "FCP": 1279.636,
+      "TBT": 411,
+      "CLS": 0,
+      "speedIndex": 1919.1856206443074,
+      "bytes": 517233,
+      "benchmark": 1959.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-accepted",
+      "status": "qualified current release",
+      "key": "production-home-mobile-3",
+      "at": "2026-12-02T16:19:32.096Z",
+      "score": 84,
+      "LCP": 3426.691,
+      "FCP": 1397.691,
+      "TBT": 318,
+      "CLS": 0,
+      "speedIndex": 1601.7855648325067,
+      "bytes": 517261,
+      "benchmark": 1916.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-accepted",
+      "status": "qualified current release",
+      "key": "production-join-mobile-1",
+      "at": "2026-12-02T16:19:40.876Z",
+      "score": 94,
+      "LCP": 1267.518,
+      "FCP": 1267.518,
+      "TBT": 265,
+      "CLS": 0.001982493199802646,
+      "speedIndex": 1267.518,
+      "bytes": 414746,
+      "benchmark": 2022.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-accepted",
+      "status": "qualified current release",
+      "key": "production-nye-mobile-1",
+      "at": "2026-12-02T16:19:48.687Z",
+      "score": 74,
+      "LCP": 5851.722,
+      "FCP": 1257.722,
+      "TBT": 229.5,
+      "CLS": 0,
+      "speedIndex": 1868.9630721338585,
+      "bytes": 1217959,
+      "benchmark": 1815.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-accepted",
+      "status": "earlier candidate / incomplete provider dependency; excluded from final comparison",
+      "key": "production-catalog-mobile-1",
+      "at": "2026-12-02T16:19:57.146Z",
+      "score": 72,
+      "LCP": 6867.8240000000005,
+      "FCP": 1809.824,
+      "TBT": 203.5,
+      "CLS": 0,
+      "speedIndex": 2483.216891957736,
+      "bytes": 1314779,
+      "benchmark": 2055,
+      "cache": "HIT",
+      "blockedUnknownDependencies": [
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/500/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/700/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/800/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        }
+      ]
+    },
+    {
+      "cohort": "native-accepted",
+      "status": "earlier candidate / incomplete provider dependency; excluded from final comparison",
+      "key": "production-product-mobile-1",
+      "at": "2026-12-02T16:20:08.665Z",
+      "score": 60,
+      "LCP": 4794.959,
+      "FCP": 1497.959,
+      "TBT": 1018.4999999999998,
+      "CLS": 0,
+      "speedIndex": 2448.428629620429,
+      "bytes": 972554,
+      "benchmark": 1557.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": [
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/500/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/700/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin/800/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/passion-one/5.2.8/latin/900/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        },
+        {
+          "url": "https://krawlthroughkrakow.com/cf-fonts/s/montserrat/5.2.8/latin-ext/500/normal.woff2",
+          "method": "GET",
+          "type": "font",
+          "outcome": "blocked-unknown"
+        }
+      ]
+    },
+    {
+      "cohort": "native-accepted",
+      "status": "qualified current release",
+      "key": "production-home-desktop-1",
+      "at": "2026-12-02T16:20:18.457Z",
+      "score": 96,
+      "LCP": 870.6725,
+      "FCP": 373.6725,
+      "TBT": 140.5,
+      "CLS": 0.01334990281061203,
+      "speedIndex": 861.8784034940336,
+      "bytes": 744531,
+      "benchmark": 1510.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-font-complete",
+      "status": "qualified current release",
+      "key": "production-catalog-mobile-1",
+      "at": "2026-12-02T16:22:39.320Z",
+      "score": 69,
+      "LCP": 7425.253500000001,
+      "FCP": 1406.2535,
+      "TBT": 307,
+      "CLS": 0,
+      "speedIndex": 2417.127934390371,
+      "bytes": 1372929,
+      "benchmark": 1883.5,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    },
+    {
+      "cohort": "native-font-complete",
+      "status": "qualified current release",
+      "key": "production-product-mobile-1",
+      "at": "2026-12-02T16:22:51.372Z",
+      "score": 84,
+      "LCP": 3388.52,
+      "FCP": 1888.52,
+      "TBT": 288.5,
+      "CLS": 0,
+      "speedIndex": 1888.52,
+      "bytes": 1071787,
+      "benchmark": 2012,
+      "cache": "HIT",
+      "blockedUnknownDependencies": []
+    }
+  ],
+  "crawl": {
+    "requested": 146,
+    "received": 146,
+    "errors": 0,
+    "directHTML": 143,
+    "managedRoutes": 116,
+    "managedReceived": 116,
+    "non200": [],
+    "missingTitle": [],
+    "missingDescription": [
+      "/hostel-hangover-cure/"
+    ],
+    "missingCanonical": [
+      "/krakow-team-building-activities/"
+    ],
+    "noindex": [],
+    "missingH1": [],
+    "multipleH1": [
+      "/terms-and-conditions/"
+    ],
+    "schemaErrors": [],
+    "duplicateTitles": [
+      {
+        "value": "Krawl Through Krakow | Best Pub Crawl in Krakow",
+        "routes": [
+          "/",
+          "/krakow-pub-crawl/"
+        ]
+      }
+    ],
+    "duplicateDescriptions": [
+      {
+        "value": "Meet new people on a Krakow pub crawl with one hour of open bar, VIP entry to 4-5 bars and clubs, local guides and a photographer. Starts at 9 PM. 120 PLN.",
+        "routes": [
+          "/",
+          "/krakow-pub-crawl/"
+        ]
+      },
+      {
+        "value": "A locally operated Krakow experience, ready to become the best part of your trip",
+        "routes": [
+          "/store2/airport-transfer-42/",
+          "/store2/beauty-the-beast-stag-45/",
+          "/store2/bottomless-brunch-29/",
+          "/store2/brewery-tour-40/",
+          "/store2/cycle-tour-50/",
+          "/store2/dwarf-arrest-38/",
+          "/store2/kazimierz-pub-crawl-33/",
+          "/store2/kidnapping-stag-prank-39/",
+          "/store2/krakow-late-night-bites-polish-street-food-and-drinks-tour-49/",
+          "/store2/morning-wake-up-47/",
+          "/store2/paintball-35/",
+          "/store2/party-bus-46/",
+          "/store2/polish-vodka-tasting-44/",
+          "/store2/shooting-range-34/",
+          "/store2/strip-club-36/"
+        ]
+      },
+      {
+        "value": "Discover Kraków nightlife: bars, clubs, games, and unforgettable moments. A locally operated Krakow experience, ready to become the best part of your trip. Open bar with unlimited drinks for 1...",
+        "routes": [
+          "/store2/private-pub-crawl-31/",
+          "/store2/pub-crawl-28/"
+        ]
+      }
+    ],
+    "stagingLinks": [],
+    "archiveWrapperLinks": [],
+    "images": 991,
+    "imagesMissingAlt": 3
+  },
+  "internalLegacyStoreLinks": 0,
+  "ui": {
+    "views": 9,
+    "stylesheetsByteExact": 9,
+    "axeViolations": 0,
+    "forwardedWrites": 0,
+    "noticeSHA256": "48fb447b3fa5519be972f34921eb13d8f728c57e8944103281ddaeda4aac707d"
+  },
+  "hosting": {
+    "uniqueTargets": 77,
+    "independentFTPSTargetReads": 77,
+    "otherExistingFilesExact": 2385,
+    "otherSelectedDatabaseTablesExact": true,
+    "selectedOptions": 119,
+    "receiptRows": 8,
+    "earlierReceiptRowsPreserved": 6,
+    "stagingSourceWitnessesExact": 29,
+    "temporaryHelpersIndependentlyAbsent": 42,
+    "archives": [
+      {
+        "folder": "production-release-v2",
+        "members": 97,
+        "sha256": "6174edc47cfb9a8e0ae4471358141cec4c47f9c80bc7c23d41c4f08cd2de3eb1",
+        "allMembersReopened": true
+      },
+      {
+        "folder": "followup-release",
+        "members": 11,
+        "sha256": "977dba9ae0aba48e767f2dc5c5a48a4ef3c72707c968bfaaf4321d7ac2a4f5f3",
+        "allMembersReopened": true
+      },
+      {
+        "folder": "producer-release",
+        "members": 11,
+        "sha256": "987ab0e69358be2199aad41153feeb0338fd61f9ced87d8d54f8a97d7c234c16",
+        "allMembersReopened": true
+      }
+    ]
+  },
+  "remaining": [
+    "NYE mobile LCP5852ms and catalog7425ms remain slow.",
+    "One Home mobile sample3427ms remains in the three-sample set.",
+    "Field INP/Core Web Vitals, rankings and conversions need real-user observation; no new Search Console/Ahrefs history is manufactured.",
+    "Production physical-phone review has not been reported; previous staging review retains its date/scope.",
+    "Current crawl still has one missing description, one missing canonical, an owner-selected multi-H1 Terms page and duplicate product descriptions."
+  ],
+  "providerMaintenance": "The exact version41 Google bridge retains the reviewed Ads/linking/orderId/value mapping. Future GTM account changes require coordinated bridge review; no account publication is imported automatically.",
+  "sourceToolingFollowup": {
+    "nativeFileCases": 13,
+    "priorToolNegativeRegressions": 2,
+    "applyAndRollbackFileCeiling": 3,
+    "ordering": "Dependencies before known controllers on activation; exact reverse order on rollback.",
+    "productionFilesChangedAfterAcceptance": 0,
+    "earlierBranchRun": {
+      "id": 46926460439,
+      "conclusion": "cancelled for source safety correction",
+      "notAcceptedAsComplete": true
+    }
+  }
+}

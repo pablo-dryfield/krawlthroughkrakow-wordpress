@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "updatedOn": "2026-12-02",
-  "websiteProductionReleases": 2,
+  "websiteProductionReleases": 3,
   "remainingWork": {
-    "revision": 170,
+    "revision": 172,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision 170 records verified staging hero and critical icon delivery, reproducible controlled mobile LCP below 2.5 seconds, all slower samples and rendering tradeoffs. Production, D08, account settings, retained data, the original 40 criteria/states and eight historical batches remain protected.",
+    "changeRule": "Revision 172 records the verified authorized production performance/consent/Ecwid release. Original ticket criteria, historical batches, closed decisions and dated evidence remain unchanged; field performance and the remaining template/metadata opportunities are not certified complete.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,37 @@
       }
     ]
   },
-  "current": "Delivery 104 verifies the staging mobile hero and critical icon delivery from b0cf153. The approved artwork, wording, layout, menus, booking, forms, consent and tracking remain. Three matched mobile pairs reach a 2.405-second median LCP, with every final sample below 2.5 seconds and 24.4% less data. Six live staging samples have a 2.365-second median versus 4.032 seconds before; the slower 3.412-second result remains included. Blocking and layout costs did not consistently improve, and no field or universal gain is claimed. Seven responsive AVIFs retain SVG fallback; the small icon face retains all 409 original glyphs through the full-font fallback. The full build, source contracts, visual, accessibility and native-cache checks pass. Only two existing application files change; 2,531 others remain exact. Independent readback preserves 2,452 other hosting files and the selected WordPress, Ecwid-retention and consent state. The 14-member backup reopens and all 23 helpers are independently absent. Two distinct native cache scopes and three narrow edge requests complete without repeating a successful purge. All 48 new lab rows, rejected trials and earlier report chapters remain retained. Both roadmaps are revision 170: 104 verified staging website deliveries, two historical production releases and 109 records. Original ticket criteria, eight historical batches, production, D08, provider settings, historical data and closed decisions stay protected. One consolidated PR and required PR/main CI follow this dated staging checkpoint.",
+  "current": "Production release 3 verifies the reviewed performance/consent/Ecwid promotion and production-specific Google, Clarity, public-rendering and incoming-link compatibility. The compact light-green cookie icon and pink panels retain notice identity, choices, readable Reject, keyboard controls and live form transport. Nine production UI views, 42 normal responses/21 warmed HITs, 146 public routes/all 116 managed pages, ten native journey checks and 19 isolated commerce scenarios pass without real submissions, orders or tracking events. Final independent readback verifies 77 unique targets, 2,385 other existing files, selected database state except the approved Ecwid active entry, prior receipt hashes and three reopened archives (97/11/11 members); all 42 recorded helpers are absent. Mobile Home transfer falls from 1,483,210 to 517,261 bytes median. Chronological LCP is 7.411 to 2.180 seconds and blocking 2,290 to 392 ms; machine benchmarks differ materially and the slower 3.427-second Home sample remains. NYE and catalog remain slow, and current crawl metadata gaps remain recorded. Both roadmaps are revision 172: 105 staging deliveries, three production releases and 111 records. Original criteria/states, D08, accounts, active commerce, forms, historical data and closed decisions retain their scopes. One consolidated PR and required PR/main checks follow this verified hosting checkpoint.",
   "deliveries": [
+    {
+      "id": "production-performance-consent-20261202",
+      "title": "Production performance, compact consent and retired Ecwid compatibility",
+      "workstreams": [
+        "D01",
+        "D03",
+        "T01"
+      ],
+      "stage": "live_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-02",
+      "summary": "Production release 3 verifies the reviewed performance/consent/Ecwid promotion and production-specific Google, Clarity, public-rendering and incoming-link compatibility. The compact light-green cookie icon and pink panels retain notice identity, choices, readable Reject, keyboard controls and live form transport. Nine production UI views, 42 normal responses/21 warmed HITs, 146 public routes/all 116 managed pages, ten native journey checks and 19 isolated commerce scenarios pass without real submissions, orders or tracking events. Final independent readback verifies 77 unique targets, 2,385 other existing files, selected database state except the approved Ecwid active entry, prior receipt hashes and three reopened archives (97/11/11 members); all 42 recorded helpers are absent. Mobile Home transfer falls from 1,483,210 to 517,261 bytes median. Chronological LCP is 7.411 to 2.180 seconds and blocking 2,290 to 392 ms; machine benchmarks differ materially and the slower 3.427-second Home sample remains. NYE and catalog remain slow, and current crawl metadata gaps remain recorded. Both roadmaps are revision 172: 105 staging deliveries, three production releases and 111 records. Original criteria/states, D08, accounts, active commerce, forms, historical data and closed decisions retain their scopes. One consolidated PR and required PR/main checks follow this verified hosting checkpoint.",
+      "remaining": "Source PR/required PR/main CI follow. NYE/catalog mobile LCP, slower Home consistency, duplicate product metadata and real-user field observation remain opportunities. Future GTM account changes require coordinated review of the exact code bridge. No D01, ranking, conversion, legal or whole-plan completion is claimed.",
+      "evidence": "production-performance-2026-12-02/README.md"
+    },
+    {
+      "id": "compact-consent-ui-20261202",
+      "title": "Compact cookie icon and clearer pink consent panels",
+      "workstreams": [
+        "D01",
+        "D03"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-02",
+      "summary": "Delivery105 verifies the compact light-green cookie icon and refined pink consent panels on staging from b32aa4a. Four UI files change; the canonical notice/hash, consent engine, choices and receipt format remain exact. The 44px accessible icon retains its name, keyboard focus and reopening action. White preference cards, large white headings and softer dark-plum text pass the relevant contrast checks; Accept all is black and secondary panel buttons stay white. Four local and six hosted views pass keyboard, fit and automated accessibility checks with zero forwarded writes. Six actual CSS responses match; 36 normal document responses include18 warmed HITs. Independent readback verifies all four targets,2458 other hosting files,selected WordPress state,all four existing receipt rows and the10-member backup. Two distinct owner-directed frozen UI candidates each receive their own bounded staging cache refresh; earlier failures and backups remain. All28 temporary staging helpers and the production read-only snapshot helper are independently absent. Production application/configuration/database state remains unchanged; its explicitly authorized promotion and further performance work continue. Both roadmaps are revision171:105 staging website deliveries,two production releases,110 records. D08,provider settings,live forms/commerce,retained data,original ticket criteria and closed decisions retain their scopes.",
+      "remaining": "Production promotion and further measured performance work are in progress. This cosmetic change does not certify a speed or field-performance gain. Preserve live forms, consent choices, accounts, retained data and closed decisions.",
+      "evidence": "production-performance-2026-12-02/README.md"
+    },
     {
       "id": "mobile-hero-performance-20261202",
       "title": "Mobile hero and icon delivery: controlled LCP below 2.5 seconds",
@@ -2015,7 +2044,7 @@
     }
   ],
   "view": {
-    "summary": "102 verified staging website deliveries / 107 records. Original eight SEO batches remain complete. Tracking/withdrawal fix is staging-verified; owner-requested Ecwid retirement, real-phone review and consolidated source closure continue.",
+    "summary": "105 verified staging deliveries / 111 records; three verified production releases. Refined consent UI and production performance promotion are verified. Slower Home visits, NYE/catalog speed and current metadata opportunities remain explicit.",
     "focus": [
       "D03",
       "D06",
