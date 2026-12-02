@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<?php ob_start(); wp_head(); echo KTK_Storefront::performance_head_html( ob_get_clean() ); ?>
+	<?php ob_start(); wp_head(); $ktk_storefront_head = ob_get_clean(); echo method_exists( 'KTK_Storefront', 'performance_head_html' ) ? KTK_Storefront::performance_head_html( $ktk_storefront_head ) : $ktk_storefront_head; ?>
 </head>
 <body <?php body_class(); ?>>
 	<?php wp_body_open(); ?>
