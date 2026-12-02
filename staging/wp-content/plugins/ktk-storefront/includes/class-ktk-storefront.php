@@ -35,6 +35,8 @@ final class KTK_Storefront {
 		add_filter( 'body_class', array( __CLASS__, 'filter_body_class' ) );
 		add_filter( 'rocket_exclude_css', array( __CLASS__, 'exclude_rocket_css' ) );
 		add_filter( 'style_loader_tag', array( __CLASS__, 'public_style_tag' ), 10, 2 );
+		// Google Fonts optimization runs on rocket_buffer at priority 17, after wp_head.
+		add_filter( 'rocket_buffer', array( __CLASS__, 'performance_head_html' ), PHP_INT_MAX );
 		add_filter( 'rocket_exclude_js', array( __CLASS__, 'exclude_rocket_js' ) );
 		add_filter( 'rocket_exclude_defer_js', array( __CLASS__, 'exclude_rocket_js' ) );
 		add_filter( 'rocket_delay_js_exclusions', array( __CLASS__, 'exclude_rocket_js' ) );
@@ -187,9 +189,12 @@ final class KTK_Storefront {
 			$url = parse_url( html_entity_decode( $href, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
 			if ( ! is_array( $url ) || ( $url['scheme'] ?? '' ) !== 'https' || ( $url['host'] ?? '' ) !== 'fonts.googleapis.com'
 				|| ( $url['path'] ?? '' ) !== '/css' || isset( $url['user'] ) || isset( $url['pass'] ) || isset( $url['port'] ) || isset( $url['fragment'] ) ) { return $match[0]; }
-			if ( count( explode( '&', $url['query'] ?? '' ) ) !== 3 ) { return $match[0]; }
 			parse_str( $url['query'] ?? '', $query );
-			$known = array( 'family' => 'Passion One:regular,700,900|Montserrat:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic', 'subset' => 'latin,latin-ext', 'display' => 'swap' );
+			$display = array_key_exists( 'display', $query );
+			if ( count( explode( '&', $url['query'] ?? '' ) ) !== count( $query ) || ( $display && $query['display'] !== 'swap' ) ) { return $match[0]; }
+			unset( $query['display'] );
+			$known = array( 'family' => 'Passion One:regular,700,900|Montserrat:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic', 'subset' => 'latin,latin-ext' );
+			ksort( $query ); ksort( $known );
 			return $query === $known ? '' : $match[0];
 		}, $html );
 	}

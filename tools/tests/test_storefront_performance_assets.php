@@ -21,12 +21,16 @@ $GLOBALS['query']['ktk_storefront_path']='';
 ob_start(); ktk_site_gtm_head(); $public=ob_get_clean();
 check_perf(substr_count($public,'id="ktk-google-ads-loader"')===1 && substr_count($public,'id="ktk-google-ads-config"')===1 && substr_count($public,'id="ktk-google-bridge"')===1,'Public producer supplies one aware loader, configuration and unchanged bridge');
 check_perf(!str_contains($public,'id="ktk-gtm-loader"') && !str_contains($public,'async src="https://www.googletagmanager.com/gtag/js'),'No unconditional duplicate Google library');
+check_perf(str_contains($public,'id="ktk-google-ads-loader" class="_iub_cs_skip" nowprocket') && str_contains($public,'id="ktk-google-ads-config" class="_iub_cs_skip" nowprocket'),'Public Google initialization retains the previous immediate execution boundary through Rocket');
 preg_match('~<script id="ktk-google-ads-loader"[^>]*>\s*(.*?)\s*</script>~s',$public,$loader);
 check_perf(hash('sha256',"\n".$loader[1]."\n")==='e8702fb3e16dc9abee75e2392a2f8c739839654541fcf328f1bed290d063aa73','Aware fallback body stays exact');
 $family='Passion One:regular,700,900|Montserrat:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic';
 $font='https://fonts.googleapis.com/css?'.http_build_query(array('family'=>$family,'subset'=>'latin,latin-ext','display'=>'swap'));
 $link='<link rel="stylesheet" href="'.esc_attr($font).'">';$local='<link rel="stylesheet" href="/wp-content/plugins/ktk-storefront/assets/storefront.css">';
 check_perf(KTK_Storefront::performance_head_html($local.$link)===$local,'Remove exact unused font stylesheet when the complete local faces are present');
+check_perf(KTK_Storefront::performance_head_html($local.str_replace('&amp;display=swap','',$link))===$local,'The same original font request is removed before Rocket adds display=swap');
+$reverse='<link rel="stylesheet" href="'.esc_attr('https://fonts.googleapis.com/css?'.http_build_query(array('subset'=>'latin,latin-ext','family'=>$family))).'">';
+check_perf(KTK_Storefront::performance_head_html($local.$reverse)===$local,'Equivalent known parameter order remains eligible without accepting different fonts');
 foreach(array(str_replace('Montserrat','Other',$link),str_replace('https:','http:',$link),str_replace('fonts.googleapis.com','other.test',$link),str_replace('stylesheet','icon',$link),str_replace('css?','css?family=other&amp;',$link))as$unknown)check_perf(KTK_Storefront::performance_head_html($local.$unknown)===$local.$unknown,'Unknown font/dependency retained');
 check_perf(KTK_Storefront::performance_head_html($link)===$link,'Missing local CSS retains original fonts');
 foreach(array('cart','checkout','orders','order-confirmation','account','payment','api','checkout/success','bad/path')as$path){

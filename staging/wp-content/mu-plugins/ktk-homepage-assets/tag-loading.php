@@ -59,8 +59,9 @@ function ktk_homepage_storefront_google_head_html() {
         || ! defined( 'KTK_HOMEPAGE_GOOGLE_ADS_ID' ) || KTK_HOMEPAGE_GOOGLE_ADS_ID !== 'AW-956184209' ) { return null; }
     $bridge = __DIR__ . '/google-direct.js';
     if ( ! is_file( $bridge ) || hash_file( 'sha256', $bridge ) !== '00d08d1ab91db406493eca06e8faed3f7bca249fbf8a2a0ca225f9db12c6b271' ) { return null; }
-    return ktk_homepage_google_ads_loader_html()
-        . '<script id="ktk-google-ads-config" class="_iub_cs_skip">window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag(\'js\',new Date());window.gtag(\'config\',\'AW-956184209\');</script>'
+    $loader = str_replace( '<script id="ktk-google-ads-loader" class="_iub_cs_skip">', '<script id="ktk-google-ads-loader" class="_iub_cs_skip" nowprocket data-cfasync="false">', ktk_homepage_google_ads_loader_html() );
+    return $loader
+        . '<script id="ktk-google-ads-config" class="_iub_cs_skip" nowprocket data-cfasync="false">window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag(\'js\',new Date());window.gtag(\'config\',\'AW-956184209\');</script>'
         . '<script id="ktk-google-bridge" class="_iub_cs_skip" nowprocket data-cfasync="false">' . file_get_contents( $bridge ) . '</script>';
 }
 
