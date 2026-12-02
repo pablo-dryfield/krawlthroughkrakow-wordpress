@@ -1,3 +1,7 @@
+## Verified staging responsiveness cache scope - 2 December 2026
+
+One successful native refresh covers 117 content/alias directories and four existing staging-root index files. The initial local profile-file failure occurs before a native cache request; its snapshot helper is removed and the failure retained. Three successful edge requests cover 102 precise staging prefixes (including two exact JavaScript paths) and 16 home/device objects. No application reupload, repeated successful purge, store/production/global/CSS/SVG/rules/DNS/provider/account change or retained-data cleanup occurs. All 118 routes pass 708 normal/warm responses with 354 warmed HITs and four byte-exact script reads. [Evidence](../seo/homepage-responsiveness-2026-12-02/README.md).
+
 ## Verified menu/font/Google staging cache scope - 2 December2026
 
 One native refresh removes only117 affected content/alias cache directories and four existing staging-root index HTML files. Three authenticated edge requests cover103 precise staging prefixes(including three exact CSS paths and the homepage alias)and16 home/device objects. No store,production,global,SVG-rule,provider/account or retained-data change occurs. Effective118-route verification covers828 responses/354 warmed HITs and eight exact asset reads. Two overlapping first-warm observations are followed only by their two sequential read-only HIT checks; the original DNS/CP1252 failures and recovery evidence remain. [Evidence](../seo/mobile-performance-round3-2026-12-01/README.md).

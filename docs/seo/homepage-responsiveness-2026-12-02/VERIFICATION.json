@@ -1,0 +1,507 @@
+{
+  "verified": true,
+  "verifiedOn": "2026-12-02",
+  "environment": "staging",
+  "applicationCommit": "a2bd2cad6a7d612c232134d8512e82a91a510c76",
+  "applicationTargets": {
+    "ktk-code-pages-assets/runtime.js": [
+      "b3d28e275700096d19a94df6737cbd3a91edde98d65d2747d06f5fd302c54745",
+      "5dc680638c9df4d39108795abe31e2042e3629ad91c0a17393777fd116873d69"
+    ],
+    "ktk-homepage-assets/parity.js": [
+      "4e67d961f7f891e13848a5dbd814bba28edd0220d659dee79394667db37b4b16",
+      "248c93110303f24fddacd89a588e7f91a88b5cf0702cc1e4f170762f7936bf53"
+    ],
+    "ktk-homepage-assets/tag-loading.php": [
+      "950764cf24036442b0bad91a93ac78bf6a7e3a479fcfe02090b4e6f577797380",
+      "4668e5379316345e64c7b090f7d13c97d1685b11aed8470dc0ac43d3327723af"
+    ]
+  },
+  "unchangedApplicationFiles": 2526,
+  "protectedHostingFiles": 2450,
+  "selectedOptions": 114,
+  "selectedPosts": 281,
+  "retainedConsentReceipts": 3,
+  "backupMembers": 8,
+  "productionWrites": 0,
+  "productionCohortUnchanged": true,
+  "providerAccountWrites": 0,
+  "realMessages": 0,
+  "realOrders": 0,
+  "sourceContracts": 20,
+  "phpRendererChecks": 1827,
+  "canonicalPagesBuilt": 116,
+  "localViews": 46,
+  "transitionSequences": 2,
+  "pairedScrollStates": 110,
+  "motionPairedStates": 18,
+  "pinchPairedStates": 48,
+  "hostedViews": 6,
+  "googleStates": [
+    "fresh",
+    "reject",
+    "analytics",
+    "marketing",
+    "saved-marketing",
+    "withdraw",
+    "click-gclid",
+    "click-gbraid",
+    "click-wbraid"
+  ],
+  "http": {
+    "routes": 118,
+    "responses": 708,
+    "warmedHits": 354,
+    "assetReads": 4
+  },
+  "cache": {
+    "successfulNativeRefreshes": 1,
+    "contentAndAliasDirectories": 117,
+    "rootIndexFiles": 4,
+    "edgeRequests": 3,
+    "precisePrefixes": 102,
+    "homeDeviceObjects": 16,
+    "initialLocalFailureBeforePurge": true
+  },
+  "nativeMobile": {
+    "before": {
+      "runs": [
+        {
+          "label": "native-before-home-mobile",
+          "run": 1,
+          "origin": "https://krawlthroughkrakow.com/staging/",
+          "variant": "live",
+          "providers": "full",
+          "device": "mobile",
+          "variableFontBlocks": 0,
+          "iconBlocks": 0,
+          "explicitMobileClientHint": "?1",
+          "lighthouseVersion": "13.6.0",
+          "fetchTime": "2026-12-02T00:55:40.160Z",
+          "scores": {
+            "performance": 0.71
+          },
+          "LCP": 4034.7309999999998,
+          "FCP": 1235.731,
+          "TBT": 646,
+          "CLS": 0,
+          "bytes": 682895,
+          "requests": 56,
+          "blocked": 5,
+          "forwardedWrites": 0,
+          "errors": [],
+          "benchmark": 1959
+        },
+        {
+          "label": "native-before-home-mobile",
+          "run": 2,
+          "origin": "https://krawlthroughkrakow.com/staging/",
+          "variant": "live",
+          "providers": "full",
+          "device": "mobile",
+          "variableFontBlocks": 0,
+          "iconBlocks": 0,
+          "explicitMobileClientHint": "?1",
+          "lighthouseVersion": "13.6.0",
+          "fetchTime": "2026-12-02T00:55:49.171Z",
+          "scores": {
+            "performance": 0.84
+          },
+          "LCP": 3157.6265,
+          "FCP": 1301.6264999999999,
+          "TBT": 373.5000000000002,
+          "CLS": 0,
+          "bytes": 682912,
+          "requests": 56,
+          "blocked": 5,
+          "forwardedWrites": 0,
+          "errors": [],
+          "benchmark": 2120
+        },
+        {
+          "label": "native-before-home-mobile",
+          "run": 3,
+          "origin": "https://krawlthroughkrakow.com/staging/",
+          "variant": "live",
+          "providers": "full",
+          "device": "mobile",
+          "variableFontBlocks": 0,
+          "iconBlocks": 0,
+          "explicitMobileClientHint": "?1",
+          "lighthouseVersion": "13.6.0",
+          "fetchTime": "2026-12-02T00:55:57.829Z",
+          "scores": {
+            "performance": 0.71
+          },
+          "LCP": 4922.5265,
+          "FCP": 1229.0405,
+          "TBT": 436,
+          "CLS": 0.004699349431057633,
+          "bytes": 684682,
+          "requests": 56,
+          "blocked": 5,
+          "forwardedWrites": 0,
+          "errors": [],
+          "benchmark": 2042
+        }
+      ],
+      "median": {
+        "LCP": 4034.7309999999998,
+        "FCP": 1235.731,
+        "TBT": 436,
+        "CLS": 0,
+        "bytes": 682912,
+        "benchmark": 2042
+      }
+    },
+    "after": {
+      "runs": [
+        {
+          "label": "native-after-home-mobile",
+          "run": 1,
+          "origin": "https://krawlthroughkrakow.com/staging/",
+          "variant": "live",
+          "providers": "full",
+          "device": "mobile",
+          "variableFontBlocks": 0,
+          "iconBlocks": 0,
+          "explicitMobileClientHint": "?1",
+          "lighthouseVersion": "13.6.0",
+          "fetchTime": "2026-12-02T01:06:58.680Z",
+          "scores": {
+            "performance": 0.73
+          },
+          "LCP": 4035.425999999999,
+          "FCP": 1318.7859999999998,
+          "TBT": 547,
+          "CLS": 0,
+          "bytes": 684950,
+          "requests": 62,
+          "blocked": 5,
+          "forwardedWrites": 0,
+          "errors": [],
+          "benchmark": 1940.5
+        },
+        {
+          "label": "native-after-home-mobile",
+          "run": 2,
+          "origin": "https://krawlthroughkrakow.com/staging/",
+          "variant": "live",
+          "providers": "full",
+          "device": "mobile",
+          "variableFontBlocks": 0,
+          "iconBlocks": 0,
+          "explicitMobileClientHint": "?1",
+          "lighthouseVersion": "13.6.0",
+          "fetchTime": "2026-12-02T01:07:08.454Z",
+          "scores": {
+            "performance": 0.83
+          },
+          "LCP": 1250.2465,
+          "FCP": 1250.2465,
+          "TBT": 693.5000000000002,
+          "CLS": 0,
+          "bytes": 684851,
+          "requests": 62,
+          "blocked": 5,
+          "forwardedWrites": 0,
+          "errors": [],
+          "benchmark": 1793.5
+        },
+        {
+          "label": "native-after-home-mobile",
+          "run": 3,
+          "origin": "https://krawlthroughkrakow.com/staging/",
+          "variant": "live",
+          "providers": "full",
+          "device": "mobile",
+          "variableFontBlocks": 0,
+          "iconBlocks": 0,
+          "explicitMobileClientHint": "?1",
+          "lighthouseVersion": "13.6.0",
+          "fetchTime": "2026-12-02T01:07:17.970Z",
+          "scores": {
+            "performance": 0.74
+          },
+          "LCP": 4065.043,
+          "FCP": 1347.9430000000002,
+          "TBT": 496.8050000000003,
+          "CLS": 0.001051044488898835,
+          "bytes": 685001,
+          "requests": 62,
+          "blocked": 5,
+          "forwardedWrites": 0,
+          "errors": [],
+          "benchmark": 1883.5
+        }
+      ],
+      "median": {
+        "LCP": 4035.425999999999,
+        "FCP": 1318.7859999999998,
+        "TBT": 547,
+        "CLS": 0,
+        "bytes": 684950,
+        "benchmark": 1883.5
+      }
+    }
+  },
+  "frozenStartup": {
+    "pre-round3": {
+      "runs": [
+        {
+          "mode": "pre-round3",
+          "label": "paired-pre-round3-1",
+          "LCP": 7233.145000000002,
+          "FCP": 1822.398,
+          "TBT": 380,
+          "CLS": 0.004699349431057633,
+          "bytes": 884781,
+          "benchmark": 1948.5
+        },
+        {
+          "mode": "pre-round3",
+          "label": "paired-pre-round3-2",
+          "LCP": 6481.202500000001,
+          "FCP": 1832.8350000000003,
+          "TBT": 477.00350000000003,
+          "CLS": 0,
+          "bytes": 885449,
+          "benchmark": 1426.5
+        },
+        {
+          "mode": "pre-round3",
+          "label": "paired-pre-round3-3",
+          "LCP": 6608.6990000000005,
+          "FCP": 1827.6179999999997,
+          "TBT": 674.0230000000013,
+          "CLS": 0,
+          "bytes": 884781,
+          "benchmark": 1102.5
+        }
+      ],
+      "median": {
+        "LCP": 6608.6990000000005,
+        "FCP": 1827.6179999999997,
+        "TBT": 477.00350000000003,
+        "CLS": 0,
+        "bytes": 884781,
+        "benchmark": 1426.5
+      }
+    },
+    "baseline": {
+      "runs": [
+        {
+          "mode": "baseline",
+          "label": "paired-baseline-1",
+          "LCP": 5868.7074999999995,
+          "FCP": 1822.2279999999998,
+          "TBT": 335.923,
+          "CLS": 0,
+          "bytes": 668952,
+          "benchmark": 1830
+        },
+        {
+          "mode": "baseline",
+          "label": "paired-baseline-2",
+          "LCP": 6233.5995,
+          "FCP": 1823.432,
+          "TBT": 1005.4479999999992,
+          "CLS": 0,
+          "bytes": 670620,
+          "benchmark": 1530.5
+        },
+        {
+          "mode": "baseline",
+          "label": "paired-baseline-3",
+          "LCP": 6046.396500000001,
+          "FCP": 1817.188,
+          "TBT": 246.9139999999993,
+          "CLS": 0.004699349431057633,
+          "bytes": 668952,
+          "benchmark": 2010
+        }
+      ],
+      "median": {
+        "LCP": 6046.396500000001,
+        "FCP": 1822.2279999999998,
+        "TBT": 335.923,
+        "CLS": 0,
+        "bytes": 668952,
+        "benchmark": 1830
+      }
+    },
+    "candidate": {
+      "runs": [
+        {
+          "mode": "candidate",
+          "label": "paired-candidate-1",
+          "LCP": 6108.963000000001,
+          "FCP": 1820.11,
+          "TBT": 309,
+          "CLS": 0.004699349431057633,
+          "bytes": 669438,
+          "benchmark": 1809.5
+        },
+        {
+          "mode": "candidate",
+          "label": "paired-candidate-2",
+          "LCP": 6085.436000000001,
+          "FCP": 1816.926,
+          "TBT": 334.5,
+          "CLS": 0,
+          "bytes": 669438,
+          "benchmark": 1921.5
+        },
+        {
+          "mode": "candidate",
+          "label": "paired-candidate-3",
+          "LCP": 5735.438,
+          "FCP": 1812.4880000000003,
+          "TBT": 193.48399999999992,
+          "CLS": 0.004699349431057633,
+          "bytes": 669438,
+          "benchmark": 2055
+        }
+      ],
+      "median": {
+        "LCP": 6085.436000000001,
+        "FCP": 1816.926,
+        "TBT": 309,
+        "CLS": 0.004699349431057633,
+        "bytes": 669438,
+        "benchmark": 1921.5
+      }
+    }
+  },
+  "scroll": {
+    "baseline": {
+      "runs": [
+        {
+          "label": "baseline-scroll-2",
+          "reads": {
+            "measureMotion:offsetTop": 576,
+            "measureMotion:offsetParent": 576,
+            "measureMotion:offsetHeight": 96,
+            "initializeOwnerNavigation:rect": 1,
+            "updateFloatingBooking:rect": 543
+          },
+          "metrics": {
+            "LayoutCount": 23,
+            "RecalcStyleCount": 12,
+            "LayoutDuration": 0.003613,
+            "RecalcStyleDuration": 0.001476,
+            "ScriptDuration": 0.049302,
+            "TaskDuration": 0.22919699999999998
+          }
+        },
+        {
+          "label": "baseline-scroll-3",
+          "reads": {
+            "measureMotion:offsetTop": 540,
+            "measureMotion:offsetParent": 540,
+            "measureMotion:offsetHeight": 90,
+            "initializeOwnerNavigation:rect": 1,
+            "updateFloatingBooking:rect": 540
+          },
+          "metrics": {
+            "LayoutCount": 23,
+            "RecalcStyleCount": 12,
+            "LayoutDuration": 0.004073,
+            "RecalcStyleDuration": 0.002037,
+            "ScriptDuration": 0.050852,
+            "TaskDuration": 0.23472900000000002
+          }
+        },
+        {
+          "label": "baseline-scroll-4",
+          "reads": {
+            "measureMotion:offsetTop": 540,
+            "measureMotion:offsetParent": 540,
+            "measureMotion:offsetHeight": 90,
+            "initializeOwnerNavigation:rect": 1,
+            "updateFloatingBooking:rect": 540
+          },
+          "metrics": {
+            "LayoutCount": 23,
+            "RecalcStyleCount": 12,
+            "LayoutDuration": 0.004741,
+            "RecalcStyleDuration": 0.001697,
+            "ScriptDuration": 0.049991,
+            "TaskDuration": 0.23656300000000002
+          }
+        }
+      ],
+      "median": {
+        "LayoutCount": 23,
+        "RecalcStyleCount": 12,
+        "LayoutDuration": 0.004073,
+        "RecalcStyleDuration": 0.001697,
+        "ScriptDuration": 0.049991,
+        "TaskDuration": 0.23472900000000002
+      }
+    },
+    "candidate": {
+      "runs": [
+        {
+          "label": "candidate-scroll-2",
+          "reads": {
+            "updateFloatingBooking:rect": 365
+          },
+          "metrics": {
+            "LayoutCount": 19,
+            "RecalcStyleCount": 8,
+            "LayoutDuration": 0.003884,
+            "RecalcStyleDuration": 0.001362,
+            "ScriptDuration": 0.030041,
+            "TaskDuration": 0.214233
+          }
+        },
+        {
+          "label": "candidate-scroll-3",
+          "reads": {
+            "updateFloatingBooking:rect": 362
+          },
+          "metrics": {
+            "LayoutCount": 19,
+            "RecalcStyleCount": 8,
+            "LayoutDuration": 0.003825,
+            "RecalcStyleDuration": 0.001316,
+            "ScriptDuration": 0.030586,
+            "TaskDuration": 0.21776
+          }
+        },
+        {
+          "label": "candidate-scroll-4",
+          "reads": {
+            "updateFloatingBooking:rect": 362
+          },
+          "metrics": {
+            "LayoutCount": 19,
+            "RecalcStyleCount": 8,
+            "LayoutDuration": 0.004339,
+            "RecalcStyleDuration": 0.001429,
+            "ScriptDuration": 0.032302,
+            "TaskDuration": 0.232003
+          }
+        }
+      ],
+      "median": {
+        "LayoutCount": 19,
+        "RecalcStyleCount": 8,
+        "LayoutDuration": 0.003884,
+        "RecalcStyleDuration": 0.001362,
+        "ScriptDuration": 0.030586,
+        "TaskDuration": 0.21776
+      }
+    }
+  },
+  "qualifications": [
+    "Frozen native-document controls; not field or real-phone INP.",
+    "Machine benchmark varied substantially; all slower samples remain.",
+    "First startup pair overlapped the tail of a no-JavaScript observer; the last scroll pair overlapped the start of functional verification. No universal causal timing gain is asserted.",
+    "Geometry read counts are direct instrumentation of the same original functions and are the primary work-reduction witness.",
+    "Existing Meta grant/withdraw asynchronous cookie timing is reproduced in both versions and retained. Nine settled conversion/consent states match; consent/provider source stays exact.",
+    "Initial transient-footer, disabled-rAF and missing local cache-profile failures remain retained; the latter precedes any native purge.",
+    "No physical-phone, field INP, ranking, conversion or wider D01 completion is certified."
+  ]
+}
