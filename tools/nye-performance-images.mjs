@@ -50,3 +50,27 @@ export function reviseNyePerformanceImages({key,images}) {
     return {type:'nye-responsive-photo',className:image.className,before,after:picture.outerHTML};
   });
 }
+
+/** Preserve the existing cover photograph while exposing it directly to the HTML scanner. */
+export function reviseNyeHeroPicture({key,background}) {
+  if(key!=='new-years-eve')return [];
+  const heroes=[...document.querySelectorAll('#main-content .et_pb_section_0')];
+  if(heroes.length!==1)throw Error('One existing NYE hero required');
+  const hero=heroes[0];
+  if(hero.hasAttribute('style')||hero.children.length!==1||!hero.firstElementChild.matches('.et_pb_top_inside_divider')||hero.querySelector('picture,img,form,a,button'))throw Error('Review changed NYE hero before replacing decorative background');
+  const formats=['avif','webp'];
+  if(!Array.isArray(background)||background.length!==4||formats.some(format=>[1280,1916].some(width=>background.filter(v=>v.width===width&&new RegExp('^media/nye-fireworks-'+width+'-[a-f0-9]{12}\\.'+format+'$').test(v.file)).length!==1)))throw Error('Exact reviewed NYE hero variants required');
+  const before=hero.outerHTML,picture=document.createElement('picture');
+  picture.dataset.ktkNyeHero='';picture.setAttribute('aria-hidden','true');
+  picture.style.cssText='position: absolute; inset: 0px; display: block; z-index: 0; pointer-events: none;';
+  for(const format of formats)for(const width of[1280,1916]){
+    const variant=background.find(v=>v.width===width&&v.file.endsWith('.'+format));
+    const source=document.createElement('source');source.type='image/'+format;source.srcset='__KTK_PAGE_ASSETS__'+variant.file;
+    if(width===1280)source.media='(max-width: 767px)';picture.append(source);
+  }
+  const image=document.createElement('img');image.alt='';image.setAttribute('aria-hidden','true');image.width=1916;image.height=1027;image.loading='eager';image.setAttribute('fetchpriority','high');image.decoding='async';
+  image.style.cssText='position: absolute; inset: 0px; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;';
+  image.src='__KTK_PAGE_ASSETS__media/c3ba6f2526c9-edited-header.jpg';picture.append(image);
+  hero.style.setProperty('background-image','none','important');hero.append(picture);
+  return[{type:'nye-decorative-hero-picture',before,after:hero.outerHTML}];
+}

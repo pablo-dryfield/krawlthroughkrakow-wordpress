@@ -83,7 +83,7 @@ import {buildEventPromotionRuntime} from './event-promotion-runtime.mjs';
 import {prepareNyePromotion} from './nye-promotion.mjs';
 import {buildNyePromotionStyles} from './nye-promotion-styles.mjs';
 import {verifyNyeBackgroundImage,optimizeNyeBackgroundCss} from './nye-background-image.mjs';
-import {loadNyePerformanceImages,reviseNyePerformanceImages} from './nye-performance-images.mjs';
+import {loadNyePerformanceImages,reviseNyePerformanceImages,reviseNyeHeroPicture} from './nye-performance-images.mjs';
 import {loadProductionBlogCopy,reviseProductionBlogCopy,productionBlogCopyHash} from './blog-production-copy.mjs';
 import {loadNonBlogOwnerCopy,reviseNonBlogOwnerCopy,buildNonBlogOwnerStyles,prepareNonBlogOwnerStyles} from './non-blog-owner-copy.mjs';
 import {reviseOwnerCopyright,buildGlobalOwnerAssets,prepareGlobalOwnerStyles} from './global-owner-review.mjs';
@@ -468,6 +468,7 @@ try {
         facts:await page.evaluate(codePageSchemaFacts),routes:manifest.routes,inherited:capture.metadata.schema});
       await page.evaluate(reviseOwnerCopyright);
       const nyeImageRevisions=await page.evaluate(reviseNyePerformanceImages,{key:route.key,images:nyePerformanceImages.images});
+      nyeImageRevisions.push(...await page.evaluate(reviseNyeHeroPicture,{key:route.key,background:nyePerformanceImages.background}));
       if(nyeImageRevisions.length){contentRevisions.push(...nyeImageRevisions);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
       const portable=await page.evaluate(()=>document.body.innerHTML);
       const [shell, main] = portable.split('\n__KTK_SPLIT_MAIN__\n');

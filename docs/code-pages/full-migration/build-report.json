@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-03T18:38:55.688Z",
+  "startedAt": "2026-12-03T19:16:21.172Z",
   "built": [
     "post-2020-krakow-nightlife-guide",
     "post-all-you-need-to-know-about-visiting-auschwitz",
@@ -12185,6 +12185,11 @@
           "className": "wp-image-9097",
           "before": "<img decoding=\"async\" width=\"2560\" height=\"1707\" alt=\"\" title=\"_02A1289\" class=\"wp-image-9097\" src=\"__KTK_PAGE_ASSETS__media/dfebece83b66-02A1289-scaled.jpg\" srcset=\"__KTK_PAGE_ASSETS__media/dfebece83b66-02A1289-scaled.jpg 2560w, __KTK_PAGE_ASSETS__media/d4e13c63e9a7-02A1289-1280x854.jpg 1280w, __KTK_PAGE_ASSETS__media/285f2562ada6-02A1289-980x653.jpg 980w, __KTK_PAGE_ASSETS__media/1e1eca4c8cde-02A1289-480x320.jpg 480w\" sizes=\"(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) and (max-width: 980px) 980px, (min-width: 981px) and (max-width: 1280px) 1280px, (min-width: 1281px) 2560px, 100vw\" loading=\"lazy\">",
           "after": "<picture data-ktk-nye-image=\"wp-image-9097\" style=\"display: contents;\"><source type=\"image/avif\" srcset=\"__KTK_PAGE_ASSETS__media/nye-photo-9097-480-ce48c632c972.avif 480w, __KTK_PAGE_ASSETS__media/nye-photo-9097-980-8f67dc65c5a3.avif 980w, __KTK_PAGE_ASSETS__media/nye-photo-9097-1280-5ac9bcaa632b.avif 1280w, __KTK_PAGE_ASSETS__media/nye-photo-9097-2560-7158016bac38.avif 2560w\" sizes=\"(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) and (max-width: 980px) 980px, (min-width: 981px) and (max-width: 1280px) 1280px, (min-width: 1281px) 2560px, 100vw\"><source type=\"image/webp\" srcset=\"__KTK_PAGE_ASSETS__media/nye-photo-9097-480-499c4bb3cd04.webp 480w, __KTK_PAGE_ASSETS__media/nye-photo-9097-980-0e344be79a7a.webp 980w, __KTK_PAGE_ASSETS__media/nye-photo-9097-1280-ab46f9e656cd.webp 1280w, __KTK_PAGE_ASSETS__media/nye-photo-9097-2560-1c7bebaec90e.webp 2560w\" sizes=\"(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) and (max-width: 980px) 980px, (min-width: 981px) and (max-width: 1280px) 1280px, (min-width: 1281px) 2560px, 100vw\"><img decoding=\"async\" width=\"2560\" height=\"1707\" alt=\"\" title=\"_02A1289\" class=\"wp-image-9097\" src=\"__KTK_PAGE_ASSETS__media/dfebece83b66-02A1289-scaled.jpg\" srcset=\"__KTK_PAGE_ASSETS__media/dfebece83b66-02A1289-scaled.jpg 2560w, __KTK_PAGE_ASSETS__media/d4e13c63e9a7-02A1289-1280x854.jpg 1280w, __KTK_PAGE_ASSETS__media/285f2562ada6-02A1289-980x653.jpg 980w, __KTK_PAGE_ASSETS__media/1e1eca4c8cde-02A1289-480x320.jpg 480w\" sizes=\"(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) and (max-width: 980px) 980px, (min-width: 981px) and (max-width: 1280px) 1280px, (min-width: 1281px) 2560px, 100vw\" loading=\"lazy\"></picture>"
+        },
+        {
+          "type": "nye-decorative-hero-picture",
+          "before": "<div class=\"et_pb_section et_pb_section_0 et_pb_with_background et_section_regular section_has_divider et_pb_top_divider\">\n\t\t\t\t<div class=\"et_pb_top_inside_divider\" style=\"\"></div>\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t</div>",
+          "after": "<div class=\"et_pb_section et_pb_section_0 et_pb_with_background et_section_regular section_has_divider et_pb_top_divider\" style=\"background-image: none !important;\">\n\t\t\t\t<div class=\"et_pb_top_inside_divider\" style=\"\"></div>\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t<picture data-ktk-nye-hero=\"\" aria-hidden=\"true\" style=\"position: absolute; inset: 0px; display: block; z-index: 0; pointer-events: none;\"><source type=\"image/avif\" srcset=\"__KTK_PAGE_ASSETS__media/nye-fireworks-1280-3632854b95c9.avif\" media=\"(max-width: 767px)\"><source type=\"image/avif\" srcset=\"__KTK_PAGE_ASSETS__media/nye-fireworks-1916-55e692e95c6a.avif\"><source type=\"image/webp\" srcset=\"__KTK_PAGE_ASSETS__media/nye-fireworks-1280-537c86c9d063.webp\" media=\"(max-width: 767px)\"><source type=\"image/webp\" srcset=\"__KTK_PAGE_ASSETS__media/nye-fireworks-1916-7d29c0c606b3.webp\"><img alt=\"\" aria-hidden=\"true\" width=\"1916\" height=\"1027\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\" src=\"__KTK_PAGE_ASSETS__media/c3ba6f2526c9-edited-header.jpg\" style=\"position: absolute; inset: 0px; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;\"></picture></div>"
         }
       ],
       "bookings": [
@@ -14664,5 +14669,5 @@
       "targetStatus": 200
     }
   ],
-  "finishedAt": "2026-12-03T18:40:32.233Z"
+  "finishedAt": "2026-12-03T19:17:56.081Z"
 }

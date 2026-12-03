@@ -1,5 +1,5 @@
 import test from'node:test';import assert from'node:assert/strict';import{readFile}from'node:fs/promises';
-import{loadNyePerformanceImages,verifyNyePerformanceImages,reviseNyePerformanceImages}from'../nye-performance-images.mjs';
+import{loadNyePerformanceImages,verifyNyePerformanceImages,reviseNyePerformanceImages,reviseNyeHeroPicture}from'../nye-performance-images.mjs';
 const base=new URL('../../staging/wp-content/mu-plugins/ktk-code-pages-assets/',import.meta.url);
 const manifest=await loadNyePerformanceImages();
 
@@ -22,6 +22,20 @@ test('changed original photo is rejected without modifying application files',as
 test('unknown route does not inspect or change DOM',()=>{
   assert.deepEqual(reviseNyePerformanceImages({key:'home',images:null}),[]);
   assert.deepEqual(reviseNyePerformanceImages({key:'post-krakow-new-years-eve',images:null}),[]);
+  assert.deepEqual(reviseNyeHeroPicture({key:'home',background:null}),[]);
+  assert.deepEqual(reviseNyeHeroPicture({key:'post-new-years-eve-in-krakow',background:null}),[]);
+});
+
+test('hero transformation refuses changed geometry/content or variant identity before any write',()=>{
+  const old=globalThis.document;let writes=0;
+  const hero={hasAttribute:()=>false,children:[{}],firstElementChild:{matches:()=>true},querySelector:()=>null,set outerHTML(v){writes++;}};
+  globalThis.document={querySelectorAll:()=>[hero],createElement(){writes++;throw Error('Unexpected mutation');}};
+  try{
+    assert.throws(()=>reviseNyeHeroPicture({key:'new-years-eve',background:manifest.background.slice(1)}),/Exact reviewed/);
+    hero.hasAttribute=()=>true;
+    assert.throws(()=>reviseNyeHeroPicture({key:'new-years-eve',background:manifest.background}),/Review changed/);
+    assert.equal(writes,0);
+  }finally{globalThis.document=old;}
 });
 
 test('a late photo mismatch rejects the whole DOM operation before any mutation',()=>{
