@@ -1,5 +1,6 @@
 import{readFile,writeFile}from'node:fs/promises';import{createHash}from'node:crypto';import path from'node:path';
 import postcss from'../staging/wp-content/plugins/ktk-storefront/frontend/node_modules/postcss/lib/postcss.mjs';
+import{iconFontFiles}from'./homepage-icon-font.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 export function rebaseNyeStyle(css,name){
  if(!/^(?:styles\/[a-f0-9]{20}\.css|font-resilience\.css|runtime\.css)$/.test(name)||/<\/style|<\?php|@import\b/i.test(css))throw Error('Explicit complete local stylesheet required');
@@ -26,12 +27,18 @@ export async function buildNyeInlineStyles(assets){
  const witness=JSON.parse(await readFile(new URL('./nye-critical-style-coverage.json',import.meta.url),'utf8'));
  const body=await readFile(path.join(assets,'content/new-years-eve.html')),runtime=await readFile(path.join(assets,'runtime.js'),'utf8');
  if(witness.source!==name||witness.bodySHA256!==sha(body)||witness.runtimeSHA256!==sha(await readFile(path.join(assets,'runtime.css'))))throw Error('Refresh reviewed NYE coverage after source changes');
- const names=[name,'font-resilience.css','runtime.css'],sources={},blocks=[];
- for(const item of names){const bytes=await readFile(path.join(assets,item));sources[item]=sha(bytes);blocks.push(rebaseNyeStyle(item===name?criticalNyeStyle(bytes.toString('utf8'),witness):bytes.toString('utf8'),item));}
+ const names=[name,'font-resilience.css','runtime.css'],sources={},blocks=[];let fontCss='';
+ for(const item of names){const bytes=await readFile(path.join(assets,item));sources[item]=sha(bytes);const css=rebaseNyeStyle(item===name?criticalNyeStyle(bytes.toString('utf8'),witness):bytes.toString('utf8'),item);if(item==='font-resilience.css')fontCss=css;else blocks.push(css);}
  const css=blocks.join('\n');if(css.includes('\nKTK_NYE_INLINE_CSS'))throw Error('Reserved delimiter');
+ const fontMeta=JSON.parse(await readFile(new URL('./nye-icon-font.json',import.meta.url),'utf8'));
+ if(fontMeta.bodySHA256!==sha(body)||fontMeta.points.length!==15||fontMeta.views.length!==18||!fontMeta.outlinesAdvancesHintsAndMetricsExact||fontMeta.output.file!=='nye-icons-critical-'+fontMeta.output.sha256.slice(0,12)+'.woff2')throw Error('Reviewed current NYE icon coverage required');
+ const iconSources={...Object.fromEntries(Object.entries(iconFontFiles).filter(([n])=>!n.startsWith('homepage-icons-critical-'))),[fontMeta.output.file]:fontMeta.output.sha256};
+ for(const[file,hash]of Object.entries(iconSources))if(sha(await readFile(path.resolve(assets,'../ktk-homepage-assets',file)))!==hash)throw Error('Reviewed critical icon fallback changed');
+ const range=fontMeta.points.map(n=>'U+'+n.toString(16).toUpperCase()).join(',');
+ const iconCss=`@font-face{font-family:"ETmodules";font-style:normal;font-weight:400;font-display:block;src:url("__KTK_HOME_FONT_ASSETS__${fontMeta.output.file}") format("woff2"),url("__KTK_HOME_FONT_ASSETS__etmodules-full.woff2") format("woff2"),url("__KTK_HOME_FONT_ASSETS__parity/e5109a227107-modules.woff") format("woff"),url("__KTK_HOME_FONT_ASSETS__parity/4ec95df48507-modules.ttf") format("truetype");unicode-range:${range};}`;
  const marker="if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();";
  const section=runtime.split('/* BEGIN owner progressive navigation */')[1]?.split('/* END owner progressive navigation */')[0];if(!section||section.split(marker).length!==2)throw Error('Exact existing navigation initializer required');
  const navigation=section.replace(marker,'initialize();');if(/<\/script|\nKTK_NYE_NAVIGATION/i.test(navigation))throw Error('Reserved navigation delimiter');
- const source=`<?php\n/** Generated NYE initial styles and unchanged early navigation; full captured CSS remains available. */\nif (!defined('ABSPATH')) { exit; }\nreturn array('mode'=>'critical', 'body_sha256'=>'${sha(body)}', 'runtime_sha256'=>'${sha(runtime)}', 'stylesheet' => '${name}', 'sources' => json_decode('${JSON.stringify(sources)}', true), 'css' => <<<'KTK_NYE_INLINE_CSS'\n${css}\nKTK_NYE_INLINE_CSS\n, 'navigation' => <<<'KTK_NYE_NAVIGATION'\n${navigation}\nKTK_NYE_NAVIGATION\n);\n`;
+ const source=`<?php\n/** Generated NYE initial styles and unchanged early navigation; full captured CSS remains available. */\nif (!defined('ABSPATH')) { exit; }\nreturn array('mode'=>'critical', 'body_sha256'=>'${sha(body)}', 'runtime_sha256'=>'${sha(runtime)}', 'stylesheet' => '${name}', 'sources' => json_decode('${JSON.stringify(sources)}', true), 'icon_sources'=>json_decode('${JSON.stringify(iconSources)}',true), 'font_css'=><<<'KTK_NYE_FONT_CSS'\n${fontCss}\nKTK_NYE_FONT_CSS\n, 'icon_css'=><<<'KTK_NYE_ICON_CSS'\n${iconCss}\nKTK_NYE_ICON_CSS\n, 'css' => <<<'KTK_NYE_INLINE_CSS'\n${css}\nKTK_NYE_INLINE_CSS\n, 'navigation' => <<<'KTK_NYE_NAVIGATION'\n${navigation}\nKTK_NYE_NAVIGATION\n);\n`;
  await writeFile(path.join(assets,'nye-inline-styles.php'),source);return{sources,inlineBytes:Buffer.byteLength(css)};
 }

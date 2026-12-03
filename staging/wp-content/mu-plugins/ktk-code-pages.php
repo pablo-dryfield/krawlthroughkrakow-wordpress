@@ -77,6 +77,9 @@ function ktk_pages_nye_inline_style_html($page, $asset_base) {
     if (!is_array($bundle) || ($bundle['mode'] ?? '') !== 'critical' || ($bundle['stylesheet'] ?? '') !== ($page['css'] ?? null) ||
         !is_string($bundle['css'] ?? null) || !is_array($bundle['sources'] ?? null) || stripos($bundle['css'], '</style') !== false ||
         !is_string($bundle['navigation'] ?? null) || stripos($bundle['navigation'], '</script') !== false ||
+        !is_string($bundle['font_css'] ?? null) || stripos($bundle['font_css'], '</style') !== false ||
+        !is_string($bundle['icon_css'] ?? null) || stripos($bundle['icon_css'], '</style') !== false ||
+        !is_array($bundle['icon_sources'] ?? null) || array_keys($bundle['icon_sources']) !== array('parity/e5109a227107-modules.woff', 'parity/4ec95df48507-modules.ttf', 'etmodules-full.woff2', 'nye-icons-critical-ede90f4fd58c.woff2') ||
         array_keys($bundle['sources'] ?? array()) !== array($page['css'], 'font-resilience.css', 'runtime.css')) { return ''; }
     foreach (array('content/new-years-eve.html' => 'body_sha256', 'runtime.js' => 'runtime_sha256') as $name => $field) {
         if (!is_string($bundle[$field] ?? null) || !is_file($root . $name) || !hash_equals($bundle[$field], hash_file('sha256', $root . $name))) { return ''; }
@@ -84,10 +87,24 @@ function ktk_pages_nye_inline_style_html($page, $asset_base) {
     foreach ($bundle['sources'] as $name => $hash) {
         if (!is_file($root . $name) || is_link($root . $name) || !hash_equals($hash, hash_file('sha256', $root . $name))) { return ''; }
     }
-    $html = '<link rel="stylesheet" data-ktk-nye-full-style="" media="print" onload="this.media=\'all\'" href="' . esc_url($asset_base . $page['css'] . '?v=' . substr($bundle['sources'][$page['css']], 0, 12)) . '">';
+    foreach ($bundle['icon_sources'] as $name => $hash) {
+        $font = __DIR__ . '/ktk-homepage-assets/' . $name;
+        if (!is_file($font) || is_link($font) || !hash_equals($hash, hash_file('sha256', $font))) { return ''; }
+    }
+    $html = '<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="' . esc_url($asset_base . '../ktk-homepage-assets/nye-icons-critical-ede90f4fd58c.woff2') . '">';
+    $html .= '<link rel="stylesheet" data-ktk-nye-full-style="" media="print" onload="this.media=\'all\'" href="' . esc_url($asset_base . $page['css'] . '?v=' . substr($bundle['sources'][$page['css']], 0, 12)) . '">';
     $html .= '<noscript>';
     foreach ($bundle['sources'] as $name => $hash) { $html .= '<link rel="stylesheet" href="' . esc_url($asset_base . $name . '?v=' . substr($hash, 0, 12)) . '">'; }
-    return $html . '</noscript><style id="ktk-nye-inline-styles">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['css']) . '</style>';
+    $html .= '</noscript><style id="ktk-nye-display-fonts">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['font_css']) . '</style>';
+    $html .= '<script id="ktk-nye-prime-font" nowprocket data-cfasync="false">(function(){try{var f=document.fonts;if(f&&typeof f.load==="function"){var p=f.load(\'400 48px "Passion One"\',"Krakow New Years Eve Party 2026 / 2027");if(p&&typeof p.catch==="function")p.catch(function(){});}}catch(e){}})();</script>';
+    return $html . '<style id="ktk-nye-inline-styles">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['css']) . '</style>';
+}
+
+/** Use the homepage's existing small, identical glyphs before the complete icon fallback. */
+function ktk_pages_nye_critical_icon_html($page, $asset_base) {
+    if (!ktk_pages_nye_inline_style_html($page, '/')) { return ''; }
+    $bundle = require __DIR__ . '/ktk-code-pages-assets/nye-inline-styles.php';
+    return '<style id="ktk-nye-critical-icons">' . str_replace('__KTK_HOME_FONT_ASSETS__', esc_url($asset_base), $bundle['icon_css']) . '</style>';
 }
 
 /** Run the existing progressive navigation once, as soon as its complete header is parsed. */
@@ -221,6 +238,7 @@ add_action('template_redirect', function () {
     <?php } ?>
     <?php echo ktk_pages_variable_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/')); ?>
     <?php echo ktk_pages_icon_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/'), content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
+    <?php echo ktk_pages_nye_critical_icon_html($page, content_url('/mu-plugins/ktk-homepage-assets/')); ?>
     <?php echo ktk_homepage_effective_head_html(ktk_pages_required_head_html(ktk_pages_captured_head())); ?>
 </head>
 <body class="<?php echo esc_attr($page['body_class']); ?> ktk-code-page" data-ktk-page="<?php echo esc_attr($page['key'] ?? 'how-to-join'); ?>" data-ktk-form-token-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
