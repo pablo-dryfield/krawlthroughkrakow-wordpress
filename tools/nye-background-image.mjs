@@ -1,5 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 
 // Full-size encoding of the existing photograph; the original remains the fallback.
 export const nyeBackgroundImage = Object.freeze({
@@ -16,12 +17,7 @@ const selector = 'div.et_pb_section.et_pb_section_0';
 export const nyeBackgroundOriginalRule = `${selector} { ${property}: url('../${nyeBackgroundImage.original}'); }`;
 export const nyeBackgroundModernRule = `\n@supports (background-image: image-set(url('../${nyeBackgroundImage.file}') type('image/webp'))) {\n  ${selector} { ${property}: image-set(url('../${nyeBackgroundImage.file}') type('image/webp'), url('../${nyeBackgroundImage.original}') type('image/jpeg')); }\n}`;
 
-export const nyeBackgroundVariants = [
-  {file:'media/nye-fireworks-1280-1022527171c2.avif',width:1280,height:686,bytes:139980,sha256:'1022527171c293936c7e0e62291d524f1b0438534581df0f0978dd682d1e6dd1'},
-  {file:'media/nye-fireworks-1280-e1271db8ef01.webp',width:1280,height:686,bytes:169744,sha256:'e1271db8ef012fba52805219911cc08a560219abfe6e57fa801ccec96fc6476e'},
-  {file:'media/nye-fireworks-1916-212eed703f4b.avif',width:1916,height:1027,bytes:264782,sha256:'212eed703f4b2314292bacbcfad747a8758702c932de443c60470aaf55c1c89a'},
-  {file:'media/nye-fireworks-1916-1d3c354b0eb6.webp',width:1916,height:1027,bytes:318518,sha256:'1d3c354b0eb6edcfb1fb6083c0781e78072d1112a94254931a10706f7759ae14'},
-];
+export const nyeBackgroundVariants = JSON.parse(readFileSync(new URL('./nye-performance-images.json',import.meta.url),'utf8')).background;
 const set = width => {
   const [avif,webp]=nyeBackgroundVariants.filter(v=>v.width===width);
   return `image-set(url('../${avif.file}') type('image/avif'), url('../${webp.file}') type('image/webp'), url('../${nyeBackgroundImage.original}') type('image/jpeg'))`;

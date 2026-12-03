@@ -36,7 +36,7 @@ async function inspect(page,route,label,expired){
   const panel=page.locator('[data-campaign="nye"]'),button=panel.locator('.ktk-hero-cta');
   check(label+' date/TBA and group state',expired?(await panel.locator('.ktk-hero-date').textContent())==='Next dates to be announced'&&await panel.locator('.ktk-hero-times').count()===0:(await panel.locator('.ktk-hero-date').textContent()).includes(facts.nyeDateLabel)&&await panel.locator('.ktk-hero-times dd').count()===2);
   const href=new URL(await button.getAttribute('href'),page.url());
-  check(label+' correct native NYE destination',expired?/\/(?:staging\/)?new-years-eve\/$/.test(href.pathname)&&!href.search:/\/(?:staging\/)?store2\/nye-pub-crawl-32\/$/.test(href.pathname)&&href.hash==='#book');
+  check(label+' correct native NYE destination',expired?/\/(?:staging\/)?new-years-eve\/$/.test(href.pathname)&&!href.search:/\/(?:staging\/)?store2\/nye-pub-crawl-32\/$/.test(href.pathname)&&href.hash==='');
   check(label+' correct label/product identity',expired?(await button.textContent()).trim()==='NYE updates'&&!await button.getAttribute('data-product-id'):(await button.textContent()).trim()==='Book NYE'&&await button.getAttribute('data-product-id')==='32');
   check(label+' regular crawl remains independent',await page.locator('a.ktk-hero-cta[data-product-id="28"][href*="pub-crawl-28"]').count()===1&&(await page.locator('.ktk-hero-schedule').textContent()).includes('9 PM'));
   check(label+' welcome-year artwork does not roll forward',await panel.locator('.ktk-hero-flag text').textContent()==='2027');

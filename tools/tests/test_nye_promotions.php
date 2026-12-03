@@ -30,6 +30,8 @@ foreach (array(1798801199, 1798801200, 1798801201, 1830337200) as $timestamp) {
     verify($hero->query('//*[@class="ktk-hero-times"]')->length === ($expired ? 0 : 1), 'Hero group visibility');
     verify($hero->query('//a[@data-product-id="28" and contains(@href,"pub-crawl-28/")]')->length === 1, 'Regular crawl remains bookable');
     verify($hero->query('//a[@data-product-id="32"]')->length === ($expired ? 0 : 1), 'No past-product booking identity');
+    verify($hero->query('//a[@data-product-id="32" and @href="https://krawlthroughkrakow.com/staging/store2/nye-pub-crawl-32/"]')->length === ($expired ? 0 : 1), 'NYE hero opens product top without booking fragment');
+    verify($hero->query('//a[@data-product-id="28" and @href="https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/#book"]')->length === 1, 'Main crawl keeps booking fragment');
     verify($hero->query('//article[@data-campaign="nye"]//a[contains(@class,"ktk-hero-cta") and @href="https://krawlthroughkrakow.com/staging/new-years-eve/"]')->length === ($expired ? 1 : 0), 'Hero information destination');
     verify($hero->query('//text()[contains(.,"Next dates to be announced")]')->length === ($expired ? 1 : 0), 'Hero TBA is visible text, not only data');
     verify($hero->query('//*[local-name()="text" and text()="2027"]')->length === 1, 'Welcome flag stays historical, never auto-rolls');

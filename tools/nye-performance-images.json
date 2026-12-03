@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "key": "new-years-eve",
+  "encoder": "Pillow12.3.0; AVIF photos55/background45 speed6; WebP photos82/background75 method6; original dimensions/framing, no metadata",
+  "images": [
+    {
+      "className": "wp-image-9095",
+      "expectedCount": 2,
+      "originalSrc": "__KTK_PAGE_ASSETS__media/3209fe7f1252-0b.jpg",
+      "originalSrcset": "__KTK_PAGE_ASSETS__media/3209fe7f1252-0b.jpg 712w, __KTK_PAGE_ASSETS__media/4c5a55932c0a-0b-480x272.jpg 480w",
+      "originalSizes": "(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) 712px, 100vw",
+      "originalWidth": "712",
+      "originalHeight": "403",
+      "originalLoading": null,
+      "originalPriority": "high",
+      "sources": {
+        "712": {
+          "avif": {
+            "file": "media/nye-photo-9095-712-9fca83e28a12.avif",
+            "sha256": "9fca83e28a12092e7840f61e46bff85b9d3f0ba75499b2fff0f371a3afcfc7f3",
+            "bytes": 34533,
+            "width": 712,
+            "height": 403
+          },
+          "webp": {
+            "file": "media/nye-photo-9095-712-1ea700fc591b.webp",
+            "sha256": "1ea700fc591baf89b3892f0ecfbe634a2b6362350e071d6186d2155ee3e11fae",
+            "bytes": 62370,
+            "width": 712,
+            "height": 403
+          }
+        },
+        "480": {
+          "avif": {
+            "file": "media/nye-photo-9095-480-3400b9829843.avif",
+            "sha256": "3400b9829843c92e9e8c10506fdd751009fbdfb0cf49a9cb74d1cdc3b6dd55d8",
+            "bytes": 16796,
+            "width": 480,
+            "height": 272
+          },
+          "webp": {
+            "file": "media/nye-photo-9095-480-283e9c214db3.webp",
+            "sha256": "283e9c214db30e7f5903eefc718cbdf2d041853cefb58d0ee7f8a01ffebd75c1",
+            "bytes": 29428,
+            "width": 480,
+            "height": 272
+          }
+        }
+      }
+    },
+    {
+      "className": "wp-image-8471",
+      "expectedCount": 1,
+      "originalSrc": "__KTK_PAGE_ASSETS__media/bf601e6637cc-66496995_502027953965028_2800545050399144406_n.jpg",
+      "originalSrcset": "__KTK_PAGE_ASSETS__media/bf601e6637cc-66496995_502027953965028_2800545050399144406_n.jpg 1080w, __KTK_PAGE_ASSETS__media/7e2dec167cad-66496995_502027953965028_2800545050399144406_n-980x980.jpg 980w, __KTK_PAGE_ASSETS__media/708ad71ce3bd-66496995_502027953965028_2800545050399144406_n-480x480.jpg 480w",
+      "originalSizes": "(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) and (max-width: 980px) 980px, (min-width: 981px) 1080px, 100vw",
+      "originalWidth": "1080",
+      "originalHeight": "1080",
+      "originalLoading": "lazy",
+      "originalPriority": null,
+      "sources": {
+        "1080": {
+          "avif": {
+            "file": "media/nye-photo-8471-1080-803065d92ea9.avif",
+            "sha256": "803065d92ea91e703f509c6b70a9182a9ce2cd42d8cb73389e3b76aac5c0db09",
+            "bytes": 89190,
+            "width": 1080,
+            "height": 1080
+          },
+          "webp": {
+            "file": "media/nye-photo-8471-1080-62f6b478b32b.webp",
+            "sha256": "62f6b478b32b8961d781f7f6a09cd25bafdb0571cb3b2cd28a943049dba281f6",
+            "bytes": 144600,
+            "width": 1080,
+            "height": 1080
+          }
+        },
+        "980": {
+          "avif": {
+            "file": "media/nye-photo-8471-980-a864d7f8eb98.avif",
+            "sha256": "a864d7f8eb98ed60ea1d7b2a5b8560bc7b189256d6b8abdbdd3fdddcdef9b20c",
+            "bytes": 71375,
+            "width": 980,
+            "height": 980
+          },
+          "webp": {
+            "file": "media/nye-photo-8471-980-fb6c78cbe0b6.webp",
+            "sha256": "fb6c78cbe0b6ebd5bfdf311de7419d51ccb6d0ada30fc372446358acfd49eb9f",
+            "bytes": 110486,
+            "width": 980,
+            "height": 980
+          }
+        },
+        "480": {
+          "avif": {
+            "file": "media/nye-photo-8471-480-385e2e951572.avif",
+            "sha256": "385e2e951572d50f7dd7e5317ca19e84fd77bb74e3ff596ff830c037184e6f8f",
+            "bytes": 23918,
+            "width": 480,
+            "height": 480
+          },
+          "webp": {
+            "file": "media/nye-photo-8471-480-b943ad53bab4.webp",
+            "sha256": "b943ad53bab4de2df738c9e1ac2cdbae04d38d6486163e154c1fe1819794e139",
+            "bytes": 38926,
+            "width": 480,
+            "height": 480
+          }
+        }
+      }
+    },
+    {
+      "className": "wp-image-9097",
+      "expectedCount": 2,
+      "originalSrc": "__KTK_PAGE_ASSETS__media/dfebece83b66-02A1289-scaled.jpg",
+      "originalSrcset": "__KTK_PAGE_ASSETS__media/dfebece83b66-02A1289-scaled.jpg 2560w, __KTK_PAGE_ASSETS__media/d4e13c63e9a7-02A1289-1280x854.jpg 1280w, __KTK_PAGE_ASSETS__media/285f2562ada6-02A1289-980x653.jpg 980w, __KTK_PAGE_ASSETS__media/1e1eca4c8cde-02A1289-480x320.jpg 480w",
+      "originalSizes": "(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) and (max-width: 980px) 980px, (min-width: 981px) and (max-width: 1280px) 1280px, (min-width: 1281px) 2560px, 100vw",
+      "originalWidth": "2560",
+      "originalHeight": "1707",
+      "originalLoading": "lazy",
+      "originalPriority": null,
+      "sources": {
+        "2560": {
+          "avif": {
+            "file": "media/nye-photo-9097-2560-7158016bac38.avif",
+            "sha256": "7158016bac38eb1176b8096f89cda55a12155124128140f57a50020a98f4e7ac",
+            "bytes": 289929,
+            "width": 2560,
+            "height": 1707
+          },
+          "webp": {
+            "file": "media/nye-photo-9097-2560-1c7bebaec90e.webp",
+            "sha256": "1c7bebaec90e170f65f984e251db0c8857fe49ac28682387dbc7713395d861fa",
+            "bytes": 453110,
+            "width": 2560,
+            "height": 1707
+          }
+        },
+        "1280": {
+          "avif": {
+            "file": "media/nye-photo-9097-1280-5ac9bcaa632b.avif",
+            "sha256": "5ac9bcaa632b91780e73360d28ef29440877c56115a9d47e2b91c34ad768d1c4",
+            "bytes": 96647,
+            "width": 1280,
+            "height": 854
+          },
+          "webp": {
+            "file": "media/nye-photo-9097-1280-ab46f9e656cd.webp",
+            "sha256": "ab46f9e656cdb4a3f819ebb697546676e835a226b54d1770c1da2240df1a8fe2",
+            "bytes": 163844,
+            "width": 1280,
+            "height": 854
+          }
+        },
+        "980": {
+          "avif": {
+            "file": "media/nye-photo-9097-980-8f67dc65c5a3.avif",
+            "sha256": "8f67dc65c5a32e6488c5c0b86c3ff7e2f8b3b13aeab7ac87e6be35a599c491d2",
+            "bytes": 63228,
+            "width": 980,
+            "height": 653
+          },
+          "webp": {
+            "file": "media/nye-photo-9097-980-0e344be79a7a.webp",
+            "sha256": "0e344be79a7a50234dfe7fbe9995b288198ad04dc8bf930b66a2666c6e7d7d7f",
+            "bytes": 108568,
+            "width": 980,
+            "height": 653
+          }
+        },
+        "480": {
+          "avif": {
+            "file": "media/nye-photo-9097-480-ce48c632c972.avif",
+            "sha256": "ce48c632c972041f1c0d5d037310a5643a6d7a0e0432d7452d84869d15e41016",
+            "bytes": 19921,
+            "width": 480,
+            "height": 320
+          },
+          "webp": {
+            "file": "media/nye-photo-9097-480-499c4bb3cd04.webp",
+            "sha256": "499c4bb3cd04dd92f4ebd0dd10cf83d5246776e8a18744f573a1c490730542cf",
+            "bytes": 36080,
+            "width": 480,
+            "height": 320
+          }
+        }
+      }
+    }
+  ],
+  "files": [
+    {
+      "source": "media/3209fe7f1252-0b.jpg",
+      "sourceSHA256": "d2db982d06cafcc7d0597ef48a3a6af6e19cde58d39d83ce5ad95f15869ec201",
+      "file": "media/nye-photo-9095-712-9fca83e28a12.avif",
+      "sha256": "9fca83e28a12092e7840f61e46bff85b9d3f0ba75499b2fff0f371a3afcfc7f3",
+      "bytes": 34533,
+      "width": 712,
+      "height": 403
+    },
+    {
+      "source": "media/3209fe7f1252-0b.jpg",
+      "sourceSHA256": "d2db982d06cafcc7d0597ef48a3a6af6e19cde58d39d83ce5ad95f15869ec201",
+      "file": "media/nye-photo-9095-712-1ea700fc591b.webp",
+      "sha256": "1ea700fc591baf89b3892f0ecfbe634a2b6362350e071d6186d2155ee3e11fae",
+      "bytes": 62370,
+      "width": 712,
+      "height": 403
+    },
+    {
+      "source": "media/4c5a55932c0a-0b-480x272.jpg",
+      "sourceSHA256": "523feeee8db216e1a5c50946c56b990c4d5328292a92cd9e5a97ce352e596be9",
+      "file": "media/nye-photo-9095-480-3400b9829843.avif",
+      "sha256": "3400b9829843c92e9e8c10506fdd751009fbdfb0cf49a9cb74d1cdc3b6dd55d8",
+      "bytes": 16796,
+      "width": 480,
+      "height": 272
+    },
+    {
+      "source": "media/4c5a55932c0a-0b-480x272.jpg",
+      "sourceSHA256": "523feeee8db216e1a5c50946c56b990c4d5328292a92cd9e5a97ce352e596be9",
+      "file": "media/nye-photo-9095-480-283e9c214db3.webp",
+      "sha256": "283e9c214db30e7f5903eefc718cbdf2d041853cefb58d0ee7f8a01ffebd75c1",
+      "bytes": 29428,
+      "width": 480,
+      "height": 272
+    },
+    {
+      "source": "media/bf601e6637cc-66496995_502027953965028_2800545050399144406_n.jpg",
+      "sourceSHA256": "52abf2b513bc171a578924271cda82b1eb4cb7cf19d162da4b536ac84c69d93e",
+      "file": "media/nye-photo-8471-1080-803065d92ea9.avif",
+      "sha256": "803065d92ea91e703f509c6b70a9182a9ce2cd42d8cb73389e3b76aac5c0db09",
+      "bytes": 89190,
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "source": "media/bf601e6637cc-66496995_502027953965028_2800545050399144406_n.jpg",
+      "sourceSHA256": "52abf2b513bc171a578924271cda82b1eb4cb7cf19d162da4b536ac84c69d93e",
+      "file": "media/nye-photo-8471-1080-62f6b478b32b.webp",
+      "sha256": "62f6b478b32b8961d781f7f6a09cd25bafdb0571cb3b2cd28a943049dba281f6",
+      "bytes": 144600,
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "source": "media/7e2dec167cad-66496995_502027953965028_2800545050399144406_n-980x980.jpg",
+      "sourceSHA256": "1319e5b32f0ee2fc190666a2b30ef96ca1f68485b481a66b969a7ae747185cc3",
+      "file": "media/nye-photo-8471-980-a864d7f8eb98.avif",
+      "sha256": "a864d7f8eb98ed60ea1d7b2a5b8560bc7b189256d6b8abdbdd3fdddcdef9b20c",
+      "bytes": 71375,
+      "width": 980,
+      "height": 980
+    },
+    {
+      "source": "media/7e2dec167cad-66496995_502027953965028_2800545050399144406_n-980x980.jpg",
+      "sourceSHA256": "1319e5b32f0ee2fc190666a2b30ef96ca1f68485b481a66b969a7ae747185cc3",
+      "file": "media/nye-photo-8471-980-fb6c78cbe0b6.webp",
+      "sha256": "fb6c78cbe0b6ebd5bfdf311de7419d51ccb6d0ada30fc372446358acfd49eb9f",
+      "bytes": 110486,
+      "width": 980,
+      "height": 980
+    },
+    {
+      "source": "media/708ad71ce3bd-66496995_502027953965028_2800545050399144406_n-480x480.jpg",
+      "sourceSHA256": "7e032cbda4d44984a2f9700a4bc68f40445c4258654d4862184afa826f32baf5",
+      "file": "media/nye-photo-8471-480-385e2e951572.avif",
+      "sha256": "385e2e951572d50f7dd7e5317ca19e84fd77bb74e3ff596ff830c037184e6f8f",
+      "bytes": 23918,
+      "width": 480,
+      "height": 480
+    },
+    {
+      "source": "media/708ad71ce3bd-66496995_502027953965028_2800545050399144406_n-480x480.jpg",
+      "sourceSHA256": "7e032cbda4d44984a2f9700a4bc68f40445c4258654d4862184afa826f32baf5",
+      "file": "media/nye-photo-8471-480-b943ad53bab4.webp",
+      "sha256": "b943ad53bab4de2df738c9e1ac2cdbae04d38d6486163e154c1fe1819794e139",
+      "bytes": 38926,
+      "width": 480,
+      "height": 480
+    },
+    {
+      "source": "media/dfebece83b66-02A1289-scaled.jpg",
+      "sourceSHA256": "4be988ddb1154d5f98d7c0e7e40b012c1b83500908702514006efea643416fb3",
+      "file": "media/nye-photo-9097-2560-7158016bac38.avif",
+      "sha256": "7158016bac38eb1176b8096f89cda55a12155124128140f57a50020a98f4e7ac",
+      "bytes": 289929,
+      "width": 2560,
+      "height": 1707
+    },
+    {
+      "source": "media/dfebece83b66-02A1289-scaled.jpg",
+      "sourceSHA256": "4be988ddb1154d5f98d7c0e7e40b012c1b83500908702514006efea643416fb3",
+      "file": "media/nye-photo-9097-2560-1c7bebaec90e.webp",
+      "sha256": "1c7bebaec90e170f65f984e251db0c8857fe49ac28682387dbc7713395d861fa",
+      "bytes": 453110,
+      "width": 2560,
+      "height": 1707
+    },
+    {
+      "source": "media/d4e13c63e9a7-02A1289-1280x854.jpg",
+      "sourceSHA256": "adfbe7cfcb7d378884f44b96f53483c785a0b7c36a33f00dbf1c8dae9233b78c",
+      "file": "media/nye-photo-9097-1280-5ac9bcaa632b.avif",
+      "sha256": "5ac9bcaa632b91780e73360d28ef29440877c56115a9d47e2b91c34ad768d1c4",
+      "bytes": 96647,
+      "width": 1280,
+      "height": 854
+    },
+    {
+      "source": "media/d4e13c63e9a7-02A1289-1280x854.jpg",
+      "sourceSHA256": "adfbe7cfcb7d378884f44b96f53483c785a0b7c36a33f00dbf1c8dae9233b78c",
+      "file": "media/nye-photo-9097-1280-ab46f9e656cd.webp",
+      "sha256": "ab46f9e656cdb4a3f819ebb697546676e835a226b54d1770c1da2240df1a8fe2",
+      "bytes": 163844,
+      "width": 1280,
+      "height": 854
+    },
+    {
+      "source": "media/285f2562ada6-02A1289-980x653.jpg",
+      "sourceSHA256": "697adec388b96bbec6674b2532cce5022981db75b7557edb51b0042ba94df742",
+      "file": "media/nye-photo-9097-980-8f67dc65c5a3.avif",
+      "sha256": "8f67dc65c5a32e6488c5c0b86c3ff7e2f8b3b13aeab7ac87e6be35a599c491d2",
+      "bytes": 63228,
+      "width": 980,
+      "height": 653
+    },
+    {
+      "source": "media/285f2562ada6-02A1289-980x653.jpg",
+      "sourceSHA256": "697adec388b96bbec6674b2532cce5022981db75b7557edb51b0042ba94df742",
+      "file": "media/nye-photo-9097-980-0e344be79a7a.webp",
+      "sha256": "0e344be79a7a50234dfe7fbe9995b288198ad04dc8bf930b66a2666c6e7d7d7f",
+      "bytes": 108568,
+      "width": 980,
+      "height": 653
+    },
+    {
+      "source": "media/1e1eca4c8cde-02A1289-480x320.jpg",
+      "sourceSHA256": "cb38cde3ea58a63d67e0c209b19186c4bdd349e2354ae2f35a03aaadc7e5174d",
+      "file": "media/nye-photo-9097-480-ce48c632c972.avif",
+      "sha256": "ce48c632c972041f1c0d5d037310a5643a6d7a0e0432d7452d84869d15e41016",
+      "bytes": 19921,
+      "width": 480,
+      "height": 320
+    },
+    {
+      "source": "media/1e1eca4c8cde-02A1289-480x320.jpg",
+      "sourceSHA256": "cb38cde3ea58a63d67e0c209b19186c4bdd349e2354ae2f35a03aaadc7e5174d",
+      "file": "media/nye-photo-9097-480-499c4bb3cd04.webp",
+      "sha256": "499c4bb3cd04dd92f4ebd0dd10cf83d5246776e8a18744f573a1c490730542cf",
+      "bytes": 36080,
+      "width": 480,
+      "height": 320
+    }
+  ],
+  "background": [
+    {
+      "file": "media/nye-fireworks-1280-3632854b95c9.avif",
+      "width": 1280,
+      "height": 686,
+      "bytes": 71253,
+      "sha256": "3632854b95c9f0f2d28105cf52f9383e45adf24e58e014329e6aa0fde85ce3ee"
+    },
+    {
+      "file": "media/nye-fireworks-1280-537c86c9d063.webp",
+      "width": 1280,
+      "height": 686,
+      "bytes": 130688,
+      "sha256": "537c86c9d063ed166c54c8cc44a89561064bb5ae465d3049090cfaba6678e36e"
+    },
+    {
+      "file": "media/nye-fireworks-1916-55e692e95c6a.avif",
+      "width": 1916,
+      "height": 1027,
+      "bytes": 131378,
+      "sha256": "55e692e95c6a9ae7a7a28e32eaf41d75fc1dd2f883290a869d48e4297564a480"
+    },
+    {
+      "file": "media/nye-fireworks-1916-7d29c0c606b3.webp",
+      "width": 1916,
+      "height": 1027,
+      "bytes": 241792,
+      "sha256": "7d29c0c606b38a92038f14a3793b97be2a832be8b4592bcf8a3837567e051470"
+    }
+  ],
+  "backgroundSourceSHA256": "31e758d55951fbb0cfb0921af2730249b904e2eb9c46228a860acfeab67c7c82",
+  "phoneCrop": [
+    {
+      "width": 824,
+      "height": 686,
+      "bytes": 45897,
+      "sha256": "d5496732684178c959c7eb94b1499b5df6bac2511ff1b9d51be86199ee12d1c2",
+      "file": "media/nye-fireworks-phone-824-d54967326841.avif",
+      "maxViewport": 480,
+      "sourceScaled": [
+        1280,
+        686
+      ],
+      "crop": [
+        228,
+        0,
+        1052,
+        686
+      ]
+    },
+    {
+      "width": 824,
+      "height": 686,
+      "bytes": 83014,
+      "sha256": "7be57cded47766210f01318a50bafc25979632c076174a958dbfe1849d7eefe3",
+      "file": "media/nye-fireworks-phone-824-7be57cded477.webp",
+      "maxViewport": 480,
+      "sourceScaled": [
+        1280,
+        686
+      ],
+      "crop": [
+        228,
+        0,
+        1052,
+        686
+      ]
+    }
+  ]
+}

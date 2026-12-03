@@ -67,13 +67,85 @@ function ktk_pages_font_preload_html($page, $asset_base) {
     return $html;
 }
 
-/** This page's above-the-fold CSS photograph; AVIF-only hints avoid duplicate fallback downloads. */
+/** Slow first visits keep their visible fallback instead of moving text on font arrival. */
+function ktk_pages_nye_stable_variable_font_html($html, $page, $active) {
+    if (true !== $active || ($page['key'] ?? '') !== 'new-years-eve' || !is_string($html) ||
+        !str_starts_with($html, '<style id="ktk-content-variable-fonts">') ||
+        substr_count($html, '</style>') !== 1 || substr_count($html, 'font-display: swap;') !== 54) { return $html; }
+    return str_replace('font-display: swap;', 'font-display: optional;', $html);
+}
+
+/** Source-bound initial NYE styles; complete captured CSS and no-JS files remain available. */
+function ktk_pages_nye_inline_style_html($page, $asset_base) {
+    if (($page['key'] ?? '') !== 'new-years-eve') { return ''; }
+    $root = __DIR__ . '/ktk-code-pages-assets/';
+    $file = $root . 'nye-inline-styles.php';
+    if (!is_file($file) || is_link($file)) { return ''; }
+    $bundle = require $file;
+    if (!is_array($bundle) || ($bundle['mode'] ?? '') !== 'critical-v3' || ($bundle['stylesheet'] ?? '') !== ($page['css'] ?? null) ||
+        !is_string($bundle['css'] ?? null) || !is_array($bundle['sources'] ?? null) || stripos($bundle['css'], '</style') !== false ||
+        !is_string($bundle['navigation'] ?? null) || stripos($bundle['navigation'], '</script') !== false ||
+        !is_string($bundle['font_css'] ?? null) || stripos($bundle['font_css'], '</style') !== false ||
+        !is_string($bundle['captured_fonts_css'] ?? null) || stripos($bundle['captured_fonts_css'], '</style') !== false ||
+        !is_array($bundle['deferred_stylesheet'] ?? null) || ($bundle['deferred_stylesheet']['fontFaces'] ?? null) !== 108 || ($bundle['deferred_stylesheet']['optionalFontFaces'] ?? null) !== 90 ||
+        !is_string($bundle['deferred_stylesheet']['file'] ?? null) || !preg_match('~^styles/nye-deferred-[a-f0-9]{20}\.css$~D', $bundle['deferred_stylesheet']['file']) ||
+        !is_string($bundle['deferred_stylesheet']['sha256'] ?? null) || !preg_match('~^[a-f0-9]{64}$~D', $bundle['deferred_stylesheet']['sha256']) ||
+        !is_string($bundle['icon_css'] ?? null) || stripos($bundle['icon_css'], '</style') !== false ||
+        !is_array($bundle['icon_sources'] ?? null) || array_keys($bundle['icon_sources']) !== array('parity/e5109a227107-modules.woff', 'parity/4ec95df48507-modules.ttf', 'etmodules-full.woff2', 'nye-icons-critical-ede90f4fd58c.woff2') ||
+        array_keys($bundle['sources'] ?? array()) !== array($page['css'], 'font-resilience.css', 'runtime.css')) { return ''; }
+    $deferred = $bundle['deferred_stylesheet'];
+    if ($deferred['file'] !== 'styles/nye-deferred-' . substr($deferred['sha256'], 0, 20) . '.css' ||
+        !is_file($root . $deferred['file']) || is_link($root . $deferred['file']) || !hash_equals($deferred['sha256'], hash_file('sha256', $root . $deferred['file']))) { return ''; }
+    foreach (array('content/new-years-eve.html' => 'body_sha256', 'runtime.js' => 'runtime_sha256') as $name => $field) {
+        if (!is_string($bundle[$field] ?? null) || !is_file($root . $name) || !hash_equals($bundle[$field], hash_file('sha256', $root . $name))) { return ''; }
+    }
+    foreach ($bundle['sources'] as $name => $hash) {
+        if (!is_file($root . $name) || is_link($root . $name) || !hash_equals($hash, hash_file('sha256', $root . $name))) { return ''; }
+    }
+    foreach ($bundle['icon_sources'] as $name => $hash) {
+        $font = __DIR__ . '/ktk-homepage-assets/' . $name;
+        if (!is_file($font) || is_link($font) || !hash_equals($hash, hash_file('sha256', $font))) { return ''; }
+    }
+    $html = '<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="' . esc_url($asset_base . '../ktk-homepage-assets/nye-icons-critical-ede90f4fd58c.woff2') . '">';
+    foreach (array($deferred['file'] => 'full', 'runtime.css' => 'runtime') as $name => $label) {
+        $hash = 'full' === $label ? $deferred['sha256'] : $bundle['sources'][$name];
+        $html .= '<link rel="stylesheet" data-ktk-nye-' . $label . '-style="" data-ktk-style-href="' . esc_url($asset_base . $name . '?v=' . substr($hash, 0, 12)) . '">';
+    }
+    $html .= '<script id="ktk-nye-complete-styles" nowprocket data-cfasync="false">(function(w,d){function load(){var links=d.querySelectorAll("link[data-ktk-style-href]");for(var i=0;i<links.length;i++){var link=links[i];if(!link.hasAttribute("href"))link.href=link.getAttribute("data-ktk-style-href");}}function start(){if(typeof w.requestAnimationFrame==="function")w.requestAnimationFrame(function(){w.requestAnimationFrame(load);});else load();}if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start,{once:true});else start();})(window,document);</script>';
+    $html .= '<noscript>';
+    foreach ($bundle['sources'] as $name => $hash) { $html .= '<link rel="stylesheet" href="' . esc_url($asset_base . $name . '?v=' . substr($hash, 0, 12)) . '">'; }
+    $html .= '</noscript><style id="ktk-nye-captured-fonts">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['captured_fonts_css']) . '</style>';
+    $html .= '<style id="ktk-nye-display-fonts">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['font_css']) . '</style>';
+    $html .= '<script id="ktk-nye-prime-font" nowprocket data-cfasync="false">(function(){try{var f=document.fonts;if(f&&typeof f.load==="function"){var p=f.load(\'400 48px "Passion One"\',"Krakow New Years Eve Party 2026 / 2027");if(p&&typeof p.catch==="function")p.catch(function(){});}}catch(e){}})();</script>';
+    return $html . '<style id="ktk-nye-inline-styles">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['css']) . '</style>';
+}
+
+/** Use the homepage's existing small, identical glyphs before the complete icon fallback. */
+function ktk_pages_nye_critical_icon_html($page, $asset_base) {
+    if (!ktk_pages_nye_inline_style_html($page, '/')) { return ''; }
+    $bundle = require __DIR__ . '/ktk-code-pages-assets/nye-inline-styles.php';
+    return '<style id="ktk-nye-critical-icons">' . str_replace('__KTK_HOME_FONT_ASSETS__', esc_url($asset_base), $bundle['icon_css']) . '</style>';
+}
+
+/** Run the existing progressive navigation once, as soon as its complete header is parsed. */
+function ktk_pages_nye_bootstrap_body($body, $page) {
+    if (!ktk_pages_nye_inline_style_html($page, '/')) { return $body; }
+    $start = strpos($body, '<header id="main-header"');
+    $end = false === $start ? false : strpos($body, '</header>', $start);
+    if (false === $end) { return $body; }
+    $bundle = require __DIR__ . '/ktk-code-pages-assets/nye-inline-styles.php';
+    $position = $end + strlen('</header>');
+    return substr($body, 0, $position) . '<script id="ktk-nye-early-navigation">' . $bundle['navigation'] . '</script>' . substr($body, $position);
+}
+
+/** This page's above-the-fold photograph; AVIF-only hints avoid duplicate fallback downloads. */
 function ktk_pages_image_preload_html($page) {
     if (($page['key'] ?? '') !== 'new-years-eve') { return ''; }
     $html = '';
     foreach (array(
-        array('(max-width: 767px)', 'media/nye-fireworks-1280-1022527171c2.avif'),
-        array('(min-width: 768px)', 'media/nye-fireworks-1916-212eed703f4b.avif'),
+        array('(max-width: 480px)', 'media/nye-fireworks-phone-824-d54967326841.avif'),
+        array('(min-width: 481px) and (max-width: 767px)', 'media/nye-fireworks-1280-3632854b95c9.avif'),
+        array('(min-width: 768px)', 'media/nye-fireworks-1916-55e692e95c6a.avif'),
     ) as $image) {
         $file = __DIR__ . '/ktk-code-pages-assets/' . $image[1];
         if (!is_file($file) || is_link($file)) { return ''; }
@@ -81,6 +153,35 @@ function ktk_pages_image_preload_html($page) {
     }
     return $html;
 }
+
+/** Remove only this route's exact blocking consent-CSS request, after consent classification. */
+function ktk_pages_nye_inline_consent_css($html) {
+    if (!is_string($html) || strlen($html) > 2097152 ||
+        preg_match_all('~<body\b[^>]*\bdata-ktk-page="new-years-eve"[^>]*>~i', $html) !== 1 ||
+        substr_count($html, 'id="ktk-consent-bootstrap"') !== 1 ||
+        str_contains($html, 'id="ktk-nye-consent-styles"')) { return $html; }
+    $file = __DIR__ . '/ktk-consent-assets/consent.css';
+    $hash = 'f4d8445ebc135d17f2d387b6ceb2719927fa3107e04627e538c79dbcb9dd4191';
+    if (!is_file($file) || is_link($file) || filesize($file) !== 6361 || !hash_equals($hash, hash_file('sha256', $file))) { return $html; }
+    $link = '<link rel="stylesheet" href="' . esc_url(content_url('/mu-plugins/ktk-consent-assets/consent.css?v=' . substr($hash, 0, 12))) . '">';
+    if (substr_count($html, $link) !== 1) { return $html; }
+    $css = file_get_contents($file);
+    $font = 'url("../ktk-homepage-assets/montserrat-variable-latin.woff2")';
+    if (!is_string($css) || stripos($css, '</style') !== false || substr_count($css, 'url(') !== 1 || substr_count($css, $font) !== 1) { return $html; }
+    $css = str_replace($font, 'url("' . esc_url(content_url('/mu-plugins/ktk-homepage-assets/montserrat-variable-latin.woff2')) . '")', $css);
+    return str_replace($link, '<style id="ktk-nye-consent-styles" data-source-sha256="' . $hash . '">' . $css . '</style>', $html);
+}
+
+// The consent buffer starts at -10000. This earlier outer buffer sees its completed
+// response, changes no script or choice, and falls back to the original CSS link.
+add_action('muplugins_loaded', static function () {
+    if (!function_exists('ktk_consent_enabled') || !ktk_consent_enabled() ||
+        home_url('/') !== 'https://krawlthroughkrakow.com/staging/' ||
+        ($_SERVER['HTTP_HOST'] ?? '') !== 'krawlthroughkrakow.com' ||
+        !in_array($_SERVER['REQUEST_METHOD'] ?? '', array('GET', 'HEAD'), true) ||
+        parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) !== '/staging/new-years-eve/') { return; }
+    ob_start('ktk_pages_nye_inline_consent_css');
+}, -10001);
 
 function ktk_pages_definition($route = null) {
     $route = null === $route ? ktk_pages_request_route() : $route;
@@ -180,17 +281,20 @@ add_action('template_redirect', function () {
     <?php foreach (($page['schema'] ?? array()) as $schema) { ?><script type="application/ld+json"<?php if ('new-years-eve' === ($page['key'] ?? '')) { ?> data-ktk-event-schema=""<?php } ?>><?php echo str_replace('https://krawlthroughkrakow.com/', home_url('/'), wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP)); ?></script><?php } ?>
     <?php echo ktk_pages_image_preload_html($page); ?>
     <?php echo ktk_pages_font_preload_html($page, content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
+    <?php $nye_styles = ktk_pages_nye_inline_style_html($page, content_url('/mu-plugins/ktk-code-pages-assets/')); if ($nye_styles) { echo $nye_styles; } else { ?>
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset($css)); ?>">
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('font-resilience.css')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('runtime.css')); ?>">
-    <?php echo ktk_pages_variable_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/')); ?>
+    <?php } ?>
+    <?php echo ktk_pages_nye_stable_variable_font_html(ktk_pages_variable_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/')), $page, '' !== $nye_styles); ?>
     <?php echo ktk_pages_icon_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/'), content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
+    <?php echo ktk_pages_nye_critical_icon_html($page, content_url('/mu-plugins/ktk-homepage-assets/')); ?>
     <?php echo ktk_homepage_effective_head_html(ktk_pages_required_head_html(ktk_pages_captured_head())); ?>
 </head>
 <body class="<?php echo esc_attr($page['body_class']); ?> ktk-code-page" data-ktk-page="<?php echo esc_attr($page['key'] ?? 'how-to-join'); ?>" data-ktk-form-token-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
     <a class="ktk-parity-skip-link" href="#main-content">Skip to content</a>
     <?php echo ktk_pages_required_body_open_html(); ?>
-    <?php echo ktk_pages_nojs_navigation_body(ktk_pages_static_body(), home_url('/')); ?>
+    <?php echo ktk_pages_nye_bootstrap_body(ktk_pages_nojs_navigation_body(ktk_pages_static_body(), home_url('/')), $page); ?>
     <script src="<?php echo esc_url(ktk_pages_asset('runtime.js')); ?>" defer></script>
     <?php echo ktk_pages_captured_footer(); ?>
 </body>
