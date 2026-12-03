@@ -10,7 +10,7 @@ function add_filter($name, $callback, $priority = 10) { $GLOBALS['filters'][$nam
 function remove_filter($name, $callback) { unset($GLOBALS['filters'][$name][$callback]); }
 function check($pass, $name) { $GLOBALS['checks']++; if (!$pass) { throw new RuntimeException($name); } }
 function rejected($call, $label) { try { $call(); } catch (RuntimeException $error) { check(true, $label); return; } throw new LogicException('Not rejected: ' . $label); }
-function ktk_seo_discovery_data() { return json_decode(file_get_contents(ABSPATH . '/staging/wp-content/mu-plugins/ktk-seo-sitemap-assets/data.json'), true); }
+function ktk_test_reviewed_discovery_data() { return json_decode(file_get_contents(ABSPATH . '/staging/wp-content/mu-plugins/ktk-seo-sitemap-assets/data.json'), true); }
 class TestDiscoveryResponse {
     function __construct(private $status, private $data) {}
     function get_status() { return $this->status; }
@@ -49,7 +49,10 @@ foreach (array('staging', 'production') as $environment) {
         $_SERVER['REQUEST_URI'] = $prefix . $wrong; check(ktk_public_discovery_route() === '', 'No broad sitemap interception');
     }
 }
-$data = ktk_seo_discovery_data(); $content = ktk_public_discovery_content();
+$data = ktk_test_reviewed_discovery_data(); $content = ktk_public_discovery_content();
+check(!function_exists('ktk_seo_discovery_data'), 'Production fixture has no staging-preview helper');
+check(ktk_public_discovery_storefront(null, array('products' => $data['products'])) === $data['storefront'], 'Default reviewed selection works without the staging-only helper');
+check(KTK_PUBLIC_DISCOVERY_PRODUCT_IDS === array_column($data['products'], 'id'), 'Maintained review identities equal the approved selection');
 check($content === $data['content'] && count($content) === 116, 'Dynamic content equals all 116 verified preferred URLs');
 check(KTK_Storefront::$calls === 0, 'Content needs no catalogue/network query');
 foreach (array('http://krawlthroughkrakow.com', 'https://other.example', 'https://krawlthroughkrakow.com/staging-other') as $wrong) {

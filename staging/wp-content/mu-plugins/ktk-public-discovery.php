@@ -2,8 +2,10 @@
 /** Plugin Name: KTK Preferred Public Sitemaps */
 if (!defined('ABSPATH')) { exit; }
 
-const KTK_PUBLIC_DISCOVERY_VERSION = '2026.12.03.1';
+const KTK_PUBLIC_DISCOVERY_VERSION = '2026.12.03.2';
 const KTK_PUBLIC_DISCOVERY_ORIGIN = 'https://krawlthroughkrakow.com';
+// Approved identities from the reviewed discovery selection; no staging-preview dependency.
+const KTK_PUBLIC_DISCOVERY_PRODUCT_IDS = array(28, 30, 31, 32, 37, 41);
 
 function ktk_public_discovery_environment() {
     $host = strtolower($_SERVER['HTTP_HOST'] ?? '');
@@ -73,8 +75,7 @@ function ktk_public_discovery_content($assets = null) {
 /** Only reviewed product identities; public catalogue changes update their slugs/removals. */
 function ktk_public_discovery_storefront($policy = null, $catalog = null) {
     if ($policy === null) {
-        if (!function_exists('ktk_seo_discovery_data')) { throw new RuntimeException('Reviewed product policy unavailable'); }
-        $policy = ktk_seo_discovery_data()['products'] ?? null;
+        $policy = array_map(static fn($id) => array('id' => $id), KTK_PUBLIC_DISCOVERY_PRODUCT_IDS);
     }
     if (!is_array($policy) || count($policy) < 1 || count($policy) > 500) { throw new RuntimeException('Reviewed product identities required'); }
     $selected = array();

@@ -13,7 +13,7 @@ function remove_filter(...$unused) {}
 function nocache_headers() { header('Cache-Control: no-cache, no-store, must-revalidate'); }
 function status_header($code) { http_response_code($code); }
 function wp_safe_redirect($url, $code, ...$unused) { http_response_code($code); header('Location: ' . $url); }
-function ktk_seo_discovery_data() { return json_decode(file_get_contents(ABSPATH . '/staging/wp-content/mu-plugins/ktk-seo-sitemap-assets/data.json'), true); }
+function ktk_test_reviewed_discovery_data() { return json_decode(file_get_contents(ABSPATH . '/staging/wp-content/mu-plugins/ktk-seo-sitemap-assets/data.json'), true); }
 class TestHTTPDiscoveryResponse {
     function __construct(private $status, private $data) {}
     function get_status() { return $this->status; }
@@ -22,7 +22,7 @@ class TestHTTPDiscoveryResponse {
 class KTK_Storefront {
     static function proxy_product_list() {
         $GLOBALS['calls']++;
-        $products = ktk_seo_discovery_data()['products'];
+        $products = ktk_test_reviewed_discovery_data()['products'];
         return new TestHTTPDiscoveryResponse(($_GET['catalogue'] ?? '') === 'down' ? 503 : 200,
             array('products' => ($_GET['catalogue'] ?? '') === 'empty' ? array() : $products));
     }
