@@ -3,9 +3,9 @@
   "updatedOn": "2026-12-03",
   "websiteProductionReleases": 9,
   "remainingWork": {
-    "revision": 189,
+    "revision": 190,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision189 adds one in-progress NYE homepage-performance-parity record. Desktop parity and installed source/state checks pass; simulated mobile LCP/score and normal consolidated source closure remain open. No completed delivery or original ticket/batch criterion is changed.",
+    "changeRule": "Revision190 records the independent clean-runner cohort and locally verified font-stability candidate. No completed delivery or original ticket/batch criterion is changed; native font acceptance and normal source closure remain pending.",
     "batches": [
       {
         "id": "B01",
@@ -311,7 +311,7 @@
       }
     ]
   },
-  "current": "NYE performance work is installed and independently verified on staging, but the new homepage-parity goal remains in progress. All three latest desktop NYE runs score100; median LCP680ms versus Home671ms. Actual DevTools-throttled mobile medians are NYE2671ms versus Home2767ms, while standard simulated mobile remains NYE4615ms/score69 versus Home2394ms/83. Both methods and all slower samples are retained; external Chrome CPU load qualifies the timings. The Home NYE hero opens the product top without #book in two actual keyboard navigations. All33 final file reads,2507 protected files, selected state and prior receipts pass; seven archives/77 members reopen and189 temporary/helper paths are absent. No production, provider/account, form or booking behavior is changed. Both roadmaps are revision189:112 verified staging deliveries, nine production releases and125 records, including this pending performance record. Original criteria/batches, D08, retained data and closed decisions stay exact.",
+  "current": "A dedicated runner verifies the current NYE staging candidate at mobile score97, median LCP2449ms and TBT67.5ms versus Home84/2792ms/99ms. Desktop parity also passes. All12 native rows are warmed HITs with the existing Google SDK loaded and initialized, zero forwarded writes and88 independent metric/median checks. The one failed frozen criterion is mobile CLS0.036071 versus its zero baseline. A locally verified font-registration fix removes this shift in a delayed-font counterfactual, but is not yet a hosted acceptance result. Both roadmaps are revision190:112 verified staging deliveries, nine production releases and125 records, including the in-progress NYE record. Production, original criteria/batches, D08, retained data and closed decisions stay exact.",
   "deliveries": [
     {
       "id": "nye-homepage-performance-parity-20261203",
@@ -323,8 +323,8 @@
       ],
       "stage": "in_progress",
       "environment": "website",
-      "summary": "NYE performance work is installed and independently verified on staging, but the new homepage-parity goal remains in progress. All three latest desktop NYE runs score100; median LCP680ms versus Home671ms. Actual DevTools-throttled mobile medians are NYE2671ms versus Home2767ms, while standard simulated mobile remains NYE4615ms/score69 versus Home2394ms/83. Both methods and all slower samples are retained; external Chrome CPU load qualifies the timings. The Home NYE hero opens the product top without #book in two actual keyboard navigations. All33 final file reads,2507 protected files, selected state and prior receipts pass; seven archives/77 members reopen and189 temporary/helper paths are absent. No production, provider/account, form or booking behavior is changed. Both roadmaps are revision189:112 verified staging deliveries, nine production releases and125 records, including this pending performance record. Original criteria/batches, D08, retained data and closed decisions stay exact.",
-      "remaining": "Resolve the simulated mobile LCP/score gap with trustworthy quiet-machine measurements and any justified scoped implementation. The existing Google tag gateway is zone-wide and is unchanged. The pending quiet-window question remains unanswered; do not infer owner readiness or change user Chrome. Keep actual and simulated results separate, preserve every failed sample, and finish the consolidated PR/main checks only after acceptance. No production promotion or universal100/field/INP claim.",
+      "summary": "A dedicated runner verifies the current NYE staging candidate at mobile score97, median LCP2449ms and TBT67.5ms versus Home84/2792ms/99ms. Desktop parity also passes. All12 native rows are warmed HITs with the existing Google SDK loaded and initialized, zero forwarded writes and88 independent metric/median checks. The one failed frozen criterion is mobile CLS0.036071 versus its zero baseline. A locally verified font-registration fix removes this shift in a delayed-font counterfactual, but is not yet a hosted acceptance result. Both roadmaps are revision190:112 verified staging deliveries, nine production releases and125 records, including the in-progress NYE record. Production, original criteria/batches, D08, retained data and closed decisions stay exact.",
+      "remaining": "Install the frozen three-target font candidate on staging, verify normal cache/source/protected state and repeat the complete isolated-runner cohort. Retain the earlier failed/slower samples and distinguish counterfactual font diagnostics from actual hosted speed evidence. Finish the single consolidated final PR and normal required PR/main checks after acceptance. No production promotion, field/INP or universal100 certification.",
       "evidence": "nye-performance-2026-12-03/README.md"
     },
     {
@@ -2255,7 +2255,7 @@
     }
   ],
   "view": {
-    "summary": "112 verified staging website deliveries /125 records; nine verified production releases. NYE desktop parity passes; simulated mobile parity remains in progress. The Home NYE hero opens the product top without #book; production is unchanged.",
+    "summary": "112 verified staging deliveries /125 records; nine production releases. Dedicated-runner NYE mobile97/LCP2.45s/TBT68ms passes speed targets. The remaining zero-regression CLS fix is locally verified and awaits staging/native acceptance.",
     "focus": [
       "T01",
       "D01",

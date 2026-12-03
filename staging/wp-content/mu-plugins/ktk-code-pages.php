@@ -67,6 +67,14 @@ function ktk_pages_font_preload_html($page, $asset_base) {
     return $html;
 }
 
+/** Slow first visits keep their visible fallback instead of moving text on font arrival. */
+function ktk_pages_nye_stable_variable_font_html($html, $page, $active) {
+    if (true !== $active || ($page['key'] ?? '') !== 'new-years-eve' || !is_string($html) ||
+        !str_starts_with($html, '<style id="ktk-content-variable-fonts">') ||
+        substr_count($html, '</style>') !== 1 || substr_count($html, 'font-display: swap;') !== 54) { return $html; }
+    return str_replace('font-display: swap;', 'font-display: optional;', $html);
+}
+
 /** Source-bound initial NYE styles; complete captured CSS and no-JS files remain available. */
 function ktk_pages_nye_inline_style_html($page, $asset_base) {
     if (($page['key'] ?? '') !== 'new-years-eve') { return ''; }
@@ -74,13 +82,20 @@ function ktk_pages_nye_inline_style_html($page, $asset_base) {
     $file = $root . 'nye-inline-styles.php';
     if (!is_file($file) || is_link($file)) { return ''; }
     $bundle = require $file;
-    if (!is_array($bundle) || ($bundle['mode'] ?? '') !== 'critical-v2' || ($bundle['stylesheet'] ?? '') !== ($page['css'] ?? null) ||
+    if (!is_array($bundle) || ($bundle['mode'] ?? '') !== 'critical-v3' || ($bundle['stylesheet'] ?? '') !== ($page['css'] ?? null) ||
         !is_string($bundle['css'] ?? null) || !is_array($bundle['sources'] ?? null) || stripos($bundle['css'], '</style') !== false ||
         !is_string($bundle['navigation'] ?? null) || stripos($bundle['navigation'], '</script') !== false ||
         !is_string($bundle['font_css'] ?? null) || stripos($bundle['font_css'], '</style') !== false ||
+        !is_string($bundle['captured_fonts_css'] ?? null) || stripos($bundle['captured_fonts_css'], '</style') !== false ||
+        !is_array($bundle['deferred_stylesheet'] ?? null) || ($bundle['deferred_stylesheet']['fontFaces'] ?? null) !== 108 || ($bundle['deferred_stylesheet']['optionalFontFaces'] ?? null) !== 90 ||
+        !is_string($bundle['deferred_stylesheet']['file'] ?? null) || !preg_match('~^styles/nye-deferred-[a-f0-9]{20}\.css$~D', $bundle['deferred_stylesheet']['file']) ||
+        !is_string($bundle['deferred_stylesheet']['sha256'] ?? null) || !preg_match('~^[a-f0-9]{64}$~D', $bundle['deferred_stylesheet']['sha256']) ||
         !is_string($bundle['icon_css'] ?? null) || stripos($bundle['icon_css'], '</style') !== false ||
         !is_array($bundle['icon_sources'] ?? null) || array_keys($bundle['icon_sources']) !== array('parity/e5109a227107-modules.woff', 'parity/4ec95df48507-modules.ttf', 'etmodules-full.woff2', 'nye-icons-critical-ede90f4fd58c.woff2') ||
         array_keys($bundle['sources'] ?? array()) !== array($page['css'], 'font-resilience.css', 'runtime.css')) { return ''; }
+    $deferred = $bundle['deferred_stylesheet'];
+    if ($deferred['file'] !== 'styles/nye-deferred-' . substr($deferred['sha256'], 0, 20) . '.css' ||
+        !is_file($root . $deferred['file']) || is_link($root . $deferred['file']) || !hash_equals($deferred['sha256'], hash_file('sha256', $root . $deferred['file']))) { return ''; }
     foreach (array('content/new-years-eve.html' => 'body_sha256', 'runtime.js' => 'runtime_sha256') as $name => $field) {
         if (!is_string($bundle[$field] ?? null) || !is_file($root . $name) || !hash_equals($bundle[$field], hash_file('sha256', $root . $name))) { return ''; }
     }
@@ -92,13 +107,15 @@ function ktk_pages_nye_inline_style_html($page, $asset_base) {
         if (!is_file($font) || is_link($font) || !hash_equals($hash, hash_file('sha256', $font))) { return ''; }
     }
     $html = '<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="' . esc_url($asset_base . '../ktk-homepage-assets/nye-icons-critical-ede90f4fd58c.woff2') . '">';
-    foreach (array($page['css'] => 'full', 'runtime.css' => 'runtime') as $name => $label) {
-        $html .= '<link rel="stylesheet" data-ktk-nye-' . $label . '-style="" data-ktk-style-href="' . esc_url($asset_base . $name . '?v=' . substr($bundle['sources'][$name], 0, 12)) . '">';
+    foreach (array($deferred['file'] => 'full', 'runtime.css' => 'runtime') as $name => $label) {
+        $hash = 'full' === $label ? $deferred['sha256'] : $bundle['sources'][$name];
+        $html .= '<link rel="stylesheet" data-ktk-nye-' . $label . '-style="" data-ktk-style-href="' . esc_url($asset_base . $name . '?v=' . substr($hash, 0, 12)) . '">';
     }
     $html .= '<script id="ktk-nye-complete-styles" nowprocket data-cfasync="false">(function(w,d){function load(){var links=d.querySelectorAll("link[data-ktk-style-href]");for(var i=0;i<links.length;i++){var link=links[i];if(!link.hasAttribute("href"))link.href=link.getAttribute("data-ktk-style-href");}}function start(){if(typeof w.requestAnimationFrame==="function")w.requestAnimationFrame(function(){w.requestAnimationFrame(load);});else load();}if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start,{once:true});else start();})(window,document);</script>';
     $html .= '<noscript>';
     foreach ($bundle['sources'] as $name => $hash) { $html .= '<link rel="stylesheet" href="' . esc_url($asset_base . $name . '?v=' . substr($hash, 0, 12)) . '">'; }
-    $html .= '</noscript><style id="ktk-nye-display-fonts">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['font_css']) . '</style>';
+    $html .= '</noscript><style id="ktk-nye-captured-fonts">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['captured_fonts_css']) . '</style>';
+    $html .= '<style id="ktk-nye-display-fonts">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['font_css']) . '</style>';
     $html .= '<script id="ktk-nye-prime-font" nowprocket data-cfasync="false">(function(){try{var f=document.fonts;if(f&&typeof f.load==="function"){var p=f.load(\'400 48px "Passion One"\',"Krakow New Years Eve Party 2026 / 2027");if(p&&typeof p.catch==="function")p.catch(function(){});}}catch(e){}})();</script>';
     return $html . '<style id="ktk-nye-inline-styles">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['css']) . '</style>';
 }
@@ -269,7 +286,7 @@ add_action('template_redirect', function () {
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('font-resilience.css')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('runtime.css')); ?>">
     <?php } ?>
-    <?php echo ktk_pages_variable_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/')); ?>
+    <?php echo ktk_pages_nye_stable_variable_font_html(ktk_pages_variable_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/')), $page, '' !== $nye_styles); ?>
     <?php echo ktk_pages_icon_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/'), content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
     <?php echo ktk_pages_nye_critical_icon_html($page, content_url('/mu-plugins/ktk-homepage-assets/')); ?>
     <?php echo ktk_homepage_effective_head_html(ktk_pages_required_head_html(ktk_pages_captured_head())); ?>

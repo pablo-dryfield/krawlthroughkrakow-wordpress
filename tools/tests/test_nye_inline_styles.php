@@ -12,6 +12,7 @@ $html = ktk_pages_nye_inline_style_html($page, '/review-assets/');
 ensure(str_contains($html, '<style id="ktk-nye-inline-styles">') && str_contains($html, 'data-ktk-nye-full-style') && str_contains($html, '<noscript>'), 'Initial styles, complete async CSS and original no-JS files are present');
 ensure(substr_count($html, 'data-ktk-style-href="') === 2 && str_contains($html, 'data-ktk-nye-runtime-style'), 'Both complete CSS files remain available after initial paint');
 ensure(strpos($html, 'id="ktk-nye-display-fonts"') < strpos($html, 'id="ktk-nye-prime-font"') && strpos($html, 'id="ktk-nye-prime-font"') < strpos($html, 'id="ktk-nye-inline-styles"'), 'Display font is primed before the remaining initial CSS');
+ensure(strpos($html, 'id="ktk-nye-captured-fonts"') < strpos($html, 'id="ktk-nye-display-fonts"'), 'Captured font declarations retain their earlier cascade position');
 ensure(str_contains(ktk_pages_nye_critical_icon_html($page, '/home-fonts/'), '/home-fonts/nye-icons-critical-ede90f4fd58c.woff2'), 'Identical15-glyph NYE icons retain their full fallback');
 ensure(!str_contains($html, '__KTK_PAGE_ASSETS__') && str_contains($html, '/review-assets/media/'), 'Relative asset URLs rebase');
 ensure(ktk_pages_nye_inline_style_html(array('key' => 'how-to-join'), '/') === '', 'Other routes retain original stylesheet path');
@@ -33,7 +34,11 @@ $fixture = $root . '/ktk-code-pages-assets/';
 $names = array($page['css'], 'font-resilience.css', 'runtime.css');
 $hashes = array(); foreach ($names as $name) { file_put_contents($fixture . $name, 'a{color:pink}'); $hashes[$name] = hash_file('sha256', $fixture . $name); }
 file_put_contents($fixture . 'content/new-years-eve.html', '<p>Fixture</p>'); file_put_contents($fixture . 'runtime.js', '/* Fixture */');
-$bundle = array('mode' => 'critical-v2', 'body_sha256' => hash_file('sha256', $fixture . 'content/new-years-eve.html'), 'runtime_sha256' => hash_file('sha256', $fixture . 'runtime.js'), 'navigation' => '/* Fixture */', 'stylesheet' => $page['css'], 'sources' => $hashes, 'css' => 'a{color:pink}');
+$bundle = array('mode' => 'critical-v3', 'body_sha256' => hash_file('sha256', $fixture . 'content/new-years-eve.html'), 'runtime_sha256' => hash_file('sha256', $fixture . 'runtime.js'), 'navigation' => '/* Fixture */', 'stylesheet' => $page['css'], 'sources' => $hashes, 'css' => 'a{color:pink}');
+$deferred_hash = hash('sha256', 'a{color:pink}'); $deferred_file = 'styles/nye-deferred-' . substr($deferred_hash, 0, 20) . '.css';
+file_put_contents($fixture . $deferred_file, 'a{color:pink}');
+$bundle['deferred_stylesheet'] = array('file' => $deferred_file, 'sha256' => $deferred_hash, 'fontFaces' => 108, 'optionalFontFaces' => 90);
+$bundle['captured_fonts_css'] = '/* Fixture fonts */';
 $bundle['font_css'] = 'a{color:pink}'; $bundle['icon_css'] = 'a{color:pink}'; $bundle['icon_sources'] = array();
 foreach (array_keys($real_bundle['icon_sources']) as $name) { file_put_contents($root . '/ktk-homepage-assets/' . $name, 'fixture-font'); $bundle['icon_sources'][$name] = hash('sha256', 'fixture-font'); }
 $save = static function ($value) use ($fixture) { file_put_contents($fixture . 'nye-inline-styles.php', '<?php return ' . var_export($value, true) . ';'); };
@@ -43,6 +48,9 @@ $code = str_replace(array('function ktk_pages_nye_inline_style_html(', '__DIR__'
 eval($code);
 try {
     $save($bundle); ensure(ktk_nye_fixture_style_html($page, '/') !== '', 'Fixture activates the real function');
+    file_put_contents($fixture . $deferred_file, 'changed');
+    ensure(ktk_nye_fixture_style_html($page, '/') === '', 'Deferred CSS drift restores original linked CSS');
+    file_put_contents($fixture . $deferred_file, 'a{color:pink}');
     foreach ($names as $name) {
         file_put_contents($fixture . $name, 'a{color:black}');
         ensure(ktk_nye_fixture_style_html($page, '/') === '', 'Each stylesheet drift independently falls back: ' . $name);
@@ -66,15 +74,32 @@ try {
     $bad_font = $bundle; $bad_font['font_css'] = '</style>';
     $bad_icon = $bundle; $bad_icon['icon_css'] = '</style>';
     $old_runtime = $bundle; $old_runtime['mode'] = 'critical';
-    foreach (array(null, 'bad', $bad_css, $bad_sources, $bad_script, $old_complete, $old_critical, $bad_font, $bad_icon, $old_runtime) as $bad) {
+    $old_v2 = $bundle; $old_v2['mode'] = 'critical-v2';
+    $bad_captured_fonts = $bundle; $bad_captured_fonts['captured_fonts_css'] = '</style>';
+    $bad_deferred_path = $bundle; $bad_deferred_path['deferred_stylesheet']['file'] = '../foreign.css';
+    $bad_font_inventory = $bundle; $bad_font_inventory['deferred_stylesheet']['fontFaces'] = 107;
+    $bad_font_display = $bundle; $bad_font_display['deferred_stylesheet']['optionalFontFaces'] = 89;
+    foreach (array(null, 'bad', $bad_css, $bad_sources, $bad_script, $old_complete, $old_critical, $bad_font, $bad_icon, $old_runtime, $old_v2, $bad_captured_fonts, $bad_deferred_path, $bad_font_inventory, $bad_font_display) as $bad) {
         $save($bad); ensure(ktk_nye_fixture_style_html($page, '/') === '', 'Malformed bundle safely falls back');
     }
     unlink($fixture . 'nye-inline-styles.php');
     ensure(ktk_nye_fixture_style_html($page, '/') === '', 'Missing bundle safely falls back');
 } finally {
-    foreach (array_merge($names, array('nye-inline-styles.php', 'content/new-years-eve.html', 'runtime.js')) as $name) { if (is_file($fixture . $name)) { unlink($fixture . $name); } }
+    foreach (array_merge($names, array($deferred_file, 'nye-inline-styles.php', 'content/new-years-eve.html', 'runtime.js')) as $name) { if (is_file($fixture . $name)) { unlink($fixture . $name); } }
     foreach (array_keys($real_bundle['icon_sources']) as $name) { unlink($root . '/ktk-homepage-assets/' . $name); }
     rmdir($root . '/ktk-homepage-assets/parity'); rmdir($root . '/ktk-homepage-assets');
     rmdir($fixture . 'content'); rmdir($fixture . 'styles'); rmdir(rtrim($fixture, '/')); rmdir($root);
 }
+
+$variable_fixture = '<style id="ktk-content-variable-fonts">' . str_repeat('@font-face{font-display: swap;}', 54) . '</style>';
+$stable = ktk_pages_nye_stable_variable_font_html($variable_fixture, $page, true);
+ensure(substr_count($stable, 'font-display: optional;') === 54 && str_replace('font-display: optional;', 'font-display: swap;', $stable) === $variable_fixture, 'Only the known display descriptors change');
+ensure(ktk_pages_nye_stable_variable_font_html($variable_fixture, $page, false) === $variable_fixture, 'Linked-style fallback retains original font behavior');
+ensure(ktk_pages_nye_stable_variable_font_html($variable_fixture, array('key' => 'how-to-join'), true) === $variable_fixture, 'Other pages retain original font behavior');
+$unknown_variable = str_replace('</style>', '@font-face{font-display: swap;}</style>', $variable_fixture);
+ensure(ktk_pages_nye_stable_variable_font_html($unknown_variable, $page, true) === $unknown_variable, 'Unknown font inventory is not normalized');
+require_once $assets . 'variable-fonts.php';
+$actual_variable = ktk_pages_variable_font_html($page['css'], '/home-fonts/');
+$actual_stable = ktk_pages_nye_stable_variable_font_html($actual_variable, $page, true);
+ensure(substr_count($actual_stable, 'font-display: optional;') === 54 && str_replace('font-display: optional;', 'font-display: swap;', $actual_stable) === $actual_variable, 'Real emitted variable fonts use only the intended display change');
 echo "NYE complete-style boundaries: $checks passed; application files and settings untouched\n";
