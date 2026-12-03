@@ -6,7 +6,7 @@ Updated: 2026-12-03 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 ## Where We Are
 
-**Current work:** Production release 9 verifies automatic public catalogue/product cache refresh on both environments. Each first generation acknowledges native invalidation and four scoped edge batches for all 24 offers, with zero failures. Across staging and production, 72 normal HTML responses and at least 36 warmed HITs verify current photos, prices, Product schema and social-preview source. Later unchanged-catalogue polling leaves both generations and delivery timestamps unchanged. All protected application files, selected WordPress state, signing-key hashes and prior consent receipts are preserved. Backend and receiver source/release checks pass; final documentation follows the normal PR workflow without another application deployment or purge. Both roadmaps are revision 188: 112 staging deliveries, nine production releases and 124 records. Original criteria/batches, D08, retained data and closed decisions stay exact..
+**Current work:** NYE performance work is installed and independently verified on staging, but the new homepage-parity goal remains in progress. All three latest desktop NYE runs score100; median LCP680ms versus Home671ms. Actual DevTools-throttled mobile medians are NYE2671ms versus Home2767ms, while standard simulated mobile remains NYE4615ms/score69 versus Home2394ms/83. Both methods and all slower samples are retained; external Chrome CPU load qualifies the timings. The Home NYE hero opens the product top without #book in two actual keyboard navigations. All33 final file reads,2507 protected files, selected state and prior receipts pass; seven archives/77 members reopen and189 temporary/helper paths are absent. No production, provider/account, form or booking behavior is changed. Both roadmaps are revision189:112 verified staging deliveries, nine production releases and125 records, including this pending performance record. Original criteria/batches, D08, retained data and closed decisions stay exact..
 
 **Verified foundation milestones:** 7. **Website production releases in this plan:** 9. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
@@ -16,7 +16,7 @@ Updated: 2026-12-03 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision188 records independently verified staging and production automatic cache delivery, including unchanged-catalogue no-op checks. Original tickets, criteria, historical batches, external gates and closed decisions stay exact; no wider field, ranking or whole-plan certification is implied.
+Revision189 adds one in-progress NYE homepage-performance-parity record. Desktop parity and installed source/state checks pass; simulated mobile LCP/score and normal consolidated source closure remain open. No completed delivery or original ticket/batch criterion is changed.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |
@@ -59,11 +59,12 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 | Delivery Stage | Batches |
 | --- | ---: |
 | Verified on staging | 112 |
-| In progress | 2 |
+| In progress | 3 |
 | Verified live | 10 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
+| [NYE homepage-performance parity: mobile acceptance in progress](nye-performance-2026-12-03/README.md) | D01, D02, T10 | In progress (website) | Not yet | Resolve the simulated mobile LCP/score gap with trustworthy quiet-machine measurements and any justified scoped implementation. The existing Google tag gateway is zone-wide and is unchanged. The pending quiet-window question remains unanswered; do not infer owner readiness or change user Chrome. Keep actual and simulated results separate, preserve every failed sample, and finish the consolidated PR/main checks only after acceptance. No production promotion or universal100/field/INP claim. |
 | [Automatic public product cache refresh: production verified](automatic-product-cache-refresh-2026-12-03/README.md) | T05, T10, D01, G02 | Verified live (website) | 2026-12-03 | Routine detection is once per minute and successful product edits also kick the worker. Failures/backoff can take longer. A real product edit was not introduced during acceptance: initial live synchronization/no-op polling are verified, with change/delete/rename/retry behavior covered by isolated tests. Social platforms may retain their own previews. Retain queue/key/recovery state and use the normal admin status/retry controls only after reviewing a genuine failure. |
 | [Automatic public product cache refresh: staging verified](automatic-product-cache-refresh-2026-12-03/README.md) | T05, T10, D01, G02 | Verified on staging (website) | 2026-12-03 | Staging delivery is accepted; production release 9 is independently verified in its own record. Continue normal background monitoring. Do not replay the completed first synchronization or prior manual photo-cache correction. |
 | [Owner-confirmed Home and Jobs legacy routes verified in production](search-console-delivery-2026-12-03/README.md) | T02, T04, G02 | Verified live (website) | 2026-12-03 | The two historical intent dependencies are resolved by the owner and delivered. /amp/ and the missing craft-beer article retain correct 404s without a proven equivalent. Optional product-specific ratings, five missing offer-photo sources and merchant eligibility are not fabricated or certified. Consolidated final PR/main checks follow; original ticket criteria, historical batches, D08, retained data and closed/discarded decisions stay exact. |
