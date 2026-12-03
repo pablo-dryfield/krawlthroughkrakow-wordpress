@@ -6,7 +6,7 @@ Updated: 2026-12-03 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 ## Where We Are
 
-**Current work:** Automatic product cache refresh is implemented and installed with independent signing keys on staging and production. Ten real signed/negative HTTP preview checks pass for all 24 products without purging or advancing delivery state; protected files, selected state and existing consent receipts remain exact. The backend passes 392 suites / 4,092 tests, 41 focused tests, typecheck and five real isolated PostgreSQL scenarios. Backend PR289 and the normal immutable release remain in progress. Automatic delivery is still disabled until the three runtime secrets are saved through the existing password-confirmed OmniLodge Control Panel, then staging and production delivery are verified. No activated synchronization is claimed. Counts remain 111 verified staging deliveries and eight production releases; this pending integration is record123. D08, original states/batches, retained data and owner-closed photo/account/contract decisions stay exact..
+**Current work:** Delivery112 verifies the first automatic staging catalogue/product refresh for all 24 public offers. Generation1 completes native invalidation, four scoped edge batches and both acknowledgements with zero failures. All36 normal HTML checks and18 warmed HITs pass for current photos, prices, Product schema and social-preview source. Protected application files, selected WordPress state, signing-key hashes and all prior consent receipts remain exact. Backend PR289, immutable release/managed deployment and final website PR168/main checks pass. Production remains disabled pending its normal Control Panel switch and independent acceptance. Counts are112 staging deliveries, eight production releases and123 records. Original criteria/batches, D08, retained data and closed decisions stay exact..
 
 **Verified foundation milestones:** 7. **Website production releases in this plan:** 8. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
@@ -16,7 +16,7 @@ Updated: 2026-12-03 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision186 records the installed, authenticated cache receivers and pending automatic integration honestly. Verified staging/production totals stay unchanged; the new record is in progress, not an accepted automatic delivery. Original ticket criteria, historical batches, D08 and closed decisions stay exact.
+Revision187 records the independently verified first staging automatic cache delivery. Production activation and acceptance remain pending. Original tickets, criteria, historical batches, external gates and closed decisions stay exact.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |
@@ -58,13 +58,13 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 
 | Delivery Stage | Batches |
 | --- | ---: |
-| Verified on staging | 111 |
-| In progress | 3 |
+| Verified on staging | 112 |
+| In progress | 2 |
 | Verified live | 9 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
-| [Automatic public product cache refresh: receivers verified, activation pending](automatic-product-cache-refresh-2026-12-03/README.md) | T05, T10, D01, G02 | In progress (website) | Not yet | Finish exact source/CI/managed backend release, save three dedicated runtime secrets through the existing password-confirmed Control Panel, activate staging first and verify durable native/edge/ack phases plus normal cached HTML/schema/social previews, then repeat for production. No new message, email, order or advertising event is authorized. |
+| [Automatic public product cache refresh: staging verified](automatic-product-cache-refresh-2026-12-03/README.md) | T05, T10, D01, G02 | Verified on staging (website) | 2026-12-03 | Enable production through the normal Control Panel, verify its real native/edge/ack phases and current cached metadata, then confirm unchanged-catalogue no-op polling and close the final documentation/source workflow. No product edit, real message, email, order or advertising event is authorized by this verification. |
 | [Owner-confirmed Home and Jobs legacy routes verified in production](search-console-delivery-2026-12-03/README.md) | T02, T04, G02 | Verified live (website) | 2026-12-03 | The two historical intent dependencies are resolved by the owner and delivered. /amp/ and the missing craft-beer article retain correct 404s without a proven equivalent. Optional product-specific ratings, five missing offer-photo sources and merchant eligibility are not fabricated or certified. Consolidated final PR/main checks follow; original ticket criteria, historical batches, D08, retained data and closed/discarded decisions stay exact. |
 | [Owner-confirmed Home and Jobs legacy routes verified on staging](search-console-delivery-2026-12-03/README.md) | T02, T04, G02 | Verified on staging (website) | 2026-12-03 | The two historical intent dependencies are resolved by the owner and delivered. /amp/ and the missing craft-beer article retain correct 404s without a proven equivalent. Optional product-specific ratings, five missing offer-photo sources and merchant eligibility are not fabricated or certified. Consolidated final PR/main checks follow; original ticket criteria, historical batches, D08, retained data and closed/discarded decisions stay exact. |
 | [Preferred sitemap and robots discovery verified in production](search-console-delivery-2026-12-03/README.md) | T02, T03, T04, T05, G02 | Verified live (website) | 2026-12-03 | Consolidated source PR/main checks follow. Successful sitemap processing is verified; subsequent URL indexing and ranking remain asynchronous and unclaimed. Historical /home/ and /apply/ redirects await intent confirmation; /amp/ and the missing craft-beer article retain truthful 404s without a proven replacement. The 24-offer schema review finds 23 parseable basic Product snippets with brand/SKU and one intentionally expired campaign without Product markup; product-specific rating data and five offer-photo sources are absent. Optional physical-shipping/return/identifier fields are not invented. Original criteria, historical batches, D08, retained data and closed decisions stay exact. |

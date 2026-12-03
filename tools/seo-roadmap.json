@@ -3,9 +3,9 @@
   "updatedOn": "2026-12-03",
   "websiteProductionReleases": 8,
   "remainingWork": {
-    "revision": 186,
+    "revision": 187,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision186 records the installed, authenticated cache receivers and pending automatic integration honestly. Verified staging/production totals stay unchanged; the new record is in progress, not an accepted automatic delivery. Original ticket criteria, historical batches, D08 and closed decisions stay exact.",
+    "changeRule": "Revision187 records the independently verified first staging automatic cache delivery. Production activation and acceptance remain pending. Original tickets, criteria, historical batches, external gates and closed decisions stay exact.",
     "batches": [
       {
         "id": "B01",
@@ -311,22 +311,23 @@
       }
     ]
   },
-  "current": "Automatic product cache refresh is implemented and installed with independent signing keys on staging and production. Ten real signed/negative HTTP preview checks pass for all 24 products without purging or advancing delivery state; protected files, selected state and existing consent receipts remain exact. The backend passes 392 suites / 4,092 tests, 41 focused tests, typecheck and five real isolated PostgreSQL scenarios. Backend PR289 and the normal immutable release remain in progress. Automatic delivery is still disabled until the three runtime secrets are saved through the existing password-confirmed OmniLodge Control Panel, then staging and production delivery are verified. No activated synchronization is claimed. Counts remain 111 verified staging deliveries and eight production releases; this pending integration is record123. D08, original states/batches, retained data and owner-closed photo/account/contract decisions stay exact.",
+  "current": "Delivery112 verifies the first automatic staging catalogue/product refresh for all 24 public offers. Generation1 completes native invalidation, four scoped edge batches and both acknowledgements with zero failures. All36 normal HTML checks and18 warmed HITs pass for current photos, prices, Product schema and social-preview source. Protected application files, selected WordPress state, signing-key hashes and all prior consent receipts remain exact. Backend PR289, immutable release/managed deployment and final website PR168/main checks pass. Production remains disabled pending its normal Control Panel switch and independent acceptance. Counts are112 staging deliveries, eight production releases and123 records. Original criteria/batches, D08, retained data and closed decisions stay exact.",
   "deliveries": [
     {
       "id": "automatic-product-cache-refresh-20261203",
-      "title": "Automatic public product cache refresh: receivers verified, activation pending",
+      "title": "Automatic public product cache refresh: staging verified",
       "workstreams": [
         "T05",
         "T10",
         "D01",
         "G02"
       ],
-      "stage": "in_progress",
+      "stage": "staging_verified",
       "environment": "website",
-      "summary": "Automatic product cache refresh is implemented and installed with independent signing keys on staging and production. Ten real signed/negative HTTP preview checks pass for all 24 products without purging or advancing delivery state; protected files, selected state and existing consent receipts remain exact. The backend passes 392 suites / 4,092 tests, 41 focused tests, typecheck and five real isolated PostgreSQL scenarios. Backend PR289 and the normal immutable release remain in progress. Automatic delivery is still disabled until the three runtime secrets are saved through the existing password-confirmed OmniLodge Control Panel, then staging and production delivery are verified. No activated synchronization is claimed. Counts remain 111 verified staging deliveries and eight production releases; this pending integration is record123. D08, original states/batches, retained data and owner-closed photo/account/contract decisions stay exact.",
-      "remaining": "Finish exact source/CI/managed backend release, save three dedicated runtime secrets through the existing password-confirmed Control Panel, activate staging first and verify durable native/edge/ack phases plus normal cached HTML/schema/social previews, then repeat for production. No new message, email, order or advertising event is authorized.",
-      "evidence": "automatic-product-cache-refresh-2026-12-03/README.md"
+      "summary": "Delivery112 verifies the first automatic staging catalogue/product refresh for all 24 public offers. Generation1 completes native invalidation, four scoped edge batches and both acknowledgements with zero failures. All36 normal HTML checks and18 warmed HITs pass for current photos, prices, Product schema and social-preview source. Protected application files, selected WordPress state, signing-key hashes and all prior consent receipts remain exact. Backend PR289, immutable release/managed deployment and final website PR168/main checks pass. Production remains disabled pending its normal Control Panel switch and independent acceptance. Counts are112 staging deliveries, eight production releases and123 records. Original criteria/batches, D08, retained data and closed decisions stay exact.",
+      "remaining": "Enable production through the normal Control Panel, verify its real native/edge/ack phases and current cached metadata, then confirm unchanged-catalogue no-op polling and close the final documentation/source workflow. No product edit, real message, email, order or advertising event is authorized by this verification.",
+      "evidence": "automatic-product-cache-refresh-2026-12-03/README.md",
+      "verifiedOn": "2026-12-03"
     },
     {
       "id": "confirmed-legacy-routes-production-20261203",
@@ -2224,7 +2225,7 @@
     }
   ],
   "view": {
-    "summary": "111 verified staging website deliveries / 123 records; eight verified production releases. Automatic cache receivers are installed and read-only previews pass. Backend source/release and password-confirmed runtime configuration precede activation; no automatic freshness delivery is claimed yet.",
+    "summary": "112 verified staging website deliveries / 123 records; eight verified production releases. Automatic staging cache refresh is accepted for all24 offers, including36 normal responses/18 warmed HITs. Production activation and independent acceptance remain pending.",
     "focus": [
       "T01",
       "D01",

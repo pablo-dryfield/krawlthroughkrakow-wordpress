@@ -1,3 +1,19 @@
+# Staging automatic cache delivery accepted - 3 December 2026
+
+Staging is enabled and independently verified. Its normal background worker observed the unchanged 24-offer public revision, completed generation1 at 15:51:03.952 UTC, acknowledged native invalidation and four Cloudflare batches, then acknowledged the same revision in WordPress and PostgreSQL. There are zero failures, no active lease and no pending WordPress paths. Production is still disabled at this checkpoint.
+
+All36 normal staging HTML responses pass across desktop, mobile and tablet identities, including18 warmed HITs. The catalogue and five photo-control products show the current public images; product pages retain correct prices/currency, canonicals, noindex, Product schema and social-preview source. These are HTTP source checks; no browser script, customer submission, order or provider event is executed. No product edit is needed for this first synchronization.
+
+Fresh activation witnesses preserve all2,513 staging and2,511 production application files, the selected database/component/row hashes, signing-key ciphertext hashes and all prior consent receipts (four staging /105 production). Only staging's own dedicated cache-generation state is created and acknowledged; production's generation state remains absent. Subsequent unchanged-catalogue polling has not created a new staging generation.
+
+Backend PR289, exact-tree merge445c119e, immutable release47124456696 and managed deployment47126588591 pass. All three live identities match omnilodge-r47124456696-a1-445c119e621e. Website PR168 and actual main47136377358 pass every required check, including51 Linux receiver checks. The independent recovery-test clock race is corrected only in its test; implementation and limits are unchanged. Earlier failed/cancelled observations remain retained.
+
+Both roadmaps are revision187:112 verified staging website deliveries, eight production releases and123 records. Production activation/acceptance and final unchanged-catalogue/source closure remain. The following sections are dated earlier implementation checkpoints, not current activation status.
+
+Private proof: ACTIVATION-STAGING-ACCEPTED.json, QUEUE-WATCH-staging.json, NORMAL-HTTP-staging.json and ACTIVATION-STATE-after-staging.json in the retained task evidence directory.
+
+---
+
 # Automatic product cache refresh — 3 December 2026
 
 The owner requests recommendation #1: automatically refresh public storefront content after OmniLodge product changes. This follows the completed five-photo cache correction; none of those completed purges is replayed.
