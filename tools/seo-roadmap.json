@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "updatedOn": "2026-12-03",
-  "websiteProductionReleases": 5,
+  "websiteProductionReleases": 6,
   "remainingWork": {
-    "revision": 177,
+    "revision": 179,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
     "changeRule": "Revision175 records staging delivery107 and production release4 after final independent verification. Original ticket criteria, historical batches, closed decisions and dated evidence remain unchanged; product timing, field performance and wider opportunities are not certified complete.",
     "batches": [
@@ -311,8 +311,36 @@
       }
     ]
   },
-  "current": "Production release 5 verifies stable cookie-notice typography with the reviewed colours, wording, controls, choices and mappings retained. Three distinct public PageSpeed audits have medians of 99 mobile/100 desktop: mobile LCP 1.883 seconds, CLS 0.006273 and TBT 41 ms; Accessibility, Best Practices and SEO are 100. Two spaced follow-ups score 99/100 with every standard mobile metric green. Another report URL duplicates one audit and is counted once. The first public after run is 84 with LCP 4.197 seconds and remains retained. Three local production mobile runs have LCP 2.243/2.372/2.220 seconds and CLS 0 throughout, with TBT 240.5/296/337 ms; local blocking remains above 200 ms. Sixteen native views, 480 normal responses/240 warmed HITs, the 116-page build/2,320 checks and consent/production-variant contracts pass. Exactly two application targets change; 2,506 other hosting files and selected WordPress state remain exact in each environment, and all 58 production receipt rows remain. Production compilation preserves the other 13 consent assets. Five archives remain and 62 helper/temporary paths are independently absent. The native/edge refreshes are scoped, with no global purge, rule/account/provider change or automatic mutation retry. Both rejected font trials and pre-activation guard refusals remain. No universal 100 score, field improvement, ranking/conversion or whole-plan completion is claimed; original criteria, D08, protected functionality/data and closed decisions stay exact.",
+  "current": "Production release 6 resolves the public ARD JSON-discovery error. Fresh public PageSpeed and complete native Agentic Browsing audits score 3/3 on mobile and desktop, with the ARD manifest valid. The static 20-byte empty resource list claims no unsupported MCP/A2A service and adds no page loader, form annotation or execution endpoint. Public mobile performance remains 99 with LCP 1.876 seconds, CLS 0.006273 and TBT 37 ms; desktop performance is 96 in this retained sample, versus 100 in the preceding consent-only confirmation. The first remote after-check still received HTML; one refresh targets only the canonical/www ARD-file prefixes, and the next distinct public audit passes. The failed initial desktop aggregate assertion and pre-write missing-directory adapter refusal remain retained. Twenty-four normal HTTP responses and both native device audits pass. All 2,508 existing WordPress files and selected state remain exact in each environment; all 58 production receipt rows and existing certificate-challenge contents remain. Three archives are retained and ten helper/temporary paths are independently absent. Only one new static file is added per environment. No page/global/native cache purge, DNS, account/rule, certificate, consent, form, commerce, page markup or wording change occurs. Original criteria, eight batch states, D08, retained data and closed/discarded decisions stay exact.",
   "deliveries": [
+    {
+      "id": "agent-resource-discovery-production-20261203",
+      "title": "Valid agent-resource discovery JSON in production",
+      "workstreams": [
+        "T01",
+        "D01"
+      ],
+      "stage": "live_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-03",
+      "summary": "Production release 6 resolves the public ARD JSON-discovery error. Fresh public PageSpeed and complete native Agentic Browsing audits score 3/3 on mobile and desktop, with the ARD manifest valid. The static 20-byte empty resource list claims no unsupported MCP/A2A service and adds no page loader, form annotation or execution endpoint. Public mobile performance remains 99 with LCP 1.876 seconds, CLS 0.006273 and TBT 37 ms; desktop performance is 96 in this retained sample, versus 100 in the preceding consent-only confirmation. The first remote after-check still received HTML; one refresh targets only the canonical/www ARD-file prefixes, and the next distinct public audit passes. The failed initial desktop aggregate assertion and pre-write missing-directory adapter refusal remain retained. Twenty-four normal HTTP responses and both native device audits pass. All 2,508 existing WordPress files and selected state remain exact in each environment; all 58 production receipt rows and existing certificate-challenge contents remain. Three archives are retained and ten helper/temporary paths are independently absent. Only one new static file is added per environment. No page/global/native cache purge, DNS, account/rule, certificate, consent, form, commerce, page markup or wording change occurs. Original criteria, eight batch states, D08, retained data and closed/discarded decisions stay exact.",
+      "remaining": "Consolidated ARD source PR/main checks follow. Prior consent source closure remains separate. No universal speed, field change, ranking, conversion or whole-plan completion is inferred; original criteria, D08 and closed decisions stay exact.",
+      "evidence": "agent-resource-discovery-2026-12-03/README.md"
+    },
+    {
+      "id": "agent-resource-discovery-staging-20261203",
+      "title": "Valid agent-resource discovery JSON on staging",
+      "workstreams": [
+        "T01",
+        "D01"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-03",
+      "summary": "Delivery 109 publishes a truthful 20-byte ARD manifest under staging. Its empty entries list advertises no callable AI services and passes Lighthouse 13.6 conformance with zero errors/warnings and a real ARD audit score of 1. Twelve normal responses verify three request identities, GET/HEAD, JSON content type, exact bytes and unchanged Home/How to Join/Store responses. All 2,508 existing WordPress files and selected state remain exact. Existing well-known contents are preserved; the new staging directory contains only the reviewed manifest. No page markup, wording, scripts, consent, forms, commerce or provider setting changes.",
+      "remaining": "Consolidated ARD source PR/main checks follow. Prior consent source closure remains separate. No universal speed, field change, ranking, conversion or whole-plan completion is inferred; original criteria, D08 and closed decisions stay exact.",
+      "evidence": "agent-resource-discovery-2026-12-03/README.md"
+    },
     {
       "id": "mobile-consent-font-production-20261203",
       "title": "Stable cookie-notice typography in production",
@@ -2117,11 +2145,11 @@
     }
   ],
   "view": {
-    "summary": "108 verified staging deliveries / 116 records; five verified production releases. Cookie-notice shifts are corrected. Three-audit public PageSpeed medians: mobile 99, desktop 100; mobile LCP 1.883 s, CLS 0.006273, TBT 41 ms. Earlier slow results and local blocking limits remain recorded.",
+    "summary": "109 verified staging deliveries / 118 records; six verified production releases. ARD discovery is valid and Agentic Browsing scores 3/3 on both devices. Public mobile performance remains 99; all original/slower observations and separate source-closure scopes remain recorded.",
     "focus": [
+      "T01",
       "D01",
-      "D03",
-      "T01"
+      "D03"
     ],
     "milestoneTitles": [
       "Source control & checks",
