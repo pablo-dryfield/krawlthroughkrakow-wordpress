@@ -1,3 +1,9 @@
+# Search Console follow-up setup verified; offer media pending ? revision184
+
+The Search Console discovery/redirect delivery is closed by merged PR162/main330caf4 with all four required PR/main checks. A fresh read-only baseline verifies processed preferred sitemaps with zero errors/warnings, six URL inspections, seven HTTP controls and independent28-day aggregates. The latest final data ends1December, before the fixes. Two least-privilege one-time Windows follow-ups are registered for10and17December09:00Warsaw; their source/output self-check passes, but future execution requires this computer on, signed in and online. Two existing activity photos are verified and prepared; authenticated UI input is blocked, so no product media is changed. The owner confirms no current images for the other three offers or product-specific reviews. No ratings are fabricated. Counts remain111 staging deliveries/eight production releases/122records. D08, original criteria/batches, retained data and closed decisions stay exact.
+
+Evidence: docs/seo/search-console-followup-2026-12-03/README.md. Source collector offline contracts pass; normal final PR checks apply. No completed publishing or purge is replayed.
+
 # Owner-confirmed legacy redirects verified — revision183
 
 Delivery 111 verifies the owner-confirmed legacy Home and application routes on staging from 411577d. Exact bare/slash GET and HEAD requests permanently redirect to staging Home and Jobs, preserving normal encoded tracking queries. POST and unrelated routes remain untouched. All 96 actual redirect responses and six controls pass across desktop/mobile/Googlebot identities. Independent readback preserves the other 2,509 current WordPress files and selected state; staging remains noindex. No cache purge or real form/message/order occurs.

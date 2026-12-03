@@ -3,9 +3,9 @@
   "updatedOn": "2026-12-03",
   "websiteProductionReleases": 8,
   "remainingWork": {
-    "revision": 183,
+    "revision": 184,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision182 records staging delivery111 and revision183 production release8 after independent legacy-route/state verification. Owner-confirmed historical purpose resolves only Home/Jobs; missing equivalents retain 404s. Original ticket criteria, eight historical batch states, D08 and closed decisions stay exact.",
+    "changeRule": "Revision184 records a verified read-only baseline and scheduled follow-up setup under recurring responsibility R02. It adds no website delivery, production release or delivery record; future captures and the two blocked media updates remain pending. No original ticket or historical batch is reclassified.",
     "batches": [
       {
         "id": "B01",
@@ -296,7 +296,7 @@
           "L04"
         ],
         "owner": "Nominated account / operations owners",
-        "next": "M02 dated native baseline is complete. The staging-only weekly GitHub monitor is installed; actual main44881907174 passes8CLI contracts and6clean-route HTTP/indexing guards, with reopened artifact/log/source evidence. Review future comparable traffic, genuine reviews/referrals, real paid reconciliation and actual failure signals. No future cron success, alert-inbox receipt or customer message is implied."
+        "next": "M02 dated native baseline is complete. The staging-only weekly GitHub monitor is installed; actual main44881907174 passes8CLI contracts and6clean-route HTTP/indexing guards, with reopened artifact/log/source evidence. Review future comparable traffic, genuine reviews/referrals, real paid reconciliation and actual failure signals. No future cron success, alert-inbox receipt or customer message is implied. The owner-authorized3December Search Console baseline and two one-time Windows checks are verified:10and17December09:00Warsaw. Computer on/logged-in/network and the existing Google connection are required; actual future results remain pending. The API does not supply full native account-wide reports. Two photo candidates await working authenticated UI; the owner confirms the other three photos and product-specific review sources are currently unavailable. See docs/seo/search-console-followup-2026-12-03/README.md."
       }
     ],
     "deferred": [
@@ -311,7 +311,7 @@
       }
     ]
   },
-  "current": "Production release 8 publishes the same exact legacy-route module after the owner confirms /home/ was Home and /apply/ was recruitment/Jobs. All 192 actual responses across canonical/www hosts, bare/slash paths, GET/HEAD, three identities, two repeats and plain/synthetic tracking queries pass: one-hop 301 to Home or Jobs, exact query preservation, empty body and no-store. Six controls retain Home/Jobs/Store, preferred XML and both genuinely missing pages. The original 2,508 other WordPress files, selected state and all 59 original consent receipts remain; the already accepted sitemap module is unchanged. Eight reopened archives remain and 73 helper/temporary paths are independently absent. Normal responses are already current BYPASS, so no additional edge/native purge or sitemap resubmission occurs. Google has already processed the unchanged preferred index and both children (116/seven) with zero errors/warnings; the obsolete submission export is retained and its record is confirmed removed. The final receipt table contains 63 rows; all 59 original row hashes match, and the four later appended rows are preserved. The two historical intent dependencies are resolved by the owner and delivered. /amp/ and the missing craft-beer article retain correct 404s without a proven equivalent. Optional product-specific ratings, five missing offer-photo sources and merchant eligibility are not fabricated or certified. Consolidated final PR/main checks follow; original ticket criteria, historical batches, D08, retained data and closed/discarded decisions stay exact.",
+  "current": "The Search Console discovery/redirect delivery is closed by merged PR162/main330caf4 with all four required PR/main checks. A fresh read-only baseline verifies processed preferred sitemaps with zero errors/warnings, six URL inspections, seven HTTP controls and independent28-day aggregates. The latest final data ends1December, before the fixes. Two least-privilege one-time Windows follow-ups are registered for10and17December09:00Warsaw; their source/output self-check passes, but future execution requires this computer on, signed in and online. Two existing activity photos are verified and prepared; authenticated UI input is blocked, so no product media is changed. The owner confirms no current images for the other three offers or product-specific reviews. No ratings are fabricated. Counts remain111 staging deliveries/eight production releases/122records. D08, original criteria/batches, retained data and closed decisions stay exact.",
   "deliveries": [
     {
       "id": "confirmed-legacy-routes-production-20261203",
@@ -2209,7 +2209,7 @@
     }
   ],
   "view": {
-    "summary": "109 verified staging deliveries / 118 records; six verified production releases. ARD discovery is valid and Agentic Browsing scores 3/3 on both devices. Public mobile performance remains 99; all original/slower observations and separate source-closure scopes remain recorded.",
+    "summary": "111 verified staging website deliveries /122records; eight verified production releases. Search Console follow-up setup is verified with no new website delivery: baseline and scheduled10/17December checks. Two existing offer photos are prepared but not saved; three photos and product-specific reviews are owner-confirmed unavailable.",
     "focus": [
       "T01",
       "D01",
