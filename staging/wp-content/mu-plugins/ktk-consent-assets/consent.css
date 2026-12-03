@@ -3,7 +3,7 @@
 #ktk-consent .ktk-consent-actions button{flex:0 1 auto;padding:.4rem .65rem;font-size:14px;min-height:44px;max-width:100%}#ktk-consent .ktk-consent-actions [data-action="accept"]{padding:.75rem 1rem;font-size:16px;min-height:48px;min-width:min(8.5rem,100%)}#ktk-consent .ktk-consent-actions [data-action="reject"]{min-width:5rem}@media(max-width:480px){#ktk-consent .ktk-consent-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}#ktk-consent .ktk-consent-actions button{justify-self:start}#ktk-consent .ktk-consent-actions [data-action="save"],#ktk-consent .ktk-consent-actions [data-action="accept"]{justify-self:end}#ktk-consent .ktk-consent-banner [data-action="preferences"]{grid-column:1/-1}}
 
 /* BEGIN owner cookie colours */
-#ktk-consent{color:#291324;font-family:Montserrat,Arial,sans-serif;font-weight:500;line-height:1.55}
+#ktk-consent{color:#291324;font-family:"KTK Consent Montserrat",Arial,sans-serif;font-weight:500;line-height:1.55}
 #ktk-consent .ktk-consent-banner,#ktk-consent .ktk-consent-dialog{background:#fd008a;color:#291324}
 #ktk-consent .ktk-consent-banner{border-top:0;box-shadow:0 -8px 32px #29132426;padding-top:18px}
 #ktk-consent .ktk-consent-banner>p{padding:14px 16px;border-radius:12px;background:#fff5fb;color:#291324;font-size:14px;line-height:1.6}
@@ -27,3 +27,6 @@
 #ktk-consent :focus-visible{outline:3px solid #000;outline-offset:3px}
 @media(max-width:480px){#ktk-consent .ktk-consent-dialog{padding:18px}#ktk-consent .ktk-consent-actions{gap:8px}#ktk-consent button{padding:10px 12px}}
 /* END owner cookie colours */
+
+/* Keep slow first-visit notice typography stable; reuse the existing font URL. */
+@font-face{font-family:"KTK Consent Montserrat";font-style:normal;font-weight:100 900;font-display:optional;src:url("../ktk-homepage-assets/montserrat-variable-latin.woff2") format("woff2");unicode-range:U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}

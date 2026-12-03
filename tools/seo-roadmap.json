@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-12-02",
-  "websiteProductionReleases": 4,
+  "updatedOn": "2026-12-03",
+  "websiteProductionReleases": 5,
   "remainingWork": {
-    "revision": 175,
+    "revision": 177,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
     "changeRule": "Revision175 records staging delivery107 and production release4 after final independent verification. Original ticket criteria, historical batches, closed decisions and dated evidence remain unchanged; product timing, field performance and wider opportunities are not certified complete.",
     "batches": [
@@ -311,8 +311,36 @@
       }
     ]
   },
-  "current": "Production release 4 verifies the cumulative hero/readability and four performance priorities, including the owner-corrected phone composition from 29dfe97. Fifty-eight unique targets are independently read in production and staging; 2,450 other original root files and selected database state remain exact. All 32 prior receipt rows are preserved; the later capture contains41 from normal append activity. Nine root and28 staging helpers are independently absent, and seven originals/candidates archives remain. Fourteen native production views, 112 normal responses/56 warmed HITs, ten incoming-link/calendar checks and19 isolated booking scenarios pass without real orders, messages or provider events. Public storefronts retain the exact bridge/fallback with one full library plus its health check; known redundant fonts are removed after Rocket processing. Nineteen catalog photo identities/43 candidates and smaller same-framing NYE images reduce native mobile transfer about39.7% on catalog,18.6% on NYE and20.7% on the product. Median simulated mobile LCP is7.229 to4.932 seconds for catalog and6.790 to5.662 for NYE; Home stays about2.37 seconds. Product LCP worsens3.856 to4.733 seconds and blocking189 to282ms; no product timing gain is claimed. Every slower/cold result and CPU benchmark remains. One incomplete Home row blocks an unexpected static Google loader and is excluded from medians; the finite follow-up narrowly allows that verified public script, with writes/collection still blocked. One combined HTML report preserves every earlier chapter byte for byte. No universal speed, field p75/INP, ranking, conversion, D01 or whole-plan completion is certified. Normal consolidated source PR/main checks follow; protected account/form/commerce/consent/data and discarded-decision boundaries remain.",
+  "current": "Production release 5 verifies stable cookie-notice typography with the reviewed colours, wording, controls, choices and mappings retained. Three distinct public PageSpeed audits have medians of 99 mobile/100 desktop: mobile LCP 1.883 seconds, CLS 0.006273 and TBT 41 ms; Accessibility, Best Practices and SEO are 100. Two spaced follow-ups score 99/100 with every standard mobile metric green. Another report URL duplicates one audit and is counted once. The first public after run is 84 with LCP 4.197 seconds and remains retained. Three local production mobile runs have LCP 2.243/2.372/2.220 seconds and CLS 0 throughout, with TBT 240.5/296/337 ms; local blocking remains above 200 ms. Sixteen native views, 480 normal responses/240 warmed HITs, the 116-page build/2,320 checks and consent/production-variant contracts pass. Exactly two application targets change; 2,506 other hosting files and selected WordPress state remain exact in each environment, and all 58 production receipt rows remain. Production compilation preserves the other 13 consent assets. Five archives remain and 62 helper/temporary paths are independently absent. The native/edge refreshes are scoped, with no global purge, rule/account/provider change or automatic mutation retry. Both rejected font trials and pre-activation guard refusals remain. No universal 100 score, field improvement, ranking/conversion or whole-plan completion is claimed; original criteria, D08, protected functionality/data and closed decisions stay exact.",
   "deliveries": [
+    {
+      "id": "mobile-consent-font-production-20261203",
+      "title": "Stable cookie-notice typography in production",
+      "workstreams": [
+        "D01",
+        "D03"
+      ],
+      "stage": "live_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-03",
+      "summary": "Production release 5 verifies stable cookie-notice typography with the reviewed colours, wording, controls, choices and mappings retained. Three distinct public PageSpeed audits have medians of 99 mobile/100 desktop: mobile LCP 1.883 seconds, CLS 0.006273 and TBT 41 ms; Accessibility, Best Practices and SEO are 100. Two spaced follow-ups score 99/100 with every standard mobile metric green. Another report URL duplicates one audit and is counted once. The first public after run is 84 with LCP 4.197 seconds and remains retained. Three local production mobile runs have LCP 2.243/2.372/2.220 seconds and CLS 0 throughout, with TBT 240.5/296/337 ms; local blocking remains above 200 ms. Sixteen native views, 480 normal responses/240 warmed HITs, the 116-page build/2,320 checks and consent/production-variant contracts pass. Exactly two application targets change; 2,506 other hosting files and selected WordPress state remain exact in each environment, and all 58 production receipt rows remain. Production compilation preserves the other 13 consent assets. Five archives remain and 62 helper/temporary paths are independently absent. The native/edge refreshes are scoped, with no global purge, rule/account/provider change or automatic mutation retry. Both rejected font trials and pre-activation guard refusals remain. No universal 100 score, field improvement, ranking/conversion or whole-plan completion is claimed; original criteria, D08, protected functionality/data and closed decisions stay exact.",
+      "remaining": "Normal consolidated source PR/main checks follow. Slower/cold public samples, local TBT above 200 ms, field-performance limits and wider opportunities remain recorded. Original criteria, D08 and closed/discarded owner decisions stay exact.",
+      "evidence": "mobile-consent-paint-2026-12-03/README.md"
+    },
+    {
+      "id": "mobile-consent-font-staging-20261203",
+      "title": "Stable cookie-notice typography on staging",
+      "workstreams": [
+        "D01",
+        "D03"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-03",
+      "summary": "Delivery 108 verifies the consent-only optional-font correction. Controlled 3.5-second late-font tests reduce 390px CLS from 0.192659 to 0.003627; all three final native mobile staging runs have CLS 0. Native staging medians are LCP 2.342 seconds, TBT 267 ms and performance 93; one LCP sample is 2.599 seconds. Sixteen native views, 480 normal responses and 240 warmed HITs pass. Only consent CSS and its manifest remain changed; 2,587 other application files, including the homepage controller/template, remain exact. Two font-delivery trials are withdrawn after uncertain or worse native LCP results. All trial originals, failures and slower samples remain. No real test message, order, receipt or conversion event is forwarded.",
+      "remaining": "Normal consolidated source PR/main checks follow. Slower/cold public samples, local TBT above 200 ms, field-performance limits and wider opportunities remain recorded. Original criteria, D08 and closed/discarded owner decisions stay exact.",
+      "evidence": "mobile-consent-paint-2026-12-03/README.md"
+    },
     {
       "id": "hero-storefront-performance-production-20261202",
       "title": "Hero readability and public storefront/NYE performance in production",
@@ -2089,7 +2117,7 @@
     }
   ],
   "view": {
-    "summary": "107 verified staging deliveries / 114 records; four verified production releases. Mobile hero composition corrected, with catalog/NYE transfer and simulated LCP improvements. Product transfer improves but timing worsens; all samples remain. Normal source closure follows.",
+    "summary": "108 verified staging deliveries / 116 records; five verified production releases. Cookie-notice shifts are corrected. Three-audit public PageSpeed medians: mobile 99, desktop 100; mobile LCP 1.883 s, CLS 0.006273, TBT 41 ms. Earlier slow results and local blocking limits remain recorded.",
     "focus": [
       "D01",
       "D03",
