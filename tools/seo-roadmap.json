@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "updatedOn": "2026-12-03",
-  "websiteProductionReleases": 6,
+  "websiteProductionReleases": 7,
   "remainingWork": {
-    "revision": 179,
+    "revision": 181,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision175 records staging delivery107 and production release4 after final independent verification. Original ticket criteria, historical batches, closed decisions and dated evidence remain unchanged; product timing, field performance and wider opportunities are not certified complete.",
+    "changeRule": "Revision180 records staging delivery110; revision181 records production release7 after independent discovery/robots/state verification and one confirmed Search Console submission. Google processing, historical intent and optional verified-data limits remain explicit. All original criteria, eight historical batch states, D08 and closed decisions stay unchanged.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,42 @@
       }
     ]
   },
-  "current": "Production release 6 resolves the public ARD JSON-discovery error. Fresh public PageSpeed and complete native Agentic Browsing audits score 3/3 on mobile and desktop, with the ARD manifest valid. The static 20-byte empty resource list claims no unsupported MCP/A2A service and adds no page loader, form annotation or execution endpoint. Public mobile performance remains 99 with LCP 1.876 seconds, CLS 0.006273 and TBT 37 ms; desktop performance is 96 in this retained sample, versus 100 in the preceding consent-only confirmation. The first remote after-check still received HTML; one refresh targets only the canonical/www ARD-file prefixes, and the next distinct public audit passes. The failed initial desktop aggregate assertion and pre-write missing-directory adapter refusal remain retained. Twenty-four normal HTTP responses and both native device audits pass. All 2,508 existing WordPress files and selected state remain exact in each environment; all 58 production receipt rows and existing certificate-challenge contents remain. Three archives are retained and ten helper/temporary paths are independently absent. Only one new static file is added per environment. No page/global/native cache purge, DNS, account/rule, certificate, consent, form, commerce, page markup or wording change occurs. Original criteria, eight batch states, D08, retained data and closed/discarded decisions stay exact.",
+  "current": "Production release 7 adds the same exact sitemap module and appends its URL to robots.txt while preserving both existing directives and the native WordPress sitemap. Forty-three final sitemap/control responses, all 123 self-canonical/indexable destinations and 22 post-refresh public checks pass. Only the canonical/www robots-file prefixes are purged once; XML is already current BYPASS, so no native/page/global purge occurs. Independent readback preserves all 2,508 other WordPress files, selected database/configuration state and all 59 existing consent-receipt rows. Six reopened archives remain and all 50 recorded helper/temporary paths are independently absent. Search Console accepts one submission with HTTP 204 and confirms the new resource; Google processing is still pending. The old failed submission remains exported and present until the replacement is processed and cleanup conditions are met. Consolidated source PR/main checks follow. Google processing/indexing is asynchronous and unclaimed. Historical /home/ and /apply/ redirects await intent confirmation; /amp/ and the missing craft-beer article retain truthful 404s without a proven replacement. The 24-offer schema review finds 23 parseable basic Product snippets with brand/SKU and one intentionally expired campaign without Product markup; product-specific rating data and five offer-photo sources are absent. Optional physical-shipping/return/identifier fields are not invented. Original criteria, historical batches, D08, retained data and closed decisions stay exact.",
   "deliveries": [
+    {
+      "id": "preferred-sitemap-production-20261203",
+      "title": "Preferred sitemap and robots discovery verified in production",
+      "workstreams": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "G02"
+      ],
+      "stage": "live_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-03",
+      "summary": "Production release 7 adds the same exact sitemap module and appends its URL to robots.txt while preserving both existing directives and the native WordPress sitemap. Forty-three final sitemap/control responses, all 123 self-canonical/indexable destinations and 22 post-refresh public checks pass. Only the canonical/www robots-file prefixes are purged once; XML is already current BYPASS, so no native/page/global purge occurs. Independent readback preserves all 2,508 other WordPress files, selected database/configuration state and all 59 existing consent-receipt rows. Six reopened archives remain and all 50 recorded helper/temporary paths are independently absent. Search Console accepts one submission with HTTP 204 and confirms the new resource; Google processing is still pending. The old failed submission remains exported and present until the replacement is processed and cleanup conditions are met.",
+      "remaining": "Consolidated source PR/main checks follow. Google processing/indexing is asynchronous and unclaimed. Historical /home/ and /apply/ redirects await intent confirmation; /amp/ and the missing craft-beer article retain truthful 404s without a proven replacement. The 24-offer schema review finds 23 parseable basic Product snippets with brand/SKU and one intentionally expired campaign without Product markup; product-specific rating data and five offer-photo sources are absent. Optional physical-shipping/return/identifier fields are not invented. Original criteria, historical batches, D08, retained data and closed decisions stay exact.",
+      "evidence": "search-console-delivery-2026-12-03/README.md"
+    },
+    {
+      "id": "preferred-sitemap-staging-20261203",
+      "title": "Maintained preferred sitemap verified on staging",
+      "workstreams": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "G02"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-03",
+      "summary": "Delivery 110 verifies the maintained preferred sitemap on staging from 37fc8be. Three narrowly matched noindex XML paths expose the 116 reviewed content URLs and seven storefront destinations using native WordPress XML formatting. Current complete page definitions supply canonicals/indexing policy; the six reviewed product identities follow current public catalogue slugs and removals. Normal page requests add no catalogue query. Retryable failures never become empty successful maps. Forty final normal GET/HEAD/control responses across browser/mobile/Googlebot identities pass. The independent final snapshot preserves all 2,508 other WordPress files and selected state; staging stays noindex. The final cross-environment difference is exactly this release's own production module.",
+      "remaining": "Consolidated source PR/main checks follow. Google processing/indexing is asynchronous and unclaimed. Historical /home/ and /apply/ redirects await intent confirmation; /amp/ and the missing craft-beer article retain truthful 404s without a proven replacement. The 24-offer schema review finds 23 parseable basic Product snippets with brand/SKU and one intentionally expired campaign without Product markup; product-specific rating data and five offer-photo sources are absent. Optional physical-shipping/return/identifier fields are not invented. Original criteria, historical batches, D08, retained data and closed decisions stay exact.",
+      "evidence": "search-console-delivery-2026-12-03/README.md"
+    },
     {
       "id": "agent-resource-discovery-production-20261203",
       "title": "Valid agent-resource discovery JSON in production",
