@@ -43,7 +43,9 @@ jobs:
       - name: Read-only Search Console follow-up contracts (no credentials or network)
         run: node --test tools/tests/test_search_console_followup.cjs
       - name: NYE responsive image source and boundary contracts (no network)
-        run: node --test tools/tests/test_nye_performance_images.mjs
+        run: |
+          node --test tools/tests/test_nye_performance_images.mjs tools/tests/test_nye_inline_styles.mjs
+          php tools/tests/test_nye_inline_styles.php
       - name: Signed product-cache receiver and filesystem boundaries (local fixtures only)
         run: |
           php -l staging/wp-content/mu-plugins/ktk-storefront-cache-refresh.php

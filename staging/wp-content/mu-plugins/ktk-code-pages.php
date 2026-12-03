@@ -67,6 +67,22 @@ function ktk_pages_font_preload_html($page, $asset_base) {
     return $html;
 }
 
+/** Complete, source-bound NYE styles avoid three blocking round trips; unchanged files are the fallback. */
+function ktk_pages_nye_inline_style_html($page, $asset_base) {
+    if (($page['key'] ?? '') !== 'new-years-eve') { return ''; }
+    $root = __DIR__ . '/ktk-code-pages-assets/';
+    $file = $root . 'nye-inline-styles.php';
+    if (!is_file($file) || is_link($file)) { return ''; }
+    $bundle = require $file;
+    if (!is_array($bundle) || ($bundle['stylesheet'] ?? '') !== ($page['css'] ?? null) ||
+        !is_string($bundle['css'] ?? null) || !is_array($bundle['sources'] ?? null) || stripos($bundle['css'], '</style') !== false ||
+        array_keys($bundle['sources'] ?? array()) !== array($page['css'], 'font-resilience.css', 'runtime.css')) { return ''; }
+    foreach ($bundle['sources'] as $name => $hash) {
+        if (!is_file($root . $name) || is_link($root . $name) || !hash_equals($hash, hash_file('sha256', $root . $name))) { return ''; }
+    }
+    return '<style id="ktk-nye-inline-styles">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['css']) . '</style>';
+}
+
 /** This page's above-the-fold CSS photograph; AVIF-only hints avoid duplicate fallback downloads. */
 function ktk_pages_image_preload_html($page) {
     if (($page['key'] ?? '') !== 'new-years-eve') { return ''; }
@@ -180,9 +196,11 @@ add_action('template_redirect', function () {
     <?php foreach (($page['schema'] ?? array()) as $schema) { ?><script type="application/ld+json"<?php if ('new-years-eve' === ($page['key'] ?? '')) { ?> data-ktk-event-schema=""<?php } ?>><?php echo str_replace('https://krawlthroughkrakow.com/', home_url('/'), wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP)); ?></script><?php } ?>
     <?php echo ktk_pages_image_preload_html($page); ?>
     <?php echo ktk_pages_font_preload_html($page, content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
+    <?php $nye_styles = ktk_pages_nye_inline_style_html($page, content_url('/mu-plugins/ktk-code-pages-assets/')); if ($nye_styles) { echo $nye_styles; } else { ?>
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset($css)); ?>">
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('font-resilience.css')); ?>">
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('runtime.css')); ?>">
+    <?php } ?>
     <?php echo ktk_pages_variable_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/')); ?>
     <?php echo ktk_pages_icon_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/'), content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
     <?php echo ktk_homepage_effective_head_html(ktk_pages_required_head_html(ktk_pages_captured_head())); ?>
