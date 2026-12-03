@@ -1,3 +1,7 @@
+# 3 December follow-up: Home and application purpose confirmed
+
+The owner confirms `/home/` was the homepage and `/apply/` the recruitment/Jobs page. The two exact route identities now have verified 301 redirects to Home and Jobs in staging and production, preserving normal tracking queries. This resolves only their previously held intent decision. `/amp/` and the missing craft-beer article have no demonstrated equivalent and retain 404s. The older evidence below stays dated; D08 is unrelated and remains deferred. [Delivery and verification](../search-console-delivery-2026-12-03/README.md).
+
 # Current URL and archive decisions
 
 Status: B06 is complete against its unchanged original implementation rule. Exact website-source main CI44422416666, source identities, current staging/cache evidence and the full decision inventory are independently verified. This completes the finite permitted decision work; broader workstreams and the recorded owner/account decisions remain open.

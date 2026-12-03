@@ -1,3 +1,7 @@
+## Preferred sitemap production discovery — 3 December 2026
+
+The verified sitemap module serves three current BYPASS XML paths; no native/page/global or staging refresh is needed. After exact robots backup and readback, one authenticated edge request covers only `krawlthroughkrakow.com/robots.txt` and `www.krawlthroughkrakow.com/robots.txt`. Normal browser/mobile/Googlebot repeats verify exact updated bytes on both hosts, plus XML and the unchanged native index. No DNS, rules, account/provider settings or repeated successful purge changes. [Delivery and retained failures](../seo/search-console-delivery-2026-12-03/README.md).
+
 ## Verified mobile hero staging cache scope — 2 December 2026
 
 Delivery104 uses a source/path-bound native home refresh and one distinct active-homepage-alias refresh. Three edge requests cover16 exact home/historical-replica device objects,the active `/staging/krakow-pub-crawl/` prefix and the exact `parity-runtime.css` prefix. The unused historical replica is recorded as404; its empty cache target causes no application change. An initial strict slash-format preflight refuses before any purge; the read-only correction retains all physical/source/host guards. All108 HTTP checks/48responses/21warmed HITs and five native cached browser/CSS views pass. No successful purge is repeated; no production/global/zone/rule/DNS/provider/account change or retained-data cleanup occurs. All23 helpers are independently absent. [Evidence](../seo/mobile-hero-performance-2026-12-02/README.md).
