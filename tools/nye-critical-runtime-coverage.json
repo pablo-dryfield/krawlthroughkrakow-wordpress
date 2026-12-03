@@ -1,0 +1,376 @@
+{
+  "version": 1,
+  "key": "new-years-eve",
+  "source": "runtime.css",
+  "sourceSHA256": "2da2ee8bd66cf9af479777fef6dcd7306b02b881b0431d1a81a03b2a4148f7a3",
+  "bodySHA256": "d41c016d4c4ff4147fcd2474183a57cc18e67e79c41be234ea7a33f35af2b660",
+  "runtimeSHA256": "2da2ee8bd66cf9af479777fef6dcd7306b02b881b0431d1a81a03b2a4148f7a3",
+  "views": [
+    {
+      "width": 320,
+      "lifecycle": "current",
+      "ranges": 25,
+      "forms": 0
+    },
+    {
+      "width": 320,
+      "lifecycle": "expired",
+      "ranges": 31,
+      "forms": 0
+    },
+    {
+      "width": 390,
+      "lifecycle": "current",
+      "ranges": 25,
+      "forms": 0
+    },
+    {
+      "width": 390,
+      "lifecycle": "expired",
+      "ranges": 31,
+      "forms": 0
+    },
+    {
+      "width": 412,
+      "lifecycle": "current",
+      "ranges": 25,
+      "forms": 0
+    },
+    {
+      "width": 412,
+      "lifecycle": "expired",
+      "ranges": 31,
+      "forms": 0
+    },
+    {
+      "width": 480,
+      "lifecycle": "current",
+      "ranges": 25,
+      "forms": 0
+    },
+    {
+      "width": 480,
+      "lifecycle": "expired",
+      "ranges": 31,
+      "forms": 0
+    },
+    {
+      "width": 768,
+      "lifecycle": "current",
+      "ranges": 19,
+      "forms": 0
+    },
+    {
+      "width": 768,
+      "lifecycle": "expired",
+      "ranges": 22,
+      "forms": 0
+    },
+    {
+      "width": 980,
+      "lifecycle": "current",
+      "ranges": 19,
+      "forms": 0
+    },
+    {
+      "width": 980,
+      "lifecycle": "expired",
+      "ranges": 22,
+      "forms": 0
+    },
+    {
+      "width": 1024,
+      "lifecycle": "current",
+      "ranges": 38,
+      "forms": 0
+    },
+    {
+      "width": 1024,
+      "lifecycle": "expired",
+      "ranges": 41,
+      "forms": 0
+    },
+    {
+      "width": 1440,
+      "lifecycle": "current",
+      "ranges": 32,
+      "forms": 0
+    },
+    {
+      "width": 1440,
+      "lifecycle": "expired",
+      "ranges": 35,
+      "forms": 0
+    },
+    {
+      "width": 1920,
+      "lifecycle": "current",
+      "ranges": 28,
+      "forms": 0
+    },
+    {
+      "width": 1920,
+      "lifecycle": "expired",
+      "ranges": 31,
+      "forms": 0
+    }
+  ],
+  "fonts": [
+    "\"Passion One\", display",
+    "ETmodules",
+    "FontAwesome",
+    "Montserrat, Helvetica, Arial, Lucida, sans-serif"
+  ],
+  "ranges": [
+    {
+      "start": 4381,
+      "end": 4463
+    },
+    {
+      "start": 4464,
+      "end": 4825
+    },
+    {
+      "start": 4936,
+      "end": 5166
+    },
+    {
+      "start": 5167,
+      "end": 5415
+    },
+    {
+      "start": 5559,
+      "end": 5578
+    },
+    {
+      "start": 5582,
+      "end": 5697
+    },
+    {
+      "start": 6303,
+      "end": 6322
+    },
+    {
+      "start": 6326,
+      "end": 6859
+    },
+    {
+      "start": 6862,
+      "end": 7399
+    },
+    {
+      "start": 7402,
+      "end": 7505
+    },
+    {
+      "start": 25223,
+      "end": 25267
+    },
+    {
+      "start": 82422,
+      "end": 82442
+    },
+    {
+      "start": 82446,
+      "end": 82489
+    },
+    {
+      "start": 82499,
+      "end": 82542
+    },
+    {
+      "start": 82546,
+      "end": 82589
+    },
+    {
+      "start": 82592,
+      "end": 82652
+    },
+    {
+      "start": 82662,
+      "end": 82681
+    },
+    {
+      "start": 82685,
+      "end": 82727
+    },
+    {
+      "start": 82825,
+      "end": 82869
+    },
+    {
+      "start": 82873,
+      "end": 82916
+    },
+    {
+      "start": 82919,
+      "end": 82981
+    },
+    {
+      "start": 82984,
+      "end": 83036
+    },
+    {
+      "start": 83046,
+      "end": 83089
+    },
+    {
+      "start": 83093,
+      "end": 83208
+    },
+    {
+      "start": 83211,
+      "end": 83305
+    },
+    {
+      "start": 83308,
+      "end": 83365
+    },
+    {
+      "start": 83368,
+      "end": 83429
+    },
+    {
+      "start": 83432,
+      "end": 83464
+    },
+    {
+      "start": 83467,
+      "end": 83506
+    },
+    {
+      "start": 83509,
+      "end": 83567
+    },
+    {
+      "start": 83577,
+      "end": 83597
+    },
+    {
+      "start": 83601,
+      "end": 83700
+    },
+    {
+      "start": 83703,
+      "end": 83878
+    },
+    {
+      "start": 84092,
+      "end": 84250
+    },
+    {
+      "start": 89908,
+      "end": 90260
+    },
+    {
+      "start": 90444,
+      "end": 90559
+    },
+    {
+      "start": 90567,
+      "end": 90586
+    },
+    {
+      "start": 90590,
+      "end": 90910
+    },
+    {
+      "start": 90913,
+      "end": 91015
+    },
+    {
+      "start": 91018,
+      "end": 91130
+    },
+    {
+      "start": 91133,
+      "end": 91230
+    },
+    {
+      "start": 91233,
+      "end": 91381
+    },
+    {
+      "start": 91462,
+      "end": 91610
+    },
+    {
+      "start": 91613,
+      "end": 91748
+    },
+    {
+      "start": 91751,
+      "end": 91876
+    },
+    {
+      "start": 91879,
+      "end": 92048
+    },
+    {
+      "start": 92051,
+      "end": 92221
+    },
+    {
+      "start": 92231,
+      "end": 92250
+    },
+    {
+      "start": 92254,
+      "end": 92342
+    },
+    {
+      "start": 93886,
+      "end": 94040
+    },
+    {
+      "start": 94041,
+      "end": 94191
+    },
+    {
+      "start": 94192,
+      "end": 94348
+    },
+    {
+      "start": 94349,
+      "end": 94499
+    },
+    {
+      "start": 94506,
+      "end": 94524
+    },
+    {
+      "start": 94527,
+      "end": 94621
+    },
+    {
+      "start": 94624,
+      "end": 94717
+    },
+    {
+      "start": 94875,
+      "end": 95192
+    },
+    {
+      "start": 95193,
+      "end": 95493
+    },
+    {
+      "start": 96375,
+      "end": 96490
+    },
+    {
+      "start": 96623,
+      "end": 96765
+    },
+    {
+      "start": 99278,
+      "end": 99355
+    },
+    {
+      "start": 99424,
+      "end": 99626
+    }
+  ],
+  "forwardedWrites": 0,
+  "scope": "Local current/expired full-page, responsive, dropdown/overflow, hover/focus coverage. Complete stylesheets remain the public fallback; this is not native performance evidence."
+}

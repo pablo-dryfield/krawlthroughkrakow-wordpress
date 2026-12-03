@@ -74,7 +74,7 @@ function ktk_pages_nye_inline_style_html($page, $asset_base) {
     $file = $root . 'nye-inline-styles.php';
     if (!is_file($file) || is_link($file)) { return ''; }
     $bundle = require $file;
-    if (!is_array($bundle) || ($bundle['mode'] ?? '') !== 'critical' || ($bundle['stylesheet'] ?? '') !== ($page['css'] ?? null) ||
+    if (!is_array($bundle) || ($bundle['mode'] ?? '') !== 'critical-v2' || ($bundle['stylesheet'] ?? '') !== ($page['css'] ?? null) ||
         !is_string($bundle['css'] ?? null) || !is_array($bundle['sources'] ?? null) || stripos($bundle['css'], '</style') !== false ||
         !is_string($bundle['navigation'] ?? null) || stripos($bundle['navigation'], '</script') !== false ||
         !is_string($bundle['font_css'] ?? null) || stripos($bundle['font_css'], '</style') !== false ||
@@ -92,7 +92,10 @@ function ktk_pages_nye_inline_style_html($page, $asset_base) {
         if (!is_file($font) || is_link($font) || !hash_equals($hash, hash_file('sha256', $font))) { return ''; }
     }
     $html = '<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="' . esc_url($asset_base . '../ktk-homepage-assets/nye-icons-critical-ede90f4fd58c.woff2') . '">';
-    $html .= '<link rel="stylesheet" data-ktk-nye-full-style="" media="print" onload="this.media=\'all\'" href="' . esc_url($asset_base . $page['css'] . '?v=' . substr($bundle['sources'][$page['css']], 0, 12)) . '">';
+    foreach (array($page['css'] => 'full', 'runtime.css' => 'runtime') as $name => $label) {
+        $html .= '<link rel="stylesheet" data-ktk-nye-' . $label . '-style="" data-ktk-style-href="' . esc_url($asset_base . $name . '?v=' . substr($bundle['sources'][$name], 0, 12)) . '">';
+    }
+    $html .= '<script id="ktk-nye-complete-styles" nowprocket data-cfasync="false">(function(w,d){function load(){var links=d.querySelectorAll("link[data-ktk-style-href]");for(var i=0;i<links.length;i++){var link=links[i];if(!link.hasAttribute("href"))link.href=link.getAttribute("data-ktk-style-href");}}function start(){if(typeof w.requestAnimationFrame==="function")w.requestAnimationFrame(function(){w.requestAnimationFrame(load);});else load();}if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start,{once:true});else start();})(window,document);</script>';
     $html .= '<noscript>';
     foreach ($bundle['sources'] as $name => $hash) { $html .= '<link rel="stylesheet" href="' . esc_url($asset_base . $name . '?v=' . substr($hash, 0, 12)) . '">'; }
     $html .= '</noscript><style id="ktk-nye-display-fonts">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['font_css']) . '</style>';
