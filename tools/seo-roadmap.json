@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "updatedOn": "2026-12-03",
-  "websiteProductionReleases": 8,
+  "websiteProductionReleases": 9,
   "remainingWork": {
-    "revision": 187,
+    "revision": 188,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision187 records the independently verified first staging automatic cache delivery. Production activation and acceptance remain pending. Original tickets, criteria, historical batches, external gates and closed decisions stay exact.",
+    "changeRule": "Revision188 records independently verified staging and production automatic cache delivery, including unchanged-catalogue no-op checks. Original tickets, criteria, historical batches, external gates and closed decisions stay exact; no wider field, ranking or whole-plan certification is implied.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,24 @@
       }
     ]
   },
-  "current": "Delivery112 verifies the first automatic staging catalogue/product refresh for all 24 public offers. Generation1 completes native invalidation, four scoped edge batches and both acknowledgements with zero failures. All36 normal HTML checks and18 warmed HITs pass for current photos, prices, Product schema and social-preview source. Protected application files, selected WordPress state, signing-key hashes and all prior consent receipts remain exact. Backend PR289, immutable release/managed deployment and final website PR168/main checks pass. Production remains disabled pending its normal Control Panel switch and independent acceptance. Counts are112 staging deliveries, eight production releases and123 records. Original criteria/batches, D08, retained data and closed decisions stay exact.",
+  "current": "Production release 9 verifies automatic public catalogue/product cache refresh on both environments. Each first generation acknowledges native invalidation and four scoped edge batches for all 24 offers, with zero failures. Across staging and production, 72 normal HTML responses and at least 36 warmed HITs verify current photos, prices, Product schema and social-preview source. Later unchanged-catalogue polling leaves both generations and delivery timestamps unchanged. All protected application files, selected WordPress state, signing-key hashes and prior consent receipts are preserved. Backend and receiver source/release checks pass; final documentation follows the normal PR workflow without another application deployment or purge. Both roadmaps are revision 188: 112 staging deliveries, nine production releases and 124 records. Original criteria/batches, D08, retained data and closed decisions stay exact.",
   "deliveries": [
+    {
+      "id": "automatic-product-cache-production-20261203",
+      "title": "Automatic public product cache refresh: production verified",
+      "workstreams": [
+        "T05",
+        "T10",
+        "D01",
+        "G02"
+      ],
+      "stage": "live_verified",
+      "environment": "website",
+      "summary": "Production release 9 verifies automatic public catalogue/product cache refresh on both environments. Each first generation acknowledges native invalidation and four scoped edge batches for all 24 offers, with zero failures. Across staging and production, 72 normal HTML responses and at least 36 warmed HITs verify current photos, prices, Product schema and social-preview source. Later unchanged-catalogue polling leaves both generations and delivery timestamps unchanged. All protected application files, selected WordPress state, signing-key hashes and prior consent receipts are preserved. Backend and receiver source/release checks pass; final documentation follows the normal PR workflow without another application deployment or purge. Both roadmaps are revision 188: 112 staging deliveries, nine production releases and 124 records. Original criteria/batches, D08, retained data and closed decisions stay exact.",
+      "remaining": "Routine detection is once per minute and successful product edits also kick the worker. Failures/backoff can take longer. A real product edit was not introduced during acceptance: initial live synchronization/no-op polling are verified, with change/delete/rename/retry behavior covered by isolated tests. Social platforms may retain their own previews. Retain queue/key/recovery state and use the normal admin status/retry controls only after reviewing a genuine failure.",
+      "evidence": "automatic-product-cache-refresh-2026-12-03/README.md",
+      "verifiedOn": "2026-12-03"
+    },
     {
       "id": "automatic-product-cache-refresh-20261203",
       "title": "Automatic public product cache refresh: staging verified",
@@ -324,8 +340,8 @@
       ],
       "stage": "staging_verified",
       "environment": "website",
-      "summary": "Delivery112 verifies the first automatic staging catalogue/product refresh for all 24 public offers. Generation1 completes native invalidation, four scoped edge batches and both acknowledgements with zero failures. All36 normal HTML checks and18 warmed HITs pass for current photos, prices, Product schema and social-preview source. Protected application files, selected WordPress state, signing-key hashes and all prior consent receipts remain exact. Backend PR289, immutable release/managed deployment and final website PR168/main checks pass. Production remains disabled pending its normal Control Panel switch and independent acceptance. Counts are112 staging deliveries, eight production releases and123 records. Original criteria/batches, D08, retained data and closed decisions stay exact.",
-      "remaining": "Enable production through the normal Control Panel, verify its real native/edge/ack phases and current cached metadata, then confirm unchanged-catalogue no-op polling and close the final documentation/source workflow. No product edit, real message, email, order or advertising event is authorized by this verification.",
+      "summary": "Delivery 112 verifies the first automatic staging catalogue/product refresh for all 24 public offers. Generation 1 completes native invalidation, four scoped edge batches and both acknowledgements with zero failures. All 36 normal HTML responses and 18 warmed HITs pass. Protected files/state/keys and prior receipts remain exact. Backend PR289 and final receiver PR168/main checks pass; production is recorded separately below.",
+      "remaining": "Staging delivery is accepted; production release 9 is independently verified in its own record. Continue normal background monitoring. Do not replay the completed first synchronization or prior manual photo-cache correction.",
       "evidence": "automatic-product-cache-refresh-2026-12-03/README.md",
       "verifiedOn": "2026-12-03"
     },
@@ -2225,7 +2241,7 @@
     }
   ],
   "view": {
-    "summary": "112 verified staging website deliveries / 123 records; eight verified production releases. Automatic staging cache refresh is accepted for all24 offers, including36 normal responses/18 warmed HITs. Production activation and independent acceptance remain pending.",
+    "summary": "112 verified staging website deliveries / 124 records; nine verified production releases. Automatic catalogue/product cache refresh is active on both environments: 24 paths each, zero failures, 72 normal responses / at least 36 warmed HITs and unchanged-catalogue no-op polling verified.",
     "focus": [
       "T01",
       "D01",

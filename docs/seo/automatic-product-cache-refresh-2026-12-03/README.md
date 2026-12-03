@@ -1,3 +1,25 @@
+# Automatic cache refresh active and verified - 3 December 2026
+
+Both staging and production are enabled. The production flag was saved by the owner at 16:15:05 UTC; its normal worker completed generation 1 at 16:16:03.779 UTC. Staging completed its generation 1 at 15:51:03.952 UTC. Each acknowledges native WordPress/WP Rocket invalidation, four scoped Cloudflare batches and both WordPress/PostgreSQL acknowledgements for all 24 public offer paths. Both have zero failures, no active lease and no pending WordPress paths.
+
+The accepted public revision is `d1d6bdb16f90d0e59d2fa2fce981ed151092cb09153ddfb9682233acc1533d83`. Fresh API snapshots remain exact. Later scheduled polling after more than one configured interval leaves each generation, revision, completed phase cursor and delivery timestamp unchanged: unchanged catalogue content causes no new refresh.
+
+Normal HTTP acceptance covers the catalogue and five photo-control products, three device identities and two reads each: 36 responses per environment, 72 total, with at least 36 warmed edge HITs. Current images, prices/currency, canonicals, staging noindex/production indexability, Product schema and social-preview source pass. The acknowledged refresh plan contains all 24 offer paths per environment; the normal HTML checks are the stated six-route control sample. No browser scripts or collection events execute, and no real product edit, message, email or order is used as a test.
+
+Fresh independent before/after/final witnesses preserve all 2,513 staging and 2,511 production application files, selected database/component/row hashes, signing-key ciphertext hashes and every baseline receipt (four staging / 105 production). Only the integration's own dedicated generation state is created and acknowledged. All 22 temporary helpers are removed; all 44 recorded temporary/helper paths are independently absent. Both three-member original-absence/candidate archives reopen cleanly and retain their original SHA256s. Observers trigger zero cache purges; the normal background worker performs the accepted first native/edge deliveries. Earlier manual photo-cache work is not replayed.
+
+Backend PR 289, exact-tree merge 445c119e, immutable release 47124456696 and managed deployment 47126588591 pass. Public backend readiness, UI health and UI metadata match `omnilodge-r47124456696-a1-445c119e621e`. Website PR 168 and actual main 47136377358 pass every required check, including 51 Linux receiver checks. The final backend baseline passes 395 suites / 4,118 tests and one pre-existing skip; focused 41, real PostgreSQL 5 and Windows PHP 49 checks retain their scopes. Every earlier failure/cancellation remains dated evidence.
+
+Both roadmaps are revision 188: 112 verified staging website deliveries, nine production releases and 124 records. Original 40 ticket criteria/statuses, eight historical batches, external gates, D08, retained data and owner-closed photo/account/contract decisions remain exact. Final documentation uses the normal consolidated PR/check workflow without another application deployment or purge.
+
+Operationally, normal detection runs once per minute and successful product edits also kick the worker. Public content changes drive changed-subset refreshes; inventory-only changes do not. Large/retried plans and provider failures can take longer. Live initial synchronization and no-op polling are verified; real edit/delete/rename/retry scenarios are covered by isolated tests, not performed against business products. No external social-platform cache reset, ranking/conversion gain or universal freshness guarantee is claimed.
+
+Private final proof: `ACTIVATION-FINAL-ACCEPTED.json`, `ACTIVATION-HOSTED-CLOSURE.json`, `QUEUE-WATCH-production.json`, `QUEUE-final.json`, `NORMAL-HTTP-production.json` and `ACTIVATION-STATE-final.json`. Existing status/retry endpoints remain administrator-protected. Disable only the relevant normal Control Panel flag to stop new claims; preserve both queue and WordPress state during rollback. Do not delete the populated queue or repeat a completed delivery manually.
+
+The following sections retain earlier dated checkpoints; their former pending/disabled wording does not describe the current accepted state.
+
+---
+
 # Staging automatic cache delivery accepted - 3 December 2026
 
 Staging is enabled and independently verified. Its normal background worker observed the unchanged 24-offer public revision, completed generation1 at 15:51:03.952 UTC, acknowledged native invalidation and four Cloudflare batches, then acknowledged the same revision in WordPress and PostgreSQL. There are zero failures, no active lease and no pending WordPress paths. Production is still disabled at this checkpoint.
