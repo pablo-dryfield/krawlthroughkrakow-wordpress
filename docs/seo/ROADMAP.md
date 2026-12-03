@@ -1,14 +1,14 @@
 # SEO Roadmap And Progress
 
-Updated: 2026-12-02 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; edit that source, not this page.
+Updated: 2026-12-03 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; edit that source, not this page.
 
 **Visual dashboard:** [Open ROADMAP.html](ROADMAP.html). The HTML and this Markdown view use the same maintained source.
 
 ## Where We Are
 
-**Current work:** Production release 4 verifies the cumulative hero/readability and four performance priorities, including the owner-corrected phone composition from 29dfe97. Fifty-eight unique targets are independently read in production and staging; 2,450 other original root files and selected database state remain exact. All 32 prior receipt rows are preserved; the later capture contains41 from normal append activity. Nine root and28 staging helpers are independently absent, and seven originals/candidates archives remain. Fourteen native production views, 112 normal responses/56 warmed HITs, ten incoming-link/calendar checks and19 isolated booking scenarios pass without real orders, messages or provider events. Public storefronts retain the exact bridge/fallback with one full library plus its health check; known redundant fonts are removed after Rocket processing. Nineteen catalog photo identities/43 candidates and smaller same-framing NYE images reduce native mobile transfer about39.7% on catalog,18.6% on NYE and20.7% on the product. Median simulated mobile LCP is7.229 to4.932 seconds for catalog and6.790 to5.662 for NYE; Home stays about2.37 seconds. Product LCP worsens3.856 to4.733 seconds and blocking189 to282ms; no product timing gain is claimed. Every slower/cold result and CPU benchmark remains. One incomplete Home row blocks an unexpected static Google loader and is excluded from medians; the finite follow-up narrowly allows that verified public script, with writes/collection still blocked. One combined HTML report preserves every earlier chapter byte for byte. No universal speed, field p75/INP, ranking, conversion, D01 or whole-plan completion is certified. Normal consolidated source PR/main checks follow; protected account/form/commerce/consent/data and discarded-decision boundaries remain..
+**Current work:** Production release 5 verifies stable cookie-notice typography with the reviewed colours, wording, controls, choices and mappings retained. Three distinct public PageSpeed audits have medians of 99 mobile/100 desktop: mobile LCP 1.883 seconds, CLS 0.006273 and TBT 41 ms; Accessibility, Best Practices and SEO are 100. Two spaced follow-ups score 99/100 with every standard mobile metric green. Another report URL duplicates one audit and is counted once. The first public after run is 84 with LCP 4.197 seconds and remains retained. Three local production mobile runs have LCP 2.243/2.372/2.220 seconds and CLS 0 throughout, with TBT 240.5/296/337 ms; local blocking remains above 200 ms. Sixteen native views, 480 normal responses/240 warmed HITs, the 116-page build/2,320 checks and consent/production-variant contracts pass. Exactly two application targets change; 2,506 other hosting files and selected WordPress state remain exact in each environment, and all 58 production receipt rows remain. Production compilation preserves the other 13 consent assets. Five archives remain and 62 helper/temporary paths are independently absent. The native/edge refreshes are scoped, with no global purge, rule/account/provider change or automatic mutation retry. Both rejected font trials and pre-activation guard refusals remain. No universal 100 score, field improvement, ranking/conversion or whole-plan completion is claimed; original criteria, D08, protected functionality/data and closed decisions stay exact..
 
-**Verified foundation milestones:** 7. **Website production releases in this plan:** 4. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
+**Verified foundation milestones:** 7. **Website production releases in this plan:** 5. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
 ## Remaining Implementation Batches
 
@@ -58,12 +58,14 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 
 | Delivery Stage | Batches |
 | --- | ---: |
-| Verified on staging | 107 |
+| Verified on staging | 108 |
 | In progress | 2 |
-| Verified live | 5 |
+| Verified live | 6 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
+| [Stable cookie-notice typography in production](mobile-consent-paint-2026-12-03/README.md) | D01, D03 | Verified live (website) | 2026-12-03 | Normal consolidated source PR/main checks follow. Slower/cold public samples, local TBT above 200 ms, field-performance limits and wider opportunities remain recorded. Original criteria, D08 and closed/discarded owner decisions stay exact. |
+| [Stable cookie-notice typography on staging](mobile-consent-paint-2026-12-03/README.md) | D01, D03 | Verified on staging (website) | 2026-12-03 | Normal consolidated source PR/main checks follow. Slower/cold public samples, local TBT above 200 ms, field-performance limits and wider opportunities remain recorded. Original criteria, D08 and closed/discarded owner decisions stay exact. |
 | [Hero readability and public storefront/NYE performance in production](hero-storefront-performance-2026-12-02/README.md) | D01, D03, C02 | Verified live (website) | 2026-12-02 | Normal source PR/main checks follow. Product timing, field performance and wider metadata opportunities retain their recorded scopes. Original criteria, D08 and closed decisions stay exact. |
 | [Original mobile statue composition with larger side timetable](hero-storefront-performance-2026-12-02/README.md) | D01, D03, C02 | Verified on staging (website) | 2026-12-02 | Historical delivery106 keeps its dated scope; the owner correction replaces its chips/band. Consolidated source closure follows. |
 | [Mobile hero readability and public storefront loading](hero-storefront-performance-2026-12-02/README.md) | D01, D03, C02 | Verified on staging (website) | 2026-12-02 | Production promotion/warm verification and consolidated source PR/CI follow. Product timing, field p75/INP and broader metadata opportunities retain their separate scopes. Original criteria, D08, discarded decisions and account/commerce/form/consent/data boundaries remain unchanged. |
