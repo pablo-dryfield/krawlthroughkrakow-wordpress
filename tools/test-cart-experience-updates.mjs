@@ -8,8 +8,10 @@ const base = process.argv[2] || 'http://127.0.0.1:5173/';
 const label = process.argv[3] || 'local';
 const blockClarity = process.env.KTK_TEST_BLOCK_CLARITY === '1';
 const cacheToken = process.env.KTK_TEST_CACHE_TOKEN || '';
+const attribution = { utm_source: 'Google Ads', utm_medium: 'isolated-test', utm_campaign: 'Attribution regression', utm_term: 'pub crawl krakow', utm_content: 'book', ad_id: '9876543210123456789' };
 const navigationUrl = route => {
   const url = new URL(route, base);
+  for (const [key, value] of Object.entries(attribution)) url.searchParams.set(key, value);
   if (cacheToken) url.searchParams.set('ktk_smoke', cacheToken);
   return url.href;
 };
@@ -35,6 +37,7 @@ try {
     const page = await context.newPage();
     let conflictNextQuote = false, allowCheckout = false;
     const quotes = [];
+    const checkouts = [];
     page.on('pageerror', error => report.errors.push(error.message));
     await context.route('**/*', async route => {
       const request = route.request(), url = new URL(request.url());
@@ -62,10 +65,11 @@ try {
             sessionId: body.cartSessionId, cartVersion: 'b'.repeat(64), status: 'active',
           } } });
       }
-      if (url.pathname.endsWith('/checkout') && allowCheckout) return route.fulfill({ json: {
+      if (url.pathname.endsWith('/checkout') && allowCheckout) { checkouts.push(request.postDataJSON()); return route.fulfill({ json: {
         publicId: 'isolated-order', confirmationToken: 'isolated-token', paymentMode: 'payment_element',
         paymentIntentId: 'pi_isolated', clientSecret: 'isolated-secret', publishableKey: 'pk_test_isolated',
       } });
+      }
       // Never send an order, payment, cart activity or email to a live backend.
       if (request.method() !== 'GET' || url.hostname === 'js.stripe.com') {
         return route.fulfill({ status: 400, json: { message: 'Isolated test: checkout disabled.' } });
@@ -180,6 +184,11 @@ try {
     report.checks.push(`${width}: pending payment locks removal, full selection editor and discounts`);
     await page.evaluate(() => window.__resolveTestPayment());
     await page.getByText('Isolated test payment not submitted.', { exact: true }).waitFor();
+    assert.ok(checkouts.length > 0, 'Checkout payload was captured locally');
+    for (const payload of [...quotes, ...checkouts]) {
+      for (const [key, value] of Object.entries(attribution)) assert.equal(payload.attribution?.[key], value, `Checkout preserves ${key}`);
+    }
+    report.checks.push(`${width}: matched keyword, content label and string ad ID survive quotes, navigation and checkout`);
     await page.screenshot({ path: `${out}/${label}-${width}.png`, fullPage: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     report.checks.push(`${width}: no horizontal overflow`);

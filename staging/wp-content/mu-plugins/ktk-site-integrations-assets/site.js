@@ -3,11 +3,19 @@
   if (window.__ktkSiteHelpers) return;
   window.__ktkSiteHelpers = true;
   const config = window.KTK_SITE_INTEGRATIONS || {};
-  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid'];
+  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content', 'ad_id', 'gclid', 'gbraid', 'wbraid'];
   const current = {};
   const decorated = new WeakMap();
   function capture() {
     const query = new URLSearchParams(location.search);
+    const newAttribution = keys.some(key => query.get(key)?.trim());
+    if (newAttribution) {
+      for (const key of keys) delete current[key];
+      try {
+        localStorage.removeItem('ktk-storefront-attribution-v1');
+        keys.forEach(key => { if (!query.get(key)?.trim()) localStorage.removeItem(`trk_${key}`); });
+      } catch (_) { /* Current landing values remain usable without storage. */ }
+    }
     for (const key of keys) {
       const incoming = query.get(key);
       try {

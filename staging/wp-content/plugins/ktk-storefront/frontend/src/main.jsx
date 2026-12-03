@@ -269,6 +269,7 @@ const ATTRIBUTION_KEYS = [
   'utm_id',
   'utm_term',
   'utm_content',
+  'ad_id',
   'gclid',
   'gbraid',
   'wbraid',
@@ -647,6 +648,7 @@ function captureAttribution() {
     window.localStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(attribution));
     ATTRIBUTION_KEYS.forEach((key) => {
       if (incoming[key]) window.localStorage.setItem(`trk_${key}`, incoming[key]);
+      else window.localStorage.removeItem(`trk_${key}`);
     });
   } catch {
     // Checkout can still use the attribution captured for the current page view.
