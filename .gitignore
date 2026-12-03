@@ -11,6 +11,9 @@
 !/staging/
 
 /staging/*
+!/staging/.well-known/
+/staging/.well-known/*
+!/staging/.well-known/ard.json
 !/staging/wp-content/
 /staging/wp-content/*
 !/staging/wp-content/mu-plugins/
