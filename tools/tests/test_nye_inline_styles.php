@@ -9,19 +9,27 @@ function ensure($pass, $name) { global $checks; $checks++; if (!$pass) { throw n
 $assets = ABSPATH . '/staging/wp-content/mu-plugins/ktk-code-pages-assets/';
 $page = require $assets . 'pages/new-years-eve.php';
 $html = ktk_pages_nye_inline_style_html($page, '/review-assets/');
-ensure(str_starts_with($html, '<style id="ktk-nye-inline-styles">'), 'Source-bound complete bundle is active');
+ensure(str_contains($html, '<style id="ktk-nye-inline-styles">') && str_contains($html, 'data-ktk-nye-full-style') && str_contains($html, '<noscript>'), 'Initial styles, complete async CSS and original no-JS files are present');
 ensure(!str_contains($html, '__KTK_PAGE_ASSETS__') && str_contains($html, '/review-assets/media/'), 'Relative asset URLs rebase');
 ensure(ktk_pages_nye_inline_style_html(array('key' => 'how-to-join'), '/') === '', 'Other routes retain original stylesheet path');
 $wrong = $page; $wrong['css'] = 'styles/00000000000000000000.css';
 ensure(ktk_pages_nye_inline_style_html($wrong, '/') === '', 'CSS identity drift returns original linked stylesheet fallback');
+$body_fixture = '<header id="main-header"><p>Header</p></header><main><a href="/#book">Keep</a></main>';
+$body_result = ktk_pages_nye_bootstrap_body($body_fixture, $page);
+$real_bundle = require $assets . 'nye-inline-styles.php';
+ensure(str_replace('<script id="ktk-nye-early-navigation">' . $real_bundle['navigation'] . '</script>', '', $body_result) === $body_fixture, 'Early navigation has a complete body inverse');
+ensure(substr_count($body_result, 'id="ktk-nye-early-navigation"') === 1, 'One navigation initializer');
+ensure(ktk_pages_nye_bootstrap_body($body_fixture, array('key' => 'how-to-join')) === $body_fixture, 'Other routes retain exact body');
+ensure(ktk_pages_nye_bootstrap_body('<main>Unknown header</main>', $page) === '<main>Unknown header</main>', 'Unknown header safely retains body');
 
 // Exercise the exact function against small private filesystem fixtures. No application source is edited.
 $root = sys_get_temp_dir() . '/ktk-nye-styles-' . bin2hex(random_bytes(12));
-mkdir($root); mkdir($root . '/ktk-code-pages-assets'); mkdir($root . '/ktk-code-pages-assets/styles');
+mkdir($root); mkdir($root . '/ktk-code-pages-assets'); mkdir($root . '/ktk-code-pages-assets/styles'); mkdir($root . '/ktk-code-pages-assets/content');
 $fixture = $root . '/ktk-code-pages-assets/';
 $names = array($page['css'], 'font-resilience.css', 'runtime.css');
 $hashes = array(); foreach ($names as $name) { file_put_contents($fixture . $name, 'a{color:pink}'); $hashes[$name] = hash_file('sha256', $fixture . $name); }
-$bundle = array('stylesheet' => $page['css'], 'sources' => $hashes, 'css' => 'a{color:pink}');
+file_put_contents($fixture . 'content/new-years-eve.html', '<p>Fixture</p>'); file_put_contents($fixture . 'runtime.js', '/* Fixture */');
+$bundle = array('mode' => 'critical', 'body_sha256' => hash_file('sha256', $fixture . 'content/new-years-eve.html'), 'runtime_sha256' => hash_file('sha256', $fixture . 'runtime.js'), 'navigation' => '/* Fixture */', 'stylesheet' => $page['css'], 'sources' => $hashes, 'css' => 'a{color:pink}');
 $save = static function ($value) use ($fixture) { file_put_contents($fixture . 'nye-inline-styles.php', '<?php return ' . var_export($value, true) . ';'); };
 $f = new ReflectionFunction('ktk_pages_nye_inline_style_html');
 $code = implode('', array_slice(file($f->getFileName()), $f->getStartLine() - 1, $f->getEndLine() - $f->getStartLine() + 1));
@@ -34,13 +42,22 @@ try {
         ensure(ktk_nye_fixture_style_html($page, '/') === '', 'Each stylesheet drift independently falls back: ' . $name);
         file_put_contents($fixture . $name, 'a{color:pink}');
     }
-    foreach (array(null, 'bad', array('stylesheet' => $page['css'], 'css' => '</style>', 'sources' => $hashes), array('stylesheet' => $page['css'], 'css' => '', 'sources' => 'bad')) as $bad) {
+    foreach (array('content/new-years-eve.html', 'runtime.js') as $name) {
+        $original = file_get_contents($fixture . $name); file_put_contents($fixture . $name, 'changed');
+        ensure(ktk_nye_fixture_style_html($page, '/') === '', 'Body/runtime drift safely restores complete linked styles');
+        file_put_contents($fixture . $name, $original);
+    }
+    $bad_css = $bundle; $bad_css['css'] = '</style>';
+    $bad_sources = $bundle; $bad_sources['sources'] = 'bad';
+    $bad_script = $bundle; $bad_script['navigation'] = '</script>';
+    $old_complete = $bundle; unset($old_complete['mode']);
+    foreach (array(null, 'bad', $bad_css, $bad_sources, $bad_script, $old_complete) as $bad) {
         $save($bad); ensure(ktk_nye_fixture_style_html($page, '/') === '', 'Malformed bundle safely falls back');
     }
     unlink($fixture . 'nye-inline-styles.php');
     ensure(ktk_nye_fixture_style_html($page, '/') === '', 'Missing bundle safely falls back');
 } finally {
-    foreach (array_merge($names, array('nye-inline-styles.php')) as $name) { if (is_file($fixture . $name)) { unlink($fixture . $name); } }
-    rmdir($fixture . 'styles'); rmdir(rtrim($fixture, '/')); rmdir($root);
+    foreach (array_merge($names, array('nye-inline-styles.php', 'content/new-years-eve.html', 'runtime.js')) as $name) { if (is_file($fixture . $name)) { unlink($fixture . $name); } }
+    rmdir($fixture . 'content'); rmdir($fixture . 'styles'); rmdir(rtrim($fixture, '/')); rmdir($root);
 }
 echo "NYE complete-style boundaries: $checks passed; application files and settings untouched\n";

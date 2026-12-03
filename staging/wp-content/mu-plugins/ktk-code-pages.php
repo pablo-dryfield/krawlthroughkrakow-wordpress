@@ -67,20 +67,38 @@ function ktk_pages_font_preload_html($page, $asset_base) {
     return $html;
 }
 
-/** Complete, source-bound NYE styles avoid three blocking round trips; unchanged files are the fallback. */
+/** Source-bound initial NYE styles; complete captured CSS and no-JS files remain available. */
 function ktk_pages_nye_inline_style_html($page, $asset_base) {
     if (($page['key'] ?? '') !== 'new-years-eve') { return ''; }
     $root = __DIR__ . '/ktk-code-pages-assets/';
     $file = $root . 'nye-inline-styles.php';
     if (!is_file($file) || is_link($file)) { return ''; }
     $bundle = require $file;
-    if (!is_array($bundle) || ($bundle['stylesheet'] ?? '') !== ($page['css'] ?? null) ||
+    if (!is_array($bundle) || ($bundle['mode'] ?? '') !== 'critical' || ($bundle['stylesheet'] ?? '') !== ($page['css'] ?? null) ||
         !is_string($bundle['css'] ?? null) || !is_array($bundle['sources'] ?? null) || stripos($bundle['css'], '</style') !== false ||
+        !is_string($bundle['navigation'] ?? null) || stripos($bundle['navigation'], '</script') !== false ||
         array_keys($bundle['sources'] ?? array()) !== array($page['css'], 'font-resilience.css', 'runtime.css')) { return ''; }
+    foreach (array('content/new-years-eve.html' => 'body_sha256', 'runtime.js' => 'runtime_sha256') as $name => $field) {
+        if (!is_string($bundle[$field] ?? null) || !is_file($root . $name) || !hash_equals($bundle[$field], hash_file('sha256', $root . $name))) { return ''; }
+    }
     foreach ($bundle['sources'] as $name => $hash) {
         if (!is_file($root . $name) || is_link($root . $name) || !hash_equals($hash, hash_file('sha256', $root . $name))) { return ''; }
     }
-    return '<style id="ktk-nye-inline-styles">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['css']) . '</style>';
+    $html = '<link rel="stylesheet" data-ktk-nye-full-style="" media="print" onload="this.media=\'all\'" href="' . esc_url($asset_base . $page['css'] . '?v=' . substr($bundle['sources'][$page['css']], 0, 12)) . '">';
+    $html .= '<noscript>';
+    foreach ($bundle['sources'] as $name => $hash) { $html .= '<link rel="stylesheet" href="' . esc_url($asset_base . $name . '?v=' . substr($hash, 0, 12)) . '">'; }
+    return $html . '</noscript><style id="ktk-nye-inline-styles">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['css']) . '</style>';
+}
+
+/** Run the existing progressive navigation once, as soon as its complete header is parsed. */
+function ktk_pages_nye_bootstrap_body($body, $page) {
+    if (!ktk_pages_nye_inline_style_html($page, '/')) { return $body; }
+    $start = strpos($body, '<header id="main-header"');
+    $end = false === $start ? false : strpos($body, '</header>', $start);
+    if (false === $end) { return $body; }
+    $bundle = require __DIR__ . '/ktk-code-pages-assets/nye-inline-styles.php';
+    $position = $end + strlen('</header>');
+    return substr($body, 0, $position) . '<script id="ktk-nye-early-navigation">' . $bundle['navigation'] . '</script>' . substr($body, $position);
 }
 
 /** This page's above-the-fold CSS photograph; AVIF-only hints avoid duplicate fallback downloads. */
@@ -208,7 +226,7 @@ add_action('template_redirect', function () {
 <body class="<?php echo esc_attr($page['body_class']); ?> ktk-code-page" data-ktk-page="<?php echo esc_attr($page['key'] ?? 'how-to-join'); ?>" data-ktk-form-token-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
     <a class="ktk-parity-skip-link" href="#main-content">Skip to content</a>
     <?php echo ktk_pages_required_body_open_html(); ?>
-    <?php echo ktk_pages_nojs_navigation_body(ktk_pages_static_body(), home_url('/')); ?>
+    <?php echo ktk_pages_nye_bootstrap_body(ktk_pages_nojs_navigation_body(ktk_pages_static_body(), home_url('/')), $page); ?>
     <script src="<?php echo esc_url(ktk_pages_asset('runtime.js')); ?>" defer></script>
     <?php echo ktk_pages_captured_footer(); ?>
 </body>
