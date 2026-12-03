@@ -3,9 +3,9 @@
   "updatedOn": "2026-12-03",
   "websiteProductionReleases": 8,
   "remainingWork": {
-    "revision": 184,
+    "revision": 185,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision184 records a verified read-only baseline and scheduled follow-up setup under recurring responsibility R02. It adds no website delivery, production release or delivery record; future captures and the two blocked media updates remain pending. No original ticket or historical batch is reclassified.",
+    "changeRule": "Revision185 records verified owner-uploaded media and the narrowly scoped cache correction. It adds no application deployment, website-release count or delivery record; all original ticket and historical batch classifications remain exact.",
     "batches": [
       {
         "id": "B01",
@@ -296,7 +296,7 @@
           "L04"
         ],
         "owner": "Nominated account / operations owners",
-        "next": "M02 dated native baseline is complete. The staging-only weekly GitHub monitor is installed; actual main44881907174 passes8CLI contracts and6clean-route HTTP/indexing guards, with reopened artifact/log/source evidence. Review future comparable traffic, genuine reviews/referrals, real paid reconciliation and actual failure signals. No future cron success, alert-inbox receipt or customer message is implied. The owner-authorized3December Search Console baseline and two one-time Windows checks are verified:10and17December09:00Warsaw. Computer on/logged-in/network and the existing Google connection are required; actual future results remain pending. The API does not supply full native account-wide reports. Two photo candidates await working authenticated UI; the owner confirms the other three photos and product-specific review sources are currently unavailable. See docs/seo/search-console-followup-2026-12-03/README.md."
+        "next": "M02 dated native baseline is complete. The staging-only weekly GitHub monitor is installed; actual main44881907174 passes8CLI contracts and6clean-route HTTP/indexing guards, with reopened artifact/log/source evidence. Review future comparable traffic, genuine reviews/referrals, real paid reconciliation and actual failure signals. No future cron success, alert-inbox receipt or customer message is implied. The owner-authorized3December Search Console baseline and two one-time Windows checks are verified:10and17December09:00Warsaw. Computer on/logged-in/network and the existing Google connection are required; actual future results remain pending. The API does not supply full native account-wide reports. Two photo candidates await working authenticated UI; the owner confirms the other three photos and product-specific review sources are currently unavailable. See docs/seo/search-console-followup-2026-12-03/README.md. Later 3 December: the owner supplies all five photos; current API/HTML/schema/social previews and 54 warmed HITs are verified after narrow native/edge refreshes. The prior photo-access/source dependencies are superseded; owner choices are closed. PR163/main source checks pass. Reviews remain unavailable and future 10/17 December captures remain pending. See docs/seo/search-console-followup-2026-12-03/UPLOADED-PHOTOS-VERIFIED.md."
       }
     ],
     "deferred": [
@@ -311,7 +311,7 @@
       }
     ]
   },
-  "current": "The Search Console discovery/redirect delivery is closed by merged PR162/main330caf4 with all four required PR/main checks. A fresh read-only baseline verifies processed preferred sitemaps with zero errors/warnings, six URL inspections, seven HTTP controls and independent28-day aggregates. The latest final data ends1December, before the fixes. Two least-privilege one-time Windows follow-ups are registered for10and17December09:00Warsaw; their source/output self-check passes, but future execution requires this computer on, signed in and online. Two existing activity photos are verified and prepared; authenticated UI input is blocked, so no product media is changed. The owner confirms no current images for the other three offers or product-specific reviews. No ratings are fabricated. Counts remain111 staging deliveries/eight production releases/122records. D08, original criteria/batches, retained data and closed decisions stay exact.",
+  "current": "The owner has uploaded all five missing offer photos: all 24 offers now have images in both catalogues. Targeted WordPress and edge cache corrections verify current photos, alt text, Product schema and social previews across the five product pages and catalogue; 108 accepted normal responses include 54 warmed HITs. Only image fields differ from the earlier public catalogue; prices/configuration/add-ons remain exact. The owner expressly retains the Hummer and watermark choices. PR163 monitoring source and all four required PR/main checks are complete. The 10/17 December follow-ups remain future and computer-dependent; product-specific reviews remain unavailable. Counts stay 111 staging deliveries, eight production releases and 122 records. D08, original ticket/batch states, retained data and closed decisions stay exact.",
   "deliveries": [
     {
       "id": "confirmed-legacy-routes-production-20261203",
@@ -2209,7 +2209,7 @@
     }
   ],
   "view": {
-    "summary": "111 verified staging website deliveries /122records; eight verified production releases. Search Console follow-up setup is verified with no new website delivery: baseline and scheduled10/17December checks. Two existing offer photos are prepared but not saved; three photos and product-specific reviews are owner-confirmed unavailable.",
+    "summary": "111 verified staging website deliveries / 122 records; eight verified production releases. All 24 offers now have photos following owner uploads and scoped cache verification. Monitoring PR163/main checks pass; future 10/17 December captures and unavailable product-specific reviews retain their stated limits.",
     "focus": [
       "T01",
       "D01",

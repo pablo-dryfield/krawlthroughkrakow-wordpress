@@ -1,3 +1,5 @@
+> **Later update, 3 December:** The owner has now uploaded all five photos. All 24 offers have images; targeted native/edge cache corrections and normal-page SEO readback pass. The earlier pending-photo notes below are historical. See [verified owner-upload acceptance](UPLOADED-PHOTOS-VERIFIED.md). PR163 and its main checks are also complete.
+
 # Search Console follow-up and offer-media review — 3 December 2026
 
 The owner authorizes the recommended monitoring and offer-enrichment follow-up. The preceding discovery/redirect delivery is already closed by merged PR162 / main330caf4 and all four required PR/main checks. Its deployment, purge and sitemap submission are not repeated.
