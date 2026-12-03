@@ -72,8 +72,8 @@ function ktk_pages_image_preload_html($page) {
     if (($page['key'] ?? '') !== 'new-years-eve') { return ''; }
     $html = '';
     foreach (array(
-        array('(max-width: 767px)', 'media/nye-fireworks-1280-1022527171c2.avif'),
-        array('(min-width: 768px)', 'media/nye-fireworks-1916-212eed703f4b.avif'),
+        array('(max-width: 767px)', 'media/nye-fireworks-1280-3632854b95c9.avif'),
+        array('(min-width: 768px)', 'media/nye-fireworks-1916-55e692e95c6a.avif'),
     ) as $image) {
         $file = __DIR__ . '/ktk-code-pages-assets/' . $image[1];
         if (!is_file($file) || is_link($file)) { return ''; }

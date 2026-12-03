@@ -82,6 +82,7 @@ import {buildEventPromotionRuntime} from './event-promotion-runtime.mjs';
 import {prepareNyePromotion} from './nye-promotion.mjs';
 import {buildNyePromotionStyles} from './nye-promotion-styles.mjs';
 import {verifyNyeBackgroundImage,optimizeNyeBackgroundCss} from './nye-background-image.mjs';
+import {loadNyePerformanceImages,reviseNyePerformanceImages} from './nye-performance-images.mjs';
 import {loadProductionBlogCopy,reviseProductionBlogCopy,productionBlogCopyHash} from './blog-production-copy.mjs';
 import {loadNonBlogOwnerCopy,reviseNonBlogOwnerCopy,buildNonBlogOwnerStyles,prepareNonBlogOwnerStyles} from './non-blog-owner-copy.mjs';
 import {reviseOwnerCopyright,buildGlobalOwnerAssets,prepareGlobalOwnerStyles} from './global-owner-review.mjs';
@@ -198,6 +199,7 @@ validateSeoRoutes(manifest.routes.map(row => row.route));
 const reviewCounts=JSON.parse(await readFile(new URL('./code-page-review-snapshot.json',import.meta.url),'utf8'));
 const productionBlogCopy=await loadProductionBlogCopy();
 const nonBlogOwnerCopy=await loadNonBlogOwnerCopy();
+const nyePerformanceImages=await loadNyePerformanceImages();
 const seoBaseline=JSON.parse(await readFile('docs/code-pages/production-readiness/production-seo-baseline.json','utf8'));
 if(seoBaseline.errors.length||seoBaseline.routes.length!==manifest.routes.length)throw new Error('Complete read-only production SEO baseline required');
 const productionSeo=new Map(seoBaseline.routes.map(row=>[row.key,row]));
@@ -464,6 +466,8 @@ try {
       if(ownerCopy.length)schema=buildCodePageSchema({route:route.route,kind:route.kind,description,
         facts:await page.evaluate(codePageSchemaFacts),routes:manifest.routes,inherited:capture.metadata.schema});
       await page.evaluate(reviseOwnerCopyright);
+      const nyeImageRevisions=await page.evaluate(reviseNyePerformanceImages,{key:route.key,images:nyePerformanceImages.images});
+      if(nyeImageRevisions.length){contentRevisions.push(...nyeImageRevisions);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
       const portable=await page.evaluate(()=>document.body.innerHTML);
       const [shell, main] = portable.split('\n__KTK_SPLIT_MAIN__\n');
       if (!main || !shell.includes('__KTK_PAGE_MAIN_CONTENT__')) throw new Error('Template split failed');

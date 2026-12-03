@@ -213,7 +213,7 @@ foreach ( $hero_links as $anchor ) {
     ktk_test_check( 1 === preg_match( '/^[1-9][0-9]*$/D', $id ), 'Hero booking links require an explicit positive product ID' );
     $url = parse_url( html_entity_decode( $anchor->getAttribute( 'href' ), ENT_QUOTES, 'UTF-8' ) );
     ktk_test_check( 'krawlthroughkrakow.com' === ( $url['host'] ?? '' ) && 0 === strpos( $url['path'] ?? '', '/staging/store2/' ), 'Hero booking links must remain in the staging storefront' );
-    ktk_test_check( 'book' === ( $url['fragment'] ?? '' ), 'Hero booking links must retain the booking anchor' );
+    ktk_test_check( ( 'hero-nye' === $anchor->getAttribute( 'data-book' ) ? '' : 'book' ) === ( $url['fragment'] ?? '' ), 'NYE hero opens product top; other hero links retain the booking anchor' );
     foreach ( array( 'pub-crawl-28' => '28', 'nye-pub-crawl-32' => '32', 'halloween-pub-crawl-51' => '51' ) as $slug => $expected_id ) {
         if ( '/staging/store2/' . $slug . '/' === ( $url['path'] ?? '' ) ) {
             ktk_test_check( $expected_id === $id, 'Hero booking attribution does not match ' . $slug );
@@ -312,7 +312,7 @@ $xpath = new DOMXPath( $document );
 $nye_links = $xpath->query( '//a[@data-book="hero-nye"]' );
 ktk_test_check( 1 === $nye_links->length, 'The NYE preview must render exactly one seasonal booking link' );
 ktk_test_check( '32' === $nye_links->item( 0 )->getAttribute( 'data-product-id' ), 'NYE must attribute booking clicks to product 32' );
-ktk_test_check( 'https://krawlthroughkrakow.com/staging/store2/nye-pub-crawl-32/#book' === $nye_links->item( 0 )->getAttribute( 'href' ), 'NYE must link to its own staging product and booking anchor' );
+ktk_test_check( 'https://krawlthroughkrakow.com/staging/store2/nye-pub-crawl-32/' === $nye_links->item( 0 )->getAttribute( 'href' ), 'NYE hero must open its own staging product at the top' );
 ktk_test_check( 1 === $xpath->query( '//h1' )->length, 'The hero must have one semantic primary heading' );
 foreach ( array( 'unknown', '"><script>alert(1)</script>', array( 'nye' ) ) as $invalid_campaign ) {
     $_GET['ktk_hero'] = $invalid_campaign;

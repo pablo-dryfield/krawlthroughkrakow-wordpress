@@ -121,7 +121,7 @@ function ktk_homepage_hero_cta( $campaign, $product_id, $slug, $label, $expired 
     $attributes = $nye ? ' data-ktk-expired-href="' . esc_url( $updates ) . '" data-ktk-expired-label="NYE updates"' : '';
     $identity = $nye && $expired ? 'nye-updates' : 'hero-' . $campaign;
     $product = $nye && $expired ? '' : ' data-product-id="' . esc_attr( $product_id ) . '"';
-    $href = $nye && $expired ? $updates : ktk_homepage_product_url( $slug );
+    $href = $nye && $expired ? $updates : ( $nye ? home_url( '/store2/' . $slug . '/' ) : ktk_homepage_product_url( $slug ) );
     return '<a class="ktk-hero-cta" data-book="' . esc_attr( $identity ) . '"' . $product . $attributes
         . ' href="' . esc_url( $href ) . '"><span' . ( $nye ? ' data-ktk-promotion-label=""' : '' ) . '>' . esc_html( $nye && $expired ? 'NYE updates' : $label ) . '</span>'
         . ktk_homepage_icon( 'arrow-up-right', 'ktk-hero-cta-icon' ) . '</a>';
