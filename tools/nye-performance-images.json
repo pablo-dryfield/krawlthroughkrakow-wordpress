@@ -381,5 +381,43 @@
       "sha256": "7d29c0c606b38a92038f14a3793b97be2a832be8b4592bcf8a3837567e051470"
     }
   ],
-  "backgroundSourceSHA256": "31e758d55951fbb0cfb0921af2730249b904e2eb9c46228a860acfeab67c7c82"
+  "backgroundSourceSHA256": "31e758d55951fbb0cfb0921af2730249b904e2eb9c46228a860acfeab67c7c82",
+  "phoneCrop": [
+    {
+      "width": 824,
+      "height": 686,
+      "bytes": 45897,
+      "sha256": "d5496732684178c959c7eb94b1499b5df6bac2511ff1b9d51be86199ee12d1c2",
+      "file": "media/nye-fireworks-phone-824-d54967326841.avif",
+      "maxViewport": 480,
+      "sourceScaled": [
+        1280,
+        686
+      ],
+      "crop": [
+        228,
+        0,
+        1052,
+        686
+      ]
+    },
+    {
+      "width": 824,
+      "height": 686,
+      "bytes": 83014,
+      "sha256": "7be57cded47766210f01318a50bafc25979632c076174a958dbfe1849d7eefe3",
+      "file": "media/nye-fireworks-phone-824-7be57cded477.webp",
+      "maxViewport": 480,
+      "sourceScaled": [
+        1280,
+        686
+      ],
+      "crop": [
+        228,
+        0,
+        1052,
+        686
+      ]
+    }
+  ]
 }

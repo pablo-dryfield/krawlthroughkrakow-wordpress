@@ -22,4 +22,8 @@ with Image.open(BytesIO(original))as image:
   photo=image.resize((record['width'],record['height']),Image.Resampling.LANCZOS)if record['width']!=1916 else image
   out=BytesIO();photo.save(out,format='AVIF',quality=45,speed=6)if record['file'].endswith('.avif')else photo.save(out,format='WEBP',quality=75,method=6)
   store(record,out.getvalue())
-print('Reproduced22 reviewed NYE derivatives; all original images retained.')
+ for record in manifest['phoneCrop']:
+  photo=image.resize(tuple(record['sourceScaled']),Image.Resampling.LANCZOS).crop(tuple(record['crop']));assert photo.size==(824,686)and record['maxViewport']==480
+  out=BytesIO();photo.save(out,format='AVIF',quality=45,speed=6)if record['file'].endswith('.avif')else photo.save(out,format='WEBP',quality=75,method=6)
+  store(record,out.getvalue())
+print('Reproduced24 reviewed NYE derivatives; all original images retained.')

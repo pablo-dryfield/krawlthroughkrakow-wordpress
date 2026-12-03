@@ -65,6 +65,7 @@ jobs:
         run: |
           node --test tools/tests/test_nye_performance_images.mjs tools/tests/test_nye_inline_styles.mjs
           php tools/tests/test_nye_inline_styles.php
+          php tools/tests/test_nye_consent_styles.php
       - name: Check dependency security advisories (no deployment)
         run: npm audit --audit-level=high --prefix staging/wp-content/plugins/ktk-storefront/frontend
       - name: Storefront unit tests

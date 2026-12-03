@@ -5,13 +5,21 @@ const manifest=await loadNyePerformanceImages();
 
 test('reviewed image graph keeps originals and matching intrinsic AVIF dimensions',async()=>{
   assert.equal(manifest.images.reduce((n,image)=>n+image.expectedCount,0),5);
-  for(const record of [...manifest.files,...manifest.background]){
+  for(const record of [...manifest.files,...manifest.background,...manifest.phoneCrop]){
     const raw=await readFile(new URL(record.file,base));assert.equal(raw.length,record.bytes);
     if(record.file.endsWith('.avif')){
       assert.equal(raw.subarray(4,8).toString(),'ftyp');const at=raw.indexOf(Buffer.from('ispe'));assert(at>0);
       assert.equal(raw.readUInt32BE(at+8),record.width);assert.equal(raw.readUInt32BE(at+12),record.height);
     }else{assert.equal(raw.subarray(0,4).toString(),'RIFF');assert.equal(raw.subarray(8,12).toString(),'WEBP');}
   }
+});
+
+test('phone crop preserves every visible source coordinate at all supported narrow widths',()=>{
+  for(let width=320;width<=480;width++){
+    const scale=400/686,visible=width/scale,fullLeft=(1280-visible)/2,croppedLeft=228+(824-visible)/2;
+    assert.ok(visible<=824);assert.ok(Math.abs(fullLeft-croppedLeft)<1e-10);
+  }
+  for(const record of manifest.phoneCrop){assert.equal(record.maxViewport,480);assert.deepEqual(record.crop,[228,0,1052,686]);}
 });
 
 test('changed original photo is rejected without modifying application files',async()=>{

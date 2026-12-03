@@ -121,12 +121,13 @@ function ktk_pages_nye_bootstrap_body($body, $page) {
     return substr($body, 0, $position) . '<script id="ktk-nye-early-navigation">' . $bundle['navigation'] . '</script>' . substr($body, $position);
 }
 
-/** This page's above-the-fold CSS photograph; AVIF-only hints avoid duplicate fallback downloads. */
+/** This page's above-the-fold photograph; AVIF-only hints avoid duplicate fallback downloads. */
 function ktk_pages_image_preload_html($page) {
     if (($page['key'] ?? '') !== 'new-years-eve') { return ''; }
     $html = '';
     foreach (array(
-        array('(max-width: 767px)', 'media/nye-fireworks-1280-3632854b95c9.avif'),
+        array('(max-width: 480px)', 'media/nye-fireworks-phone-824-d54967326841.avif'),
+        array('(min-width: 481px) and (max-width: 767px)', 'media/nye-fireworks-1280-3632854b95c9.avif'),
         array('(min-width: 768px)', 'media/nye-fireworks-1916-55e692e95c6a.avif'),
     ) as $image) {
         $file = __DIR__ . '/ktk-code-pages-assets/' . $image[1];
@@ -135,6 +136,35 @@ function ktk_pages_image_preload_html($page) {
     }
     return $html;
 }
+
+/** Remove only this route's exact blocking consent-CSS request, after consent classification. */
+function ktk_pages_nye_inline_consent_css($html) {
+    if (!is_string($html) || strlen($html) > 2097152 ||
+        preg_match_all('~<body\b[^>]*\bdata-ktk-page="new-years-eve"[^>]*>~i', $html) !== 1 ||
+        substr_count($html, 'id="ktk-consent-bootstrap"') !== 1 ||
+        str_contains($html, 'id="ktk-nye-consent-styles"')) { return $html; }
+    $file = __DIR__ . '/ktk-consent-assets/consent.css';
+    $hash = 'f4d8445ebc135d17f2d387b6ceb2719927fa3107e04627e538c79dbcb9dd4191';
+    if (!is_file($file) || is_link($file) || filesize($file) !== 6361 || !hash_equals($hash, hash_file('sha256', $file))) { return $html; }
+    $link = '<link rel="stylesheet" href="' . esc_url(content_url('/mu-plugins/ktk-consent-assets/consent.css?v=' . substr($hash, 0, 12))) . '">';
+    if (substr_count($html, $link) !== 1) { return $html; }
+    $css = file_get_contents($file);
+    $font = 'url("../ktk-homepage-assets/montserrat-variable-latin.woff2")';
+    if (!is_string($css) || stripos($css, '</style') !== false || substr_count($css, 'url(') !== 1 || substr_count($css, $font) !== 1) { return $html; }
+    $css = str_replace($font, 'url("' . esc_url(content_url('/mu-plugins/ktk-homepage-assets/montserrat-variable-latin.woff2')) . '")', $css);
+    return str_replace($link, '<style id="ktk-nye-consent-styles" data-source-sha256="' . $hash . '">' . $css . '</style>', $html);
+}
+
+// The consent buffer starts at -10000. This earlier outer buffer sees its completed
+// response, changes no script or choice, and falls back to the original CSS link.
+add_action('muplugins_loaded', static function () {
+    if (!function_exists('ktk_consent_enabled') || !ktk_consent_enabled() ||
+        home_url('/') !== 'https://krawlthroughkrakow.com/staging/' ||
+        ($_SERVER['HTTP_HOST'] ?? '') !== 'krawlthroughkrakow.com' ||
+        !in_array($_SERVER['REQUEST_METHOD'] ?? '', array('GET', 'HEAD'), true) ||
+        parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) !== '/staging/new-years-eve/') { return; }
+    ob_start('ktk_pages_nye_inline_consent_css');
+}, -10001);
 
 function ktk_pages_definition($route = null) {
     $route = null === $route ? ktk_pages_request_route() : $route;
