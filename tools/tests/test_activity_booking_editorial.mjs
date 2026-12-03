@@ -55,13 +55,42 @@ test('missing or stale activity identity rejects before DOM access', async () =>
   }
 });
 
-test('activity lookup and all runtime outside the separately reviewed enquiry block remain exact', async () => {
+const currentAttributionKeys = "  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content', 'ad_id', 'gclid', 'gbraid', 'wbraid'];";
+const priorAttributionKeys = currentAttributionKeys.replace("'ad_id', ", '');
+const attributionReset = `  const newAttribution = keys.some(key => query.get(key)?.trim());
+  if (newAttribution) {
+    try {
+      localStorage.removeItem('ktk-storefront-attribution-v1');
+      keys.forEach(key => { if (!query.get(key)?.trim()) localStorage.removeItem(\`trk_\${key}\`); });
+    } catch (_) { /* Current landing values remain usable without storage. */ }
+  }
+`;
+// Invert only PR164's exact reviewed attribution addition before comparing the
+// historical editorial boundary. The original expected digest remains intact.
+function priorEditorialPrefix(current) {
+  const marker = currentAttributionKeys + '\n  const query = new URLSearchParams(location.search);\n' + attributionReset;
+  assert.equal(current.split(marker).length, 2, 'one exact reviewed attribution addition required');
+  return current.split("  document.querySelectorAll('form[data-ktk-form]')")[0]
+    .replace(attributionReset, '').replace(currentAttributionKeys, priorAttributionKeys)
+    .replace(", 'shooting-range-34': 34", '');
+}
+test('activity lookup and runtime outside the reviewed enquiry/attribution additions remain exact', async () => {
   const current = await readFile('staging/wp-content/mu-plugins/ktk-code-pages-assets/runtime.js', 'utf8');
   assert.equal(current.split("'shooting-range-34': 34").length, 2);
   const start="  document.querySelectorAll('form[data-ktk-form]')", end='/* BEGIN shared event promotion runtime */';
   assert.equal(current.split(start).length,2); assert.equal(current.split(end).length,2);
-  assert.equal(createHash('sha256').update(current.split(start)[0].replace(", 'shooting-range-34': 34", '')).digest('hex'), 'd2472796a919457d010cd6782a371ab4abe083f2482eec07be065696852d776a');
+  assert.equal(createHash('sha256').update(priorEditorialPrefix(current)).digest('hex'), 'd2472796a919457d010cd6782a371ab4abe083f2482eec07be065696852d776a');
   assert.equal(createHash('sha256').update(end+current.split(end)[1]).digest('hex'), '74ecc4b642a84d4f601c3f8c56555d368f93aebacf7ea4f39c411eb11fdc90fd');
+});
+
+test('the attribution inverse rejects altered/duplicate additions and keeps unrelated drift visible', async () => {
+  const current = await readFile('staging/wp-content/mu-plugins/ktk-code-pages-assets/runtime.js', 'utf8');
+  for (const changed of [current.replace("'ad_id'", "'other_ad_id'"), current.replace('const newAttribution =', 'const differentAttribution ='), current.replace(attributionReset, '')]) {
+    assert.throws(() => priorEditorialPrefix(changed), /one exact reviewed attribution addition/);
+  }
+  for (const changed of [current.replace('  const attribution = {};', '  const attribution = {unexpected: true};'), current.replace(attributionReset, attributionReset + attributionReset)]) {
+    assert.notEqual(createHash('sha256').update(priorEditorialPrefix(changed)).digest('hex'), 'd2472796a919457d010cd6782a371ab4abe083f2482eec07be065696852d776a');
+  }
 });
 
 test('activity CSS is bounded, additive, idempotent and rejects drift', async () => {
