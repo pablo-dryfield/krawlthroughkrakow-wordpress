@@ -6,7 +6,7 @@ Updated: 2026-12-03 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 ## Where We Are
 
-**Current work:** A dedicated runner verifies the current NYE staging candidate at mobile score97, median LCP2449ms and TBT67.5ms versus Home84/2792ms/99ms. Desktop parity also passes. All12 native rows are warmed HITs with the existing Google SDK loaded and initialized, zero forwarded writes and88 independent metric/median checks. The one failed frozen criterion is mobile CLS0.036071 versus its zero baseline. A locally verified font-registration fix removes this shift in a delayed-font counterfactual, but is not yet a hosted acceptance result. Both roadmaps are revision190:112 verified staging deliveries, nine production releases and125 records, including the in-progress NYE record. Production, original criteria/batches, D08, retained data and closed decisions stay exact..
+**Current work:** Delivery113 verifies NYE homepage-performance parity on staging from c4e1638. Three fresh-browser pairs per device on the dedicated runner pass all8 frozen relative criteria and both absolute mobile aims. Median NYE mobile is97/LCP2267ms/TBT129ms/CLS0 versus Home97/2447ms/82.5ms/0.006196; desktop100/652ms/0ms/0 versus Home100/654ms/0ms/0.003273. All six NYE CLS samples are zero; every slower sample remains, including the first mobile pair near4.7s. All12 native documents are edge HITs with the existing Google SDK loaded and initialized;88 independent metric/median checks pass. Final34-file source readback preserves2507 other captured files, selected state and prior receipts; eight archives/84 members reopen and214 temporary/helper paths are absent. Both roadmaps are revision191:113 verified staging deliveries, nine production releases and125 records. Production, original criteria/batches, D08, retained data and closed decisions stay exact..
 
 **Verified foundation milestones:** 7. **Website production releases in this plan:** 9. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
@@ -16,7 +16,7 @@ Updated: 2026-12-03 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision190 records the independent clean-runner cohort and locally verified font-stability candidate. No completed delivery or original ticket/batch criterion is changed; native font acceptance and normal source closure remain pending.
+Revision191 accepts the independently verified NYE staging parity delivery. All eight frozen relative criteria and both mobile aims pass; every earlier/slower sample remains. Original tickets, criteria, historical batches, external gates and closed decisions stay exact.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |
@@ -58,13 +58,13 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 
 | Delivery Stage | Batches |
 | --- | ---: |
-| Verified on staging | 112 |
-| In progress | 3 |
+| Verified on staging | 113 |
+| In progress | 2 |
 | Verified live | 10 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
-| [NYE homepage-performance parity: mobile acceptance in progress](nye-performance-2026-12-03/README.md) | D01, D02, T10 | In progress (website) | Not yet | Install the frozen three-target font candidate on staging, verify normal cache/source/protected state and repeat the complete isolated-runner cohort. Retain the earlier failed/slower samples and distinguish counterfactual font diagnostics from actual hosted speed evidence. Finish the single consolidated final PR and normal required PR/main checks after acceptance. No production promotion, field/INP or universal100 certification. |
+| [NYE homepage-performance parity and product-top hero link verified](nye-performance-2026-12-03/README.md) | D01, D02, T10 | Verified on staging (website) | 2026-12-03 | Retain every dated cohort, source/backup archive and original failed diagnostic. Production promotion is a separate reviewed release; the consent-CSS hook remains staging-scoped. Field p75/INP, rankings, provider conversion ingestion and a universal100 score are not certified. Normal repository source gates are recorded independently on the consolidated PR. |
 | [Automatic public product cache refresh: production verified](automatic-product-cache-refresh-2026-12-03/README.md) | T05, T10, D01, G02 | Verified live (website) | 2026-12-03 | Routine detection is once per minute and successful product edits also kick the worker. Failures/backoff can take longer. A real product edit was not introduced during acceptance: initial live synchronization/no-op polling are verified, with change/delete/rename/retry behavior covered by isolated tests. Social platforms may retain their own previews. Retain queue/key/recovery state and use the normal admin status/retry controls only after reviewing a genuine failure. |
 | [Automatic public product cache refresh: staging verified](automatic-product-cache-refresh-2026-12-03/README.md) | T05, T10, D01, G02 | Verified on staging (website) | 2026-12-03 | Staging delivery is accepted; production release 9 is independently verified in its own record. Continue normal background monitoring. Do not replay the completed first synchronization or prior manual photo-cache correction. |
 | [Owner-confirmed Home and Jobs legacy routes verified in production](search-console-delivery-2026-12-03/README.md) | T02, T04, G02 | Verified live (website) | 2026-12-03 | The two historical intent dependencies are resolved by the owner and delivered. /amp/ and the missing craft-beer article retain correct 404s without a proven equivalent. Optional product-specific ratings, five missing offer-photo sources and merchant eligibility are not fabricated or certified. Consolidated final PR/main checks follow; original ticket criteria, historical batches, D08, retained data and closed/discarded decisions stay exact. |
