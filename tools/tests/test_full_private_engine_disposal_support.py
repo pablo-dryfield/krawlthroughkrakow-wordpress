@@ -40,8 +40,14 @@ class DisposalAuthorityTests(unittest.TestCase):
   for changes in ({'phase':'disposed'},{'payloadFiles':0},{'payloadBytes':0},{'stateSha256':'f'*64},{'applicationWrites':1},{'directories':['unknown']},{'operation':{'payloadFilesDeleted':257,'payloadDirectoriesRemoved':0}}):
    with self.assertRaises(ValueError):disposal.validate_state({**s,**changes},p['authority'])
  def test_helper_compilation_is_early_private_and_lifetime_bounded(self):
-  p=fixture();s=disposal.helper_source(p['authority'],p['publicRoot'],p['ownershipKey'],p['token'],p['expires']);self.assertIn(b"add_action('muplugins_loaded',",s);self.assertNotIn(b'__KTK_FULL_DISPOSAL_',s);self.assertIn(b'HTTP_X_KTK_FULL_DISPOSAL_TOKEN',s)
-  with self.assertRaises(ValueError):disposal.helper_source(p['authority'],p['publicRoot'],p['ownershipKey'],p['token'],int(time.time())+3601)
+  p=fixture();now=int(time.time())
+  # Authority validation can cross a real second boundary. Freeze only the
+  # test clock so the exact one-hour limit is asserted against one instant.
+  with mock.patch.object(disposal.time,'time',return_value=now):
+   s=disposal.helper_source(p['authority'],p['publicRoot'],p['ownershipKey'],p['token'],now+300);self.assertIn(b"add_action('muplugins_loaded',",s);self.assertNotIn(b'__KTK_FULL_DISPOSAL_',s);self.assertIn(b'HTTP_X_KTK_FULL_DISPOSAL_TOKEN',s)
+   self.assertIn(str(now+3600).encode(),disposal.helper_source(p['authority'],p['publicRoot'],p['ownershipKey'],p['token'],now+3600))
+   for expires in (now-1,now,now+3601):
+    with self.subTest(expires=expires),self.assertRaises(ValueError):disposal.helper_source(p['authority'],p['publicRoot'],p['ownershipKey'],p['token'],expires)
  def test_foreign_ciphertext_profile_is_refused_before_decryption(self):
   with mock.patch.object(crypto,'_dpapi',side_effect=AssertionError('No foreign ciphertext decryption')):
    with self.assertRaises(ValueError):recovery.unseal(crypto.MAGIC+b'e'*32+b'\n'+b'f'*64+b'\nopaque','e'*32)
