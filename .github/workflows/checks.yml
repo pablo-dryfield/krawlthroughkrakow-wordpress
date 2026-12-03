@@ -40,6 +40,8 @@ jobs:
         run: python tools/check-repository.py
       - name: Confirmed H01 editorial and protected-route contracts
         run: node --test tools/tests/test_h01_business_legal_editorial.mjs
+      - name: Read-only Search Console follow-up contracts (no credentials or network)
+        run: node --test tools/tests/test_search_console_followup.cjs
       - name: First-party staging consent build and storage contracts
         run: |
           npm ci --prefix tools/consent --ignore-scripts --no-audit --no-fund
