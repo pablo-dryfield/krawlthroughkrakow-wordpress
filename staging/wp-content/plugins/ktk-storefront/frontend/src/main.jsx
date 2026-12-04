@@ -6,7 +6,7 @@ import { getProductContent } from './product-content';
 import CatalogView, { FEATURED_CATALOG_NAMES } from './CatalogView';
 import { responsiveProductImage } from './responsive-product-images';
 import { responsiveCatalogImage, catalogCoverImage } from './responsive-catalog-images';
-import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog, prepareCatalogHydration } from './public-content';
+import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog, prepareCatalogHydration, resolveCatalogRefresh } from './public-content';
 import ProductConfigurator, {
   CustomSelect,
   resolveAddonMaxQuantity,
@@ -753,9 +753,10 @@ function Catalog({ navigate }) {
     const controller = new AbortController();
     const keepInitialDisplay = initialSeed.current;
     initialSeed.current = false;
-    setState((current) => ({ ...current, loading: !keepInitialDisplay, error: '' }));
+    setState((current) => current.loading === !keepInitialDisplay && current.error === ''
+      ? current : { ...current, loading: !keepInitialDisplay, error: '' });
     getJson('/products', controller.signal)
-      .then((payload) => setState({ loading: false, products: payload.products ?? [], error: '' }))
+      .then((payload) => setState((current) => resolveCatalogRefresh(current, payload.products ?? [])))
       .catch((error) => {
         if (error.name !== 'AbortError') {
           setState({ loading: false, products: [], error: error.message });

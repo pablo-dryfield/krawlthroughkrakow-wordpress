@@ -48,3 +48,13 @@ test('assessment requires all twelve unique samples and preserves absolute/relat
  const a=assessSiteLab(slower);assert(!a.passed);assert(a.checks.every(r=>!r.pass));assert(Object.values(a.absoluteMobileAims).every(p=>!p));
  const bad=rows();bad[0].bytes=NaN;assert.throws(()=>assessSiteLab(bad),/Finite/);
 });
+
+
+test('gateway telemetry is blocked on every selected public page and is never a static dependency',()=>{
+ for(const env of['staging','production'])for(const path of publicLabPaths(inventory)){
+  const p=createSiteLabPolicy(inventory,env,path);
+  assert.equal(p.classify('https://krawlthroughkrakow.com/9z78/td?id=test&seq=1','GET','image',p.page),'blocked-collection');
+  assert.equal(p.classify('https://krawlthroughkrakow.com/9z78/td','POST','image',p.page),'blocked-write');
+  assert.equal(p.classify('https://krawlthroughkrakow.com/9z78/td-new','GET','image',p.page),'blocked-unknown');
+ }
+});

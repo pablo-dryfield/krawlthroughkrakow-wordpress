@@ -1,3 +1,11 @@
+## Catalogue refresh candidate; locale trial retained as failed collection
+
+T11's guarded locale delivery is closed: two installed files, 2,568 other staging files, 2,539 production files, selected state and six prior receipt hashes verify. All 24 own temporary/helper paths are absent; the six-member archive reopens. Normal HTTP verifies 30 documents/15 warmed HITs and six asset responses; 16 browser views/186 checks pass. No delivery count is added while the Store batch remains under review.
+
+CI 47446278074 retains all twelve rows but fails collection validity: one mobile Store sample attempted two Google gateway `/9z78/td` image diagnostics, blocked as unknown. Static SDK inspection identifies that telemetry endpoint. The audit now explicitly classifies only its exact same-origin image GET/HEAD shape as blocked collection; it remains blocked, and foreign paths, different roles and writes retain their prior guards. The failed run stays failed. Diagnostic median Store mobile is 98/LCP 1.261s/TBT 160ms/CLS 0 versus Home 98/2.182s/89.5ms; relative blocking still exceeds the frozen allowance by 20.5ms. These are diagnostic metrics, not accepted route evidence.
+
+T12 removes two redundant catalogue state updates when a fresh response is byte-equivalent as ordered JSON to the displayed catalogue. The background request, all changed fields, errors, retry and abort remain. Whole-main source inverse and an in-memory old-source compile preserve product/cart/checkout/tracking behavior and reproduce the old bundle exactly. Local simulated tests pass 58 checks/12 views: unchanged catalogue renders 3 to 1; changed data and error/retry still update with matching final text. The 24-view/216-check layout comparison passes. All 120 frontend tests, 20 catalogue dependency/style tests and 13 request-policy contracts pass. Original observer failures remain private evidence; none changes application tolerances. Staging/native acceptance is next. No timing improvement or route completion is claimed from render counts.
+
 # Store performance batch â€” implementation in progress
 
 ## Cover/final-font trial verified; booking-locale startup candidate local

@@ -66,3 +66,13 @@ export function readInitialCatalog(doc, location, config) {
     return data.products;
   } catch { return null; }
 }
+
+/** A fresh, unchanged JSON response need not reconcile the whole catalogue. */
+export function resolveCatalogRefresh(current, products) {
+  if (!current.loading && !current.error && Array.isArray(current.products) && Array.isArray(products)) {
+    try {
+      if (JSON.stringify(current.products) === JSON.stringify(products)) return current;
+    } catch { /* Unknown data keeps the ordinary replacement path. */ }
+  }
+  return { loading: false, products, error: '' };
+}

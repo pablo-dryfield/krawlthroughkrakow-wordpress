@@ -3,9 +3,39 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { getProductContent } from './product-content.js';
-import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog, prepareCatalogHydration } from './public-content.js';
+import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog, prepareCatalogHydration, resolveCatalogRefresh } from './public-content.js';
 
 const seedProduct = () => ({ id: 28, slug: 'pub-crawl-28', name: 'Pub Crawl', price: { amount: 120, currency: 'PLN' } });
+
+test('fresh catalogue equality retains state only when every ordered JSON field is unchanged', () => {
+  const current = { loading: false, products: [seedProduct(), { ...seedProduct(), id: 32 }], error: '' };
+  assert.equal(resolveCatalogRefresh(current, structuredClone(current.products)), current);
+  for (const change of [
+    products => { products[0].price.amount = 121; },
+    products => { products[0].name = 'Updated crawl'; },
+    products => { products[0].images = [{ url: '/new-photo.webp' }]; },
+    products => { products[0].metadata = { futureField: ['fresh'] }; },
+    products => products.reverse(),
+    products => products.pop(),
+  ]) {
+    const products = structuredClone(current.products);
+    change(products);
+    assert.deepEqual(resolveCatalogRefresh(current, products), { loading: false, products, error: '' });
+    assert.notEqual(resolveCatalogRefresh(current, products), current);
+  }
+});
+
+test('catalogue refresh still completes loading, clears errors and replaces unknown data', () => {
+  const products = [seedProduct()];
+  for (const current of [
+    { loading: true, products, error: '' },
+    { loading: false, products, error: 'Network failed' },
+    { loading: false, products: null, error: '' },
+  ]) assert.deepEqual(resolveCatalogRefresh(current, products), { loading: false, products, error: '' });
+  const circular = []; circular.push(circular);
+  const current = { loading: false, products: circular, error: '' };
+  assert.notEqual(resolveCatalogRefresh(current, circular), current, 'comparison failure takes replacement path');
+});
 function catalogFixture(overrides = {}) {
   const data = { version: 1, baseUrl: 'https://krawlthroughkrakow.com/staging/store2/', products: [seedProduct()], ...overrides };
   let publicPresent = true;

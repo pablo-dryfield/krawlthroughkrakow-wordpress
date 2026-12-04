@@ -41,3 +41,13 @@ test('frozen assessment requires every sample and retains failed targets',()=>{
  const shifted=rows();for(const r of shifted)if(r.device==='mobile'&&r.route==='nye')r.CLS=.01;
  assert(!assessNyeLab(shifted).passed);
 });
+
+
+test('observed gateway telemetry images remain blocked without masking unknown dependencies',()=>{
+ for(const env of['staging','production'])for(const target of Object.values(nyeLabTargets(env))){
+  for(const method of['GET','HEAD'])assert.equal(classify('https://krawlthroughkrakow.com/9z78/td?id=AW-test&v=3&t=t&seq=1',method,'image',target),'blocked-collection');
+  for(const method of['POST','PUT','PATCH','DELETE','OPTIONS'])assert.equal(classify('https://krawlthroughkrakow.com/9z78/td',method,'image',target),'blocked-write');
+  for(const url of['https://foreign.test/9z78/td','https://krawlthroughkrakow.com/9z78/td/','https://krawlthroughkrakow.com/9z78/td-other'])assert.equal(classify(url,'GET','image',target),'blocked-unknown');
+  assert.equal(classify('https://krawlthroughkrakow.com/9z78/td','GET','script',target),'blocked-unknown');
+ }
+});
