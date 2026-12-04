@@ -525,7 +525,15 @@ final class KTK_Storefront {
 		);
 
 		foreach ( $fonts as $font ) {
-			if ( 'storefront-oswald-latin.woff2' === $font && '' !== self::catalog_inline_font_html() ) { continue; }
+			if ( 'storefront-oswald-latin.woff2' === $font ) {
+				$inline_font = self::catalog_inline_font_html();
+				if ( '' !== $inline_font && preg_match( '~url\((data:font/woff2;base64,[A-Za-z0-9+/=]+)\)~', $inline_font, $match ) ) {
+					// Start decoding the identical embedded font before the large theme
+					// head and catalogue are parsed; inline CSS alone can still swap late.
+					echo '<link id="ktk-catalog-oswald-preload" rel="preload" href="' . esc_attr( $match[1] ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+					continue;
+				}
+			}
 			printf(
 				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>%s',
 				esc_url( $font_base_url . $font ),

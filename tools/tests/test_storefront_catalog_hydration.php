@@ -17,7 +17,8 @@ hydration_check(substr_count($font_html,'<style')===1 && str_contains($font_html
 hydration_check(preg_match('~data:font/woff2;base64,([A-Za-z0-9+/=]+)\)~',$font_html,$font_match)===1 && hash('sha256',base64_decode($font_match[1],true))==='571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed', 'Exact same licensed font bytes, no glyph conversion');
 hydration_check(str_contains($font_html,KTK_STOREFRONT_URL.'assets/storefront-oswald-latin.woff2'), 'Original external font remains as fallback');
 ob_start();KTK_Storefront::output_font_preloads();$preloads=ob_get_clean();
-hydration_check(substr_count($preloads,'rel="preload"')===1 && !str_contains($preloads,'oswald'),'Only the redundant exact font preload is skipped');
+hydration_check(substr_count($preloads,'rel="preload"')===2 && str_contains($preloads,'id="ktk-catalog-oswald-preload"') && !str_contains($preloads,'/storefront-oswald-latin.woff2'),'Preload the embedded font instead of its redundant external URL');
+hydration_check(preg_match('~href="data:font/woff2;base64,([A-Za-z0-9+/=]+)"~',$preloads,$preload_match)===1 && $preload_match[1]===$font_match[1],'Early preload and later declaration use identical font bytes');
 ob_start();KTK_Storefront::output_catalog_font();$font_echo=ob_get_clean();hydration_check($font_echo===$font_html,'Font output uses the verified declaration');
 hydration_check(substr_count($html, '<h1') === 1 && substr_count($html, 'class="ktk-product-card"') === 1, 'One heading and one card per product');
 hydration_check(str_contains($html, 'PLN' . "\xC2\xA0" . '120.00') && str_contains($html, '/staging/store2/pub-crawl-28/'), 'Exact public price and clean product links');

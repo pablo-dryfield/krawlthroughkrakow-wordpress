@@ -16,6 +16,6 @@ for(const [name,file,body,expected,fontExpected=expected]of cases)test('catalogu
   for(const file of files){const dest=join(owned,file);await mkdir(dirname(dest),{recursive:true});await copyFile(join(root,file),dest)}
   if(file){const dest=join(owned,plugin,file);if(body===null)await rm(dest);else await writeFile(dest,body)}
   const result=JSON.parse(execFileSync(process.env.PHP_BINARY||'php',[join(owned,'tools/tests/storefront-catalog-view-fixture.php')],{input:JSON.stringify(data),encoding:'utf8'}));
-  assert.equal(result.rendered,expected);assert.equal(result.rocketImagesEnabled,!expected);assert.equal(result.fontEmitted,fontExpected);assert.deepEqual(result.requests,[]);assert.deepEqual(result.transients,[]);
+  assert.equal(result.rendered,expected);assert.equal(result.rocketImagesEnabled,!expected);assert.equal(result.fontEmitted,fontExpected);assert.equal(result.embeddedPreload,fontExpected);assert.equal(result.externalPreload,!fontExpected);assert.deepEqual(result.requests,[]);assert.deepEqual(result.transients,[]);
  }finally{assert.equal(dirname(owned),resolve(tmpdir()));assert.ok(owned.includes('ktk-catalog-binding-'));await rm(owned,{recursive:true,force:true})}
 });
