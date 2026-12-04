@@ -83,6 +83,7 @@ jobs:
           python -m unittest tools.tests.test_site_speed_seo_inventory
           node --test tools/tests/test_nye_performance_images.mjs tools/tests/test_nye_inline_styles.mjs tools/tests/test_nye_lab_policy.mjs tools/tests/test_nye_production_variant.mjs
           node --test tools/tests/test_site_lab_policy.mjs
+          python -m unittest tools.tests.test_site_performance_verifier
           php tools/tests/test_nye_inline_styles.php
           php tools/tests/test_nye_consent_styles.php
       - name: Check dependency security advisories (no deployment)
@@ -253,6 +254,8 @@ jobs:
           php tools/tests/test_storefront_public_content.php
           php tools/tests/test_storefront_catalog_bootstrap.php
           php tools/tests/test_storefront_catalog_hydration.php
+          php tools/tests/test_storefront_initial_styles.php
+          node --test tools/tests/test_catalog_initial_styles.mjs
           node --test tools/tests/storefront-catalog-view.test.mjs
           php tools/tests/test_storefront_meta_ordering.php
       - name: Build storefront (never uploads or deploys)
@@ -377,6 +380,10 @@ jobs:
           else
             node tools/measure-nye-performance.mjs --dependencies "$RUNNER_TEMP/ktk-nye-lab" --chrome "$KTK_LAB_CHROME" --output "$RUNNER_TEMP/ktk-nye-results" --environment "$KTK_NYE_ENVIRONMENT"
           fi
+      - name: Independently verify public-page raw reports and request boundaries
+        if: inputs.public_page_path != ''
+        shell: bash
+        run: python3 tools/verify-site-performance.py "$RUNNER_TEMP/ktk-nye-results" --output "$RUNNER_TEMP/ktk-nye-results/INDEPENDENT.json"
       - name: Retain every sample, failures and exact resolved dependencies
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -44,6 +44,8 @@ def main():
     required = {
         'tools/build-storefront.mjs',
         'tools/build-catalog-view.mjs',
+        'tools/catalog-initial-styles.mjs',
+        'tools/catalog-style-inputs.json',
         'staging/wp-content/plugins/ktk-storefront/frontend/src/CatalogView.jsx',
         'docs/homepage-parity/production-source-rendered-1920.html',
         'docs/homepage-parity/production-source-styles-1920.json',

@@ -31,7 +31,7 @@ final class KTK_Storefront_Catalog_View {
                 if ( ! is_string( $html ) || ! hash_equals( $entry['htmlSHA256'], hash( 'sha256', $html ) ) || preg_match( '/<script\b|\bon[a-z]+\s*=/i', $html ) ) { return null; }
                 $templates[$name] = $html;
             }
-            $cache = array( 'templates' => $templates, 'featuredNames' => $manifest['featuredNames'], 'inlineFont' => $manifest['inlineFont'] ?? null );
+            $cache = array( 'templates' => $templates, 'featuredNames' => $manifest['featuredNames'], 'inlineFont' => $manifest['inlineFont'] ?? null, 'initialStyles' => $manifest['initialStyles'] ?? null );
         } catch ( Throwable $error ) { return null; }
         return $cache;
     }
@@ -94,6 +94,47 @@ final class KTK_Storefront_Catalog_View {
             || ! preg_match( '~data:font/woff2;base64,([A-Za-z0-9+/=]+)\)~', $css, $match ) || ! hash_equals( $entry['sourceSHA256'], hash( 'sha256', base64_decode( $match[1], true ) ?: '' ) ) ) { return ''; }
         $css = str_replace( '__KTK_FONT_URL__', esc_url( KTK_STOREFRONT_URL . $entry['source'] ), $css );
         return '<style id="ktk-catalog-oswald" data-no-minify="1" data-no-optimize="1" nowprocket>' . $css . '</style>';
+    }
+
+    /** Inline the same app CSS and remove only source-proved unreachable theme selectors. */
+    public static function initial_head( $html ) {
+        if ( ! is_string( $html ) || ! self::request_eligible() || ! function_exists( 'get_body_class' )
+            || ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() ) || '' === self::font_style() ) { return $html; }
+        if ( substr_count( $html, self::font_style() ) !== 1 || substr_count( $html, 'id="ktk-catalog-oswald-preload"' ) !== 1 ) { return $html; }
+        $bundle = self::templates(); $entry = $bundle['initialStyles'] ?? null;
+        if ( ! is_array( $entry ) || ( $entry['file'] ?? '' ) !== 'catalog-initial-styles-template.php' ) { return $html; }
+        foreach ( array( 'sha256', 'dataSHA256' ) as $key ) { if ( ! is_string( $entry[$key] ?? null ) || ! preg_match( '/^[a-f0-9]{64}$/D', $entry[$key] ) ) { return $html; } }
+        $path = __DIR__ . '/catalog-initial-styles-template.php';
+        if ( ! is_file( $path ) || is_link( $path ) || filesize( $path ) !== ( $entry['bytes'] ?? null ) || filesize( $path ) > 262144 || ! hash_equals( $entry['sha256'], hash_file( 'sha256', $path ) ) ) { return $html; }
+        try { $data = require $path; } catch ( Throwable $error ) { return $html; }
+        if ( ! is_array( $data ) || ( $data['version'] ?? null ) !== 1 || ! hash_equals( $entry['dataSHA256'], hash( 'sha256', json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ?: '' ) )
+            || ! is_array( $data['diviBodyClasses'] ?? null ) || ! is_string( $data['stylesheetLink'] ?? null ) || ! is_string( $data['inlineCSS'] ?? null )
+            || ! is_array( $data['styles'] ?? null ) || count( $data['styles'] ) !== 5 ) { return $html; }
+        $classes = get_body_class();
+        if ( ! is_array( $classes ) || ! in_array( 'ktk-storefront-page', $classes, true ) || count( array_filter( $classes, 'is_string' ) ) !== count( $classes ) ) { return $html; }
+        $divi = array_values( array_unique( array_filter( $classes, static function ( $name ) { return (bool) preg_match( '/^et[-_]/D', $name ); } ) ) ); sort( $divi, SORT_STRING );
+        if ( $divi !== $data['diviBodyClasses'] ) { return $html; }
+        $css = dirname( __DIR__ ) . '/assets/storefront.css';
+        $base = 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/';
+        if ( ! is_string( $data['cssSHA256'] ?? null ) || ! preg_match( '/^[a-f0-9]{64}$/D', $data['cssSHA256'] )
+            || ! hash_equals( $data['cssSHA256'], hash_file( 'sha256', $css ) )
+            || ! hash_equals( $data['cssSHA256'], hash( 'sha256', str_replace( $base, './', $data['inlineCSS'] ) ) )
+            || substr_count( $data['inlineCSS'], $base ) !== 4 || preg_match( '~</style\b|<script\b~i', $data['inlineCSS'] )
+            || substr_count( $html, $data['stylesheetLink'] ) !== 1 ) { return $html; }
+        $ids = array( 'wp-block-library-inline-css', 'global-styles-inline-css', 'divi-style-inline-inline-css', 'divi-dynamic-critical-inline-css', 'et-divi-customizer-global-cached-inline-styles' );
+        $replacements = array();
+        foreach ( $data['styles'] as $index => $style ) {
+            if ( ! is_array( $style ) || ( $style['id'] ?? '' ) !== $ids[$index] || ! is_string( $style['css'] ?? null )
+                || ! is_string( $style['beforeSHA256'] ?? null ) || ! preg_match( '/^[a-f0-9]{64}$/D', $style['beforeSHA256'] )
+                || preg_match( '~</style\b|<script\b~i', $style['css'] ) ) { return $html; }
+            $pattern = '~(<style\b[^>]*\bid="' . preg_quote( $style['id'], '~' ) . '"[^>]*>)(.*?)</style>~is';
+            if ( 1 !== preg_match_all( $pattern, $html, $matches, PREG_SET_ORDER )
+                || ! hash_equals( $style['beforeSHA256'], hash( 'sha256', $matches[0][2] ) ) ) { return $html; }
+            $replacements[$matches[0][0]] = $matches[0][1] . $style['css'] . '</style>';
+        }
+        // Validate every dependency before replacing anything; unknown heads stay exact.
+        $replacements[$data['stylesheetLink']] = '<style id="ktk-catalog-initial-css" data-no-minify="1" data-no-optimize="1" nowprocket>' . $data['inlineCSS'] . '</style>';
+        return strtr( $html, $replacements );
     }
 
     public static function render( $data ) {

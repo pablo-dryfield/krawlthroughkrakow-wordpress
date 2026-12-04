@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {dirname,resolve,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {buildCatalogInitialStyles} from './catalog-initial-styles.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const plugin=join(root,'staging/wp-content/plugins/ktk-storefront'),frontend=join(plugin,'frontend');
@@ -79,6 +80,9 @@ const fontCSS=faces[0].replace(/src:[^;]+;/,'src:url(data:font/woff2;base64,'+fo
 if(fontCSS===faces[0]||!fontCSS.includes('data:font/woff2;base64,'))throw Error('Source-preserving font declaration required');
 const fontFile='catalog-font-template.php',fontTemplate=php(fontCSS);outputs[fontFile]=fontTemplate;
 manifest.inlineFont={file:fontFile,sha256:sha(fontTemplate),bytes:Buffer.byteLength(fontTemplate),cssSHA256:sha(fontCSS),source:fontPath,sourceSHA256:fontSHA256,sourceBytes:font.length};
+const initialStyles=await buildCatalogInitialStyles({root,plugin,assets});
+const initialFile='catalog-initial-styles-template.php',initialTemplate=php(initialStyles);outputs[initialFile]=initialTemplate;
+manifest.initialStyles={file:initialFile,sha256:sha(initialTemplate),bytes:Buffer.byteLength(initialTemplate),dataSHA256:sha(JSON.stringify(initialStyles))};
 outputs['catalog-view-manifest.php']=php(manifest);
 for(const [file,value]of Object.entries(outputs)){
  const path=join(plugin,'includes',file);

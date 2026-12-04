@@ -184,7 +184,7 @@ final class KTK_Storefront {
 			}
 		}
 		if ( ! $fonts_ready ) { return $html; }
-		return preg_replace_callback( '~<link\b[^>]*>~is', static function ( $match ) {
+		$html = preg_replace_callback( '~<link\b[^>]*>~is', static function ( $match ) {
 			$tag = new WP_HTML_Tag_Processor( $match[0] );
 			if ( ! $tag->next_tag( 'LINK' ) ) { return $match[0]; }
 			$href = $tag->get_attribute( 'href' );
@@ -201,6 +201,10 @@ final class KTK_Storefront {
 			ksort( $query ); ksort( $known );
 			return $query === $known ? '' : $match[0];
 		}, $html );
+		if ( class_exists( 'KTK_Storefront_Catalog_View' ) && method_exists( 'KTK_Storefront_Catalog_View', 'initial_head' ) ) {
+			try { return KTK_Storefront_Catalog_View::initial_head( $html ); } catch ( Throwable $error ) { return $html; }
+		}
+		return $html;
 	}
 
 	public static function public_not_found() {

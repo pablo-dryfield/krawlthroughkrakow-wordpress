@@ -50,7 +50,19 @@ for(const p of plan){
   // Retain raw failures before applying any positive-render or SDK checks.
   const l=result.lhr;await writeFile(prefix+'.json',JSON.stringify(l));
   if(result.artifacts?.Trace)await writeFile(prefix+'-trace.json',JSON.stringify(result.artifacts.Trace));
+  if(result.artifacts?.ImageElements)await writeFile(prefix+'-images.json',JSON.stringify(result.artifacts.ImageElements));
   const body=await documentPromise;if(typeof body==='string')await writeFile(prefix+'-document.html',body);
+  // Lighthouse's full-page screenshot temporarily resizes and restores the
+  // viewport, which can reselect/redecode picture sources after the timed trace.
+  // Preserve that immediate state, then verify the restored view independently.
+  // This wait never alters or extends the already collected Lighthouse metrics.
+  const imageRestoration=await page.evaluate(async()=>{
+   const visible=()=>[...document.images].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&getComputedStyle(e).visibility!=='hidden'});
+   const snapshot=()=>visible().map(e=>({src:e.currentSrc||e.src,complete:e.complete,width:e.naturalWidth}));
+   const before=snapshot(),start=performance.now();
+   if(before.some(i=>!i.complete||!i.width))await Promise.race([Promise.allSettled(visible().map(e=>e.decode())),new Promise(r=>setTimeout(r,8000))]);
+   return {before,after:snapshot(),waitMs:performance.now()-start,viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},scope:'Post-audit restored viewport validation only; not part of the measured page-load window.'};
+  });
   const facts=await page.evaluate(()=>{
    const main=document.querySelector('#ktk-storefront-root main,main,#main-content'),schemas=[...document.querySelectorAll('script[type="application/ld+json"]')];
    return {title:document.title,descriptions:[...document.querySelectorAll('meta[name="description"]')].map(e=>e.content),canonicals:[...document.querySelectorAll('link[rel="canonical"]')].map(e=>e.href),robots:[...document.querySelectorAll('meta[name="robots"],meta[name="googlebot"]')].map(e=>e.content),headings:[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(e=>({tag:e.tagName,text:e.textContent.trim()})),schemaJSONValid:schemas.every(e=>{try{JSON.parse(e.textContent);return true}catch{return false}}),forms:document.forms.length,mainTextLength:main?.innerText.trim().length??0,visibleMain:!!main&&!!main.getClientRects().length,storefront:!!document.getElementById('ktk-storefront-root'),storefrontError:!!document.querySelector('#ktk-storefront-root .ktk-error'),cards:document.querySelectorAll('#ktk-storefront-root .ktk-product-card').length,earlyCatalogueFont:!!document.getElementById('ktk-catalog-oswald-preload'),sdkInitialized:typeof window.google_tag_manager==='object',aboveFoldImages:[...document.images].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&getComputedStyle(e).visibility!=='hidden'}).map(e=>({src:e.currentSrc||e.src,complete:e.complete,width:e.naturalWidth,alt:e.getAttribute('alt')}))};
@@ -58,7 +70,7 @@ for(const p of plan){
   const unknown=requests.filter(r=>r.outcome==='blocked-unknown'&&['script','stylesheet','font','image'].includes(r.type));
   const forwardedWrites=requests.filter(r=>r.outcome.startsWith('allowed')&&!['GET','HEAD'].includes(r.method)).length;
   const validity={nativeDocument:typeof body==='string'&&body.includes('id="ktk-consent-bootstrap"')&&l.finalUrl===target&&!l.runtimeError,visibleCompleteContent:facts.visibleMain&&facts.mainTextLength>100&&facts.headings.some(h=>h.tag==='H1')&&!facts.storefrontError,googleSDK:sdkResponses.some(r=>r.status===200)&&facts.sdkInitialized,requiredDependencies:unknown.length===0,aboveFoldImages:facts.aboveFoldImages.every(i=>i.complete&&i.width>0),noRuntimeError:runtimeErrors.length===0,noForwardedWrites:forwardedWrites===0};
-  const a=l.audits,row={...p,key,target,at:l.fetchTime,lighthouse:l.lighthouseVersion,chrome:await browser.version(),score:l.categories.performance.score*100,LCP:a['largest-contentful-paint'].numericValue,FCP:a['first-contentful-paint'].numericValue,TBT:a['total-blocking-time'].numericValue,CLS:a['cumulative-layout-shift'].numericValue,bytes:a['total-byte-weight'].numericValue,benchmark:l.environment.benchmarkIndex,cache:documentHeaders?.['cf-cache-status']??null,documentSHA256:typeof body==='string'?sha(body):null,settings:l.configSettings,forwardedWrites,sdkResponses,googleSDKPresent:facts.sdkInitialized,unknownDependencies:unknown,validity,facts,runtimeErrors};
+  const a=l.audits,row={...p,key,target,at:l.fetchTime,lighthouse:l.lighthouseVersion,chrome:await browser.version(),score:l.categories.performance.score*100,LCP:a['largest-contentful-paint'].numericValue,FCP:a['first-contentful-paint'].numericValue,TBT:a['total-blocking-time'].numericValue,CLS:a['cumulative-layout-shift'].numericValue,bytes:a['total-byte-weight'].numericValue,benchmark:l.environment.benchmarkIndex,cache:documentHeaders?.['cf-cache-status']??null,documentSHA256:typeof body==='string'?sha(body):null,settings:l.configSettings,forwardedWrites,sdkResponses,googleSDKPresent:facts.sdkInitialized,unknownDependencies:unknown,validity,facts,imageRestoration,runtimeErrors};
   rows.push(row);await writeFile(prefix+'-summary.json',JSON.stringify(row,null,2));
   for(const [check,pass]of Object.entries(validity))if(!pass)errors.push({key,check});
   console.log(JSON.stringify({key,score:row.score,LCP:row.LCP,TBT:row.TBT,CLS:row.CLS,cache:row.cache,benchmark:row.benchmark,validity}));
