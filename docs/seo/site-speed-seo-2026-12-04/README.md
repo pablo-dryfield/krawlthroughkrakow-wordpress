@@ -22,11 +22,11 @@ The owner authorises a sustained, page-by-page improvement programme, using the 
 
 | Order | Scope | Current status |
 | --- | --- | --- |
-| 1 | NYE landing page: responsive photo/logo sizing, Google startup experiments, inconsistent hero delivery | Baseline reviewed; implementation started |
-| 2 | Store and its catalogue aliases | Inventory pending |
-| 3 | Pub Crawl product | Inventory pending |
-| 4 | NYE Pub Crawl product | Inventory pending |
-| 5 | Other products, content pages, articles and archive templates | Inventory pending |
+| 1 | NYE landing page: responsive photo/logo sizing, Google startup experiments, inconsistent hero delivery | Photo delivery114 verified; qualified timing/hero gaps remain |
+| 2 | Store and its catalogue aliases | SSR trial mobile96/LCP1.356s, desktop100/0.404s; blocking231ms remains above aim; further candidate in local review |
+| 3 | Pub Crawl product | Discovered and HTTP-baselined; next after Store |
+| 4 | NYE Pub Crawl product | Discovered and HTTP-baselined; follows product28 |
+| 5 | Other products, content pages, articles and archive templates |155-route worklist discovered/baselined; individual speed acceptance pending |
 
 `progress.json` will record each discovered public route, its canonical/redirect role, technical SEO intent, measurements, changes and acceptance. A sitemap or registry entry is discovery evidence, not proof of acceptance. Aliases, intentional noindex pages, transactional states and calendar/query variants are identified separately.
 

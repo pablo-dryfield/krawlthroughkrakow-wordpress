@@ -17,6 +17,10 @@ require dirname(__DIR__,2).'/staging/wp-content/mu-plugins/ktk-site-integrations
 $checks=0;
 function check_perf($value,$label) { $GLOBALS['checks']++; if(!$value)throw new RuntimeException($label); }
 $_SERVER['REQUEST_METHOD']='GET';
+foreach (array('jquery-core','jquery-migrate','other') as $handle) {
+    $src=home_url('/wp-includes/js/jquery/jquery.js?ver=3.7.1');
+    check_perf(KTK_Storefront::catalog_jquery_src($src,$handle)===$src,'Missing exact physical core witnesses preserves the original library');
+}
 $GLOBALS['query']['ktk_storefront_path']='';
 ob_start(); ktk_site_gtm_head(); $public=ob_get_clean();
 check_perf(substr_count($public,'id="ktk-google-ads-loader"')===1 && substr_count($public,'id="ktk-google-ads-config"')===1 && substr_count($public,'id="ktk-google-bridge"')===1,'Public producer supplies one aware loader, configuration and unchanged bridge');

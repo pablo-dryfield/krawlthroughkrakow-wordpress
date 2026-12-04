@@ -26,7 +26,19 @@ The native browser gate rejects this trial: hosted formatting adds newline-only 
 
 Private evidence: `store-staging-release/FINAL-FILE-WITNESS.json`, `STORE-NORMAL-HTTP.json`, `store-native-browser/REPORT.json`, `store-after-seed-local/CURRENT-LABS.json`, `STORE-SEED-DIAGNOSTIC.json`, `STORE-HYDRATION-SOURCE-V3.json`, `store-hydration-layout-v3/REPORT.json`, `store-hydration-states-v3/REPORT.json`, `STORE-HYDRATION-FRESHNESS-V3.json` and denied-storage controls in `C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204`. The original dirty root, owner worktrees, recovery data, D08 and discarded decisions remain untouched.
 
-## Historical initial-seed preparation
+## Verified SSR trial measurements and next candidate
+
+All12 current native lab reports independently pass112 raw metric/median checks with normal HTML HITs, actual Google SDK initialization and zero forwarded writes. Mobile Store median is96/LCP1.356s/TBT230.5ms/CLS0 versus Home90/2.395s/337.1ms/0. Desktop Store is100/0.404s/2.5ms/0 versus Home100/0.699s/4ms/0.008179. All eight relative checks pass; the absolute200ms mobile blocking aim still fails. Original Store medians were72/5.576s/301ms/0 and desktop94/1.624s/0ms/0. Before/seed/SSR cohorts, all slower samples and CPU benchmarks remain separate. Initial transfer increases slightly, about1.020MB to1.029MB mobile, rather than decreasing. No field, ranking or universal-score claim follows.
+
+The first correction matrix completes15 views with one separate gateway-response assertion failure at1440px/DPR2, after SDK initialization and successful DOM identity checks. Its initial status was not recorded. A focused unchanged two-view probe passes, including that JavaScript case; both gateway and direct SDK responses are200 there. The failed observation remains; the native12-row performance cohort independently verifies every SDK initialization. Final correction readback preserves four targets,2552 other staging files,2539 production files, selected state and six prior receipts. Its10-member archive reopens and26 own helper/temp paths are absent. Earlier trial archives remain retained.
+
+The next local candidate changes only the clean, source-bound staging catalogue's `jquery-core` URL to the installed minified build of the same3.7.1 library. Both physical origin files equal normal HTTP bytes and their exact hashes are required; unknown versions/files/URLs/handles, products, query routes, writes and production retain the original. Gzip comparison is84060 versus30419B, an estimated53641B core-resource reduction requiring native measurement. Private physical-fixture checks pass48 boundaries; four matched browser views pass26 checks for the exact library builds, unchanged text/layout/links/API, keyboard scroll and product/back navigation. All APIs in those fixtures are simulated; no order/message or provider event is sent.
+
+The ordinary frontend build now compiles in an owned temporary directory, copies its30 generated outputs and preserves40 committed static assets that Vite does not generate. The normal build reproduces both client/style hashes and all generated server templates; every other application asset stays exact. The initial local guard correctly refused reused `product-images` variants before writing; its reviewed scope now accepts both existing manifest directories. This is a local build safeguard, not an additional website deployment.
+
+Store is still in progress. Both roadmaps and the combined delivered report remain at the last accepted batch until this consolidated Store delivery is verified and normal source/CI closure is completed.
+
+## Historical initial-seed preparation (retained)
 
 The following preparation notes describe the earlier seed candidate, before its staged measurement failed. They are retained as dated evidence, not the current release status.
 

@@ -27,6 +27,7 @@ final class KTK_Storefront {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'dequeue_unused_assets' ), 999 );
 		add_filter( 'do_rocket_lazyload', array( __CLASS__, 'catalog_native_lazyload' ) );
+		add_filter( 'script_loader_src', array( __CLASS__, 'catalog_jquery_src' ), 10, 2 );
 		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
 		add_action( 'wp_head', array( __CLASS__, 'output_clarity_consent_bridge' ), 0 );
 		add_action( 'wp_head', array( __CLASS__, 'output_storefront_metadata' ), 1 );
@@ -254,6 +255,24 @@ final class KTK_Storefront {
 		if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) ) { return $enabled; }
 		try { return KTK_Storefront_Catalog_View::native_images( $enabled ); }
 		catch ( Throwable $error ) { return $enabled; }
+	}
+
+	/** Use the installed minified build of the exact same core library on this pilot. */
+	public static function catalog_jquery_src( $src, $handle ) {
+		if ( 'jquery-core' !== $handle || ! is_string( $src )
+			|| $src !== home_url( '/wp-includes/js/jquery/jquery.js?ver=3.7.1' )
+			|| false !== self::catalog_native_lazyload( true ) ) { return $src; }
+		static $ready;
+		if ( null === $ready ) {
+			$ready = true;
+			$base = rtrim( ABSPATH, '/\\' ) . '/wp-includes/js/jquery/';
+			$files = array( 'jquery.js' => '1e7f83052e1e3442c4397ced9555033cd1d3f08444d85960683bcf91c8433cdb', 'jquery.min.js' => 'cb6f2d32c49d1c2b25e9ffc9aaafa3f83075346c01bcd4ae6eb187392a4292cf' );
+			foreach ( $files as $name => $hash ) {
+				$path = $base . $name;
+				if ( ! is_file( $path ) || is_link( $path ) || hash_file( 'sha256', $path ) !== $hash ) { $ready = false; break; }
+			}
+		}
+		return $ready ? home_url( '/wp-includes/js/jquery/jquery.min.js?ver=3.7.1' ) : $src;
 	}
 
 	public static function catalog_hydration_html( $data ) {
