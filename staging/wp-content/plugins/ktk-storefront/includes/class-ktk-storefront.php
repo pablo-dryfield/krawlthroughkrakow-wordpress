@@ -32,6 +32,7 @@ final class KTK_Storefront {
 		add_action( 'wp_head', array( __CLASS__, 'output_clarity_consent_bridge' ), 0 );
 		add_action( 'wp_head', array( __CLASS__, 'output_storefront_metadata' ), 1 );
 		add_action( 'wp_head', array( __CLASS__, 'output_font_preloads' ), 2 );
+		add_action( 'wp_head', array( __CLASS__, 'output_catalog_font' ), PHP_INT_MAX );
 		add_filter( 'pre_get_document_title', array( __CLASS__, 'filter_pre_document_title' ), 99 );
 		add_filter( 'document_title_parts', array( __CLASS__, 'filter_document_title' ) );
 		add_filter( 'wp_robots', array( __CLASS__, 'filter_robots' ), 99 );
@@ -281,6 +282,16 @@ final class KTK_Storefront {
 		catch ( Throwable $error ) { return null; }
 	}
 
+	public static function catalog_inline_font_html() {
+		if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) ) { return ''; }
+		try { return KTK_Storefront_Catalog_View::font_style(); }
+		catch ( Throwable $error ) { return ''; }
+	}
+
+	public static function output_catalog_font() {
+		echo self::catalog_inline_font_html();
+	}
+
 	/** Display the same public catalogue immediately; the client still refreshes it. */
 	public static function catalog_bootstrap_html( $data ) {
 		if ( ! self::public_html_enabled() || home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
@@ -514,6 +525,7 @@ final class KTK_Storefront {
 		);
 
 		foreach ( $fonts as $font ) {
+			if ( 'storefront-oswald-latin.woff2' === $font && '' !== self::catalog_inline_font_html() ) { continue; }
 			printf(
 				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>%s',
 				esc_url( $font_base_url . $font ),

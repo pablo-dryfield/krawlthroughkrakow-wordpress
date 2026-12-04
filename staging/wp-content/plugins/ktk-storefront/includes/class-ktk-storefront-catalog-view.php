@@ -31,7 +31,7 @@ final class KTK_Storefront_Catalog_View {
                 if ( ! is_string( $html ) || ! hash_equals( $entry['htmlSHA256'], hash( 'sha256', $html ) ) || preg_match( '/<script\b|\bon[a-z]+\s*=/i', $html ) ) { return null; }
                 $templates[$name] = $html;
             }
-            $cache = array( 'templates' => $templates, 'featuredNames' => $manifest['featuredNames'] );
+            $cache = array( 'templates' => $templates, 'featuredNames' => $manifest['featuredNames'], 'inlineFont' => $manifest['inlineFont'] ?? null );
         } catch ( Throwable $error ) { return null; }
         return $cache;
     }
@@ -76,6 +76,24 @@ final class KTK_Storefront_Catalog_View {
         // Rocket removes loading="lazy" from excluded images. This exact
         // catalogue already supplies native hints; other requests stay intact.
         return self::request_eligible() && null !== self::templates() ? false : $enabled;
+    }
+
+    public static function font_style() {
+        if ( ! self::request_eligible() ) { return ''; }
+        $bundle = self::templates(); $entry = $bundle['inlineFont'] ?? null;
+        if ( ! is_array( $entry ) || ( $entry['file'] ?? '' ) !== 'catalog-font-template.php'
+            || ( $entry['source'] ?? '' ) !== 'assets/storefront-oswald-latin.woff2'
+            || ( $entry['sourceSHA256'] ?? '' ) !== '571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed'
+            || ( $entry['sourceBytes'] ?? null ) !== 21472 ) { return ''; }
+        foreach ( array( 'sha256', 'cssSHA256' ) as $key ) { if ( ! is_string( $entry[$key] ?? null ) || ! preg_match( '/^[a-f0-9]{64}$/D', $entry[$key] ) ) { return ''; } }
+        $path = __DIR__ . '/catalog-font-template.php'; $font = dirname( __DIR__ ) . '/' . $entry['source'];
+        if ( ! is_file( $path ) || is_link( $path ) || filesize( $path ) !== ( $entry['bytes'] ?? null ) || filesize( $path ) > 65536 || ! hash_equals( $entry['sha256'], hash_file( 'sha256', $path ) )
+            || ! is_file( $font ) || is_link( $font ) || filesize( $font ) !== 21472 || ! hash_equals( $entry['sourceSHA256'], hash_file( 'sha256', $font ) ) ) { return ''; }
+        try { $css = require $path; } catch ( Throwable $error ) { return ''; }
+        if ( ! is_string( $css ) || ! hash_equals( $entry['cssSHA256'], hash( 'sha256', $css ) ) || ! preg_match( '~^@font-face\{font-family:Oswald;[^{}]*\}$~D', $css ) || str_contains( $css, '<' ) || substr_count( $css, '__KTK_FONT_URL__' ) !== 1
+            || ! preg_match( '~data:font/woff2;base64,([A-Za-z0-9+/=]+)\)~', $css, $match ) || ! hash_equals( $entry['sourceSHA256'], hash( 'sha256', base64_decode( $match[1], true ) ?: '' ) ) ) { return ''; }
+        $css = str_replace( '__KTK_FONT_URL__', esc_url( KTK_STOREFRONT_URL . $entry['source'] ), $css );
+        return '<style id="ktk-catalog-oswald" data-no-minify="1" data-no-optimize="1" nowprocket>' . $css . '</style>';
     }
 
     public static function render( $data ) {

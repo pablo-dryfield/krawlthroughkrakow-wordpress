@@ -67,6 +67,18 @@ for(const [name,value]of Object.entries(templates)){
  const file='catalog-'+name+'-template.php',body=php(value);outputs[file]=body;
  manifest.templates[name]={file,sha256:sha(body),htmlSHA256:sha(value),bytes:Buffer.byteLength(body),tokens:[...new Set(value.match(/__KTK_[A-Z_]+__/g)||[])].sort()};
 }
+// The same licensed Oswald bytes are available before first paint. Keep the
+// original external font as the CSS fallback; no glyph or font metric changes.
+const fontPath='assets/storefront-oswald-latin.woff2',font=await readFile(join(plugin,fontPath));
+const fontSHA256='571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed';
+if(sha(font)!==fontSHA256)throw Error('Review changed Oswald source before embedding');
+const css=await readFile(join(assets,'storefront.css'),'utf8');
+const faces=(css.match(/@font-face\{[^{}]*\}/g)||[]).filter(s=>s.includes('font-family:Oswald;')&&s.includes('./storefront-oswald-latin.woff2'));
+if(faces.length!==1)throw Error('One exact Latin Oswald declaration required');
+const fontCSS=faces[0].replace(/src:[^;]+;/,'src:url(data:font/woff2;base64,'+font.toString('base64')+') format("woff2"),url("__KTK_FONT_URL__") format("woff2");');
+if(fontCSS===faces[0]||!fontCSS.includes('data:font/woff2;base64,'))throw Error('Source-preserving font declaration required');
+const fontFile='catalog-font-template.php',fontTemplate=php(fontCSS);outputs[fontFile]=fontTemplate;
+manifest.inlineFont={file:fontFile,sha256:sha(fontTemplate),bytes:Buffer.byteLength(fontTemplate),cssSHA256:sha(fontCSS),source:fontPath,sourceSHA256:fontSHA256,sourceBytes:font.length};
 outputs['catalog-view-manifest.php']=php(manifest);
 for(const [file,value]of Object.entries(outputs)){
  const path=join(plugin,'includes',file);

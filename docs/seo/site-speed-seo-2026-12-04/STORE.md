@@ -38,7 +38,17 @@ The ordinary frontend build now compiles in an owned temporary directory, copies
 
 Store is still in progress. Both roadmaps and the combined delivered report remain at the last accepted batch until this consolidated Store delivery is verified and normal source/CI closure is completed.
 
-## Historical initial-seed preparation (retained)
+## Minified-core trial verified; font stability correction in local review
+
+The one-file staging trial `0adca61` verifies30 normal documents/15 warmed HITs, six exact asset responses and16 hosted JavaScript/no-JavaScript views/128 checks. Final readback preserves the target,2555 other staging files,2539 production files, selected state and six prior receipts. Its four-member archive reopens and23 own helper/temp paths are absent. One root-index native refresh and eight exact root/device edge objects complete; no core library file, static cache, product directory, account or production write occurs.
+
+Independent recalculation of all12 native reports passes112 metric/median checks with all HTML HITs, actual SDK initialization and zero forwarded writes. Mobile Store is97/LCP1.362s/TBT196ms/CLS0/977487B; desktop100/0.447s/5ms/0/1866608B. All eight relative checks and four absolute mobile median aims pass. Mobile transfer falls51601B(5.0%) versus the prior SSR cohort; the same-version core is actually loaded. Home control is92/2.499s/263.5ms/0 mobile and99/0.846s/4ms/0.008179 desktop. These are local repeated lab results, with every sample/benchmark retained, not isolated-CI, field or universal-score certification.
+
+The first desktop Store sample scores93 with CLS0.158822; the other two score100 with CLS0. The trace identifies late Oswald loading. A controlled1500ms font hold reproduces CLS0.1498/0.1865/0.1635 at390/1440/1920px. The next local candidate supplies the identical21,472-byte licensed Latin Oswald font in the initial document, after the existing stylesheets, retaining the original external font as fallback and skipping only its redundant preload on the source-bound clean staging catalogue. Typeface, glyphs, metrics, source CSS/JavaScript/font binaries, copy and body markup remain exact. No consent processor or account setting changes.
+
+The actual source candidate passes246 checks/33 local views across nine device/DPR configurations, JavaScript/no-JavaScript and delayed-font controls. The three delayed candidate CLS values are zero; final geometry/text/links match the approved client. Source checks cover61 PHP hydration/font boundaries and14 missing/changed-dependency contracts, with original-font-byte identity and safe original preload fallback. The ordinary build reproduces all existing client/style/template outputs, adding only one guarded data-only font template and its metadata. Source-bound staging publication and native after-measurement remain pending; Store is not yet accepted as a completed route.
+
+## Historical initial-seed preparation (source notes)
 
 The following preparation notes describe the earlier seed candidate, before its staged measurement failed. They are retained as dated evidence, not the current release status.
 

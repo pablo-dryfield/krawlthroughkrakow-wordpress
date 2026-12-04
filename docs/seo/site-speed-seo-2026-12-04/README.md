@@ -23,7 +23,7 @@ The owner authorises a sustained, page-by-page improvement programme, using the 
 | Order | Scope | Current status |
 | --- | --- | --- |
 | 1 | NYE landing page: responsive photo/logo sizing, Google startup experiments, inconsistent hero delivery | Photo delivery114 verified; qualified timing/hero gaps remain |
-| 2 | Store and its catalogue aliases | SSR trial mobile96/LCP1.356s, desktop100/0.404s; blocking231ms remains above aim; further candidate in local review |
+| 2 | Store and its catalogue aliases | Minified-core trial mobile97/LCP1.362s/TBT196ms, desktop100/0.447s; one desktop font shift0.159 is being corrected |
 | 3 | Pub Crawl product | Discovered and HTTP-baselined; next after Store |
 | 4 | NYE Pub Crawl product | Discovered and HTTP-baselined; follows product28 |
 | 5 | Other products, content pages, articles and archive templates |155-route worklist discovered/baselined; individual speed acceptance pending |

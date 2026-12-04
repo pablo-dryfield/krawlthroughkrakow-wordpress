@@ -152,40 +152,41 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 96,
-        "LCP": 1355.575,
-        "FCP": 1355.575,
-        "TBT": 230.5,
+        "score": 97,
+        "LCP": 1361.8419999999996,
+        "FCP": 1361.8419999999996,
+        "TBT": 196,
         "CLS": 0,
-        "bytes": 1029088,
-        "benchmark": 2404
+        "bytes": 977487,
+        "benchmark": 2456
       },
       "desktop": {
         "score": 100,
-        "LCP": 403.55899999999997,
-        "FCP": 403.55899999999997,
-        "TBT": 2.5,
+        "LCP": 446.64699999999993,
+        "FCP": 446.64699999999993,
+        "TBT": 5,
         "CLS": 0,
-        "bytes": 1918150,
-        "benchmark": 2384
+        "bytes": 1866608,
+        "benchmark": 2401.5
       },
       "seoAcceptance": null,
       "verifiedDelivery": null,
-      "stagingTrialCommit": "177804ab17eb46124e32039e85901339c0c7b299",
+      "stagingTrialCommit": "0adca6182308da9106ad55376694405a3b6d81ed",
       "performanceAccepted": false,
       "performanceGaps": [
-        "Mobile TBT230.5ms exceeds200ms aim on this local runner; all eight Home-relative criteria pass",
-        "Initial transfer about1.029MB mobile/1.918MB desktop; next minified-core and image opportunities remain",
+        "One desktop sample CLS0.158822 caused by late Oswald font; other two zero; source-bound correction in local review",
+        "Mobile median TBT196ms meets aim, with one223.5ms sample retained; no universal timing claim",
+        "Initial transfer0.977MB mobile/1.867MB desktop; additional image-format study remains private",
         "Dedicated isolated-runner acceptance and normal source/CI workflow pending"
       ],
       "evidence": [
-        "STORE-SSR-INDEPENDENT-LABS.json",
-        "STORE-SSR-CORRECTION-NORMAL-HTTP.json",
-        "store-correction-native-browser/REPORT.json",
-        "store-correction-sdk-probe/REPORT.json",
-        "store-ssr-correction-release/FINAL-FILE-WITNESS.json"
+        "STORE-JQUERY-INDEPENDENT-LABS.json",
+        "STORE-JQUERY-NORMAL-HTTP.json",
+        "store-jquery-native-browser/REPORT.json",
+        "store-jquery-staging-release/FINAL-FILE-WITNESS.json",
+        "STORE-JQUERY-CLS-DIAGNOSTIC.json"
       ],
-      "scope": "Current staged trial only; no new delivery counter or full route acceptance. Preserve the one earlier gateway assertion failure and all three lab cohorts."
+      "scope": "Current staged trial only; all median criteria pass but the retained font-shift outlier prevents full acceptance. No delivery counter or full route acceptance."
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
