@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { getProductContent } from './product-content.js';
-import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog } from './public-content.js';
+import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog, prepareCatalogHydration } from './public-content.js';
 
 const seedProduct = () => ({ id: 28, slug: 'pub-crawl-28', name: 'Pub Crawl', price: { amount: 120, currency: 'PLN' } });
 function catalogFixture(overrides = {}) {
@@ -39,6 +39,18 @@ test('hydratable catalogue data is available only before the initial handoff', (
   marker = '0'; assert.equal(readFixture(f), null);
   marker = '1'; f.location.href += '?utm_source=test';
   assert.equal(readFixture(f), null, 'A cached clean document never seeds a query route');
+});
+
+test('only inserted newline formatting is removed; public text and preformatted content survive', () => {
+  const make = (data, children = 1, preserved = false) => ({data, parentElement:{children:{length:children},closest:()=>preserved},remove(){this.removed=true;}});
+  const nodes = [make('\n'),make(' \r\n '),make(' '),make('Guest\nname'),make('\n',0),make('\n',1,true)];
+  let index = 0;
+  const images = [0,1].map(() => ({attrs:{src:'https://example.test/unchanged.jpg',fetchpriority:'high'},setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];}}));
+  const root={getAttribute:()=> '1',ownerDocument:{createTreeWalker:()=>({nextNode(){return index<nodes.length?!!(this.currentNode=nodes[index++]):false;}})},querySelectorAll:()=>images};
+  prepareCatalogHydration(root);
+  assert.deepEqual(nodes.map(n=>!!n.removed),[true,true,false,false,false,false]);
+  assert.deepEqual(images.map(i=>i.attrs),[{src:'https://example.test/unchanged.jpg',loading:'eager',fetchpriority:'high'},{src:'https://example.test/unchanged.jpg',loading:'lazy'}]);
+  assert.doesNotThrow(()=>prepareCatalogHydration({getAttribute:()=>null}));
 });
 
 test('production, legacy/query/hash, product and foreign routes keep the existing fetch path', () => {

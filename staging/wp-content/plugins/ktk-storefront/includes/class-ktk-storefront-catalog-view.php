@@ -64,13 +64,22 @@ final class KTK_Storefront_Catalog_View {
             . ( 0 === $index ? ' fetchpriority="high"' : '' ) . ' decoding="async" data-no-lazy="1"><span>' . esc_html( $product['productType']['name'] ) . '</span></a>';
     }
 
-    public static function render( $data ) {
-        if ( home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/' || site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+    private static function request_eligible() {
+        return ! ( home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/' || site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
             || '1' !== (string) get_query_var( 'ktk_storefront' ) || '' !== trim( (string) get_query_var( 'ktk_storefront_path' ), '/' )
             || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) || ! empty( $_SERVER['QUERY_STRING'] )
             || ! in_array( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), array( '/staging/store2', '/staging/store2/' ), true )
-            || ! defined( 'KTK_STOREFRONT_URL' ) || KTK_STOREFRONT_URL !== 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/'
-            || ! is_array( $data ) || ( $data['kind'] ?? '' ) !== 'catalog' || ! is_array( $data['products'] ?? null ) || ! $data['products'] || count( $data['products'] ) > 200 ) { return null; }
+            || ! defined( 'KTK_STOREFRONT_URL' ) || KTK_STOREFRONT_URL !== 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/' );
+    }
+
+    public static function native_images( $enabled ) {
+        // Rocket removes loading="lazy" from excluded images. This exact
+        // catalogue already supplies native hints; other requests stay intact.
+        return self::request_eligible() && null !== self::templates() ? false : $enabled;
+    }
+
+    public static function render( $data ) {
+        if ( ! self::request_eligible() || ! is_array( $data ) || ( $data['kind'] ?? '' ) !== 'catalog' || ! is_array( $data['products'] ?? null ) || ! $data['products'] || count( $data['products'] ) > 200 ) { return null; }
         $bundle = self::templates();
         if ( null === $bundle ) { return null; }
         $products = array_values( $data['products'] ); $ids = array(); $slugs = array();

@@ -18,6 +18,26 @@ export function completePublicContentHandoff(doc) {
   fallback.remove();
 }
 
+/** Restore React's source tree after HTML classifiers add formatting whitespace. */
+export function prepareCatalogHydration(root) {
+  if (root?.getAttribute('data-ktk-catalog-hydration') !== '1') return;
+  const walker = root.ownerDocument.createTreeWalker(root, 4), formatting = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (/^[ \t\r\n]*[\r\n][ \t\r\n]*$/.test(node.data)
+      && node.parentElement?.children.length
+      && !node.parentElement.closest('pre,textarea,script,style')) formatting.push(node);
+  }
+  for (const node of formatting) node.remove();
+  // The host may adjust these hints. Keep the existing catalogue image policy
+  // consistent on both sides of hydration without changing image URLs or data.
+  [...root.querySelectorAll('.ktk-product-card__media img')].forEach((image, index) => {
+    image.setAttribute('loading', index === 0 ? 'eager' : 'lazy');
+    if (index === 0) image.setAttribute('fetchpriority', 'high');
+    else image.removeAttribute('fetchpriority');
+  });
+}
+
 /** Only the initial staging catalogue may reuse its already-public server data. */
 export function readInitialCatalog(doc, location, config) {
   try {

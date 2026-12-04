@@ -5,7 +5,7 @@ import { getProductContent } from './product-content';
 import CatalogView, { FEATURED_CATALOG_NAMES } from './CatalogView';
 import { responsiveProductImage } from './responsive-product-images';
 import { responsiveCatalogImage, catalogCoverImage } from './responsive-catalog-images';
-import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog } from './public-content';
+import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog, prepareCatalogHydration } from './public-content';
 import ProductConfigurator, {
   CustomSelect,
   resolveAddonMaxQuantity,
@@ -2697,6 +2697,7 @@ function canHydrateCatalog() {
   catch { return false; }
 }
 if (canHydrateCatalog()) {
+  prepareCatalogHydration(storefrontRoot);
   const initialCart = loadCart();
   const cartBadge = storefrontRoot.querySelector('.ktk-cart-link span');
   const cartControl = storefrontRoot.querySelector('.ktk-cart-link');
