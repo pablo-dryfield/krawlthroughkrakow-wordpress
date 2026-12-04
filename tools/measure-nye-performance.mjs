@@ -1,17 +1,18 @@
-/** Manual read-only native staging comparison, run on an isolated CI host. */
+/** Manual read-only native comparison, run on an isolated CI host. */
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {NYE_LAB_TARGETS,nyeLabClassification,assessNyeLab} from './nye-lab-policy.mjs';
+import {nyeLabTargets,nyeLabClassification,assessNyeLab} from './nye-lab-policy.mjs';
 
 const args = process.argv.slice(2), options = {};
 for (let i=0;i<args.length;i+=2) {
-  if (!['--dependencies','--chrome','--output'].includes(args[i]) || !args[i+1] || options[args[i]]) throw new Error('Explicit dependencies, Chrome and new output directory required');
-  options[args[i]]=resolve(args[i+1]);
+  if (!['--dependencies','--chrome','--output','--environment'].includes(args[i]) || !args[i+1] || options[args[i]]) throw new Error('Explicit dependencies, Chrome, fixed environment and new output directory required');
+  options[args[i]]=args[i]==='--environment'?args[i+1]:resolve(args[i+1]);
 }
-if (Object.keys(options).length!==3) throw new Error('Explicit dependencies, Chrome and output required');
+if (!['--dependencies','--chrome','--output'].every(key=>options[key])) throw new Error('Explicit dependencies, Chrome and output required');
+const environment=options['--environment']??'staging',NYE_LAB_TARGETS=nyeLabTargets(environment);
 const E=options['--output'];await mkdir(E);await mkdir(join(E,'labs'));
 const {default:lighthouse}=await import(pathToFileURL(join(options['--dependencies'],'node_modules/lighthouse/core/index.js')));
 const {default:puppeteer}=await import(pathToFileURL(join(options['--dependencies'],'node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js')));
@@ -21,10 +22,10 @@ const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).tr
 const plan=[];for(const device of ['mobile','desktop'])for(const run of [1,2,3])for(const route of(run===2?['nye','home']:['home','nye']))plan.push({device,run,route});
 const rows=[],errors=[];
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const scope='Native first-visit staging Home and NYE; three interleaved fresh-browser runs per page/device, Lighthouse simulated throttling; public static/GET config/product reads allowed; all writes, dynamic collection and unknown dependencies blocked. No consent acceptance, real order or message.';
+const scope=`Native first-visit ${environment} Home and NYE; three interleaved fresh-browser runs per page/device, Lighthouse simulated throttling; public static/GET config/product reads allowed; all writes, dynamic collection and unknown dependencies blocked. No consent acceptance, real order or message.`;
 await writeFile(join(E,'STARTED.json'),JSON.stringify({sourceCommit,versions,scope,plan,at:new Date().toISOString()},null,2));
 for(const p of plan){
- const target=NYE_LAB_TARGETS[p.route],key=`staging-${p.route}-${p.device}-${p.run}`,prefix=join(E,'labs',key);
+ const target=NYE_LAB_TARGETS[p.route],key=`${environment}-${p.route}-${p.device}-${p.run}`,prefix=join(E,'labs',key);
  const browser=await puppeteer.launch({executablePath:options['--chrome'],headless:true,args:['--disable-extensions','--no-first-run','--disable-background-networking']});
  try{
   const page=await browser.newPage(),requests=[],gatewayResponses=[];let documentPromise,documentHeaders;
