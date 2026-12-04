@@ -3,9 +3,9 @@
   "updatedOn": "2026-12-04",
   "websiteProductionReleases": 10,
   "remainingWork": {
-    "revision": 193,
+    "revision": 194,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision193 records the independently verified staging photo-data delivery and whole-site route inventory. NYE absolute mobile LCP/score acceptance remains open; production/account boundaries and all original criteria, batches and closed decisions stay exact.",
+    "changeRule": "Revision194 records the independently verified Store loading/layout delivery. Absolute median mobile targets pass; relative blocking remains12ms above the unchanged allowance. Continue products and every public route; original criteria, batches, production/account boundaries and closed decisions stay exact.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,23 @@
       }
     ]
   },
-  "current": "Delivery114 verifies capped NYE responsive photo sizing on staging from fb07394. Ten intermediate AVIF/WebP derivatives and two existing application files preserve approved copy, framing, layout, shared scripts/styles, forms and booking behavior. Local comparison passes3636 checks/36 views; hosted322 checks/20 views,18 normal HTTP responses/nine warmed HITs and ten asset-byte reads pass. Final independent readback verifies12 targets,2539 other captured staging files,2539 production files, selected staging state and six prior receipt hashes; all34 own helper/temp paths are absent and the16-member recovery archive reopens. Selected gallery payload falls169136 to99799B(41.0%); native initial transfer falls629089 to618238B(1.7%). Before/after native NYE mobile medians are97/2.420s/77ms versus79/4.705s/175ms, with CLS0; desktop100/0.618s versus98/1.137s. The unchanged homepage also slows, runner benchmarks fall about15%, and two after-hero requests are cold MISSes in different US locations. Absolute mobile LCP and score aims remain open; no timing gain is certified. Both roadmaps are revision193:114 staging deliveries, ten production releases and127 records. Original criteria/batches, D08, retained data and closed decisions stay exact.",
+  "current": "Delivery115 verifies the staging Store loading/render cohort from e2f6587. The existing catalogue now starts from matching public server-rendered React markup, retains its fresh API refresh, reuses the same minified jQuery version, delivers source-bound initial CSS and the same early font, adds twelve smaller derivatives for five existing covers, and avoids unused booking-locale work and identical-response rerenders. Approved words, design, product data, pricing, booking/checkout, forms, functional consent and attribution remain. The cumulative24-file cohort has19 additions/five replacements/no deletions; all2546 other captured staging files,2539 production files, selected database/API/key/receiver state and six prior receipt hashes remain exact. Eleven recovery archives reopen with101 members; independent transaction witnesses account for291 absent own helper/temp paths. Final normal checks pass30 documents/15 warmed HITs, six asset reads and186 browser checks/16 views. Native CI47449992196 passes112 independent raw/median checks with all12 documents HIT and the existing Google SDK initialized. Median Store mobile98/LCP1.291s/TBT141ms/CLS0 versus Home97/2.434s/79ms; desktop100/0.374s/1.5ms/0 versus Home100/0.657s/0ms/0. All four absolute mobile aims pass; seven of eight relative checks pass. Mobile blocking remains12ms above the unchanged Home+50ms allowance. Both roadmaps are revision194:115 staging deliveries, ten production releases and128 records. Original criteria/batches, D08, retained recovery data and owner-discarded decisions stay exact. This is a verified staging loading/layout delivery with a measured relative-blocking gap, not full-route or field acceptance. All prior slower/failed cohorts remain, including the T11 blocked-telemetry collection failure; its diagnostic metrics never become accepted evidence. T12 mobile Store samples are98/99/97 with141/121/181ms blocking; the slower Home84/557ms and desktop Store99/0.873s sample remain. Shared JavaScript cost and query/UTM-entry loading remain explicit follow-up work. Continue Pub Crawl28, NYE32 and every remaining public route, carrying the Store gap forward without changing the frozen allowance. Complete the consolidated Store PR and all four terminal PR/main checks with exact-tree/source closure. No production/account/real-message/order write or zone-wide cache change occurred. Immediate lab results do not certify field p75/INP, rankings, conversions or universal scores.",
   "deliveries": [
+    {
+      "id": "store-startup-loading-20261204",
+      "title": "Store initial loading and render efficiency verified on staging",
+      "workstreams": [
+        "D01",
+        "D02",
+        "T10"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-04",
+      "summary": "Delivery115 verifies the staging Store loading/render cohort from e2f6587. The existing catalogue now starts from matching public server-rendered React markup, retains its fresh API refresh, reuses the same minified jQuery version, delivers source-bound initial CSS and the same early font, adds twelve smaller derivatives for five existing covers, and avoids unused booking-locale work and identical-response rerenders. Approved words, design, product data, pricing, booking/checkout, forms, functional consent and attribution remain. The cumulative24-file cohort has19 additions/five replacements/no deletions; all2546 other captured staging files,2539 production files, selected database/API/key/receiver state and six prior receipt hashes remain exact. Eleven recovery archives reopen with101 members; independent transaction witnesses account for291 absent own helper/temp paths. Final normal checks pass30 documents/15 warmed HITs, six asset reads and186 browser checks/16 views. Native CI47449992196 passes112 independent raw/median checks with all12 documents HIT and the existing Google SDK initialized. Median Store mobile98/LCP1.291s/TBT141ms/CLS0 versus Home97/2.434s/79ms; desktop100/0.374s/1.5ms/0 versus Home100/0.657s/0ms/0. All four absolute mobile aims pass; seven of eight relative checks pass. Mobile blocking remains12ms above the unchanged Home+50ms allowance. Both roadmaps are revision194:115 staging deliveries, ten production releases and128 records. Original criteria/batches, D08, retained recovery data and owner-discarded decisions stay exact.",
+      "remaining": "This is a verified staging loading/layout delivery with a measured relative-blocking gap, not full-route or field acceptance. All prior slower/failed cohorts remain, including the T11 blocked-telemetry collection failure; its diagnostic metrics never become accepted evidence. T12 mobile Store samples are98/99/97 with141/121/181ms blocking; the slower Home84/557ms and desktop Store99/0.873s sample remain. Shared JavaScript cost and query/UTM-entry loading remain explicit follow-up work. Continue Pub Crawl28, NYE32 and every remaining public route, carrying the Store gap forward without changing the frozen allowance. Complete the consolidated Store PR and all four terminal PR/main checks with exact-tree/source closure. No production/account/real-message/order write or zone-wide cache change occurred. Immediate lab results do not certify field p75/INP, rankings, conversions or universal scores.",
+      "evidence": "site-speed-seo-2026-12-04/STORE.md"
+    },
     {
       "id": "nye-photo-sizing-20261204",
       "title": "Capped NYE photo sizing verified on staging; mobile LCP gap retained",
@@ -2286,7 +2301,7 @@
     }
   ],
   "view": {
-    "summary": "114 verified staging deliveries /127 records; ten production releases. NYE photo data falls41% for the scrolled gallery; initial transfer falls1.7%. Mobile LCP4.705s/score79 remains a measured gap; Store/product/all-route programme active.",
+    "summary": "115 verified staging deliveries /128 records; ten production releases. Store mobile98/LCP1.291s/TBT141ms/CLS0, desktop100. All absolute mobile aims pass; relative blocking gap12ms remains. NYE/all-route programme and source closure continue.",
     "focus": [
       "T01",
       "D01",

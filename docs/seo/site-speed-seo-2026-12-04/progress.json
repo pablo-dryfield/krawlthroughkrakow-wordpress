@@ -98,7 +98,7 @@
       "sources": [
         "explicit public entry"
       ],
-      "state": "queued",
+      "state": "redirect_verified_target_has_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/",
@@ -123,8 +123,16 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Normal browser-UA staging and production GETs301 to corresponding/store2/; no configuration write. Default urllib HEAD403 retained separately.",
+        "evidence": "STORE-REFRESH-ALIASES-GET.json"
+      },
+      "verifiedDelivery": 115,
+      "performanceAccepted": false,
+      "performanceGaps": [
+        "Redirect target Store carries12ms relative mobile blocking gap; this alias has no independent document."
+      ]
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/",
@@ -134,7 +142,7 @@
         "explicit public entry",
         "declared sitemap"
       ],
-      "state": "staging_trial_with_performance_gap",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/",
@@ -152,42 +160,67 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 97,
-        "LCP": 1289.271,
-        "FCP": 1289.271,
-        "TBT": 188,
+        "score": 98,
+        "LCP": 1290.9070000000002,
+        "FCP": 1290.9070000000002,
+        "TBT": 141,
         "CLS": 0,
-        "bytes": 945169,
-        "benchmark": 3366
+        "bytes": 945133,
+        "benchmark": 3337
       },
       "desktop": {
         "score": 100,
-        "LCP": 408.115,
-        "FCP": 408.115,
-        "TBT": 0,
+        "LCP": 373.54150000000004,
+        "FCP": 344.62249999999995,
+        "TBT": 1.5,
         "CLS": 0,
-        "bytes": 1819318,
-        "benchmark": 3377.5
+        "bytes": 1819306,
+        "benchmark": 3406
       },
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
-      "stagingTrialCommit": "d769948de87fcc4ad095af33d6972fac9d3bb82c",
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Staging catalogue title/description/schema/forms/canonical/robots preserved; one approved H1/current H2-H3 structure,24 public offers; staging intentionally noindex. Not indexing/ranking acceptance.",
+        "evidence": "STORE-REFRESH-NORMAL-HTTP.json"
+      },
+      "verifiedDelivery": 115,
+      "stagingTrialCommit": "e2f6587cb7df9560d1c128406b04546faf97510f",
       "performanceAccepted": false,
       "performanceGaps": [
-        "All four absolute mobile median aims pass; relative TBT188ms exceeds matched Home100.5ms plus50ms allowance by37.5ms",
-        "Every slower sample retained, including first mobile Store87/504.5ms and first Home65/1481.94ms",
-        "Data falls7.8% mobile versus preceding CSS trial, while blocking increases; desktop median LCP worsens but remains100",
-        "Booking-only locale construction is deferred in a locally verified candidate; native verification and consolidated source/PR/main closure pending"
+        "Relative mobile TBT141ms exceeds matched Home79ms plus unchanged50ms allowance by12ms; all four absolute median aims pass",
+        "Every slower/failed cohort retained; shared JavaScript cost and query/UTM-entry loading remain follow-up work",
+        "Consolidated Store PR/main CI and exact-tree source closure pending"
       ],
-      "evidence": [
-        "STORE-COVERS-FINALFONT-CI-INDEPENDENT.json",
-        "STORE-COVERS-FINALFONT-NORMAL-HTTP.json",
-        "STORE-COVERS-FINALFONT-ASSETS.json",
-        "store-covers-finalfont-native-browser/REPORT.json",
-        "store-covers-finalfont-staging-release/FINAL-FILE-WITNESS.json"
-      ],
-      "scope": "Verified staged cover/font trial and isolated12-row lab collection; not full route acceptance. No delivery counter change. Current local locale-startup candidate is not yet installed.",
-      "performanceRun": 47443031903
+      "evidence": "site-speed-seo-2026-12-04/STORE.md",
+      "scope": "Verified staging loading/layout delivery; relative TBT gap remains. No field or full-route acceptance.",
+      "performanceRun": 47449992196,
+      "previousTrialCheckpoint": {
+        "mobile": {
+          "score": 97,
+          "LCP": 1289.271,
+          "FCP": 1289.271,
+          "TBT": 188,
+          "CLS": 0,
+          "bytes": 945169,
+          "benchmark": 3366
+        },
+        "desktop": {
+          "score": 100,
+          "LCP": 408.115,
+          "FCP": 408.115,
+          "TBT": 0,
+          "CLS": 0,
+          "bytes": 1819318,
+          "benchmark": 3377.5
+        },
+        "performanceRun": 47443031903,
+        "performanceGaps": [
+          "All four absolute mobile median aims pass; relative TBT188ms exceeds matched Home100.5ms plus50ms allowance by37.5ms",
+          "Every slower sample retained, including first mobile Store87/504.5ms and first Home65/1481.94ms",
+          "Data falls7.8% mobile versus preceding CSS trial, while blocking increases; desktop median LCP worsens but remains100",
+          "Booking-only locale construction is deferred in a locally verified candidate; native verification and consolidated source/PR/main closure pending"
+        ],
+        "state": "staging_trial_with_performance_gap"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
@@ -4783,6 +4816,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 1,
+  "stagingDeliveriesInProgramme": 2,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }

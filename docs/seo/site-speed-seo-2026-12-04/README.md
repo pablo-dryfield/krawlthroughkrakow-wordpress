@@ -1,3 +1,11 @@
+# Store loading delivery115 verified - relative blocking remains open
+
+Delivery115 verifies the staging Store loading/render cohort from e2f6587. The existing catalogue now starts from matching public server-rendered React markup, retains its fresh API refresh, reuses the same minified jQuery version, delivers source-bound initial CSS and the same early font, adds twelve smaller derivatives for five existing covers, and avoids unused booking-locale work and identical-response rerenders. Approved words, design, product data, pricing, booking/checkout, forms, functional consent and attribution remain. The cumulative24-file cohort has19 additions/five replacements/no deletions; all2546 other captured staging files,2539 production files, selected database/API/key/receiver state and six prior receipt hashes remain exact. Eleven recovery archives reopen with101 members; independent transaction witnesses account for291 absent own helper/temp paths. Final normal checks pass30 documents/15 warmed HITs, six asset reads and186 browser checks/16 views. Native CI47449992196 passes112 independent raw/median checks with all12 documents HIT and the existing Google SDK initialized. Median Store mobile98/LCP1.291s/TBT141ms/CLS0 versus Home97/2.434s/79ms; desktop100/0.374s/1.5ms/0 versus Home100/0.657s/0ms/0. All four absolute mobile aims pass; seven of eight relative checks pass. Mobile blocking remains12ms above the unchanged Home+50ms allowance. Both roadmaps are revision194:115 staging deliveries, ten production releases and128 records. Original criteria/batches, D08, retained recovery data and owner-discarded decisions stay exact.
+
+This is a verified staging loading/layout delivery with a measured relative-blocking gap, not full-route or field acceptance. All prior slower/failed cohorts remain, including the T11 blocked-telemetry collection failure; its diagnostic metrics never become accepted evidence. T12 mobile Store samples are98/99/97 with141/121/181ms blocking; the slower Home84/557ms and desktop Store99/0.873s sample remain. Shared JavaScript cost and query/UTM-entry loading remain explicit follow-up work. Continue Pub Crawl28, NYE32 and every remaining public route, carrying the Store gap forward without changing the frozen allowance. Complete the consolidated Store PR and all four terminal PR/main checks with exact-tree/source closure. No production/account/real-message/order write or zone-wide cache change occurred. Immediate lab results do not certify field p75/INP, rankings, conversions or universal scores.
+
+Detailed chronology: [Store batch](STORE.md). Private combined report: `C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204/report-store-delivery.html`. Earlier dated sections remain below.
+
 # Website speed and technical SEO programme — 4 December 2026
 
 ## Verified staging image delivery — revision193
@@ -23,7 +31,7 @@ The owner authorises a sustained, page-by-page improvement programme, using the 
 | Order | Scope | Current status |
 | --- | --- | --- |
 | 1 | NYE landing page: responsive photo/logo sizing, Google startup experiments, inconsistent hero delivery | Photo delivery114 verified; qualified timing/hero gaps remain |
-| 2 | Store and its catalogue aliases | Early-font preload verified: mobile95/LCP1.472s/TBT248ms, desktop100/0.382s; all six Store CLS values0; blocking aim and isolated-runner/source closure pending |
+| 2 | Store and its catalogue aliases | Delivery115 verified: mobile98/LCP1.291s/TBT141ms/CLS0, desktop100; four absolute aims pass, relative blocking gap12ms remains; consolidated source closure pending |
 | 3 | Pub Crawl product | Discovered and HTTP-baselined; next after Store |
 | 4 | NYE Pub Crawl product | Discovered and HTTP-baselined; follows product28 |
 | 5 | Other products, content pages, articles and archive templates |155-route worklist discovered/baselined; individual speed acceptance pending |
