@@ -152,41 +152,40 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 97,
-        "LCP": 1361.8419999999996,
-        "FCP": 1361.8419999999996,
-        "TBT": 196,
+        "score": 95,
+        "LCP": 1472.3919999999998,
+        "FCP": 1472.3919999999998,
+        "TBT": 247.99999999999955,
         "CLS": 0,
-        "bytes": 977487,
-        "benchmark": 2456
+        "bytes": 977861,
+        "benchmark": 2428
       },
       "desktop": {
         "score": 100,
-        "LCP": 446.64699999999993,
-        "FCP": 446.64699999999993,
-        "TBT": 5,
+        "LCP": 382.244,
+        "FCP": 382.244,
+        "TBT": 6,
         "CLS": 0,
-        "bytes": 1866608,
-        "benchmark": 2401.5
+        "bytes": 1866657,
+        "benchmark": 2389
       },
       "seoAcceptance": null,
       "verifiedDelivery": null,
-      "stagingTrialCommit": "0adca6182308da9106ad55376694405a3b6d81ed",
+      "stagingTrialCommit": "688c49a60a50a99d834da333a312a180cf58f39e",
       "performanceAccepted": false,
       "performanceGaps": [
-        "One desktop sample CLS0.158822 caused by late Oswald font; other two zero; source-bound correction in local review",
-        "Mobile median TBT196ms meets aim, with one223.5ms sample retained; no universal timing claim",
-        "Initial transfer0.977MB mobile/1.867MB desktop; additional image-format study remains private",
+        "Mobile median TBT248ms exceeds200ms aim; earlier same-version-core196ms cohort and every slower sample retained",
+        "All six current Store CLS values0 after the exact embedded-font preload correction; prior failed font trials retained",
+        "Initial transfer0.978MB mobile/1.867MB desktop; additional image-format study remains private",
         "Dedicated isolated-runner acceptance and normal source/CI workflow pending"
       ],
       "evidence": [
-        "STORE-JQUERY-INDEPENDENT-LABS.json",
-        "STORE-JQUERY-NORMAL-HTTP.json",
-        "store-jquery-native-browser/REPORT.json",
-        "store-jquery-staging-release/FINAL-FILE-WITNESS.json",
-        "STORE-JQUERY-CLS-DIAGNOSTIC.json"
+        "STORE-FONT-PRELOAD-INDEPENDENT-LABS.json",
+        "STORE-FONT-PRELOAD-NORMAL-HTTP.json",
+        "store-font-preload-native-browser/REPORT.json",
+        "store-font-preload-staging-release/FINAL-FILE-WITNESS.json"
       ],
-      "scope": "Current staged trial only; all median criteria pass but the retained font-shift outlier prevents full acceptance. No delivery counter or full route acceptance."
+      "scope": "Current staged trial only: LCP and font stability verified, relative medians pass, mobile blocking aim remains open. No new delivery counter or full route acceptance."
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",

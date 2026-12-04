@@ -1,0 +1,72 @@
+/** Read-only public-route comparison. No consent grants, submissions, orders or collection. */
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {resolve,join,dirname} from 'node:path';
+import {pathToFileURL,fileURLToPath} from 'node:url';
+import {createSiteLabPolicy,assessSiteLab} from './site-lab-policy.mjs';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),options={};
+const args=process.argv.slice(2);
+for(let i=0;i<args.length;i+=2){
+ const key=args[i],value=args[i+1];
+ if(!['--dependencies','--chrome','--output','--environment','--path'].includes(key)||!value||Object.hasOwn(options,key))throw Error('Explicit dependencies, Chrome, new output, environment and inventory path required');
+ options[key]=['--environment','--path'].includes(key)?value:resolve(value);
+}
+if(!['--dependencies','--chrome','--output','--environment','--path'].every(k=>options[k]))throw Error('All five arguments required');
+const inventory=JSON.parse(await readFile(join(root,'docs/seo/site-speed-seo-2026-12-04/progress.json')));
+const policy=createSiteLabPolicy(inventory,options['--environment'],options['--path']);
+const E=options['--output'];await mkdir(E);await mkdir(join(E,'labs'));
+const {default:lighthouse}=await import(pathToFileURL(join(options['--dependencies'],'node_modules/lighthouse/core/index.js')));
+const {default:puppeteer}=await import(pathToFileURL(join(options['--dependencies'],'node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js')));
+const versions=Object.fromEntries(await Promise.all(['lighthouse','puppeteer-core'].map(async name=>[name,JSON.parse(await readFile(join(options['--dependencies'],'node_modules',name,'package.json'))).version])));
+if(versions.lighthouse!=='13.6.0'||versions['puppeteer-core']!=='25.19.0')throw Error('Exact reviewed lab versions required');
+const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+const sourceDirty=!!execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim();
+const plan=[];for(const device of['mobile','desktop'])for(const run of[1,2,3])for(const route of(run===2?['page','home']:['home','page']))plan.push({device,run,route});
+const rows=[],errors=[],sha=b=>createHash('sha256').update(b).digest('hex');
+const scope='Native first visits to one inventory-selected public page and homepage control. Three interleaved fresh-browser pairs per device, exact Lighthouse simulated throttling. Public static/config/product and seven existing token GETs only; no consent acceptance, collection, real message, cart mutation, order or account write. Every raw sample/failure retained. Lab timing only.';
+await writeFile(join(E,'STARTED.json'),JSON.stringify({scope,sourceCommit,sourceDirty,versions,environment:policy.environment,path:policy.path,plan,at:new Date().toISOString()},null,2));
+for(const p of plan){
+ const target=policy[p.route],key=`${policy.environment}-${p.route}-${p.device}-${p.run}`,prefix=join(E,'labs',key);
+ const requests=[],browser=await puppeteer.launch({executablePath:options['--chrome'],headless:true,args:['--disable-extensions','--no-first-run','--disable-background-networking']});
+ try{
+  const page=await browser.newPage(),sdkResponses=[],runtimeErrors=[];let documentPromise,documentHeaders;
+  await page.setExtraHTTPHeaders({'Sec-CH-UA-Mobile':p.device==='mobile'?'?1':'?0'});
+  page.on('pageerror',e=>runtimeErrors.push(String(e)));
+  page.on('response',r=>{
+   if(r.url()===target&&r.request().isNavigationRequest()&&r.status()===200){documentPromise=r.text();documentHeaders=r.headers();}
+   const u=new URL(r.url());if(r.request().resourceType()==='script'&&((u.origin==='https://krawlthroughkrakow.com'&&u.pathname==='/9z78/')||(u.hostname==='www.googletagmanager.com'&&u.pathname==='/gtag/js')))sdkResponses.push({status:r.status(),origin:u.origin,path:u.pathname});
+  });
+  await page.setRequestInterception(true);page.on('request',r=>{
+   if(r.isInterceptResolutionHandled())return;
+   let outcome;try{outcome=policy.classify(r.url(),r.method(),r.resourceType(),target)}catch(error){outcome='blocked-policy-error';runtimeErrors.push(String(error))}
+   const u=new URL(r.url());requests.push({url:outcome.startsWith('allowed')?(u.protocol==='data:'?'data:[embedded]':r.url()):u.origin+u.pathname,method:r.method(),type:r.resourceType(),outcome});
+   (outcome.startsWith('allowed')?r.continue():r.abort('blockedbyclient')).catch(()=>{});
+  });
+  const settings={logLevel:'error',onlyCategories:['performance'],output:'json',maxWaitForLoad:45000,formFactor:p.device,throttlingMethod:'simulate'};
+  if(p.device==='desktop')Object.assign(settings,{emulatedUserAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36',screenEmulation:{mobile:false,width:1350,height:940,deviceScaleFactor:1,disabled:false},throttling:{rttMs:40,throughputKbps:10240,cpuSlowdownMultiplier:1,requestLatencyMs:0,downloadThroughputKbps:0,uploadThroughputKbps:0}});
+  const result=await lighthouse(target,settings,undefined,page);
+  if(!result)throw Error('No Lighthouse report');
+  // Retain raw failures before applying any positive-render or SDK checks.
+  const l=result.lhr;await writeFile(prefix+'.json',JSON.stringify(l));
+  if(result.artifacts?.Trace)await writeFile(prefix+'-trace.json',JSON.stringify(result.artifacts.Trace));
+  const body=await documentPromise;if(typeof body==='string')await writeFile(prefix+'-document.html',body);
+  const facts=await page.evaluate(()=>{
+   const main=document.querySelector('#ktk-storefront-root main,main,#main-content'),schemas=[...document.querySelectorAll('script[type="application/ld+json"]')];
+   return {title:document.title,descriptions:[...document.querySelectorAll('meta[name="description"]')].map(e=>e.content),canonicals:[...document.querySelectorAll('link[rel="canonical"]')].map(e=>e.href),robots:[...document.querySelectorAll('meta[name="robots"],meta[name="googlebot"]')].map(e=>e.content),headings:[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(e=>({tag:e.tagName,text:e.textContent.trim()})),schemaJSONValid:schemas.every(e=>{try{JSON.parse(e.textContent);return true}catch{return false}}),forms:document.forms.length,mainTextLength:main?.innerText.trim().length??0,visibleMain:!!main&&!!main.getClientRects().length,storefront:!!document.getElementById('ktk-storefront-root'),storefrontError:!!document.querySelector('#ktk-storefront-root .ktk-error'),cards:document.querySelectorAll('#ktk-storefront-root .ktk-product-card').length,earlyCatalogueFont:!!document.getElementById('ktk-catalog-oswald-preload'),sdkInitialized:typeof window.google_tag_manager==='object',aboveFoldImages:[...document.images].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&getComputedStyle(e).visibility!=='hidden'}).map(e=>({src:e.currentSrc||e.src,complete:e.complete,width:e.naturalWidth,alt:e.getAttribute('alt')}))};
+  });
+  const unknown=requests.filter(r=>r.outcome==='blocked-unknown'&&['script','stylesheet','font','image'].includes(r.type));
+  const forwardedWrites=requests.filter(r=>r.outcome.startsWith('allowed')&&!['GET','HEAD'].includes(r.method)).length;
+  const validity={nativeDocument:typeof body==='string'&&body.includes('id="ktk-consent-bootstrap"')&&l.finalUrl===target&&!l.runtimeError,visibleCompleteContent:facts.visibleMain&&facts.mainTextLength>100&&facts.headings.some(h=>h.tag==='H1')&&!facts.storefrontError,googleSDK:sdkResponses.some(r=>r.status===200)&&facts.sdkInitialized,requiredDependencies:unknown.length===0,aboveFoldImages:facts.aboveFoldImages.every(i=>i.complete&&i.width>0),noRuntimeError:runtimeErrors.length===0,noForwardedWrites:forwardedWrites===0};
+  const a=l.audits,row={...p,key,target,at:l.fetchTime,lighthouse:l.lighthouseVersion,chrome:await browser.version(),score:l.categories.performance.score*100,LCP:a['largest-contentful-paint'].numericValue,FCP:a['first-contentful-paint'].numericValue,TBT:a['total-blocking-time'].numericValue,CLS:a['cumulative-layout-shift'].numericValue,bytes:a['total-byte-weight'].numericValue,benchmark:l.environment.benchmarkIndex,cache:documentHeaders?.['cf-cache-status']??null,documentSHA256:typeof body==='string'?sha(body):null,settings:l.configSettings,forwardedWrites,sdkResponses,googleSDKPresent:facts.sdkInitialized,unknownDependencies:unknown,validity,facts,runtimeErrors};
+  rows.push(row);await writeFile(prefix+'-summary.json',JSON.stringify(row,null,2));
+  for(const [check,pass]of Object.entries(validity))if(!pass)errors.push({key,check});
+  console.log(JSON.stringify({key,score:row.score,LCP:row.LCP,TBT:row.TBT,CLS:row.CLS,cache:row.cache,benchmark:row.benchmark,validity}));
+ }catch(error){errors.push({key,error:String(error)});console.log(JSON.stringify({key,error:String(error)}))}
+ finally{await browser.close();await writeFile(prefix+'-requests.json',JSON.stringify(requests,null,2));await writeFile(join(E,'PROGRESS.json'),JSON.stringify({scope,sourceCommit,sourceDirty,versions,rows,errors},null,2));}
+}
+const complete=rows.length===plan.length,assessment=complete?assessSiteLab(rows):null;
+await writeFile(join(E,'CURRENT-LABS.json'),JSON.stringify({complete,executionPassed:complete&&!errors.length,scope,sourceCommit,sourceDirty,versions,environment:policy.environment,path:policy.path,rows,errors,assessment},null,2));
+console.log(JSON.stringify({complete,executionPassed:complete&&!errors.length,assessment,errors}));
+if(!complete||errors.length)process.exitCode=1;
+// Timing failures remain evidence. A successful job alone never accepts a route.

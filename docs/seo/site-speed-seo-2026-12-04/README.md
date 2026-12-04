@@ -23,7 +23,7 @@ The owner authorises a sustained, page-by-page improvement programme, using the 
 | Order | Scope | Current status |
 | --- | --- | --- |
 | 1 | NYE landing page: responsive photo/logo sizing, Google startup experiments, inconsistent hero delivery | Photo delivery114 verified; qualified timing/hero gaps remain |
-| 2 | Store and its catalogue aliases | Minified-core trial mobile97/LCP1.362s/TBT196ms, desktop100/0.447s; one desktop font shift0.159 is being corrected |
+| 2 | Store and its catalogue aliases | Early-font preload verified: mobile95/LCP1.472s/TBT248ms, desktop100/0.382s; all six Store CLS values0; blocking aim and isolated-runner/source closure pending |
 | 3 | Pub Crawl product | Discovered and HTTP-baselined; next after Store |
 | 4 | NYE Pub Crawl product | Discovered and HTTP-baselined; follows product28 |
 | 5 | Other products, content pages, articles and archive templates |155-route worklist discovered/baselined; individual speed acceptance pending |
@@ -41,6 +41,12 @@ The owner authorises a sustained, page-by-page improvement programme, using the 
 - Publish both roadmap updates only after actual delivery verification. Complete the normal consolidated commit/PR/main checks for each delivery batch. Append results to the combined before/after HTML report while preserving earlier evidence.
 
 Original ticket criteria, historical batches, D08, retained recovery data and owner-discarded decisions remain intact. Missing measurements are pending, not passed. A change rejected by repeated comparisons remains a documented experiment.
+
+## Shared public-route lab runner
+
+`tools/measure-site-performance.mjs` measures one exact final path from the maintained inventory, interleaved with the homepage on the same runner. The allowlist currently covers143 unique final documents from155 discovered routes. Aliases are verified separately as redirects. The fixed staging/production environment and exact path are explicit; arbitrary URLs, private/cart/checkout/order paths, API queries, cross-environment API reads, writes and collection are refused. Seven existing form-token GET shapes remain available for normal form initialization; no submission is allowed. All raw reports, traces, documents, request classifications, positive-render/SDK evidence, SEO observations, benchmarks and failures are retained before acceptance is assessed.
+
+Example: `node tools/measure-site-performance.mjs --dependencies <locked-lab-directory> --chrome <browser-path> --output <new-evidence-directory> --environment staging --path /store2/`. Use the same command with `/store2/pub-crawl-28/`, then `/store2/nye-pub-crawl-32/`, followed by each other allowlisted final path. The existing manual Repository Checks job accepts `public_page_path` with `nye_performance=true`; leaving the new path blank preserves its historical NYE comparison. Inputs pass through environment variables and quoted arguments. The four normal automatic PR/main checks are unchanged. A green measurement job establishes valid collection, while performance/SEO/function acceptance requires reviewing the retained results and gaps. No route is automatically marked complete.
 
 ## Starting evidence
 
