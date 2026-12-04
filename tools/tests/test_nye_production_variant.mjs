@@ -2,9 +2,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {productionNyeConsentBuffer} from '../nye-production-variant.mjs';
+import {productionNyeConsentBuffer,productionNyeRuntimeBinding} from '../nye-production-variant.mjs';
+import {createHash} from 'node:crypto';
 
 const source=readFileSync(new URL('../../staging/wp-content/mu-plugins/ktk-code-pages.php',import.meta.url),'utf8');
+test('runtime binding changes one hash and rejects every unrelated runtime difference',()=>{
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ const canonical="(function(){\n/* Navigation stays exact */\n  document.querySelectorAll('form[data-ktk-form]').forEach(function(form){\n    form.staging = true;\n  });\n})();\n/* Later modules stay exact */\n";
+ const production=canonical.replace('form.staging = true','form.production = true');
+ const bundle="return array('runtime_sha256'=>'"+hash(canonical)+"','other'=>'exact');";
+ const result=productionNyeRuntimeBinding(bundle,canonical,production);
+ assert.equal(result.replace(hash(production),hash(canonical)),bundle);
+ assert.equal(productionNyeRuntimeBinding(bundle,canonical,canonical),bundle);
+ assert.throws(()=>productionNyeRuntimeBinding(bundle,canonical,production.replace('Navigation stays exact','Navigation changed')),/Only the existing production form initializer/);
+ assert.throws(()=>productionNyeRuntimeBinding(bundle,canonical,production+'changed'),/Only the existing production form initializer/);
+ assert.throws(()=>productionNyeRuntimeBinding(bundle,canonical,production.replace("form[data-ktk-form]","form[data-other]")),/One existing form initializer/);
+ assert.throws(()=>productionNyeRuntimeBinding(bundle+bundle,canonical,production),/anchor changed/);
+ assert.throws(()=>productionNyeRuntimeBinding(bundle.replace(hash(canonical),'0'.repeat(64)),canonical,production),/anchor changed/);
+});
 test('NYE production variant has a complete two-anchor inverse',()=>{
  const production=productionNyeConsentBuffer(source);
  const inverse=production.replace("home_url('/') !== 'https://krawlthroughkrakow.com/' ||\n        site_url('/') !== 'https://krawlthroughkrakow.com/' ||","home_url('/') !== 'https://krawlthroughkrakow.com/staging/' ||")
