@@ -248,6 +248,19 @@ final class KTK_Storefront {
 			'cancellationPolicy' => is_array( $payload['storefrontConfig']['cancellationPolicy'] ?? null ) ? $payload['storefrontConfig']['cancellationPolicy'] : null );
 	}
 
+	/** Display the same public catalogue immediately; the client still refreshes it. */
+	public static function catalog_bootstrap_html( $data ) {
+		if ( ! self::public_html_enabled() || home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+			|| ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true )
+			|| '' !== self::storefront_path() || ! empty( $_SERVER['QUERY_STRING'] )
+			|| ! is_array( $data ) || ( $data['kind'] ?? '' ) !== 'catalog'
+			|| ! is_array( $data['products'] ?? null ) || ! $data['products'] || count( $data['products'] ) > 200 ) { return ''; }
+		$json = json_encode( array( 'version' => 1, 'baseUrl' => home_url( '/store2/' ), 'products' => $data['products'] ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+		if ( ! is_string( $json ) || strlen( $json ) > 1048576 ) { return ''; }
+		return '<script id="ktk-storefront-catalog-bootstrap" type="application/json">' . $json . '</script>';
+	}
+
 	public static function enqueue_assets() {
 		if ( ! self::is_storefront_request() ) {
 			return;

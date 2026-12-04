@@ -16,3 +16,29 @@ export function completePublicContentHandoff(doc) {
   root.hidden = false;
   fallback.remove();
 }
+
+/** Only the initial staging catalogue may reuse its already-public server data. */
+export function readInitialCatalog(doc, location, config) {
+  try {
+    const current = new URL(location.href);
+    const base = new URL(config.baseUrl, current);
+    if (current.origin !== base.origin || base.pathname.replace(/\/$/, '') !== '/staging/store2'
+      || current.pathname.replace(/\/$/, '') !== base.pathname.replace(/\/$/, '')
+      || current.search || current.hash || config.path || !doc.getElementById('ktk-storefront-public-content')) return null;
+    const element = doc.getElementById('ktk-storefront-catalog-bootstrap');
+    if (!element || element.getAttribute('type') !== 'application/json' || element.textContent.length > 1048576) return null;
+    const data = JSON.parse(element.textContent);
+    if (data.version !== 1 || data.baseUrl !== `${base.origin}/staging/store2/`
+      || !Array.isArray(data.products) || !data.products.length || data.products.length > 200) return null;
+    const ids = new Set(), slugs = new Set();
+    for (const product of data.products) {
+      if (!product || !Number.isSafeInteger(product.id) || product.id <= 0 || ids.has(product.id)
+        || typeof product.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.slug) || slugs.has(product.slug)
+        || typeof product.name !== 'string' || !product.name.trim() || product.name.length > 500
+        || typeof product.price?.amount !== 'number' || !Number.isFinite(product.price.amount) || product.price.amount < 0
+        || typeof product.price?.currency !== 'string' || !/^[A-Z]{3}$/.test(product.price.currency)) return null;
+      ids.add(product.id); slugs.add(product.slug);
+    }
+    return data.products;
+  } catch { return null; }
+}

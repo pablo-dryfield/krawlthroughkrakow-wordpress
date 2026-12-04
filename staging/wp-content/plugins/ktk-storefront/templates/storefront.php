@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div id="main-content" class="ktk-storefront-main">
 		<?php $public_content = KTK_Storefront::public_html_data(); ?>
 		<?php if ( $public_content ) { echo KTK_Storefront_Public_Content::render( $public_content ); } ?>
+		<?php if ( method_exists( 'KTK_Storefront', 'catalog_bootstrap_html' ) ) { echo KTK_Storefront::catalog_bootstrap_html( $public_content ); } ?>
 		<div id="ktk-storefront-root"<?php if ( $public_content ) { echo ' hidden'; } ?>>
 			<noscript>
 				<div class="ktk-storefront-noscript">

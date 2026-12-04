@@ -4,7 +4,7 @@ import { getCountries, getCountryCallingCode } from 'libphonenumber-js/min';
 import { getProductContent } from './product-content';
 import { responsiveProductImage } from './responsive-product-images';
 import { responsiveCatalogImage, catalogCoverImage } from './responsive-catalog-images';
-import { completePublicContentHandoff, followPublicLink, publicStorefrontHref } from './public-content';
+import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog } from './public-content';
 import ProductConfigurator, {
   CustomSelect,
   resolveAddonMaxQuantity,
@@ -750,7 +750,11 @@ function StorefrontLink({ path = '', navigate, children, ...props }) {
 }
 
 function Catalog({ navigate }) {
-  const [state, setState] = useState({ loading: true, products: [], error: '' });
+  const [state, setState] = useState(() => {
+    const products = readInitialCatalog(document, window.location, config);
+    return { loading: !products, products: products ?? [], error: '' };
+  });
+  const initialSeed = useRef(!state.loading);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -759,7 +763,9 @@ function Catalog({ navigate }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    setState((current) => ({ ...current, loading: true, error: '' }));
+    const keepInitialDisplay = initialSeed.current;
+    initialSeed.current = false;
+    setState((current) => ({ ...current, loading: !keepInitialDisplay, error: '' }));
     getJson('/products', controller.signal)
       .then((payload) => setState({ loading: false, products: payload.products ?? [], error: '' }))
       .catch((error) => {
