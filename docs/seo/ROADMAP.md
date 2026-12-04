@@ -1,14 +1,14 @@
 # SEO Roadmap And Progress
 
-Updated: 2026-12-03 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; edit that source, not this page.
+Updated: 2026-12-04 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; edit that source, not this page.
 
 **Visual dashboard:** [Open ROADMAP.html](ROADMAP.html). The HTML and this Markdown view use the same maintained source.
 
 ## Where We Are
 
-**Current work:** Delivery113 verifies NYE homepage-performance parity on staging from c4e1638. Three fresh-browser pairs per device on the dedicated runner pass all8 frozen relative criteria and both absolute mobile aims. Median NYE mobile is97/LCP2267ms/TBT129ms/CLS0 versus Home97/2447ms/82.5ms/0.006196; desktop100/652ms/0ms/0 versus Home100/654ms/0ms/0.003273. All six NYE CLS samples are zero; every slower sample remains, including the first mobile pair near4.7s. All12 native documents are edge HITs with the existing Google SDK loaded and initialized;88 independent metric/median checks pass. Final34-file source readback preserves2507 other captured files, selected state and prior receipts; eight archives/84 members reopen and214 temporary/helper paths are absent. Both roadmaps are revision191:113 verified staging deliveries, nine production releases and125 records. Production, original criteria/batches, D08, retained data and closed decisions stay exact..
+**Current work:** Production release10 verifies the reviewed NYE performance promotion and homepage NYE product-top link. All34 unique targets match source;2505 other captured production application files, the selected database state, all2541 staging files, API/key/receiver state and227 prior receipt hashes are preserved. Two recovery archives reopen with53 members; all18 own helper/temporary paths are absent. Live checks pass128 browser checks/eight JavaScript/no-JavaScript views, two actual keyboard journeys with scrollY0, and60 normal HTTP responses/18 warmed HITs. The final native cohort has median NYE mobile92/LCP3.235s/TBT110ms/CLS0 versus baseline79/4.740s/87ms/0.000597; desktop100/0.815s/0ms/0 versus96/1.309s/0ms/0.049465. Mobile transfer falls36.8%, but mobile LCP and relative score parity remain unmet; blocking increases23ms while remaining below200ms. All36 production audit rows, worker benchmarks and the initial fallback/failed browser check remain. Both roadmaps are revision192:113 staging deliveries, ten production releases and126 records. Original criteria, batches, D08, retained data and closed decisions stay exact..
 
-**Verified foundation milestones:** 7. **Website production releases in this plan:** 9. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
+**Verified foundation milestones:** 7. **Website production releases in this plan:** 10. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
 ## Remaining Implementation Batches
 
@@ -16,7 +16,7 @@ Updated: 2026-12-03 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision191 accepts the independently verified NYE staging parity delivery. All eight frozen relative criteria and both mobile aims pass; every earlier/slower sample remains. Original tickets, criteria, historical batches, external gates and closed decisions stay exact.
+Revision192 records the independently verified NYE production promotion and exact top-of-product homepage link. Production mobile LCP/score parity remains explicitly unmet; original ticket criteria, historical batches, external gates and closed decisions stay exact.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |
@@ -60,10 +60,11 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 | --- | ---: |
 | Verified on staging | 113 |
 | In progress | 2 |
-| Verified live | 10 |
+| Verified live | 11 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
+| [NYE performance and product-top homepage link verified in production](nye-production-2026-12-04/README.md) | D01, D02, T10 | Verified live (website) | 2026-12-04 | This is a verified production deployment with qualified lab results. The final production cohort passes six of eight prior relative checks; mobile LCP3.235s exceeds the2.5s aim and NYE92 trails Home97. Keep this remaining mobile performance opportunity explicit. Field p75/INP, rankings, conversion ingestion and a universal100 score are not certified. Normal source gates are recorded independently on the consolidated PR. |
 | [NYE homepage-performance parity and product-top hero link verified](nye-performance-2026-12-03/README.md) | D01, D02, T10 | Verified on staging (website) | 2026-12-03 | Retain every dated cohort, source/backup archive and original failed diagnostic. Production promotion is a separate reviewed release; the consent-CSS hook remains staging-scoped. Field p75/INP, rankings, provider conversion ingestion and a universal100 score are not certified. Normal repository source gates are recorded independently on the consolidated PR. |
 | [Automatic public product cache refresh: production verified](automatic-product-cache-refresh-2026-12-03/README.md) | T05, T10, D01, G02 | Verified live (website) | 2026-12-03 | Routine detection is once per minute and successful product edits also kick the worker. Failures/backoff can take longer. A real product edit was not introduced during acceptance: initial live synchronization/no-op polling are verified, with change/delete/rename/retry behavior covered by isolated tests. Social platforms may retain their own previews. Retain queue/key/recovery state and use the normal admin status/retry controls only after reviewing a genuine failure. |
 | [Automatic public product cache refresh: staging verified](automatic-product-cache-refresh-2026-12-03/README.md) | T05, T10, D01, G02 | Verified on staging (website) | 2026-12-03 | Staging delivery is accepted; production release 9 is independently verified in its own record. Continue normal background monitoring. Do not replay the completed first synchronization or prior manual photo-cache correction. |

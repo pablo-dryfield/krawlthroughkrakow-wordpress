@@ -1,3 +1,19 @@
+# NYE performance promotion verified in production - revision192
+
+Production release10 verifies the reviewed NYE performance promotion and homepage NYE product-top link. All34 unique targets match source;2505 other captured production application files, the selected database state, all2541 staging files, API/key/receiver state and227 prior receipt hashes are preserved. Two recovery archives reopen with53 members; all18 own helper/temporary paths are absent. Live checks pass128 browser checks/eight JavaScript/no-JavaScript views, two actual keyboard journeys with scrollY0, and60 normal HTTP responses/18 warmed HITs. The final native cohort has median NYE mobile92/LCP3.235s/TBT110ms/CLS0 versus baseline79/4.740s/87ms/0.000597; desktop100/0.815s/0ms/0 versus96/1.309s/0ms/0.049465. Mobile transfer falls36.8%, but mobile LCP and relative score parity remain unmet; blocking increases23ms while remaining below200ms. All36 production audit rows, worker benchmarks and the initial fallback/failed browser check remain. Both roadmaps are revision192:113 staging deliveries, ten production releases and126 records. Original criteria, batches, D08, retained data and closed decisions stay exact.
+
+The first transaction installs six replacements and28 new dependencies. A separate one-file correction changes only the bundle runtime hash after the initial native check correctly retained full-style fallback for production's preserved form initializer. The runtime itself is unchanged; progressive navigation and every runtime byte outside the form initializer match staging. Both variants have exact inverses and unknown dependency/anchor changes fail closed.
+
+The final performance cohort uses three interleaved fresh-browser Home/NYE pairs per device on one isolated runner. All12 native documents are edge HITs with the existing Google SDK loaded and initialized,112 raw metric/median checks pass, and all six NYE documents contain the current optimized markers. First mobile NYE CLS is0.000597; the other five NYE samples are zero. Every slower sample remains.
+
+Two bounded transactions retain verified originals and private recovery metadata. The first native refresh covers only NYE, the active homepage alias and exact homepage cache filenames; its two edge requests cover two content prefixes and16 exact homepage/device objects. The distinct binding correction uses one NYE-only native refresh and one NYE-only edge request. No global, staging, account/rule/DNS/provider, form, runtime-script or checkout change occurs, and no uncertain/successful operation is replayed. Local checks pass20 focused Node contracts,44 style PHP guards,23 consent-CSS guards,1830 renderer/151 lifecycle checks and13 actual transaction filesystem tests.
+
+This is a verified production deployment with qualified lab results. The final production cohort passes six of eight prior relative checks; mobile LCP3.235s exceeds the2.5s aim and NYE92 trails Home97. Keep this remaining mobile performance opportunity explicit. Field p75/INP, rankings, conversion ingestion and a universal100 score are not certified. Normal source gates are recorded independently on the consolidated PR.
+
+Evidence: docs/seo/nye-production-2026-12-04/README.md; private FINAL-WITNESS.json and all native cohorts in C:/Users/pjcam/.codex/tmp/ktk-nye-production-20261204. Public PageSpeed could not resolve the root NYE URL; no public PSI score is invented.
+
+## Earlier preparation and guard-refusal evidence
+
 # NYE production promotion - preparation checkpoint
 
 ## Runtime-binding follow-up before acceptance
