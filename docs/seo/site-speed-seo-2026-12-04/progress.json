@@ -152,40 +152,41 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 95,
-        "LCP": 1472.3919999999998,
-        "FCP": 1472.3919999999998,
-        "TBT": 247.99999999999955,
-        "CLS": 0,
-        "bytes": 977861,
-        "benchmark": 2428
+        "score": 98,
+        "LCP": 1335.7399999999998,
+        "FCP": 1335.7399999999998,
+        "TBT": 151.5,
+        "CLS": 0.0001834828479869823,
+        "bytes": 1024989,
+        "benchmark": 3457.5
       },
       "desktop": {
         "score": 100,
-        "LCP": 382.244,
-        "FCP": 382.244,
-        "TBT": 6,
-        "CLS": 0,
-        "bytes": 1866657,
-        "benchmark": 2389
+        "LCP": 333.0835,
+        "FCP": 333.0835,
+        "TBT": 3.5,
+        "CLS": 0.0005337778726322856,
+        "bytes": 1914101,
+        "benchmark": 3380
       },
       "seoAcceptance": null,
       "verifiedDelivery": null,
-      "stagingTrialCommit": "688c49a60a50a99d834da333a312a180cf58f39e",
+      "stagingTrialCommit": "35e13656058cf8596adedde11aa404902208e5a4",
       "performanceAccepted": false,
       "performanceGaps": [
-        "Mobile median TBT248ms exceeds200ms aim; earlier same-version-core196ms cohort and every slower sample retained",
-        "All six current Store CLS values0 after the exact embedded-font preload correction; prior failed font trials retained",
-        "Initial transfer0.978MB mobile/1.867MB desktop; additional image-format study remains private",
-        "Dedicated isolated-runner acceptance and normal source/CI workflow pending"
+        "Isolated median mobile TBT151.5ms meets200ms absolute aim but exceeds matched Home92.5ms plus50ms allowance by9ms",
+        "All four absolute mobile median aims pass; slower score87/TBT490ms sample retained; no universal-score claim",
+        "Unused Google font links and edge-inlined font styles were reintroduced after the raw-head pass; exact final-pass correction is local only",
+        "Five newer full-size covers have12 local responsive candidates; staging/source/function/SEO and consolidated PR/main closure still pending"
       ],
       "evidence": [
-        "STORE-FONT-PRELOAD-INDEPENDENT-LABS.json",
-        "STORE-FONT-PRELOAD-NORMAL-HTTP.json",
-        "store-font-preload-native-browser/REPORT.json",
-        "store-font-preload-staging-release/FINAL-FILE-WITNESS.json"
+        "STORE-RAW-CSS-CI-INDEPENDENT.json",
+        "STORE-RAW-CSS-NORMAL-HTTP.json",
+        "store-raw-css-native-browser/REPORT.json",
+        "store-raw-css-staging-release/FINAL-FILE-WITNESS.json"
       ],
-      "scope": "Current staged trial only: LCP and font stability verified, relative medians pass, mobile blocking aim remains open. No new delivery counter or full route acceptance."
+      "scope": "Verified staged CSS trial with isolated12-row lab collection; not full route acceptance. No delivery counter change. Current local media/final-font candidate is not yet installed.",
+      "performanceRun": 47439698339
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
@@ -1092,7 +1093,7 @@
           "max-image-preview:large"
         ],
         "title": [
-          "Budapest or Krakow Nightlife: A Tourist\u2019s Ultimate Guide | Krawl Through Krakow"
+          "Budapest or Krakow Nightlife: A Tourist’s Ultimate Guide | Krawl Through Krakow"
         ],
         "h1Count": 1,
         "schemaJSONValid": true
@@ -1272,7 +1273,7 @@
           "max-image-preview:large"
         ],
         "title": [
-          "Krak\u00f3w Nightlife Articles | Krawl Through Krakow"
+          "Kraków Nightlife Articles | Krawl Through Krakow"
         ],
         "h1Count": 1,
         "schemaJSONValid": true
@@ -1302,7 +1303,7 @@
           "max-image-preview:large"
         ],
         "title": [
-          "Krak\u00f3w Nightlife Articles - Page 2 | Krawl Through Krakow"
+          "Kraków Nightlife Articles - Page 2 | Krawl Through Krakow"
         ],
         "h1Count": 1,
         "schemaJSONValid": true
@@ -1632,7 +1633,7 @@
           "max-image-preview:large"
         ],
         "title": [
-          "FAQ\u2019s | Krawl Through Krakow"
+          "FAQ’s | Krawl Through Krakow"
         ],
         "h1Count": 1,
         "schemaJSONValid": true
@@ -1847,7 +1848,7 @@
           "max-image-preview:large"
         ],
         "title": [
-          "Irish Bars Krakow: Krawl Through Krakow\u2019s Exciting Nightlife | Krawl Through Krakow"
+          "Irish Bars Krakow: Krawl Through Krakow’s Exciting Nightlife | Krawl Through Krakow"
         ],
         "h1Count": 1,
         "schemaJSONValid": true
@@ -2337,7 +2338,7 @@
           "max-image-preview:large"
         ],
         "title": [
-          "Why Krak\u00f3w is awesome for New Years Eve | Krawl Through Krakow"
+          "Why Kraków is awesome for New Years Eve | Krawl Through Krakow"
         ],
         "h1Count": 1,
         "schemaJSONValid": true
@@ -2456,7 +2457,7 @@
           "max-image-preview:large"
         ],
         "title": [
-          "Krak\u00f3w Safety Guide: Tips for a Fun and Secure Experience | Krawl Through Krakow"
+          "Kraków Safety Guide: Tips for a Fun and Secure Experience | Krawl Through Krakow"
         ],
         "h1Count": 1,
         "schemaJSONValid": true
@@ -2633,7 +2634,7 @@
           "max-image-preview:large"
         ],
         "title": [
-          "Experience Krakow Techno Clubs: A Partygoer\u2019s Guide | Krawl Through Krakow"
+          "Experience Krakow Techno Clubs: A Partygoer’s Guide | Krawl Through Krakow"
         ],
         "h1Count": 1,
         "schemaJSONValid": true
@@ -2783,7 +2784,7 @@
           "max-image-preview:large"
         ],
         "title": [
-          "Krawl Through Krak\u00f3w Winter Newsletter | Krawl Through Krakow"
+          "Krawl Through Kraków Winter Newsletter | Krawl Through Krakow"
         ],
         "h1Count": 1,
         "schemaJSONValid": true
@@ -2873,7 +2874,7 @@
           "max-image-preview:large"
         ],
         "title": [
-          "Celebrate the Magic: Krakow\u2019s Unforgettable Christmas, New Year\u2019s Eve, and Vibrant Nightlife | Krawl Through Krakow"
+          "Celebrate the Magic: Krakow’s Unforgettable Christmas, New Year’s Eve, and Vibrant Nightlife | Krawl Through Krakow"
         ],
         "h1Count": 1,
         "schemaJSONValid": true
@@ -4645,7 +4646,7 @@
           "max-image-preview:large"
         ],
         "title": [
-          "Travel Krakow \u2013 your comprehensive city guide! | Krawl Through Krakow"
+          "Travel Krakow – your comprehensive city guide! | Krawl Through Krakow"
         ],
         "h1Count": 1,
         "schemaJSONValid": true
@@ -4770,7 +4771,7 @@
           "max-image-preview:large"
         ],
         "title": [
-          "Where\u2019s the Cheap Places to Drink in Krakow: Insider Tips | Krawl Through Krakow"
+          "Where’s the Cheap Places to Drink in Krakow: Insider Tips | Krawl Through Krakow"
         ],
         "h1Count": 1,
         "schemaJSONValid": true

@@ -172,8 +172,7 @@ final class KTK_Storefront {
 
 	/** Remove only the reviewed unused Divi font request when our complete faces are exact. */
 	public static function performance_head_html( $html ) {
-		if ( ! is_string( $html ) || ! self::performance_assets_enabled() || ! class_exists( 'WP_HTML_Tag_Processor' )
-			|| ! str_contains( $html, '/ktk-storefront/assets/storefront.css' ) ) { return $html; }
+		if ( ! is_string( $html ) || ! self::performance_assets_enabled() || ! class_exists( 'WP_HTML_Tag_Processor' ) ) { return $html; }
 		static $fonts_ready;
 		if ( null === $fonts_ready ) {
 			$fonts_ready = true;
@@ -184,6 +183,22 @@ final class KTK_Storefront {
 			}
 		}
 		if ( ! $fonts_ready ) { return $html; }
+        if ( ! str_contains( $html, '/ktk-storefront/assets/storefront.css' ) ) {
+            // Rocket can restore the unused font link after the template pass.
+            // Accept only the complete exact source-bound inline app stylesheet;
+            // marker text, partial styles or other routes cannot enable this path.
+            if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! method_exists( 'KTK_Storefront_Catalog_View', 'font_style' )
+                || '' === KTK_Storefront_Catalog_View::font_style()
+                || 1 !== preg_match_all( '~<style\b[^>]*\bid="ktk-catalog-initial-css"[^>]*>(.*?)</style>~is', $html, $inline )
+                || ! hash_equals( '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef', hash( 'sha256', str_replace( 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/', './', $inline[1][0] ) ) ) ) { return $html; }
+        }
+        if ( ! str_contains( $html, '/ktk-storefront/assets/storefront.css' ) ) {
+            $inline_tags = new WP_HTML_Tag_Processor( $html ); $inline_count = 0;
+            while ( $inline_tags->next_tag( 'STYLE' ) ) {
+                if ( 'ktk-catalog-initial-css' === $inline_tags->get_attribute( 'id' ) ) { $inline_count++; }
+            }
+            if ( 1 !== $inline_count ) { return $html; }
+        }
 		$html = preg_replace_callback( '~<link\b[^>]*>~is', static function ( $match ) {
 			$tag = new WP_HTML_Tag_Processor( $match[0] );
 			if ( ! $tag->next_tag( 'LINK' ) ) { return $match[0]; }

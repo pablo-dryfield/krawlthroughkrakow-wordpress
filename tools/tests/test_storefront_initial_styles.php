@@ -5,6 +5,7 @@ require __DIR__ . '/storefront-style-processor-stub.php';
 define('KTK_STOREFRONT_URL','https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/');
 $input=json_decode(file_get_contents(dirname(__DIR__).'/catalog-style-inputs.json'),true,512,JSON_THROW_ON_ERROR);
 $GLOBALS['bodyClasses']=$input['bodyClasses'];
+function is_admin() { return false; }
 function get_body_class() { return $GLOBALS['bodyClasses']; }
 function is_user_logged_in() { return $GLOBALS['loggedIn'] ?? false; }
 $_SERVER['REQUEST_METHOD']='GET';$_SERVER['QUERY_STRING']='';$_SERVER['REQUEST_URI']='/staging/store2/';
@@ -18,6 +19,13 @@ $before=array($GLOBALS['requests'],$GLOBALS['transients']);
 $new=KTK_Storefront_Catalog_View::initial_head($head);
 css_check($new!==$head&&substr_count($new,'id="ktk-catalog-initial-css"')===1,'Source-derived complete app stylesheet is inline');
 css_check(!str_contains($new,$input['stylesheetLink']),'Only the exact redundant app stylesheet request is removed');
+$fontQuery='family='.rawurlencode('Passion One:regular,700,900|Montserrat:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic').'&amp;subset=latin%2Clatin-ext&amp;display=swap';
+$restored='<link rel="preload" as="style" href="https://fonts.googleapis.com/css?'.$fontQuery.'"><link rel="stylesheet" href="https://fonts.googleapis.com/css?'.$fontQuery.'">';
+css_check(KTK_Storefront::performance_head_html($new.$restored)===$new,'Final Rocket pass removes only the same known unused fonts after app CSS is inline');
+foreach(array(str_replace('id="ktk-catalog-initial-css"','id="changed-css"',$new),str_replace('url(#ktk-cup-red)','url(#changed-cup)',$new)) as $bad) {
+ css_check(KTK_Storefront::performance_head_html($bad.$restored)===$bad.$restored,'Missing or changed full inline CSS preserves the original font links');
+}
+
 css_check(str_contains($new,'<script>window.__sourceSentinel=1;</script>')&&str_contains($new,'<meta name="test" content="unchanged">'),'Scripts and metadata stay exact');
 preg_match('~<style id="ktk-catalog-initial-css"[^>]*>(.*?)</style>~s',$new,$match);
 $base=KTK_STOREFRONT_URL.'assets/';
@@ -40,6 +48,9 @@ foreach(array('wp-block-library-inline-css','global-styles-inline-css','wp-globa
  $block='<style id="'.$id.'">.wp-unchanged{color:red}</style>';
  css_check(str_contains(KTK_Storefront_Catalog_View::initial_head($head.$block),$block),'WordPress block and global styles remain exact');
 }
+preg_match('~<style id="ktk-catalog-initial-css"[^>]*>.*?</style>~s',$new,$inlineTag);
+$scriptOnly=str_replace($inlineTag[0],'<script type="text/plain">'.$inlineTag[0].'</script>',$new).$restored;
+css_check(KTK_Storefront::performance_head_html($scriptOnly)===$scriptOnly,'A complete inline CSS string inside a script cannot enable font filtering');
 $GLOBALS['bodyClasses'][]='et_pb_unreviewed_component';css_check(KTK_Storefront_Catalog_View::initial_head($head)===$head,'Unknown Divi body state is excluded');$GLOBALS['bodyClasses']=$input['bodyClasses'];
 $GLOBALS['bodyClasses']=array_values(array_diff($input['bodyClasses'],array('windows')));$GLOBALS['bodyClasses'][]='linux';css_check(KTK_Storefront_Catalog_View::initial_head($head)===$new,'Non-Divi platform identity retains all original generic selectors');$GLOBALS['bodyClasses']=$input['bodyClasses'];
 $GLOBALS['loggedIn']=true;css_check(KTK_Storefront_Catalog_View::initial_head($head)===$head,'Signed-in views keep full theme styles');$GLOBALS['loggedIn']=false;
