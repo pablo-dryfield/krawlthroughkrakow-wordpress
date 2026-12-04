@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import { getCountries, getCountryCallingCode } from 'libphonenumber-js/min';
+import { getCountryCallingCode } from 'libphonenumber-js/min';
+import { getCountryOptions, getRegionName, cartDateFormatter } from './booking-formatters';
 import { getProductContent } from './product-content';
 import CatalogView, { FEATURED_CATALOG_NAMES } from './CatalogView';
 import { responsiveProductImage } from './responsive-product-images';
@@ -103,11 +104,6 @@ const money = new Intl.NumberFormat('en-GB', {
   style: 'currency',
   currency: 'PLN',
   minimumFractionDigits: 2,
-});
-const cartDateFormatter = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
 });
 
 function formatCartDate(value) {
@@ -279,17 +275,6 @@ const ATTRIBUTION_KEYS = [
 const EMPTY_CONTACT = { fullName: '', email: '', phoneCountry: '', phone: '' };
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{12}$/i;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
-const countryOptions = [
-  { value: '', label: 'Select a country' },
-  ...getCountries()
-    .map((code) => ({
-      value: code,
-      label: `${regionNames.of(code) || code} (+${getCountryCallingCode(code)})`,
-      searchText: `${regionNames.of(code) || code} ${code} +${getCountryCallingCode(code)}`,
-    }))
-    .sort((a, b) => a.label.localeCompare(b.label)),
-];
 
 function CountrySelect({ id, value, invalid = false, onChange, onBlur }) {
   const updateCountry = (event) => onChange(event.currentTarget.value);
@@ -307,7 +292,7 @@ function CountrySelect({ id, value, invalid = false, onChange, onBlur }) {
       onChange={updateCountry}
       onBlur={onBlur}
     >
-      {countryOptions.map((option) => (
+      {getCountryOptions().map((option) => (
         <option value={option.value} key={option.value || 'empty'}>
           {option.label}
         </option>
@@ -2038,7 +2023,7 @@ function successAddonSelection(addon) {
 function customerCountryLabel(countryCode) {
   if (!countryCode) return '';
   try {
-    return `${regionNames.of(countryCode) || countryCode} (+${getCountryCallingCode(countryCode)})`;
+    return `${getRegionName(countryCode) || countryCode} (+${getCountryCallingCode(countryCode)})`;
   } catch {
     return countryCode;
   }

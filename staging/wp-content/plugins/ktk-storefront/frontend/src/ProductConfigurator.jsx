@@ -4,13 +4,7 @@ import { evaluateProductAvailability, normalizeAvailabilityConfig } from './avai
 import { resolveBookingSectionOrder } from './booking-sections';
 import { evaluateAddonAvailability } from './addon-availability';
 import { sameCartExperience } from './cart-experiences';
-const monthFormatter = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
-const selectedDateFormatter = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-});
-const weekdayFormatter = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
+import { monthFormatter, selectedDateFormatter, weekdayFormatter } from './booking-formatters';
 
 function numeric(value, fallback = 0) {
   const parsed = Number(value);

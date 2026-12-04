@@ -152,41 +152,42 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 98,
-        "LCP": 1335.7399999999998,
-        "FCP": 1335.7399999999998,
-        "TBT": 151.5,
-        "CLS": 0.0001834828479869823,
-        "bytes": 1024989,
-        "benchmark": 3457.5
+        "score": 97,
+        "LCP": 1289.271,
+        "FCP": 1289.271,
+        "TBT": 188,
+        "CLS": 0,
+        "bytes": 945169,
+        "benchmark": 3366
       },
       "desktop": {
         "score": 100,
-        "LCP": 333.0835,
-        "FCP": 333.0835,
-        "TBT": 3.5,
-        "CLS": 0.0005337778726322856,
-        "bytes": 1914101,
-        "benchmark": 3380
+        "LCP": 408.115,
+        "FCP": 408.115,
+        "TBT": 0,
+        "CLS": 0,
+        "bytes": 1819318,
+        "benchmark": 3377.5
       },
       "seoAcceptance": null,
       "verifiedDelivery": null,
-      "stagingTrialCommit": "35e13656058cf8596adedde11aa404902208e5a4",
+      "stagingTrialCommit": "d769948de87fcc4ad095af33d6972fac9d3bb82c",
       "performanceAccepted": false,
       "performanceGaps": [
-        "Isolated median mobile TBT151.5ms meets200ms absolute aim but exceeds matched Home92.5ms plus50ms allowance by9ms",
-        "All four absolute mobile median aims pass; slower score87/TBT490ms sample retained; no universal-score claim",
-        "Unused Google font links and edge-inlined font styles were reintroduced after the raw-head pass; exact final-pass correction is local only",
-        "Five newer full-size covers have12 local responsive candidates; staging/source/function/SEO and consolidated PR/main closure still pending"
+        "All four absolute mobile median aims pass; relative TBT188ms exceeds matched Home100.5ms plus50ms allowance by37.5ms",
+        "Every slower sample retained, including first mobile Store87/504.5ms and first Home65/1481.94ms",
+        "Data falls7.8% mobile versus preceding CSS trial, while blocking increases; desktop median LCP worsens but remains100",
+        "Booking-only locale construction is deferred in a locally verified candidate; native verification and consolidated source/PR/main closure pending"
       ],
       "evidence": [
-        "STORE-RAW-CSS-CI-INDEPENDENT.json",
-        "STORE-RAW-CSS-NORMAL-HTTP.json",
-        "store-raw-css-native-browser/REPORT.json",
-        "store-raw-css-staging-release/FINAL-FILE-WITNESS.json"
+        "STORE-COVERS-FINALFONT-CI-INDEPENDENT.json",
+        "STORE-COVERS-FINALFONT-NORMAL-HTTP.json",
+        "STORE-COVERS-FINALFONT-ASSETS.json",
+        "store-covers-finalfont-native-browser/REPORT.json",
+        "store-covers-finalfont-staging-release/FINAL-FILE-WITNESS.json"
       ],
-      "scope": "Verified staged CSS trial with isolated12-row lab collection; not full route acceptance. No delivery counter change. Current local media/final-font candidate is not yet installed.",
-      "performanceRun": 47439698339
+      "scope": "Verified staged cover/font trial and isolated12-row lab collection; not full route acceptance. No delivery counter change. Current local locale-startup candidate is not yet installed.",
+      "performanceRun": 47443031903
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
