@@ -33,22 +33,24 @@ export function reviseNyePerformanceImages({key,images}) {
     if(matches.length!==image.expectedCount)throw Error('NYE photo count changed: '+image.className);
     const candidates=Object.entries(image.sources).sort((a,b)=>Number(a[0])-Number(b[0]));
     if(!candidates.length||candidates.some(([width,formats])=>!/^\d+$/.test(width)||!['avif','webp'].every(format=>new RegExp('^media/nye-photo-'+image.className.slice(9)+'-'+width+'-[a-f0-9]{12}\\.'+format+'$').test(formats[format]?.file||''))))throw Error('Complete NYE responsive photo required');
-    for(const element of matches){
+    const mobile=image.className==='wp-image-9095'?'min(80vw, 712px)':'80vw';
+    if(!Array.isArray(image.displaySizes)||image.displaySizes.length!==image.expectedCount||image.displaySizes.some((sizes,index)=>sizes!==`(max-width: 980px) ${mobile}, ${index===0?'min(23.74vw, 569.6px)':image.className==='wp-image-9095'?'min(37.8vw, 712px)':'min(37.8vw, 907.2px)'}`))throw Error('Measured NYE image slot sizes required');
+    for(const[index,element]of matches.entries()){
       for(const[attr,expected]of Object.entries({src:image.originalSrc,srcset:image.originalSrcset,sizes:image.originalSizes,width:image.originalWidth,height:image.originalHeight,loading:image.originalLoading,fetchpriority:image.originalPriority})){
         if(element.getAttribute(attr)!==expected)throw Error('NYE photo source changed: '+image.className+' '+attr);
       }
       if(element.closest('picture'))throw Error('NYE photo already has a picture wrapper');
-      changes.push({element,image,candidates,before:element.outerHTML});
+      changes.push({element,image,candidates,sizes:image.displaySizes[index],before:element.outerHTML});
     }
   }
-  return changes.map(({element,image,candidates,before})=>{
+  return changes.map(({element,image,candidates,sizes,before})=>{
     const picture=document.createElement('picture');picture.dataset.ktkNyeImage=image.className;picture.style.display='contents';
     for(const format of ['avif','webp']){
       const source=document.createElement('source');source.type='image/'+format;
       source.srcset=candidates.map(([width,formats])=>'__KTK_PAGE_ASSETS__'+formats[format].file+' '+width+'w').join(', ');
-      source.sizes=image.originalSizes;picture.append(source);
+      source.sizes=sizes;picture.append(source);
     }
-    element.loading='lazy';element.removeAttribute('fetchpriority');element.replaceWith(picture);picture.append(element);
+    element.loading='lazy';element.removeAttribute('fetchpriority');element.sizes=sizes;element.replaceWith(picture);picture.append(element);
     return {type:'nye-responsive-photo',className:image.className,before,after:picture.outerHTML};
   });
 }
