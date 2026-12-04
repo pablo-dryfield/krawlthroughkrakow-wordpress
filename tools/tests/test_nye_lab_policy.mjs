@@ -1,10 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {NYE_LAB_TARGETS as urls,nyeLabClassification as classify,assessNyeLab} from '../nye-lab-policy.mjs';
-test('only fixed staging navigation targets are accepted',()=>{
- assert.throws(()=>classify('https://krawlthroughkrakow.com/','GET','document','https://krawlthroughkrakow.com/'),/Fixed staging/);
+import {NYE_LAB_TARGETS as urls,nyeLabTargets,nyeLabClassification as classify,assessNyeLab} from '../nye-lab-policy.mjs';
+test('only fixed staging and production navigation targets are accepted',()=>{
+ assert.throws(()=>classify('https://krawlthroughkrakow.com/contact/','GET','document','https://krawlthroughkrakow.com/contact/'),/Fixed staging or production/);
  assert.equal(classify(urls.nye,'GET','document',urls.nye),'allowed');
  assert.equal(classify('https://krawlthroughkrakow.com/','GET','document',urls.nye),'blocked-unknown');
+});
+test('production measurement is explicit and retains every write/collection boundary',()=>{
+ assert.deepEqual(nyeLabTargets(),urls);
+ const prod=nyeLabTargets('production');
+ assert.equal(prod.home,'https://krawlthroughkrakow.com/');
+ assert.equal(prod.nye,'https://krawlthroughkrakow.com/new-years-eve/');
+ for(const environment of ['__proto__','constructor','https://example.com','Production',''])assert.throws(()=>nyeLabTargets(environment),/Fixed staging or production environment/);
+ for(const target of Object.values(prod)){
+  assert.equal(classify(target,'GET','document',target),'allowed');
+  assert.equal(classify(urls.nye,'GET','document',target),'blocked-unknown');
+  for(const method of ['POST','PUT','PATCH','DELETE','OPTIONS'])assert.equal(classify(target,method,'fetch',target),'blocked-write');
+  assert.equal(classify('https://www.facebook.com/tr/?id=test','GET','image',target),'blocked-collection');
+  assert.equal(classify('https://krawlthroughkrakow.com/wp-json/ktk-storefront/v1/orders/1','GET','fetch',target),'blocked-dynamic');
+ }
 });
 test('mutations, collections and unknown dynamic requests are blocked',()=>{
  for(const method of ['POST','PUT','PATCH','DELETE','OPTIONS'])assert.equal(classify(urls.nye,method,'fetch',urls.nye),'blocked-write');

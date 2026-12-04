@@ -12,10 +12,16 @@ on:
         type: boolean
         default: false
       nye_performance:
-        description: Run only the read-only staging Home/NYE performance comparison
+        description: Run only the read-only Home/NYE performance comparison
         required: false
         type: boolean
         default: false
+      nye_environment:
+        description: Fixed public environment for the read-only NYE comparison
+        required: false
+        type: choice
+        options: [staging, production]
+        default: staging
 
 permissions:
   contents: read
@@ -69,7 +75,7 @@ jobs:
         run: npm ci --prefix staging/wp-content/plugins/ktk-storefront/frontend
       - name: NYE responsive image and initial-style boundaries (no network)
         run: |
-          node --test tools/tests/test_nye_performance_images.mjs tools/tests/test_nye_inline_styles.mjs tools/tests/test_nye_lab_policy.mjs
+          node --test tools/tests/test_nye_performance_images.mjs tools/tests/test_nye_inline_styles.mjs tools/tests/test_nye_lab_policy.mjs tools/tests/test_nye_production_variant.mjs
           php tools/tests/test_nye_inline_styles.php
           php tools/tests/test_nye_consent_styles.php
       - name: Check dependency security advisories (no deployment)
@@ -331,7 +337,7 @@ jobs:
         run: python3 tools/test-secret-scan-exceptions.py --gitleaks "$RUNNER_TEMP/gitleaks"
 
   nye_performance:
-    name: Read-only Staging NYE Performance
+    name: Read-only NYE Performance
     if: github.event_name == 'workflow_dispatch' && inputs.nye_performance
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -346,13 +352,15 @@ jobs:
         run: node --test tools/tests/test_nye_lab_policy.mjs
       - name: Install exact isolated lab dependencies (no browser download or install scripts)
         run: npm install --prefix "$RUNNER_TEMP/ktk-nye-lab" --ignore-scripts --no-audit --no-fund --save-exact lighthouse@13.6.0 puppeteer-core@25.19.0
-      - name: Measure both native staging pages on the same isolated runner
+      - name: Measure both native pages on the same isolated runner
         shell: bash
+        env:
+          KTK_NYE_ENVIRONMENT: ${{ inputs.nye_environment || 'staging' }}
         run: |
           set -euo pipefail
           KTK_LAB_CHROME="$(command -v google-chrome-stable || command -v google-chrome)"
           "$KTK_LAB_CHROME" --version
-          node tools/measure-nye-performance.mjs --dependencies "$RUNNER_TEMP/ktk-nye-lab" --chrome "$KTK_LAB_CHROME" --output "$RUNNER_TEMP/ktk-nye-results"
+          node tools/measure-nye-performance.mjs --dependencies "$RUNNER_TEMP/ktk-nye-lab" --chrome "$KTK_LAB_CHROME" --output "$RUNNER_TEMP/ktk-nye-results" --environment "$KTK_NYE_ENVIRONMENT"
       - name: Retain every sample, failures and exact resolved dependencies
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

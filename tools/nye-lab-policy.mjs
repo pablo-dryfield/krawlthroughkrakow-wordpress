@@ -1,9 +1,17 @@
 const ORIGIN = 'https://krawlthroughkrakow.com';
-export const NYE_LAB_TARGETS = Object.freeze({home: ORIGIN + '/staging/', nye: ORIGIN + '/staging/new-years-eve/'});
+export const NYE_LAB_ENVIRONMENTS = Object.freeze({
+  staging: Object.freeze({home: ORIGIN + '/staging/', nye: ORIGIN + '/staging/new-years-eve/'}),
+  production: Object.freeze({home: ORIGIN + '/', nye: ORIGIN + '/new-years-eve/'}),
+});
+export const NYE_LAB_TARGETS = NYE_LAB_ENVIRONMENTS.staging;
+export function nyeLabTargets(environment = 'staging') {
+  if (!Object.hasOwn(NYE_LAB_ENVIRONMENTS, environment)) throw new Error('Fixed staging or production environment required');
+  return NYE_LAB_ENVIRONMENTS[environment];
+}
 
-/** Fixed staging pages, public assets/GET APIs, no collection or mutation. */
+/** Four fixed public pages, public assets/GET APIs, no collection or mutation. */
 export function nyeLabClassification(raw, method, type, target) {
-  if (!Object.values(NYE_LAB_TARGETS).includes(target)) throw new Error('Fixed staging target required');
+  if (!Object.values(NYE_LAB_ENVIRONMENTS).some(urls => Object.values(urls).includes(target))) throw new Error('Fixed staging or production target required');
   const u = new URL(raw);
   if (!['GET', 'HEAD'].includes(method)) return 'blocked-write';
   if (u.protocol === 'data:' && /^(?:image|font)\//.test(u.pathname)) return 'allowed';
