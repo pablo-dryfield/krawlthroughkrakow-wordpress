@@ -13,8 +13,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php wp_body_open(); ?>
 	<div id="main-content" class="ktk-storefront-main">
 		<?php $public_content = KTK_Storefront::public_html_data(); ?>
+		<?php $catalog_hydration = method_exists( 'KTK_Storefront', 'catalog_hydration_html' ) ? KTK_Storefront::catalog_hydration_html( $public_content ) : null; ?>
+		<?php if ( is_string( $catalog_hydration ) ) { ?>
+		<?php echo '<div id="ktk-storefront-root" data-ktk-catalog-hydration="1">' . $catalog_hydration . '</div>'; ?>
+		<noscript><style>#ktk-storefront-root[data-ktk-catalog-hydration] .ktk-cart-link{display:none!important}</style></noscript>
+		<?php } else { ?>
 		<?php if ( $public_content ) { echo KTK_Storefront_Public_Content::render( $public_content ); } ?>
-		<?php if ( method_exists( 'KTK_Storefront', 'catalog_bootstrap_html' ) ) { echo KTK_Storefront::catalog_bootstrap_html( $public_content ); } ?>
 		<div id="ktk-storefront-root"<?php if ( $public_content ) { echo ' hidden'; } ?>>
 			<noscript>
 				<div class="ktk-storefront-noscript">
@@ -22,6 +26,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 			</noscript>
 		</div>
+		<?php } ?>
+		<?php if ( method_exists( 'KTK_Storefront', 'catalog_bootstrap_html' ) ) { echo KTK_Storefront::catalog_bootstrap_html( $public_content ); } ?>
 	</div>
 	<?php wp_footer(); ?>
 </body>

@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/class-ktk-storefront-public-content.php';
+if ( is_file( __DIR__ . '/class-ktk-storefront-catalog-view.php' ) ) { require_once __DIR__ . '/class-ktk-storefront-catalog-view.php'; }
 
 final class KTK_Storefront {
 	const QUERY_FLAG = 'ktk_storefront';
@@ -173,7 +174,7 @@ final class KTK_Storefront {
 		static $fonts_ready;
 		if ( null === $fonts_ready ) {
 			$fonts_ready = true;
-			$files = array( 'storefront.css' => 'ba5dab47a62bd425b9a1f1bf64433f7d698df1aebb2dddc3d07f4a5f56a4da3c', 'storefront-montserrat-latin.woff2' => '06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879', 'storefront-montserrat-latin-ext.woff2' => '54d9a78b7ff60b689ad9f3017ffac8547b5d871afec733f6c1c3ae36577ee504', 'storefront-oswald-latin.woff2' => '571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed', 'storefront-oswald-latin-ext.woff2' => '99016932b273efa7d55b3a0ae9fe4babc6dbdcd7539f58a742697054f89b1142' );
+			$files = array( 'storefront.css' => '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef', 'storefront-montserrat-latin.woff2' => '06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879', 'storefront-montserrat-latin-ext.woff2' => '54d9a78b7ff60b689ad9f3017ffac8547b5d871afec733f6c1c3ae36577ee504', 'storefront-oswald-latin.woff2' => '571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed', 'storefront-oswald-latin-ext.woff2' => '99016932b273efa7d55b3a0ae9fe4babc6dbdcd7539f58a742697054f89b1142' );
 			foreach ( $files as $name => $hash ) {
 				$file = dirname( __DIR__ ) . '/assets/' . $name;
 				if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== $hash ) { $fonts_ready = false; break; }
@@ -246,6 +247,12 @@ final class KTK_Storefront {
 		$payload = get_transient( 'ktk_sf_' . md5( 'product_' . $slug ) );
 		return array( 'kind' => 'product', 'product' => $product,
 			'cancellationPolicy' => is_array( $payload['storefrontConfig']['cancellationPolicy'] ?? null ) ? $payload['storefrontConfig']['cancellationPolicy'] : null );
+	}
+
+	public static function catalog_hydration_html( $data ) {
+		if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || '' === self::catalog_bootstrap_html( $data ) ) { return null; }
+		try { return KTK_Storefront_Catalog_View::render( $data ); }
+		catch ( Throwable $error ) { return null; }
 	}
 
 	/** Display the same public catalogue immediately; the client still refreshes it. */

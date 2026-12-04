@@ -12,6 +12,7 @@ export function followPublicLink(event, navigate, path) {
 export function completePublicContentHandoff(doc) {
   const fallback = doc.getElementById('ktk-storefront-public-content');
   const root = doc.getElementById('ktk-storefront-root');
+  root?.removeAttribute?.('data-ktk-catalog-hydration');
   if (!fallback || !root) return;
   root.hidden = false;
   fallback.remove();
@@ -24,7 +25,10 @@ export function readInitialCatalog(doc, location, config) {
     const base = new URL(config.baseUrl, current);
     if (current.origin !== base.origin || base.pathname.replace(/\/$/, '') !== '/staging/store2'
       || current.pathname.replace(/\/$/, '') !== base.pathname.replace(/\/$/, '')
-      || current.search || current.hash || config.path || !doc.getElementById('ktk-storefront-public-content')) return null;
+      || current.search || current.hash || config.path) return null;
+    const fallback = doc.getElementById('ktk-storefront-public-content');
+    const hydration = doc.getElementById('ktk-storefront-root')?.getAttribute?.('data-ktk-catalog-hydration') === '1';
+    if (!fallback && !hydration) return null;
     const element = doc.getElementById('ktk-storefront-catalog-bootstrap');
     if (!element || element.getAttribute('type') !== 'application/json' || element.textContent.length > 1048576) return null;
     const data = JSON.parse(element.textContent);

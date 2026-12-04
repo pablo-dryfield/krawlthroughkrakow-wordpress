@@ -26,6 +26,21 @@ test('only the initial route-bound public catalogue can seed its existing exact 
   assert.equal(readFixture(f), null, 'SPA return after public handoff never reuses the initial snapshot');
 });
 
+test('hydratable catalogue data is available only before the initial handoff', () => {
+  const f = catalogFixture(); f.removePublic();
+  let marker = '1';
+  const root = {getAttribute: () => marker, removeAttribute: () => {marker = null;}};
+  const lookup = f.doc.getElementById;
+  f.doc.getElementById = id => id === 'ktk-storefront-root' ? root : lookup(id);
+  assert.deepEqual(readFixture(f), f.data.products);
+  completePublicContentHandoff(f.doc);
+  assert.equal(marker, null);
+  assert.equal(readFixture(f), null, 'Returning through the SPA fetches current catalogue data');
+  marker = '0'; assert.equal(readFixture(f), null);
+  marker = '1'; f.location.href += '?utm_source=test';
+  assert.equal(readFixture(f), null, 'A cached clean document never seeds a query route');
+});
+
 test('production, legacy/query/hash, product and foreign routes keep the existing fetch path', () => {
   for (const href of ['https://krawlthroughkrakow.com/store2/', 'https://other.test/staging/store2/', 'https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/', 'https://krawlthroughkrakow.com/staging/store2/?shared=test', 'https://krawlthroughkrakow.com/staging/store2/?utm_source=test', 'https://krawlthroughkrakow.com/staging/store2/#/cart']) {
     const f = catalogFixture(); f.location.href = href; assert.equal(readFixture(f), null, href);

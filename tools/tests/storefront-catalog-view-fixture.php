@@ -1,0 +1,7 @@
+<?php
+require __DIR__ . '/storefront-public-stubs.php';
+define('KTK_STOREFRONT_URL', 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/');
+$_SERVER['REQUEST_METHOD']='GET'; $_SERVER['QUERY_STRING']=''; $_SERVER['REQUEST_URI']='/staging/store2/';
+$data=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR);
+$html=KTK_Storefront::catalog_hydration_html($data);
+echo json_encode(array('rendered'=>is_string($html),'requests'=>$GLOBALS['requests'],'transients'=>$GLOBALS['transients']),JSON_THROW_ON_ERROR);

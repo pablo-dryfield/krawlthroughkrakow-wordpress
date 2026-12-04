@@ -1,4 +1,30 @@
-# Store performance batch — local candidate, not deployed
+# Store performance batch — implementation in progress
+
+## Current checkpoint
+
+The initial data-seed candidate `6e945cf` is installed on staging and passes normal HTTP and browser checks, but **fails mobile performance acceptance**. It is not counted as a new verified delivery. Both roadmaps remain revision193:114 staging deliveries, ten production releases and127 records. NYE photo delivery114 source closure is complete in PR172/main; this Store batch has not yet been pushed or opened as a PR.
+
+| Native local median | Before seed | After seed |
+| --- | ---: | ---: |
+| Store mobile score / LCP / TBT | 72 / 5.576s / 301ms | 70 / 5.769s / 364ms |
+| Home mobile control score / LCP / TBT | 92 / 2.492s / 253.5ms | 93 / 2.221s / 226.5ms |
+| Store desktop score / LCP / TBT | 94 / 1.624s / 0ms | 94 / 1.661s / 14ms |
+
+All24 samples, CPU benchmarks, geography/cache diagnostics and overlapping first-after-pair state reads are retained. The trace shows the seed is valid and reveals the hero earlier, but the simulated slow-network result still waits on the JavaScript dependency chain. No timing improvement is claimed for this candidate.
+
+The next local candidate generates the complete approved catalogue from a shared React presentation tree, fills escaped current public data in PHP and hydrates the existing nodes. It is restricted to the clean staging catalogue. Exact stylesheet, client and template hashes fail closed to the existing renderer. Fresh background data, retries, product reads, SPA return, cart loading, booking, checkout, pricing rules, consent and attribution retain their existing paths. Explore controls become native fragment links and photo areas become product links; their existing layout is retained with explicit block display. No server Node runtime or extra browser library is introduced.
+
+Local verification covers27 paired views at nine phone/tablet/desktop/DPR configurations, JavaScript and no-JavaScript; five error/query/hash/malformed/saved-cart states; fresh catalogue replacement and independent product/back reads;116 frontend tests;42 PHP hydration boundaries; ten changed/missing-dependency fallback tests; and the existing public, seed, performance and production-variant contracts. Source templates are generated using the locked React19.2.8 renderer. The original28 font/image outputs remain exact. Both new assets remain private local candidates until a new guarded transaction is frozen and verified.
+
+Rejected observations remain: the first media-anchor candidate collapsed card image height and failed all nine geometry pairs; a one-property display correction passes the same comparisons. A throwing browser-storage getter prevents the existing app from starting in both old and new builds. The final candidate detects that condition before hydration and preserves public catalogue HTML outside React, as the previous fallback does. This does not certify working checkout with browser storage denied. The first PHP negative fixture accidentally replaced its own query globals; that fixture error is corrected without relaxing application validation. An initial fixture URL parser lacked a base URL; that setup failure is retained.
+
+Next: freeze and back up the full server/hydration candidate, install on staging, refresh only catalogue index files and its precise edge objects, inspect actual cached HTML/provider/SEO behaviour, then repeat matched native mobile/desktop measurements. Product, checkout and whole-store cache directories must not be used for a catalogue-only refresh. Count a delivery and update the combined report only after verified results. Wider production and zone/account changes remain separate.
+
+Private evidence: `store-staging-release/FINAL-FILE-WITNESS.json`, `STORE-NORMAL-HTTP.json`, `store-native-browser/REPORT.json`, `store-after-seed-local/CURRENT-LABS.json`, `STORE-SEED-DIAGNOSTIC.json`, `STORE-HYDRATION-SOURCE-V3.json`, `store-hydration-layout-v3/REPORT.json`, `store-hydration-states-v3/REPORT.json`, `STORE-HYDRATION-FRESHNESS-V3.json` and denied-storage controls in `C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204`. The original dirty root, owner worktrees, recovery data, D08 and discarded decisions remain untouched.
+
+## Historical initial-seed preparation
+
+The following preparation notes describe the earlier seed candidate, before its staged measurement failed. They are retained as dated evidence, not the current release status.
 
 The first twelve native local lab rows compare Store and Home using three interleaved fresh-browser runs per device. Mobile medians are Store72/LCP5.576s/TBT301ms/CLS0 versus Home92/2.492s/253.5ms; desktop94/1.624s/0ms versus Home100/0.664s/3.5ms. Store transfers about1.02MB mobile and1.91MB desktop in this cohort. These are local baseline observations, not isolated-CI acceptance or field metrics. All rows and CPU benchmarks remain.
 

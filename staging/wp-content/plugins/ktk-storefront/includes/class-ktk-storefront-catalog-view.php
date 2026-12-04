@@ -1,0 +1,112 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+/** Staging-only, source-bound initial catalogue. Booking continues in the existing app. */
+final class KTK_Storefront_Catalog_View {
+    private static function templates() {
+        static $cache = false;
+        if ( false !== $cache ) { return $cache; }
+        $cache = null;
+        $root = dirname( __DIR__ );
+        $file = __DIR__ . '/catalog-view-manifest.php';
+        if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536 ) { return null; }
+        try {
+            $manifest = require $file;
+            if ( ! is_array( $manifest ) || ( $manifest['version'] ?? null ) !== 1
+                || ( $manifest['featuredNames'] ?? null ) !== array( 'Pub Crawl', 'Boat Party', 'Food Tour Krakow' )
+                || array_keys( $manifest['assets'] ?? array() ) !== array( 'assets/storefront.js', 'assets/storefront.css' )
+                || array_keys( $manifest['templates'] ?? array() ) !== array( 'view', 'card', 'feature' ) ) { return null; }
+            foreach ( $manifest['assets'] as $name => $hash ) {
+                $asset = $root . '/' . $name;
+                if ( ! is_string( $hash ) || ! preg_match( '/^[a-f0-9]{64}$/D', $hash ) || ! is_file( $asset ) || is_link( $asset ) || ! hash_equals( $hash, hash_file( 'sha256', $asset ) ) ) { return null; }
+            }
+            $templates = array();
+            foreach ( $manifest['templates'] as $name => $entry ) {
+                if ( ( $entry['file'] ?? '' ) !== 'catalog-' . $name . '-template.php'
+                    || ! is_string( $entry['sha256'] ?? null ) || ! preg_match( '/^[a-f0-9]{64}$/D', $entry['sha256'] )
+                    || ! is_string( $entry['htmlSHA256'] ?? null ) || ! preg_match( '/^[a-f0-9]{64}$/D', $entry['htmlSHA256'] ) ) { return null; }
+                $path = __DIR__ . '/' . $entry['file'];
+                if ( ! is_file( $path ) || is_link( $path ) || filesize( $path ) !== ( $entry['bytes'] ?? null ) || filesize( $path ) > 131072 || ! hash_equals( $entry['sha256'], hash_file( 'sha256', $path ) ) ) { return null; }
+                $html = require $path;
+                if ( ! is_string( $html ) || ! hash_equals( $entry['htmlSHA256'], hash( 'sha256', $html ) ) || preg_match( '/<script\b|\bon[a-z]+\s*=/i', $html ) ) { return null; }
+                $templates[$name] = $html;
+            }
+            $cache = array( 'templates' => $templates, 'featuredNames' => $manifest['featuredNames'] );
+        } catch ( Throwable $error ) { return null; }
+        return $cache;
+    }
+
+    private static function cover( $product ) {
+        if ( ! is_array( $product ) ) { return ''; }
+        if ( ! empty( $product['imageUrl'] ) && is_string( $product['imageUrl'] ) ) { return $product['imageUrl']; }
+        foreach ( is_array( $product['images'] ?? null ) ? $product['images'] : array() as $image ) {
+            $url = is_string( $image ) ? $image : ( is_array( $image ) ? ( $image['url'] ?? '' ) : '' );
+            if ( is_string( $url ) && '' !== $url ) { return $url; }
+        }
+        return '';
+    }
+
+    private static function amount( $product ) {
+        return 'PLN' . "\xC2\xA0" . number_format( (float) $product['price']['amount'], 2, '.', ',' );
+    }
+
+    private static function href( $product ) {
+        return home_url( '/store2/' . $product['slug'] . '/' );
+    }
+
+    private static function media( $product, $index, $asset_base ) {
+        $url = self::cover( $product );
+        $attrs = KTK_Storefront_Public_Content::catalog_image_attributes( $product, $url, $index, $asset_base );
+        // The client has no intrinsic-size attributes for unregistered photos.
+        if ( ! str_contains( $attrs, ' srcset=' ) ) { $attrs = ''; }
+        return '<a class="ktk-product-card__media" href="' . esc_url( self::href( $product ) ) . '" aria-label="' . esc_attr( $product['name'] ) . '"><img src="' . esc_url( $url ) . '"' . $attrs
+            . ' alt="' . esc_attr( $product['name'] . ' experience in Krakow' ) . '" loading="' . ( 0 === $index ? 'eager' : 'lazy' ) . '"'
+            . ( 0 === $index ? ' fetchpriority="high"' : '' ) . ' decoding="async" data-no-lazy="1"><span>' . esc_html( $product['productType']['name'] ) . '</span></a>';
+    }
+
+    public static function render( $data ) {
+        if ( home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/' || site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+            || '1' !== (string) get_query_var( 'ktk_storefront' ) || '' !== trim( (string) get_query_var( 'ktk_storefront_path' ), '/' )
+            || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) || ! empty( $_SERVER['QUERY_STRING'] )
+            || ! in_array( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), array( '/staging/store2', '/staging/store2/' ), true )
+            || ! defined( 'KTK_STOREFRONT_URL' ) || KTK_STOREFRONT_URL !== 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/'
+            || ! is_array( $data ) || ( $data['kind'] ?? '' ) !== 'catalog' || ! is_array( $data['products'] ?? null ) || ! $data['products'] || count( $data['products'] ) > 200 ) { return null; }
+        $bundle = self::templates();
+        if ( null === $bundle ) { return null; }
+        $products = array_values( $data['products'] ); $ids = array(); $slugs = array();
+        foreach ( $products as $product ) {
+            $cover = self::cover( $product ); $parts = parse_url( $cover );
+            if ( ! is_array( $product ) || ! is_int( $product['id'] ?? null ) || $product['id'] <= 0 || isset( $ids[$product['id']] )
+                || ! is_string( $product['slug'] ?? null ) || ! preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $product['slug'] ) || isset( $slugs[$product['slug']] )
+                || ! is_string( $product['name'] ?? null ) || '' === trim( $product['name'] ) || strlen( $product['name'] ) > 1000
+                || ! is_string( $product['productType']['name'] ?? null ) || '' === $product['productType']['name']
+                || ! ( is_int( $product['price']['amount'] ?? null ) || is_float( $product['price']['amount'] ?? null ) ) || ! is_finite( (float) $product['price']['amount'] ) || $product['price']['amount'] < 0 || ( $product['price']['currency'] ?? '' ) !== 'PLN'
+                || ! is_array( $parts ) || ( $parts['scheme'] ?? '' ) !== 'https' || empty( $parts['host'] ) || isset( $parts['user'] ) || isset( $parts['pass'] ) ) { return null; }
+            $ids[$product['id']] = true; $slugs[$product['slug']] = true;
+        }
+        $features = array();
+        foreach ( $bundle['featuredNames'] as $name ) {
+            foreach ( $products as $product ) { if ( $product['name'] === $name ) { $features[] = $product; break; } }
+        }
+        $first = $features[0] ?? $products[0]; $feature_html = '';
+        foreach ( $features as $index => $product ) {
+            $positive = $product['price']['amount'] > 0;
+            $feature_html .= strtr( $bundle['templates']['feature'], array(
+                '__KTK_FEATURE_INDEX__' => (string) ( $index + 1 ), '__KTK_FEATURE_HREF__' => esc_url( self::href( $product ) ),
+                '__KTK_FEATURE_NAME__' => esc_html( $product['name'] ), '__KTK_FEATURE_TYPE__' => esc_html( $product['productType']['name'] ),
+                '__KTK_FEATURE_PRICE_PREFIX__' => $positive ? 'from' : 'open', '__KTK_FEATURE_PRICE__' => esc_html( $positive ? self::amount( $product ) : 'See options' ),
+            ) );
+        }
+        $cards = '';
+        foreach ( $products as $index => $product ) {
+            $price = KTK_Storefront_Public_Content::past_campaign( $product ) ? 'Past event - next dates TBA' : 'From ' . self::amount( $product );
+            $cards .= strtr( $bundle['templates']['card'], array(
+                '__KTK_CARD_HREF__' => esc_url( self::href( $product ) ), '__KTK_CARD_NAME__' => esc_html( $product['name'] ),
+                '__KTK_CARD_TYPE__' => esc_html( $product['productType']['name'] ), '__KTK_CARD_PRICE_TEXT__' => esc_html( $price ),
+                '__KTK_CARD_MEDIA__' => self::media( $product, $index, KTK_STOREFRONT_URL . 'assets/' ),
+            ) );
+        }
+        $html = strtr( $bundle['templates']['view'], array( '__KTK_CATALOG_COUNT__' => (string) count( $products ), '__KTK_FIRST_HREF__' => esc_url( self::href( $first ) ), '__KTK_FEATURE_TICKETS__' => $feature_html, '__KTK_CARDS__' => $cards ) );
+        return preg_match( '/__KTK_[A-Z_]+__/', $html ) || strlen( $html ) > 1048576 ? null : $html;
+    }
+}
