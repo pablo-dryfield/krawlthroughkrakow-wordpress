@@ -16,7 +16,7 @@
         "code-page registry",
         "declared sitemap"
       ],
-      "state": "local_verified",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/new-years-eve/",
@@ -33,16 +33,63 @@
         "h1Count": 1,
         "schemaJSONValid": true
       },
-      "mobile": null,
-      "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "mobile": {
+        "score": 79,
+        "LCP": 4705.4825,
+        "FCP": 1912.0545000000002,
+        "TBT": 175,
+        "CLS": 0,
+        "bytes": 618238,
+        "benchmark": 2936.5
+      },
+      "desktop": {
+        "score": 98,
+        "LCP": 1137.2245,
+        "FCP": 482.8885,
+        "TBT": 0,
+        "CLS": 0,
+        "bytes": 543723,
+        "benchmark": 2940.5
+      },
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Six before/after native documents retain title/description/headings/schema/forms/ALT/canonical and intended staging noindex; original production baseline unchanged.",
+        "evidence": "CI-AFTER-SOURCE-SEO-BINDING.json"
+      },
+      "verifiedDelivery": 114,
       "localChecks": {
         "geometryViews": 36,
         "checks": 3636,
         "buildChecks": 2320
       },
-      "baselineCohort": "CI47389917452 staging Home/NYE, 12 rows; distinct from production deployment"
+      "baselineCohort": "CI47389917452 staging Home/NYE, 12 rows; distinct from production deployment",
+      "performanceAccepted": false,
+      "performanceGaps": [
+        "Mobile median LCP4.705s exceeds2.5s aim",
+        "Mobile score79 below95 aim; unchanged homepage76 in same cohort",
+        "Before/after CPU and cold-regional-cache differences prevent causal timing attribution"
+      ],
+      "beforeMedians": {
+        "mobile-nye": {
+          "score": 97,
+          "LCP": 2419.872,
+          "FCP": 1265.8719999999998,
+          "TBT": 77,
+          "CLS": 0,
+          "bytes": 629089,
+          "benchmark": 3457.5
+        },
+        "desktop-nye": {
+          "score": 100,
+          "LCP": 618.456,
+          "FCP": 336.4745,
+          "TBT": 0,
+          "CLS": 0,
+          "bytes": 543624,
+          "benchmark": 3449
+        }
+      },
+      "afterCohort": "CI47395804221 staging, all12 rows retained"
     },
     {
       "url": "https://krawlthroughkrakow.com/store/",
@@ -4702,5 +4749,7 @@
       "seoAcceptance": null,
       "verifiedDelivery": null
     }
-  ]
+  ],
+  "stagingDeliveriesInProgramme": 1,
+  "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
