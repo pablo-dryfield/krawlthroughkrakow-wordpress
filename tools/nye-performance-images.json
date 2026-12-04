@@ -45,8 +45,28 @@
             "width": 480,
             "height": 272
           }
+        },
+        "640": {
+          "avif": {
+            "file": "media/nye-photo-9095-640-bf5cc38ef817.avif",
+            "sha256": "bf5cc38ef81796a4478eef01880bfc9115e136e5adb2c60375e48b436a5c245d",
+            "bytes": 27956,
+            "width": 640,
+            "height": 362
+          },
+          "webp": {
+            "file": "media/nye-photo-9095-640-3b5bb0a5a752.webp",
+            "sha256": "3b5bb0a5a752ef2a93761ae2201d9ba8ea27ebe497223e0ded6a57ffafc80f93",
+            "bytes": 50998,
+            "width": 640,
+            "height": 362
+          }
         }
-      }
+      },
+      "displaySizes": [
+        "(max-width: 980px) min(80vw, 712px), min(23.74vw, 569.6px)",
+        "(max-width: 980px) min(80vw, 712px), min(37.8vw, 712px)"
+      ]
     },
     {
       "className": "wp-image-8471",
@@ -106,8 +126,43 @@
             "width": 480,
             "height": 480
           }
+        },
+        "640": {
+          "avif": {
+            "file": "media/nye-photo-8471-640-a54fe76162c5.avif",
+            "sha256": "a54fe76162c5dc005a4c5bcf1587afeaa96e126189be30861e7abfc15849dad5",
+            "bytes": 40172,
+            "width": 640,
+            "height": 640
+          },
+          "webp": {
+            "file": "media/nye-photo-8471-640-69d93ed82c9e.webp",
+            "sha256": "69d93ed82c9eb72784c376b92765b486bd0696a248e3764d8ac1404e28a27852",
+            "bytes": 69282,
+            "width": 640,
+            "height": 640
+          }
+        },
+        "800": {
+          "avif": {
+            "file": "media/nye-photo-8471-800-d90c5a59fc13.avif",
+            "sha256": "d90c5a59fc13a5a8b6c5b0f86bb299af98eedfbd9f308b3cced96c211088b1d7",
+            "bytes": 56049,
+            "width": 800,
+            "height": 800
+          },
+          "webp": {
+            "file": "media/nye-photo-8471-800-0016d1214bbd.webp",
+            "sha256": "0016d1214bbdfcb4bc39d2ebe999262a58e3f80f78fdfe5301b7c0438a4c45d9",
+            "bytes": 95736,
+            "width": 800,
+            "height": 800
+          }
         }
-      }
+      },
+      "displaySizes": [
+        "(max-width: 980px) 80vw, min(23.74vw, 569.6px)"
+      ]
     },
     {
       "className": "wp-image-9097",
@@ -183,8 +238,44 @@
             "width": 480,
             "height": 320
           }
+        },
+        "640": {
+          "avif": {
+            "file": "media/nye-photo-9097-640-1c87acd1f3b6.avif",
+            "sha256": "1c87acd1f3b61931e6bf0235e58402ec886a8daee6b948a45564d3d54aa56974",
+            "bytes": 31671,
+            "width": 640,
+            "height": 427
+          },
+          "webp": {
+            "file": "media/nye-photo-9097-640-bcd6ce7a14ac.webp",
+            "sha256": "bcd6ce7a14ac125f33e112f7798542ee6688e4eaaae87381ddde8da12d814dc1",
+            "bytes": 57692,
+            "width": 640,
+            "height": 427
+          }
+        },
+        "800": {
+          "avif": {
+            "file": "media/nye-photo-9097-800-61fa4e8be99b.avif",
+            "sha256": "61fa4e8be99be7d88a2d1adc02d977d5c41846e9dea6edec54999d80b9312e57",
+            "bytes": 44576,
+            "width": 800,
+            "height": 533
+          },
+          "webp": {
+            "file": "media/nye-photo-9097-800-58f17cd69692.webp",
+            "sha256": "58f17cd69692a65048ca4b6b34a308dd5359789e3af982550ab54ccb94169ce9",
+            "bytes": 82914,
+            "width": 800,
+            "height": 533
+          }
         }
-      }
+      },
+      "displaySizes": [
+        "(max-width: 980px) 80vw, min(23.74vw, 569.6px)",
+        "(max-width: 980px) 80vw, min(37.8vw, 907.2px)"
+      ]
     }
   ],
   "files": [
@@ -349,6 +440,126 @@
       "bytes": 36080,
       "width": 480,
       "height": 320
+    },
+    {
+      "source": "media/3209fe7f1252-0b.jpg",
+      "sourceSHA256": "d2db982d06cafcc7d0597ef48a3a6af6e19cde58d39d83ce5ad95f15869ec201",
+      "sourceWidth": 712,
+      "sourceHeight": 403,
+      "resample": "LANCZOS",
+      "file": "media/nye-photo-9095-640-bf5cc38ef817.avif",
+      "sha256": "bf5cc38ef81796a4478eef01880bfc9115e136e5adb2c60375e48b436a5c245d",
+      "bytes": 27956,
+      "width": 640,
+      "height": 362
+    },
+    {
+      "source": "media/3209fe7f1252-0b.jpg",
+      "sourceSHA256": "d2db982d06cafcc7d0597ef48a3a6af6e19cde58d39d83ce5ad95f15869ec201",
+      "sourceWidth": 712,
+      "sourceHeight": 403,
+      "resample": "LANCZOS",
+      "file": "media/nye-photo-9095-640-3b5bb0a5a752.webp",
+      "sha256": "3b5bb0a5a752ef2a93761ae2201d9ba8ea27ebe497223e0ded6a57ffafc80f93",
+      "bytes": 50998,
+      "width": 640,
+      "height": 362
+    },
+    {
+      "source": "media/bf601e6637cc-66496995_502027953965028_2800545050399144406_n.jpg",
+      "sourceSHA256": "52abf2b513bc171a578924271cda82b1eb4cb7cf19d162da4b536ac84c69d93e",
+      "sourceWidth": 1080,
+      "sourceHeight": 1080,
+      "resample": "LANCZOS",
+      "file": "media/nye-photo-8471-640-a54fe76162c5.avif",
+      "sha256": "a54fe76162c5dc005a4c5bcf1587afeaa96e126189be30861e7abfc15849dad5",
+      "bytes": 40172,
+      "width": 640,
+      "height": 640
+    },
+    {
+      "source": "media/bf601e6637cc-66496995_502027953965028_2800545050399144406_n.jpg",
+      "sourceSHA256": "52abf2b513bc171a578924271cda82b1eb4cb7cf19d162da4b536ac84c69d93e",
+      "sourceWidth": 1080,
+      "sourceHeight": 1080,
+      "resample": "LANCZOS",
+      "file": "media/nye-photo-8471-640-69d93ed82c9e.webp",
+      "sha256": "69d93ed82c9eb72784c376b92765b486bd0696a248e3764d8ac1404e28a27852",
+      "bytes": 69282,
+      "width": 640,
+      "height": 640
+    },
+    {
+      "source": "media/bf601e6637cc-66496995_502027953965028_2800545050399144406_n.jpg",
+      "sourceSHA256": "52abf2b513bc171a578924271cda82b1eb4cb7cf19d162da4b536ac84c69d93e",
+      "sourceWidth": 1080,
+      "sourceHeight": 1080,
+      "resample": "LANCZOS",
+      "file": "media/nye-photo-8471-800-d90c5a59fc13.avif",
+      "sha256": "d90c5a59fc13a5a8b6c5b0f86bb299af98eedfbd9f308b3cced96c211088b1d7",
+      "bytes": 56049,
+      "width": 800,
+      "height": 800
+    },
+    {
+      "source": "media/bf601e6637cc-66496995_502027953965028_2800545050399144406_n.jpg",
+      "sourceSHA256": "52abf2b513bc171a578924271cda82b1eb4cb7cf19d162da4b536ac84c69d93e",
+      "sourceWidth": 1080,
+      "sourceHeight": 1080,
+      "resample": "LANCZOS",
+      "file": "media/nye-photo-8471-800-0016d1214bbd.webp",
+      "sha256": "0016d1214bbdfcb4bc39d2ebe999262a58e3f80f78fdfe5301b7c0438a4c45d9",
+      "bytes": 95736,
+      "width": 800,
+      "height": 800
+    },
+    {
+      "source": "media/dfebece83b66-02A1289-scaled.jpg",
+      "sourceSHA256": "4be988ddb1154d5f98d7c0e7e40b012c1b83500908702514006efea643416fb3",
+      "sourceWidth": 2560,
+      "sourceHeight": 1707,
+      "resample": "LANCZOS",
+      "file": "media/nye-photo-9097-640-1c87acd1f3b6.avif",
+      "sha256": "1c87acd1f3b61931e6bf0235e58402ec886a8daee6b948a45564d3d54aa56974",
+      "bytes": 31671,
+      "width": 640,
+      "height": 427
+    },
+    {
+      "source": "media/dfebece83b66-02A1289-scaled.jpg",
+      "sourceSHA256": "4be988ddb1154d5f98d7c0e7e40b012c1b83500908702514006efea643416fb3",
+      "sourceWidth": 2560,
+      "sourceHeight": 1707,
+      "resample": "LANCZOS",
+      "file": "media/nye-photo-9097-640-bcd6ce7a14ac.webp",
+      "sha256": "bcd6ce7a14ac125f33e112f7798542ee6688e4eaaae87381ddde8da12d814dc1",
+      "bytes": 57692,
+      "width": 640,
+      "height": 427
+    },
+    {
+      "source": "media/dfebece83b66-02A1289-scaled.jpg",
+      "sourceSHA256": "4be988ddb1154d5f98d7c0e7e40b012c1b83500908702514006efea643416fb3",
+      "sourceWidth": 2560,
+      "sourceHeight": 1707,
+      "resample": "LANCZOS",
+      "file": "media/nye-photo-9097-800-61fa4e8be99b.avif",
+      "sha256": "61fa4e8be99be7d88a2d1adc02d977d5c41846e9dea6edec54999d80b9312e57",
+      "bytes": 44576,
+      "width": 800,
+      "height": 533
+    },
+    {
+      "source": "media/dfebece83b66-02A1289-scaled.jpg",
+      "sourceSHA256": "4be988ddb1154d5f98d7c0e7e40b012c1b83500908702514006efea643416fb3",
+      "sourceWidth": 2560,
+      "sourceHeight": 1707,
+      "resample": "LANCZOS",
+      "file": "media/nye-photo-9097-800-58f17cd69692.webp",
+      "sha256": "58f17cd69692a65048ca4b6b34a308dd5359789e3af982550ab54ccb94169ce9",
+      "bytes": 82914,
+      "width": 800,
+      "height": 533
     }
   ],
   "background": [
@@ -419,5 +630,6 @@
         686
       ]
     }
-  ]
+  ],
+  "responsiveSizing": "Measured 80vw mobile row and existing desktop three/two-column limits; keep the712px source at its existing intrinsic cap, preserving original dimensions and crop."
 }

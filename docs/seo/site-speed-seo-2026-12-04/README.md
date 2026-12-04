@@ -1,0 +1,71 @@
+# Website speed and technical SEO programme — 4 December 2026
+
+## Verified staging image delivery — revision193
+
+Delivery114 verifies capped NYE responsive photo sizing on staging from fb07394. Ten intermediate AVIF/WebP derivatives and two existing application files preserve approved copy, framing, layout, shared scripts/styles, forms and booking behavior. Local comparison passes3636 checks/36 views; hosted322 checks/20 views,18 normal HTTP responses/nine warmed HITs and ten asset-byte reads pass. Final independent readback verifies12 targets,2539 other captured staging files,2539 production files, selected staging state and six prior receipt hashes; all34 own helper/temp paths are absent and the16-member recovery archive reopens. Selected gallery payload falls169136 to99799B(41.0%); native initial transfer falls629089 to618238B(1.7%). Before/after native NYE mobile medians are97/2.420s/77ms versus79/4.705s/175ms, with CLS0; desktop100/0.618s versus98/1.137s. The unchanged homepage also slows, runner benchmarks fall about15%, and two after-hero requests are cold MISSes in different US locations. Absolute mobile LCP and score aims remain open; no timing gain is certified. Both roadmaps are revision193:114 staging deliveries, ten production releases and127 records. Original criteria/batches, D08, retained data and closed decisions stay exact.
+
+This is a verified image-data/layout delivery, not whole-route speed acceptance. All24 raw before/after rows, six source-bound NYE after documents, every slower sample and benchmarks remain. Investigate geographically cold hero delivery; the reviewed zone-wide Smart Tiered Cache exception awaits an owner decision. A separate six-row local Google-loader hold experiment is promising but is not a deployable/account change. Continue Store, product28, product32 and every remaining public route. No production upload/account setting/real message/order occurred. Normal consolidated source/PR/main checks follow independently. Field p75/INP, rankings, conversions and universal scores are not certified.
+
+The before cohort is [47389917452](https://github.com/pablo-dryfield/krawlthroughkrakow-wordpress/actions/runs/47389917452); after is [47395804221](https://github.com/pablo-dryfield/krawlthroughkrakow-wordpress/actions/runs/47395804221). Each contains three interleaved fresh-browser Home/NYE pairs per device, actual SDK initialization and zero forwarded writes; 112 independent raw/median checks pass per cohort. NYE passes all eight retained relative checks in the after cohort, but its 4.705s mobile LCP exceeds the 2.5s aim. Both devices' slower observations remain. These cohorts use Lighthouse simulated throttling; the Google hold diagnostic uses actual DevTools throttling and must not be mixed into their medians.
+
+At390px/DPR1.75, five scrolled gallery image elements share three unique photo resources:169136→99799B, saving69337B. This41% is selected gallery-photo data, not the entire page or LCP. The native first-load median transfer saving is only1.7%. The logo remains original because resized trials grew. The uncapped712px-image layout regression, original preview setup errors and all rejected outputs are retained.
+
+Two actual cold hero MISSes (DFW753ms/ATL594ms to headers) contrast with the later DFW58ms HIT. The hero already has High priority, a matching preload and120-day public headers. Read-only Cloudflare checks find Tiered Cache/Smart Topology off. No cache eligibility, rule, account setting, media object, subscription or gateway configuration is changed. See [the prepared exception](TIERED-CACHE-PROPOSAL.md); other work continues independently.
+
+Six counterbalanced local fresh-browser runs delay the same Google SDK by at most150ms, with successful initialization and no writes. Median local actual-throttling LCP moves2343→2293ms, TBT541→489ms, with all pairs retained. This is diagnostic only: Cloudflare injects the loader zone-wide, its existing priority is already Low, and no frontend/provider scheduling change is delivered.
+
+The final private acceptance is `PHOTO-DELIVERY-ACCEPTANCE.json`; source/SEO binding is `CI-AFTER-SOURCE-SEO-BINDING.json`; installed-byte/helper/recovery proof is `staging-release/FINAL-FILE-WITNESS.json`. The combined report is `C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204/report-photo-delivery.html`. Earlier sections below retain their dated preparation scopes.
+
+The owner authorises a sustained, page-by-page improvement programme, using the approved homepage as the comparison standard. This is an active worklist, not a verified delivery or a claim that every page is fast.
+
+## Delivery order
+
+| Order | Scope | Current status |
+| --- | --- | --- |
+| 1 | NYE landing page: responsive photo/logo sizing, Google startup experiments, inconsistent hero delivery | Baseline reviewed; implementation started |
+| 2 | Store and its catalogue aliases | Inventory pending |
+| 3 | Pub Crawl product | Inventory pending |
+| 4 | NYE Pub Crawl product | Inventory pending |
+| 5 | Other products, content pages, articles and archive templates | Inventory pending |
+
+`progress.json` will record each discovered public route, its canonical/redirect role, technical SEO intent, measurements, changes and acceptance. A sitemap or registry entry is discovery evidence, not proof of acceptance. Aliases, intentional noindex pages, transactional states and calendar/query variants are identified separately.
+
+## Acceptance
+
+- Preserve approved wording, visual design, image framing, dates, prices and inclusions. Retain accessible navigation, keyboard controls, responsive layouts and no-JavaScript fallbacks.
+- Use at least three fresh-browser mobile and desktop runs per measured route, retaining every sample, settings, dependency versions, benchmark and request outcomes. Compare the homepage on the same runner, using the same measurement method. Prefer scores of 95 or better and pursue reproducible improvements toward 100; do not promise a universal score.
+- Aim for median lab LCP at or below 2.5 seconds, CLS at or below 0.1 and TBT at or below 200 ms, without a material regression against matched controls. These lab checks do not certify real-user INP or field p75 Core Web Vitals. Slower samples and missed targets remain explicit.
+- Check status/redirects, intended indexability, canonical, title/description, heading structure, rendered content, structured data and internal destinations. Staging remains noindex; intentional legal/utility/archive exceptions retain their approved intent. No keyword, ranking or conversion guarantee is inferred from a score.
+- Keep booking, date/quantity/add-on controls, checkout, enquiry forms, consent choices and withdrawal, attribution and existing provider configuration functional. Browser performance tests block collection, writes, real orders, messages and provider conversion events. Functional tests use isolated fixtures for mutation paths.
+- Implement and verify on staging before any wider production promotion. Production/account changes retain their specific authorisation boundaries. Cloudflare's zone-wide tag gateway is not a staging-only configuration switch.
+- Publish both roadmap updates only after actual delivery verification. Complete the normal consolidated commit/PR/main checks for each delivery batch. Append results to the combined before/after HTML report while preserving earlier evidence.
+
+Original ticket criteria, historical batches, D08, retained recovery data and owner-discarded decisions remain intact. Missing measurements are pending, not passed. A change rejected by repeated comparisons remains a documented experiment.
+
+## Starting evidence
+
+The verified production release at `fb1a7425cfdc350c64b19b92b00ca91e8e27101f` has NYE lab medians of mobile 92 / LCP 3.235 s / TBT 110 ms / CLS 0 and desktop 100 / LCP 0.815 s / TBT 0 / CLS 0. These are the retained 4 December deployment measurements, not a new speed test for this programme.
+
+The retained audit identifies oversized 980px lower-page photos, an oversized mobile logo, a 205 KB Google loader and variable hero request duration. Image-delivery and JavaScript savings are estimates requiring controlled testing. Render-blocking CSS has zero estimated delay in the latest three NYE runs.
+
+Private working evidence: `C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204/`. Previous production deployment and the combined report remain in `C:/Users/pjcam/.codex/tmp/ktk-nye-production-20261204/`.
+
+## First image experiments
+
+Ten additional 640/800px photo variants reproduce with the existing AVIF 55/WebP 82 settings and preserve the original framing. The proposed slot sizes use the measured mobile row and existing desktop column widths. Canonical regeneration, refreshed current/expired CSS/glyph coverage, layout comparisons and hosted timing acceptance remain pending.
+
+The first resized logo trials are rejected: their transparency encoding makes the 128/192px variants larger than the existing11,344-byte original. Original logo bytes remain; estimated Lighthouse savings are not assumed to be achievable. The existing Google gateway script already has Low priority, and the hero High. Startup scheduling remains an experiment; the zone-wide gateway is unchanged.
+
+The first layout comparison exposed upscaling of the existing712px image at 980px: an 80vw source-size hint exceeded its intrinsic display width, increasing photo height by about 41px. The revised hints retain that 712px cap and the measured desktop column limits. The failed observation remains; no tolerance is relaxed and no hosting upload has occurred.
+
+## Fresh staging control, before this image delivery
+
+Read-only CI 47389917452 completes 12 native rows on currentmain. All documents are HITs and the existing Google SDK loads and initializes, with zero forwarded writes. An independent 112 raw metric/median check verifies Home mobile 97/LCP2.411s/TBT73.5ms/CLS0.006196 and NYE mobile 97/LCP2.420s/TBT77ms/CLS0; desktop 100 on both, NYE LCP0.618s. All 8 relative checks and both absolute mobile aims pass. This is a new staging baseline before the image change, not a production retest or delivery acceptance. All slower rows and worker benchmarks remain.
+
+Public WordPress collections also enumerate 24 pages and 57 posts, all already covered by the 155-route worklist. Offline anchor discovery finds only the Cloudflare email-protection utility outside that list; it is not a content page. The full report remains pending verified delivery.
+
+## Frozen local image candidate
+
+The capped candidate passes 3,636 paired layout/content/link checks across 36 actual JS/no-JS phone, tablet and desktop views. The 116-page build passes 2,320 checks; 21 focused Node contracts and PHP style 44, consent-CSS 23, renderer 1,830 and lifecycle 151 checks pass. Fresh coverage covers 18 current/expired views, both full stylesheets and all 15 existing glyphs. Two existing application files change; ten photo derivatives are added. Shared scripts/styles, all original photos, source copy and other application files remain. No staging acceptance or delivery counter is inferred from this local result.
+
+Three production hero-asset reads from Warsaw are cache HITs, byte-exact at 45,897 B, with current 120-day public cache headers. This diagnostic does not reproduce the earlier slow CI image request and does not justify a cache-policy or account change. Other locations and field visits are not certified.

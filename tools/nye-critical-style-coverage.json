@@ -3,7 +3,7 @@
   "key": "new-years-eve",
   "source": "styles/d1aa0e502d5f595b87ca.css",
   "sourceSHA256": "d1aa0e502d5f595b87ca9ad068730b4df6de0c2114081473a8eda2e041623770",
-  "bodySHA256": "945ef84c8be1a86b7e1c72829a9c2cef34b4252b0a2d902430c343144a075320",
+  "bodySHA256": "3132debfb3181e5c554caaf093051a938f9b774b8bceed5dac639835945c3da6",
   "runtimeSHA256": "2da2ee8bd66cf9af479777fef6dcd7306b02b881b0431d1a81a03b2a4148f7a3",
   "views": [
     {
@@ -1632,5 +1632,5 @@
     }
   ],
   "forwardedWrites": 0,
-  "scope": "Local current/expired full-page, responsive, dropdown/overflow, hover/focus coverage. Complete stylesheets remain the public fallback; this is not native performance evidence."
+  "scope": "Local current/expired full-page, responsive, dropdown/overflow, hover/focus coverage after responsive image slot changes. Complete stylesheets remain the public fallback; this is not native performance evidence."
 }

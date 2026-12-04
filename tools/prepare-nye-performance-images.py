@@ -12,7 +12,12 @@ def store(record,raw):
 for record in manifest['files']:
  original=(base/record['source']).read_bytes();assert sha(original)==record['sourceSHA256']
  with Image.open(BytesIO(original))as image:
-  image=image.convert('RGB');assert image.size==(record['width'],record['height']);out=BytesIO()
+  image=image.convert('RGB')
+  if record.get('resample'):
+   assert record['resample']=='LANCZOS'and image.size==(record['sourceWidth'],record['sourceHeight'])and record['width']<image.width
+   assert record['height']==round(image.height*record['width']/image.width)
+   image=image.resize((record['width'],record['height']),Image.Resampling.LANCZOS)
+  assert image.size==(record['width'],record['height']);out=BytesIO()
   image.save(out,format='AVIF',quality=55,speed=6)if record['file'].endswith('.avif')else image.save(out,format='WEBP',quality=82,method=6)
   store(record,out.getvalue())
 original=(base/'media/c3ba6f2526c9-edited-header.jpg').read_bytes();assert sha(original)==manifest['backgroundSourceSHA256']
@@ -26,4 +31,4 @@ with Image.open(BytesIO(original))as image:
   photo=image.resize(tuple(record['sourceScaled']),Image.Resampling.LANCZOS).crop(tuple(record['crop']));assert photo.size==(824,686)and record['maxViewport']==480
   out=BytesIO();photo.save(out,format='AVIF',quality=45,speed=6)if record['file'].endswith('.avif')else photo.save(out,format='WEBP',quality=75,method=6)
   store(record,out.getvalue())
-print('Reproduced24 reviewed NYE derivatives; all original images retained.')
+print(f"Reproduced{len(manifest['files'])+len(manifest['background'])+len(manifest['phoneCrop'])} reviewed NYE derivatives; all original images retained.")

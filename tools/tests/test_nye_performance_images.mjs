@@ -64,3 +64,10 @@ test('missing or duplicate photo identities cannot widen the operation',()=>{
     assert.throws(()=>reviseNyePerformanceImages({key:'new-years-eve',images:[manifest.images[0],manifest.images[0]]}),/Distinct NYE photo identities/);
   }finally{globalThis.document=old;}
 });
+
+test('changed slot sizing rejects all photo writes before touching the DOM',()=>{
+  const old=globalThis.document;let writes=0;
+  const images=structuredClone(manifest.images);images[0].displaySizes=['100vw','100vw'];
+  globalThis.document={querySelectorAll:()=>Array.from({length:images[0].expectedCount},()=>({replaceWith(){writes++;}}))};
+  try{assert.throws(()=>reviseNyePerformanceImages({key:'new-years-eve',images}),/Measured NYE image slot sizes required/);assert.equal(writes,0);}finally{globalThis.document=old;}
+});

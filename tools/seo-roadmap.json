@@ -3,9 +3,9 @@
   "updatedOn": "2026-12-04",
   "websiteProductionReleases": 10,
   "remainingWork": {
-    "revision": 192,
+    "revision": 193,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision192 records the independently verified NYE production promotion and exact top-of-product homepage link. Production mobile LCP/score parity remains explicitly unmet; original ticket criteria, historical batches, external gates and closed decisions stay exact.",
+    "changeRule": "Revision193 records the independently verified staging photo-data delivery and whole-site route inventory. NYE absolute mobile LCP/score acceptance remains open; production/account boundaries and all original criteria, batches and closed decisions stay exact.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,23 @@
       }
     ]
   },
-  "current": "Production release10 verifies the reviewed NYE performance promotion and homepage NYE product-top link. All34 unique targets match source;2505 other captured production application files, the selected database state, all2541 staging files, API/key/receiver state and227 prior receipt hashes are preserved. Two recovery archives reopen with53 members; all18 own helper/temporary paths are absent. Live checks pass128 browser checks/eight JavaScript/no-JavaScript views, two actual keyboard journeys with scrollY0, and60 normal HTTP responses/18 warmed HITs. The final native cohort has median NYE mobile92/LCP3.235s/TBT110ms/CLS0 versus baseline79/4.740s/87ms/0.000597; desktop100/0.815s/0ms/0 versus96/1.309s/0ms/0.049465. Mobile transfer falls36.8%, but mobile LCP and relative score parity remain unmet; blocking increases23ms while remaining below200ms. All36 production audit rows, worker benchmarks and the initial fallback/failed browser check remain. Both roadmaps are revision192:113 staging deliveries, ten production releases and126 records. Original criteria, batches, D08, retained data and closed decisions stay exact.",
+  "current": "Delivery114 verifies capped NYE responsive photo sizing on staging from fb07394. Ten intermediate AVIF/WebP derivatives and two existing application files preserve approved copy, framing, layout, shared scripts/styles, forms and booking behavior. Local comparison passes3636 checks/36 views; hosted322 checks/20 views,18 normal HTTP responses/nine warmed HITs and ten asset-byte reads pass. Final independent readback verifies12 targets,2539 other captured staging files,2539 production files, selected staging state and six prior receipt hashes; all34 own helper/temp paths are absent and the16-member recovery archive reopens. Selected gallery payload falls169136 to99799B(41.0%); native initial transfer falls629089 to618238B(1.7%). Before/after native NYE mobile medians are97/2.420s/77ms versus79/4.705s/175ms, with CLS0; desktop100/0.618s versus98/1.137s. The unchanged homepage also slows, runner benchmarks fall about15%, and two after-hero requests are cold MISSes in different US locations. Absolute mobile LCP and score aims remain open; no timing gain is certified. Both roadmaps are revision193:114 staging deliveries, ten production releases and127 records. Original criteria/batches, D08, retained data and closed decisions stay exact.",
   "deliveries": [
+    {
+      "id": "nye-photo-sizing-20261204",
+      "title": "Capped NYE photo sizing verified on staging; mobile LCP gap retained",
+      "workstreams": [
+        "D01",
+        "D02",
+        "T10"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-04",
+      "summary": "Delivery114 verifies capped NYE responsive photo sizing on staging from fb07394. Ten intermediate AVIF/WebP derivatives and two existing application files preserve approved copy, framing, layout, shared scripts/styles, forms and booking behavior. Local comparison passes3636 checks/36 views; hosted322 checks/20 views,18 normal HTTP responses/nine warmed HITs and ten asset-byte reads pass. Final independent readback verifies12 targets,2539 other captured staging files,2539 production files, selected staging state and six prior receipt hashes; all34 own helper/temp paths are absent and the16-member recovery archive reopens. Selected gallery payload falls169136 to99799B(41.0%); native initial transfer falls629089 to618238B(1.7%). Before/after native NYE mobile medians are97/2.420s/77ms versus79/4.705s/175ms, with CLS0; desktop100/0.618s versus98/1.137s. The unchanged homepage also slows, runner benchmarks fall about15%, and two after-hero requests are cold MISSes in different US locations. Absolute mobile LCP and score aims remain open; no timing gain is certified. Both roadmaps are revision193:114 staging deliveries, ten production releases and127 records. Original criteria/batches, D08, retained data and closed decisions stay exact.",
+      "remaining": "This is a verified image-data/layout delivery, not whole-route speed acceptance. All24 raw before/after rows, six source-bound NYE after documents, every slower sample and benchmarks remain. Investigate geographically cold hero delivery; the reviewed zone-wide Smart Tiered Cache exception awaits an owner decision. A separate six-row local Google-loader hold experiment is promising but is not a deployable/account change. Continue Store, product28, product32 and every remaining public route. No production upload/account setting/real message/order occurred. Normal consolidated source/PR/main checks follow independently. Field p75/INP, rankings, conversions and universal scores are not certified.",
+      "evidence": "site-speed-seo-2026-12-04/README.md"
+    },
     {
       "id": "nye-production-performance-20261204",
       "title": "NYE performance and product-top homepage link verified in production",
@@ -2271,7 +2286,7 @@
     }
   ],
   "view": {
-    "summary": "113 verified staging deliveries /126 records; ten production releases. NYE is production-verified: native mobile92/LCP3.24s/TBT110ms/medianCLS0; desktop100/LCP0.82s/CLS0. Mobile LCP and score parity remain open; source/state/cache safeguards pass.",
+    "summary": "114 verified staging deliveries /127 records; ten production releases. NYE photo data falls41% for the scrolled gallery; initial transfer falls1.7%. Mobile LCP4.705s/score79 remains a measured gap; Store/product/all-route programme active.",
     "focus": [
       "T01",
       "D01",

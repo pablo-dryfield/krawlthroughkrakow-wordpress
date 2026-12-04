@@ -1,0 +1,4755 @@
+{
+  "version": 1,
+  "active": true,
+  "sourceBaseline": "fb1a7425cfdc350c64b19b92b00ca91e8e27101f",
+  "routeCount": 155,
+  "productCount": 24,
+  "httpBaselineErrors": 0,
+  "verifiedInThisProgramme": 0,
+  "rawEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\inventory-baseline-v2",
+  "routes": [
+    {
+      "url": "https://krawlthroughkrakow.com/new-years-eve/",
+      "kind": "page",
+      "priority": 1,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "staging_delivered_with_performance_gap",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/new-years-eve/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/new-years-eve/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "New Years Eve | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": {
+        "score": 79,
+        "LCP": 4705.4825,
+        "FCP": 1912.0545000000002,
+        "TBT": 175,
+        "CLS": 0,
+        "bytes": 618238,
+        "benchmark": 2936.5
+      },
+      "desktop": {
+        "score": 98,
+        "LCP": 1137.2245,
+        "FCP": 482.8885,
+        "TBT": 0,
+        "CLS": 0,
+        "bytes": 543723,
+        "benchmark": 2940.5
+      },
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Six before/after native documents retain title/description/headings/schema/forms/ALT/canonical and intended staging noindex; original production baseline unchanged.",
+        "evidence": "CI-AFTER-SOURCE-SEO-BINDING.json"
+      },
+      "verifiedDelivery": 114,
+      "localChecks": {
+        "geometryViews": 36,
+        "checks": 3636,
+        "buildChecks": 2320
+      },
+      "baselineCohort": "CI47389917452 staging Home/NYE, 12 rows; distinct from production deployment",
+      "performanceAccepted": false,
+      "performanceGaps": [
+        "Mobile median LCP4.705s exceeds2.5s aim",
+        "Mobile score79 below95 aim; unchanged homepage76 in same cohort",
+        "Before/after CPU and cold-regional-cache differences prevent causal timing attribution"
+      ],
+      "beforeMedians": {
+        "mobile-nye": {
+          "score": 97,
+          "LCP": 2419.872,
+          "FCP": 1265.8719999999998,
+          "TBT": 77,
+          "CLS": 0,
+          "bytes": 629089,
+          "benchmark": 3457.5
+        },
+        "desktop-nye": {
+          "score": 100,
+          "LCP": 618.456,
+          "FCP": 336.4745,
+          "TBT": 0,
+          "CLS": 0,
+          "bytes": 543624,
+          "benchmark": 3449
+        }
+      },
+      "afterCohort": "CI47395804221 staging, all12 rows retained"
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store/",
+      "kind": "catalogue alias",
+      "priority": 2,
+      "sources": [
+        "explicit public entry"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/",
+        "redirects": [
+          {
+            "from": "https://krawlthroughkrakow.com/store/",
+            "status": 301,
+            "to": "https://krawlthroughkrakow.com/store2/"
+          }
+        ],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Krakow Experiences | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/",
+      "kind": "catalogue",
+      "priority": 2,
+      "sources": [
+        "explicit public entry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Krakow Experiences | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
+      "kind": "product",
+      "priority": 3,
+      "sources": [
+        "public catalogue",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/pub-crawl-28/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Pub Crawl | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
+      "kind": "product",
+      "priority": 4,
+      "sources": [
+        "public catalogue",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "NYE Pub Crawl | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/",
+      "kind": "homepage",
+      "priority": 5,
+      "sources": [
+        "explicit public entry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/"
+        ],
+        "robots": [
+          "index, follow, max-image-preview:large"
+        ],
+        "title": [
+          "Krawl Through Krakow | Best Pub Crawl in Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/2017/12/13/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/",
+      "kind": "redirect",
+      "priority": 5,
+      "sources": [
+        "registered redirect"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-nightclubs/",
+        "redirects": [
+          {
+            "from": "https://krawlthroughkrakow.com/2017/12/13/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/",
+            "status": 301,
+            "to": "https://krawlthroughkrakow.com/krakow-nightclubs/"
+          }
+        ],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-nightclubs/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Discover Krakow Nightclubs: Ultimate Guide for Party-Goers | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/2019/08/07/ultimate-seasonal-guide-to-the-best-activities-in-krakow/",
+      "kind": "redirect",
+      "priority": 5,
+      "sources": [
+        "registered redirect"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-free-activities-2/",
+        "redirects": [
+          {
+            "from": "https://krawlthroughkrakow.com/2019/08/07/ultimate-seasonal-guide-to-the-best-activities-in-krakow/",
+            "status": 301,
+            "to": "https://krawlthroughkrakow.com/krakow-free-activities-2/"
+          }
+        ],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-free-activities-2/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Free Activities: Budget-Friendly Exploration and Fun | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/2019/09/05/2681/",
+      "kind": "redirect",
+      "priority": 5,
+      "sources": [
+        "registered redirect"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/all-you-need-to-know-about-visiting-auschwitz/",
+        "redirects": [
+          {
+            "from": "https://krawlthroughkrakow.com/2019/09/05/2681/",
+            "status": 301,
+            "to": "https://krawlthroughkrakow.com/all-you-need-to-know-about-visiting-auschwitz/"
+          }
+        ],
+        "canonical": [
+          "https://krawlthroughkrakow.com/all-you-need-to-know-about-visiting-auschwitz/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Everything you need to know about visiting Auschwitz | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/2020-krakow-nightlife-guide/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/2020-krakow-nightlife-guide/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/2020-krakow-nightlife-guide/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Ultimate 2020 Krakow Nightlife Guide | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/about-us/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/about-us/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/about-us/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "About Us | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/about-us/how-to-join/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/about-us/how-to-join/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/about-us/how-to-join/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "How to Join! | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/all-you-need-to-know-about-visiting-auschwitz/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/all-you-need-to-know-about-visiting-auschwitz/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/all-you-need-to-know-about-visiting-auschwitz/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Everything you need to know about visiting Auschwitz | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/dpbowman/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/dpbowman/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/dpbowman/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by DPBowman | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/dpbowman/page/2/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/dpbowman/page/2/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/dpbowman/page/2/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by DPBowman - Page 2 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/dpbowman/page/3/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/dpbowman/page/3/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/dpbowman/page/3/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by DPBowman - Page 3 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/dpbowman/page/4/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/dpbowman/page/4/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/dpbowman/page/4/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by DPBowman - Page 4 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/dpbowman/page/5/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/dpbowman/page/5/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/dpbowman/page/5/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by DPBowman - Page 5 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/dpbowman/page/6/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/dpbowman/page/6/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/dpbowman/page/6/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by DPBowman - Page 6 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/dpbowman/page/7/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/dpbowman/page/7/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/dpbowman/page/7/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by DPBowman - Page 7 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/dpbowman/page/8/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/dpbowman/page/8/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/dpbowman/page/8/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by DPBowman - Page 8 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/dpbowman/page/9/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/dpbowman/page/9/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/dpbowman/page/9/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by DPBowman - Page 9 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/jessie/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/jessie/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/jessie/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by Jess Campbell | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/pubthroughkrakow/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/pubthroughkrakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/pubthroughkrakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by pubthroughkrakow | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/pubthroughkrakow/page/2/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/pubthroughkrakow/page/2/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/pubthroughkrakow/page/2/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by pubthroughkrakow - Page 2 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/author/thirsty/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/author/thirsty/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/author/thirsty/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles by Krusty | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/bachelor-party-organisers-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/bachelor-party-organisers-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/bachelor-party-organisers-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Bachelor Party Organisers Krakow: Unforgettable Adventures | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/best-drinking-games/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/best-drinking-games/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/best-drinking-games/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "The Best Drinking Games Selection From The Experts | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/best-hotels-in-krakow-2019-2020/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/best-hotels-in-krakow-2019-2020/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/best-hotels-in-krakow-2019-2020/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Best Hotels in Krakow in 2019 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/best-places-to-eat/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/best-places-to-eat/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/best-places-to-eat/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "The Best 2024 Places To Eat In Krakow | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/best-pub-crawls-in-europe/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/best-pub-crawls-in-europe/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/best-pub-crawls-in-europe/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Best Pub Crawls in Europe | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/blog/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/blog/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/blog/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "The Pub Crawl Blog | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/budapest-or-krakow-nightlife/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/budapest-or-krakow-nightlife/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/budapest-or-krakow-nightlife/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Budapest or Krakow Nightlife: A Tourist’s Ultimate Guide | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/drinking-games/",
+      "kind": "category archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/drinking-games/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/drinking-games/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Drinking Games Articles | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/hen-do/",
+      "kind": "category archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/hen-do/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/hen-do/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Hen do Articles | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/krakow-guides/",
+      "kind": "category archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/krakow-guides/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/krakow-guides/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Guides Articles | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/krakow-guides/page/2/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/krakow-guides/page/2/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/krakow-guides/page/2/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Guides Articles - Page 2 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/krakow-guides/page/3/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/krakow-guides/page/3/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/krakow-guides/page/3/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Guides Articles - Page 3 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/krakow-nightlife/",
+      "kind": "category archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/krakow-nightlife/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/krakow-nightlife/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Kraków Nightlife Articles | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/krakow-nightlife/page/2/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/krakow-nightlife/page/2/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/krakow-nightlife/page/2/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Kraków Nightlife Articles - Page 2 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/party-tips/",
+      "kind": "category archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/party-tips/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/party-tips/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Party Tips Articles | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/party-tips/page/2/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/party-tips/page/2/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/party-tips/page/2/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Party Tips Articles - Page 2 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/stag-do/",
+      "kind": "category archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/stag-do/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/stag-do/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Stag do Articles | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/uncategorized/",
+      "kind": "category archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/uncategorized/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/uncategorized/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Uncategorized Articles | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/uncategorized/page/2/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/uncategorized/page/2/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/uncategorized/page/2/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Uncategorized Articles - Page 2 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/uncategorized/page/3/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/uncategorized/page/3/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/uncategorized/page/3/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Uncategorized Articles - Page 3 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/uncategorized/page/4/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/uncategorized/page/4/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/uncategorized/page/4/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Uncategorized Articles - Page 4 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/category/uncategorized/page/5/",
+      "kind": "linked URL outside sitemap/API",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/category/uncategorized/page/5/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/category/uncategorized/page/5/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Uncategorized Articles - Page 5 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/contact/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/contact/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/contact/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Contact | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/escape-rooms-for-a-stag-do-in-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/escape-rooms-for-a-stag-do-in-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/escape-rooms-for-a-stag-do-in-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Escape Rooms for a Stag Do in Krakow: Discover The Ultimate Guide | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/faqs/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/faqs/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/faqs/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "FAQ’s | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/gallery/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/gallery/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/gallery/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Gallery | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/go-karting-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/go-karting-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/go-karting-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Unleash Your Inner Racer with Go Karting Krakow! | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/hen-do-ideas-abroad/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/hen-do-ideas-abroad/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/hen-do-ideas-abroad/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow: Ultimate Hen Do Ideas Abroad for a Party | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/hostel-etiquette-tips/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/hostel-etiquette-tips/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/hostel-etiquette-tips/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "7 Essential Hostel Etiquette Tips for a Memorable Stay | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/hostel-hangover-cure/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/hostel-hangover-cure/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/hostel-hangover-cure/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Hostel Hangover Cure: Surviving the Morning After in Krakow | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/how-to-join/",
+      "kind": "redirect",
+      "priority": 5,
+      "sources": [
+        "registered redirect"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/about-us/how-to-join/",
+        "redirects": [
+          {
+            "from": "https://krawlthroughkrakow.com/how-to-join/",
+            "status": 301,
+            "to": "https://krawlthroughkrakow.com/about-us/how-to-join/"
+          }
+        ],
+        "canonical": [
+          "https://krawlthroughkrakow.com/about-us/how-to-join/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "How to Join! | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/irish-bars-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/irish-bars-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/irish-bars-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Irish Bars Krakow: Krawl Through Krakow’s Exciting Nightlife | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/is-krakow-safe-for-stag/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/is-krakow-safe-for-stag/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/is-krakow-safe-for-stag/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Is Krakow Safe for Stag? Nightlife, Safety Tips & More | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/jazz-bars-in-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/jazz-bars-in-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/jazz-bars-in-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Jazz Bars in Krakow: Experience Vibrant Nightlife & Charm | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/karaoke-bars-in-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/karaoke-bars-in-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/karaoke-bars-in-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Discover the Best Karaoke Bars in Krakow for a Fun Night Out | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-activities",
+      "kind": "redirect",
+      "priority": 5,
+      "sources": [
+        "registered redirect"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/other-tours/",
+        "redirects": [
+          {
+            "from": "https://krawlthroughkrakow.com/krakow-activities",
+            "status": 301,
+            "to": "https://krawlthroughkrakow.com/other-tours/"
+          }
+        ],
+        "canonical": [
+          "https://krawlthroughkrakow.com/other-tours/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Other Tours | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-activities/",
+      "kind": "redirect",
+      "priority": 5,
+      "sources": [
+        "registered redirect"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/other-tours/",
+        "redirects": [
+          {
+            "from": "https://krawlthroughkrakow.com/krakow-activities/",
+            "status": 301,
+            "to": "https://krawlthroughkrakow.com/other-tours/"
+          }
+        ],
+        "canonical": [
+          "https://krawlthroughkrakow.com/other-tours/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Other Tours | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-bars-jewish-quarter/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-bars-jewish-quarter/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-bars-jewish-quarter/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Discover Krakow Bars: Jewish Quarter Nightlife and Culture | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-budget-activities/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-budget-activities/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-budget-activities/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Budget Activities: Fun and Affordable Explorations | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-food-truck-parks/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-food-truck-parks/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-food-truck-parks/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Discover Krakow Food Truck Parks for a Tasty Adventure | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-free-activities-2/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-free-activities-2/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-free-activities-2/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Free Activities: Budget-Friendly Exploration and Fun | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-go-karting/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-go-karting/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-go-karting/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Go Karting: Ultimate Guide for a Thrilling Night | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-hen-do/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-hen-do/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-hen-do/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Hen do | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-hen-party-reviews/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-hen-party-reviews/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-hen-party-reviews/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Hen Party Reviews: Ultimate Nightlife and Activities | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-live-music/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-live-music/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-live-music/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Live Music: Explore Top Venues & Unforgettable Nights | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-milkbars/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-milkbars/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-milkbars/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Discover Krakow Milkbars: A Revival of Authentic Polish Cuisine | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-money-saving-tips/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-money-saving-tips/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-money-saving-tips/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Money Saving Tips: Affordable Travel Guide | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-new-years-eve/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-new-years-eve/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-new-years-eve/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Why Kraków is awesome for New Years Eve | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-nightclubs/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-nightclubs/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-nightclubs/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Discover Krakow Nightclubs: Ultimate Guide for Party-Goers | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-nightlife/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-nightlife/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-nightlife/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Nightlife | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-pub-crawl/",
+      "kind": "homepage alias",
+      "priority": 5,
+      "sources": [
+        "explicit public entry"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-pub-crawl/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/"
+        ],
+        "robots": [
+          "index, follow, max-image-preview:large"
+        ],
+        "title": [
+          "Krawl Through Krakow | Best Pub Crawl in Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-safety-guide/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-safety-guide/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-safety-guide/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Kraków Safety Guide: Tips for a Fun and Secure Experience | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-shooting-range/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-shooting-range/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-shooting-range/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Shooting Range: Ultimate Tourist Guide | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-shot-bar/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-shot-bar/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-shot-bar/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Discover Krakow Shot Bar Gems: Ultimate Nightlife Guide | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-stag-activities/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-stag-activities/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-stag-activities/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Ultimate Guide to Krakow Stag Activities: Nightlife and More | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-stag-do/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-stag-do/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-stag-do/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Stag do | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-team-building-activities/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-team-building-activities/",
+        "redirects": [],
+        "canonical": [],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "8 Exciting Krakow Team Building Activities for Tourists | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-techno-clubs-2/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-techno-clubs-2/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-techno-clubs-2/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Experience Krakow Techno Clubs: A Partygoer’s Guide | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-techno-clubs/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-techno-clubs/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-techno-clubs/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Experience Krakow Techno Clubs: Ultimate Party Guide | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-weather-guide/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-weather-guide/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-weather-guide/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "The Ultimate Krakow Weather Guide! | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-wine-bars/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-wine-bars/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-wine-bars/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Discover the Best Krakow Wine Bars for a Memorable Night Out | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krakow-winter-activities/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-winter-activities/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-winter-activities/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Discover Krakow Winter Activities: Nightlife, Food & Fun | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/krawl-through-krakow-winter-newsletter/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krawl-through-krakow-winter-newsletter/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krawl-through-krakow-winter-newsletter/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krawl Through Kraków Winter Newsletter | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/life-professional-drunk/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/life-professional-drunk/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/life-professional-drunk/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Life As A Professional Drunk | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/meeting-point/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/meeting-point/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/meeting-point/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Meeting Point | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/new-years-eve-in-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/new-years-eve-in-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/new-years-eve-in-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Celebrate the Magic: Krakow’s Unforgettable Christmas, New Year’s Eve, and Vibrant Nightlife | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/other-tours/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/other-tours/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/other-tours/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Other Tours | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/otherbarcrawls/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/otherbarcrawls/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/otherbarcrawls/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Bar Crawls Around the World | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/party-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/party-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/party-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "How to party in Krakow | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/privacy-policy/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/privacy-policy/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/privacy-policy/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Privacy Policy | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/project/life-drawing-session/",
+      "kind": "redirect",
+      "priority": 5,
+      "sources": [
+        "registered redirect"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-hen-do/",
+        "redirects": [
+          {
+            "from": "https://krawlthroughkrakow.com/project/life-drawing-session/",
+            "status": 301,
+            "to": "https://krawlthroughkrakow.com/krakow-hen-do/"
+          }
+        ],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-hen-do/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Hen do | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/project/vodka-tasting-tour/",
+      "kind": "redirect",
+      "priority": 5,
+      "sources": [
+        "registered redirect"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/other-tours/",
+        "redirects": [
+          {
+            "from": "https://krawlthroughkrakow.com/project/vodka-tasting-tour/",
+            "status": 301,
+            "to": "https://krawlthroughkrakow.com/other-tours/"
+          }
+        ],
+        "canonical": [
+          "https://krawlthroughkrakow.com/other-tours/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Other Tours | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/pub-crawl-drinking-games/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/pub-crawl-drinking-games/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/pub-crawl-drinking-games/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Pub Crawl Drinking Games | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/pub-crawl-jobs/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/pub-crawl-jobs/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/pub-crawl-jobs/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Pub Crawl Jobs | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/six-reasons-you-need-to-party-with-the-krawl-through-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/six-reasons-you-need-to-party-with-the-krawl-through-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/six-reasons-you-need-to-party-with-the-krawl-through-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Six reasons you need to party with the Krawl Through Krakow! | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/spa-hotels-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/spa-hotels-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/spa-hotels-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Unwind in Style: A Tour of Spa Hotels Krakow | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/spooktacular-krakow-unveil-the-mysteries-of-halloween/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/spooktacular-krakow-unveil-the-mysteries-of-halloween/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/spooktacular-krakow-unveil-the-mysteries-of-halloween/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Spooktacular Krakow: Unveil the Mysteries of Halloween | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/sports-bar-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/sports-bar-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/sports-bar-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Exploring the Best Sports Bar Krakow: A Guide for Tourists | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/stag-do-costume/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/stag-do-costume/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/stag-do-costume/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Krakow Stag Do: Unleashing Fun with Creative Stag Do Costume Ideas | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/stag-pranks/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/stag-pranks/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/stag-pranks/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Epic Stag Pranks: Unforgettable Night in Krakow | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/stages-of-drunkenness/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/stages-of-drunkenness/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/stages-of-drunkenness/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Eleven Stages of Drunkenness | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/stagshens/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/stagshens/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/stagshens/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Stags & Hens | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/airport-transfer-42/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/airport-transfer-42/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/airport-transfer-42/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Airport Transfer | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/beauty-the-beast-stag-45/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/beauty-the-beast-stag-45/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/beauty-the-beast-stag-45/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Beauty & the Beast Stag | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/boat-party-41/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/boat-party-41/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/boat-party-41/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Boat Party | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/bottomless-brunch-29/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/bottomless-brunch-29/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/bottomless-brunch-29/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Bottomless Brunch | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/brewery-tour-40/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/brewery-tour-40/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/brewery-tour-40/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Brewery Tour | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/bubble-football-43/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/bubble-football-43/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/bubble-football-43/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Bubble Football | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/cycle-tour-50/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/cycle-tour-50/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/cycle-tour-50/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Cycle Tour | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/dwarf-arrest-38/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/dwarf-arrest-38/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/dwarf-arrest-38/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Dwarf Arrest | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/food-tour-krakow-48/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/food-tour-krakow-48/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/food-tour-krakow-48/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Food Tour Krakow | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/go-karting-30/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/go-karting-30/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/go-karting-30/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Go-Karting | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/halloween-pub-crawl-51/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/halloween-pub-crawl-51/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/halloween-pub-crawl-51/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Halloween Pub Crawl | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/kazimierz-pub-crawl-33/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/kazimierz-pub-crawl-33/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/kazimierz-pub-crawl-33/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Kazimierz Pub Crawl | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/kidnapping-stag-prank-39/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/kidnapping-stag-prank-39/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/kidnapping-stag-prank-39/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Kidnapping Stag Prank | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/krakow-late-night-bites-polish-street-food-and-drinks-tour-49/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/krakow-late-night-bites-polish-street-food-and-drinks-tour-49/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/krakow-late-night-bites-polish-street-food-and-drinks-tour-49/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Krakow: Late Night Bites Polish Street Food and Drinks Tour | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/life-drawing-session-37/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/life-drawing-session-37/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/life-drawing-session-37/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Life Drawing Session | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/morning-wake-up-47/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/morning-wake-up-47/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/morning-wake-up-47/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Morning Wake Up | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/paintball-35/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/paintball-35/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/paintball-35/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Paintball | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/party-bus-46/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/party-bus-46/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/party-bus-46/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Party Bus | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/polish-vodka-tasting-44/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/polish-vodka-tasting-44/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/polish-vodka-tasting-44/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Polish Vodka Tasting | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/private-pub-crawl-31/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/private-pub-crawl-31/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/private-pub-crawl-31/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Private Pub Crawl | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/shooting-range-34/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/shooting-range-34/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/shooting-range-34/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Shooting Range | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/store2/strip-club-36/",
+      "kind": "product",
+      "priority": 5,
+      "sources": [
+        "public catalogue"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/store2/strip-club-36/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/store2/strip-club-36/"
+        ],
+        "robots": [
+          "max-image-preview:large, index, follow"
+        ],
+        "title": [
+          "Strip Club | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/student-trips-and-parties/",
+      "kind": "redirect",
+      "priority": 5,
+      "sources": [
+        "registered redirect"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/student-trips-poland/",
+        "redirects": [
+          {
+            "from": "https://krawlthroughkrakow.com/student-trips-and-parties/",
+            "status": 301,
+            "to": "https://krawlthroughkrakow.com/student-trips-poland/"
+          }
+        ],
+        "canonical": [
+          "https://krawlthroughkrakow.com/student-trips-poland/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Student Trips Poland | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/student-trips-poland/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/student-trips-poland/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/student-trips-poland/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Student Trips Poland | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/survive-pub-crawl/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/survive-pub-crawl/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/survive-pub-crawl/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "How to Survive a Pub Crawl | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/tag/drinking-games/",
+      "kind": "tag archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/tag/drinking-games/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/tag/drinking-games/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles tagged Drinking Games | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/tag/krakow-food/",
+      "kind": "tag archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/tag/krakow-food/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/tag/krakow-food/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles tagged Krakow Food | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/tag/krakow-nightlife/",
+      "kind": "tag archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/tag/krakow-nightlife/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/tag/krakow-nightlife/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles tagged Krakow Nightlife | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/tag/krakow-party/",
+      "kind": "tag archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/tag/krakow-party/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/tag/krakow-party/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles tagged Krakow Party | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/tag/krakow/",
+      "kind": "tag archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/tag/krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/tag/krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles tagged Krakow | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/tag/krawl-through-krakow/",
+      "kind": "tag archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/tag/krawl-through-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/tag/krawl-through-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles tagged Krawl Through Krakow | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/tag/party-ideas/",
+      "kind": "tag archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/tag/party-ideas/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/tag/party-ideas/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles tagged party ideas | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/tag/pub-crawl/",
+      "kind": "tag archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/tag/pub-crawl/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/tag/pub-crawl/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles tagged Pub Crawl | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/tag/tips/",
+      "kind": "tag archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/tag/tips/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/tag/tips/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles tagged tips | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/tag/to-do-list/",
+      "kind": "tag archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/tag/to-do-list/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/tag/to-do-list/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles tagged to do list | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/tag/why-choose-us/",
+      "kind": "tag archive",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/tag/why-choose-us/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/tag/why-choose-us/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Articles tagged Why Choose Us | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/terms-and-conditions",
+      "kind": "redirect",
+      "priority": 5,
+      "sources": [
+        "registered redirect"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/terms-and-conditions/",
+        "redirects": [
+          {
+            "from": "https://krawlthroughkrakow.com/terms-and-conditions",
+            "status": 301,
+            "to": "https://krawlthroughkrakow.com/terms-and-conditions/"
+          }
+        ],
+        "canonical": [
+          "https://krawlthroughkrakow.com/terms-and-conditions/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Terms and Conditions | Krawl Through Krakow"
+        ],
+        "h1Count": 3,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/terms-and-conditions/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/terms-and-conditions/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/terms-and-conditions/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Terms and Conditions | Krawl Through Krakow"
+        ],
+        "h1Count": 3,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/testimonials/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/testimonials/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/testimonials/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Testimonials | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/the-ultimate-guide-to-dating-in-nightlife-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/the-ultimate-guide-to-dating-in-nightlife-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/the-ultimate-guide-to-dating-in-nightlife-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "The Ultimate Guide to Dating in nightlife & krakow | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "The Ultimate Guide to the Best Bars and Clubs in Krakow in 2019 | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/tour-service-disclaimer/",
+      "kind": "page",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/tour-service-disclaimer/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/tour-service-disclaimer/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Tour Service Disclaimer | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/travel-krakow-your-comprehensive-city-guide/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/travel-krakow-your-comprehensive-city-guide/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/travel-krakow-your-comprehensive-city-guide/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Travel Krakow – your comprehensive city guide! | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/ultimate-seasonal-guide-to-the-best-activities-in-krakow/",
+      "kind": "redirect",
+      "priority": 5,
+      "sources": [
+        "registered redirect"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/krakow-weather-guide/",
+        "redirects": [
+          {
+            "from": "https://krawlthroughkrakow.com/ultimate-seasonal-guide-to-the-best-activities-in-krakow/",
+            "status": 301,
+            "to": "https://krawlthroughkrakow.com/krakow-weather-guide/"
+          }
+        ],
+        "canonical": [
+          "https://krawlthroughkrakow.com/krakow-weather-guide/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "The Ultimate Krakow Weather Guide! | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/weekend-in-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/weekend-in-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/weekend-in-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Weekend In Krakow: Partying And Other 15 Top Things To Do | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/welcome-to-alcohol/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/welcome-to-alcohol/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/welcome-to-alcohol/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "The Big Prize Competition | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    },
+    {
+      "url": "https://krawlthroughkrakow.com/wheres-the-cheap-places-to-drink-in-krakow/",
+      "kind": "blog post",
+      "priority": 5,
+      "sources": [
+        "code-page registry",
+        "declared sitemap"
+      ],
+      "state": "queued",
+      "baselineHTML": {
+        "status": 200,
+        "finalURL": "https://krawlthroughkrakow.com/wheres-the-cheap-places-to-drink-in-krakow/",
+        "redirects": [],
+        "canonical": [
+          "https://krawlthroughkrakow.com/wheres-the-cheap-places-to-drink-in-krakow/"
+        ],
+        "robots": [
+          "max-image-preview:large"
+        ],
+        "title": [
+          "Where’s the Cheap Places to Drink in Krakow: Insider Tips | Krawl Through Krakow"
+        ],
+        "h1Count": 1,
+        "schemaJSONValid": true
+      },
+      "mobile": null,
+      "desktop": null,
+      "seoAcceptance": null,
+      "verifiedDelivery": null
+    }
+  ],
+  "stagingDeliveriesInProgramme": 1,
+  "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
+}
