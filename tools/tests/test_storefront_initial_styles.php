@@ -1,6 +1,7 @@
 <?php
 /** Source-bound head transformations only. No WordPress/server/network/state writes. */
 require __DIR__ . '/storefront-public-stubs.php';
+require __DIR__ . '/storefront-style-processor-stub.php';
 define('KTK_STOREFRONT_URL','https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/');
 $input=json_decode(file_get_contents(dirname(__DIR__).'/catalog-style-inputs.json'),true,512,JSON_THROW_ON_ERROR);
 $GLOBALS['bodyClasses']=$input['bodyClasses'];
@@ -26,7 +27,19 @@ foreach($input['styles']as$id=>$style){
  $old='<style id="'.$id.'">'.$style['css'].'</style>';
  foreach(array(str_replace($old,'',$head),str_replace($old,$old.$old,$head),str_replace($old,str_replace('</style>',' </style>',$old),$head))as$bad)css_check(KTK_Storefront_Catalog_View::initial_head($bad)===$bad,'Missing, duplicate or changed live style falls back atomically');
 }
-foreach(array(str_replace('media="all"','media="print"',$head),str_replace('storefront.css?ver=','storefront.css?changed=',$head),str_replace('id="ktk-catalog-oswald-preload"','id="missing-preload"',$head),str_replace(KTK_Storefront::catalog_inline_font_html(),'',$head))as$bad)css_check(KTK_Storefront_Catalog_View::initial_head($bad)===$bad,'Unknown stylesheet or missing stable font retains original head');
+foreach(array(str_replace("media='all'","media='print'",$head),str_replace('storefront.css?ver=','storefront.css?changed=',$head),str_replace('id="ktk-catalog-oswald-preload"','id="missing-preload"',$head),str_replace(KTK_Storefront::catalog_inline_font_html(),'',$head))as$bad)css_check(KTK_Storefront_Catalog_View::initial_head($bad)===$bad,'Unknown stylesheet or missing stable font retains original head');
+// Missing actual tags cannot be supplied by text in a script/comment or another tag type.
+foreach ($input['styles'] as $id=>$style) {
+ $old='<style id="'.$id.'">'.$style['css'].'</style>';
+ $without=str_replace($old,'',$head);
+ foreach (array('<script type="text/plain">'.$old.'</script>','<!--'.$old.'-->','<div id="'.$id.'"></div>') as $fake) {
+  $bad=$without.$fake;css_check(KTK_Storefront_Catalog_View::initial_head($bad)===$bad,'Only actual expected HTML style tags satisfy the guard');
+ }
+}
+foreach(array('wp-block-library-inline-css','global-styles-inline-css','wp-global-styles-placeholder-inline-css') as$id) {
+ $block='<style id="'.$id.'">.wp-unchanged{color:red}</style>';
+ css_check(str_contains(KTK_Storefront_Catalog_View::initial_head($head.$block),$block),'WordPress block and global styles remain exact');
+}
 $GLOBALS['bodyClasses'][]='et_pb_unreviewed_component';css_check(KTK_Storefront_Catalog_View::initial_head($head)===$head,'Unknown Divi body state is excluded');$GLOBALS['bodyClasses']=$input['bodyClasses'];
 $GLOBALS['bodyClasses']=array_values(array_diff($input['bodyClasses'],array('windows')));$GLOBALS['bodyClasses'][]='linux';css_check(KTK_Storefront_Catalog_View::initial_head($head)===$new,'Non-Divi platform identity retains all original generic selectors');$GLOBALS['bodyClasses']=$input['bodyClasses'];
 $GLOBALS['loggedIn']=true;css_check(KTK_Storefront_Catalog_View::initial_head($head)===$head,'Signed-in views keep full theme styles');$GLOBALS['loggedIn']=false;

@@ -1,4 +1,17 @@
-# Store performance batch — implementation in progress
+# Store performance batch â€” implementation in progress
+
+## Raw-head CSS correction in preparation
+
+The four-file `0cbe5cf` transaction is closed and independently witnessed, including helper removal and retained originals. The normal cached HTTP gate then fails: the optimisation marker is absent, so no CSS speed improvement or route acceptance is claimed. Its strict guard correctly retains the original full styles. Both roadmap counters and the combined delivered report remain unchanged.
+
+Two bounded read-only native probes preserve selected state, all captured application files and prior receipt hashes. The raw head proves that the captured cached input was at the wrong pipeline stage: Rocket replaces an unreachable spinner URL with a changing generated identifier, WordPress hoists its global styles later, and the raw app stylesheet link uses different quoting. The first probe's regex observer also contained a Python string-escape error; its empty style observations remain retained. Offline parsing of the saved complete raw head establishes the actual source tags without another hosting call.
+
+The correction binds only the three exact raw Divi blocks and raw stylesheet link before cache processing, leaving WordPress block/global styles and placeholders untouched. An HTML tag traversal rejects missing, duplicate, wrong-type or script/comment-only dependencies before any replacement. Unknown source, user or request states still retain the original complete head. It continues removing exactly1522 unreachable Divi selectors and inlining the identical app CSS with four font URL bases changed. Actual PHP output from this raw-stage projection is byte-identical to the already compared prototype, preserving all prior geometry, SVG, consent, body and script evidence. The complete raw wp_head also transforms locally. No new native timing or staging correction acceptance is inferred.
+
+Focused checks pass45 initial-style PHP boundaries,62 hydration,21 seed,75 performance,20 generator/dependency Node cases and three NYE production-variant cases. Current JavaScript, CSS, fonts and old view templates stay exact. A mistyped standalone hydration test path was corrected before the actual checks passed; it was not an application failure. A new source-bound staging transaction, cached HTTP/browser verification and matched isolated lab cohort remain next. The failed first CI cohort and slower samples remain; no unchanged score-seeking rerun occurs.
+
+Evidence: `STORE-INITIAL-CSS-FALLBACK-DIAGNOSTIC.json`, `store-initial-css-staging-release/FINAL-FILE-WITNESS.json`, `store-raw-head-diagnostic-v2/staging-raw-head.json` and `STORE-INITIAL-CSS-RAW-LOCAL-REVIEW.json` in the private programme directory.
+
 
 ## Latest checkpoint: native font decode race retained and corrected locally
 

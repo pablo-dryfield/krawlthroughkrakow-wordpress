@@ -28,7 +28,7 @@ export async function buildCatalogInitialStyles({root,plugin,assets}){
  const frontend=join(plugin,'frontend'),require=createRequire(join(frontend,'package.json'));
  const postcss=require('postcss'),selectorParser=require('postcss-selector-parser');
  const input=JSON.parse(await readFile(join(root,'tools/catalog-style-inputs.json'),'utf8'));
- const keys=['wp-block-library-inline-css','global-styles-inline-css','divi-style-inline-inline-css','divi-dynamic-critical-inline-css','et-divi-customizer-global-cached-inline-styles'];
+ const keys=['divi-style-inline-inline-css','divi-dynamic-critical-inline-css','et-divi-customizer-global-cached-inline-styles'];
  if(input.version!==1||JSON.stringify(Object.keys(input.styles))!==JSON.stringify(keys)||!Array.isArray(input.bodyClasses)||!input.bodyClasses.length||!Array.isArray(input.diviClasses)||!Array.isArray(input.diviIds))throw Error('Reviewed complete catalogue style inputs required');
  const sources=[];
  async function collect(folder){
@@ -56,6 +56,6 @@ export async function buildCatalogInitialStyles({root,plugin,assets}){
  const urls=[...inlineCSS.matchAll(/url\(([^)]*)\)/g)].map(m=>m[1].trim().replace(/^(["'])([\s\S]*)\1$/,'$2'));
  if(rewritten!==4||urls.some(u=>!u.startsWith(base)&&!u.startsWith('data:image/svg+xml,')&&!/^#ktk-[a-z-]+$/.test(u))||/<\/style\b|<script\b/i.test(inlineCSS))throw Error('Only four exact font URLs and unchanged data/SVG fragment references are supported');
  const link=input.stylesheetLink.replace(/storefront\.css\?ver=[a-f0-9]{12}/,'storefront.css?ver='+sha(css).slice(0,12));
- if(!link.includes('href="'+base+'storefront.css?ver='+sha(css).slice(0,12)+'"')||!link.includes('media="all"')||!link.includes('id="ktk-storefront-css"'))throw Error('Exact reviewed stylesheet link required');
+ if(!link.includes("href='"+base+"storefront.css?ver="+sha(css).slice(0,12)+"'")||!link.includes("media='all'")||!link.includes("id='ktk-storefront-css'"))throw Error('Exact reviewed stylesheet link required');
  return {version:1,diviBodyClasses:input.bodyClasses.filter(c=>/^et[-_]/.test(c)),stylesheetLink:link,cssSHA256:sha(css),inlineCSS,styles};
 }

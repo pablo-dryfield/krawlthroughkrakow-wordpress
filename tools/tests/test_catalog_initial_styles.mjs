@@ -26,7 +26,7 @@ test('reviewed styles derive deterministically and preserve the complete app sty
  const {fileURLToPath}=await import('node:url'),{resolve,join}=await import('node:path');
  const root=fileURLToPath(new URL('../..',import.meta.url)),plugin=join(root,'staging/wp-content/plugins/ktk-storefront'),assets=join(plugin,'assets');
  const a=await buildCatalogInitialStyles({root,plugin,assets}),b=await buildCatalogInitialStyles({root,plugin,assets});
- assert.deepEqual(a,b);assert.equal(a.styles.length,5);assert.equal(a.styles.reduce((s,r)=>s+r.removedSelectors,0),1522);
+ assert.deepEqual(a,b);assert.equal(a.styles.length,3);assert.equal(a.styles.reduce((s,r)=>s+r.removedSelectors,0),1522);
  const original=await readFile(join(assets,'storefront.css'),'utf8'),base='https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/';
  assert.equal(a.inlineCSS.replaceAll(base,'./'),original);
  assert(a.inlineCSS.includes('url(#ktk-cup-red)')&&a.inlineCSS.includes('data:image/svg+xml'));

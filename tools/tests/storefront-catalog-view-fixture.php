@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/storefront-public-stubs.php';
+require __DIR__ . '/storefront-style-processor-stub.php';
 define('KTK_STOREFRONT_URL', 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/');
 $_SERVER['REQUEST_METHOD']='GET'; $_SERVER['QUERY_STRING']=''; $_SERVER['REQUEST_URI']='/staging/store2/';
 $style_inputs=json_decode(file_get_contents(dirname(__DIR__).'/catalog-style-inputs.json'),true,512,JSON_THROW_ON_ERROR);
