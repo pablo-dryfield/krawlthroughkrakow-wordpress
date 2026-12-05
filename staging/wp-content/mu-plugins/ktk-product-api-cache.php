@@ -23,6 +23,22 @@ final class KTK_Product_API_Cache {
         }
     }
 
+    public static function page_read_url( $config ) {
+        $path = parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
+        if ( ! is_array( $config ) || ( $config['path'] ?? '' ) !== 'pub-crawl-28'
+            || ! in_array( $path, array( '/staging/store2/pub-crawl-28/', '/staging/store2/pub-crawl-28' ), true )
+            || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
+            || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true )
+            || home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+            || site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+            || ( $config['restUrl'] ?? '' ) !== 'https://krawlthroughkrakow.com/staging/wp-json/ktk-storefront/v1'
+            || ( $config['baseUrl'] ?? '' ) !== 'https://krawlthroughkrakow.com/staging/store2'
+            || ( $config['siteUrl'] ?? '' ) !== 'https://krawlthroughkrakow.com/staging/'
+            || ( function_exists( 'is_admin' ) && is_admin() )
+            || ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() ) ) { return ''; }
+        return 'https://krawlthroughkrakow.com' . self::PATH;
+    }
+
     public static function response( $response, $server, $request ) {
         if ( ! self::alias_request() || $request->get_route() !== self::ROUTE
             || ! ( $response instanceof WP_REST_Response ) ) { return $response; }

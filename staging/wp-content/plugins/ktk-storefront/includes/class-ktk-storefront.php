@@ -365,6 +365,10 @@ final class KTK_Storefront {
 			'siteUrl' => esc_url_raw( home_url( '/' ) ),
 			'ga4Purchase' => self::staging_ga4_purchase_config(),
 		);
+		if ( class_exists( 'KTK_Product_API_Cache' ) && is_callable( array( 'KTK_Product_API_Cache', 'page_read_url' ) ) ) {
+			$public_read_url = KTK_Product_API_Cache::page_read_url( $config );
+			if ( '' !== $public_read_url ) { $config['publicProductReadUrl'] = $public_read_url; }
+		}
 
 		wp_add_inline_script(
 			'ktk-storefront',

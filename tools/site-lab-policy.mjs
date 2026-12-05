@@ -25,6 +25,12 @@ export function createSiteLabPolicy(inventory,environment,path){
   let u;try{u=new URL(raw)}catch{return 'blocked-unknown'}
   if(u.username||u.password||!['https:','data:'].includes(u.protocol))return 'blocked-unknown';
   if(type==='document')return raw===target?'allowed-document':'blocked-document';
+  // Only the reviewed public staging JSON alias in its own product document.
+  // Reject neighboring paths/queries and retain the global write block above.
+  if(u.origin===ORIGIN&&u.pathname==='/staging/store2/pub-crawl-28/data.json'){
+   return environment==='staging'&&path==='/store2/pub-crawl-28/'&&target===page&&!u.search
+    &&['fetch','xhr'].includes(type)?'allowed-readonly-api':'blocked-dynamic';
+  }
   // Only the existing seven form-token reads, never a submission or other action.
   if(u.origin===ORIGIN&&u.pathname===new URL(home).pathname+'wp-admin/admin-ajax.php'&&['fetch','xhr'].includes(type)){
    const keys=[...u.searchParams.keys()].sort();

@@ -41,6 +41,19 @@ test('only the seven exact existing form-token GET shapes are allowed',()=>{
  }
 });
 const rows=()=>['mobile','desktop'].flatMap(device=>['home','page'].flatMap(route=>[1,2,3].map(run=>({device,route,run,score:99,LCP:1000,FCP:500,TBT:50,CLS:0,bytes:500000,benchmark:1900}))));
+test('only the exact staging product JSON read is allowed on its selected product document',()=>{
+ const url='https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/data.json';
+ const p=createSiteLabPolicy(inventory,'staging','/store2/pub-crawl-28/');
+ for(const method of['GET','HEAD'])for(const type of['fetch','xhr'])assert.equal(p.classify(url,method,type,p.page),'allowed-readonly-api');
+ for(const method of['POST','PUT','PATCH','DELETE','OPTIONS'])assert.equal(p.classify(url,method,'fetch',p.page),'blocked-write');
+ for(const type of['script','image','stylesheet','font','ping','eventsource','websocket'])assert.match(p.classify(url,'GET',type,p.page),/^blocked/);
+ for(const other of[url+'?x=1',url+'?x=',url.replace('/data.json','/data.json/'),url.replace('pub-crawl-28','nye-pub-crawl-32'),url.replace('/staging/','/'),url.replace('https://krawlthroughkrakow.com','https://foreign.test'),url.replace('https:','http:')])assert.match(p.classify(other,'GET','fetch',p.page),/^blocked/);
+ assert.match(p.classify(url,'GET','fetch',p.home),/^blocked/);
+ for(const env of['staging','production'])for(const path of publicLabPaths(inventory)){
+  if(env==='staging'&&path==='/store2/pub-crawl-28/')continue;
+  const other=createSiteLabPolicy(inventory,env,path);assert.match(other.classify(url,'GET','fetch',other.page),/^blocked/);
+ }
+});
 test('assessment requires all twelve unique samples and preserves absolute/relative failures',()=>{
  assert(assessSiteLab(rows()).passed);assert.throws(()=>assessSiteLab(rows().slice(1)),/twelve/);
  const dup=rows();dup[0]=dup[1];assert.throws(()=>assessSiteLab(dup),/unique/);
