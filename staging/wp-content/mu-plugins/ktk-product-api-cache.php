@@ -1,0 +1,73 @@
+<?php
+/** Staging public-read alias; the original REST/security pipeline remains in use. */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+final class KTK_Product_API_Cache {
+    const PATH = '/staging/store2/pub-crawl-28/data.json';
+    const ROUTE = '/ktk-storefront/v1/products/pub-crawl-28';
+
+    public static function alias_request() {
+        return ( $_SERVER['REQUEST_URI'] ?? '' ) === self::PATH
+            && ( $_SERVER['HTTP_HOST'] ?? '' ) === 'krawlthroughkrakow.com'
+            && empty( $_SERVER['QUERY_STRING'] )
+            && in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true )
+            && home_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'
+            && site_url( '/' ) === 'https://krawlthroughkrakow.com/staging/';
+    }
+
+    public static function route_request( $wp ) {
+        if ( self::alias_request() && is_object( $wp ) ) {
+            // Core rest_api_loaded runs next: normal authentication, permissions,
+            // Wordfence, controller, response filters, CORS and JSON serialization.
+            $wp->query_vars = array( 'rest_route' => self::ROUTE );
+        }
+    }
+
+    public static function response( $response, $server, $request ) {
+        if ( ! self::alias_request() || $request->get_route() !== self::ROUTE
+            || ! ( $response instanceof WP_REST_Response ) ) { return $response; }
+        $original_headers = $response->get_headers();
+        $response->header( 'X-Robots-Tag', 'noindex, nofollow' );
+        $response->header( 'Cloudflare-CDN-Cache-Control', 'no-store' );
+        if ( 200 !== $response->get_status() || ! empty( $_SERVER['HTTP_COOKIE'] )
+            || ! empty( $_SERVER['HTTP_AUTHORIZATION'] ) || ! empty( $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] )
+            || ! empty( $_SERVER['HTTP_X_WP_NONCE'] ) || ! empty( $_SERVER['HTTP_ORIGIN'] )
+            || ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() ) ) { return $response; }
+        foreach ( $original_headers as $name => $value ) {
+            if ( strtolower( $name ) === 'set-cookie'
+                || ( in_array( strtolower( $name ), array( 'cache-control', 'cdn-cache-control', 'cloudflare-cdn-cache-control', 'surrogate-control' ), true )
+                    && preg_match( '/(?:private|no-store|no-cache)/i', (string) $value ) ) ) { return $response; }
+        }
+        $key = 'ktk_sf_' . md5( 'product_pub-crawl-28' );
+        $expires = (int) get_option( '_transient_timeout_' . $key, 0 );
+        $remaining = $expires - time();
+        if ( $remaining < 1 || $remaining > 300 ) { return $response; }
+        $cached = get_transient( $key ); $data = $response->get_data();
+        if ( ! is_array( $cached ) || ! is_array( $data ) || ( $data['product']['id'] ?? null ) !== 28
+            || ( $data['product']['slug'] ?? '' ) !== 'pub-crawl-28'
+            || ( $cached['product'] ?? null ) !== $data['product'] ) { return $response; }
+        // The CDN never outlives the existing five-minute cache. No stale grace,
+        // browser cache lifetime or price/availability freshness is introduced.
+        $response->header( 'Cloudflare-CDN-Cache-Control', 'public, max-age=' . $remaining . ', must-revalidate' );
+        return $response;
+    }
+
+    public static function final_headers( $served, $response, $request, $server ) {
+        if ( ! self::alias_request() || $request->get_route() !== self::ROUTE
+            || ! ( $response instanceof WP_REST_Response ) || headers_sent() ) { return $served; }
+        // Run after authentication, Wordfence response checks and normal CORS.
+        // Work on a copy: original REST status, data and headers are untouched.
+        $copy = self::response( clone $response, $server, $request );
+        $headers = $copy->get_headers(); $control = $headers['Cloudflare-CDN-Cache-Control'] ?? 'no-store';
+        foreach ( headers_list() as $line ) {
+            if ( preg_match( '/^Set-Cookie:/i', $line )
+                || preg_match( '/^(?:Cache-Control|CDN-Cache-Control|Surrogate-Control):.*(?:private|no-store|no-cache)/i', $line ) ) { $control = 'no-store'; }
+        }
+        header( 'Cloudflare-CDN-Cache-Control: ' . $control );
+        header( 'X-Robots-Tag: noindex, nofollow' );
+        return $served;
+    }
+}
+
+add_action( 'parse_request', array( 'KTK_Product_API_Cache', 'route_request' ), 9 );
+add_filter( 'rest_pre_serve_request', array( 'KTK_Product_API_Cache', 'final_headers' ), PHP_INT_MAX, 4 );
