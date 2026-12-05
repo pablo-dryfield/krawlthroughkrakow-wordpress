@@ -101,6 +101,12 @@ final class KTK_Storefront_Catalog_View {
         if ( ! is_string( $html ) || ! self::request_eligible() || ! class_exists( 'WP_HTML_Tag_Processor' ) || ! function_exists( 'get_body_class' )
             || ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() ) || '' === self::font_style() ) { return $html; }
         if ( substr_count( $html, self::font_style() ) !== 1 || substr_count( $html, 'id="ktk-catalog-oswald-preload"' ) !== 1 ) { return $html; }
+        return self::initial_styles_head( $html, 'ktk-catalog-initial-css' );
+    }
+
+    /** Shared source validation; callers retain their separate request/font guards. */
+    private static function initial_styles_head( $html, $inline_id, $after_css = '' ) {
+        if ( ! in_array( $inline_id, array( 'ktk-catalog-initial-css', 'ktk-product-initial-css' ), true ) ) { return $html; }
         $bundle = self::templates(); $entry = $bundle['initialStyles'] ?? null;
         if ( ! is_array( $entry ) || ( $entry['file'] ?? '' ) !== 'catalog-initial-styles-template.php' ) { return $html; }
         foreach ( array( 'sha256', 'dataSHA256' ) as $key ) { if ( ! is_string( $entry[$key] ?? null ) || ! preg_match( '/^[a-f0-9]{64}$/D', $entry[$key] ) ) { return $html; } }
@@ -145,8 +151,105 @@ final class KTK_Storefront_Catalog_View {
             $replacements[$matches[0][0]] = $matches[0][1] . $style['css'] . '</style>';
         }
         // Validate every dependency before replacing anything; unknown heads stay exact.
-        $replacements[$data['stylesheetLink']] = '<style id="ktk-catalog-initial-css" data-no-minify="1" data-no-optimize="1" nowprocket>' . $data['inlineCSS'] . '</style>';
+        $replacements[$data['stylesheetLink']] = '<style id="' . $inline_id . '" data-no-minify="1" data-no-optimize="1" nowprocket>' . $data['inlineCSS'] . '</style>' . $after_css;
         return strtr( $html, $replacements );
+    }
+
+
+    /** Only the reviewed public Pub Crawl presentation, never a transactional URL. */
+    public static function product_request_eligible() {
+        return home_url( '/' ) === 'https://krawlthroughkrakow.com/staging/' && site_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'
+            && '1' === (string) get_query_var( 'ktk_storefront' ) && 'pub-crawl-28' === trim( (string) get_query_var( 'ktk_storefront_path' ), '/' )
+            && in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) && empty( $_SERVER['QUERY_STRING'] )
+            && in_array( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), array( '/staging/store2/pub-crawl-28', '/staging/store2/pub-crawl-28/' ), true )
+            && defined( 'KTK_STOREFRONT_URL' ) && KTK_STOREFRONT_URL === 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/'
+            && ! ( function_exists( 'is_admin' ) && is_admin() ) && ! ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() );
+    }
+
+    /** Original faces, outlines and combined character coverage; source-bound delivery. */
+    private static function product_font_data() {
+        if ( ! self::product_request_eligible() || null === self::templates() ) { return null; }
+        $root = dirname( __DIR__ ); $css_file = $root . '/assets/storefront.css';
+        if ( ! is_file( $css_file ) || is_link( $css_file ) || filesize( $css_file ) > 131072
+            || hash_file( 'sha256', $css_file ) !== '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef' ) { return null; }
+        $css = file_get_contents( $css_file );
+        $fonts = array( 'montserrat' => array( 'storefront-montserrat-latin.woff2', '06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879' ),
+            'oswald' => array( 'storefront-oswald-latin.woff2', '571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed' ) );
+        $preloads = array(); $sources = array(); $urls = array();
+        preg_match_all( '~@font-face\{[^{}]*\}~', $css, $matches );
+        foreach ( $fonts as $name => $entry ) {
+            list( $file, $hash ) = $entry; $path = $root . '/assets/' . $file;
+            if ( ! is_file( $path ) || is_link( $path ) || filesize( $path ) > 65536 || hash_file( 'sha256', $path ) !== $hash ) { return null; }
+            $source = 'url(./' . $file . ') format("woff2")'; $selected = array_values( array_filter( $matches[0], static function ( $face ) use ( $source ) { return str_contains( $face, $source ); } ) );
+            if ( count( $selected ) !== 1 || substr_count( $selected[0], $source ) !== 1 ) { return null; }
+            $url = KTK_STOREFRONT_URL . 'assets/' . $file; $data = 'data:font/woff2;base64,' . base64_encode( file_get_contents( $path ) );
+            $old = '<link rel="preload" href="' . esc_url( $url ) . '" as="font" type="font/woff2" crossorigin>';
+            // Keep early decoding while registering each range only once.
+            $preloads[$old] = '<link id="ktk-product-' . $name . '-preload" rel="preload" href="' . $data . '" as="font" type="font/woff2" crossorigin>';
+            $sources['url(' . $url . ') format("woff2")'] = 'url(' . $data . ') format("woff2"),url(' . $url . ') format("woff2")';
+            $urls[] = $url;
+        }
+        $original = str_replace( 'url(./', 'url(' . KTK_STOREFRONT_URL . 'assets/', $css );
+        foreach ( $sources as $old => $new ) { if ( substr_count( $original, $old ) !== 1 ) { return null; } }
+        $inline = strtr( $original, $sources );
+        // Keep the full extended face for every other character. The two used
+        // Polish/annotation glyphs retain their original variable outlines.
+        $extended = $root . '/assets/storefront-montserrat-latin-ext.woff2';
+        $subset = $root . '/assets/storefront-montserrat-polish.woff2';
+        if ( ! is_file( $extended ) || is_link( $extended ) || filesize( $extended ) > 131072
+            || hash_file( 'sha256', $extended ) !== '54d9a78b7ff60b689ad9f3017ffac8547b5d871afec733f6c1c3ae36577ee504'
+            || ! is_file( $subset ) || is_link( $subset ) || filesize( $subset ) > 8192
+            || hash_file( 'sha256', $subset ) !== '53e931d38780aeac2231a1dc384a292dc6da840a7fef6bde54ce388907054eda' ) { return null; }
+        $extended_url = KTK_STOREFRONT_URL . 'assets/storefront-montserrat-latin-ext.woff2';
+        $faces = array_values( array_filter( $matches[0], static function ( $face ) { return str_contains( $face, 'url(./storefront-montserrat-latin-ext.woff2)' ); } ) );
+        if ( count( $faces ) !== 1 || substr_count( $faces[0], 'U+0100-02BA' ) !== 1 || substr_count( $faces[0], ',U+2020,' ) !== 1 ) { return null; }
+        $face = str_replace( 'url(./', 'url(' . KTK_STOREFRONT_URL . 'assets/', $faces[0] );
+        $remaining = str_replace( array( 'U+0100-02BA', ',U+2020,' ), array( 'U+0100-0141,U+0143-02BA', ',' ), $face );
+        $specific = preg_replace( '/unicode-range:[^}]+/', 'unicode-range:U+0142,U+2020', $face );
+        $subset_url = KTK_STOREFRONT_URL . 'assets/storefront-montserrat-polish.woff2';
+        $specific = str_replace( 'url(' . $extended_url . ') format("woff2")', 'url(data:font/woff2;base64,' . base64_encode( file_get_contents( $subset ) ) . ') format("woff2"),url(' . $subset_url . ') format("woff2")', $specific );
+        if ( ! is_string( $specific ) || substr_count( $inline, $face ) !== 1 ) { return null; }
+        $inline = str_replace( $face, $remaining . $specific, $inline );
+        $open = '<style id="ktk-product-initial-css" data-no-minify="1" data-no-optimize="1" nowprocket>';
+        return array( 'preloads' => $preloads, 'urls' => $urls, 'originalCSS' => $original, 'inlineCSS' => $inline,
+            'originalStyle' => $open . $original . '</style>', 'style' => $open . $inline . '</style>' );
+    }
+
+    /** Invert only the complete known stylesheet and its exact original font sources. */
+    public static function product_css_original( $css ) {
+        $fonts = self::product_font_data();
+        return null !== $fonts && is_string( $css ) && $css === $fonts['inlineCSS'] ? $fonts['originalCSS'] : null;
+    }
+
+    /** Late cache passes may remove restored unused fonts only with an exact real style. */
+    public static function product_fonts_in_head( $html ) {
+        if ( ! is_string( $html ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) { return false; }
+        $fonts = self::product_font_data(); if ( null === $fonts ) { return false; }
+        $ids = array( 'ktk-product-initial-css' => 'STYLE', 'ktk-product-montserrat-preload' => 'LINK', 'ktk-product-oswald-preload' => 'LINK' );
+        foreach ( array_merge( array( $fonts['style'] ), array_values( $fonts['preloads'] ) ) as $tag ) { if ( substr_count( $html, $tag ) !== 1 ) { return false; } }
+        foreach ( $ids as $id => $type ) { if ( substr_count( $html, 'id="' . $id . '"' ) !== 1 ) { return false; } }
+        $seen = array_fill_keys( array_keys( $ids ), 0 ); $tags = new WP_HTML_Tag_Processor( $html );
+        while ( $tags->next_tag() ) { $id = $tags->get_attribute( 'id' ); if ( ! isset( $ids[$id] ) ) { continue; } if ( $tags->get_tag() !== $ids[$id] ) { return false; } $seen[$id]++; }
+        return array_values( $seen ) === array( 1, 1, 1 );
+    }
+
+    /** Complete source checks precede every edit; unknown heads keep all original bytes. */
+    public static function product_initial_head( $html ) {
+        if ( ! is_string( $html ) || ! self::product_request_eligible() || ! class_exists( 'WP_HTML_Tag_Processor' ) || ! function_exists( 'get_body_class' ) ) { return $html; }
+        $fonts = self::product_font_data(); if ( null === $fonts ) { return $html; }
+        foreach ( $fonts['preloads'] as $old => $new ) { if ( substr_count( $html, $old ) !== 1 ) { return $html; } }
+        $seen = array_fill_keys( $fonts['urls'], 0 ); $tags = new WP_HTML_Tag_Processor( $html );
+        while ( $tags->next_tag( 'LINK' ) ) {
+            $href = $tags->get_attribute( 'href' );
+            if ( ! is_string( $href ) || ! array_key_exists( $href, $seen ) ) { continue; }
+            if ( $tags->get_attribute( 'rel' ) !== 'preload' || $tags->get_attribute( 'as' ) !== 'font' || $tags->get_attribute( 'type' ) !== 'font/woff2' ) { return $html; }
+            $seen[$href]++;
+        }
+        if ( array_values( $seen ) !== array( 1, 1 ) ) { return $html; }
+        $result = self::initial_styles_head( $html, 'ktk-product-initial-css' );
+        if ( $result === $html || substr_count( $result, $fonts['originalStyle'] ) !== 1 ) { return $html; }
+        $result = str_replace( $fonts['originalStyle'], $fonts['style'], $result );
+        return strtr( $result, $fonts['preloads'] );
     }
 
     public static function render( $data ) {

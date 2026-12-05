@@ -77,6 +77,11 @@ class VerifierTests(unittest.TestCase):
         self.save_requests('staging-page-mobile-1', [{'method': 'POST', 'outcome': 'allowed-readonly-api'}])
         with self.assertRaises(AssertionError): v.verify(self.folder)
 
+    def test_html_instead_of_required_script_is_rejected_even_with_claimed_validity(self):
+        self.data['rows'][0]['assetFailures'] = [{'type': 'script', 'status': 200, 'headers': {'content-type': 'text/html'}}]
+        self.save()
+        with self.assertRaises(AssertionError): v.verify(self.folder)
+
     def test_failed_or_dummy_sdk_is_rejected(self):
         key = 'staging-page-mobile-1'
         raw = json.loads((self.folder / 'labs' / (key + '.json')).read_text())

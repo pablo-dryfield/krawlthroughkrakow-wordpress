@@ -8,6 +8,7 @@ import {loadH01BusinessLegalEditorial,reviseH01BusinessLegalEditorial,h01Competi
 import {loadProductionBlogCopy,reviseProductionBlogCopy} from './blog-production-copy.mjs';
 import {loadNonBlogOwnerCopy,reviseNonBlogOwnerCopy} from './non-blog-owner-copy.mjs';
 import {rewriteOwnedSnapshotLinks} from './canonical-links.mjs';
+import {rewriteProductBookingFragments} from './booking-destinations.mjs';
 import {codePageDescription, validateSeoRoutes} from './code-pages-seo.mjs';
 import {reviseSemanticHeadings} from './semantic-headings.mjs';
 import {buildCodePageSchema,codePageSchemaFacts} from './code-pages-schema.mjs';
@@ -183,6 +184,7 @@ async function facts(html,revision){
   await page.evaluate(()=>document.querySelectorAll('#main-content .mejs-controls,#main-content .mejs-layers').forEach(n=>n.remove()));
   await page.evaluate(reviseProductionBlogCopy,{key:revision.key,revision:productionBlogCopy.find(row=>row.key===revision.key),sourceReference:true});
   await page.evaluate(reviseNonBlogOwnerCopy,{key:revision.key,revision:nonBlogOwnerCopy.find(row=>row.key===revision.key)});
+  await rewriteProductBookingFragments(page);
   await rewriteOwnedSnapshotLinks(page);
  }
  return page.evaluate(()=>{const root=document.querySelector('#main-content');root.querySelectorAll('script,style,noscript,.mejs-controls,.mejs-layers,video a,[data-single-product-id],[data-ktk-booking-product]').forEach(e=>e.remove());return {text:root.textContent.replace(/\s+/g,' ').trim(),missingAlt:root.querySelectorAll('img:not([alt])').length,sections:root.querySelectorAll('.et_pb_section').length,headings:[...root.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(e=>({tag:e.tagName,text:e.textContent.trim()})),primary:root.querySelectorAll('h1').length,ownerProductionTerms:root.getAttribute('data-ktk-owner-production-headings')==='terms-2026-11-30'&&!!root.querySelector('article#post-7885'),paragraphTitle:root.querySelector('.et_pb_text_0 .et_pb_text_inner > p')?.textContent.trim(),forms:root.querySelectorAll('form.et_pb_contact_form,form.wpcf7-form').length,scripts:root.querySelectorAll('script').length,handlers:[...root.querySelectorAll('*')].flatMap(e=>[...e.attributes].filter(a=>/^on/i.test(a.name)).map(a=>a.name))};});

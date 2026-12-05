@@ -1,17 +1,19 @@
 (() => {
   'use strict';
   const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content', 'ad_id', 'gclid', 'gbraid', 'wbraid'];
+  // Google appends the suffix after the original URL: last usable value wins.
+  const incomingValue = (params, key) => params.getAll(key).map(value => value.trim()).filter(value => value && !/[{}]/.test(value)).at(-1) || '';
   const query = new URLSearchParams(location.search);
-  const newAttribution = keys.some(key => query.get(key)?.trim());
+  const newAttribution = keys.some(key => incomingValue(query, key)?.trim());
   if (newAttribution) {
     try {
       localStorage.removeItem('ktk-storefront-attribution-v1');
-      keys.forEach(key => { if (!query.get(key)?.trim()) localStorage.removeItem(`trk_${key}`); });
+      keys.forEach(key => { if (!incomingValue(query, key)?.trim()) localStorage.removeItem(`trk_${key}`); });
     } catch (_) { /* Current landing values remain usable without storage. */ }
   }
   const attribution = {};
   for (const key of keys) {
-    let value = query.get(key);
+    let value = incomingValue(query, key);
     try {
       if (value) localStorage.setItem(`trk_${key}`, value);
       else value = localStorage.getItem(`trk_${key}`);

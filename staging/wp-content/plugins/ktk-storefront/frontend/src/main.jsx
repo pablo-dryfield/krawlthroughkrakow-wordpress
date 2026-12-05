@@ -4,7 +4,8 @@ import { getCountryCallingCode } from 'libphonenumber-js/min';
 import { getCountryOptions, getRegionName, cartDateFormatter } from './booking-formatters';
 import { getProductContent } from './product-content';
 import CatalogView, { FEATURED_CATALOG_NAMES } from './CatalogView';
-import { responsiveProductImage } from './responsive-product-images';
+import ProductImage from './ProductImage';
+import { publicProductRequest } from './public-product-api';
 import { responsiveCatalogImage, catalogCoverImage } from './responsive-catalog-images';
 import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog, prepareCatalogHydration, resolveCatalogRefresh } from './public-content';
 import ProductConfigurator, {
@@ -212,8 +213,14 @@ function followAvailabilityRedirect(availability, navigate) {
 async function requestJson(path, options = {}) {
   let response;
   try {
-    response = await fetch(`${config.restUrl}${path}`, {
+    const request = publicProductRequest(config, path, options, {
+      origin: window.location.origin,
+      pathname: window.location.pathname,
+      getCookie: () => document.cookie,
+    });
+    response = await fetch(request.url, {
       method: options.method ?? 'GET',
+      ...(request.credentials ? { credentials: request.credentials } : {}),
       headers: {
         Accept: 'application/json',
         ...(options.body ? { 'Content-Type': 'application/json' } : {}),
@@ -618,7 +625,7 @@ function readStoredAttribution() {
 function captureAttribution() {
   const query = new URLSearchParams(window.location.search);
   const incoming = ATTRIBUTION_KEYS.reduce((result, key) => {
-    const value = query.get(key)?.trim();
+    const value = query.getAll(key).map(value => value.trim()).filter(value => value && !/[{}]/.test(value)).at(-1);
     if (value) result[key] = value;
     return result;
   }, {});
@@ -946,9 +953,12 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
           <section className="ktk-gallery" aria-label={`${product.name} gallery`}>
             <div className="ktk-gallery__stage">
               {hasGallery ? (
-                <img
-                  {...responsiveProductImage(product.id, content.gallery[activeImage], 'stage', config.assetBaseUrl)}
-                  src={content.gallery[activeImage]}
+                <ProductImage
+                  productId={product.id}
+                  imageUrl={content.gallery[activeImage]}
+                  role="stage"
+                  assetBaseUrl={config.assetBaseUrl}
+                  modernEnabled={config.publicGalleryAvif}
                   alt={`${product.name} experience`}
                   decoding="async"
                   fetchPriority="high"
@@ -969,9 +979,13 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
                     aria-label={`Show image ${index + 1}`}
                     aria-pressed={index === activeImage}
                   >
-                    <img
-                      {...responsiveProductImage(product.id, image, 'thumbnail', config.assetBaseUrl)}
-                      src={image}
+                    <ProductImage
+                      productId={product.id}
+                      imageUrl={image}
+                      role="thumbnail"
+                      assetBaseUrl={config.assetBaseUrl}
+                      modernEnabled={config.publicGalleryAvif}
+                      thumbnailImages={config.publicGalleryThumbnails}
                       alt=""
                       loading="lazy"
                       decoding="async"

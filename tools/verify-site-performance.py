@@ -26,7 +26,7 @@ def verify(folder):
         seen.add(key)
         target = home + (data['path'].lstrip('/') if row['route'] == 'page' else '')
         assert row['target'] == target and row['forwardedWrites'] == 0 and row['googleSDKPresent']
-        assert not row['runtimeErrors'] and not row['unknownDependencies']
+        assert not row['runtimeErrors'] and not row['unknownDependencies'] and not row.get('assetFailures', [])
         assert set(row['validity']) == {'nativeDocument', 'visibleCompleteContent', 'googleSDK', 'requiredDependencies', 'aboveFoldImages', 'noRuntimeError', 'noForwardedWrites'} and all(row['validity'].values())
         prefix = folder / 'labs' / key
         raw = Path(str(prefix) + '.json').read_bytes()

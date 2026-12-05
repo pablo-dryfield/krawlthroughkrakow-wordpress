@@ -39,3 +39,32 @@ export async function rewriteBookingLinks(page,home='__KTK_HOME_URL__') {
  },changes);
  return changes;
 }
+
+/** Existing Pub Crawl booking intent, using the cached canonical document. */
+export function productBookingFragmentDestination(value,home='__KTK_HOME_URL__') {
+ if(typeof value!=='string'||value.length>4096)return null;
+ let url;try{url=new URL(value.replace(/^__KTK_HOME_URL__/,'https://krawlthroughkrakow.com/'),'https://krawlthroughkrakow.com/');}catch{return null;}
+ if(!['http:','https:'].includes(url.protocol)||url.port||url.username||url.password
+  ||!['krawlthroughkrakow.com','www.krawlthroughkrakow.com'].includes(url.hostname)
+  ||!/^\/(?:staging\/)?store2\/pub-crawl-28\/?$/.test(url.pathname)
+  ||!['','#book','#build-your-booking'].includes(url.hash)
+  ||url.searchParams.getAll('book').length!==1
+  ||!['1','true','yes'].includes(url.searchParams.get('book').toLowerCase()))return null;
+ const allowed=new Set(['book','utm_source','utm_medium','utm_campaign','utm_id','utm_term','utm_content','ad_id','gclid','gbraid','wbraid']);
+ const parts=url.search.slice(1).split('&');
+ if(parts.length>12||parts.some(part=>!part||/%(?![0-9a-f]{2})/i.test(part))||[...url.searchParams.keys()].some(key=>!allowed.has(key)))return null;
+ // Remove only the booking marker; keep every encoded attribution byte/order.
+ const remaining=parts.filter(part=>!new URLSearchParams(part).has('book')).join('&');
+ return home+'store2/pub-crawl-28/'+(remaining?'?'+remaining:'')+'#book';
+}
+export async function rewriteProductBookingFragments(page,home='__KTK_HOME_URL__') {
+ const values=await page.evaluate(()=>[...new Set([...document.querySelectorAll('a[href],[data-parity-href]')].flatMap(e=>['href','data-parity-href'].map(name=>e.getAttribute(name)).filter(Boolean)))]);
+ const changes=values.map(from=>({from,to:productBookingFragmentDestination(from,home)})).filter(item=>item.to&&item.to!==item.from);
+ await page.evaluate(changes=>{
+  const mapping=new Map(changes.map(item=>[item.from,item.to]));
+  for(const element of document.querySelectorAll('a[href],[data-parity-href]'))for(const name of ['href','data-parity-href']){
+   const value=element.getAttribute(name);if(mapping.has(value))element.setAttribute(name,mapping.get(value));
+  }
+ },changes);
+ return changes;
+}

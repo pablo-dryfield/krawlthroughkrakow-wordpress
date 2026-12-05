@@ -284,7 +284,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
@@ -301,10 +301,1088 @@
         "h1Count": 1,
         "schemaJSONValid": true
       },
-      "mobile": null,
-      "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null
+      "mobile": {
+        "score": 87,
+        "LCP": 3945.114000000001,
+        "FCP": 1266.4880000000003,
+        "TBT": 82.5,
+        "CLS": 0,
+        "bytes": 904049,
+        "benchmark": 3492
+      },
+      "desktop": {
+        "score": 99,
+        "LCP": 866.785,
+        "FCP": 426.275,
+        "TBT": 0,
+        "CLS": 0,
+        "bytes": 960558,
+        "benchmark": 3519
+      },
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
+        "evidence": "PUBCRAWL-AVIF-PRELOAD-ROLLBACK-NORMAL-HTTP.json"
+      },
+      "verifiedDelivery": 127,
+      "baselineCohort": {
+        "run": 47450891604,
+        "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
+        "scope": "Native staging before-cohort; not after-change or route acceptance. All12 raw rows/HITs/SDK initialization and112 independent checks retained.",
+        "evidence": "PUBCRAWL-BASELINE-CI-INDEPENDENT.json"
+      },
+      "performanceAccepted": false,
+      "performanceGaps": [
+        "The AVIF-only early hint trial was rejected and rolled back after valid but mixed local/CI results. Current application exactly matches delivery126; further startup/rendering investigation remains, no relaxed targets or full-route acceptance.",
+        "CI mobile LCP2.727s misses2.5s and same-run Home2.347s+0.2s; seven/eight relative and three/four absolute mobile aims pass without changed thresholds",
+        "Slower local mobile80/LCP3.815s/TBT349.8ms remains; all raw samples/benchmarks and prior delivery124 cohorts preserved. Download reduction is not causal overall timing certification",
+        "Known two preference/four observed measurement names retain verified cached reads; cold, unknown/auth/security/unreviewed names retain original API behavior",
+        "Preact cart warning failure and mixed/worse option-HTML/Google-delay blocking reject promotion; conservative minifier remains size-only, closed font partition pending. Existing renderer/options/compiler/loader remain",
+        "Earlier intermittent static-response cause stays unproved. Current normal PR174/exact-tree source/PR/main closure remains; no production/full-route or field acceptance"
+      ],
+      "latestMeasuredAttempt": {
+        "ciRun": 47515276632,
+        "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+        "sourceCommit": "9b94925362a02ba979498502adcf7e07bb2823f0",
+        "installedApplicationCommit": "998a1a31aee9e2e819d35d214d9d46e145e7a2ba",
+        "runnerHarnessSourceProof": "PRODUCT-ENCODER-REFINEMENT-LAB-HARNESS-SOURCE.json",
+        "mobile": {
+          "score": 95,
+          "LCP": 2727.3385,
+          "FCP": 1454.1885,
+          "TBT": 129.82500000000005,
+          "CLS": 0,
+          "bytes": 599414,
+          "benchmark": 3441
+        },
+        "desktop": {
+          "score": 100,
+          "LCP": 647.2665,
+          "FCP": 350.119,
+          "TBT": 0,
+          "CLS": 0,
+          "bytes": 676324,
+          "benchmark": 3416.5
+        },
+        "matchedHomeMobile": {
+          "score": 97,
+          "LCP": 2346.678,
+          "FCP": 1221.6779999999999,
+          "TBT": 83,
+          "CLS": 0.00619588116323832,
+          "bytes": 519514,
+          "benchmark": 3302.5
+        },
+        "matchedHomeDesktop": {
+          "score": 100,
+          "LCP": 643.6089999999999,
+          "FCP": 327.7155000000001,
+          "TBT": 0,
+          "CLS": 0.007899125806263316,
+          "bytes": 746913,
+          "benchmark": 3452.5
+        },
+        "evidence": "PUBCRAWL-ENCODER-REFINEMENT-CI-INDEPENDENT.json",
+        "scope": "Twelve valid native HIT rows/112 independent values, actual SDK/no writes and no failed owned static response. Six harness files and entire155-route progress file exact across different runner/installed source. CI95/2.727s/129.8ms/CLS0; desktop100/.647s/0. Seven/eight relative and three/four absolute mobile aims pass; LCP remains above2.5s. Prior LCP2.716s is slightly better; faster benchmark and slower local samples retained. No source equivalence, normal workflow closure, causal/full-route/field acceptance."
+      },
+      "diagnosticAttempts": [
+        {
+          "run": 47464605052,
+          "applicationSource": "b88a1e52a30df4a0cab4017621e41b693bb71d19",
+          "executionPassed": false,
+          "acceptedAsPerformanceCohort": false,
+          "failure": "One unchanged-home desktop image /9z78/a remains blocked-unknown; source-proved diagnostic classification correction remains blocked-collection. New cohort pending.",
+          "evidence": "GOOGLE-A-ROLE-PROOF.json"
+        },
+        {
+          "ciRun": 47497806766,
+          "sourceCommit": "6447b52a628e6c9a831c8947a0292051886f6137",
+          "installedApplicationCommit": "5190cf52a307a11205cf1180eab46048aac59381",
+          "accepted": false,
+          "evidence": "PUBCRAWL-THUMBNAILS-INVALID-CI-47497806766.json",
+          "scope": "Six incomplete product loads: original AVIF415/text-html, compiled JS200/text-html. Apparent99/98 scores excluded. Raw cohort/screenshot retained. Cause unproved; stronger diagnostics precede successful CI, without application/security/account change or purge."
+        }
+      ],
+      "completedLabCohorts": [
+        {
+          "run": 47461586387,
+          "sourceCommit": "d15c16d7c4ecead9cea210c91e69a58c1ef49611",
+          "mobile": {
+            "score": 91,
+            "LCP": 3018.423,
+            "FCP": 1426.423,
+            "TBT": 206.5,
+            "CLS": 0,
+            "bytes": 929543,
+            "benchmark": 2549.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 771.283,
+            "FCP": 364.283,
+            "TBT": 3,
+            "CLS": 0,
+            "bytes": 986338,
+            "benchmark": 2475.5
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2335.4905,
+            "FCP": 1210.4904999999999,
+            "TBT": 153,
+            "CLS": 0.00619588116323832,
+            "bytes": 519365,
+            "benchmark": 2491
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 644.7395,
+            "FCP": 327.0155,
+            "TBT": 3,
+            "CLS": 0.007914694714414966,
+            "bytes": 746814,
+            "benchmark": 2546
+          },
+          "evidence": "PUBCRAWL-AFTER-CI-INDEPENDENT.json",
+          "scope": "Valid raw collection, failed mobile aims. The apparent full-image text omission is disproved by cropped image and source pixels. Next font/loading candidate remains local."
+        },
+        {
+          "run": 47465677272,
+          "sourceCommit": "4a32eecf77510eb0d86d1cf9be3045519ec7ac1d",
+          "applicationSource": "b88a1e52a30df4a0cab4017621e41b693bb71d19",
+          "mobile": {
+            "score": 89,
+            "LCP": 3127.6049999999996,
+            "FCP": 1477.264,
+            "TBT": 110,
+            "CLS": 0,
+            "bytes": 839548,
+            "benchmark": 3437
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 745.4839999999999,
+            "FCP": 369.9155,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 896260,
+            "benchmark": 3426.5
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2521.846,
+            "FCP": 1262.4260000000002,
+            "TBT": 73,
+            "CLS": 0.00399579103677542,
+            "bytes": 519563,
+            "benchmark": 3369
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 674.797,
+            "FCP": 354.06899999999996,
+            "TBT": 0,
+            "CLS": 0.007929110045822023,
+            "bytes": 746908,
+            "benchmark": 3426.5
+          },
+          "evidence": "PUBCRAWL-FONT-V3-CI-INDEPENDENT.json",
+          "scope": "Complete valid collection; six/eight relative and two/four absolute mobile checks pass. LCP/score remain unmet. No route acceptance."
+        },
+        {
+          "run": 47468381092,
+          "sourceCommit": "daaa6a3172129312c5c1dd8f501941728242c153",
+          "mobile": {
+            "score": 92,
+            "LCP": 3229.5829999999996,
+            "FCP": 1415.532,
+            "TBT": 74,
+            "CLS": 0,
+            "bytes": 839550,
+            "benchmark": 3475.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 809.1915,
+            "FCP": 357.4635,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 896123,
+            "benchmark": 3526
+          },
+          "matchedHomeMobile": {
+            "score": 98,
+            "LCP": 2194.9489999999996,
+            "FCP": 1257.462,
+            "TBT": 74.5,
+            "CLS": 0.00619588116323832,
+            "bytes": 519530,
+            "benchmark": 3476
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 649.3395,
+            "FCP": 327.88,
+            "TBT": 0,
+            "CLS": 0.007899125806263316,
+            "bytes": 746779,
+            "benchmark": 3464.5
+          },
+          "evidence": "PUBCRAWL-HERO-CI-INDEPENDENT.json",
+          "scope": "Valid complete collection; photo hint rejected because LCP did not improve. Six/eight relative and two/four absolute mobile checks pass. No route acceptance."
+        },
+        {
+          "run": 47469797555,
+          "sourceCommit": "3bed522f59053b7c09b3d56c977ce62242cb81b4",
+          "mobile": {
+            "score": 87,
+            "LCP": 3169.2709999999997,
+            "FCP": 1433.882,
+            "TBT": 292.52099999999996,
+            "CLS": 0,
+            "bytes": 772245,
+            "benchmark": 2499.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 738.7139999999999,
+            "FCP": 372.759,
+            "TBT": 4,
+            "CLS": 0,
+            "bytes": 828784,
+            "benchmark": 2524
+          },
+          "matchedHomeMobile": {
+            "score": 96,
+            "LCP": 2157.623,
+            "FCP": 1295.489,
+            "TBT": 180.15549999999962,
+            "CLS": 0.00619588116323832,
+            "bytes": 519450,
+            "benchmark": 2514.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 638.687,
+            "FCP": 346.8065,
+            "TBT": 5.499999999999943,
+            "CLS": 0,
+            "bytes": 746913,
+            "benchmark": 2473
+          },
+          "evidence": "PUBCRAWL-POLISH-CI-INDEPENDENT.json",
+          "scope": "Valid complete collection and verified font/data/layout delivery; five/eight relative checks and only absolute mobile CLS pass. No full-route acceptance."
+        },
+        {
+          "localRun": "pubcrawl-api-client-native-labs",
+          "runner": "Windows local isolated headless Chrome; not a new CI cohort",
+          "sourceCommit": "6a3b5d6d7218a2eb3b7041947c7dede8bd1d3495",
+          "mobile": {
+            "score": 84,
+            "LCP": 3264.9349999999995,
+            "FCP": 1576.5840000000003,
+            "TBT": 349.49999999999955,
+            "CLS": 0,
+            "bytes": 772385,
+            "benchmark": 2262.5
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 949.6600000000001,
+            "FCP": 421.92600000000004,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 829060,
+            "benchmark": 2270
+          },
+          "matchedHomeMobile": {
+            "score": 91,
+            "LCP": 2412.8600000000006,
+            "FCP": 1247.1725,
+            "TBT": 318.12199999999984,
+            "CLS": 0.004975875536518105,
+            "bytes": 519571,
+            "benchmark": 2187
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 799.1195,
+            "FCP": 347.87749999999994,
+            "TBT": 5.5,
+            "CLS": 0.008178895419256925,
+            "bytes": 746947,
+            "benchmark": 2063.5
+          },
+          "evidence": "PUBCRAWL-API-CLIENT-NATIVE-INDEPENDENT.json",
+          "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero forwarded writes and112 independent checks. Six/eight relative checks, only absolute mobile CLS pass. No whole-page timing or full-route acceptance."
+        },
+        {
+          "localRun": "pubcrawl-avif-native-labs",
+          "runner": "Windows local isolated headless Chrome",
+          "sourceCommit": "8c8ebf0ebdee14377ec02c1dbd9db06c619507ae",
+          "mobile": {
+            "score": 76,
+            "LCP": 4360.512000000001,
+            "FCP": 1529.5120000000002,
+            "TBT": 363.3810000000001,
+            "CLS": 0,
+            "bytes": 741093,
+            "benchmark": 2358.5
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 886.5029999999999,
+            "FCP": 381.85,
+            "TBT": 1,
+            "CLS": 0,
+            "bytes": 781008,
+            "benchmark": 2290
+          },
+          "matchedHomeMobile": {
+            "score": 93,
+            "LCP": 2415.704,
+            "FCP": 1290.027,
+            "TBT": 234.5,
+            "CLS": 0.004975875536518105,
+            "bytes": 519455,
+            "benchmark": 2302
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 687.8739999999999,
+            "FCP": 330.94849999999997,
+            "TBT": 3,
+            "CLS": 0.008178895419256925,
+            "bytes": 746880,
+            "benchmark": 2233.5
+          },
+          "evidence": "PUBCRAWL-AVIF-NATIVE-INDEPENDENT.json",
+          "scope": "All12 valid HIT rows/112 independently verified values; mobile76/4.361s/363.4ms is slower and is retained without a causal improvement claim."
+        },
+        {
+          "ciRun": 47485774610,
+          "runner": "GitHub isolated Ubuntu runner; Chrome/Lighthouse native public staging pages",
+          "sourceCommit": "2be7ce5de4bbf300fa18cbc6f155147f7ffe20b0",
+          "mobile": {
+            "score": 92,
+            "LCP": 3180,
+            "FCP": 1451.071,
+            "TBT": 150.5,
+            "CLS": 0,
+            "bytes": 741119,
+            "benchmark": 3906
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 729.831,
+            "FCP": 354.831,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 781033,
+            "benchmark": 3933.5
+          },
+          "matchedHomeMobile": {
+            "score": 98,
+            "LCP": 2177.413,
+            "FCP": 1245.413,
+            "TBT": 71,
+            "CLS": 0.00619588116323832,
+            "bytes": 519318,
+            "benchmark": 3901
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 648.9515,
+            "FCP": 325.31550000000004,
+            "TBT": 0,
+            "CLS": 1.556890815165047e-05,
+            "bytes": 746849,
+            "benchmark": 3839.5
+          },
+          "evidence": "PUBCRAWL-AVIF-CI-INDEPENDENT.json",
+          "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero forwarded writes and112 independent checks. 5/8 relative and 2/4 absolute mobile aims pass. Image delivery/geometry is verified; no full-route or universal timing acceptance. Slower local cohort retained in history."
+        },
+        {
+          "localRun": "pubcrawl-empty-forms-native-labs",
+          "runner": "Windows local isolated headless Chrome",
+          "sourceCommit": "c59740992625d04dd6181212f7d8e37b6a5cfecf",
+          "mobile": {
+            "score": 80,
+            "LCP": 3997.87,
+            "FCP": 1543.483,
+            "TBT": 317.5,
+            "CLS": 0,
+            "bytes": 704681,
+            "benchmark": 2184.5
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 883.131,
+            "FCP": 411.498,
+            "TBT": 3,
+            "CLS": 0,
+            "bytes": 744374,
+            "benchmark": 2189
+          },
+          "matchedHomeMobile": {
+            "score": 94,
+            "LCP": 2477.776,
+            "FCP": 1288.2390000000003,
+            "TBT": 214,
+            "CLS": 0.004975875536518105,
+            "bytes": 519592,
+            "benchmark": 2279.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 663.6655000000001,
+            "FCP": 342.898,
+            "TBT": 1.5,
+            "CLS": 0.008178895419256925,
+            "bytes": 746859,
+            "benchmark": 2191
+          },
+          "evidence": "PUBCRAWL-EMPTY-FORMS-NATIVE-INDEPENDENT.json",
+          "scope": "All12 valid HIT rows/112 independently verified raw/median values, zero forwarded writes. Mobile80/3.998s/317.5ms; mixed separate-cohort timing, remaining aims retained."
+        },
+        {
+          "ciRun": 47489842839,
+          "runner": "GitHub isolated Ubuntu runner; native public staging pages",
+          "sourceCommit": "c59740992625d04dd6181212f7d8e37b6a5cfecf",
+          "mobile": {
+            "score": 87,
+            "LCP": 3015.9,
+            "FCP": 1467.9,
+            "TBT": 341,
+            "CLS": 0,
+            "bytes": 704747,
+            "benchmark": 3343.5
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 863.612,
+            "FCP": 359.61199999999997,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 744293,
+            "benchmark": 3357
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2344.548,
+            "FCP": 1246.9299999999998,
+            "TBT": 80,
+            "CLS": 0.00619588116323832,
+            "bytes": 519438,
+            "benchmark": 3423
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 653.453,
+            "FCP": 328.534,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 746856,
+            "benchmark": 3416
+          },
+          "evidence": "PUBCRAWL-EMPTY-FORMS-CI-INDEPENDENT.json",
+          "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero forwarded writes and112 independent checks. Four/eight relative and one/four absolute mobile aims pass. Downloads reduced; blocking worsens relative to prior CI. All local/CI raw/slower history retained."
+        },
+        {
+          "localRun": "pubcrawl-consent-font-native-labs",
+          "runner": "Windows local isolated headless Chrome",
+          "sourceCommit": "3e43ad167dba45e2ee19b72f0f2e0e203ce65df5",
+          "mobile": {
+            "score": 80,
+            "LCP": 3928.0029999999997,
+            "FCP": 1462.434,
+            "TBT": 342.5,
+            "CLS": 0,
+            "bytes": 667440,
+            "benchmark": 2092
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 849.4060000000001,
+            "FCP": 388.89,
+            "TBT": 4.000000000000057,
+            "CLS": 0,
+            "bytes": 707157,
+            "benchmark": 2100.5
+          },
+          "matchedHomeMobile": {
+            "score": 91,
+            "LCP": 2461.19,
+            "FCP": 1311.7720000000002,
+            "TBT": 290.0000000000002,
+            "CLS": 0.004975875536518105,
+            "bytes": 519644,
+            "benchmark": 2188
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 808.467,
+            "FCP": 334.59950000000003,
+            "TBT": 2,
+            "CLS": 0.008178895419256925,
+            "bytes": 747010,
+            "benchmark": 2098.5
+          },
+          "evidence": "PUBCRAWL-CONSENT-FONT-NATIVE-INDEPENDENT.json",
+          "scope": "All12 valid HIT rows/112 independently verified values; mobile80/3.928s/342.5ms. Local blocking worsens; all slower/raw samples retained."
+        },
+        {
+          "ciRun": 47493115860,
+          "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+          "sourceCommit": "b514e62dc921a92afd11085e2e1cb8d1bab4fa0d",
+          "installedApplicationCommit": "3e43ad167dba45e2ee19b72f0f2e0e203ce65df5",
+          "runnerHarnessSourceProof": "PRODUCT-CONSENT-FONT-LAB-HARNESS-SOURCE.json",
+          "mobile": {
+            "score": 93,
+            "LCP": 2897.9495,
+            "FCP": 1446.5165000000002,
+            "TBT": 190.39499999999998,
+            "CLS": 0,
+            "bytes": 667611,
+            "benchmark": 2942.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 689.0535,
+            "FCP": 393.80449999999996,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 707280,
+            "benchmark": 3035.5
+          },
+          "matchedHomeMobile": {
+            "score": 98,
+            "LCP": 2218.2735000000002,
+            "FCP": 1272.183,
+            "TBT": 110.5,
+            "CLS": 0.00619588116323832,
+            "bytes": 519461,
+            "benchmark": 2876.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 658.441,
+            "FCP": 343.25100000000003,
+            "TBT": 0,
+            "CLS": 0.007929110045822023,
+            "bytes": 746795,
+            "benchmark": 3015
+          },
+          "evidence": "PUBCRAWL-CONSENT-FONT-CI-INDEPENDENT.json",
+          "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero writes and112 independent checks. Five/eight relative and two/four absolute mobile aims pass. Runner source and installed PHP differ; five immutable lab/policy files and client assets match, while independent installed/head/font-request witnesses bind actual website. No source closure or full-route acceptance."
+        },
+        {
+          "localRun": "pubcrawl-thumbnails-native-labs",
+          "runner": "Windows local isolated headless Chrome",
+          "sourceCommit": "dec7c5185d9b7842b7e2cca5b4bf0f1ef428c22d",
+          "installedApplicationCommit": "5190cf52a307a11205cf1180eab46048aac59381",
+          "mobile": {
+            "score": 80,
+            "LCP": 3904.1639999999998,
+            "FCP": 1562.54,
+            "TBT": 325.231,
+            "CLS": 0,
+            "bytes": 624787,
+            "benchmark": 2292
+          },
+          "desktop": {
+            "score": 98,
+            "LCP": 998.745000000001,
+            "FCP": 375.51800000000003,
+            "TBT": 1.5,
+            "CLS": 0,
+            "bytes": 708160,
+            "benchmark": 2256.5
+          },
+          "matchedHomeMobile": {
+            "score": 93,
+            "LCP": 2414.3405000000002,
+            "FCP": 1311.3405,
+            "TBT": 243.5,
+            "CLS": 0.004975875536518105,
+            "bytes": 519507,
+            "benchmark": 2243
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 659.0205,
+            "FCP": 336.02049999999997,
+            "TBT": 1,
+            "CLS": 0.008178895419256925,
+            "bytes": 746890,
+            "benchmark": 2263
+          },
+          "evidence": "PUBCRAWL-THUMBNAILS-NATIVE-INDEPENDENT.json",
+          "scope": "Twelve valid native HIT rows/112 independently verified values; every sample retained. Local mobile80/3.904s/325.2ms, desktop98/.999s. Download reduction does not establish universal timing gain."
+        },
+        {
+          "ciRun": 47498427518,
+          "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+          "sourceCommit": "dec7c5185d9b7842b7e2cca5b4bf0f1ef428c22d",
+          "installedApplicationCommit": "5190cf52a307a11205cf1180eab46048aac59381",
+          "runnerHarnessSourceProof": "PRODUCT-THUMBNAIL-LAB-HARNESS-SOURCE-V2.json",
+          "mobile": {
+            "score": 93,
+            "LCP": 2868.5035,
+            "FCP": 1429.5035,
+            "TBT": 166,
+            "CLS": 0,
+            "bytes": 624796,
+            "benchmark": 3003
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 860.546,
+            "FCP": 397.54600000000005,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 708180,
+            "benchmark": 2924
+          },
+          "matchedHomeMobile": {
+            "score": 98,
+            "LCP": 2185.8469999999998,
+            "FCP": 1288.655,
+            "TBT": 104,
+            "CLS": 0.00619588116323832,
+            "bytes": 519358,
+            "benchmark": 2968.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 814.275,
+            "FCP": 432.81399999999996,
+            "TBT": 0,
+            "CLS": 0.007929110045822023,
+            "bytes": 746791,
+            "benchmark": 2925.5
+          },
+          "evidence": "PUBCRAWL-THUMBNAILS-CI-INDEPENDENT.json",
+          "scope": "Twelve valid HIT rows/112 independent values, real SDK/no writes and no failed owned static response. Runner/installed application subtrees match all2763 paths; measurement changes are source-only. Five/eight relative/two/four absolute mobile aims pass. Failed previous remote cohort retained. No full-route/field acceptance."
+        },
+        {
+          "localRun": "pubcrawl-first-photo-native-labs",
+          "runner": "Windows local isolated headless Chrome",
+          "sourceCommit": "f30b7347063dc91677adc13b9794a4c355048cd2",
+          "mobile": {
+            "score": 80,
+            "LCP": 3765.0285,
+            "FCP": 1562.38,
+            "TBT": 338.7465000000002,
+            "CLS": 0,
+            "bytes": 600191,
+            "benchmark": 2329
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 823.7235,
+            "FCP": 398.17949999999996,
+            "TBT": 10,
+            "CLS": 0,
+            "bytes": 683364,
+            "benchmark": 2263.5
+          },
+          "matchedHomeMobile": {
+            "score": 93,
+            "LCP": 2441.9825,
+            "FCP": 1333.1225000000002,
+            "TBT": 240.51999999999998,
+            "CLS": 0.004975875536518105,
+            "bytes": 519473,
+            "benchmark": 2354.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 658.7695,
+            "FCP": 347.53749999999997,
+            "TBT": 1.5,
+            "CLS": 0.008178895419256925,
+            "bytes": 746926,
+            "benchmark": 2262.5
+          },
+          "evidence": "PUBCRAWL-FIRST-PHOTO-NATIVE-INDEPENDENT.json",
+          "scope": "Twelve valid native HIT rows/112 independently verified values; every sample retained. Local mobile80/3.765s/338.7ms, desktop99/.824s/10ms. Both local and CI blocking worsen; download reduction is not an overall timing gain."
+        },
+        {
+          "ciRun": 47501612437,
+          "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+          "sourceCommit": "dec7c5185d9b7842b7e2cca5b4bf0f1ef428c22d",
+          "installedApplicationCommit": "f30b7347063dc91677adc13b9794a4c355048cd2",
+          "runnerHarnessSourceProof": "PRODUCT-FIRST-PHOTO-LAB-HARNESS-SOURCE.json",
+          "mobile": {
+            "score": 88,
+            "LCP": 2746.2225,
+            "FCP": 1415.9009999999998,
+            "TBT": 342,
+            "CLS": 0,
+            "bytes": 600131,
+            "benchmark": 3099
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 834.0989999999999,
+            "FCP": 365.60749999999996,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 683434,
+            "benchmark": 2906.5
+          },
+          "matchedHomeMobile": {
+            "score": 98,
+            "LCP": 2182.2255,
+            "FCP": 1260.6799999999998,
+            "TBT": 103,
+            "CLS": 0.00619588116323832,
+            "bytes": 519477,
+            "benchmark": 2993.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 660.3620000000001,
+            "FCP": 347.75550000000004,
+            "TBT": 0,
+            "CLS": 0.007899125806263316,
+            "bytes": 746795,
+            "benchmark": 2886.5
+          },
+          "evidence": "PUBCRAWL-FIRST-PHOTO-CI-INDEPENDENT.json",
+          "scope": "Twelve valid HIT rows/112 independent values, actual SDK/no writes and no failed owned static response. Six measurement code files and every155-route public policy input match across different runner/installed source. Transfer/LCP lower but TBT342ms/score88 worsen; five/eight relative/one/four absolute mobile aims pass. No application-source equivalence, normal final source closure, full-route or field acceptance."
+        },
+        {
+          "localRun": "pubcrawl-public-read-native-labs",
+          "runner": "Windows local isolated headless Chrome",
+          "sourceCommit": "1b341e671c306541d8e0d4853215d2086498cbd4",
+          "mobile": {
+            "score": 72,
+            "LCP": 4780,
+            "FCP": 1578.366,
+            "TBT": 403,
+            "CLS": 0,
+            "bytes": 600531,
+            "benchmark": 2204.5
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 822.6195,
+            "FCP": 388.991,
+            "TBT": 1,
+            "CLS": 0,
+            "bytes": 683740,
+            "benchmark": 2224.5
+          },
+          "matchedHomeMobile": {
+            "score": 91,
+            "LCP": 2481.944,
+            "FCP": 1412.888,
+            "TBT": 290,
+            "CLS": 0,
+            "bytes": 519518,
+            "benchmark": 2265.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 689.3394999999999,
+            "FCP": 363.3515,
+            "TBT": 2.999999999999943,
+            "CLS": 0.008178895419256925,
+            "bytes": 746865,
+            "benchmark": 2229.5
+          },
+          "evidence": "PUBCRAWL-PUBLIC-READ-NATIVE-INDEPENDENT.json",
+          "scope": "Twelve valid HIT rows/112 independently recomputed values. Mobile72/4.780s/403ms is worse than prior; no rerun or sample exclusion."
+        },
+        {
+          "ciRun": 47505177059,
+          "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+          "sourceCommit": "558246ec06c2706233623e53def17a79ae02edd0",
+          "installedApplicationCommit": "1b341e671c306541d8e0d4853215d2086498cbd4",
+          "runnerHarnessSourceProof": "PRODUCT-PUBLIC-READ-LAB-HARNESS-SOURCE.json",
+          "mobile": {
+            "score": 92,
+            "LCP": 2716.322,
+            "FCP": 1410.2775000000001,
+            "TBT": 231,
+            "CLS": 0,
+            "bytes": 600455,
+            "benchmark": 3032
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 847.1225000000002,
+            "FCP": 392.43450000000007,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 683608,
+            "benchmark": 2981.5
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2188.4745000000003,
+            "FCP": 1259.2794999999999,
+            "TBT": 91,
+            "CLS": 0.00619588116323832,
+            "bytes": 519520,
+            "benchmark": 2975.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 645.2980000000001,
+            "FCP": 344.53600000000006,
+            "TBT": 0,
+            "CLS": 1.556890815165047e-05,
+            "bytes": 746911,
+            "benchmark": 2935
+          },
+          "evidence": "PUBCRAWL-PUBLIC-READ-CI-INDEPENDENT.json",
+          "scope": "Twelve valid HIT rows/112 values, actual SDK/no writes and no failed owned static response. Six measurement code files/all155 public policy inputs match across runner/installed source. Preference API gain is separately witnessed; clean-cookie whole-page timing is variable. Four/eight relative/one/four absolute mobile aims pass. No application-source equivalence, current normal source closure, full-route or field acceptance."
+        },
+        {
+          "localRun": "pubcrawl-encoder-refinement-native-labs",
+          "runner": "Windows local isolated headless Chrome",
+          "sourceCommit": "998a1a31aee9e2e819d35d214d9d46e145e7a2ba",
+          "mobile": {
+            "score": 80,
+            "LCP": 3815.1055,
+            "FCP": 1524.1685,
+            "TBT": 349.80849999999964,
+            "CLS": 0,
+            "bytes": 599446,
+            "benchmark": 2202
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 815.027,
+            "FCP": 375.7625,
+            "TBT": 1,
+            "CLS": 0,
+            "bytes": 676330,
+            "benchmark": 2125
+          },
+          "matchedHomeMobile": {
+            "score": 93,
+            "LCP": 2503.761,
+            "FCP": 1333.6755000000003,
+            "TBT": 241.5,
+            "CLS": 0.004975875536518105,
+            "bytes": 519584,
+            "benchmark": 2139
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 664.7950000000001,
+            "FCP": 340.295,
+            "TBT": 1.5,
+            "CLS": 0.008178895419256925,
+            "bytes": 746949,
+            "benchmark": 2149.5
+          },
+          "evidence": "PUBCRAWL-ENCODER-REFINEMENT-NATIVE-INDEPENDENT.json",
+          "scope": "Twelve valid native HIT rows/112 independently verified values; every sample/benchmark retained. Local mobile80/3.815s/349.8ms, desktop100/.815s/1ms. Slower than CI; no causal overall timing or full-route acceptance."
+        },
+        {
+          "experiment": "AVIF-only responsive head hint",
+          "rejected": true,
+          "rollbackVerified": true,
+          "runner": "Windows local",
+          "sourceCommit": "68f8a003fa302f53d108920bef7ffa493bae83ab",
+          "installedApplicationCommit": "68f8a003fa302f53d108920bef7ffa493bae83ab",
+          "mobile": {
+            "score": 81,
+            "LCP": 3774.198,
+            "FCP": 1548.7335,
+            "TBT": 351,
+            "CLS": 0,
+            "bytes": 599572,
+            "benchmark": 2256.5
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 869.163,
+            "FCP": 427.4335,
+            "TBT": 7,
+            "CLS": 0,
+            "bytes": 676419,
+            "benchmark": 2065
+          },
+          "matchedHomeMobile": {
+            "score": 93,
+            "LCP": 2413.834,
+            "FCP": 1349.8339999999998,
+            "TBT": 238,
+            "CLS": 0.0045130368218936545,
+            "bytes": 519618,
+            "benchmark": 2184.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 809.8820000000001,
+            "FCP": 340.13999999999993,
+            "TBT": 11.367999999999995,
+            "CLS": 0.008148911179698216,
+            "bytes": 747011,
+            "benchmark": 2183.5
+          },
+          "evidence": "PUBCRAWL-AVIF-PRELOAD-NATIVE-INDEPENDENT.json",
+          "scope": "Twelve valid native HIT rows/112 independently verified values. Mixed timing and changed benchmark; no reproducible overall gain. Exact accepted application restored; trial not current installed behavior. All raw rows retained."
+        },
+        {
+          "experiment": "AVIF-only responsive head hint",
+          "rejected": true,
+          "rollbackVerified": true,
+          "runner": "GitHub isolated Ubuntu runner",
+          "sourceCommit": "e706e6385a6fc1439eb30a9b0a8b38bc3839b2d1",
+          "installedApplicationCommit": "68f8a003fa302f53d108920bef7ffa493bae83ab",
+          "mobile": {
+            "score": 91,
+            "LCP": 2754.7904999999996,
+            "FCP": 1429.6734999999999,
+            "TBT": 255,
+            "CLS": 0,
+            "bytes": 599600,
+            "benchmark": 2900
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 667.7624999999999,
+            "FCP": 362.6495,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 676472,
+            "benchmark": 2913.5
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2266.5299999999997,
+            "FCP": 1258.027,
+            "TBT": 110,
+            "CLS": 0.00619588116323832,
+            "bytes": 519430,
+            "benchmark": 2955
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 648.079,
+            "FCP": 345.299,
+            "TBT": 0.5,
+            "CLS": 0.007899125806263316,
+            "bytes": 746842,
+            "benchmark": 2893
+          },
+          "evidence": "PUBCRAWL-AVIF-PRELOAD-CI-INDEPENDENT.json",
+          "scope": "Twelve valid native HIT rows/112 independently verified values. Mixed timing and changed benchmark; no reproducible overall gain. Exact accepted application restored; trial not current installed behavior. All raw rows retained."
+        }
+      ],
+      "rejectedPhotoHint": {
+        "run": 47468381092,
+        "applicationSource": "daaa6a3172129312c5c1dd8f501941728242c153",
+        "rejected": true,
+        "rollbackPending": false,
+        "reason": "No demonstrated LCP gain; matched Home/benchmark variability retained.",
+        "evidence": "PUBCRAWL-HERO-CI-INDEPENDENT.json",
+        "removedBy": "3bed522f59053b7c09b3d56c977ce62242cb81b4"
+      },
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "apiCacheDelivery": {
+        "delivery": 118,
+        "scope": "Approved staging two-rule pilot and guarded frontend, exact data/prices, native expiry/invalidation/bypass/browser checks; no full-route or production acceptance.",
+        "evidence": "pubcrawl-api-frontend-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "avifImageDelivery": {
+        "delivery": 119,
+        "scope": "Optional source-bound AVIF with original fallback and native high-DPR/noJS/gallery/date/failed-image/old-config checks. All24 assets exact/MIME/warmHIT; source and full-route timing acceptance remain separate.",
+        "evidence": "pubcrawl-avif-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "emptyFormDependencyDelivery": {
+        "delivery": 120,
+        "scope": "One guarded empty integration dequeue; two unused script downloads removed, all registrations/dependencies and fallback behavior retained.198 native checks/12views,14 frozen-provider views, all protected source/state exact.",
+        "evidence": "pubcrawl-empty-forms-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "consentFontDelivery": {
+        "delivery": 121,
+        "scope": "One guarded CSS presentation rule; separate36584-byte request removed with intended font outlines/metrics/rendered-font/pixel and functional recovery evidence. Two safe-fallback attempts remain failed and independently closed.",
+        "evidence": "pubcrawl-consent-font-outer-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "smallThumbnailDelivery": {
+        "delivery": 122,
+        "scope": "Optional160/240/480px thumbnails only; originals/stage/larger fallbacks/layout unchanged,24 new assets retain sRGB. Mobile data reduction6.4% verified, while timings/gaps/failure remain qualified.",
+        "evidence": "pubcrawl-thumbnail-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "firstPhotoEncodingDelivery": {
+        "delivery": 123,
+        "scope": "Four AVIF first-photo choices only; same photo/framing/dimensions, retained earlier AVIF/JPEGs and all other images. Entire compiled program inverse outside four paths. Smaller bytes verified, while worse blocking/slower samples remain.",
+        "evidence": "pubcrawl-first-photo-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "preferencePublicReadDelivery": {
+        "delivery": 124,
+        "scope": "Only two exact first-party preference cookies may be omitted on this public GET. Stored consent and all other request/server/CDN behavior remain. Actual wire omission/exact data/HIT and two paired latency improvements verified; clean-cookie whole-page timing variable.",
+        "evidence": "pubcrawl-public-read-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "measurementCookieReadDelivery": {
+        "delivery": 125,
+        "installedApplicationCommit": "228c8f617edb34adb714d19f0c40c26f379110b2",
+        "addedExactNames": [
+          "_fbp",
+          "_ga",
+          "_ga_58KDXF12R8",
+          "_gcl_au"
+        ],
+        "evidence": "pubcrawl-measurement-read-staging-release/FINAL-FILE-WITNESS.json",
+        "nativeBrowserChecks": 466,
+        "pairedViews": 34,
+        "providerViews": 16,
+        "nativeAPIPairs": 4,
+        "beforeCompleteReadRangeMS": [
+          718.439,
+          938.487
+        ],
+        "afterCompleteReadRangeMS": [
+          30.924,
+          35.839
+        ],
+        "savedStateNetwork304WithEffectiveFetch200AndExactSHA": true,
+        "compiledProgramExactOutsideFourNameLiterals": true,
+        "extraUncompressedBytes": 40,
+        "latestWholePageLabDelivery": 124,
+        "scope": "New known-cookie eligibility only. Native wire/cache/body/UI/provider evidence, no new whole-page cohort/score or field acceptance. Existing fresh-cookie-free branch and all other compiled logic are exact."
+      },
+      "encoderRefinementDelivery": {
+        "delivery": 126,
+        "installedApplicationCommit": "998a1a31aee9e2e819d35d214d9d46e145e7a2ba",
+        "evidence": "pubcrawl-encoder-refinement-staging-release/FINAL-FILE-WITNESS.json",
+        "sourceInverseChecks": 18,
+        "nativeBrowserChecks": 360,
+        "pairedViews": 26,
+        "providerViews": 16,
+        "nativeQualityCapturesViewed": 6,
+        "typical720pxSavingBytes": 916,
+        "compiledProgramExactOutsideFourPhotoPathLiterals": true,
+        "scope": "Same first photo/framing/dimensions; every earlier image/fallback/other-photo file remains. Smaller deterministic bytes with qualified lossy visual review, no causal overall timing acceptance."
+      },
+      "rejectedAvifPhotoHint": {
+        "rejected": true,
+        "rollbackPending": false,
+        "verifiedDelivery": 127,
+        "trialSourceCommit": "68f8a003fa302f53d108920bef7ffa493bae83ab",
+        "rollbackSourceCommit": "20d99142905708d20b2b577904e5873884440526",
+        "restoredApplicationEquals": "e706e6385a6fc1439eb30a9b0a8b38bc3839b2d1",
+        "evidence": "pubcrawl-avif-preload-rollback-release/FINAL-FILE-WITNESS.json",
+        "performanceCI": 47519583405,
+        "scope": "Distinct AVIF hint, not the earlier rejected JPEG hint. Mixed two-cohort results; source/tests/raw failures retained, all2779 application paths restored,443 rollback checks/26 views/16 provider states. Current accepted baseline measurements remain delivery126, not a new timing claim."
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
@@ -314,7 +1392,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "queued",
+      "state": "baseline_verified_queued",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
@@ -331,10 +1409,42 @@
         "h1Count": 1,
         "schemaJSONValid": true
       },
-      "mobile": null,
-      "desktop": null,
+      "mobile": {
+        "score": 85,
+        "LCP": 4108.7335,
+        "FCP": 1227.0035,
+        "TBT": 126.5,
+        "CLS": 0,
+        "bytes": 2097576,
+        "benchmark": 2969.5
+      },
+      "desktop": {
+        "score": 99,
+        "LCP": 888.2160000000001,
+        "FCP": 358.73999999999995,
+        "TBT": 0,
+        "CLS": 0,
+        "bytes": 2083484,
+        "benchmark": 2881
+      },
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "baselineCohort": {
+        "run": 47453070168,
+        "sourceCommit": "edb8f620b1c2311a8c88e03cdd4bff5c80f2e51c",
+        "scope": "Native staging before-cohort; not after-change or route acceptance. All12 raw rows/HITs/SDK initialization and112 independent checks retained.",
+        "evidence": "NYEPRODUCT-BASELINE-CI-INDEPENDENT.json"
+      },
+      "performanceAccepted": false,
+      "performanceGaps": [
+        "Mobile LCP and score aims remain unmet; baseline only",
+        "Product-specific layout/function/SEO acceptance and measured after-delivery remain pending"
+      ],
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/",
@@ -529,7 +1639,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/about-us/how-to-join/",
@@ -1159,7 +2274,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/budapest-or-krakow-nightlife/",
@@ -1669,7 +2789,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/escape-rooms-for-a-stag-do-in-krakow/",
@@ -1729,7 +2854,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/gallery/",
@@ -1759,7 +2889,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/go-karting-krakow/",
@@ -2494,7 +3629,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/krakow-pub-crawl/",
@@ -2940,7 +4080,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/new-years-eve-in-krakow/",
@@ -3000,7 +4145,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/otherbarcrawls/",
@@ -3190,7 +4340,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/pub-crawl-jobs/",
@@ -3220,7 +4375,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/six-reasons-you-need-to-party-with-the-krawl-through-krakow/",
@@ -3460,7 +4620,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/airport-transfer-42/",
@@ -3489,7 +4654,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/beauty-the-beast-stag-45/",
@@ -3518,7 +4688,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/boat-party-41/",
@@ -3548,7 +4723,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/bottomless-brunch-29/",
@@ -3577,7 +4757,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/brewery-tour-40/",
@@ -3606,7 +4791,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/bubble-football-43/",
@@ -3635,7 +4825,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/cycle-tour-50/",
@@ -3664,7 +4859,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/dwarf-arrest-38/",
@@ -3693,7 +4893,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/food-tour-krakow-48/",
@@ -3722,7 +4927,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/go-karting-30/",
@@ -3752,7 +4962,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/halloween-pub-crawl-51/",
@@ -3781,7 +4996,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/kazimierz-pub-crawl-33/",
@@ -3810,7 +5030,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/kidnapping-stag-prank-39/",
@@ -3839,7 +5064,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/krakow-late-night-bites-polish-street-food-and-drinks-tour-49/",
@@ -3868,7 +5098,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/life-drawing-session-37/",
@@ -3898,7 +5133,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/morning-wake-up-47/",
@@ -3927,7 +5167,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/paintball-35/",
@@ -3956,7 +5201,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/party-bus-46/",
@@ -3985,7 +5235,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/polish-vodka-tasting-44/",
@@ -4014,7 +5269,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/private-pub-crawl-31/",
@@ -4044,7 +5304,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/shooting-range-34/",
@@ -4073,7 +5338,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/strip-club-36/",
@@ -4102,7 +5372,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/student-trips-and-parties/",
@@ -4167,7 +5442,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/survive-pub-crawl/",
@@ -4622,7 +5902,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/the-ultimate-guide-to-dating-in-nightlife-krakow/",
@@ -4870,6 +6155,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 2,
+  "stagingDeliveriesInProgramme": 14,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }

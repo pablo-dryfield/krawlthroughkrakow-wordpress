@@ -10,14 +10,14 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ".et_pb_text_7 .et_pb_text_inner",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "5fe325ba99908e303801389d0e7f52d9a6ec4e73d1eb9a9bce2c9f92e8b0129a"
+    "bodySHA256": "c0f332b948495f496bf5dc9199d803c8ce8874e47bec44076fd166db1cb35096"
   },
   {
     "key": "blog",
     "selector": "[data-ktk-blog-teaser-review]",
     "roots": 8,
     "align": "preserve",
-    "bodySHA256": "0d55825365fe3d8b341cf28861af9000d9c8f9057ce0c912bd2f0d497036b728"
+    "bodySHA256": "95b563e1466e4fa5e325d8859224c5f8d2f49abf051782f95c99db6dbcf02351"
   },
   {
     "key": "how-to-join",
@@ -38,7 +38,7 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ":is(.et_pb_text_0,.et_pb_text_1) .et_pb_text_inner",
     "roots": 2,
     "align": "preserve",
-    "bodySHA256": "0e5d5bb7c6f29fdcc577835574fe78f1780f10b344121bfa35a4e5ab40c7ad69"
+    "bodySHA256": "b8c7494d267cfb2c94cd544a7a464d870a3b27a94ac828418aeea071c3b06a02"
   },
   {
     "key": "otherbarcrawls",
@@ -52,14 +52,14 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ".et_pb_text_1 .et_pb_text_inner",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "7bcf3ffaa8ac8af40a2b0d512a9b3309884b852460c80b8371852b3ba02747e7"
+    "bodySHA256": "e6cb7a9454d046c655976a0a12c9e1d0012b1ce4bae846081506abeb394cf0a6"
   },
   {
     "key": "student-trips-poland",
     "selector": ".et_pb_text_2 [data-ktk-group-planning-review=\"2026-11-14\"]",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "43910802cf6207c2ff269fa349dc83746d4417230bd8af17cc95373128536cd3"
+    "bodySHA256": "125a6d9409b81496d9f8ede404aa75bbe6e7deff411b2228b7bf09104ba31924"
   },
   {
     "key": "tour-service-disclaimer",
