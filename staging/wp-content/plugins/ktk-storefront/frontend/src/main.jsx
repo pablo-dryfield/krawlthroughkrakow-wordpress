@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { getCountryCallingCode } from 'libphonenumber-js/min';
 import { getCountryOptions, getRegionName, cartDateFormatter } from './booking-formatters';
+import { nativeCountryOptionMarkup } from './country-option-html';
 import { getProductContent } from './product-content';
 import CatalogView, { FEATURED_CATALOG_NAMES } from './CatalogView';
 import ProductImage from './ProductImage';
@@ -284,6 +285,10 @@ const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{12}$/i
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function CountrySelect({ id, value, invalid = false, onChange, onBlur }) {
+  // Keep the full native list while avoiding repeated option-element work.
+  const optionsHTML = useMemo(() => ({
+    __html: nativeCountryOptionMarkup(getCountryOptions()),
+  }), []);
   const updateCountry = (event) => onChange(event.currentTarget.value);
 
   return (
@@ -298,13 +303,8 @@ function CountrySelect({ id, value, invalid = false, onChange, onBlur }) {
       onInput={updateCountry}
       onChange={updateCountry}
       onBlur={onBlur}
-    >
-      {getCountryOptions().map((option) => (
-        <option value={option.value} key={option.value || 'empty'}>
-          {option.label}
-        </option>
-      ))}
-    </select>
+      dangerouslySetInnerHTML={optionsHTML}
+    />
   );
 }
 
