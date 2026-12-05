@@ -322,9 +322,9 @@
       "seoAcceptance": {
         "passed": true,
         "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
-        "evidence": "PUBCRAWL-API-CLIENT-NORMAL-HTTP-V2.json"
+        "evidence": "PUBCRAWL-AVIF-NORMAL-HTTP-V4.json"
       },
-      "verifiedDelivery": 118,
+      "verifiedDelivery": 119,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -333,52 +333,52 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Mobile LCP3.265s exceeds2.5s, TBT349.5ms exceeds200ms, score84 below95; relative mobile LCP/score fail",
-        "Previous timing and all raw/worse samples remain; unchanged Home also slows, limiting attribution",
-        "Warmed clean API speed is verified, but cold/cookie requests remain slower; mobile image/critical startup work and source/CI closure remain"
+        "Mobile LCP3.180s, TBT150.5ms, score92; frozen aims and per-metric pass/fail retained in the independent cohort",
+        "Original raw and slower samples remain; local runner/network variation limits causal timing attribution",
+        "Cold/cookie API paths and critical startup remain frontiers; exact-tree PR174/PR/main closure remains pending"
       ],
       "latestMeasuredAttempt": {
-        "localRun": "pubcrawl-api-client-native-labs",
-        "runner": "Windows local isolated headless Chrome; not a new CI cohort",
-        "sourceCommit": "6a3b5d6d7218a2eb3b7041947c7dede8bd1d3495",
+        "ciRun": 47485774610,
+        "runner": "GitHub isolated Ubuntu runner; Chrome/Lighthouse native public staging pages",
+        "sourceCommit": "2be7ce5de4bbf300fa18cbc6f155147f7ffe20b0",
         "mobile": {
-          "score": 84,
-          "LCP": 3264.9349999999995,
-          "FCP": 1576.5840000000003,
-          "TBT": 349.49999999999955,
+          "score": 92,
+          "LCP": 3180,
+          "FCP": 1451.071,
+          "TBT": 150.5,
           "CLS": 0,
-          "bytes": 772385,
-          "benchmark": 2262.5
+          "bytes": 741119,
+          "benchmark": 3906
         },
         "desktop": {
-          "score": 99,
-          "LCP": 949.6600000000001,
-          "FCP": 421.92600000000004,
+          "score": 100,
+          "LCP": 729.831,
+          "FCP": 354.831,
           "TBT": 0,
           "CLS": 0,
-          "bytes": 829060,
-          "benchmark": 2270
+          "bytes": 781033,
+          "benchmark": 3933.5
         },
         "matchedHomeMobile": {
-          "score": 91,
-          "LCP": 2412.8600000000006,
-          "FCP": 1247.1725,
-          "TBT": 318.12199999999984,
-          "CLS": 0.004975875536518105,
-          "bytes": 519571,
-          "benchmark": 2187
+          "score": 98,
+          "LCP": 2177.413,
+          "FCP": 1245.413,
+          "TBT": 71,
+          "CLS": 0.00619588116323832,
+          "bytes": 519318,
+          "benchmark": 3901
         },
         "matchedHomeDesktop": {
           "score": 100,
-          "LCP": 799.1195,
-          "FCP": 347.87749999999994,
-          "TBT": 5.5,
-          "CLS": 0.008178895419256925,
-          "bytes": 746947,
-          "benchmark": 2063.5
+          "LCP": 648.9515,
+          "FCP": 325.31550000000004,
+          "TBT": 0,
+          "CLS": 1.556890815165047e-05,
+          "bytes": 746849,
+          "benchmark": 3839.5
         },
-        "evidence": "PUBCRAWL-API-CLIENT-NATIVE-INDEPENDENT.json",
-        "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero forwarded writes and112 independent checks. Six/eight relative checks, only absolute mobile CLS pass. No whole-page timing or full-route acceptance."
+        "evidence": "PUBCRAWL-AVIF-CI-INDEPENDENT.json",
+        "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero forwarded writes and112 independent checks. 5/8 relative and 2/4 absolute mobile aims pass. Image delivery/geometry is verified; no full-route or universal timing acceptance. Slower local cohort retained in history."
       },
       "diagnosticAttempts": [
         {
@@ -559,6 +559,92 @@
           },
           "evidence": "PUBCRAWL-POLISH-CI-INDEPENDENT.json",
           "scope": "Valid complete collection and verified font/data/layout delivery; five/eight relative checks and only absolute mobile CLS pass. No full-route acceptance."
+        },
+        {
+          "localRun": "pubcrawl-api-client-native-labs",
+          "runner": "Windows local isolated headless Chrome; not a new CI cohort",
+          "sourceCommit": "6a3b5d6d7218a2eb3b7041947c7dede8bd1d3495",
+          "mobile": {
+            "score": 84,
+            "LCP": 3264.9349999999995,
+            "FCP": 1576.5840000000003,
+            "TBT": 349.49999999999955,
+            "CLS": 0,
+            "bytes": 772385,
+            "benchmark": 2262.5
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 949.6600000000001,
+            "FCP": 421.92600000000004,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 829060,
+            "benchmark": 2270
+          },
+          "matchedHomeMobile": {
+            "score": 91,
+            "LCP": 2412.8600000000006,
+            "FCP": 1247.1725,
+            "TBT": 318.12199999999984,
+            "CLS": 0.004975875536518105,
+            "bytes": 519571,
+            "benchmark": 2187
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 799.1195,
+            "FCP": 347.87749999999994,
+            "TBT": 5.5,
+            "CLS": 0.008178895419256925,
+            "bytes": 746947,
+            "benchmark": 2063.5
+          },
+          "evidence": "PUBCRAWL-API-CLIENT-NATIVE-INDEPENDENT.json",
+          "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero forwarded writes and112 independent checks. Six/eight relative checks, only absolute mobile CLS pass. No whole-page timing or full-route acceptance."
+        },
+        {
+          "localRun": "pubcrawl-avif-native-labs",
+          "runner": "Windows local isolated headless Chrome",
+          "sourceCommit": "8c8ebf0ebdee14377ec02c1dbd9db06c619507ae",
+          "mobile": {
+            "score": 76,
+            "LCP": 4360.512000000001,
+            "FCP": 1529.5120000000002,
+            "TBT": 363.3810000000001,
+            "CLS": 0,
+            "bytes": 741093,
+            "benchmark": 2358.5
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 886.5029999999999,
+            "FCP": 381.85,
+            "TBT": 1,
+            "CLS": 0,
+            "bytes": 781008,
+            "benchmark": 2290
+          },
+          "matchedHomeMobile": {
+            "score": 93,
+            "LCP": 2415.704,
+            "FCP": 1290.027,
+            "TBT": 234.5,
+            "CLS": 0.004975875536518105,
+            "bytes": 519455,
+            "benchmark": 2302
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 687.8739999999999,
+            "FCP": 330.94849999999997,
+            "TBT": 3,
+            "CLS": 0.008178895419256925,
+            "bytes": 746880,
+            "benchmark": 2233.5
+          },
+          "evidence": "PUBCRAWL-AVIF-NATIVE-INDEPENDENT.json",
+          "scope": "All12 valid HIT rows/112 independently verified values; mobile76/4.361s/363.4ms is slower and is retained without a causal improvement claim."
         }
       ],
       "rejectedPhotoHint": {
@@ -584,6 +670,11 @@
         "delivery": 118,
         "scope": "Approved staging two-rule pilot and guarded frontend, exact data/prices, native expiry/invalidation/bypass/browser checks; no full-route or production acceptance.",
         "evidence": "pubcrawl-api-frontend-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "avifImageDelivery": {
+        "delivery": 119,
+        "scope": "Optional source-bound AVIF with original fallback and native high-DPR/noJS/gallery/date/failed-image/old-config checks. All24 assets exact/MIME/warmHIT; source and full-route timing acceptance remain separate.",
+        "evidence": "pubcrawl-avif-staging-release/FINAL-FILE-WITNESS.json"
       }
     },
     {
@@ -5357,6 +5448,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 5,
+  "stagingDeliveriesInProgramme": 6,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
