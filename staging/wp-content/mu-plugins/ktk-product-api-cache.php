@@ -59,6 +59,13 @@ final class KTK_Product_API_Cache {
         // Work on a copy: original REST status, data and headers are untouched.
         $copy = self::response( clone $response, $server, $request );
         $headers = $copy->get_headers(); $control = $headers['Cloudflare-CDN-Cache-Control'] ?? 'no-store';
+        if ( str_starts_with( $control, 'public, max-age=' ) ) {
+            $original = headers_list(); $clean = self::without_rejected_meta_cookie( $original );
+            if ( $clean !== $original ) {
+                header_remove( 'Set-Cookie' );
+                foreach ( $clean as $line ) { if ( stripos( $line, 'Set-Cookie:' ) === 0 ) { header( $line, false ); } }
+            }
+        }
         foreach ( headers_list() as $line ) {
             if ( preg_match( '/^Set-Cookie:/i', $line )
                 || preg_match( '/^(?:Cache-Control|CDN-Cache-Control|Surrogate-Control):.*(?:private|no-store|no-cache)/i', $line ) ) { $control = 'no-store'; }
@@ -66,6 +73,15 @@ final class KTK_Product_API_Cache {
         header( 'Cloudflare-CDN-Cache-Control: ' . $control );
         header( 'X-Robots-Tag: noindex, nofollow' );
         return $served;
+    }
+
+    /** Chrome rejects this exact staging Domain. Keep every other cookie exact. */
+    public static function without_rejected_meta_cookie( $headers ) {
+        return array_values( array_filter( $headers, static function ( $line ) {
+            if ( ! str_starts_with( $line, 'Set-Cookie: _fbp=' ) ) { return true; }
+            if ( 1 !== preg_match_all( '/;\s*domain\s*=\s*([^;]+)/i', $line, $domains ) ) { return true; }
+            return strtolower( trim( $domains[1][0] ) ) !== 'krawlthroughkrakow.com/staging';
+        } ) );
     }
 }
 
