@@ -324,7 +324,7 @@
         "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
         "evidence": "PUBCRAWL-AVIF-PRELOAD-ROLLBACK-NORMAL-HTTP.json"
       },
-      "verifiedDelivery": 128,
+      "verifiedDelivery": 129,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -333,6 +333,7 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
+        "Lossless heading-font transfer reduction delivered; native mobile93/LCP2.683s/TBT208.5ms/CLS0 still misses LCP2.5s, TBT200ms and score95. Blocking/desktop timings worsen versus the released baseline; no causal overall gain or field acceptance. Continue measured JavaScript/startup work; fully accepted0/143.",
         "Early public-read trial is rejected and all application source/hosting files return exactly to 44eaa908. Native mobile81/LCP3.755s/TBT352ms does not establish a reliable overall gain over before86/3.873s/153.55ms; all raw samples remain. Actual image-paint diagnostics rule out the proposed DOM-adoption rewrite. Continue measured JavaScript/startup work without relaxed criteria or a post-rollback timing claim.",
         "Current44eaa908 matched cohort47558331440 has mobile86/LCP3.873s/TBT153.55ms/CLS0; five/eight relative and two/four absolute aims pass. The earlier PR174/175/176 source workflow and combined production release are complete. A stale staging mobile index is repaired with exact application/protected state; optimization continues on the new branch. No full-route acceptance.",
         "The AVIF-only early hint trial was rejected and rolled back after valid but mixed local/CI results. Current application exactly matches delivery126; further startup/rendering investigation remains, no relaxed targets or full-route acceptance.",
@@ -343,50 +344,48 @@
         "Earlier intermittent static-response cause stays unproved. Current normal PR174/exact-tree source/PR/main closure remains; no production/full-route or field acceptance"
       ],
       "latestMeasuredAttempt": {
-        "ciRun": 47561775519,
-        "sourceCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
-        "installedApplicationCommit": "f777a75908ae5a6186b06716c78c546e7f50ea6a",
+        "ciRun": 47567312840,
+        "sourceCommit": "215ee175b855ab9b0bbf04adabc66ec5755ca84a",
+        "installedApplicationCommit": "fb6fba2d5a9c6db448d3c18f635fe233f94872e5",
         "mobile": {
-          "score": 81,
-          "LCP": 3754.7690000000002,
-          "FCP": 1463.6220000000003,
-          "TBT": 352,
+          "score": 93,
+          "LCP": 2683.2565,
+          "FCP": 1432.5014999999999,
+          "TBT": 208.5,
           "CLS": 0,
-          "bytes": 601687,
-          "benchmark": 3332
+          "bytes": 592755,
+          "benchmark": 3436.5
         },
         "desktop": {
-          "score": 100,
-          "LCP": 805.2415,
-          "FCP": 349.0895,
+          "score": 99,
+          "LCP": 825.3794999999998,
+          "FCP": 373.4095,
           "TBT": 0,
           "CLS": 0,
-          "bytes": 678470,
-          "benchmark": 3455.5
+          "bytes": 669536,
+          "benchmark": 3470
         },
         "matchedHomeMobile": {
           "score": 98,
-          "LCP": 2181.3075,
-          "FCP": 1246.3075,
-          "TBT": 83,
+          "LCP": 2285.2705,
+          "FCP": 1256.375,
+          "TBT": 76,
           "CLS": 0.00619588116323832,
-          "bytes": 519525,
-          "benchmark": 3322.5
+          "bytes": 519587,
+          "benchmark": 3440
         },
         "matchedHomeDesktop": {
           "score": 100,
-          "LCP": 632.113,
-          "FCP": 328.4605,
+          "LCP": 641.1915000000001,
+          "FCP": 343.49550000000005,
           "TBT": 0,
-          "CLS": 0.007929110045822023,
-          "bytes": 747005,
-          "benchmark": 3447.5
+          "CLS": 0.007899125806263316,
+          "bytes": 746928,
+          "benchmark": 3388.5
         },
-        "rejected": true,
-        "activeAfterRollback": false,
-        "restoredApplicationCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
-        "evidence": "EARLY-READ-TRIAL-DELIVERY.md",
-        "scope": "Twelve valid native HIT loads/112 independent values; early GET really executes once. No reproducible overall gain; additional code removed. No fresh post-rollback timing or full-route/field acceptance."
+        "activeAfterRollback": true,
+        "evidence": "OSWALD-CORE-DELIVERY.md",
+        "scope": "Twelve valid native HIT loads/112 independent values. Smaller transfer verified; mixed timing, mobile targets and full-route/field acceptance remain open. Runner differs from independently pinned installed PHP/font; all measurement inputs exact."
       },
       "diagnosticAttempts": [
         {
@@ -1324,6 +1323,50 @@
           "restoredApplicationCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
           "evidence": "EARLY-READ-TRIAL-DELIVERY.md",
           "scope": "Twelve valid native HIT loads/112 independent values; early GET really executes once. No reproducible overall gain; additional code removed. No fresh post-rollback timing or full-route/field acceptance."
+        },
+        {
+          "ciRun": 47567312840,
+          "sourceCommit": "215ee175b855ab9b0bbf04adabc66ec5755ca84a",
+          "installedApplicationCommit": "fb6fba2d5a9c6db448d3c18f635fe233f94872e5",
+          "mobile": {
+            "score": 93,
+            "LCP": 2683.2565,
+            "FCP": 1432.5014999999999,
+            "TBT": 208.5,
+            "CLS": 0,
+            "bytes": 592755,
+            "benchmark": 3436.5
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 825.3794999999998,
+            "FCP": 373.4095,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 669536,
+            "benchmark": 3470
+          },
+          "matchedHomeMobile": {
+            "score": 98,
+            "LCP": 2285.2705,
+            "FCP": 1256.375,
+            "TBT": 76,
+            "CLS": 0.00619588116323832,
+            "bytes": 519587,
+            "benchmark": 3440
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 641.1915000000001,
+            "FCP": 343.49550000000005,
+            "TBT": 0,
+            "CLS": 0.007899125806263316,
+            "bytes": 746928,
+            "benchmark": 3388.5
+          },
+          "activeAfterRollback": true,
+          "evidence": "OSWALD-CORE-DELIVERY.md",
+          "scope": "Twelve valid native HIT loads/112 independent values. Smaller transfer verified; mixed timing, mobile targets and full-route/field acceptance remain open. Runner differs from independently pinned installed PHP/font; all measurement inputs exact."
         }
       ],
       "rejectedPhotoHint": {
@@ -1520,6 +1563,64 @@
         "finalApplicationExactTo": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
         "performanceAccepted": false,
         "evidence": "EARLY-READ-TRIAL-DELIVERY.md"
+      },
+      "oswaldCoreDelivery": {
+        "delivery": 129,
+        "sourceCommit": "fb6fba2d5a9c6db448d3c18f635fe233f94872e5",
+        "fontSHA256": "75b3c290042903699655c00422c0cf43044c45f8e2a606c61393a82087918ac7",
+        "nativeBeforeRun": 47558331440,
+        "nativeAfterRun": 47567312840,
+        "sourceBytes": 21472,
+        "coreBytes": 14492,
+        "nativeMobileMedianBytesSaved": 6647,
+        "previousMeasuredAttemptPreserved": {
+          "ciRun": 47561775519,
+          "sourceCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+          "installedApplicationCommit": "f777a75908ae5a6186b06716c78c546e7f50ea6a",
+          "mobile": {
+            "score": 81,
+            "LCP": 3754.7690000000002,
+            "FCP": 1463.6220000000003,
+            "TBT": 352,
+            "CLS": 0,
+            "bytes": 601687,
+            "benchmark": 3332
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 805.2415,
+            "FCP": 349.0895,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 678470,
+            "benchmark": 3455.5
+          },
+          "matchedHomeMobile": {
+            "score": 98,
+            "LCP": 2181.3075,
+            "FCP": 1246.3075,
+            "TBT": 83,
+            "CLS": 0.00619588116323832,
+            "bytes": 519525,
+            "benchmark": 3322.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 632.113,
+            "FCP": 328.4605,
+            "TBT": 0,
+            "CLS": 0.007929110045822023,
+            "bytes": 747005,
+            "benchmark": 3447.5
+          },
+          "rejected": true,
+          "activeAfterRollback": false,
+          "restoredApplicationCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+          "evidence": "EARLY-READ-TRIAL-DELIVERY.md",
+          "scope": "Twelve valid native HIT loads/112 independent values; early GET really executes once. No reproducible overall gain; additional code removed. No fresh post-rollback timing or full-route/field acceptance."
+        },
+        "performanceAccepted": false,
+        "evidence": "OSWALD-CORE-DELIVERY.md"
       }
     },
     {
@@ -6293,6 +6394,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 15,
+  "stagingDeliveriesInProgramme": 16,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }

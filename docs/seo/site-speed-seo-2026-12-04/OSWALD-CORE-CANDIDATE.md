@@ -1,3 +1,7 @@
+# Candidate verified on staging by delivery129
+
+See OSWALD-CORE-DELIVERY.md for the completed native checks, retained timing gaps, recovery and report. This earlier preparation note remains dated evidence; normal source closure is tracked separately.
+
 # Local Pub Crawl heading-font subset candidate
 
 This candidate changes one existing PHP renderer and adds one optional 14,492-byte lossless Oswald subset for the existing public staging Pub Crawl route. The original 21,472-byte font, its licence, every other font and the complete released JavaScript/CSS remain. The two-file candidate reduces embedded heading-font bytes by 6,980 (32.5%); this is not a 32.5% page-speed improvement. All 2,778 other existing application paths remain exact to the completed 44eaa908 release. Production, Ads attribution, booking/pricing, forms, functional consent, real-message/order boundaries, D08, recovery data and owner-discarded decisions remain protected.
