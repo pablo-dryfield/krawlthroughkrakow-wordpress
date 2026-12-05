@@ -369,6 +369,9 @@ final class KTK_Storefront {
 			$public_read_url = KTK_Product_API_Cache::page_read_url( $config );
 			if ( '' !== $public_read_url ) { $config['publicProductReadUrl'] = $public_read_url; }
 		}
+		if ( is_callable( array( 'KTK_Storefront_Public_Content', 'avif_gallery_ready' ) ) && KTK_Storefront_Public_Content::avif_gallery_ready() ) {
+			$config['publicGalleryAvif'] = true;
+		}
 
 		wp_add_inline_script(
 			'ktk-storefront',

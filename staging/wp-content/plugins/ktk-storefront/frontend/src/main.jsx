@@ -4,7 +4,7 @@ import { getCountryCallingCode } from 'libphonenumber-js/min';
 import { getCountryOptions, getRegionName, cartDateFormatter } from './booking-formatters';
 import { getProductContent } from './product-content';
 import CatalogView, { FEATURED_CATALOG_NAMES } from './CatalogView';
-import { responsiveProductImage } from './responsive-product-images';
+import ProductImage from './ProductImage';
 import { productRequestUrl } from './public-product-api';
 import { responsiveCatalogImage, catalogCoverImage } from './responsive-catalog-images';
 import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog, prepareCatalogHydration, resolveCatalogRefresh } from './public-content';
@@ -951,9 +951,12 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
           <section className="ktk-gallery" aria-label={`${product.name} gallery`}>
             <div className="ktk-gallery__stage">
               {hasGallery ? (
-                <img
-                  {...responsiveProductImage(product.id, content.gallery[activeImage], 'stage', config.assetBaseUrl)}
-                  src={content.gallery[activeImage]}
+                <ProductImage
+                  productId={product.id}
+                  imageUrl={content.gallery[activeImage]}
+                  role="stage"
+                  assetBaseUrl={config.assetBaseUrl}
+                  modernEnabled={config.publicGalleryAvif}
                   alt={`${product.name} experience`}
                   decoding="async"
                   fetchPriority="high"
@@ -974,9 +977,12 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
                     aria-label={`Show image ${index + 1}`}
                     aria-pressed={index === activeImage}
                   >
-                    <img
-                      {...responsiveProductImage(product.id, image, 'thumbnail', config.assetBaseUrl)}
-                      src={image}
+                    <ProductImage
+                      productId={product.id}
+                      imageUrl={image}
+                      role="thumbnail"
+                      assetBaseUrl={config.assetBaseUrl}
+                      modernEnabled={config.publicGalleryAvif}
                       alt=""
                       loading="lazy"
                       decoding="async"

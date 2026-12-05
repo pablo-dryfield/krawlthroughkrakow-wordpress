@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "productId": 28,
+  "pillow": "12.3.0",
+  "libavif": "1.4.2",
+  "encoding": {
+    "quality": 75,
+    "speed": 6,
+    "subsampling": "4:4:4",
+    "max_threads": 1
+  },
+  "scope": "First six reviewed JPEG photos only. Same dimensions/pixels supplied to encoder; original JPEG/WebP paths and all fallback candidates remain. Existing WebP photos7/8 are unchanged.",
+  "images": {
+    "https://media.krawlthroughkrakow.com/products/28/01-e2e9c1ac57e0.jpg": {
+      "width": 1440,
+      "height": 960,
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-01-360-6a2dfc24f724.avif",
+          "width": 360,
+          "height": 240,
+          "bytes": 18913,
+          "sha256": "6a2dfc24f7244c11cc93e1752f17c886f809ab0b5c785317968108e55228b3cf",
+          "sourcePath": "product-images/pub-crawl-01-360-43b2aa0b8ac1.jpg",
+          "sourceBytes": 23179,
+          "sourceSHA256": "43b2aa0b8ac15f6b8fb892b3854cb100903ad4af090bc497f702720e3e214fe5"
+        },
+        {
+          "path": "product-images/pub-crawl-01-720-08f61a105439.avif",
+          "width": 720,
+          "height": 480,
+          "bytes": 53386,
+          "sha256": "08f61a105439f45c19b40178652b45b5ad26c329bb5f09e16a63dc8bb2d9cb12",
+          "sourcePath": "product-images/pub-crawl-01-720-a5b60e592a46.jpg",
+          "sourceBytes": 68593,
+          "sourceSHA256": "a5b60e592a466bca8b32003bccca779fa15c0817c66051c93dcc27d5d25a4753"
+        },
+        {
+          "path": "product-images/pub-crawl-01-1080-b2d853c45800.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 93159,
+          "sha256": "b2d853c45800164fb700d2f39277269bdc23cb41172a70669227cae41bfd5237",
+          "sourcePath": "product-images/pub-crawl-01-1080-b44ce63703df.jpg",
+          "sourceBytes": 125227,
+          "sourceSHA256": "b44ce63703df1260720f85b2e92fe48a644339a054ebdbd8c96efef380de082a"
+        },
+        {
+          "path": "product-images/pub-crawl-01-1440-c797d3f24e12.avif",
+          "width": 1440,
+          "height": 960,
+          "bytes": 112829,
+          "sha256": "c797d3f24e12959ffb922c52aff36294a9c6e45ccaa9c56498c42132390d0c10",
+          "sourcePath": "https://media.krawlthroughkrakow.com/products/28/01-e2e9c1ac57e0.jpg",
+          "sourceBytes": 127050,
+          "sourceSHA256": "e2e9c1ac57e03f99f999295119b329e7a8afdf2096fb3fb5b24bc951f39730e5"
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/02-bfca29e0a910.jpg": {
+      "width": 1500,
+      "height": 842,
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-02-360-7225c434b62a.avif",
+          "width": 360,
+          "height": 202,
+          "bytes": 8939,
+          "sha256": "7225c434b62afdaab27725f35a2f2fd926c15bea39fd2b8b2bfe281d9166e908",
+          "sourcePath": "product-images/pub-crawl-02-360-4961b5aa8971.jpg",
+          "sourceBytes": 12034,
+          "sourceSHA256": "4961b5aa8971d8122e86821257306663b5958acfb20a828c7c0e6bf0547682c6"
+        },
+        {
+          "path": "product-images/pub-crawl-02-720-18c082390d48.avif",
+          "width": 720,
+          "height": 404,
+          "bytes": 22391,
+          "sha256": "18c082390d48220d1f29377942c139cc1ce6226901a78c048f2deff4853f9c0a",
+          "sourcePath": "product-images/pub-crawl-02-720-faf677816ea3.jpg",
+          "sourceBytes": 33690,
+          "sourceSHA256": "faf677816ea3b59159b623d5a78cad8146a9c595df531cd48b76f4f80bae1ec4"
+        },
+        {
+          "path": "product-images/pub-crawl-02-1080-46eff53957d8.avif",
+          "width": 1080,
+          "height": 606,
+          "bytes": 40683,
+          "sha256": "46eff53957d8b418beb6b3e0fbd54b2351e08baf76e23a745d9d9043e9d1f4c8",
+          "sourcePath": "product-images/pub-crawl-02-1080-80e834ec61db.jpg",
+          "sourceBytes": 63987,
+          "sourceSHA256": "80e834ec61db647cf4c640b464f861755a54f7d7a40d86c0ad1a17d35606ea70"
+        },
+        {
+          "path": "product-images/pub-crawl-02-1500-1ff47c47244d.avif",
+          "width": 1500,
+          "height": 842,
+          "bytes": 66007,
+          "sha256": "1ff47c47244d05b34f9e64691822c04013c6bf118adb24868f51b49cb01596f4",
+          "sourcePath": "https://media.krawlthroughkrakow.com/products/28/02-bfca29e0a910.jpg",
+          "sourceBytes": 89628,
+          "sourceSHA256": "bfca29e0a910384b0861d9fc1425d02c40eb1d6c2db6dd82453a3830dc53f71b"
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/03-a29f6fa70f31.jpg": {
+      "width": 1500,
+      "height": 842,
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-03-360-ae9841839f39.avif",
+          "width": 360,
+          "height": 202,
+          "bytes": 12546,
+          "sha256": "ae9841839f39a87d6264ec2a7f231821cc9d12b97d6db1d312f8559782d7170f",
+          "sourcePath": "product-images/pub-crawl-03-360-1b7ea695f79b.jpg",
+          "sourceBytes": 15765,
+          "sourceSHA256": "1b7ea695f79b1604149bdcdb89fb4a66e9168f480bccbbbfc1bc935d9f7e345c"
+        },
+        {
+          "path": "product-images/pub-crawl-03-720-405f2e763b24.avif",
+          "width": 720,
+          "height": 404,
+          "bytes": 41464,
+          "sha256": "405f2e763b2455bf83c35ae9eb3a3b976b5de6f99f2e4e73d98afb6f50d4b374",
+          "sourcePath": "product-images/pub-crawl-03-720-c21e69476192.jpg",
+          "sourceBytes": 52084,
+          "sourceSHA256": "c21e69476192ed601ecb7b08c9f27d85a9aadd36033b10e51b095f5f202fd345"
+        },
+        {
+          "path": "product-images/pub-crawl-03-1080-f64bd875640e.avif",
+          "width": 1080,
+          "height": 606,
+          "bytes": 90176,
+          "sha256": "f64bd875640e407a0ac78bf54e7fac6d122ae07a8746984d3953e2236b4d7d98",
+          "sourcePath": "product-images/pub-crawl-03-1080-4dd8f6804174.jpg",
+          "sourceBytes": 111578,
+          "sourceSHA256": "4dd8f6804174784b82387d1b70d5daae6718a6d65f2b8043e4ab94fe495ec81a"
+        },
+        {
+          "path": "product-images/pub-crawl-03-1500-12e49d346bdb.avif",
+          "width": 1500,
+          "height": 842,
+          "bytes": 160605,
+          "sha256": "12e49d346bdb2e18d38fb987944cd0f6dcabe04e14642686be5280fbdae47328",
+          "sourcePath": "https://media.krawlthroughkrakow.com/products/28/03-a29f6fa70f31.jpg",
+          "sourceBytes": 176255,
+          "sourceSHA256": "a29f6fa70f31b0934079f2a95866d0aa1e884649617d7031d84300a74bdaead8"
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/04-6464975d9c00.jpg": {
+      "width": 1500,
+      "height": 842,
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-04-360-16ff0effb65e.avif",
+          "width": 360,
+          "height": 202,
+          "bytes": 16240,
+          "sha256": "16ff0effb65effaba09f6c8f82bec2db9b1dfb4c348ce00a4bb02cb6d9a6596c",
+          "sourcePath": "product-images/pub-crawl-04-360-82b767fb2f84.jpg",
+          "sourceBytes": 20047,
+          "sourceSHA256": "82b767fb2f84d410c2e32b4b04f77245162feba8913a934aac7aa3c8617cd30e"
+        },
+        {
+          "path": "product-images/pub-crawl-04-720-b665c404ff5d.avif",
+          "width": 720,
+          "height": 404,
+          "bytes": 47827,
+          "sha256": "b665c404ff5d97b4d3f96744e4ac34077c2c4abd9e4633b9dfdc0085255854e4",
+          "sourcePath": "product-images/pub-crawl-04-720-34de0d964155.jpg",
+          "sourceBytes": 61533,
+          "sourceSHA256": "34de0d964155ffd54a5840456a5b2dac2f987b5529f8be2b07ade09f4da22572"
+        },
+        {
+          "path": "product-images/pub-crawl-04-1080-d14bbf951366.avif",
+          "width": 1080,
+          "height": 606,
+          "bytes": 93743,
+          "sha256": "d14bbf951366a08a8362f737e4c34c955b5bf99720102158962b02cf2089bb35",
+          "sourcePath": "product-images/pub-crawl-04-1080-5737921b8fb7.jpg",
+          "sourceBytes": 122500,
+          "sourceSHA256": "5737921b8fb79f77bbd72fdb15a5139d4f5e5ec4a0b224c51f9958217f089c85"
+        },
+        {
+          "path": "product-images/pub-crawl-04-1500-659a0d4d0188.avif",
+          "width": 1500,
+          "height": 842,
+          "bytes": 156327,
+          "sha256": "659a0d4d0188b00255b4d10450cc50a4212bbc637c001d369515cf843017a364",
+          "sourcePath": "https://media.krawlthroughkrakow.com/products/28/04-6464975d9c00.jpg",
+          "sourceBytes": 184403,
+          "sourceSHA256": "6464975d9c0008505884c74c4d60abfabf472c55f073b67af08cb88abb9e3f1a"
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/05-412d9fc0a63e.jpg": {
+      "width": 1500,
+      "height": 842,
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-05-360-8ce6dcbfebc7.avif",
+          "width": 360,
+          "height": 202,
+          "bytes": 9942,
+          "sha256": "8ce6dcbfebc7e545aaba7ebe13f15d4f34cbc4aeba1e773b4867d1022a1cea01",
+          "sourcePath": "product-images/pub-crawl-05-360-00efbe06618f.jpg",
+          "sourceBytes": 12743,
+          "sourceSHA256": "00efbe06618f68179c910434065bcf767b7f6fe2b0b1a7333955f84a165e6852"
+        },
+        {
+          "path": "product-images/pub-crawl-05-720-a9e99d586505.avif",
+          "width": 720,
+          "height": 404,
+          "bytes": 28872,
+          "sha256": "a9e99d586505611bfe1657abd2de87643293033a38b0e666b1edcd109c8278b7",
+          "sourcePath": "product-images/pub-crawl-05-720-ac563c26efbb.jpg",
+          "sourceBytes": 38389,
+          "sourceSHA256": "ac563c26efbb63acdedea810a290d6c0227871f93010b828620cc88cb35fd17c"
+        },
+        {
+          "path": "product-images/pub-crawl-05-1080-16d4a604472e.avif",
+          "width": 1080,
+          "height": 606,
+          "bytes": 53950,
+          "sha256": "16d4a604472e61bd1ac3f0459e345c658ee83b0de040d76f025cbca0ac844a35",
+          "sourcePath": "product-images/pub-crawl-05-1080-9b9c3b81136a.jpg",
+          "sourceBytes": 73902,
+          "sourceSHA256": "9b9c3b81136ab9844efac230ed8349eb2bc8dfc51c70b32ec142261209d31d9b"
+        },
+        {
+          "path": "product-images/pub-crawl-05-1500-f2822dfa2ad1.avif",
+          "width": 1500,
+          "height": 842,
+          "bytes": 84286,
+          "sha256": "f2822dfa2ad15c622b05e4c549a62ca395c8463b68b925bd4aec5b87d03ac07e",
+          "sourcePath": "https://media.krawlthroughkrakow.com/products/28/05-412d9fc0a63e.jpg",
+          "sourceBytes": 104508,
+          "sourceSHA256": "412d9fc0a63ec0f632f7c8ddcf42ac3b2692b64b3243485de10542197bcaba4b"
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/07-97eb1d9cb507.jpg": {
+      "width": 1500,
+      "height": 1000,
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-06-360-4217d00d1bcb.avif",
+          "width": 360,
+          "height": 240,
+          "bytes": 18312,
+          "sha256": "4217d00d1bcb6766441b1ffe22d99412e29f1632fc724b630a6537260287cba3",
+          "sourcePath": "product-images/pub-crawl-06-360-731e9d8fb4c3.jpg",
+          "sourceBytes": 22195,
+          "sourceSHA256": "731e9d8fb4c3f031afe5d20e541a8d3f96b1d9643ef30124ca75f9f3fbbeeb2f"
+        },
+        {
+          "path": "product-images/pub-crawl-06-720-2e15cab2081d.avif",
+          "width": 720,
+          "height": 480,
+          "bytes": 61453,
+          "sha256": "2e15cab2081d650a38a613b1c4c63f4b65aa167b84b78ebabd6765b8f29ece78",
+          "sourcePath": "product-images/pub-crawl-06-720-ce7679f0622f.jpg",
+          "sourceBytes": 74748,
+          "sourceSHA256": "ce7679f0622f69f943b019026ba149a3538b05400950757280ee6291891f05be"
+        },
+        {
+          "path": "product-images/pub-crawl-06-1080-c8de925e213e.avif",
+          "width": 1080,
+          "height": 720,
+          "bytes": 128278,
+          "sha256": "c8de925e213e549bb4091879646b3516f9b24593b31862d97bac93792ce643ca",
+          "sourcePath": "product-images/pub-crawl-06-1080-055ce1db14f7.jpg",
+          "sourceBytes": 158409,
+          "sourceSHA256": "055ce1db14f7b7d7966c6da153f4eb835f55fd1474337532022ae37a87f37970"
+        },
+        {
+          "path": "product-images/pub-crawl-06-1500-f2014bc52cf8.avif",
+          "width": 1500,
+          "height": 1000,
+          "bytes": 222957,
+          "sha256": "f2014bc52cf85fe6eed70ed2b39aa538ba0f453e79b3ba009ea588f4b8c1df35",
+          "sourcePath": "https://media.krawlthroughkrakow.com/products/28/07-97eb1d9cb507.jpg",
+          "sourceBytes": 248294,
+          "sourceSHA256": "97eb1d9cb507391c356a66390b971ffd14797e567b8befaebef5ed35ef885eea"
+        }
+      ]
+    }
+  }
+}

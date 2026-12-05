@@ -162,6 +162,19 @@ final class KTK_Storefront_Public_Content {
 		return ' srcset="' . esc_attr( implode( ', ', $candidates ) ) . '" sizes="' . esc_attr( $manifest['sizes']['stage'] ) . '" width="' . (int) $image['width'] . '" height="' . (int) $image['height'] . '"';
 	}
 
+	public static function avif_gallery_ready() {
+		$file = __DIR__ . '/class-ktk-storefront-product-avif.php';
+		if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== 'f309bc58eb979f4a62566c1c744fced711230cf715c913b0ac466c25751d1004' ) { return false; }
+		require_once $file;
+		return class_exists( 'KTK_Storefront_Product_AVIF' ) && KTK_Storefront_Product_AVIF::ready();
+	}
+
+	public static function avif_gallery_picture( $image_html, $product, $url, $asset_base = '' ) {
+		if ( ! self::avif_gallery_ready() ) { return $image_html; }
+		if ( '' === $asset_base && defined( 'KTK_STOREFRONT_URL' ) ) { $asset_base = KTK_STOREFRONT_URL . 'assets/'; }
+		return KTK_Storefront_Product_AVIF::picture( $image_html, $product['id'] ?? null, $url, 'stage', $asset_base );
+	}
+
 	private static function product( $data ) {
 		$product = $data['product']; $content = self::resolve( $product );
 		?><main class="ktk-detail">
@@ -169,7 +182,7 @@ final class KTK_Storefront_Public_Content {
 			<header class="ktk-detail__hero"><div class="ktk-detail__intro"><h1><?php echo esc_html( $product['name'] ); ?></h1><p><?php echo esc_html( $content['summary'] ); ?></p></div>
 			<?php if ( ! $content['pastCampaign'] && self::price( $product ) ) { ?><div class="ktk-detail__starting-price"><span>From</span><strong><?php echo esc_html( self::price( $product ) ); ?></strong><small>per person</small></div><?php } ?></header>
 			<div class="ktk-detail__layout"><div class="ktk-detail__main">
-				<?php if ( ! empty( $content['gallery'] ) ) { ?><section class="ktk-gallery" aria-label="<?php echo esc_attr( $product['name'] . ' gallery' ); ?>"><div class="ktk-gallery__stage"><img src="<?php echo esc_url( $content['gallery'][0] ); ?>" alt="<?php echo esc_attr( $product['name'] . ' experience' ); ?>" decoding="async" fetchpriority="high" data-no-lazy="1"<?php echo self::image_attributes( $product, $content['gallery'][0], $data['assetBaseUrl'] ?? '' ); ?>></div></section><?php } ?>
+				<?php if ( ! empty( $content['gallery'] ) ) { ?><section class="ktk-gallery" aria-label="<?php echo esc_attr( $product['name'] . ' gallery' ); ?>"><div class="ktk-gallery__stage"><?php $image_html = '<img src="' . esc_url( $content['gallery'][0] ) . '" alt="' . esc_attr( $product['name'] . ' experience' ) . '" decoding="async" fetchpriority="high" data-no-lazy="1"' . self::image_attributes( $product, $content['gallery'][0], $data['assetBaseUrl'] ?? '' ) . '>'; echo self::avif_gallery_picture( $image_html, $product, $content['gallery'][0], $data['assetBaseUrl'] ?? '' ); ?></div></section><?php } ?>
 				<?php if ( $content['description'] ) { ?><section class="ktk-product-story"><div><p class="ktk-eyebrow">The experience</p><h2>Organised chaos,<br>handled locally.</h2></div><p><?php echo esc_html( $content['description'] ); ?></p></section><?php } ?>
 				<?php if ( ! empty( $content['highlights'] ) ) { ?><section class="ktk-inclusions"><h2 class="ktk-eyebrow ktk-inclusions__heading"><?php echo esc_html( $content['pastCampaign'] ? substr( $content['pastCampaign']['lastDates'][0], 0, 4 ) . ' inclusions' : 'Inclusions' ); ?></h2><div class="ktk-highlights">
 					<?php foreach ( $content['highlights'] as $index => $highlight ) { ?><article><span><?php echo esc_html( str_pad( (string) ( $index + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span><p class="ktk-highlights__text"><?php echo esc_html( $highlight ); ?></p></article><?php } ?>
