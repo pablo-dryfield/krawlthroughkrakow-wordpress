@@ -166,7 +166,7 @@ final class KTK_Storefront_Catalog_View {
             && ! ( function_exists( 'is_admin' ) && is_admin() ) && ! ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() );
     }
 
-    /** Identical original faces/ranges/outlines; only their source delivery changes. */
+    /** Original faces, outlines and combined character coverage; source-bound delivery. */
     private static function product_font_data() {
         if ( ! self::product_request_eligible() || null === self::templates() ) { return null; }
         $root = dirname( __DIR__ ); $css_file = $root . '/assets/storefront.css';
@@ -192,6 +192,24 @@ final class KTK_Storefront_Catalog_View {
         $original = str_replace( 'url(./', 'url(' . KTK_STOREFRONT_URL . 'assets/', $css );
         foreach ( $sources as $old => $new ) { if ( substr_count( $original, $old ) !== 1 ) { return null; } }
         $inline = strtr( $original, $sources );
+        // Keep the full extended face for every other character. The two used
+        // Polish/annotation glyphs retain their original variable outlines.
+        $extended = $root . '/assets/storefront-montserrat-latin-ext.woff2';
+        $subset = $root . '/assets/storefront-montserrat-polish.woff2';
+        if ( ! is_file( $extended ) || is_link( $extended ) || filesize( $extended ) > 131072
+            || hash_file( 'sha256', $extended ) !== '54d9a78b7ff60b689ad9f3017ffac8547b5d871afec733f6c1c3ae36577ee504'
+            || ! is_file( $subset ) || is_link( $subset ) || filesize( $subset ) > 8192
+            || hash_file( 'sha256', $subset ) !== '53e931d38780aeac2231a1dc384a292dc6da840a7fef6bde54ce388907054eda' ) { return null; }
+        $extended_url = KTK_STOREFRONT_URL . 'assets/storefront-montserrat-latin-ext.woff2';
+        $faces = array_values( array_filter( $matches[0], static function ( $face ) { return str_contains( $face, 'url(./storefront-montserrat-latin-ext.woff2)' ); } ) );
+        if ( count( $faces ) !== 1 || substr_count( $faces[0], 'U+0100-02BA' ) !== 1 || substr_count( $faces[0], ',U+2020,' ) !== 1 ) { return null; }
+        $face = str_replace( 'url(./', 'url(' . KTK_STOREFRONT_URL . 'assets/', $faces[0] );
+        $remaining = str_replace( array( 'U+0100-02BA', ',U+2020,' ), array( 'U+0100-0141,U+0143-02BA', ',' ), $face );
+        $specific = preg_replace( '/unicode-range:[^}]+/', 'unicode-range:U+0142,U+2020', $face );
+        $subset_url = KTK_STOREFRONT_URL . 'assets/storefront-montserrat-polish.woff2';
+        $specific = str_replace( 'url(' . $extended_url . ') format("woff2")', 'url(data:font/woff2;base64,' . base64_encode( file_get_contents( $subset ) ) . ') format("woff2"),url(' . $subset_url . ') format("woff2")', $specific );
+        if ( ! is_string( $specific ) || substr_count( $inline, $face ) !== 1 ) { return null; }
+        $inline = str_replace( $face, $remaining . $specific, $inline );
         $open = '<style id="ktk-product-initial-css" data-no-minify="1" data-no-optimize="1" nowprocket>';
         return array( 'preloads' => $preloads, 'urls' => $urls, 'originalCSS' => $original, 'inlineCSS' => $inline,
             'originalStyle' => $open . $original . '</style>', 'style' => $open . $inline . '</style>' );

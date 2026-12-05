@@ -27,9 +27,11 @@ preg_match('~<style id="ktk-product-initial-css"[^>]*>(.*?)</style>~s',$new,$css
 product_css_check(hash('sha256',str_replace(KTK_STOREFRONT_URL.'assets/','./',KTK_Storefront_Catalog_View::product_css_original($css[1])))===hash_file('sha256',dirname(__DIR__,2).'/staging/wp-content/plugins/ktk-storefront/assets/storefront.css'),'Complete app CSS has an exact inverse');
 preg_match_all('~data:font/woff2;base64,([A-Za-z0-9+/=]+)\)~',$css[1],$payloads);
 $hashes=array_map(static function($value){return hash('sha256',base64_decode($value,true)?:'');},$payloads[1]);
-product_css_check($hashes===array('06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879','571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed'),'Unchanged Montserrat and Oswald binaries are embedded');
+product_css_check($hashes===array('53e931d38780aeac2231a1dc384a292dc6da840a7fef6bde54ce388907054eda','06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879','571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed'),'The two-glyph subset and unchanged Montserrat/Oswald binaries are embedded');
 product_css_check(!str_contains($new,$preloads)&&substr_count($new,'id="ktk-product-montserrat-preload"')===1&&substr_count($new,'id="ktk-product-oswald-preload"')===1,'Early matching data hints remain for stable first paint');
-product_css_check(substr_count($css[1],'@font-face{')===4,'Each original face is registered once in its original cascade position');
+product_css_check(substr_count($css[1],'@font-face{')===5,'Original faces retain their positions with one disjoint two-glyph range');
+preg_match('~@font-face\{[^{}]*url\([^)]*/storefront-montserrat-latin-ext\.woff2\)[^{}]*\}~',$css[1],$remaining_face);
+product_css_check(isset($remaining_face[0])&&str_contains($remaining_face[0],'unicode-range:U+0100-0141,U+0143-02BA')&&substr_count($css[1],'unicode-range:U+0142,U+2020')===1&&!str_contains($remaining_face[0],',U+2020,'),'Montserrat fallback excludes only the two explicitly supplied glyphs; Oswald remains exact');
 product_css_check(KTK_Storefront_Catalog_View::product_css_original($css[1].' ')===null,'Changed complete CSS cannot authorize an inverse');
 product_css_check($before===array($GLOBALS['requests'],$GLOBALS['transients']),'Presentation causes no API or storage activity');
 // Reconstruct the entire original document from only the declared style/hint edits.

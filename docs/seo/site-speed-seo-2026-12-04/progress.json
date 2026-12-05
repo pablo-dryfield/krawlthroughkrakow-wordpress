@@ -284,7 +284,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "candidate_installed_hero_experiment_local",
+      "state": "photo_hint_rejected_smaller_font_local",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
@@ -329,52 +329,51 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Mobile LCP3.128s exceeds2.5s aim and score89 is below95; both relative LCP/score criteria remain unmet",
-        "Early first-photo hint is locally verified; guarded staging and native acceptance pending",
+        "Mobile LCP3.230s exceeds2.5s aim and score92 is below95; relative LCP/score remain unmet",
+        "Rejected hint still installed until source-verified smaller-font replacement; no new native result for that local candidate",
         "Query/UTM-entry and shared-JavaScript work remains explicit"
       ],
       "latestMeasuredAttempt": {
-        "run": 47465677272,
-        "sourceCommit": "4a32eecf77510eb0d86d1cf9be3045519ec7ac1d",
-        "applicationSource": "b88a1e52a30df4a0cab4017621e41b693bb71d19",
+        "run": 47468381092,
+        "sourceCommit": "daaa6a3172129312c5c1dd8f501941728242c153",
         "mobile": {
-          "score": 89,
-          "LCP": 3127.6049999999996,
-          "FCP": 1477.264,
-          "TBT": 110,
+          "score": 92,
+          "LCP": 3229.5829999999996,
+          "FCP": 1415.532,
+          "TBT": 74,
           "CLS": 0,
-          "bytes": 839548,
-          "benchmark": 3437
+          "bytes": 839550,
+          "benchmark": 3475.5
         },
         "desktop": {
           "score": 100,
-          "LCP": 745.4839999999999,
-          "FCP": 369.9155,
+          "LCP": 809.1915,
+          "FCP": 357.4635,
           "TBT": 0,
           "CLS": 0,
-          "bytes": 896260,
-          "benchmark": 3426.5
+          "bytes": 896123,
+          "benchmark": 3526
         },
         "matchedHomeMobile": {
-          "score": 97,
-          "LCP": 2521.846,
-          "FCP": 1262.4260000000002,
-          "TBT": 73,
-          "CLS": 0.00399579103677542,
-          "bytes": 519563,
-          "benchmark": 3369
+          "score": 98,
+          "LCP": 2194.9489999999996,
+          "FCP": 1257.462,
+          "TBT": 74.5,
+          "CLS": 0.00619588116323832,
+          "bytes": 519530,
+          "benchmark": 3476
         },
         "matchedHomeDesktop": {
           "score": 100,
-          "LCP": 674.797,
-          "FCP": 354.06899999999996,
+          "LCP": 649.3395,
+          "FCP": 327.88,
           "TBT": 0,
-          "CLS": 0.007929110045822023,
-          "bytes": 746908,
-          "benchmark": 3426.5
+          "CLS": 0.007899125806263316,
+          "bytes": 746779,
+          "benchmark": 3464.5
         },
-        "evidence": "PUBCRAWL-FONT-V3-CI-INDEPENDENT.json",
-        "scope": "Complete valid collection; six/eight relative and two/four absolute mobile checks pass. LCP/score remain unmet. No route acceptance."
+        "evidence": "PUBCRAWL-HERO-CI-INDEPENDENT.json",
+        "scope": "Valid complete collection; photo hint rejected because LCP did not improve. Six/eight relative and two/four absolute mobile checks pass. No route acceptance."
       },
       "diagnosticAttempts": [
         {
@@ -428,8 +427,59 @@
           },
           "evidence": "PUBCRAWL-AFTER-CI-INDEPENDENT.json",
           "scope": "Valid raw collection, failed mobile aims. The apparent full-image text omission is disproved by cropped image and source pixels. Next font/loading candidate remains local."
+        },
+        {
+          "run": 47465677272,
+          "sourceCommit": "4a32eecf77510eb0d86d1cf9be3045519ec7ac1d",
+          "applicationSource": "b88a1e52a30df4a0cab4017621e41b693bb71d19",
+          "mobile": {
+            "score": 89,
+            "LCP": 3127.6049999999996,
+            "FCP": 1477.264,
+            "TBT": 110,
+            "CLS": 0,
+            "bytes": 839548,
+            "benchmark": 3437
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 745.4839999999999,
+            "FCP": 369.9155,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 896260,
+            "benchmark": 3426.5
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2521.846,
+            "FCP": 1262.4260000000002,
+            "TBT": 73,
+            "CLS": 0.00399579103677542,
+            "bytes": 519563,
+            "benchmark": 3369
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 674.797,
+            "FCP": 354.06899999999996,
+            "TBT": 0,
+            "CLS": 0.007929110045822023,
+            "bytes": 746908,
+            "benchmark": 3426.5
+          },
+          "evidence": "PUBCRAWL-FONT-V3-CI-INDEPENDENT.json",
+          "scope": "Complete valid collection; six/eight relative and two/four absolute mobile checks pass. LCP/score remain unmet. No route acceptance."
         }
-      ]
+      ],
+      "rejectedPhotoHint": {
+        "run": 47468381092,
+        "applicationSource": "daaa6a3172129312c5c1dd8f501941728242c153",
+        "rejected": true,
+        "rollbackPending": true,
+        "reason": "No demonstrated LCP gain; matched Home/benchmark variability retained.",
+        "evidence": "PUBCRAWL-HERO-CI-INDEPENDENT.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
