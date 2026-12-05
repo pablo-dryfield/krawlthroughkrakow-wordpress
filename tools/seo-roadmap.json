@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "updatedOn": "2026-12-05",
-  "websiteProductionReleases": 10,
+  "websiteProductionReleases": 11,
   "remainingWork": {
-    "revision": 206,
+    "revision": 207,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
     "changeRule": "Revision195 records the independently verified Pub Crawl font/data/layout delivery with mobile LCP, blocking and score gaps. Continue NYE32 and every route; original criteria/batches and production/account boundaries stay exact.",
     "batches": [
@@ -311,8 +311,23 @@
       }
     ]
   },
-  "current": "Delivery127 closes the staging Pub Crawl AVIF-preload experiment with a verified rollback. The840-byte early responsive hint passed455 native checks/26 views and16 provider states, but did not yield reproducible overall speed gains. Both independent cohorts verify12 native HIT loads/112 values: CI47519583405 mobile91/LCP2.755s/TBT255ms/CLS0 versus preceding95/2.727s/129.8ms on a faster benchmark; local81/3.774s/351ms versus80/3.815s/349.8ms is mixed and local desktop slows. All raw samples and benchmark indices remain; no causal gain/regression is inferred. Native image discovery was already early, eager and high priority. The prior JPEG-hint rejection stays separate. Trial source68f8a003/tests remain in history/private evidence; active application/tests return to the accepted baseline. Fresh rollback from20d99142 restores all2779 application paths exactly to accepted e706/installed998a.443 strict browser checks/26 views,16 provider states,30 HTTP documents/15 warmed HITs, full SEO/styles/fonts/current JS/images/both5890-byte APIs and absence of both head hints pass. Geometry delta0; no forwarded receipt/collection/message/order/write. Final readback verifies2 targets,2631 other staging/2539 production files, selected state/seven receipts,50 relevant source/assets and all48 trial/rollback helper/temp paths absent. Both six-member recovery archives remain. Two separately backed-up transactions each use one four-index native refresh and one eight-object HTML purge; no asset/API/global/production purge, no rule change, three rules/version23 exact. Current accepted application retains historical delivery126 CI95/LCP2.727s/TBT129.8ms/CLS0/desktop100 results and slower local80/3.815s/349.8ms; no new post-rollback timing claim. Mobile LCP/local timing, cold/unreviewed-cookie paths and source/PR/main closure remain. Stay on Pub Crawl; fully accepted0/143. Previous e706 normal CI47516272283 passes all4 jobs and independently1396 cases/133 hashes/two698 groups. Current consolidated normal source workflow follows. Production, protected commerce/forms/functional consent/attribution, real-message/order boundaries,D08,recovery,original criteria/batches and owner-discarded decisions remain; Smart Tiered Cache off/unapproved. No field,INP,ranking,conversion or universal-score claim.",
+  "current": "The owner-authorized combined SEO/speed and Ads-attribution release is complete on production and staging at44eaa908, tree e5ce0fe4. PR174/175/176 and main CI47554570132 are complete; all four normal main jobs pass. The release handoff reports1400 offline cases/134 source hashes. Fresh read-only checks verify56 critical staging/production files against its final witness,28 public mobile/desktop documents,six current own-script responses and eight API responses. A staging mobile cache variant lacked the accepted inline CSS despite correct deployed source; an uncached direct-origin read proved the current source path. One source-bound native refresh of four existing Pub Crawl staging indexes plus one exact staging product-prefix edge request restores the accepted normal mobile/desktop/iPad head. Six final documents/three warmed HITs preserve complete CSS,fonts,AVIF,SEO and form facts. Full before/after snapshots preserve2633 staging files,2621 production files,selected staging state,key/receiver/API state and all seven earlier receipt hashes. Six own temporary helpers are removed; the five-member original-cache archive remains. No application,production,database,account,message or order write occurred in this resumption. The optimization goal is resumed on codex/staging-speed-seo-resume-20261205 from currentmain. Fresh CI47558331440 independently passes12 raw rows/112 checks,all HITs,existing SDK initialization and zero forwarded writes. Pub Crawl mobile median86/LCP3.873s/TBT153.55ms/CLS0 versus Home98/2.227s/74ms; desktop both100,Pub0.654s/0ms/0. Mobile raw scores65/93/86 and LCP4.410/2.900/3.873s remain. Only five/eight relative and two/four absolute mobile aims pass. Keep the LCP,relative-blocking and score gaps open; fully accepted0/143. Earlier better/slower cohorts remain dated evidence. Production Meta Set-Cookie is preserved and may correctly cause cache bypass; no cookie is stripped to force a HIT. New early-read work is a private rebase/diagnostic only, not a deployment or accepted gain. Production,booking,forms,functional consent,Ads attribution,real-message/order boundaries,D08,recovery,original40 criteria/eight batches and owner-discarded decisions stay protected; zone-wide Smart Tiered Cache remains unapproved.",
   "deliveries": [
+    {
+      "id": "combined-attribution-speed-production-20261205",
+      "title": "Combined production release reconciled; staging mobile cache restored",
+      "workstreams": [
+        "D01",
+        "D02",
+        "T10"
+      ],
+      "stage": "live_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-05",
+      "summary": "The owner-authorized combined SEO/speed and Ads-attribution release is complete on production and staging at44eaa908, tree e5ce0fe4. PR174/175/176 and main CI47554570132 are complete; all four normal main jobs pass. The release handoff reports1400 offline cases/134 source hashes. Fresh read-only checks verify56 critical staging/production files against its final witness,28 public mobile/desktop documents,six current own-script responses and eight API responses. A staging mobile cache variant lacked the accepted inline CSS despite correct deployed source; an uncached direct-origin read proved the current source path. One source-bound native refresh of four existing Pub Crawl staging indexes plus one exact staging product-prefix edge request restores the accepted normal mobile/desktop/iPad head. Six final documents/three warmed HITs preserve complete CSS,fonts,AVIF,SEO and form facts. Full before/after snapshots preserve2633 staging files,2621 production files,selected staging state,key/receiver/API state and all seven earlier receipt hashes. Six own temporary helpers are removed; the five-member original-cache archive remains. No application,production,database,account,message or order write occurred in this resumption.",
+      "remaining": "The optimization goal is resumed on codex/staging-speed-seo-resume-20261205 from currentmain. Fresh CI47558331440 independently passes12 raw rows/112 checks,all HITs,existing SDK initialization and zero forwarded writes. Pub Crawl mobile median86/LCP3.873s/TBT153.55ms/CLS0 versus Home98/2.227s/74ms; desktop both100,Pub0.654s/0ms/0. Mobile raw scores65/93/86 and LCP4.410/2.900/3.873s remain. Only five/eight relative and two/four absolute mobile aims pass. Keep the LCP,relative-blocking and score gaps open; fully accepted0/143. Earlier better/slower cohorts remain dated evidence. Production Meta Set-Cookie is preserved and may correctly cause cache bypass; no cookie is stripped to force a HIT. New early-read work is a private rebase/diagnostic only, not a deployment or accepted gain. Production,booking,forms,functional consent,Ads attribution,real-message/order boundaries,D08,recovery,original40 criteria/eight batches and owner-discarded decisions stay protected; zone-wide Smart Tiered Cache remains unapproved.",
+      "evidence": "site-speed-seo-2026-12-04/RESUME-BASELINE-20261205.md"
+    },
     {
       "id": "pubcrawl-avif-hint-trial-20261205",
       "title": "Pub Crawl AVIF hint trial rejected; rollback verified",
@@ -2481,7 +2496,7 @@
     }
   ],
   "view": {
-    "summary": "127 staging deliveries /140 records; ten production releases. AVIF hint trial rejected after mixed local/CI timings; exact accepted application restored. All raw samples/recovery retained. Current baseline CI mobile95/LCP2.727s/TBT129.8ms/CLS0, desktop100; slower local and mobile LCP gap remain. No causal/field or full-route acceptance. Source/PR/main closure remains; fully accepted0/143.",
+    "summary": "127 staging deliveries /141 records; eleven production releases. Combined release44eaa908 is the new protected baseline; its normal source checks are complete. Resumed staging cache repair restores the correct mobile styles. Fresh matched Pub Crawl mobile86/LCP3.873s/TBT153.55ms/CLS0; desktop100. Mobile performance gaps remain; fully accepted0/143. Early-read candidate remains private and unaccepted.",
     "focus": [
       "T01",
       "D01",
@@ -2597,7 +2612,7 @@
       },
       "D01": {
         "title": "Lighter, correctly sized images",
-        "remaining": "Retain verified proportional transfers/artwork; complete wider real-device/field and separately approved production review."
+        "remaining": "Continue Pub Crawl startup on the current combined-release baseline; fresh matched CI mobile86/LCP3.873s/TBT153.55ms/CLS0,desktop100. Keep all raw samples,unchanged targets and0/143 acceptance. Validate the private early-read candidate before any staging deployment; then continue NYE and all remaining routes. Production and released attribution/booking/forms/consent stay protected."
       },
       "D02": {
         "title": "Faster mobile page loading",

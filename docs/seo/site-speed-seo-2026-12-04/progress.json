@@ -333,6 +333,7 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
+        "Current44eaa908 matched cohort47558331440 has mobile86/LCP3.873s/TBT153.55ms/CLS0; five/eight relative and two/four absolute aims pass. The earlier PR174/175/176 source workflow and combined production release are complete. A stale staging mobile index is repaired with exact application/protected state; optimization continues on the new branch. No full-route acceptance.",
         "The AVIF-only early hint trial was rejected and rolled back after valid but mixed local/CI results. Current application exactly matches delivery126; further startup/rendering investigation remains, no relaxed targets or full-route acceptance.",
         "CI mobile LCP2.727s misses2.5s and same-run Home2.347s+0.2s; seven/eight relative and three/four absolute mobile aims pass without changed thresholds",
         "Slower local mobile80/LCP3.815s/TBT349.8ms remains; all raw samples/benchmarks and prior delivery124 cohorts preserved. Download reduction is not causal overall timing certification",
@@ -1382,6 +1383,40 @@
         "evidence": "pubcrawl-avif-preload-rollback-release/FINAL-FILE-WITNESS.json",
         "performanceCI": 47519583405,
         "scope": "Distinct AVIF hint, not the earlier rejected JPEG hint. Mixed two-cohort results; source/tests/raw failures retained, all2779 application paths restored,443 rollback checks/26 views/16 provider states. Current accepted baseline measurements remain delivery126, not a new timing claim."
+      },
+      "resumedBaseline": {
+        "sourceCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+        "run": 47558331440,
+        "mobile": {
+          "score": 86,
+          "LCP": 3872.5665000000004,
+          "FCP": 1488.621,
+          "TBT": 153.5485000000001,
+          "CLS": 0,
+          "bytes": 599402,
+          "benchmark": 3458
+        },
+        "desktop": {
+          "score": 100,
+          "LCP": 654.179,
+          "FCP": 363.63300000000004,
+          "TBT": 0,
+          "CLS": 0,
+          "bytes": 676387,
+          "benchmark": 3397.5
+        },
+        "relativePassed": 5,
+        "relativeTotal": 8,
+        "absoluteMobileAims": {
+          "LCP": false,
+          "TBT": true,
+          "CLS": true,
+          "score": false
+        },
+        "nativeCacheRepairVerified": true,
+        "fullRouteAccepted": false,
+        "evidence": "RESUME-BASELINE-20261205.md",
+        "scope": "Current after-integration staging control,not a new optimization delivery. Earlier cohorts remain dated evidence."
       }
     },
     {

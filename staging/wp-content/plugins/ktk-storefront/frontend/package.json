@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "prebuild": "node ../../../../../tools/build-public-product-read.mjs",
     "build": "node ../../../../../tools/build-storefront.mjs",
     "postbuild": "node ../../../../../tools/build-catalog-view.mjs",
     "test": "node --test src/*.test.js",

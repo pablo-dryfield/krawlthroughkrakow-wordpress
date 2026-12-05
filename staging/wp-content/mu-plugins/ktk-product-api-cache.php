@@ -65,7 +65,21 @@ final class KTK_Product_API_Cache {
         // The CDN never outlives the existing five-minute cache. No stale grace,
         // browser cache lifetime or price/availability freshness is introduced.
         $response->header( 'Cloudflare-CDN-Cache-Control', 'public, max-age=' . $remaining . ', must-revalidate' );
+        $response->header( 'X-KTK-Public-Read-Generated', (string) ( $expires - $remaining ) );
+        $response->header( 'X-KTK-Public-Read-Expires', (string) $expires );
         return $response;
+    }
+
+    /** Public snapshot deadlines only; no browser-cache lifetime is added. */
+    public static function snapshot_headers( $control, $headers ) {
+        if ( ! is_array( $headers ) || 1 !== preg_match( '/^public, max-age=([0-9]{1,3}), must-revalidate$/D', $control, $match ) ) { return array(); }
+        $ttl = (int) $match[1];
+        $generated = $headers['X-KTK-Public-Read-Generated'] ?? null;
+        $expires = $headers['X-KTK-Public-Read-Expires'] ?? null;
+        if ( $ttl < 1 || $ttl > 300 || ! is_string( $generated ) || ! is_string( $expires )
+            || 1 !== preg_match( '/^[1-9][0-9]{8,10}$/D', $generated ) || 1 !== preg_match( '/^[1-9][0-9]{8,10}$/D', $expires )
+            || (int) $expires - (int) $generated !== $ttl ) { return array(); }
+        return array( 'X-KTK-Public-Read-Generated' => $generated, 'X-KTK-Public-Read-Expires' => $expires );
     }
 
     public static function final_headers( $served, $response, $request, $server ) {
@@ -85,6 +99,11 @@ final class KTK_Product_API_Cache {
         foreach ( headers_list() as $line ) {
             if ( preg_match( '/^Set-Cookie:/i', $line )
                 || preg_match( '/^(?:Cache-Control|CDN-Cache-Control|Surrogate-Control):.*(?:private|no-store|no-cache)/i', $line ) ) { $control = 'no-store'; }
+        }
+        $snapshots = self::snapshot_headers( $control, $headers );
+        foreach ( array( 'X-KTK-Public-Read-Generated', 'X-KTK-Public-Read-Expires' ) as $name ) {
+            header_remove( $name );
+            if ( isset( $snapshots[$name] ) ) { header( $name . ': ' . $snapshots[$name] ); }
         }
         header( 'Cloudflare-CDN-Cache-Control: ' . $control );
         header( 'X-Robots-Tag: noindex, nofollow' );
