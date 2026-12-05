@@ -22,7 +22,10 @@ try {
     await context.route('**/*', route => route.request().url().startsWith(base) && route.request().method() === 'GET' ? route.continue() : route.abort());
     await page.addInitScript(() => { window.KTK_ANALYTICS_CONSENT = false; });
     const values = { utm_source: 'Google Ads', utm_medium: 'Paid Search', utm_campaign: 'New campaign', utm_term: 'pub crawl krakow', utm_content: 'book', ad_id: '9876543210123456789' };
-    await page.goto(`${base}/new-years-eve/?${new URLSearchParams(values)}`);
+    const duplicate = new URLSearchParams({ utm_source: 'OldSource', utm_campaign: 'OldCampaign', utm_medium: 'Original' });
+    for (const [key, value] of Object.entries(values)) duplicate.append(key, value);
+    duplicate.append('utm_campaign', ''); duplicate.append('utm_term', '{keyword}');
+    await page.goto(`${base}/new-years-eve/?${duplicate}`);
     await page.evaluate(() => {
       localStorage.setItem('trk_utm_term', 'old keyword');
       localStorage.setItem('trk_ad_id', '123');
@@ -40,6 +43,8 @@ try {
     await page.goto(`${base}/new-years-eve/?utm_source=NewSource&utm_campaign=Second`);
     await page.addScriptTag({ content: source });
     const second = new URL(await page.locator('#book').getAttribute('href'));
+    assert.equal(second.searchParams.get('utm_source'), 'NewSource');
+    assert.equal(second.searchParams.get('utm_campaign'), 'Second');
     for (const key of ['utm_term', 'utm_content', 'ad_id']) assert.equal(second.searchParams.has(key), false, `${script} must not inherit ${key}`);
     assert.equal(await page.evaluate(() => localStorage.getItem('ktk-storefront-attribution-v1')), null);
     report.checks.push(`${script}: a new campaign clears stale keyword, content and ad ID`);

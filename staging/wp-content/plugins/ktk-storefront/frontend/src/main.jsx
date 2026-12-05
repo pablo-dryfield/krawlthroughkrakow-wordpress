@@ -625,7 +625,7 @@ function readStoredAttribution() {
 function captureAttribution() {
   const query = new URLSearchParams(window.location.search);
   const incoming = ATTRIBUTION_KEYS.reduce((result, key) => {
-    const value = query.get(key)?.trim();
+    const value = query.getAll(key).map(value => value.trim()).filter(value => value && !/[{}]/.test(value)).at(-1);
     if (value) result[key] = value;
     return result;
   }, {});

@@ -80,6 +80,7 @@ jobs:
         run: npm ci --prefix staging/wp-content/plugins/ktk-storefront/frontend
       - name: NYE responsive image and initial-style boundaries (no network)
         run: |
+          python -m unittest tools.tests.test_storefront_production_variant
           python -m unittest tools.tests.test_site_speed_seo_inventory
           node --test tools/tests/test_nye_performance_images.mjs tools/tests/test_nye_inline_styles.mjs tools/tests/test_nye_lab_policy.mjs tools/tests/test_nye_production_variant.mjs
           node --test tools/tests/test_site_lab_policy.mjs
