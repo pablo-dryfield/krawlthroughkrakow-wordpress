@@ -1,6 +1,6 @@
 # Pub Crawl product performance - local preparation
 
-No product performance delivery has been installed or counted. Both roadmaps remain revision194, with115 staging deliveries, ten production releases and128 records. Store PR173 has merged at the exact reviewed tree; its main-push checks are still required. Production, protected functionality, D08, retained recovery data and owner-discarded decisions remain protected.
+No product performance delivery has been installed or counted. Both roadmaps remain revision194, with115 staging deliveries, ten production releases and128 records. Store PR173 has merged at the exact reviewed tree; all four PR and main-push checks now pass. Production, protected functionality, D08, retained recovery data and owner-discarded decisions remain protected.
 
 ## Native baseline
 
@@ -24,3 +24,11 @@ Private evidence is under `C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204
 
 
 The NYE product baseline is independently verified: mobile85/LCP4.109s/TBT126.5ms/CLS0 and2,097,576B versus Home95/2.399s/139ms; desktop99/0.888s/0ms/0. Its112 raw/median checks and all12 HITs/SDK initializations pass, while mobile LCP and score aims fail. Raw evidence is `NYEPRODUCT-BASELINE-CI-INDEPENDENT.json`. No NYE product implementation is enabled by the Pub Crawl candidate.
+
+## Local layout and real-WordPress compatibility verified
+
+The actual raw WordPress head matches the reviewed style/body dependencies. A separate bounded pure head projection succeeds with the real WP_HTML_Tag_Processor; no product application file is installed by either diagnostic. Independent final reads verify all2570 staging files,2539 production files, selected state, six prior receipts and own helper/temp absence. The original raw-head observer failure is retained: its regex interpreted a backspace instead of a word boundary; independent HTML parsing verifies the actual seven style tags. No failed observer becomes passed evidence.
+
+The layout projection preserves the entire body and all37 scripts, changing only three reviewed theme styles, the full stylesheet delivery and its two font hints. Paired local checks pass208 checks/24 phone-tablet-desktop JavaScript/no-JavaScript/delayed-font views; eight focused actual consent-panel views pass76 checks. Phone/desktop and delayed-font screenshots are inspected. The first consent observer targeted a script instead of the real panel and remains a failed diagnostic. No price, booking, copy, image, consent or attribution change is introduced. Guarded staging publication, cached readback and native after-measurements remain pending.
+
+Private evidence: product-raw-head-diagnostic/FINAL-READ.json, PUBCRAWL-RAW-HEAD-COMPATIBILITY.json, product-head-projection/PROJECTION.json and FINAL-READ.json, PUBCRAWL-LAYOUT-FIXTURE-PROOF.json, product-layout/REPORT.json and product-consent-layout-v2/REPORT.json.
