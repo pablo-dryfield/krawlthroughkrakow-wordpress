@@ -284,7 +284,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "queued",
+      "state": "baseline_verified_local_candidate",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
@@ -301,10 +301,37 @@
         "h1Count": 1,
         "schemaJSONValid": true
       },
-      "mobile": null,
-      "desktop": null,
+      "mobile": {
+        "score": 87,
+        "LCP": 3945.114000000001,
+        "FCP": 1266.4880000000003,
+        "TBT": 82.5,
+        "CLS": 0,
+        "bytes": 904049,
+        "benchmark": 3492
+      },
+      "desktop": {
+        "score": 99,
+        "LCP": 866.785,
+        "FCP": 426.275,
+        "TBT": 0,
+        "CLS": 0,
+        "bytes": 960558,
+        "benchmark": 3519
+      },
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "baselineCohort": {
+        "run": 47450891604,
+        "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
+        "scope": "Native staging before-cohort; not after-change or route acceptance. All12 raw rows/HITs/SDK initialization and112 independent checks retained.",
+        "evidence": "PUBCRAWL-BASELINE-CI-INDEPENDENT.json"
+      },
+      "performanceAccepted": false,
+      "performanceGaps": [
+        "Mobile LCP and score aims remain unmet; baseline only",
+        "Product-specific layout/function/SEO acceptance and measured after-delivery remain pending"
+      ]
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
@@ -314,7 +341,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "queued",
+      "state": "baseline_verified_queued",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
@@ -331,10 +358,37 @@
         "h1Count": 1,
         "schemaJSONValid": true
       },
-      "mobile": null,
-      "desktop": null,
+      "mobile": {
+        "score": 85,
+        "LCP": 4108.7335,
+        "FCP": 1227.0035,
+        "TBT": 126.5,
+        "CLS": 0,
+        "bytes": 2097576,
+        "benchmark": 2969.5
+      },
+      "desktop": {
+        "score": 99,
+        "LCP": 888.2160000000001,
+        "FCP": 358.73999999999995,
+        "TBT": 0,
+        "CLS": 0,
+        "bytes": 2083484,
+        "benchmark": 2881
+      },
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "baselineCohort": {
+        "run": 47453070168,
+        "sourceCommit": "edb8f620b1c2311a8c88e03cdd4bff5c80f2e51c",
+        "scope": "Native staging before-cohort; not after-change or route acceptance. All12 raw rows/HITs/SDK initialization and112 independent checks retained.",
+        "evidence": "NYEPRODUCT-BASELINE-CI-INDEPENDENT.json"
+      },
+      "performanceAccepted": false,
+      "performanceGaps": [
+        "Mobile LCP and score aims remain unmet; baseline only",
+        "Product-specific layout/function/SEO acceptance and measured after-delivery remain pending"
+      ]
     },
     {
       "url": "https://krawlthroughkrakow.com/",

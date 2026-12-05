@@ -21,3 +21,6 @@ Local checks pass48 product boundaries,49 existing catalogue style boundaries,62
 The first counterbalanced replay served HTML without normal compression: its baseline document transfer was227,431B versus the native57,314B, and the inline candidate314,953B. Replay medians were before4.982s/206ms blocking and candidate5.058s/249.5ms, with every pair retained. Those observations cannot forecast the host's compressed delivery. A reserved-local-response probe confirms compressed CDP fulfilment did not decode the body correctly. Neither diagnostic is native acceptance; no website or account setting was changed by them.
 
 Private evidence is under `C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204`: `PUBCRAWL-BASELINE-CI-INDEPENDENT.json`, `PUBCRAWL-BASELINE-DIAGNOSIS.json`, `pubcrawl-css-preload-replay-v2`, and `REPLAY-COMPRESSION-PROBE.json`. The separate NYE product baseline is CI47453070168; its raw audit and any future implementation remain separate.
+
+
+The NYE product baseline is independently verified: mobile85/LCP4.109s/TBT126.5ms/CLS0 and2,097,576B versus Home95/2.399s/139ms; desktop99/0.888s/0ms/0. Its112 raw/median checks and all12 HITs/SDK initializations pass, while mobile LCP and score aims fail. Raw evidence is `NYEPRODUCT-BASELINE-CI-INDEPENDENT.json`. No NYE product implementation is enabled by the Pub Crawl candidate.
