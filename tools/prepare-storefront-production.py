@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STAGING = 'https://krawlthroughkrakow.com/staging/'
 PRODUCTION = 'https://krawlthroughkrakow.com/'
 TRACKING = ['mu-plugins/ktk-site-integrations-assets/site.js', 'mu-plugins/ktk-code-pages-assets/runtime.js', 'mu-plugins/ktk-homepage-assets/parity.js', 'mu-plugins/ktk-homepage-assets/site.js']
+NYE_GUARD = 'mu-plugins/ktk-code-pages-assets/nye-inline-styles.php'
 sha = lambda value: hashlib.sha256(value).hexdigest()
 
 def tracking_variant(raw):
@@ -84,6 +85,13 @@ def prepare(snapshot, live_sources, destination):
         raw = (live_sources / name).read_bytes()
         if sha(raw) != known.get(name): raise ValueError('Live source does not match verified snapshot: ' + name)
         output[name] = tracking_variant(raw)
+    # Preserve the live NYE style/font payload; rebind only its runtime guard.
+    guard = (live_sources / NYE_GUARD).read_bytes()
+    if sha(guard) != known.get(NYE_GUARD): raise ValueError('Live NYE guard differs from snapshot')
+    runtime = 'mu-plugins/ktk-code-pages-assets/runtime.js'
+    old_hash = sha((live_sources / runtime).read_bytes()).encode()
+    if guard.count(old_hash) != 1: raise ValueError('Exact NYE runtime guard required')
+    output[NYE_GUARD] = guard.replace(old_hash, sha(output[runtime]).encode())
     # No existing production file is deleted. Retain all earlier image/font variants.
     targets = {name: {'before': known.get(name), 'after': sha(raw), 'bytes': len(raw)} for name,raw in output.items() if known.get(name) != sha(raw)}
     destination.mkdir(parents=True, exist_ok=True)

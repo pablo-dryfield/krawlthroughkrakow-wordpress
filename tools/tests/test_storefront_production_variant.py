@@ -40,7 +40,7 @@ class ProductionVariantTests(unittest.TestCase):
             protected = {}
             for name in ['ktk-consent.php','ktk-consent-assets/notice.html','ktk-consent-assets/consent.css','ktk-homepage-assets/montserrat-variable-latin.woff2']:
                 protected['mu/'+name] = builder.sha((mu/name).read_bytes())
-            for name in builder.TRACKING:
+            for name in builder.TRACKING + [builder.NYE_GUARD]:
                 path = live/name; path.parent.mkdir(parents=True,exist_ok=True)
                 path.write_bytes((ROOT/'staging/wp-content'/name).read_bytes())
                 protected['mu/'+name.removeprefix('mu-plugins/')] = builder.sha(path.read_bytes())
@@ -61,6 +61,7 @@ class ProductionVariantTests(unittest.TestCase):
             self.assertNotIn('/staging/store2/pub-crawl-28/',avif.read_text(encoding='utf-8'))
             for name in builder.TRACKING:
                 self.assertEqual((destination/name).read_bytes(),(live/name).read_bytes())
+            self.assertEqual((destination/builder.NYE_GUARD).read_bytes(), (live/builder.NYE_GUARD).read_bytes())
         finally:
             self.assertEqual(directory.parent,Path(tempfile.gettempdir()).resolve())
             self.assertTrue(directory.name.startswith('ktk-production-storefront-'))
