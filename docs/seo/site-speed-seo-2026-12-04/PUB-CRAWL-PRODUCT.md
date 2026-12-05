@@ -1,0 +1,23 @@
+# Pub Crawl product performance - local preparation
+
+No product performance delivery has been installed or counted. Both roadmaps remain revision194, with115 staging deliveries, ten production releases and128 records. Store PR173 has merged at the exact reviewed tree; its main-push checks are still required. Production, protected functionality, D08, retained recovery data and owner-discarded decisions remain protected.
+
+## Native baseline
+
+CI47450891604 measures the unmodified staging Pub Crawl product from4e32e8f. All12 fresh-browser rows, three interleaved Home/product pairs per device, are retained. The independent112-check audit verifies every raw metric/median, warmed HTML HIT, existing Google SDK initialization and zero forwarded writes. Mobile product median is87/LCP3.945s/TBT82.5ms/CLS0 versus Home98/2.185s/74.5ms; desktop99/0.867s/0ms/0 versus Home100/0.655s/0ms/0. Mobile LCP and score aims remain unmet. This is a baseline, not route acceptance.
+
+The first photo is already discoverable, eager and high priority, with a responsive720px JPEG selected in the retained mobile sample. The app stylesheet is render-blocking. Existing Montserrat/Oswald font hints are already present. Preserve the baseline reports, traces, documents, screenshots, requests and benchmarks; do not infer a future timing gain from this diagnosis.
+
+## Local candidate
+
+The candidate applies only to the clean staging `/store2/pub-crawl-28/` public GET/HEAD presentation. Other routes, query/UTM entries, privileged contexts and production retain the existing head. It shares the reviewed source-bound style validation with the catalogue, including exact theme/body/source checks and the complete unmodified app stylesheet. Unknown inputs retain every original head byte.
+
+The same Montserrat Latin and Oswald Latin WOFF2 binaries are embedded and their two existing hints become matching data hints. Original URL fallbacks, face descriptors, weights and ranges remain. Font binaries, frontend JavaScript, stylesheet source, images, HTML body, pricing/booking authority, forms, metadata, consent and attribution are unchanged. This changes presentation delivery and does not create an API request or storage write.
+
+Local checks pass48 product boundaries,49 existing catalogue style boundaries,62 hydration boundaries,85 performance-asset boundaries, the old-controller fallback and20 catalogue/source/style Node contracts. The new PHP test is included in the existing normal CI job. Local layout/no-JavaScript/delayed-font checks, actual raw-head compatibility, guarded staging publication, normal cached readback and native after-measurements remain pending.
+
+## Retained replay limitations
+
+The first counterbalanced replay served HTML without normal compression: its baseline document transfer was227,431B versus the native57,314B, and the inline candidate314,953B. Replay medians were before4.982s/206ms blocking and candidate5.058s/249.5ms, with every pair retained. Those observations cannot forecast the host's compressed delivery. A reserved-local-response probe confirms compressed CDP fulfilment did not decode the body correctly. Neither diagnostic is native acceptance; no website or account setting was changed by them.
+
+Private evidence is under `C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204`: `PUBCRAWL-BASELINE-CI-INDEPENDENT.json`, `PUBCRAWL-BASELINE-DIAGNOSIS.json`, `pubcrawl-css-preload-replay-v2`, and `REPLAY-COMPRESSION-PROBE.json`. The separate NYE product baseline is CI47453070168; its raw audit and any future implementation remain separate.

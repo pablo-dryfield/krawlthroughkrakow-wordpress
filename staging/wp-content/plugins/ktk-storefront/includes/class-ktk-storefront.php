@@ -183,19 +183,21 @@ final class KTK_Storefront {
 			}
 		}
 		if ( ! $fonts_ready ) { return $html; }
+        $inline_id = 'ktk-catalog-initial-css';
         if ( ! str_contains( $html, '/ktk-storefront/assets/storefront.css' ) ) {
-            // Rocket can restore the unused font link after the template pass.
-            // Accept only the complete exact source-bound inline app stylesheet;
-            // marker text, partial styles or other routes cannot enable this path.
-            if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! method_exists( 'KTK_Storefront_Catalog_View', 'font_style' )
-                || '' === KTK_Storefront_Catalog_View::font_style()
-                || 1 !== preg_match_all( '~<style\b[^>]*\bid="ktk-catalog-initial-css"[^>]*>(.*?)</style>~is', $html, $inline )
+            // Only exact complete styles and real, source-bound font tags permit
+            // removing a font link restored by Rocket after the template pass.
+            if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! method_exists( 'KTK_Storefront_Catalog_View', 'font_style' ) ) { return $html; }
+            $product = method_exists( 'KTK_Storefront_Catalog_View', 'product_fonts_in_head' ) && KTK_Storefront_Catalog_View::product_fonts_in_head( $html );
+            if ( ! $product && '' === KTK_Storefront_Catalog_View::font_style() ) { return $html; }
+            if ( $product ) { $inline_id = 'ktk-product-initial-css'; }
+            if ( 1 !== preg_match_all( '~<style\b[^>]*\bid="' . preg_quote( $inline_id, '~' ) . '"[^>]*>(.*?)</style>~is', $html, $inline )
                 || ! hash_equals( '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef', hash( 'sha256', str_replace( 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/', './', $inline[1][0] ) ) ) ) { return $html; }
         }
         if ( ! str_contains( $html, '/ktk-storefront/assets/storefront.css' ) ) {
             $inline_tags = new WP_HTML_Tag_Processor( $html ); $inline_count = 0;
             while ( $inline_tags->next_tag( 'STYLE' ) ) {
-                if ( 'ktk-catalog-initial-css' === $inline_tags->get_attribute( 'id' ) ) { $inline_count++; }
+                if ( $inline_id === $inline_tags->get_attribute( 'id' ) ) { $inline_count++; }
             }
             if ( 1 !== $inline_count ) { return $html; }
         }
@@ -217,7 +219,10 @@ final class KTK_Storefront {
 			return $query === $known ? '' : $match[0];
 		}, $html );
 		if ( class_exists( 'KTK_Storefront_Catalog_View' ) && method_exists( 'KTK_Storefront_Catalog_View', 'initial_head' ) ) {
-			try { return KTK_Storefront_Catalog_View::initial_head( $html ); } catch ( Throwable $error ) { return $html; }
+			try {
+				$html = KTK_Storefront_Catalog_View::initial_head( $html );
+				return method_exists( 'KTK_Storefront_Catalog_View', 'product_initial_head' ) ? KTK_Storefront_Catalog_View::product_initial_head( $html ) : $html;
+			} catch ( Throwable $error ) { return $html; }
 		}
 		return $html;
 	}
