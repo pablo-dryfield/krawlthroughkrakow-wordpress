@@ -1,6 +1,6 @@
 # Pub Crawl first-photo encoding candidate
 
-Status: local only. Accepted staging remains delivery 122 / roadmap revision 201; no new native timing or route acceptance is claimed.
+Status: staging delivery123 verifies sourcef30b734 at revision202 for download reduction and source/layout/function boundaries. Current valid CI/local cohorts retain worse blocking and mobile gaps; final source workflow remains. See [delivery evidence](FIRST-PHOTO-DELIVERY.md). Following local-only notes retain their dated scope.
 
 Four optional AVIF choices for the first photo are re-encoded directly from the exact original JPEG. The 360px and 720px versions use quality 55; 1080px and full-size versions use quality 65. Framing and dimensions remain. The original JPEGs, all four earlier AVIF files, every other photo and all thumbnail files remain unchanged.
 
