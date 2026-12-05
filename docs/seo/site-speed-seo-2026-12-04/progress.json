@@ -526,6 +526,11 @@
         "reason": "No demonstrated LCP gain; matched Home/benchmark variability retained.",
         "evidence": "PUBCRAWL-HERO-CI-INDEPENDENT.json",
         "removedBy": "3bed522f59053b7c09b3d56c977ce62242cb81b4"
+      },
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
       }
     },
     {
@@ -778,7 +783,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/about-us/how-to-join/",
@@ -1408,7 +1418,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/budapest-or-krakow-nightlife/",
@@ -1918,7 +1933,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/escape-rooms-for-a-stag-do-in-krakow/",
@@ -1978,7 +1998,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/gallery/",
@@ -2008,7 +2033,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/go-karting-krakow/",
@@ -2743,7 +2773,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/krakow-pub-crawl/",
@@ -3189,7 +3224,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/new-years-eve-in-krakow/",
@@ -3249,7 +3289,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/otherbarcrawls/",
@@ -3439,7 +3484,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/pub-crawl-jobs/",
@@ -3469,7 +3519,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/six-reasons-you-need-to-party-with-the-krawl-through-krakow/",
@@ -3709,7 +3764,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/airport-transfer-42/",
@@ -4416,7 +4476,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/survive-pub-crawl/",
@@ -4871,7 +4936,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "bookingEntryDelivery": {
+        "delivery": 117,
+        "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+        "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/the-ultimate-guide-to-dating-in-nightlife-krakow/",
@@ -5119,6 +5189,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 3,
+  "stagingDeliveriesInProgramme": 4,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
