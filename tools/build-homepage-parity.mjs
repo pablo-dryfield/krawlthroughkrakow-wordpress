@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import {buildHeroOfferFacts} from './build-hero-offer-facts.mjs';
 import {buildEventPromotionRuntime} from './event-promotion-runtime.mjs';
-import {rewriteBookingLinks} from './booking-destinations.mjs';
+import {rewriteBookingLinks,rewriteProductBookingFragments} from './booking-destinations.mjs';
 import {preserveHeadingCss,reviseSemanticHeadings} from './semantic-headings.mjs';
 import {rewriteCanonicalLinks} from './canonical-links.mjs';
 import {applyHomepageMediaPolicy,applyHomepageIconSizing,reviseHomepageImageDescriptions} from './homepage-media-policy.mjs';
@@ -204,6 +204,7 @@ try {
   data.sectionRemovals=lowerSections.removed;
   data.photoRelocation=lowerSections.moved;
   data.reserveTabRemoval=await page.evaluate(removeHomepageReserveTab,offerRevision);
+  data.bookingRevisions.push(...await rewriteProductBookingFragments(page));
   await page.evaluate(reviseOwnerCopyright);
   data.html=await page.evaluate(()=>document.body.innerHTML);
   data.links=await page.evaluate(()=>[...document.querySelectorAll('a[href],[data-parity-href]')].flatMap(e=>['href','data-parity-href'].filter(attribute=>e.hasAttribute(attribute)).map(attribute=>({attribute,url:e.getAttribute(attribute)}))));

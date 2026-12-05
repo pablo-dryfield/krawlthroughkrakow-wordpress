@@ -8,7 +8,7 @@ import path from 'node:path';
 import {buildPageIntegrations} from './code-pages-integrations.mjs';
 import {loadCodeOwnedEnquiryForms,reviseCodeOwnedEnquiryForms} from './code-owned-enquiry-forms.mjs';
 import {loadH01BusinessLegalEditorial,reviseH01BusinessLegalEditorial,h01CompetitionSummary,reviseH01CompetitionSummary,buildH01CompetitionFormStyles,prepareH01CompetitionFormBuild} from './h01-business-legal-editorial.mjs';
-import {rewriteBookingLinks} from './booking-destinations.mjs';
+import {rewriteBookingLinks,rewriteProductBookingFragments} from './booking-destinations.mjs';
 import {reviseCodePageContent} from './code-pages-content-revisions.mjs';
 import {codePageDescription, seoMetadata, validateSeoRoutes} from './code-pages-seo.mjs';
 import {preserveHeadingCss,reviseSemanticHeadings} from './semantic-headings.mjs';
@@ -460,6 +460,7 @@ try {
       }
       const ownerCopy=await page.evaluate(reviseNonBlogOwnerCopy,{key:route.key,revision:nonBlogOwnerCopy.find(row=>row.key===route.key)});
       if(ownerCopy.length){contentRevisions.push(...ownerCopy);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
+      bookingRevisions.push(...await rewriteProductBookingFragments(page));
       const snapshotLinks=await rewriteOwnedSnapshotLinks(page);
       if(snapshotLinks.length){contentRevisions.push(...snapshotLinks.map(row=>({type:'owned-snapshot-link',...row})));report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
       // A reviewed owner headline also labels its WebPage and final breadcrumb.

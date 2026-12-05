@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-04T17:55:30.041Z",
+  "startedAt": "2026-12-05T04:05:22.202Z",
   "built": [
     "post-2020-krakow-nightlife-guide",
     "post-all-you-need-to-know-about-visiting-auschwitz",
@@ -9326,6 +9326,10 @@
         {
           "from": "__KTK_HOME_URL__store2/pub-crawl-28?book=1",
           "to": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -10271,6 +10275,10 @@
         {
           "from": "__KTK_HOME_URL__store2/pub-crawl-28?book=1",
           "to": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -10389,6 +10397,10 @@
         {
           "from": "__KTK_HOME_URL__terms-and-conditions",
           "to": "__KTK_HOME_URL__terms-and-conditions/"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -10727,6 +10739,10 @@
         {
           "from": "__KTK_HOME_URL__terms-and-conditions",
           "to": "__KTK_HOME_URL__terms-and-conditions/"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -10834,6 +10850,10 @@
         {
           "from": "__KTK_HOME_URL__store2/pub-crawl-28?book=1",
           "to": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -11262,6 +11282,10 @@
         {
           "from": "__KTK_HOME_URL__store2/pub-crawl-28?book=1",
           "to": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -11944,6 +11968,10 @@
         {
           "from": "__KTK_HOME_URL__store2/pub-crawl-28?book=1",
           "to": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -12280,6 +12308,10 @@
         {
           "from": "__KTK_HOME_URL__store2/pub-crawl-28?book=1",
           "to": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -12742,6 +12774,10 @@
         {
           "from": "__KTK_HOME_URL__store2/pub-crawl-28?book=1",
           "to": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -12956,6 +12992,10 @@
         {
           "from": "__KTK_HOME_URL__store2/pub-crawl-28?book=1",
           "to": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -13172,6 +13212,10 @@
         {
           "from": "__KTK_HOME_URL__store2/pub-crawl-28?book=1",
           "to": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -13364,6 +13408,10 @@
         {
           "from": "__KTK_HOME_URL__store2/pub-crawl-28?book=1",
           "to": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -13664,6 +13712,10 @@
         {
           "from": "__KTK_HOME_URL__store2/pub-crawl-28?book=1",
           "to": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1"
+        },
+        {
+          "from": "__KTK_HOME_URL__store2/pub-crawl-28/?book=1",
+          "to": "__KTK_HOME_URL__store2/pub-crawl-28/#book"
         }
       ]
     },
@@ -14669,5 +14721,5 @@
       "targetStatus": 200
     }
   ],
-  "finishedAt": "2026-12-04T17:56:39.196Z"
+  "finishedAt": "2026-12-05T04:06:30.868Z"
 }
