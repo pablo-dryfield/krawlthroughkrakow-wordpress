@@ -284,7 +284,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "photo_hint_rejected_smaller_font_local",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
@@ -319,8 +319,12 @@
         "bytes": 960558,
         "benchmark": 3519
       },
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
+        "evidence": "PUBCRAWL-POLISH-NORMAL-HTTP.json"
+      },
+      "verifiedDelivery": 116,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -329,51 +333,51 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Mobile LCP3.230s exceeds2.5s aim and score92 is below95; relative LCP/score remain unmet",
-        "Rejected hint still installed until source-verified smaller-font replacement; no new native result for that local candidate",
-        "Query/UTM-entry and shared-JavaScript work remains explicit"
+        "Mobile LCP3.169s exceeds2.5s, TBT292.5ms exceeds200ms, score87 below95; relative LCP/TBT/score fail",
+        "Slower final runner and worse unchanged Home blocking limit CPU/timing attribution; all raw samples remain",
+        "Query/UTM-entry/shared-JavaScript and broader delivery work remain explicit"
       ],
       "latestMeasuredAttempt": {
-        "run": 47468381092,
-        "sourceCommit": "daaa6a3172129312c5c1dd8f501941728242c153",
+        "run": 47469797555,
+        "sourceCommit": "3bed522f59053b7c09b3d56c977ce62242cb81b4",
         "mobile": {
-          "score": 92,
-          "LCP": 3229.5829999999996,
-          "FCP": 1415.532,
-          "TBT": 74,
+          "score": 87,
+          "LCP": 3169.2709999999997,
+          "FCP": 1433.882,
+          "TBT": 292.52099999999996,
           "CLS": 0,
-          "bytes": 839550,
-          "benchmark": 3475.5
+          "bytes": 772245,
+          "benchmark": 2499.5
         },
         "desktop": {
           "score": 100,
-          "LCP": 809.1915,
-          "FCP": 357.4635,
-          "TBT": 0,
+          "LCP": 738.7139999999999,
+          "FCP": 372.759,
+          "TBT": 4,
           "CLS": 0,
-          "bytes": 896123,
-          "benchmark": 3526
+          "bytes": 828784,
+          "benchmark": 2524
         },
         "matchedHomeMobile": {
-          "score": 98,
-          "LCP": 2194.9489999999996,
-          "FCP": 1257.462,
-          "TBT": 74.5,
+          "score": 96,
+          "LCP": 2157.623,
+          "FCP": 1295.489,
+          "TBT": 180.15549999999962,
           "CLS": 0.00619588116323832,
-          "bytes": 519530,
-          "benchmark": 3476
+          "bytes": 519450,
+          "benchmark": 2514.5
         },
         "matchedHomeDesktop": {
           "score": 100,
-          "LCP": 649.3395,
-          "FCP": 327.88,
-          "TBT": 0,
-          "CLS": 0.007899125806263316,
-          "bytes": 746779,
-          "benchmark": 3464.5
+          "LCP": 638.687,
+          "FCP": 346.8065,
+          "TBT": 5.499999999999943,
+          "CLS": 0,
+          "bytes": 746913,
+          "benchmark": 2473
         },
-        "evidence": "PUBCRAWL-HERO-CI-INDEPENDENT.json",
-        "scope": "Valid complete collection; photo hint rejected because LCP did not improve. Six/eight relative and two/four absolute mobile checks pass. No route acceptance."
+        "evidence": "PUBCRAWL-POLISH-CI-INDEPENDENT.json",
+        "scope": "Valid complete collection and verified font/data/layout delivery; five/eight relative checks and only absolute mobile CLS pass. No full-route acceptance."
       },
       "diagnosticAttempts": [
         {
@@ -470,15 +474,58 @@
           },
           "evidence": "PUBCRAWL-FONT-V3-CI-INDEPENDENT.json",
           "scope": "Complete valid collection; six/eight relative and two/four absolute mobile checks pass. LCP/score remain unmet. No route acceptance."
+        },
+        {
+          "run": 47468381092,
+          "sourceCommit": "daaa6a3172129312c5c1dd8f501941728242c153",
+          "mobile": {
+            "score": 92,
+            "LCP": 3229.5829999999996,
+            "FCP": 1415.532,
+            "TBT": 74,
+            "CLS": 0,
+            "bytes": 839550,
+            "benchmark": 3475.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 809.1915,
+            "FCP": 357.4635,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 896123,
+            "benchmark": 3526
+          },
+          "matchedHomeMobile": {
+            "score": 98,
+            "LCP": 2194.9489999999996,
+            "FCP": 1257.462,
+            "TBT": 74.5,
+            "CLS": 0.00619588116323832,
+            "bytes": 519530,
+            "benchmark": 3476
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 649.3395,
+            "FCP": 327.88,
+            "TBT": 0,
+            "CLS": 0.007899125806263316,
+            "bytes": 746779,
+            "benchmark": 3464.5
+          },
+          "evidence": "PUBCRAWL-HERO-CI-INDEPENDENT.json",
+          "scope": "Valid complete collection; photo hint rejected because LCP did not improve. Six/eight relative and two/four absolute mobile checks pass. No route acceptance."
         }
       ],
       "rejectedPhotoHint": {
         "run": 47468381092,
         "applicationSource": "daaa6a3172129312c5c1dd8f501941728242c153",
         "rejected": true,
-        "rollbackPending": true,
+        "rollbackPending": false,
         "reason": "No demonstrated LCP gain; matched Home/benchmark variability retained.",
-        "evidence": "PUBCRAWL-HERO-CI-INDEPENDENT.json"
+        "evidence": "PUBCRAWL-HERO-CI-INDEPENDENT.json",
+        "removedBy": "3bed522f59053b7c09b3d56c977ce62242cb81b4"
       }
     },
     {
@@ -5072,6 +5119,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 2,
+  "stagingDeliveriesInProgramme": 3,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
