@@ -1,6 +1,6 @@
 # Empty legacy form enqueue: Pub Crawl candidate
 
-Status: local implementation; staging remains image delivery 119 and both roadmaps remain revision 198. No new delivery or route acceptance. Normal source/CI workflow and native staging/timing verification remain.
+Status: staging delivery120 is verified at roadmap revision199 for download reduction and native functional/source boundaries. Mobile timing aims and normal source/CI closure remain. See [delivery evidence](EMPTY-PRODUCT-FORMS-DELIVERY.md). Following candidate-only/no-hosting notes retain their earlier capture-time scopes.
 
 A read-only native registry probe identifies the sole jQuery consumer on the Pub Crawl page: `iubenda-forms`. The existing first-party consent transform already removes its browser script because its integration list is empty. The deployed Meta helper is the same 11,075-byte source used by the frozen provider checks and contains no jQuery reference.
 
