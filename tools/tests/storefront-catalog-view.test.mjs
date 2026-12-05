@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,mkdir,mkdtemp,copyFile,writeFile,rm,symlink} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {resolve,dirname,join} from 'node:path';
+import {resolve,dirname,join,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..'),plugin='staging/wp-content/plugins/ktk-storefront/';
@@ -60,4 +60,15 @@ test('optional Oswald core keeps the complete original on each damaged dependenc
   try{await symlink(target,core,'file');assert.deepEqual(execute(),original);await rm(core)}catch(error){if(process.platform!=='win32'||!['EPERM','EACCES'].includes(error.code))throw error;t.diagnostic('Native Windows symlink creation unavailable; Linux CI exercises this case.');}
   await writeFile(core,raw);assert.deepEqual(execute(),current);
  }finally{assert.equal(dirname(owned),resolve(tmpdir()));assert.ok(owned.includes('ktk-product-oswald-core-'));await rm(owned,{recursive:true,force:true})}
+});
+
+test('public product theme styles preserve the complete head on every unknown dependency and context',async()=>{
+ const owned=await mkdtemp(join(tmpdir(),'ktk-product-theme-styles-'));
+ try{
+  for(const file of [...files,plugin+'assets/storefront-oswald-latin-ext.woff2','tools/tests/test_storefront_product_theme_styles.php','tools/tests/fixtures/product-theme-styles.json']){const dest=join(owned,file);await mkdir(dirname(dest),{recursive:true});await copyFile(join(root,file),dest)}
+  await writeFile(join(owned,'.ktk-theme-test-owned'),basename(owned));
+  const result=JSON.parse(execFileSync(process.env.PHP_BINARY||'php',[join(owned,'tools/tests/test_storefront_product_theme_styles.php')],{encoding:'utf8'}));
+  assert.equal(result.passed,true);assert.ok(result.checks>=58);assert.equal(result.clientRestored,true);
+  if(process.platform!=='win32')assert.equal(result.symlinkChecked,true);
+ }finally{assert.equal(dirname(owned),resolve(tmpdir()));assert.ok(basename(owned).startsWith('ktk-product-theme-styles-'));await rm(owned,{recursive:true,force:true})}
 });
