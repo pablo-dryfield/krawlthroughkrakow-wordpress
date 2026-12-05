@@ -175,7 +175,7 @@ final class KTK_Storefront_Catalog_View {
         $css = file_get_contents( $css_file );
         $fonts = array( 'montserrat' => array( 'storefront-montserrat-latin.woff2', '06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879' ),
             'oswald' => array( 'storefront-oswald-latin.woff2', '571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed' ) );
-        $preloads = array(); $sources = array(); $urls = array();
+        $preloads = array(); $sources = array(); $urls = array(); $oswald_core = '';
         preg_match_all( '~@font-face\{[^{}]*\}~', $css, $matches );
         foreach ( $fonts as $name => $entry ) {
             list( $file, $hash ) = $entry; $path = $root . '/assets/' . $file;
@@ -183,10 +183,22 @@ final class KTK_Storefront_Catalog_View {
             $source = 'url(./' . $file . ') format("woff2")'; $selected = array_values( array_filter( $matches[0], static function ( $face ) use ( $source ) { return str_contains( $face, $source ); } ) );
             if ( count( $selected ) !== 1 || substr_count( $selected[0], $source ) !== 1 ) { return null; }
             $url = KTK_STOREFRONT_URL . 'assets/' . $file; $data = 'data:font/woff2;base64,' . base64_encode( file_get_contents( $path ) );
+            // Only the source-proved Pub Crawl face; missing/changed data retains the full original.
+            if ( 'oswald' === $name ) {
+                $core = $root . '/assets/storefront-oswald-core.woff2';
+                if ( is_file( $core ) && ! is_link( $core ) && filesize( $core ) === 14492
+                    && hash_file( 'sha256', $core ) === '75b3c290042903699655c00422c0cf43044c45f8e2a606c61393a82087918ac7' ) {
+                    $data = 'data:font/woff2;base64,' . base64_encode( file_get_contents( $core ) );
+                    $face = preg_replace( '/unicode-range:[^}]+/', 'unicode-range:U+0020,U+0021,U+0022,U+0023,U+0024,U+0025,U+0026,U+0027,U+0028,U+0029,U+002A,U+002B,U+002C,U+002D,U+002E,U+002F,U+0030,U+0031,U+0032,U+0033,U+0034,U+0035,U+0036,U+0037,U+0038,U+0039,U+003A,U+003B,U+003C,U+003D,U+003E,U+003F,U+0040,U+0041,U+0042,U+0043,U+0044,U+0045,U+0046,U+0047,U+0048,U+0049,U+004A,U+004B,U+004C,U+004D,U+004E,U+004F,U+0050,U+0051,U+0052,U+0053,U+0054,U+0055,U+0056,U+0057,U+0058,U+0059,U+005A,U+005B,U+005C,U+005D,U+005E,U+005F,U+0060,U+0061,U+0062,U+0063,U+0064,U+0065,U+0066,U+0067,U+0068,U+0069,U+006A,U+006B,U+006C,U+006D,U+006E,U+006F,U+0070,U+0071,U+0072,U+0073,U+0074,U+0075,U+0076,U+0077,U+0078,U+0079,U+007A,U+007B,U+007C,U+007D,U+007E,U+00A0,U+00A3,U+00A9,U+00AE,U+00B0,U+00D7,U+2013,U+2014,U+2018,U+2019,U+201A,U+201C,U+201D,U+201E,U+2022,U+2026,U+2032,U+2033,U+20AC,U+2122,U+2212,U+2215', $selected[0] );
+                    $oswald_core = str_replace( $source, 'url(' . $data . ') format("woff2"),url(' . $url . ') format("woff2")', $face );
+                }
+            }
             $old = '<link rel="preload" href="' . esc_url( $url ) . '" as="font" type="font/woff2" crossorigin>';
             // Keep early decoding while registering each range only once.
             $preloads[$old] = '<link id="ktk-product-' . $name . '-preload" rel="preload" href="' . $data . '" as="font" type="font/woff2" crossorigin>';
-            $sources['url(' . $url . ') format("woff2")'] = 'url(' . $data . ') format("woff2"),url(' . $url . ') format("woff2")';
+            $sources['url(' . $url . ') format("woff2")'] = 'oswald' === $name && '' !== $oswald_core
+                ? 'url(' . $url . ') format("woff2")'
+                : 'url(' . $data . ') format("woff2"),url(' . $url . ') format("woff2")';
             $urls[] = $url;
         }
         $original = str_replace( 'url(./', 'url(' . KTK_STOREFRONT_URL . 'assets/', $css );
@@ -210,6 +222,7 @@ final class KTK_Storefront_Catalog_View {
         $specific = str_replace( 'url(' . $extended_url . ') format("woff2")', 'url(data:font/woff2;base64,' . base64_encode( file_get_contents( $subset ) ) . ') format("woff2"),url(' . $subset_url . ') format("woff2")', $specific );
         if ( ! is_string( $specific ) || substr_count( $inline, $face ) !== 1 ) { return null; }
         $inline = str_replace( $face, $remaining . $specific, $inline );
+        $inline .= $oswald_core;
         $open = '<style id="ktk-product-initial-css" data-no-minify="1" data-no-optimize="1" nowprocket>';
         return array( 'preloads' => $preloads, 'urls' => $urls, 'originalCSS' => $original, 'inlineCSS' => $inline,
             'originalStyle' => $open . $original . '</style>', 'style' => $open . $inline . '</style>' );
