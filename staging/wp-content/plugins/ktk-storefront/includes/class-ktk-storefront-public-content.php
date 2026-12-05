@@ -175,26 +175,6 @@ final class KTK_Storefront_Public_Content {
 		return KTK_Storefront_Product_AVIF::picture( $image_html, $product['id'] ?? null, $url, 'stage', $asset_base );
 	}
 
-    /** Hint only the existing guarded AVIF stage candidates; original fallbacks remain. */
-    public static function avif_hero_preload( $product, $asset_base = '' ) {
-        if ( ! is_array( $product ) || ! in_array( $product['id'] ?? null, array( 28, '28' ), true )
-            || ( $product['slug'] ?? '' ) !== 'pub-crawl-28' || ! class_exists( 'WP_HTML_Tag_Processor' )
-            || ! self::avif_gallery_ready() ) { return ''; }
-        if ( '' === $asset_base && defined( 'KTK_STOREFRONT_URL' ) ) { $asset_base = KTK_STOREFRONT_URL . 'assets/'; }
-        $content = self::resolve( $product ); $first = $content['gallery'][0] ?? null;
-        if ( ! is_string( $first ) ) { return ''; }
-        $source = KTK_Storefront_Product_AVIF::source( $product['id'], $first, 'stage', $asset_base );
-        if ( '' === $source ) { return ''; }
-        $tag = new WP_HTML_Tag_Processor( $source );
-        if ( ! $tag->next_tag( 'SOURCE' ) || $tag->get_attribute( 'type' ) !== 'image/avif' ) { return ''; }
-        $srcset = $tag->get_attribute( 'srcset' ); $sizes = $tag->get_attribute( 'sizes' );
-        if ( ! is_string( $srcset ) || '' === $srcset || ! is_string( $sizes ) || '' === $sizes ) { return ''; }
-        // Omitting href avoids a wrongly sized preload in older implementations.
-        // Unsupported AVIF or responsive preloads retain normal picture selection.
-        return '<link id="ktk-product-avif-preload" rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="'
-            . esc_attr( $srcset ) . '" imagesizes="' . esc_attr( $sizes ) . '">' . "\n";
-    }
-
 	private static function product( $data ) {
 		$product = $data['product']; $content = self::resolve( $product );
 		?><main class="ktk-detail">

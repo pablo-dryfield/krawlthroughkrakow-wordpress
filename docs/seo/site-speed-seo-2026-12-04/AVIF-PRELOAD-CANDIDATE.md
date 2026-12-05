@@ -1,3 +1,9 @@
+# Measured AVIF hint trial rejected; staging rollback prepared
+
+Local/CI cohorts each pass12 native loads/112 independent values. CI mobile91/LCP2.755s/TBT255ms versus preceding95/2.727s/129.8ms on a faster benchmark; local81/3.774s/351ms versus80/3.815s/349.8ms. Desktop CI remains100 but local becomes99/.869s/7ms versus100/.815s/1ms. All samples/benchmarks remain; no reproducible overall gain. Native image discovery is already early; the new hint provides only small timing differences. Remove the two additions and restore all2779 application paths exactly to e706/installed998a. Rejected trial tests remain in commit68f8a003 and private evidence, while active CI/pipeline tests return to the accepted baseline. No loader, dependency, design or business change. Bounded fresh staging rollback/readback/cache/function verification remains; counters stay205/126 until complete.
+
+## Original candidate and pre-deployment proof
+
 # Pub Crawl responsive AVIF hint candidate
 
 This staging-only candidate adds one early responsive image hint for the exact first AVIF source already displayed on Pub Crawl. The link uses the gallery's guarded `srcset`/`sizes`, `type=image/avif` and no fallback `href`. It appears after charset, before product font preloads. Production, queries, admin/logged-in contexts, other products and failed optional dependency checks retain their current metadata. The previous JPEG-hint rejection remains recorded; this is a separate AVIF-specific experiment.

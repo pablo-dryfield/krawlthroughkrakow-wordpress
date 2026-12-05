@@ -16,14 +16,6 @@ $fixture=file_get_contents(__DIR__.'/fixtures/consent-current.html');
 preg_match('~<head>(.*?)</head>~s',$fixture,$match);$head=preg_replace('~<style\b[^>]*>.*?</style>|<link\b[^>]*>~is','',$match[1]);
 foreach($input['styles']as$id=>$style)$head.='<style id="'.$id.'">'.$style['css'].'</style>';
 $head.=$input['stylesheetLink'];ob_start();KTK_Storefront::output_font_preloads();$head.=ob_get_clean();
-$noHintHead=$head;
-$recipe=json_decode(file_get_contents(dirname(__DIR__,2).'/staging/wp-content/plugins/ktk-storefront/includes/product-avif-images.json'),true,512,JSON_THROW_ON_ERROR);
-$photo=array_key_first($recipe['images']);
-$hint=KTK_Storefront_Public_Content::avif_hero_preload(array('id'=>28,'slug'=>'pub-crawl-28','imageUrl'=>$photo,'images'=>array(array('url'=>$photo))));
-if(''===$hint)throw new RuntimeException('Expected guarded responsive AVIF hint');
-$at=strpos($head,'<link rel="preload"');if(false===$at)throw new RuntimeException('Known font preload required');
-$head=substr($head,0,$at).$hint.substr($head,$at);
-
 $style='<style id="ktk-product-consent-font-reuse" data-no-minify="1" data-no-optimize="1" nowprocket>#ktk-consent{font-family:Montserrat,Arial,sans-serif}</style>';
 $checks=0;
 function pipeline_check($yes,$label){$GLOBALS['checks']++;if(!$yes)throw new RuntimeException($label);}
@@ -47,10 +39,4 @@ foreach(array('92c90d2a-9d50-4f09-9c21-bcb72ccc2897.js','facebook_signal.js?ver=
     pipeline_check(str_contains($b,'id="ktk-consent-recovery"')&&!str_contains($b,'<section id="ktk-consent"'),'Unknown integration keeps optional-off recovery without an active font target');
 }
 pipeline_check($GLOBALS['requests']===array()&&$GLOBALS['transients']===array(),'No HTTP, storage or real-event write');
-
-$without=KTK_Storefront::performance_head_html($noHintHead);$with=KTK_Storefront::performance_head_html($head);
-pipeline_check(str_replace($hint,'',$with)===$without,'Actual renderer exact outside AVIF hint');
-pipeline_check(strpos($with,$hint)<strpos($with,'id="ktk-product-montserrat-preload"'),'Image hint precedes product fonts after charset');
-$without=ktk_consent_transform(str_replace($match[1],$without,$fixture));$with=ktk_consent_transform(str_replace($match[1],$with,$fixture));
-pipeline_check(str_replace($hint,'',$with)===$without,'Entire actual consent/provider response exact outside hint');
 echo 'Product real consent font pipeline: '.$checks.'/'.$checks." passed\n";

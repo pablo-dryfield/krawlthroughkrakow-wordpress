@@ -258,9 +258,6 @@ jobs:
           php tools/tests/test_storefront_product_initial_styles.php
           php tools/tests/test_storefront_product_consent_font.php
           php tools/tests/test_storefront_product_consent_font_pipeline.php
-          php tools/tests/test_storefront_product_avif_preload.php
-          php tools/tests/test_storefront_product_avif_preload.php --no-processor
-          php tools/tests/test_storefront_product_avif_metadata.php
           php tools/tests/test_storefront_product_schema_serialization.php
           php tools/tests/test_product_api_cache.php
           node --test tools/tests/test_catalog_initial_styles.mjs
