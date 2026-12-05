@@ -322,9 +322,9 @@
       "seoAcceptance": {
         "passed": true,
         "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
-        "evidence": "PUBCRAWL-PUBLIC-READ-NORMAL-HTTP.json"
+        "evidence": "PUBCRAWL-MEASUREMENT-READ-NORMAL-HTTP.json"
       },
-      "verifiedDelivery": 124,
+      "verifiedDelivery": 125,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -333,10 +333,10 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Mobile LCP2.716s, blocking231ms and score92 miss frozen absolute aims; mobile relative LCP/blocking/score and desktop relative LCP also fail in current CI",
-        "Critical startup and cold/unknown/analytics-cookie API paths remain. Preference-only cookies have two verified26ms warmed reads; do not extend that latency claim to other states",
-        "Local mobile72/LCP4.780s/TBT403ms is worse than prior80/3.765s/338.7ms; all raw samples and benchmark indices remain",
-        "Earlier intermittent remote static-response finding remains unproved/not reproduced in valid cohorts. Current normal PR174/exact-tree source workflow and PR/main closure remain; no production/full-route acceptance"
+        "Latest complete timing cohorts remain delivery124/installed1b341e6; no fresh-score claim for this40-byte extension. CI mobile92/LCP2.716s/TBT231ms/CLS0, local72/4.780s/403ms and every earlier sample/benchmark remain",
+        "Mobile LCP/blocking/score miss frozen absolute aims; mobile relative LCP/blocking/score and desktop relative LCP failed in delivery124 CI. No threshold change",
+        "Known two preference/four observed measurement names now have verified cached reads; cold, unknown/auth/security and unreviewed measurement names retain original API behavior",
+        "Critical startup remains; exact-code preceding-client profiles identify Google then React. Defer/font-weight trials are unshipped; closed font partition remains private pending strict review. Earlier intermittent static-response cause remains unproved. Current normal PR174/exact-tree source workflow and PR/main closure remain; no production/full-route acceptance"
       ],
       "latestMeasuredAttempt": {
         "ciRun": 47505177059,
@@ -1148,6 +1148,34 @@
         "delivery": 124,
         "scope": "Only two exact first-party preference cookies may be omitted on this public GET. Stored consent and all other request/server/CDN behavior remain. Actual wire omission/exact data/HIT and two paired latency improvements verified; clean-cookie whole-page timing variable.",
         "evidence": "pubcrawl-public-read-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "measurementCookieReadDelivery": {
+        "delivery": 125,
+        "installedApplicationCommit": "228c8f617edb34adb714d19f0c40c26f379110b2",
+        "addedExactNames": [
+          "_fbp",
+          "_ga",
+          "_ga_58KDXF12R8",
+          "_gcl_au"
+        ],
+        "evidence": "pubcrawl-measurement-read-staging-release/FINAL-FILE-WITNESS.json",
+        "nativeBrowserChecks": 466,
+        "pairedViews": 34,
+        "providerViews": 16,
+        "nativeAPIPairs": 4,
+        "beforeCompleteReadRangeMS": [
+          718.439,
+          938.487
+        ],
+        "afterCompleteReadRangeMS": [
+          30.924,
+          35.839
+        ],
+        "savedStateNetwork304WithEffectiveFetch200AndExactSHA": true,
+        "compiledProgramExactOutsideFourNameLiterals": true,
+        "extraUncompressedBytes": 40,
+        "latestWholePageLabDelivery": 124,
+        "scope": "New known-cookie eligibility only. Native wire/cache/body/UI/provider evidence, no new whole-page cohort/score or field acceptance. Existing fresh-cookie-free branch and all other compiled logic are exact."
       }
     },
     {
@@ -5921,6 +5949,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 11,
+  "stagingDeliveriesInProgramme": 12,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }

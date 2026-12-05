@@ -1,6 +1,6 @@
 # Pub Crawl measured-cookie public-read candidate
 
-Status: local candidate; staging delivery and source workflow remain. Both roadmaps stay revision203/124 staging deliveries; fully accepted0/143.
+Status: [Staging delivery125](MEASUREMENT-READ-DELIVERY.md) is verified at revision204. Following candidate notes retain their earlier local-only scope; current normal source/PR/main closure and broader mobile goals remain.
 
 The public-read decision additionally recognizes exactly `_ga`, `_ga_58KDXF12R8`, `_fbp` and `_gcl_au`, all observed in the actual staging consent/provider tests. They join the existing two preference names. Only this public staging Pub Crawl GET omits their transmission; stored cookies and effective consent remain. Unknown/auth/security cookies, other measurement IDs, duplicates/malformed input, explicit request options, other routes/methods, old configuration and production retain the original behavior. No name patterns, server/CDN guard, expiry/invalidation, pricing, booking, checkout, form, attribution or event implementation changes.
 
