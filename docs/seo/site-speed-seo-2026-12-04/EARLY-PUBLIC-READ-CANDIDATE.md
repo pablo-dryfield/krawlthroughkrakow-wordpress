@@ -1,3 +1,7 @@
+# Trial closed - exact released application restored
+
+The five-file staging experiment is rejected and its rollback is verified. See [the final delivery record](EARLY-READ-TRIAL-DELIVERY.md) for all native results, unchanged protected state and retained source/evidence. The preparation notes below are historical.
+
 # Early public-read trial rejected after native measurement - rollback pending
 
 The f777a759 staging trial passed its source/protected-state,19 HTTP,300 browser checks/22 views and16 full-provider states. Native CI47561775519 independently verifies12 HIT rows/112 values, but mobile81/LCP3.755s/TBT352ms versus before86/3.873s/153.55ms does not establish a reproducible overall improvement. The early request actually runs once from the head and is consumed; the slower blocking samples and benchmark changes remain. Restore the exact44eaa908 application; source rollback is prepared, hosting rollback/cache/final verification is still pending. No new delivery acceptance or production change is inferred. The candidate source/tests remain in commitf777a759 and private evidence.

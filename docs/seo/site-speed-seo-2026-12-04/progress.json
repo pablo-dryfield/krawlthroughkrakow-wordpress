@@ -324,7 +324,7 @@
         "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
         "evidence": "PUBCRAWL-AVIF-PRELOAD-ROLLBACK-NORMAL-HTTP.json"
       },
-      "verifiedDelivery": 127,
+      "verifiedDelivery": 128,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -333,6 +333,7 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
+        "Early public-read trial is rejected and all application source/hosting files return exactly to 44eaa908. Native mobile81/LCP3.755s/TBT352ms does not establish a reliable overall gain over before86/3.873s/153.55ms; all raw samples remain. Actual image-paint diagnostics rule out the proposed DOM-adoption rewrite. Continue measured JavaScript/startup work without relaxed criteria or a post-rollback timing claim.",
         "Current44eaa908 matched cohort47558331440 has mobile86/LCP3.873s/TBT153.55ms/CLS0; five/eight relative and two/four absolute aims pass. The earlier PR174/175/176 source workflow and combined production release are complete. A stale staging mobile index is repaired with exact application/protected state; optimization continues on the new branch. No full-route acceptance.",
         "The AVIF-only early hint trial was rejected and rolled back after valid but mixed local/CI results. Current application exactly matches delivery126; further startup/rendering investigation remains, no relaxed targets or full-route acceptance.",
         "CI mobile LCP2.727s misses2.5s and same-run Home2.347s+0.2s; seven/eight relative and three/four absolute mobile aims pass without changed thresholds",
@@ -342,49 +343,50 @@
         "Earlier intermittent static-response cause stays unproved. Current normal PR174/exact-tree source/PR/main closure remains; no production/full-route or field acceptance"
       ],
       "latestMeasuredAttempt": {
-        "ciRun": 47515276632,
-        "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
-        "sourceCommit": "9b94925362a02ba979498502adcf7e07bb2823f0",
-        "installedApplicationCommit": "998a1a31aee9e2e819d35d214d9d46e145e7a2ba",
-        "runnerHarnessSourceProof": "PRODUCT-ENCODER-REFINEMENT-LAB-HARNESS-SOURCE.json",
+        "ciRun": 47561775519,
+        "sourceCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+        "installedApplicationCommit": "f777a75908ae5a6186b06716c78c546e7f50ea6a",
         "mobile": {
-          "score": 95,
-          "LCP": 2727.3385,
-          "FCP": 1454.1885,
-          "TBT": 129.82500000000005,
+          "score": 81,
+          "LCP": 3754.7690000000002,
+          "FCP": 1463.6220000000003,
+          "TBT": 352,
           "CLS": 0,
-          "bytes": 599414,
-          "benchmark": 3441
+          "bytes": 601687,
+          "benchmark": 3332
         },
         "desktop": {
           "score": 100,
-          "LCP": 647.2665,
-          "FCP": 350.119,
+          "LCP": 805.2415,
+          "FCP": 349.0895,
           "TBT": 0,
           "CLS": 0,
-          "bytes": 676324,
-          "benchmark": 3416.5
+          "bytes": 678470,
+          "benchmark": 3455.5
         },
         "matchedHomeMobile": {
-          "score": 97,
-          "LCP": 2346.678,
-          "FCP": 1221.6779999999999,
+          "score": 98,
+          "LCP": 2181.3075,
+          "FCP": 1246.3075,
           "TBT": 83,
           "CLS": 0.00619588116323832,
-          "bytes": 519514,
-          "benchmark": 3302.5
+          "bytes": 519525,
+          "benchmark": 3322.5
         },
         "matchedHomeDesktop": {
           "score": 100,
-          "LCP": 643.6089999999999,
-          "FCP": 327.7155000000001,
+          "LCP": 632.113,
+          "FCP": 328.4605,
           "TBT": 0,
-          "CLS": 0.007899125806263316,
-          "bytes": 746913,
-          "benchmark": 3452.5
+          "CLS": 0.007929110045822023,
+          "bytes": 747005,
+          "benchmark": 3447.5
         },
-        "evidence": "PUBCRAWL-ENCODER-REFINEMENT-CI-INDEPENDENT.json",
-        "scope": "Twelve valid native HIT rows/112 independent values, actual SDK/no writes and no failed owned static response. Six harness files and entire155-route progress file exact across different runner/installed source. CI95/2.727s/129.8ms/CLS0; desktop100/.647s/0. Seven/eight relative and three/four absolute mobile aims pass; LCP remains above2.5s. Prior LCP2.716s is slightly better; faster benchmark and slower local samples retained. No source equivalence, normal workflow closure, causal/full-route/field acceptance."
+        "rejected": true,
+        "activeAfterRollback": false,
+        "restoredApplicationCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+        "evidence": "EARLY-READ-TRIAL-DELIVERY.md",
+        "scope": "Twelve valid native HIT loads/112 independent values; early GET really executes once. No reproducible overall gain; additional code removed. No fresh post-rollback timing or full-route/field acceptance."
       },
       "diagnosticAttempts": [
         {
@@ -1276,6 +1278,52 @@
           },
           "evidence": "PUBCRAWL-AVIF-PRELOAD-CI-INDEPENDENT.json",
           "scope": "Twelve valid native HIT rows/112 independently verified values. Mixed timing and changed benchmark; no reproducible overall gain. Exact accepted application restored; trial not current installed behavior. All raw rows retained."
+        },
+        {
+          "ciRun": 47561775519,
+          "sourceCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+          "installedApplicationCommit": "f777a75908ae5a6186b06716c78c546e7f50ea6a",
+          "mobile": {
+            "score": 81,
+            "LCP": 3754.7690000000002,
+            "FCP": 1463.6220000000003,
+            "TBT": 352,
+            "CLS": 0,
+            "bytes": 601687,
+            "benchmark": 3332
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 805.2415,
+            "FCP": 349.0895,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 678470,
+            "benchmark": 3455.5
+          },
+          "matchedHomeMobile": {
+            "score": 98,
+            "LCP": 2181.3075,
+            "FCP": 1246.3075,
+            "TBT": 83,
+            "CLS": 0.00619588116323832,
+            "bytes": 519525,
+            "benchmark": 3322.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 632.113,
+            "FCP": 328.4605,
+            "TBT": 0,
+            "CLS": 0.007929110045822023,
+            "bytes": 747005,
+            "benchmark": 3447.5
+          },
+          "rejected": true,
+          "activeAfterRollback": false,
+          "restoredApplicationCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+          "evidence": "EARLY-READ-TRIAL-DELIVERY.md",
+          "scope": "Twelve valid native HIT loads/112 independent values; early GET really executes once. No reproducible overall gain; additional code removed. No fresh post-rollback timing or full-route/field acceptance."
         }
       ],
       "rejectedPhotoHint": {
@@ -1417,6 +1465,61 @@
         "fullRouteAccepted": false,
         "evidence": "RESUME-BASELINE-20261205.md",
         "scope": "Current after-integration staging control,not a new optimization delivery. Earlier cohorts remain dated evidence."
+      },
+      "rejectedEarlyPublicRead": {
+        "delivery": 128,
+        "trialCommit": "f777a75908ae5a6186b06716c78c546e7f50ea6a",
+        "rollbackCommit": "028c3a71a98aaae181b3e7480e8f210187ec0caf",
+        "previousMeasuredAttemptPreserved": {
+          "ciRun": 47515276632,
+          "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+          "sourceCommit": "9b94925362a02ba979498502adcf7e07bb2823f0",
+          "installedApplicationCommit": "998a1a31aee9e2e819d35d214d9d46e145e7a2ba",
+          "runnerHarnessSourceProof": "PRODUCT-ENCODER-REFINEMENT-LAB-HARNESS-SOURCE.json",
+          "mobile": {
+            "score": 95,
+            "LCP": 2727.3385,
+            "FCP": 1454.1885,
+            "TBT": 129.82500000000005,
+            "CLS": 0,
+            "bytes": 599414,
+            "benchmark": 3441
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 647.2665,
+            "FCP": 350.119,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 676324,
+            "benchmark": 3416.5
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2346.678,
+            "FCP": 1221.6779999999999,
+            "TBT": 83,
+            "CLS": 0.00619588116323832,
+            "bytes": 519514,
+            "benchmark": 3302.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 643.6089999999999,
+            "FCP": 327.7155000000001,
+            "TBT": 0,
+            "CLS": 0.007899125806263316,
+            "bytes": 746913,
+            "benchmark": 3452.5
+          },
+          "evidence": "PUBCRAWL-ENCODER-REFINEMENT-CI-INDEPENDENT.json",
+          "scope": "Twelve valid native HIT rows/112 independent values, actual SDK/no writes and no failed owned static response. Six harness files and entire155-route progress file exact across different runner/installed source. CI95/2.727s/129.8ms/CLS0; desktop100/.647s/0. Seven/eight relative and three/four absolute mobile aims pass; LCP remains above2.5s. Prior LCP2.716s is slightly better; faster benchmark and slower local samples retained. No source equivalence, normal workflow closure, causal/full-route/field acceptance."
+        },
+        "nativeBeforeRun": 47558331440,
+        "nativeTrialRun": 47561775519,
+        "finalApplicationExactTo": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+        "performanceAccepted": false,
+        "evidence": "EARLY-READ-TRIAL-DELIVERY.md"
       }
     },
     {
@@ -6190,6 +6293,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 14,
+  "stagingDeliveriesInProgramme": 15,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
