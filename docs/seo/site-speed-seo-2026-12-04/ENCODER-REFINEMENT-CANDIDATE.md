@@ -1,6 +1,6 @@
 # Pub Crawl hero encoder refinement — local candidate
 
-Status: local candidate verified; guarded staging delivery remains. This is not a staging delivery, route acceptance or new timing result. Both roadmaps remain revision204:125 staging deliveries, ten production releases and138 records. The combined report remains the verified delivery125 report.
+Status: [Staging delivery126](ENCODER-REFINEMENT-DELIVERY.md) is verified at revision205. The earlier local candidate/research notes retain their capture-time scopes. Current source/PR/main closure and broader mobile LCP goals remain.
 
 The proposed change retains the exact original first photo, framing, dimensions, Lanczos resizing,4:4:4 colour sampling and all original/prior files. A slower AVIF encoder preset permits smaller choices without lowering global RGB PSNR against the exact original resize. These are lossy images; the metric does not establish pixel identity or universal visual quality. Two full-frame side-by-side sheets were inspected; actual compiled phone/desktop and recovery checks remain required.
 
