@@ -2,7 +2,7 @@
 /** Optional source-bound Pub Crawl pictures; all original images remain fallbacks. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 final class KTK_Storefront_Product_AVIF {
-    const MANIFEST_SHA256 = 'b4790f4201fc232145577b1aa3655a5bf0fa287470a422f3c426941b9fc9d860';
+    const MANIFEST_SHA256 = '86df6415df757234921e93c8015592665b8138254ae2aaa317ee77c7fe28670d';
     private static function in_scope() {
         return class_exists( 'KTK_Storefront' ) && KTK_Storefront::public_html_enabled()
             && get_query_var( 'ktk_storefront_path' ) === 'pub-crawl-28'
@@ -20,10 +20,10 @@ final class KTK_Storefront_Product_AVIF {
         $file = __DIR__ . '/product-avif-images.json';
         if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== self::MANIFEST_SHA256 ) { return false; }
         $files = array(
-            'product-images/pub-crawl-01-1080-b8dd970067f2.avif' => 'b8dd970067f251165c97e68671367de21edfaed60e7b87ec03f67fd933bdd368',
-            'product-images/pub-crawl-01-1440-0923ad844826.avif' => '0923ad8448261015827bc208c74822be1534a4ee5ab797d70fe7b4b2eb17bf75',
-            'product-images/pub-crawl-01-360-16d063993fb3.avif' => '16d063993fb3b4849d84138c77e857e7b525f3dbbe37c3b10285982420511481',
-            'product-images/pub-crawl-01-720-99658f8be88a.avif' => '99658f8be88a960f4cec60102fcd49e8d47c114f6d1169ba4ccfa258a0f092db',
+            'product-images/pub-crawl-01-1080-99b420e4fffa.avif' => '99b420e4fffa0cc4797d2c81665ed7c239d703d993ab0918dbba34a5c23fa9a2',
+            'product-images/pub-crawl-01-1440-bfedec97859e.avif' => 'bfedec97859ede3a76251ef47af390845dac39cb9befd95d29fefe864788efe6',
+            'product-images/pub-crawl-01-360-323c9da70fb0.avif' => '323c9da70fb0835be2fa33282da8dfe36f986df2009e4d86b8e68ad2f4817497',
+            'product-images/pub-crawl-01-720-bac596a38487.avif' => 'bac596a38487dab93f7c900fb76ab3a6a468ccdf45bb156f2ed5987273776c1c',
             'product-images/pub-crawl-02-1080-46eff53957d8.avif' => '46eff53957d8b418beb6b3e0fbd54b2351e08baf76e23a745d9d9043e9d1f4c8',
             'product-images/pub-crawl-02-1500-1ff47c47244d.avif' => '1ff47c47244d05b34f9e64691822c04013c6bf118adb24868f51b49cb01596f4',
             'product-images/pub-crawl-02-360-7225c434b62a.avif' => '7225c434b62afdaab27725f35a2f2fd926c15bea39fd2b8b2bfe281d9166e908',

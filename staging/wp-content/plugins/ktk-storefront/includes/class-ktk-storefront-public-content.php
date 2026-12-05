@@ -164,7 +164,7 @@ final class KTK_Storefront_Public_Content {
 
 	public static function avif_gallery_ready() {
 		$file = __DIR__ . '/class-ktk-storefront-product-avif.php';
-		if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== '0bea81198c58640f04ab0509ffa015be19e3ce7ebbcccf64059270f9667bc6e5' ) { return false; }
+		if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== '9826e5c1b7cbe1ec14fc0f010634f8085039051ef7f8eac54b39d8d4fbe34fbc' ) { return false; }
 		require_once $file;
 		return class_exists( 'KTK_Storefront_Product_AVIF' ) && KTK_Storefront_Product_AVIF::ready();
 	}

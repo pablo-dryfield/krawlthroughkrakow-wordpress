@@ -16,68 +16,68 @@
       "height": 960,
       "variants": [
         {
-          "path": "product-images/pub-crawl-01-360-16d063993fb3.avif",
+          "path": "product-images/pub-crawl-01-360-323c9da70fb0.avif",
           "width": 360,
           "height": 240,
-          "bytes": 10234,
-          "sha256": "16d063993fb3b4849d84138c77e857e7b525f3dbbe37c3b10285982420511481",
+          "bytes": 8918,
+          "sha256": "323c9da70fb0835be2fa33282da8dfe36f986df2009e4d86b8e68ad2f4817497",
           "sourcePath": "https://media.krawlthroughkrakow.com/products/28/01-e2e9c1ac57e0.jpg",
           "sourceBytes": 127050,
           "sourceSHA256": "e2e9c1ac57e03f99f999295119b329e7a8afdf2096fb3fb5b24bc951f39730e5",
           "encoding": {
-            "quality": 55,
-            "speed": 6,
+            "quality": 50,
+            "speed": 2,
             "subsampling": "4:4:4",
             "max_threads": 1
           },
           "resizedFromOriginal": true
         },
         {
-          "path": "product-images/pub-crawl-01-720-99658f8be88a.avif",
+          "path": "product-images/pub-crawl-01-720-bac596a38487.avif",
           "width": 720,
           "height": 480,
-          "bytes": 28713,
-          "sha256": "99658f8be88a960f4cec60102fcd49e8d47c114f6d1169ba4ccfa258a0f092db",
+          "bytes": 27797,
+          "sha256": "bac596a38487dab93f7c900fb76ab3a6a468ccdf45bb156f2ed5987273776c1c",
           "sourcePath": "https://media.krawlthroughkrakow.com/products/28/01-e2e9c1ac57e0.jpg",
           "sourceBytes": 127050,
           "sourceSHA256": "e2e9c1ac57e03f99f999295119b329e7a8afdf2096fb3fb5b24bc951f39730e5",
           "encoding": {
             "quality": 55,
-            "speed": 6,
+            "speed": 2,
             "subsampling": "4:4:4",
             "max_threads": 1
           },
           "resizedFromOriginal": true
         },
         {
-          "path": "product-images/pub-crawl-01-1080-b8dd970067f2.avif",
+          "path": "product-images/pub-crawl-01-1080-99b420e4fffa.avif",
           "width": 1080,
           "height": 720,
-          "bytes": 68323,
-          "sha256": "b8dd970067f251165c97e68671367de21edfaed60e7b87ec03f67fd933bdd368",
+          "bytes": 61054,
+          "sha256": "99b420e4fffa0cc4797d2c81665ed7c239d703d993ab0918dbba34a5c23fa9a2",
           "sourcePath": "https://media.krawlthroughkrakow.com/products/28/01-e2e9c1ac57e0.jpg",
           "sourceBytes": 127050,
           "sourceSHA256": "e2e9c1ac57e03f99f999295119b329e7a8afdf2096fb3fb5b24bc951f39730e5",
           "encoding": {
-            "quality": 65,
-            "speed": 6,
+            "quality": 62,
+            "speed": 2,
             "subsampling": "4:4:4",
             "max_threads": 1
           },
           "resizedFromOriginal": true
         },
         {
-          "path": "product-images/pub-crawl-01-1440-0923ad844826.avif",
+          "path": "product-images/pub-crawl-01-1440-bfedec97859e.avif",
           "width": 1440,
           "height": 960,
-          "bytes": 95981,
-          "sha256": "0923ad8448261015827bc208c74822be1534a4ee5ab797d70fe7b4b2eb17bf75",
+          "bytes": 90481,
+          "sha256": "bfedec97859ede3a76251ef47af390845dac39cb9befd95d29fefe864788efe6",
           "sourcePath": "https://media.krawlthroughkrakow.com/products/28/01-e2e9c1ac57e0.jpg",
           "sourceBytes": 127050,
           "sourceSHA256": "e2e9c1ac57e03f99f999295119b329e7a8afdf2096fb3fb5b24bc951f39730e5",
           "encoding": {
-            "quality": 65,
-            "speed": 6,
+            "quality": 62,
+            "speed": 2,
             "subsampling": "4:4:4",
             "max_threads": 1
           },
@@ -319,11 +319,12 @@
   "firstPhotoEncoding": {
     "source": "Exact original full-size JPEG resized directly with Lanczos, avoiding an intermediate JPEG encode",
     "qualityByWidth": {
-      "360": 55,
+      "360": 50,
       "720": 55,
-      "1080": 65,
-      "1440": 65
+      "1080": 62,
+      "1440": 62
     },
-    "scope": "Same photo, framing and dimensions; original JPEG and prior AVIF files remain. Every other photo/thumbnail source stays unchanged. Lossy choices require separate visual/native acceptance."
+    "speed": 2,
+    "scope": "Same photo, framing and dimensions; original JPEG and prior AVIF files remain. Slower encoder preset retains4:4:4; selected deterministic choices have no lower globalRGB PSNR against the exact original resize. Every other photo/thumbnail source stays unchanged. Lossy choices require separate visual/native acceptance."
   }
 }

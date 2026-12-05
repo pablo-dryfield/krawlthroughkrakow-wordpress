@@ -8,9 +8,9 @@ ROOT=Path(__file__).resolve().parents[1]
 PLUGIN=ROOT/'staging/wp-content/plugins/ktk-storefront'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 REVIEWED_PREVIOUS_METADATA={
-    'staging/wp-content/plugins/ktk-storefront/includes/product-avif-images.json':'19645cbb516f08e2ec93326f9ba96121fc6563c30af6f6c811d182a18c3fea1a',
-    'staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront-product-avif.php':'f309bc58eb979f4a62566c1c744fced711230cf715c913b0ac466c25751d1004',
-    'tools/fixtures/product-avif-images.json':'0a3feee37c30ec0f3e17d930e89e156c411e32295ae15f327b2bd4f68e42c525',
+    'staging/wp-content/plugins/ktk-storefront/includes/product-avif-images.json':'b4790f4201fc232145577b1aa3655a5bf0fa287470a422f3c426941b9fc9d860',
+    'staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront-product-avif.php':'0bea81198c58640f04ab0509ffa015be19e3ce7ebbcccf64059270f9667bc6e5',
+    'tools/fixtures/product-avif-images.json':'5601046792a695a9705b852f406005ae3f3bee62c9b04942f0fdfc63de55421c',
 }
 
 def build(originals):
@@ -21,7 +21,7 @@ def build(originals):
     if ledger['productId']!=28 or len(ledger['images'])!=8:raise ValueError('Original eight-photo ledger required')
     manifest={'schemaVersion':1,'productId':28,'sizes':runtime['sizes'],'images':{}}
     recipe={'schemaVersion':1,'productId':28,'pillow':PIL.__version__,'libavif':features.version('avif'),'encoding':{'quality':75,'speed':6,'subsampling':'4:4:4','max_threads':1},'scope':'First six reviewed JPEG photos only. Same dimensions/pixels supplied to encoder; original JPEG/WebP paths and all fallback candidates remain. Existing WebP photos7/8 are unchanged.','images':{}}
-    recipe['firstPhotoEncoding']={'source':'Exact original full-size JPEG resized directly with Lanczos, avoiding an intermediate JPEG encode','qualityByWidth':{'360':55,'720':55,'1080':65,'1440':65},'scope':'Same photo, framing and dimensions; original JPEG and prior AVIF files remain. Every other photo/thumbnail source stays unchanged. Lossy choices require separate visual/native acceptance.'}
+    recipe['firstPhotoEncoding']={'source':'Exact original full-size JPEG resized directly with Lanczos, avoiding an intermediate JPEG encode','qualityByWidth':{'360':50,'720':55,'1080':62,'1440':62},'speed':2,'scope':'Same photo, framing and dimensions; original JPEG and prior AVIF files remain. Slower encoder preset retains4:4:4; selected deterministic choices have no lower globalRGB PSNR against the exact original resize. Every other photo/thumbnail source stays unchanged. Lossy choices require separate visual/native acceptance.'}
     output={};hashes={}
     for index,(url,image)in enumerate(ledger['images'].items(),1):
         if index>6:continue
@@ -43,10 +43,11 @@ def build(originals):
                 decoded=full.convert('RGB')
                 if decoded.size!=(description['width'],description['height']):decoded=decoded.resize((description['width'],description['height']),Image.Resampling.LANCZOS)
                 encoding['quality']=recipe['firstPhotoEncoding']['qualityByWidth'][str(decoded.width)]
+                encoding['speed']=recipe['firstPhotoEncoding']['speed']
                 source_description={**image,'path':url}
             buffer=io.BytesIO();decoded.save(buffer,'AVIF',**encoding);candidate=buffer.getvalue()
             if len(candidate)>=len(source_raw):raise ValueError('Every candidate must be smaller at the same dimension')
-            if index==1 and len(candidate)>={360:18913,720:53386,1080:93159,1440:112829}[decoded.width]:raise ValueError('First photo must also improve on accepted AVIF bytes')
+            if index==1 and len(candidate)>={360:10234,720:28713,1080:68323,1440:95981}[decoded.width]:raise ValueError('First photo must also improve on accepted AVIF bytes')
             name=f"product-images/pub-crawl-{index:02d}-{decoded.width}-{sha(candidate)[:12]}.avif"
             output[name]=candidate;hashes[name]=sha(candidate)
             current['variants'].append({'path':name,'width':decoded.width})
