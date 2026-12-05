@@ -51,3 +51,12 @@ test('observed gateway telemetry images remain blocked without masking unknown d
   assert.equal(classify('https://krawlthroughkrakow.com/9z78/td','GET','script',target),'blocked-unknown');
  }
 });
+
+test('observed endpoint56 diagnostic images stay blocked under the exact gateway path',()=>{
+ for(const env of['staging','production'])for(const target of Object.values(nyeLabTargets(env))){
+  for(const method of['GET','HEAD'])assert.equal(classify('https://krawlthroughkrakow.com/9z78/a?id=AW-test&z=0',method,'image',target),'blocked-collection');
+  for(const method of['POST','PUT','PATCH','DELETE','OPTIONS'])assert.equal(classify('https://krawlthroughkrakow.com/9z78/a',method,'image',target),'blocked-write');
+  for(const url of['https://foreign.test/9z78/a','https://krawlthroughkrakow.com/9z78/a/','https://krawlthroughkrakow.com/9z78/a-new','http://krawlthroughkrakow.com/9z78/a','https://krawlthroughkrakow.com:8443/9z78/a'])assert.equal(classify(url,'GET','image',target),'blocked-unknown');
+  for(const type of['script','stylesheet','font','document'])assert.equal(classify('https://krawlthroughkrakow.com/9z78/a','GET',type,target),'blocked-unknown');
+ }
+});

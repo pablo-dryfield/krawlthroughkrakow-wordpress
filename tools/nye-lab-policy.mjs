@@ -18,9 +18,9 @@ export function nyeLabClassification(raw, method, type, target) {
   if (u.origin === ORIGIN && /^\/(?:staging\/)?wp-json\/ktk-storefront\/v1\/(?:config|products(?:\/[a-z0-9-]+)?)\/?$/.test(u.pathname) && ['fetch', 'xhr'].includes(type)) return 'allowed-readonly-api';
   if (u.hostname === 'fonts.googleapis.com' && /^\/css2?$/.test(u.pathname) && type === 'stylesheet' && u.searchParams.size > 0 && [...u.searchParams.keys()].every(k => ['family', 'display', 'ver', 'subset'].includes(k)) && u.searchParams.getAll('family').every(v => /^(?:Passion[+ ]One|Montserrat)(?::|$)/.test(v))) return 'allowed-static-font';
   if (u.origin === ORIGIN && /^\/cf-fonts\/s\/(?:montserrat|passion-one)\/[0-9.]+\/(?:latin|latin-ext)\/[1-9]00\/normal\.woff2$/i.test(u.pathname) && type === 'font') return 'allowed-static-font';
-  // Google SDK endpoint61 sends destination/page/sequence diagnostics as an
+  // Google SDK endpoints61/56 send destination/page/sequence diagnostics as an
   // image. Keep the observed gateway telemetry blocked, not a required asset.
-  if (u.origin === ORIGIN && u.pathname === '/9z78/td' && type === 'image') return 'blocked-collection';
+  if (u.origin === ORIGIN && ['/9z78/td', '/9z78/a'].includes(u.pathname) && type === 'image') return 'blocked-collection';
   if (['fetch', 'xhr', 'ping', 'eventsource', 'websocket'].includes(type)) return 'blocked-dynamic';
   if (/(?:collect|conversion|\/tr\/?$|\/rum\/?$|csdata|\/beacon|\/ping\/?$|c\.gif)/i.test(u.pathname)) return 'blocked-collection';
   if (u.href === target && type === 'document') return 'allowed';

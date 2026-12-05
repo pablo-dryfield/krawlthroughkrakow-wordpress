@@ -56,5 +56,9 @@ test('gateway telemetry is blocked on every selected public page and is never a 
   assert.equal(p.classify('https://krawlthroughkrakow.com/9z78/td?id=test&seq=1','GET','image',p.page),'blocked-collection');
   assert.equal(p.classify('https://krawlthroughkrakow.com/9z78/td','POST','image',p.page),'blocked-write');
   assert.equal(p.classify('https://krawlthroughkrakow.com/9z78/td-new','GET','image',p.page),'blocked-unknown');
+  assert.equal(p.classify('https://krawlthroughkrakow.com/9z78/a?id=test&z=0','GET','image',p.page),'blocked-collection');
+  assert.equal(p.classify('https://krawlthroughkrakow.com/9z78/a','POST','image',p.page),'blocked-write');
+  assert.equal(p.classify('https://krawlthroughkrakow.com/9z78/a','GET','script',p.page),'blocked-unknown');
+  assert.equal(p.classify('https://krawlthroughkrakow.com/9z78/a-new','GET','image',p.page),'blocked-unknown');
  }
 });

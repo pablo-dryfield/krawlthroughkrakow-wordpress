@@ -284,7 +284,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "candidate_installed_performance_gaps",
+      "state": "candidate_installed_collection_retry_pending",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
@@ -330,7 +330,7 @@
       "performanceAccepted": false,
       "performanceGaps": [
         "Mobile LCP/score/blocking aims and homepage parity remain unmet",
-        "New local single-registration/minified-core candidate pending hosted verification",
+        "Current single-registration/minified-core candidate is source/HTTP/layout verified; a new complete lab cohort remains pending",
         "Query/UTM-entry and shared-JavaScript work remains explicit"
       ],
       "latestMeasuredAttempt": {
@@ -374,7 +374,17 @@
         },
         "evidence": "PUBCRAWL-AFTER-CI-INDEPENDENT.json",
         "scope": "Valid raw collection, failed mobile aims. The apparent full-image text omission is disproved by cropped image and source pixels. Next font/loading candidate remains local."
-      }
+      },
+      "diagnosticAttempts": [
+        {
+          "run": 47464605052,
+          "applicationSource": "b88a1e52a30df4a0cab4017621e41b693bb71d19",
+          "executionPassed": false,
+          "acceptedAsPerformanceCohort": false,
+          "failure": "One unchanged-home desktop image /9z78/a remains blocked-unknown; source-proved diagnostic classification correction remains blocked-collection. New cohort pending.",
+          "evidence": "GOOGLE-A-ROLE-PROOF.json"
+        }
+      ]
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
