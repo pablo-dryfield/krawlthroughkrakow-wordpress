@@ -59,9 +59,39 @@ class ProductionVariantTests(unittest.TestCase):
             self.assertIn(builder.sha(avif.read_bytes()),content)
             self.assertIn('/store2/pub-crawl-28/',avif.read_text(encoding='utf-8'))
             self.assertNotIn('/staging/store2/pub-crawl-28/',avif.read_text(encoding='utf-8'))
+            styles_path = destination/'plugins/ktk-storefront/includes/catalog-initial-styles-template.php'
+            styles_bytes = builder.php_data(styles_path)
+            styles = json.loads(styles_bytes)
+            manifest_data = json.loads(builder.php_data(destination/'plugins/ktk-storefront/includes/catalog-view-manifest.php'))
+            self.assertNotIn(b'krawlthroughkrakow.com/staging/', styles_bytes)
+            self.assertEqual(manifest_data['initialStyles']['dataSHA256'], builder.sha(styles_bytes))
+            self.assertEqual(manifest_data['initialStyles']['bytes'], len(styles_path.read_bytes()))
+            original = json.loads((ROOT/'tools/catalog-style-inputs.json').read_text(encoding='utf-8'))
+            for row in styles['styles']:
+                self.assertEqual(row['beforeSHA256'], builder.sha(builder.rebase_public_style(original['styles'][row['id']]['css']).encode()))
             for name in builder.TRACKING:
                 self.assertEqual((destination/name).read_bytes(),(live/name).read_bytes())
             self.assertEqual((destination/builder.NYE_GUARD).read_bytes(), (live/builder.NYE_GUARD).read_bytes())
+            # Execute the existing exact inverse and negative-context font proof
+            # against the complete generated production tree, not the staging files.
+            proof_root = directory/'native-proof'
+            shutil.copytree(destination, proof_root/'staging/wp-content')
+            proof_tools = proof_root/'tools/tests'; proof_tools.mkdir(parents=True)
+            for name in ['storefront-public-stubs.php','storefront-style-processor-stub.php','test_storefront_product_consent_font.php']:
+                text = (ROOT/'tools/tests'/name).read_text(encoding='utf-8')
+                if name == 'test_storefront_product_consent_font.php':
+                    text = text.replace("$GLOBALS[$key]='https://krawlthroughkrakow.com/';", "$GLOBALS[$key]='https://example.invalid/';")
+                text = text.replace(builder.STAGING,builder.PRODUCTION).replace('/staging/store2','/store2')
+                (proof_tools/name).write_text(text,encoding='utf-8')
+            production_inputs = builder.rebase_public_style(original)
+            for row in production_inputs['styles'].values(): row['sha256'] = builder.sha(row['css'].encode())
+            (proof_root/'tools/catalog-style-inputs.json').write_text(json.dumps(production_inputs),encoding='utf-8')
+            for name in ['ktk-consent.php','ktk-consent-assets/notice.html','ktk-consent-assets/consent.css','ktk-homepage-assets/montserrat-variable-latin.woff2']:
+                path = proof_root/'staging/wp-content/mu-plugins'/name; path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes((mu/name).read_bytes())
+            result = subprocess.run(['php',str(proof_tools/'test_storefront_product_consent_font.php')],capture_output=True)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            self.assertIn(b'passed',result.stdout)
         finally:
             self.assertEqual(directory.parent,Path(tempfile.gettempdir()).resolve())
             self.assertTrue(directory.name.startswith('ktk-production-storefront-'))

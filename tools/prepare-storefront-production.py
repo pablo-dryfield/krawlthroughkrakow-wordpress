@@ -4,7 +4,7 @@ Requires a freshly verified production hash snapshot and the four current live
 tracking scripts. Preserves their unrelated form/content/consent implementation.
 """
 from __future__ import annotations
-import argparse, hashlib, json, re
+import argparse, hashlib, json, re, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +13,20 @@ PRODUCTION = 'https://krawlthroughkrakow.com/'
 TRACKING = ['mu-plugins/ktk-site-integrations-assets/site.js', 'mu-plugins/ktk-code-pages-assets/runtime.js', 'mu-plugins/ktk-homepage-assets/parity.js', 'mu-plugins/ktk-homepage-assets/site.js']
 NYE_GUARD = 'mu-plugins/ktk-code-pages-assets/nye-inline-styles.php'
 sha = lambda value: hashlib.sha256(value).hexdigest()
+
+def rebase_public_style(value):
+    if isinstance(value, str):
+        return value.replace(STAGING, PRODUCTION).replace('//krawlthroughkrakow.com/staging/', '//krawlthroughkrakow.com/')
+    if isinstance(value, list): return [rebase_public_style(item) for item in value]
+    if isinstance(value, dict): return {key: rebase_public_style(item) for key,item in value.items()}
+    return value
+
+def php_data(path):
+    return subprocess.check_output(['php', '-r', "define('ABSPATH',getcwd());echo json_encode(require $argv[1],JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE);", str(path)])
+
+def data_template(data):
+    encoded = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('\\', '\\\\').replace("'", "\\'")
+    return ("<?php\n/** Generated production style bindings; original CSS rules retained. */\nif (!defined('ABSPATH')) { exit; }\nreturn json_decode('" + encoded + "', true, 512, JSON_THROW_ON_ERROR);\n").encode('utf-8')
 
 def tracking_variant(raw):
     text = raw.decode('utf-8')
@@ -66,8 +80,27 @@ def prepare(snapshot, live_sources, destination):
     for name in ['ktk-consent.php', 'ktk-consent-assets/notice.html', 'ktk-consent-assets/consent.css', 'ktk-homepage-assets/montserrat-variable-latin.woff2']:
         original = (ROOT / 'staging/wp-content/mu-plugins' / name).read_bytes()
         actual = known['mu-plugins/' + name]
-        if sha(original) != actual: text = text.replace(sha(original), actual)
+        if sha(original) != actual:
+            text = text.replace(sha(original), actual)
+            if name == 'ktk-consent-assets/consent.css':
+                text = text.replace('consent.css?v=' + sha(original)[:12], 'consent.css?v=' + actual[:12])
     output[main] = text.encode('utf-8')
+    # Rebind data-only style templates, including their canonical JSON digest.
+    # The unpruned source guard translates only the two exact owned URL roots.
+    styles_name = 'plugins/ktk-storefront/includes/catalog-initial-styles-template.php'
+    manifest_name = 'plugins/ktk-storefront/includes/catalog-view-manifest.php'
+    styles = json.loads(php_data(plugin/'includes/catalog-initial-styles-template.php'))
+    production_styles = rebase_public_style(styles)
+    inputs = json.loads((ROOT/'tools/catalog-style-inputs.json').read_text(encoding='utf-8'))
+    for row in production_styles['styles']:
+        original = inputs['styles'][row['id']]['css']
+        if sha(original.encode()) != row['beforeSHA256']: raise ValueError('Original style input guard differs')
+        row['beforeSHA256'] = sha(rebase_public_style(original).encode())
+    output[styles_name] = data_template(production_styles)
+    style_path = destination/styles_name; style_path.parent.mkdir(parents=True, exist_ok=True); style_path.write_bytes(output[styles_name])
+    manifest_data = json.loads(php_data(plugin/'includes/catalog-view-manifest.php'))
+    manifest_data['initialStyles'].update(bytes=len(output[styles_name]), sha256=sha(output[styles_name]), dataSHA256=sha(php_data(style_path)))
+    output[manifest_name] = data_template(manifest_data)
     # Rebind exact dependency hashes after production environment specialization.
     changes = {sha(source[name]): sha(raw) for name,raw in output.items() if name in source and raw != source[name]}
     for _pass in range(8):
