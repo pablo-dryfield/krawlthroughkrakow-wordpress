@@ -188,7 +188,8 @@
       "performanceGaps": [
         "Relative mobile TBT141ms exceeds matched Home79ms plus unchanged50ms allowance by12ms; all four absolute median aims pass",
         "Every slower/failed cohort retained; shared JavaScript cost and query/UTM-entry loading remain follow-up work",
-        "Consolidated Store PR/main CI and exact-tree source closure pending"
+        "Consolidated Store PR/main CI and exact-tree source closure pending",
+        "Windows same-platform final medianTBT263ms exceeds200ms absolute aim by63ms; slower benchmark and all raw/controls retained. Isolated CI remains separate."
       ],
       "evidence": "site-speed-seo-2026-12-04/STORE.md",
       "scope": "Verified staging loading/layout delivery; relative TBT gap remains. No field or full-route acceptance.",
@@ -220,6 +221,59 @@
           "Booking-only locale construction is deferred in a locally verified candidate; native verification and consolidated source/PR/main closure pending"
         ],
         "state": "staging_trial_with_performance_gap"
+      },
+      "measurementCohorts": {
+        "isolatedCI": {
+          "run": 47449992196,
+          "sourceCommit": "e2f6587cb7df9560d1c128406b04546faf97510f",
+          "mobile": {
+            "score": 98,
+            "LCP": 1290.9070000000002,
+            "FCP": 1290.9070000000002,
+            "TBT": 141,
+            "CLS": 0,
+            "bytes": 945133,
+            "benchmark": 3337
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 373.54150000000004,
+            "FCP": 344.62249999999995,
+            "TBT": 1.5,
+            "CLS": 0,
+            "bytes": 1819306,
+            "benchmark": 3406
+          },
+          "evidence": "STORE-REFRESH-CI-INDEPENDENT.json"
+        },
+        "windowsFinal": {
+          "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
+          "mobile": {
+            "score": 95,
+            "LCP": 1369.6245,
+            "FCP": 1369.6245,
+            "TBT": 262.99999999999955,
+            "CLS": 0,
+            "bytes": 945118,
+            "benchmark": 2059.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 444.7625,
+            "FCP": 444.7625,
+            "TBT": 4,
+            "CLS": 0,
+            "bytes": 1819588,
+            "benchmark": 2208
+          },
+          "evidence": "STORE-FINAL-WINDOWS-INDEPENDENT.json",
+          "absoluteMobileAims": {
+            "LCP": true,
+            "TBT": false,
+            "CLS": true,
+            "score": true
+          }
+        }
       }
     },
     {
