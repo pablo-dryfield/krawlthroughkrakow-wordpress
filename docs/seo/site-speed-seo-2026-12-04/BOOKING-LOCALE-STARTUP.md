@@ -1,6 +1,6 @@
 # Local booking-control startup reduction - 5 December 2026
 
-Status: locally implemented and verified; not deployed, not a new delivery or route acceptance. Both roadmaps remain revision195. The cache pilot remains disabled pending the separate second-rule decision.
+Status: published and verified in [staging delivery 118](PUBCRAWL-API-CLIENT-DELIVERY.md), alongside the approved guarded API client. Both roadmaps are revision 197. Deterministic work reduction and unchanged behavior are verified; mobile page-wide timing aims still fail. The following local preparation observations retain their earlier capture-time scope.
 
 Three native staging mobile CPU profiles use4x CPU throttling, real current assets and strict read-only/collection blocking. All documents are HITs; the Google SDK initializes, with no runtime error or forwarded write. A private hidden sourcemap reproduces the deployed446038-byte script exactly (SHA`d3e4bf0bfa248989e251663a409e39d5f59b7d89bc9e17ef74d451ddc1808fc0`). It maps sampled storefront self-time to React rendering and locale formatting. Google code has about430-455ms sampled self-time, storefront code209-251ms; these are profiler diagnostics with sampling overhead, not Lighthouse or independent speed acceptance. Native(program) work remains unassigned; it is not mislabelled as application code.
 

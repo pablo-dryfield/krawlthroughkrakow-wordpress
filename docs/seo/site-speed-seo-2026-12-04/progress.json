@@ -322,9 +322,9 @@
       "seoAcceptance": {
         "passed": true,
         "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
-        "evidence": "PUBCRAWL-POLISH-NORMAL-HTTP.json"
+        "evidence": "PUBCRAWL-API-CLIENT-NORMAL-HTTP-V2.json"
       },
-      "verifiedDelivery": 116,
+      "verifiedDelivery": 118,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -333,51 +333,52 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Mobile LCP3.169s exceeds2.5s, TBT292.5ms exceeds200ms, score87 below95; relative LCP/TBT/score fail",
-        "Slower final runner and worse unchanged Home blocking limit CPU/timing attribution; all raw samples remain",
-        "Query/UTM-entry/shared-JavaScript and broader delivery work remain explicit"
+        "Mobile LCP3.265s exceeds2.5s, TBT349.5ms exceeds200ms, score84 below95; relative mobile LCP/score fail",
+        "Previous timing and all raw/worse samples remain; unchanged Home also slows, limiting attribution",
+        "Warmed clean API speed is verified, but cold/cookie requests remain slower; mobile image/critical startup work and source/CI closure remain"
       ],
       "latestMeasuredAttempt": {
-        "run": 47469797555,
-        "sourceCommit": "3bed522f59053b7c09b3d56c977ce62242cb81b4",
+        "localRun": "pubcrawl-api-client-native-labs",
+        "runner": "Windows local isolated headless Chrome; not a new CI cohort",
+        "sourceCommit": "6a3b5d6d7218a2eb3b7041947c7dede8bd1d3495",
         "mobile": {
-          "score": 87,
-          "LCP": 3169.2709999999997,
-          "FCP": 1433.882,
-          "TBT": 292.52099999999996,
+          "score": 84,
+          "LCP": 3264.9349999999995,
+          "FCP": 1576.5840000000003,
+          "TBT": 349.49999999999955,
           "CLS": 0,
-          "bytes": 772245,
-          "benchmark": 2499.5
+          "bytes": 772385,
+          "benchmark": 2262.5
         },
         "desktop": {
-          "score": 100,
-          "LCP": 738.7139999999999,
-          "FCP": 372.759,
-          "TBT": 4,
+          "score": 99,
+          "LCP": 949.6600000000001,
+          "FCP": 421.92600000000004,
+          "TBT": 0,
           "CLS": 0,
-          "bytes": 828784,
-          "benchmark": 2524
+          "bytes": 829060,
+          "benchmark": 2270
         },
         "matchedHomeMobile": {
-          "score": 96,
-          "LCP": 2157.623,
-          "FCP": 1295.489,
-          "TBT": 180.15549999999962,
-          "CLS": 0.00619588116323832,
-          "bytes": 519450,
-          "benchmark": 2514.5
+          "score": 91,
+          "LCP": 2412.8600000000006,
+          "FCP": 1247.1725,
+          "TBT": 318.12199999999984,
+          "CLS": 0.004975875536518105,
+          "bytes": 519571,
+          "benchmark": 2187
         },
         "matchedHomeDesktop": {
           "score": 100,
-          "LCP": 638.687,
-          "FCP": 346.8065,
-          "TBT": 5.499999999999943,
-          "CLS": 0,
-          "bytes": 746913,
-          "benchmark": 2473
+          "LCP": 799.1195,
+          "FCP": 347.87749999999994,
+          "TBT": 5.5,
+          "CLS": 0.008178895419256925,
+          "bytes": 746947,
+          "benchmark": 2063.5
         },
-        "evidence": "PUBCRAWL-POLISH-CI-INDEPENDENT.json",
-        "scope": "Valid complete collection and verified font/data/layout delivery; five/eight relative checks and only absolute mobile CLS pass. No full-route acceptance."
+        "evidence": "PUBCRAWL-API-CLIENT-NATIVE-INDEPENDENT.json",
+        "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero forwarded writes and112 independent checks. Six/eight relative checks, only absolute mobile CLS pass. No whole-page timing or full-route acceptance."
       },
       "diagnosticAttempts": [
         {
@@ -516,6 +517,48 @@
           },
           "evidence": "PUBCRAWL-HERO-CI-INDEPENDENT.json",
           "scope": "Valid complete collection; photo hint rejected because LCP did not improve. Six/eight relative and two/four absolute mobile checks pass. No route acceptance."
+        },
+        {
+          "run": 47469797555,
+          "sourceCommit": "3bed522f59053b7c09b3d56c977ce62242cb81b4",
+          "mobile": {
+            "score": 87,
+            "LCP": 3169.2709999999997,
+            "FCP": 1433.882,
+            "TBT": 292.52099999999996,
+            "CLS": 0,
+            "bytes": 772245,
+            "benchmark": 2499.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 738.7139999999999,
+            "FCP": 372.759,
+            "TBT": 4,
+            "CLS": 0,
+            "bytes": 828784,
+            "benchmark": 2524
+          },
+          "matchedHomeMobile": {
+            "score": 96,
+            "LCP": 2157.623,
+            "FCP": 1295.489,
+            "TBT": 180.15549999999962,
+            "CLS": 0.00619588116323832,
+            "bytes": 519450,
+            "benchmark": 2514.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 638.687,
+            "FCP": 346.8065,
+            "TBT": 5.499999999999943,
+            "CLS": 0,
+            "bytes": 746913,
+            "benchmark": 2473
+          },
+          "evidence": "PUBCRAWL-POLISH-CI-INDEPENDENT.json",
+          "scope": "Valid complete collection and verified font/data/layout delivery; five/eight relative checks and only absolute mobile CLS pass. No full-route acceptance."
         }
       ],
       "rejectedPhotoHint": {
@@ -531,6 +574,16 @@
         "delivery": 117,
         "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
         "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "apiCacheDelivery": {
+        "delivery": 118,
+        "scope": "Approved staging two-rule pilot and guarded frontend, exact data/prices, native expiry/invalidation/bypass/browser checks; no full-route or production acceptance.",
+        "evidence": "pubcrawl-api-frontend-staging-release/FINAL-FILE-WITNESS.json"
       }
     },
     {
@@ -588,7 +641,12 @@
       "performanceGaps": [
         "Mobile LCP and score aims remain unmet; baseline only",
         "Product-specific layout/function/SEO acceptance and measured after-delivery remain pending"
-      ]
+      ],
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/",
@@ -3798,7 +3856,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/beauty-the-beast-stag-45/",
@@ -3827,7 +3890,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/boat-party-41/",
@@ -3857,7 +3925,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/bottomless-brunch-29/",
@@ -3886,7 +3959,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/brewery-tour-40/",
@@ -3915,7 +3993,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/bubble-football-43/",
@@ -3944,7 +4027,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/cycle-tour-50/",
@@ -3973,7 +4061,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/dwarf-arrest-38/",
@@ -4002,7 +4095,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/food-tour-krakow-48/",
@@ -4031,7 +4129,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/go-karting-30/",
@@ -4061,7 +4164,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/halloween-pub-crawl-51/",
@@ -4090,7 +4198,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/kazimierz-pub-crawl-33/",
@@ -4119,7 +4232,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/kidnapping-stag-prank-39/",
@@ -4148,7 +4266,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/krakow-late-night-bites-polish-street-food-and-drinks-tour-49/",
@@ -4177,7 +4300,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/life-drawing-session-37/",
@@ -4207,7 +4335,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/morning-wake-up-47/",
@@ -4236,7 +4369,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/paintball-35/",
@@ -4265,7 +4403,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/party-bus-46/",
@@ -4294,7 +4437,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/polish-vodka-tasting-44/",
@@ -4323,7 +4471,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/private-pub-crawl-31/",
@@ -4353,7 +4506,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/shooting-range-34/",
@@ -4382,7 +4540,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/strip-club-36/",
@@ -4411,7 +4574,12 @@
       "mobile": null,
       "desktop": null,
       "seoAcceptance": null,
-      "verifiedDelivery": null
+      "verifiedDelivery": null,
+      "sharedLocaleDelivery": {
+        "delivery": 118,
+        "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+        "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/student-trips-and-parties/",
@@ -5189,6 +5357,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 4,
+  "stagingDeliveriesInProgramme": 5,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
