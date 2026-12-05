@@ -20,7 +20,7 @@ $link='<link rel="stylesheet" href="https://krawlthroughkrakow.com/staging/wp-co
 $body='<body><section id="ktk-consent"><button data-action="preferences">Customise</button></section><main><form><input name="existing"><button>Existing action</button></form></main></body></html>';
 $head.=$link.'</head>'.$body;
 $original=KTK_Storefront_Catalog_View::product_initial_head($head);
-$style='<style id="ktk-product-consent-font-reuse">#ktk-consent{font-family:Montserrat,Arial,sans-serif}</style>';
+$style='<style id="ktk-product-consent-font-reuse" data-no-minify="1" data-no-optimize="1" nowprocket>#ktk-consent{font-family:Montserrat,Arial,sans-serif}</style>';
 $checks=0;
 function font_check($yes,$label){$GLOBALS['checks']++;if(!$yes)throw new RuntimeException($label);}
 $state=array($GLOBALS['requests'],$GLOBALS['transients']);

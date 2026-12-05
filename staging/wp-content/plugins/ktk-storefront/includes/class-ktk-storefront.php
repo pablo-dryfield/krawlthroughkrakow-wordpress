@@ -243,6 +243,8 @@ final class KTK_Storefront {
 			$fragment = ! preg_match( '~</?(?:html|head|body)\b~i', $html );
 			if ( ! $fragment && substr_count( $html, '</head>' ) !== 1 ) { return $html; }
 			$files = array(
+				'ktk-consent.php' => 'febb986dc00baca44ca571dfc4c93536b378807b84a2e2f42fe5cf216728737c',
+				'ktk-consent-assets/notice.html' => '48fb447b3fa5519be972f34921eb13d8f728c57e8944103281ddaeda4aac707d',
 				'ktk-consent-assets/consent.css' => 'f4d8445ebc135d17f2d387b6ceb2719927fa3107e04627e538c79dbcb9dd4191',
 				'ktk-homepage-assets/montserrat-variable-latin.woff2' => 'b8d2045405eac276464149f823f9cd02d7d41518832b113041b4d37b730bdbb5',
 			);
@@ -257,8 +259,10 @@ final class KTK_Storefront {
 				if ( $tags->get_attribute( 'id' ) === 'ktk-consent-bootstrap' ) { if ( $tags->get_tag() !== 'SCRIPT' ) { return $html; } $bootstraps++; }
 				if ( $tags->get_attribute( 'href' ) === $link ) { if ( $tags->get_tag() !== 'LINK' || $tags->get_attribute( 'rel' ) !== 'stylesheet' ) { return $html; } $links++; }
 			}
-			if ( $links !== 1 || $bootstraps !== 1 || $roots !== ( $fragment ? 0 : 1 ) ) { return $html; }
-			$style = '<style id="ktk-product-consent-font-reuse">#ktk-consent{font-family:Montserrat,Arial,sans-serif}</style>';
+			// The pinned outer consent buffer adds these markers after wp_head and Rocket.
+			$pending = $fragment && $links === 0 && $bootstraps === 0 && $roots === 0;
+			if ( ! $pending && ( $links !== 1 || $bootstraps !== 1 || $roots !== ( $fragment ? 0 : 1 ) ) ) { return $html; }
+			$style = '<style id="ktk-product-consent-font-reuse" data-no-minify="1" data-no-optimize="1" nowprocket>#ktk-consent{font-family:Montserrat,Arial,sans-serif}</style>';
 			return $fragment ? $html . $style : str_replace( '</head>', $style . '</head>', $html );
 		} catch ( Throwable $error ) { return $html; }
 	}
