@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "productId": 28,
+  "images": {
+    "https://media.krawlthroughkrakow.com/products/28/01-e2e9c1ac57e0.jpg": {
+      "type": "image/avif",
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-01-thumb-160-5a46436dd38e.avif",
+          "width": 160
+        },
+        {
+          "path": "product-images/pub-crawl-01-thumb-240-eebbe635ea00.avif",
+          "width": 240
+        },
+        {
+          "path": "product-images/pub-crawl-01-thumb-480-8f6cac87830c.avif",
+          "width": 480
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/02-bfca29e0a910.jpg": {
+      "type": "image/avif",
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-02-thumb-160-77014712980c.avif",
+          "width": 160
+        },
+        {
+          "path": "product-images/pub-crawl-02-thumb-240-31733ebb7908.avif",
+          "width": 240
+        },
+        {
+          "path": "product-images/pub-crawl-02-thumb-480-fc0283d336af.avif",
+          "width": 480
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/03-a29f6fa70f31.jpg": {
+      "type": "image/avif",
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-03-thumb-160-2b3a42edbaac.avif",
+          "width": 160
+        },
+        {
+          "path": "product-images/pub-crawl-03-thumb-240-4378b80d4679.avif",
+          "width": 240
+        },
+        {
+          "path": "product-images/pub-crawl-03-thumb-480-c4ef9380c255.avif",
+          "width": 480
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/04-6464975d9c00.jpg": {
+      "type": "image/avif",
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-04-thumb-160-8d2b887b2b54.avif",
+          "width": 160
+        },
+        {
+          "path": "product-images/pub-crawl-04-thumb-240-e734a5fa3526.avif",
+          "width": 240
+        },
+        {
+          "path": "product-images/pub-crawl-04-thumb-480-87bae4656fcd.avif",
+          "width": 480
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/05-412d9fc0a63e.jpg": {
+      "type": "image/avif",
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-05-thumb-160-9db874b21f7e.avif",
+          "width": 160
+        },
+        {
+          "path": "product-images/pub-crawl-05-thumb-240-19fafa7abaf0.avif",
+          "width": 240
+        },
+        {
+          "path": "product-images/pub-crawl-05-thumb-480-7c687d36650f.avif",
+          "width": 480
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/07-97eb1d9cb507.jpg": {
+      "type": "image/avif",
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-06-thumb-160-cdf55c2ea84d.avif",
+          "width": 160
+        },
+        {
+          "path": "product-images/pub-crawl-06-thumb-240-fa88d685437c.avif",
+          "width": 240
+        },
+        {
+          "path": "product-images/pub-crawl-06-thumb-480-2f9bb13afbb2.avif",
+          "width": 480
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/pub-crawl-7f19fb00-ea82-4dff-b672-0614a6f8821f.webp": {
+      "type": "image/webp",
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-07-thumb-160-7e0f46ec4ed6.webp",
+          "width": 160
+        },
+        {
+          "path": "product-images/pub-crawl-07-thumb-240-4f0aae5781ba.webp",
+          "width": 240
+        },
+        {
+          "path": "product-images/pub-crawl-07-thumb-480-a978d94d79a3.webp",
+          "width": 480
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/pub-crawl-c20bbe36-4d6e-4184-9377-4b935d0c1a68.webp": {
+      "type": "image/webp",
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-08-thumb-160-a73d31b97556.webp",
+          "width": 160
+        },
+        {
+          "path": "product-images/pub-crawl-08-thumb-240-0b2742edda91.webp",
+          "width": 240
+        },
+        {
+          "path": "product-images/pub-crawl-08-thumb-480-551b44973f12.webp",
+          "width": 480
+        }
+      ]
+    }
+  }
+}

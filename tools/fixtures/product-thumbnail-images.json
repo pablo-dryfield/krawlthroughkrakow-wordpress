@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "productId": 28,
+  "pillow": "12.3.0",
+  "libavif": "1.4.2",
+  "libwebp": "1.6.0",
+  "widths": [
+    160,
+    240,
+    480
+  ],
+  "scope": "Optional thumbnail candidates only. Exact original photos, unchanged crops/large candidates/fallbacks; browser and native acceptance remain separate.",
+  "images": {
+    "https://media.krawlthroughkrakow.com/products/28/01-e2e9c1ac57e0.jpg": {
+      "width": 1440,
+      "height": 960,
+      "sourceBytes": 127050,
+      "sourceSHA256": "e2e9c1ac57e03f99f999295119b329e7a8afdf2096fb3fb5b24bc951f39730e5",
+      "sourceICCBytes": 0,
+      "sourceICCSHA256": null,
+      "profilePolicy": "Unprofiled original remains unprofiled",
+      "encoding": {
+        "quality": 75,
+        "speed": 6,
+        "subsampling": "4:4:4",
+        "max_threads": 1
+      },
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-01-thumb-160-5a46436dd38e.avif",
+          "width": 160,
+          "height": 107,
+          "bytes": 5953,
+          "sha256": "5a46436dd38e2e06198e1f36d2a28a6e430cdbc609cb0a1ba24e9e5099c102f8",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 18913
+        },
+        {
+          "path": "product-images/pub-crawl-01-thumb-240-eebbe635ea00.avif",
+          "width": 240,
+          "height": 160,
+          "bytes": 11088,
+          "sha256": "eebbe635ea009d2aa04d2bebd079a756a79d5058acbea0e0b9656995f844d244",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 18913
+        },
+        {
+          "path": "product-images/pub-crawl-01-thumb-480-8f6cac87830c.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 29756,
+          "sha256": "8f6cac87830c7f36897a691e73d0c115604f0ee9a8a42e59c952f1936dd695d2",
+          "previousCandidateWidth": 720,
+          "previousCandidateBytes": 53386
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/02-bfca29e0a910.jpg": {
+      "width": 1500,
+      "height": 842,
+      "sourceBytes": 89628,
+      "sourceSHA256": "bfca29e0a910384b0861d9fc1425d02c40eb1d6c2db6dd82453a3830dc53f71b",
+      "sourceICCBytes": 0,
+      "sourceICCSHA256": null,
+      "profilePolicy": "Unprofiled original remains unprofiled",
+      "encoding": {
+        "quality": 75,
+        "speed": 6,
+        "subsampling": "4:4:4",
+        "max_threads": 1
+      },
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-02-thumb-160-77014712980c.avif",
+          "width": 160,
+          "height": 90,
+          "bytes": 3099,
+          "sha256": "77014712980ce17ed72fc5dd56096d34c9b472ba168da5309bd7a8c44dc950cd",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 8939
+        },
+        {
+          "path": "product-images/pub-crawl-02-thumb-240-31733ebb7908.avif",
+          "width": 240,
+          "height": 135,
+          "bytes": 4868,
+          "sha256": "31733ebb79089b61ab0b73a5778648fa183ee4841b0b9f8cf47e2f7fa9569d97",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 8939
+        },
+        {
+          "path": "product-images/pub-crawl-02-thumb-480-fc0283d336af.avif",
+          "width": 480,
+          "height": 269,
+          "bytes": 12019,
+          "sha256": "fc0283d336af833802b83ccf0538d791479d7d911476ae2bf96ca206581e5bd1",
+          "previousCandidateWidth": 720,
+          "previousCandidateBytes": 22391
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/03-a29f6fa70f31.jpg": {
+      "width": 1500,
+      "height": 842,
+      "sourceBytes": 176255,
+      "sourceSHA256": "a29f6fa70f31b0934079f2a95866d0aa1e884649617d7031d84300a74bdaead8",
+      "sourceICCBytes": 0,
+      "sourceICCSHA256": null,
+      "profilePolicy": "Unprofiled original remains unprofiled",
+      "encoding": {
+        "quality": 75,
+        "speed": 6,
+        "subsampling": "4:4:4",
+        "max_threads": 1
+      },
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-03-thumb-160-2b3a42edbaac.avif",
+          "width": 160,
+          "height": 90,
+          "bytes": 3662,
+          "sha256": "2b3a42edbaac28e40dedfee3f6713938577f559bf6f9146726c178e1b81cef20",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 12546
+        },
+        {
+          "path": "product-images/pub-crawl-03-thumb-240-4378b80d4679.avif",
+          "width": 240,
+          "height": 135,
+          "bytes": 6766,
+          "sha256": "4378b80d4679681ff6118822665181db9c5669c09651ded36b0d26b4494d54c0",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 12546
+        },
+        {
+          "path": "product-images/pub-crawl-03-thumb-480-c4ef9380c255.avif",
+          "width": 480,
+          "height": 269,
+          "bytes": 20552,
+          "sha256": "c4ef9380c2551120f71e5cf82685c1f26876d3a4c8a030b2db4160b0d01673de",
+          "previousCandidateWidth": 720,
+          "previousCandidateBytes": 41464
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/04-6464975d9c00.jpg": {
+      "width": 1500,
+      "height": 842,
+      "sourceBytes": 184403,
+      "sourceSHA256": "6464975d9c0008505884c74c4d60abfabf472c55f073b67af08cb88abb9e3f1a",
+      "sourceICCBytes": 0,
+      "sourceICCSHA256": null,
+      "profilePolicy": "Unprofiled original remains unprofiled",
+      "encoding": {
+        "quality": 75,
+        "speed": 6,
+        "subsampling": "4:4:4",
+        "max_threads": 1
+      },
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-04-thumb-160-8d2b887b2b54.avif",
+          "width": 160,
+          "height": 90,
+          "bytes": 5050,
+          "sha256": "8d2b887b2b5466d50a71046f264391134354b3c505a79da2e5915b7eb48349a3",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 16240
+        },
+        {
+          "path": "product-images/pub-crawl-04-thumb-240-e734a5fa3526.avif",
+          "width": 240,
+          "height": 135,
+          "bytes": 8858,
+          "sha256": "e734a5fa3526c940ff0caff785ec13057e8987fd6eddbea4d199e9f8ea28873d",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 16240
+        },
+        {
+          "path": "product-images/pub-crawl-04-thumb-480-87bae4656fcd.avif",
+          "width": 480,
+          "height": 269,
+          "bytes": 25396,
+          "sha256": "87bae4656fcd801c6ba065927062820e3e6f91217a91375fce02f063c8225d98",
+          "previousCandidateWidth": 720,
+          "previousCandidateBytes": 47827
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/05-412d9fc0a63e.jpg": {
+      "width": 1500,
+      "height": 842,
+      "sourceBytes": 104508,
+      "sourceSHA256": "412d9fc0a63ec0f632f7c8ddcf42ac3b2692b64b3243485de10542197bcaba4b",
+      "sourceICCBytes": 0,
+      "sourceICCSHA256": null,
+      "profilePolicy": "Unprofiled original remains unprofiled",
+      "encoding": {
+        "quality": 75,
+        "speed": 6,
+        "subsampling": "4:4:4",
+        "max_threads": 1
+      },
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-05-thumb-160-9db874b21f7e.avif",
+          "width": 160,
+          "height": 90,
+          "bytes": 3057,
+          "sha256": "9db874b21f7e58733d96065390a91191ab08c507d1484fcc8e5789e7c068d98e",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 9942
+        },
+        {
+          "path": "product-images/pub-crawl-05-thumb-240-19fafa7abaf0.avif",
+          "width": 240,
+          "height": 135,
+          "bytes": 5383,
+          "sha256": "19fafa7abaf02664abe76a71dbfe470e17dcf7967e6697a08ea192d8eb0cd5d4",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 9942
+        },
+        {
+          "path": "product-images/pub-crawl-05-thumb-480-7c687d36650f.avif",
+          "width": 480,
+          "height": 269,
+          "bytes": 15144,
+          "sha256": "7c687d36650f23f4b258f178ea65463bb579cd740275253d691e9627fb43b3d5",
+          "previousCandidateWidth": 720,
+          "previousCandidateBytes": 28872
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/07-97eb1d9cb507.jpg": {
+      "width": 1500,
+      "height": 1000,
+      "sourceBytes": 248294,
+      "sourceSHA256": "97eb1d9cb507391c356a66390b971ffd14797e567b8befaebef5ed35ef885eea",
+      "sourceICCBytes": 0,
+      "sourceICCSHA256": null,
+      "profilePolicy": "Unprofiled original remains unprofiled",
+      "encoding": {
+        "quality": 75,
+        "speed": 6,
+        "subsampling": "4:4:4",
+        "max_threads": 1
+      },
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-06-thumb-160-cdf55c2ea84d.avif",
+          "width": 160,
+          "height": 107,
+          "bytes": 5478,
+          "sha256": "cdf55c2ea84d4c9429a749616a34c2a6c9f65519435bff7b13bce39f135939b8",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 18312
+        },
+        {
+          "path": "product-images/pub-crawl-06-thumb-240-fa88d685437c.avif",
+          "width": 240,
+          "height": 160,
+          "bytes": 9998,
+          "sha256": "fa88d685437c5c6f145cf1972f33d73e86cea265d9cbb67dca59438e18d0522f",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 18312
+        },
+        {
+          "path": "product-images/pub-crawl-06-thumb-480-2f9bb13afbb2.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 30989,
+          "sha256": "2f9bb13afbb203210a504086de773a615756cb8bdf997b9154f8f936df11c7c1",
+          "previousCandidateWidth": 720,
+          "previousCandidateBytes": 61453
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/pub-crawl-7f19fb00-ea82-4dff-b672-0614a6f8821f.webp": {
+      "width": 1800,
+      "height": 1010,
+      "sourceBytes": 155722,
+      "sourceSHA256": "de2fa390bcfff44b3b2db1af9999854452761eb53033586051d900cd5b652464",
+      "sourceICCBytes": 456,
+      "sourceICCSHA256": "12afb4d9953adee0607d347daee5b78b18d6b3cab2d572b88970703f5edb37bc",
+      "profilePolicy": "Exact original sRGB profile retained verbatim",
+      "encoding": {
+        "quality": 90,
+        "method": 6,
+        "exact": true
+      },
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-07-thumb-160-7e0f46ec4ed6.webp",
+          "width": 160,
+          "height": 90,
+          "bytes": 5454,
+          "sha256": "7e0f46ec4ed6df961ee813d3b65f013bec66de14598e6cdb0d5a9f628b2975ef",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 13982
+        },
+        {
+          "path": "product-images/pub-crawl-07-thumb-240-4f0aae5781ba.webp",
+          "width": 240,
+          "height": 135,
+          "bytes": 9542,
+          "sha256": "4f0aae5781ba029496fbe0c9364640b763e4feb1c603b6e19b82298da9acd25d",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 13982
+        },
+        {
+          "path": "product-images/pub-crawl-07-thumb-480-a978d94d79a3.webp",
+          "width": 480,
+          "height": 269,
+          "bytes": 27180,
+          "sha256": "a978d94d79a3cb783d3a943c296fd792ba143e0b1798b4bc06a4ddfc07616012",
+          "previousCandidateWidth": 720,
+          "previousCandidateBytes": 37230
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/28/pub-crawl-c20bbe36-4d6e-4184-9377-4b935d0c1a68.webp": {
+      "width": 1800,
+      "height": 1200,
+      "sourceBytes": 597088,
+      "sourceSHA256": "471b3b2dd908d635859363573bbb5638896a9bb0fddbd4160837dfffe11ef46d",
+      "sourceICCBytes": 456,
+      "sourceICCSHA256": "12afb4d9953adee0607d347daee5b78b18d6b3cab2d572b88970703f5edb37bc",
+      "profilePolicy": "Exact original sRGB profile retained verbatim",
+      "encoding": {
+        "quality": 90,
+        "method": 6,
+        "exact": true
+      },
+      "variants": [
+        {
+          "path": "product-images/pub-crawl-08-thumb-160-a73d31b97556.webp",
+          "width": 160,
+          "height": 107,
+          "bytes": 8818,
+          "sha256": "a73d31b975566b8ddc8f48e42b083e7cd34c301c4eb056f98e315a78bf5c991c",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 26178
+        },
+        {
+          "path": "product-images/pub-crawl-08-thumb-240-0b2742edda91.webp",
+          "width": 240,
+          "height": 160,
+          "bytes": 17116,
+          "sha256": "0b2742edda913d991a5c191829a05d6fac002e944febd80d2849b192a657aee7",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 26178
+        },
+        {
+          "path": "product-images/pub-crawl-08-thumb-480-551b44973f12.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 53186,
+          "sha256": "551b44973f1268e43d09815b4c51c725348cfb57fcc5f466d5931eea39901bff",
+          "previousCandidateWidth": 720,
+          "previousCandidateBytes": 82468
+        }
+      ]
+    }
+  }
+}

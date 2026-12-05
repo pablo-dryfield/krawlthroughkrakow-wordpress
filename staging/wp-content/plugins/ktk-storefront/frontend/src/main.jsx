@@ -983,6 +983,7 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
                       role="thumbnail"
                       assetBaseUrl={config.assetBaseUrl}
                       modernEnabled={config.publicGalleryAvif}
+                      thumbnailImages={config.publicGalleryThumbnails}
                       alt=""
                       loading="lazy"
                       decoding="async"

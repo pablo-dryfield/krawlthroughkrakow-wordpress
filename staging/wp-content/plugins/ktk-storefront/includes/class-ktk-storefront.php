@@ -409,6 +409,8 @@ final class KTK_Storefront {
 		}
 		if ( is_callable( array( 'KTK_Storefront_Public_Content', 'avif_gallery_ready' ) ) && KTK_Storefront_Public_Content::avif_gallery_ready() ) {
 			$config['publicGalleryAvif'] = true;
+			$thumbnails = self::product_thumbnail_images();
+			if ( null !== $thumbnails ) { $config['publicGalleryThumbnails'] = $thumbnails; }
 		}
 
 		wp_add_inline_script(
@@ -416,6 +418,18 @@ final class KTK_Storefront {
 			'window.KTK_STOREFRONT = ' . wp_json_encode( $config ) . ';',
 			'before'
 		);
+	}
+
+	/** Missing/changed optional thumbnails retain the exact existing gallery. */
+	public static function product_thumbnail_images() {
+		try {
+			if ( ! is_callable( array( 'KTK_Storefront_Public_Content', 'avif_gallery_ready' ) ) || ! KTK_Storefront_Public_Content::avif_gallery_ready() ) { return null; }
+			$file = __DIR__ . '/class-ktk-storefront-product-thumbnails.php';
+			if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 16384
+				|| hash_file( 'sha256', $file ) !== 'c312523c0ada0ae20a9d23a947e4dc5fcc2b7f34d5b4836e668d6c6db7916653' ) { return null; }
+			require_once $file;
+			return KTK_Storefront_Product_Thumbnails::data();
+		} catch ( Throwable $error ) { return null; }
 	}
 
 	public static function staging_ga4_purchase_config() {
