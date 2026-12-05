@@ -1,6 +1,12 @@
 # Pub Crawl smaller thumbnail candidate
 
-This candidate is local. Staging remains delivery 121, roadmap revision 200. No additional route is accepted and production remains untouched.
+Status: source `5190cf5` is installed as an unaccepted staging trial. Staging remains accepted delivery 121, roadmap revision 200. No additional route is accepted and production remains untouched. The earlier local-only evidence below retains its scope.
+
+Native local verification passes 370 checks/26 views, 48 new-image byte/MIME/cache reads (24 warmed HITs), 30 documents/15 warmed HITs and fourteen source-corrected frozen-provider views. The final witness verifies 29 installed targets, 2,596 other staging and 2,539 production files, selected state/seven receipts, 51 absent helper/temporary paths and 34 retained recovery members. Its one native four-index refresh and two edge requests (one JS prefix/eight HTML objects) are complete and must not be repeated. All three rules/version 23 remain exact.
+
+Remote CI [47497806766](https://github.com/pablo-dryfield/krawlthroughkrakow-wordpress/actions/runs/47497806766) fails image visibility on all six product loads. Its raw network evidence shows HTTP 415/text-html for unchanged AVIF images and HTTP 200/text-html (~6KB) for the current JavaScript URL. The resulting 99/98 scores and roughly 380KB transfers are invalid measurements of an incomplete page. Cause is unproved; native local byte/MIME/render checks pass. Preserve the complete raw cohort and its broken-image screenshot. Do not retry the same measurement unchanged or count a speed delivery.
+
+The source-only lab correction captures failed owned static response status, MIME, public cache headers, body digests and a fixed set of diagnostic markers. It retains neither cookies nor raw response HTML. The dependency gate and independent verifier reject HTML in place of assets. Nine policy/diagnostic cases and seven independent-verifier cases pass. This does not change application bytes, security settings, account configuration or caches. Normal source checks and an instrumented remote diagnosis come next; roadmaps remain unchanged until a verified delivery.
 
 The eight existing Pub Crawl photos gain optional 160px, 240px and 480px thumbnail choices. Every existing 360px, 720px, 1080px/full-size candidate and original fallback remains. Full-size gallery/stage selection is unchanged. The six JPEG originals produce AVIF thumbnails; the two WebP originals remain WebP and preserve their exact existing sRGB profiles. These are lossy resized images, not pixel-identical replacements.
 

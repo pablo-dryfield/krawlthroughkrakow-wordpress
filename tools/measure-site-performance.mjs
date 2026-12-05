@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {resolve,join,dirname} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import {createSiteLabPolicy,assessSiteLab} from './site-lab-policy.mjs';
+import {staticAssetFailure,publicAssetBodyMarkers} from './site-asset-diagnostics.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),options={};
 const args=process.argv.slice(2);
 for(let i=0;i<args.length;i+=2){
@@ -30,12 +31,14 @@ for(const p of plan){
  const target=policy[p.route],key=`${policy.environment}-${p.route}-${p.device}-${p.run}`,prefix=join(E,'labs',key);
  const requests=[],browser=await puppeteer.launch({executablePath:options['--chrome'],headless:true,args:['--disable-extensions','--no-first-run','--disable-background-networking']});
  try{
-  const page=await browser.newPage(),sdkResponses=[],runtimeErrors=[];let documentPromise,documentHeaders;
+  const page=await browser.newPage(),sdkResponses=[],runtimeErrors=[],assetFailures=[],pendingAssetResponses=[];let documentPromise,documentHeaders;
   await page.setExtraHTTPHeaders({'Sec-CH-UA-Mobile':p.device==='mobile'?'?1':'?0'});
   page.on('pageerror',e=>runtimeErrors.push(String(e)));
   page.on('response',r=>{
    if(r.url()===target&&r.request().isNavigationRequest()&&r.status()===200){documentPromise=r.text();documentHeaders=r.headers();}
    const u=new URL(r.url());if(r.request().resourceType()==='script'&&((u.origin==='https://krawlthroughkrakow.com'&&u.pathname==='/9z78/')||(u.hostname==='www.googletagmanager.com'&&u.pathname==='/gtag/js')))sdkResponses.push({status:r.status(),origin:u.origin,path:u.pathname});
+   const failure=staticAssetFailure(r.url(),r.request().resourceType(),r.status(),r.headers(),r.request().headers());
+   if(failure)pendingAssetResponses.push((async()=>{try{const bytes=await r.buffer();failure.bodyBytes=bytes.length;failure.bodySHA256=sha(bytes);failure.markers=publicAssetBodyMarkers(bytes.subarray(0,65536).toString('utf8'));}catch{failure.bodyUnavailable=true;}assetFailures.push(failure);})());
   });
   await page.setRequestInterception(true);page.on('request',r=>{
    if(r.isInterceptResolutionHandled())return;
@@ -67,10 +70,12 @@ for(const p of plan){
    const main=document.querySelector('#ktk-storefront-root main,main,#main-content'),schemas=[...document.querySelectorAll('script[type="application/ld+json"]')];
    return {title:document.title,descriptions:[...document.querySelectorAll('meta[name="description"]')].map(e=>e.content),canonicals:[...document.querySelectorAll('link[rel="canonical"]')].map(e=>e.href),robots:[...document.querySelectorAll('meta[name="robots"],meta[name="googlebot"]')].map(e=>e.content),headings:[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(e=>({tag:e.tagName,text:e.textContent.trim()})),schemaJSONValid:schemas.every(e=>{try{JSON.parse(e.textContent);return true}catch{return false}}),forms:document.forms.length,mainTextLength:main?.innerText.trim().length??0,visibleMain:!!main&&!!main.getClientRects().length,storefront:!!document.getElementById('ktk-storefront-root'),storefrontError:!!document.querySelector('#ktk-storefront-root .ktk-error'),cards:document.querySelectorAll('#ktk-storefront-root .ktk-product-card').length,earlyCatalogueFont:!!document.getElementById('ktk-catalog-oswald-preload'),sdkInitialized:typeof window.google_tag_manager==='object',aboveFoldImages:[...document.images].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&getComputedStyle(e).visibility!=='hidden'}).map(e=>({src:e.currentSrc||e.src,complete:e.complete,width:e.naturalWidth,alt:e.getAttribute('alt')}))};
   });
+  await Promise.all(pendingAssetResponses);
   const unknown=requests.filter(r=>r.outcome==='blocked-unknown'&&['script','stylesheet','font','image'].includes(r.type));
   const forwardedWrites=requests.filter(r=>r.outcome.startsWith('allowed')&&!['GET','HEAD'].includes(r.method)).length;
-  const validity={nativeDocument:typeof body==='string'&&body.includes('id="ktk-consent-bootstrap"')&&l.finalUrl===target&&!l.runtimeError,visibleCompleteContent:facts.visibleMain&&facts.mainTextLength>100&&facts.headings.some(h=>h.tag==='H1')&&!facts.storefrontError,googleSDK:sdkResponses.some(r=>r.status===200)&&facts.sdkInitialized,requiredDependencies:unknown.length===0,aboveFoldImages:facts.aboveFoldImages.every(i=>i.complete&&i.width>0),noRuntimeError:runtimeErrors.length===0,noForwardedWrites:forwardedWrites===0};
+  const validity={nativeDocument:typeof body==='string'&&body.includes('id="ktk-consent-bootstrap"')&&l.finalUrl===target&&!l.runtimeError,visibleCompleteContent:facts.visibleMain&&facts.mainTextLength>100&&facts.headings.some(h=>h.tag==='H1')&&!facts.storefrontError,googleSDK:sdkResponses.some(r=>r.status===200)&&facts.sdkInitialized,requiredDependencies:unknown.length===0&&assetFailures.length===0,aboveFoldImages:facts.aboveFoldImages.every(i=>i.complete&&i.width>0),noRuntimeError:runtimeErrors.length===0,noForwardedWrites:forwardedWrites===0};
   const a=l.audits,row={...p,key,target,at:l.fetchTime,lighthouse:l.lighthouseVersion,chrome:await browser.version(),score:l.categories.performance.score*100,LCP:a['largest-contentful-paint'].numericValue,FCP:a['first-contentful-paint'].numericValue,TBT:a['total-blocking-time'].numericValue,CLS:a['cumulative-layout-shift'].numericValue,bytes:a['total-byte-weight'].numericValue,benchmark:l.environment.benchmarkIndex,cache:documentHeaders?.['cf-cache-status']??null,documentSHA256:typeof body==='string'?sha(body):null,settings:l.configSettings,forwardedWrites,sdkResponses,googleSDKPresent:facts.sdkInitialized,unknownDependencies:unknown,validity,facts,imageRestoration,runtimeErrors};
+  row.assetFailures=assetFailures;
   rows.push(row);await writeFile(prefix+'-summary.json',JSON.stringify(row,null,2));
   for(const [check,pass]of Object.entries(validity))if(!pass)errors.push({key,check});
   console.log(JSON.stringify({key,score:row.score,LCP:row.LCP,TBT:row.TBT,CLS:row.CLS,cache:row.cache,benchmark:row.benchmark,validity}));

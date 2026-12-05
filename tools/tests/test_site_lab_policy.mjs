@@ -2,7 +2,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {publicLabPaths,createSiteLabPolicy,assessSiteLab,FORM_TOKEN_KEYS} from '../site-lab-policy.mjs';
+import {staticAssetFailure,publicAssetBodyMarkers} from '../site-asset-diagnostics.mjs';
 const inventory=JSON.parse(await readFile(new URL('../../docs/seo/site-speed-seo-2026-12-04/progress.json',import.meta.url)));
+
+test('static HTML impostors and failed images are diagnosed without retaining cookies or query secrets',()=>{
+ const url='https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/storefront.js?token=private';
+ const d=staticAssetFailure(url,'script',200,{'Content-Type':'text/html','CF-Ray':'public-colo','Set-Cookie':'must not retain'},{Accept:'*/*',Cookie:'must not retain',Authorization:'must not retain'});
+ assert.equal(d.url,url.split('?')[0]);assert.equal(d.status,200);assert.deepEqual(d.headers,{'content-type':'text/html','cf-ray':'public-colo'});assert.deepEqual(d.requestHeaders,{accept:'*/*'});
+ assert.equal(staticAssetFailure(url,'script',200,{'content-type':'application/javascript; charset=utf-8'}),null);
+ assert.equal(staticAssetFailure(url,'stylesheet',200,{'content-type':'text/css'}),null);
+ assert.equal(staticAssetFailure(url,'image',200,{'content-type':'image/avif'}),null);
+ assert.equal(staticAssetFailure(url,'font',200,{'content-type':'font/woff2'}),null);
+ assert.equal(staticAssetFailure(url,'image',415,{'content-type':'text/html'}).status,415);
+ for(const raw of ['https://evil.test/image.avif','https://krawlthroughkrakow.com/wp-content/file.js','https://krawlthroughkrakow.com/staging/wp-admin/admin-ajax.php',':invalid'])assert.equal(staticAssetFailure(raw,'script',500,{}),null);
+ assert.equal(staticAssetFailure(url,'fetch',500,{}),null);
+ assert.deepEqual(publicAssetBodyMarkers('<h1>Imunify360</h1> secret-cookie=never-retain'),['Imunify360','imunify']);
+});
 test('all143 final public destinations are available; aliases cannot add an arbitrary target',()=>{
  const paths=publicLabPaths(inventory);assert.equal(paths.size,143);
  for(const path of paths)for(const env of['staging','production']){
