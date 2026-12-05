@@ -256,6 +256,7 @@ jobs:
           php tools/tests/test_storefront_catalog_hydration.php
           php tools/tests/test_storefront_initial_styles.php
           php tools/tests/test_storefront_product_initial_styles.php
+          php tools/tests/test_storefront_product_schema_serialization.php
           node --test tools/tests/test_catalog_initial_styles.mjs
           node --test tools/tests/storefront-catalog-view.test.mjs
           php tools/tests/test_storefront_meta_ordering.php

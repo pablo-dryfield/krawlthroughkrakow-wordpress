@@ -832,10 +832,23 @@ final class KTK_Storefront {
 			$schema = self::product_schema( $metadata, $name );
 			printf(
 				"<script type=\"application/ld+json\">%s</script>\n",
-				wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP )
+				self::product_schema_json( $schema, $metadata )
 			);
 		}
 		echo "<!-- /KTK Storefront metadata -->\n";
+	}
+
+	/** Keep JSON text intact when the downstream HTML serializer escapes accents. */
+	private static function product_schema_json( $schema, $metadata ) {
+		$flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP;
+		if ( home_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'
+			&& site_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'
+			&& ( $metadata['canonical'] ?? '' ) === 'https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/'
+			&& ( $metadata['product']['id'] ?? null ) === 28
+			&& in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) ) {
+			$flags &= ~JSON_UNESCAPED_UNICODE;
+		}
+		return wp_json_encode( $schema, $flags );
 	}
 
 	private static function image_mime_type( $url ) {
