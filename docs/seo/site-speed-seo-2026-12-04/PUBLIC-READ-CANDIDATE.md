@@ -1,5 +1,7 @@
 # Pub Crawl preference-cookie public-read candidate
 
+Status: [Staging delivery124](PUBLIC-READ-DELIVERY.md) is verified at revision203. The following candidate notes retain their earlier local-only scope. Current normal source/PR/main closure and broader mobile goals remain.
+
 This local candidate lets the existing staging Pub Crawl public-data alias serve a browser with only `ktk_consent_staging_v1` and/or `ktk_consent_staging_choice_v1`. Its one public GET uses `credentials: omit`; the cookies and effective consent remain stored. Empty-cookie reads retain their existing request options. Analytics, authentication, security, unknown, duplicate or malformed cookies, explicit request options, other routes/methods, old configuration and production retain the original API behavior. The URL and credentials decision reads the cookie jar once.
 
 No PHP, response body, CDN rule, expiry, invalidation, price, booking, checkout, form, consent, attribution or event implementation changes. Only the compiled client and its catalogue checksum are hosting targets. The full JSX has an exact inverse outside the import and this public-read integration; CSS and every other application file remain exact. The client grows by494 uncompressed bytes. Two known preference cookies are an explicit scope; visitors with analytics or other cookies may still use the slower API.

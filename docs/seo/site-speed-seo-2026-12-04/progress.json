@@ -322,9 +322,9 @@
       "seoAcceptance": {
         "passed": true,
         "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
-        "evidence": "PUBCRAWL-FIRST-PHOTO-NORMAL-HTTP.json"
+        "evidence": "PUBCRAWL-PUBLIC-READ-NORMAL-HTTP.json"
       },
-      "verifiedDelivery": 123,
+      "verifiedDelivery": 124,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -333,54 +333,55 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Mobile LCP2.746s,blocking342ms and score88 miss frozen aims; mobile relative blocking342ms exceeds Home103ms+50ms",
-        "Critical startup and cold/cookie API paths remain; investigate worse blocking rather than infer an overall timing improvement from reduced image bytes",
-        "Earlier intermittent remote static response failure remains unproved/not reproduced in valid cohorts; final normal PR174/exact-tree source workflow and PR/main closure remain; no production/full-route acceptance"
+        "Mobile LCP2.716s, blocking231ms and score92 miss frozen absolute aims; mobile relative LCP/blocking/score and desktop relative LCP also fail in current CI",
+        "Critical startup and cold/unknown/analytics-cookie API paths remain. Preference-only cookies have two verified26ms warmed reads; do not extend that latency claim to other states",
+        "Local mobile72/LCP4.780s/TBT403ms is worse than prior80/3.765s/338.7ms; all raw samples and benchmark indices remain",
+        "Earlier intermittent remote static-response finding remains unproved/not reproduced in valid cohorts. Current normal PR174/exact-tree source workflow and PR/main closure remain; no production/full-route acceptance"
       ],
       "latestMeasuredAttempt": {
-        "ciRun": 47501612437,
+        "ciRun": 47505177059,
         "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
-        "sourceCommit": "dec7c5185d9b7842b7e2cca5b4bf0f1ef428c22d",
-        "installedApplicationCommit": "f30b7347063dc91677adc13b9794a4c355048cd2",
-        "runnerHarnessSourceProof": "PRODUCT-FIRST-PHOTO-LAB-HARNESS-SOURCE.json",
+        "sourceCommit": "558246ec06c2706233623e53def17a79ae02edd0",
+        "installedApplicationCommit": "1b341e671c306541d8e0d4853215d2086498cbd4",
+        "runnerHarnessSourceProof": "PRODUCT-PUBLIC-READ-LAB-HARNESS-SOURCE.json",
         "mobile": {
-          "score": 88,
-          "LCP": 2746.2225,
-          "FCP": 1415.9009999999998,
-          "TBT": 342,
+          "score": 92,
+          "LCP": 2716.322,
+          "FCP": 1410.2775000000001,
+          "TBT": 231,
           "CLS": 0,
-          "bytes": 600131,
-          "benchmark": 3099
+          "bytes": 600455,
+          "benchmark": 3032
         },
         "desktop": {
           "score": 99,
-          "LCP": 834.0989999999999,
-          "FCP": 365.60749999999996,
+          "LCP": 847.1225000000002,
+          "FCP": 392.43450000000007,
           "TBT": 0,
           "CLS": 0,
-          "bytes": 683434,
-          "benchmark": 2906.5
+          "bytes": 683608,
+          "benchmark": 2981.5
         },
         "matchedHomeMobile": {
-          "score": 98,
-          "LCP": 2182.2255,
-          "FCP": 1260.6799999999998,
-          "TBT": 103,
+          "score": 97,
+          "LCP": 2188.4745000000003,
+          "FCP": 1259.2794999999999,
+          "TBT": 91,
           "CLS": 0.00619588116323832,
-          "bytes": 519477,
-          "benchmark": 2993.5
+          "bytes": 519520,
+          "benchmark": 2975.5
         },
         "matchedHomeDesktop": {
           "score": 100,
-          "LCP": 660.3620000000001,
-          "FCP": 347.75550000000004,
+          "LCP": 645.2980000000001,
+          "FCP": 344.53600000000006,
           "TBT": 0,
-          "CLS": 0.007899125806263316,
-          "bytes": 746795,
-          "benchmark": 2886.5
+          "CLS": 1.556890815165047e-05,
+          "bytes": 746911,
+          "benchmark": 2935
         },
-        "evidence": "PUBCRAWL-FIRST-PHOTO-CI-INDEPENDENT.json",
-        "scope": "Twelve valid HIT rows/112 independent values, actual SDK/no writes and no failed owned static response. Six measurement code files and every155-route public policy input match across different runner/installed source. Transfer/LCP lower but TBT342ms/score88 worsen; five/eight relative/one/four absolute mobile aims pass. No application-source equivalence, normal final source closure, full-route or field acceptance."
+        "evidence": "PUBCRAWL-PUBLIC-READ-CI-INDEPENDENT.json",
+        "scope": "Twelve valid HIT rows/112 values, actual SDK/no writes and no failed owned static response. Six measurement code files/all155 public policy inputs match across runner/installed source. Preference API gain is separately witnessed; clean-cookie whole-page timing is variable. Four/eight relative/one/four absolute mobile aims pass. No application-source equivalence, current normal source closure, full-route or field acceptance."
       },
       "diagnosticAttempts": [
         {
@@ -1004,6 +1005,94 @@
           },
           "evidence": "PUBCRAWL-FIRST-PHOTO-NATIVE-INDEPENDENT.json",
           "scope": "Twelve valid native HIT rows/112 independently verified values; every sample retained. Local mobile80/3.765s/338.7ms, desktop99/.824s/10ms. Both local and CI blocking worsen; download reduction is not an overall timing gain."
+        },
+        {
+          "ciRun": 47501612437,
+          "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+          "sourceCommit": "dec7c5185d9b7842b7e2cca5b4bf0f1ef428c22d",
+          "installedApplicationCommit": "f30b7347063dc91677adc13b9794a4c355048cd2",
+          "runnerHarnessSourceProof": "PRODUCT-FIRST-PHOTO-LAB-HARNESS-SOURCE.json",
+          "mobile": {
+            "score": 88,
+            "LCP": 2746.2225,
+            "FCP": 1415.9009999999998,
+            "TBT": 342,
+            "CLS": 0,
+            "bytes": 600131,
+            "benchmark": 3099
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 834.0989999999999,
+            "FCP": 365.60749999999996,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 683434,
+            "benchmark": 2906.5
+          },
+          "matchedHomeMobile": {
+            "score": 98,
+            "LCP": 2182.2255,
+            "FCP": 1260.6799999999998,
+            "TBT": 103,
+            "CLS": 0.00619588116323832,
+            "bytes": 519477,
+            "benchmark": 2993.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 660.3620000000001,
+            "FCP": 347.75550000000004,
+            "TBT": 0,
+            "CLS": 0.007899125806263316,
+            "bytes": 746795,
+            "benchmark": 2886.5
+          },
+          "evidence": "PUBCRAWL-FIRST-PHOTO-CI-INDEPENDENT.json",
+          "scope": "Twelve valid HIT rows/112 independent values, actual SDK/no writes and no failed owned static response. Six measurement code files and every155-route public policy input match across different runner/installed source. Transfer/LCP lower but TBT342ms/score88 worsen; five/eight relative/one/four absolute mobile aims pass. No application-source equivalence, normal final source closure, full-route or field acceptance."
+        },
+        {
+          "localRun": "pubcrawl-public-read-native-labs",
+          "runner": "Windows local isolated headless Chrome",
+          "sourceCommit": "1b341e671c306541d8e0d4853215d2086498cbd4",
+          "mobile": {
+            "score": 72,
+            "LCP": 4780,
+            "FCP": 1578.366,
+            "TBT": 403,
+            "CLS": 0,
+            "bytes": 600531,
+            "benchmark": 2204.5
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 822.6195,
+            "FCP": 388.991,
+            "TBT": 1,
+            "CLS": 0,
+            "bytes": 683740,
+            "benchmark": 2224.5
+          },
+          "matchedHomeMobile": {
+            "score": 91,
+            "LCP": 2481.944,
+            "FCP": 1412.888,
+            "TBT": 290,
+            "CLS": 0,
+            "bytes": 519518,
+            "benchmark": 2265.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 689.3394999999999,
+            "FCP": 363.3515,
+            "TBT": 2.999999999999943,
+            "CLS": 0.008178895419256925,
+            "bytes": 746865,
+            "benchmark": 2229.5
+          },
+          "evidence": "PUBCRAWL-PUBLIC-READ-NATIVE-INDEPENDENT.json",
+          "scope": "Twelve valid HIT rows/112 independently recomputed values. Mobile72/4.780s/403ms is worse than prior; no rerun or sample exclusion."
         }
       ],
       "rejectedPhotoHint": {
@@ -1054,6 +1143,11 @@
         "delivery": 123,
         "scope": "Four AVIF first-photo choices only; same photo/framing/dimensions, retained earlier AVIF/JPEGs and all other images. Entire compiled program inverse outside four paths. Smaller bytes verified, while worse blocking/slower samples remain.",
         "evidence": "pubcrawl-first-photo-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "preferencePublicReadDelivery": {
+        "delivery": 124,
+        "scope": "Only two exact first-party preference cookies may be omitted on this public GET. Stored consent and all other request/server/CDN behavior remain. Actual wire omission/exact data/HIT and two paired latency improvements verified; clean-cookie whole-page timing variable.",
+        "evidence": "pubcrawl-public-read-staging-release/FINAL-FILE-WITNESS.json"
       }
     },
     {
@@ -5827,6 +5921,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 10,
+  "stagingDeliveriesInProgramme": 11,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
