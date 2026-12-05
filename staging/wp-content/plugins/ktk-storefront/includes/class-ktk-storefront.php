@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/class-ktk-storefront-public-content.php';
+if ( is_file( __DIR__ . '/class-ktk-storefront-catalog-view.php' ) ) { require_once __DIR__ . '/class-ktk-storefront-catalog-view.php'; }
 
 final class KTK_Storefront {
 	const QUERY_FLAG = 'ktk_storefront';
@@ -25,10 +26,13 @@ final class KTK_Storefront {
 		add_filter( 'template_include', array( __CLASS__, 'use_storefront_template' ), 99 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'dequeue_unused_assets' ), 999 );
+		add_filter( 'do_rocket_lazyload', array( __CLASS__, 'catalog_native_lazyload' ) );
+		add_filter( 'script_loader_src', array( __CLASS__, 'catalog_jquery_src' ), 10, 2 );
 		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
 		add_action( 'wp_head', array( __CLASS__, 'output_clarity_consent_bridge' ), 0 );
 		add_action( 'wp_head', array( __CLASS__, 'output_storefront_metadata' ), 1 );
 		add_action( 'wp_head', array( __CLASS__, 'output_font_preloads' ), 2 );
+		add_action( 'wp_head', array( __CLASS__, 'output_catalog_font' ), PHP_INT_MAX );
 		add_filter( 'pre_get_document_title', array( __CLASS__, 'filter_pre_document_title' ), 99 );
 		add_filter( 'document_title_parts', array( __CLASS__, 'filter_document_title' ) );
 		add_filter( 'wp_robots', array( __CLASS__, 'filter_robots' ), 99 );
@@ -168,19 +172,34 @@ final class KTK_Storefront {
 
 	/** Remove only the reviewed unused Divi font request when our complete faces are exact. */
 	public static function performance_head_html( $html ) {
-		if ( ! is_string( $html ) || ! self::performance_assets_enabled() || ! class_exists( 'WP_HTML_Tag_Processor' )
-			|| ! str_contains( $html, '/ktk-storefront/assets/storefront.css' ) ) { return $html; }
+		if ( ! is_string( $html ) || ! self::performance_assets_enabled() || ! class_exists( 'WP_HTML_Tag_Processor' ) ) { return $html; }
 		static $fonts_ready;
 		if ( null === $fonts_ready ) {
 			$fonts_ready = true;
-			$files = array( 'storefront.css' => 'ba5dab47a62bd425b9a1f1bf64433f7d698df1aebb2dddc3d07f4a5f56a4da3c', 'storefront-montserrat-latin.woff2' => '06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879', 'storefront-montserrat-latin-ext.woff2' => '54d9a78b7ff60b689ad9f3017ffac8547b5d871afec733f6c1c3ae36577ee504', 'storefront-oswald-latin.woff2' => '571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed', 'storefront-oswald-latin-ext.woff2' => '99016932b273efa7d55b3a0ae9fe4babc6dbdcd7539f58a742697054f89b1142' );
+			$files = array( 'storefront.css' => '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef', 'storefront-montserrat-latin.woff2' => '06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879', 'storefront-montserrat-latin-ext.woff2' => '54d9a78b7ff60b689ad9f3017ffac8547b5d871afec733f6c1c3ae36577ee504', 'storefront-oswald-latin.woff2' => '571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed', 'storefront-oswald-latin-ext.woff2' => '99016932b273efa7d55b3a0ae9fe4babc6dbdcd7539f58a742697054f89b1142' );
 			foreach ( $files as $name => $hash ) {
 				$file = dirname( __DIR__ ) . '/assets/' . $name;
 				if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== $hash ) { $fonts_ready = false; break; }
 			}
 		}
 		if ( ! $fonts_ready ) { return $html; }
-		return preg_replace_callback( '~<link\b[^>]*>~is', static function ( $match ) {
+        if ( ! str_contains( $html, '/ktk-storefront/assets/storefront.css' ) ) {
+            // Rocket can restore the unused font link after the template pass.
+            // Accept only the complete exact source-bound inline app stylesheet;
+            // marker text, partial styles or other routes cannot enable this path.
+            if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! method_exists( 'KTK_Storefront_Catalog_View', 'font_style' )
+                || '' === KTK_Storefront_Catalog_View::font_style()
+                || 1 !== preg_match_all( '~<style\b[^>]*\bid="ktk-catalog-initial-css"[^>]*>(.*?)</style>~is', $html, $inline )
+                || ! hash_equals( '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef', hash( 'sha256', str_replace( 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/', './', $inline[1][0] ) ) ) ) { return $html; }
+        }
+        if ( ! str_contains( $html, '/ktk-storefront/assets/storefront.css' ) ) {
+            $inline_tags = new WP_HTML_Tag_Processor( $html ); $inline_count = 0;
+            while ( $inline_tags->next_tag( 'STYLE' ) ) {
+                if ( 'ktk-catalog-initial-css' === $inline_tags->get_attribute( 'id' ) ) { $inline_count++; }
+            }
+            if ( 1 !== $inline_count ) { return $html; }
+        }
+		$html = preg_replace_callback( '~<link\b[^>]*>~is', static function ( $match ) {
 			$tag = new WP_HTML_Tag_Processor( $match[0] );
 			if ( ! $tag->next_tag( 'LINK' ) ) { return $match[0]; }
 			$href = $tag->get_attribute( 'href' );
@@ -197,6 +216,10 @@ final class KTK_Storefront {
 			ksort( $query ); ksort( $known );
 			return $query === $known ? '' : $match[0];
 		}, $html );
+		if ( class_exists( 'KTK_Storefront_Catalog_View' ) && method_exists( 'KTK_Storefront_Catalog_View', 'initial_head' ) ) {
+			try { return KTK_Storefront_Catalog_View::initial_head( $html ); } catch ( Throwable $error ) { return $html; }
+		}
+		return $html;
 	}
 
 	public static function public_not_found() {
@@ -246,6 +269,59 @@ final class KTK_Storefront {
 		$payload = get_transient( 'ktk_sf_' . md5( 'product_' . $slug ) );
 		return array( 'kind' => 'product', 'product' => $product,
 			'cancellationPolicy' => is_array( $payload['storefrontConfig']['cancellationPolicy'] ?? null ) ? $payload['storefrontConfig']['cancellationPolicy'] : null );
+	}
+
+	public static function catalog_native_lazyload( $enabled ) {
+		if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) ) { return $enabled; }
+		try { return KTK_Storefront_Catalog_View::native_images( $enabled ); }
+		catch ( Throwable $error ) { return $enabled; }
+	}
+
+	/** Use the installed minified build of the exact same core library on this pilot. */
+	public static function catalog_jquery_src( $src, $handle ) {
+		if ( 'jquery-core' !== $handle || ! is_string( $src )
+			|| $src !== home_url( '/wp-includes/js/jquery/jquery.js?ver=3.7.1' )
+			|| false !== self::catalog_native_lazyload( true ) ) { return $src; }
+		static $ready;
+		if ( null === $ready ) {
+			$ready = true;
+			$base = rtrim( ABSPATH, '/\\' ) . '/wp-includes/js/jquery/';
+			$files = array( 'jquery.js' => '1e7f83052e1e3442c4397ced9555033cd1d3f08444d85960683bcf91c8433cdb', 'jquery.min.js' => 'cb6f2d32c49d1c2b25e9ffc9aaafa3f83075346c01bcd4ae6eb187392a4292cf' );
+			foreach ( $files as $name => $hash ) {
+				$path = $base . $name;
+				if ( ! is_file( $path ) || is_link( $path ) || hash_file( 'sha256', $path ) !== $hash ) { $ready = false; break; }
+			}
+		}
+		return $ready ? home_url( '/wp-includes/js/jquery/jquery.min.js?ver=3.7.1' ) : $src;
+	}
+
+	public static function catalog_hydration_html( $data ) {
+		if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || '' === self::catalog_bootstrap_html( $data ) ) { return null; }
+		try { return KTK_Storefront_Catalog_View::render( $data ); }
+		catch ( Throwable $error ) { return null; }
+	}
+
+	public static function catalog_inline_font_html() {
+		if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) ) { return ''; }
+		try { return KTK_Storefront_Catalog_View::font_style(); }
+		catch ( Throwable $error ) { return ''; }
+	}
+
+	public static function output_catalog_font() {
+		echo self::catalog_inline_font_html();
+	}
+
+	/** Display the same public catalogue immediately; the client still refreshes it. */
+	public static function catalog_bootstrap_html( $data ) {
+		if ( ! self::public_html_enabled() || home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+			|| ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true )
+			|| '' !== self::storefront_path() || ! empty( $_SERVER['QUERY_STRING'] )
+			|| ! is_array( $data ) || ( $data['kind'] ?? '' ) !== 'catalog'
+			|| ! is_array( $data['products'] ?? null ) || ! $data['products'] || count( $data['products'] ) > 200 ) { return ''; }
+		$json = json_encode( array( 'version' => 1, 'baseUrl' => home_url( '/store2/' ), 'products' => $data['products'] ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+		if ( ! is_string( $json ) || strlen( $json ) > 1048576 ) { return ''; }
+		return '<script id="ktk-storefront-catalog-bootstrap" type="application/json">' . $json . '</script>';
 	}
 
 	public static function enqueue_assets() {
@@ -468,6 +544,15 @@ final class KTK_Storefront {
 		);
 
 		foreach ( $fonts as $font ) {
+			if ( 'storefront-oswald-latin.woff2' === $font ) {
+				$inline_font = self::catalog_inline_font_html();
+				if ( '' !== $inline_font && preg_match( '~url\((data:font/woff2;base64,[A-Za-z0-9+/=]+)\)~', $inline_font, $match ) ) {
+					// Start decoding the identical embedded font before the large theme
+					// head and catalogue are parsed; inline CSS alone can still swap late.
+					echo '<link id="ktk-catalog-oswald-preload" rel="preload" href="' . esc_attr( $match[1] ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+					continue;
+				}
+			}
 			printf(
 				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>%s',
 				esc_url( $font_base_url . $font ),

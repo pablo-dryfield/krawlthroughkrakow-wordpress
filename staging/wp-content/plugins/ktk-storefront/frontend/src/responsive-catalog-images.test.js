@@ -11,7 +11,7 @@ test('the first actual photo uses the existing cover precedence; malformed or em
   assert.equal(catalogCoverImage({images:[null,{}, {url:'first'},'second']}),'first');
 });
 test('all reviewed catalog photos have intact, smaller local candidates and retain their original fallback',async()=>{
-  assert.equal(Object.keys(manifest.images).length,19);
+  assert.equal(Object.keys(manifest.images).length,24);
   for(const [url,image] of Object.entries(manifest.images)){
     let previous=0;
     for(const v of image.variants){

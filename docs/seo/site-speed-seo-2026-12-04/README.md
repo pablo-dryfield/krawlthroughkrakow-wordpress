@@ -1,3 +1,13 @@
+# Store loading delivery115 verified - relative blocking remains open
+
+Delivery115 verifies the staging Store loading/render cohort from e2f6587. The existing catalogue now starts from matching public server-rendered React markup, retains its fresh API refresh, reuses the same minified jQuery version, delivers source-bound initial CSS and the same early font, adds twelve smaller derivatives for five existing covers, and avoids unused booking-locale work and identical-response rerenders. Approved words, design, product data, pricing, booking/checkout, forms, functional consent and attribution remain. The cumulative24-file cohort has19 additions/five replacements/no deletions; all2546 other captured staging files,2539 production files, selected database/API/key/receiver state and six prior receipt hashes remain exact. Eleven recovery archives reopen with101 members; independent transaction witnesses account for291 absent own helper/temp paths. Final normal checks pass30 documents/15 warmed HITs, six asset reads and186 browser checks/16 views. Native CI47449992196 passes112 independent raw/median checks with all12 documents HIT and the existing Google SDK initialized. Median Store mobile98/LCP1.291s/TBT141ms/CLS0 versus Home97/2.434s/79ms; desktop100/0.374s/1.5ms/0 versus Home100/0.657s/0ms/0. All four absolute mobile aims pass; seven of eight relative checks pass. Mobile blocking remains12ms above the unchanged Home+50ms allowance. Both roadmaps are revision194:115 staging deliveries, ten production releases and128 records. Original criteria/batches, D08, retained recovery data and owner-discarded decisions stay exact.
+
+This is a verified staging loading/layout delivery with a measured relative-blocking gap, not full-route or field acceptance. All prior slower/failed cohorts remain, including the T11 blocked-telemetry collection failure; its diagnostic metrics never become accepted evidence. T12 mobile Store samples are98/99/97 with141/121/181ms blocking; the slower Home84/557ms and desktop Store99/0.873s sample remain. Shared JavaScript cost and query/UTM-entry loading remain explicit follow-up work. Continue Pub Crawl28, NYE32 and every remaining public route, carrying the Store gap forward without changing the frozen allowance. Complete the consolidated Store PR and all four terminal PR/main checks with exact-tree/source closure. No production/account/real-message/order write or zone-wide cache change occurred. Immediate lab results do not certify field p75/INP, rankings, conversions or universal scores.
+
+The final same-platform Windows cohort has Store mobile95/LCP1.370s/TBT263ms/CLS0 versus the original72/5.576s/301ms/0; desktop100/0.445s/4ms/0 versus94/1.624s/0ms/0. All12 raw rows and112 independent checks pass; all eight relative checks pass, but Windows blocking exceeds the200ms absolute aim by63ms. The Store benchmark falls2394.5 to2059.5 and unchanged Home blocking rises253.5 to363.1ms; retain this limitation and do not claim a universal CPU gain. The primary isolated-CI figures above remain a separate cohort.
+
+Detailed chronology: [Store batch](STORE.md). Private combined report: `C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204/report-store-delivery-final.html`. Earlier dated sections remain below.
+
 # Website speed and technical SEO programme — 4 December 2026
 
 ## Verified staging image delivery — revision193
@@ -22,11 +32,11 @@ The owner authorises a sustained, page-by-page improvement programme, using the 
 
 | Order | Scope | Current status |
 | --- | --- | --- |
-| 1 | NYE landing page: responsive photo/logo sizing, Google startup experiments, inconsistent hero delivery | Baseline reviewed; implementation started |
-| 2 | Store and its catalogue aliases | Inventory pending |
-| 3 | Pub Crawl product | Inventory pending |
-| 4 | NYE Pub Crawl product | Inventory pending |
-| 5 | Other products, content pages, articles and archive templates | Inventory pending |
+| 1 | NYE landing page: responsive photo/logo sizing, Google startup experiments, inconsistent hero delivery | Photo delivery114 verified; qualified timing/hero gaps remain |
+| 2 | Store and its catalogue aliases | Delivery115 verified: mobile98/LCP1.291s/TBT141ms/CLS0, desktop100; four absolute aims pass, relative blocking gap12ms remains; consolidated source closure pending |
+| 3 | Pub Crawl product | Discovered and HTTP-baselined; next after Store |
+| 4 | NYE Pub Crawl product | Discovered and HTTP-baselined; follows product28 |
+| 5 | Other products, content pages, articles and archive templates |155-route worklist discovered/baselined; individual speed acceptance pending |
 
 `progress.json` will record each discovered public route, its canonical/redirect role, technical SEO intent, measurements, changes and acceptance. A sitemap or registry entry is discovery evidence, not proof of acceptance. Aliases, intentional noindex pages, transactional states and calendar/query variants are identified separately.
 
@@ -41,6 +51,12 @@ The owner authorises a sustained, page-by-page improvement programme, using the 
 - Publish both roadmap updates only after actual delivery verification. Complete the normal consolidated commit/PR/main checks for each delivery batch. Append results to the combined before/after HTML report while preserving earlier evidence.
 
 Original ticket criteria, historical batches, D08, retained recovery data and owner-discarded decisions remain intact. Missing measurements are pending, not passed. A change rejected by repeated comparisons remains a documented experiment.
+
+## Shared public-route lab runner
+
+`tools/measure-site-performance.mjs` measures one exact final path from the maintained inventory, interleaved with the homepage on the same runner. The allowlist currently covers143 unique final documents from155 discovered routes. Aliases are verified separately as redirects. The fixed staging/production environment and exact path are explicit; arbitrary URLs, private/cart/checkout/order paths, API queries, cross-environment API reads, writes and collection are refused. Seven existing form-token GET shapes remain available for normal form initialization; no submission is allowed. All raw reports, traces, documents, request classifications, positive-render/SDK evidence, SEO observations, benchmarks and failures are retained before acceptance is assessed.
+
+Example: `node tools/measure-site-performance.mjs --dependencies <locked-lab-directory> --chrome <browser-path> --output <new-evidence-directory> --environment staging --path /store2/`. Use the same command with `/store2/pub-crawl-28/`, then `/store2/nye-pub-crawl-32/`, followed by each other allowlisted final path. The existing manual Repository Checks job accepts `public_page_path` with `nye_performance=true`; leaving the new path blank preserves its historical NYE comparison. Inputs pass through environment variables and quoted arguments. The four normal automatic PR/main checks are unchanged. A green measurement job establishes valid collection, while performance/SEO/function acceptance requires reviewing the retained results and gaps. No route is automatically marked complete.
 
 ## Starting evidence
 

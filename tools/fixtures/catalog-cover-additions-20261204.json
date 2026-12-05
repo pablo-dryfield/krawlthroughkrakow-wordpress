@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "scope": "Five subsequently owner-selected live covers. Same originals, ICC profiles and full frames; no crop/upscale; WebP quality85 method6. Commit derivatives as build inputs; original URL remains the img fallback and highest-width candidate.",
+  "encoder": {
+    "Pillow": "12.3.0",
+    "format": "WEBP",
+    "quality": 85,
+    "method": 6,
+    "widths": [
+      384,
+      768,
+      1152
+    ]
+  },
+  "images": {
+    "https://media.krawlthroughkrakow.com/products/36/strip-club-fedab817-a61b-49f6-bb7a-041f5ee7daf3.webp": {
+      "productId": 36,
+      "width": 1800,
+      "height": 1200,
+      "sourceSHA256": "2af95f49b488d5b33f00439650ac2e5516e749c0c88c403bf235c843e94078ef",
+      "sourceBytes": 236088,
+      "variants": [
+        {
+          "path": "catalog-images/product-36-384-ddbc18b8d4a8.webp",
+          "width": 384,
+          "height": 256,
+          "bytes": 22650,
+          "sha256": "ddbc18b8d4a82190dd49cea6f29a8aadd429967cfbbf3d4401340c1797fe316d"
+        },
+        {
+          "path": "catalog-images/product-36-768-29ed8937ad3f.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 66016,
+          "sha256": "29ed8937ad3fabc1325e7700ada0bb5d489eddc523a738cd2a13916950dd941c"
+        },
+        {
+          "path": "catalog-images/product-36-1152-3a457b78fae0.webp",
+          "width": 1152,
+          "height": 768,
+          "bytes": 115702,
+          "sha256": "3a457b78fae0c80e8b8c0cce72db4a09b82bf63a6e5a5d62eed535e8aab90ee6"
+        }
+      ],
+      "name": "Strip Club",
+      "iccBytes": 456,
+      "iccSHA256": "12afb4d9953adee0607d347daee5b78b18d6b3cab2d572b88970703f5edb37bc"
+    },
+    "https://media.krawlthroughkrakow.com/products/39/kidnapping-stag-prank-a748e96b-54d6-4f1c-bed6-c24dae3101e8.webp": {
+      "productId": 39,
+      "width": 969,
+      "height": 666,
+      "sourceSHA256": "e186b9fde12dca4f8299909a74b80af06f7ad0acaa4ad36452b649409e19469f",
+      "sourceBytes": 43316,
+      "variants": [
+        {
+          "path": "catalog-images/product-39-384-3d36ad040ff1.webp",
+          "width": 384,
+          "height": 264,
+          "bytes": 10944,
+          "sha256": "3d36ad040ff1dd13f2f03545333671197cd726c943403258d126ba990cc36da2"
+        },
+        {
+          "path": "catalog-images/product-39-768-b89d69b7db13.webp",
+          "width": 768,
+          "height": 528,
+          "bytes": 28206,
+          "sha256": "b89d69b7db13e97d18b0843c9b059b90c758bf2f44577f21c19a8ca6833d4eb7"
+        }
+      ],
+      "name": "Kidnapping Stag Prank",
+      "iccBytes": 456,
+      "iccSHA256": "12afb4d9953adee0607d347daee5b78b18d6b3cab2d572b88970703f5edb37bc"
+    },
+    "https://media.krawlthroughkrakow.com/products/42/airport-transfer-87b76953-2b36-48d1-807c-202b16716455.webp": {
+      "productId": 42,
+      "width": 884,
+      "height": 497,
+      "sourceSHA256": "b93ad1388acc36bdf77126bc2c18dcf662385e34d77e617e4b0f9a958da2e60a",
+      "sourceBytes": 100124,
+      "variants": [
+        {
+          "path": "catalog-images/product-42-384-627226690120.webp",
+          "width": 384,
+          "height": 216,
+          "bytes": 25388,
+          "sha256": "627226690120708e354886d7d46d7c5bc41fcbf502e831549a02621e45a91cff"
+        },
+        {
+          "path": "catalog-images/product-42-768-d12bb0f1f424.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 84902,
+          "sha256": "d12bb0f1f42438b3ff1ae03468f27e1143d9e51076fc28bb91a31a0f121f4bc1"
+        }
+      ],
+      "name": "Airport Transfer",
+      "iccBytes": 0,
+      "iccSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "https://media.krawlthroughkrakow.com/products/44/polish-vodka-tasting-73c07c20-e764-4d79-b139-01b998bca8a3.webp": {
+      "productId": 44,
+      "width": 1780,
+      "height": 1186,
+      "sourceSHA256": "c9155083f6f91ba2c4391b197241ff64d613e9805a792afad52c15ddda70f1cc",
+      "sourceBytes": 127442,
+      "variants": [
+        {
+          "path": "catalog-images/product-44-384-ff0bf564f3e3.webp",
+          "width": 384,
+          "height": 256,
+          "bytes": 13852,
+          "sha256": "ff0bf564f3e30ae5d74c7e2cac1c536f84e94bd4ccb2c671da1fe32c10e82b4c"
+        },
+        {
+          "path": "catalog-images/product-44-768-e513deb766eb.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 32868,
+          "sha256": "e513deb766eb88905ff1e36c2a88bb71e160cb05c92ef4d64a5a0bbe5307e61e"
+        },
+        {
+          "path": "catalog-images/product-44-1152-ad2b6c1e10fb.webp",
+          "width": 1152,
+          "height": 768,
+          "bytes": 55950,
+          "sha256": "ad2b6c1e10fb667326caa9fa1ef6c514f8c7d99b967481c310436009f4c88039"
+        }
+      ],
+      "name": "Polish Vodka Tasting",
+      "iccBytes": 456,
+      "iccSHA256": "12afb4d9953adee0607d347daee5b78b18d6b3cab2d572b88970703f5edb37bc"
+    },
+    "https://media.krawlthroughkrakow.com/products/45/beauty-the-beast-stag-3286565b-c558-441b-a920-767095eec755.webp": {
+      "productId": 45,
+      "width": 800,
+      "height": 600,
+      "sourceSHA256": "621c2da9b8bccf658bb97b5a60b819a86dcbb51cc21510e26d2598fb9d2ee6b3",
+      "sourceBytes": 37612,
+      "variants": [
+        {
+          "path": "catalog-images/product-45-384-3813f4af2e7b.webp",
+          "width": 384,
+          "height": 288,
+          "bytes": 11604,
+          "sha256": "3813f4af2e7b4716ce932f58e0ecf0434d4462cbdc230ff8e843492a86fa5145"
+        },
+        {
+          "path": "catalog-images/product-45-768-1d2f10f9886c.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 32136,
+          "sha256": "1d2f10f9886cbe9b2fbd537018f3744f7734549789d51ba44cdf37a163009149"
+        }
+      ],
+      "name": "Beauty & the Beast Stag",
+      "iccBytes": 456,
+      "iccSHA256": "12afb4d9953adee0607d347daee5b78b18d6b3cab2d572b88970703f5edb37bc"
+    }
+  }
+}

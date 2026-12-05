@@ -98,7 +98,7 @@
       "sources": [
         "explicit public entry"
       ],
-      "state": "queued",
+      "state": "redirect_verified_target_has_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/",
@@ -123,8 +123,16 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Normal browser-UA staging and production GETs301 to corresponding/store2/; no configuration write. Default urllib HEAD403 retained separately.",
+        "evidence": "STORE-REFRESH-ALIASES-GET.json"
+      },
+      "verifiedDelivery": 115,
+      "performanceAccepted": false,
+      "performanceGaps": [
+        "Redirect target Store carries12ms relative mobile blocking gap; this alias has no independent document."
+      ]
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/",
@@ -134,7 +142,7 @@
         "explicit public entry",
         "declared sitemap"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/",
@@ -151,10 +159,122 @@
         "h1Count": 1,
         "schemaJSONValid": true
       },
-      "mobile": null,
-      "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null
+      "mobile": {
+        "score": 98,
+        "LCP": 1290.9070000000002,
+        "FCP": 1290.9070000000002,
+        "TBT": 141,
+        "CLS": 0,
+        "bytes": 945133,
+        "benchmark": 3337
+      },
+      "desktop": {
+        "score": 100,
+        "LCP": 373.54150000000004,
+        "FCP": 344.62249999999995,
+        "TBT": 1.5,
+        "CLS": 0,
+        "bytes": 1819306,
+        "benchmark": 3406
+      },
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Staging catalogue title/description/schema/forms/canonical/robots preserved; one approved H1/current H2-H3 structure,24 public offers; staging intentionally noindex. Not indexing/ranking acceptance.",
+        "evidence": "STORE-REFRESH-NORMAL-HTTP.json"
+      },
+      "verifiedDelivery": 115,
+      "stagingTrialCommit": "e2f6587cb7df9560d1c128406b04546faf97510f",
+      "performanceAccepted": false,
+      "performanceGaps": [
+        "Relative mobile TBT141ms exceeds matched Home79ms plus unchanged50ms allowance by12ms; all four absolute median aims pass",
+        "Every slower/failed cohort retained; shared JavaScript cost and query/UTM-entry loading remain follow-up work",
+        "Consolidated Store PR/main CI and exact-tree source closure pending",
+        "Windows same-platform final medianTBT263ms exceeds200ms absolute aim by63ms; slower benchmark and all raw/controls retained. Isolated CI remains separate."
+      ],
+      "evidence": "site-speed-seo-2026-12-04/STORE.md",
+      "scope": "Verified staging loading/layout delivery; relative TBT gap remains. No field or full-route acceptance.",
+      "performanceRun": 47449992196,
+      "previousTrialCheckpoint": {
+        "mobile": {
+          "score": 97,
+          "LCP": 1289.271,
+          "FCP": 1289.271,
+          "TBT": 188,
+          "CLS": 0,
+          "bytes": 945169,
+          "benchmark": 3366
+        },
+        "desktop": {
+          "score": 100,
+          "LCP": 408.115,
+          "FCP": 408.115,
+          "TBT": 0,
+          "CLS": 0,
+          "bytes": 1819318,
+          "benchmark": 3377.5
+        },
+        "performanceRun": 47443031903,
+        "performanceGaps": [
+          "All four absolute mobile median aims pass; relative TBT188ms exceeds matched Home100.5ms plus50ms allowance by37.5ms",
+          "Every slower sample retained, including first mobile Store87/504.5ms and first Home65/1481.94ms",
+          "Data falls7.8% mobile versus preceding CSS trial, while blocking increases; desktop median LCP worsens but remains100",
+          "Booking-only locale construction is deferred in a locally verified candidate; native verification and consolidated source/PR/main closure pending"
+        ],
+        "state": "staging_trial_with_performance_gap"
+      },
+      "measurementCohorts": {
+        "isolatedCI": {
+          "run": 47449992196,
+          "sourceCommit": "e2f6587cb7df9560d1c128406b04546faf97510f",
+          "mobile": {
+            "score": 98,
+            "LCP": 1290.9070000000002,
+            "FCP": 1290.9070000000002,
+            "TBT": 141,
+            "CLS": 0,
+            "bytes": 945133,
+            "benchmark": 3337
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 373.54150000000004,
+            "FCP": 344.62249999999995,
+            "TBT": 1.5,
+            "CLS": 0,
+            "bytes": 1819306,
+            "benchmark": 3406
+          },
+          "evidence": "STORE-REFRESH-CI-INDEPENDENT.json"
+        },
+        "windowsFinal": {
+          "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
+          "mobile": {
+            "score": 95,
+            "LCP": 1369.6245,
+            "FCP": 1369.6245,
+            "TBT": 262.99999999999955,
+            "CLS": 0,
+            "bytes": 945118,
+            "benchmark": 2059.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 444.7625,
+            "FCP": 444.7625,
+            "TBT": 4,
+            "CLS": 0,
+            "bytes": 1819588,
+            "benchmark": 2208
+          },
+          "evidence": "STORE-FINAL-WINDOWS-INDEPENDENT.json",
+          "absoluteMobileAims": {
+            "LCP": true,
+            "TBT": false,
+            "CLS": true,
+            "score": true
+          }
+        }
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
@@ -4750,6 +4870,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 1,
+  "stagingDeliveriesInProgramme": 2,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
