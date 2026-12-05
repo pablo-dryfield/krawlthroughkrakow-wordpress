@@ -322,9 +322,9 @@
       "seoAcceptance": {
         "passed": true,
         "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
-        "evidence": "PUBCRAWL-CONSENT-FONT-OUTER-NORMAL-HTTP.json"
+        "evidence": "PUBCRAWL-THUMBNAILS-NORMAL-HTTP.json"
       },
-      "verifiedDelivery": 121,
+      "verifiedDelivery": 122,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -333,54 +333,54 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Mobile LCP2.898s and score93 miss frozen aims; exact per-metric checks retained",
-        "Critical startup/image delivery and cold/cookie API paths remain; different runner/network cohorts limit causal attribution",
-        "Consolidated final PR174/exact-tree source/CI and PR/main closure remain; no production/full-route acceptance"
+        "Mobile LCP2.869s and score93 miss frozen aims; mobile relative blocking166ms exceeds Home104ms+50ms",
+        "Critical startup/image delivery, cold/cookie API paths and intermittent remote static response failure remain; latter cause is unproved and not reproduced in valid cohorts",
+        "Final normal PR174/exact-tree source workflow and PR/main closure remain; no production/full-route acceptance"
       ],
       "latestMeasuredAttempt": {
-        "ciRun": 47493115860,
+        "ciRun": 47498427518,
         "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
-        "sourceCommit": "b514e62dc921a92afd11085e2e1cb8d1bab4fa0d",
-        "installedApplicationCommit": "3e43ad167dba45e2ee19b72f0f2e0e203ce65df5",
-        "runnerHarnessSourceProof": "PRODUCT-CONSENT-FONT-LAB-HARNESS-SOURCE.json",
+        "sourceCommit": "dec7c5185d9b7842b7e2cca5b4bf0f1ef428c22d",
+        "installedApplicationCommit": "5190cf52a307a11205cf1180eab46048aac59381",
+        "runnerHarnessSourceProof": "PRODUCT-THUMBNAIL-LAB-HARNESS-SOURCE-V2.json",
         "mobile": {
           "score": 93,
-          "LCP": 2897.9495,
-          "FCP": 1446.5165000000002,
-          "TBT": 190.39499999999998,
+          "LCP": 2868.5035,
+          "FCP": 1429.5035,
+          "TBT": 166,
           "CLS": 0,
-          "bytes": 667611,
-          "benchmark": 2942.5
+          "bytes": 624796,
+          "benchmark": 3003
         },
         "desktop": {
-          "score": 100,
-          "LCP": 689.0535,
-          "FCP": 393.80449999999996,
+          "score": 99,
+          "LCP": 860.546,
+          "FCP": 397.54600000000005,
           "TBT": 0,
           "CLS": 0,
-          "bytes": 707280,
-          "benchmark": 3035.5
+          "bytes": 708180,
+          "benchmark": 2924
         },
         "matchedHomeMobile": {
           "score": 98,
-          "LCP": 2218.2735000000002,
-          "FCP": 1272.183,
-          "TBT": 110.5,
+          "LCP": 2185.8469999999998,
+          "FCP": 1288.655,
+          "TBT": 104,
           "CLS": 0.00619588116323832,
-          "bytes": 519461,
-          "benchmark": 2876.5
+          "bytes": 519358,
+          "benchmark": 2968.5
         },
         "matchedHomeDesktop": {
           "score": 100,
-          "LCP": 658.441,
-          "FCP": 343.25100000000003,
+          "LCP": 814.275,
+          "FCP": 432.81399999999996,
           "TBT": 0,
           "CLS": 0.007929110045822023,
-          "bytes": 746795,
-          "benchmark": 3015
+          "bytes": 746791,
+          "benchmark": 2925.5
         },
-        "evidence": "PUBCRAWL-CONSENT-FONT-CI-INDEPENDENT.json",
-        "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero writes and112 independent checks. Five/eight relative and two/four absolute mobile aims pass. Runner source and installed PHP differ; five immutable lab/policy files and client assets match, while independent installed/head/font-request witnesses bind actual website. No source closure or full-route acceptance."
+        "evidence": "PUBCRAWL-THUMBNAILS-CI-INDEPENDENT.json",
+        "scope": "Twelve valid HIT rows/112 independent values, real SDK/no writes and no failed owned static response. Runner/installed application subtrees match all2763 paths; measurement changes are source-only. Five/eight relative/two/four absolute mobile aims pass. Failed previous remote cohort retained. No full-route/field acceptance."
       },
       "diagnosticAttempts": [
         {
@@ -390,6 +390,14 @@
           "acceptedAsPerformanceCohort": false,
           "failure": "One unchanged-home desktop image /9z78/a remains blocked-unknown; source-proved diagnostic classification correction remains blocked-collection. New cohort pending.",
           "evidence": "GOOGLE-A-ROLE-PROOF.json"
+        },
+        {
+          "ciRun": 47497806766,
+          "sourceCommit": "6447b52a628e6c9a831c8947a0292051886f6137",
+          "installedApplicationCommit": "5190cf52a307a11205cf1180eab46048aac59381",
+          "accepted": false,
+          "evidence": "PUBCRAWL-THUMBNAILS-INVALID-CI-47497806766.json",
+          "scope": "Six incomplete product loads: original AVIF415/text-html, compiled JS200/text-html. Apparent99/98 scores excluded. Raw cohort/screenshot retained. Cause unproved; stronger diagnostics precede successful CI, without application/security/account change or purge."
         }
       ],
       "completedLabCohorts": [
@@ -819,6 +827,95 @@
           },
           "evidence": "PUBCRAWL-CONSENT-FONT-NATIVE-INDEPENDENT.json",
           "scope": "All12 valid HIT rows/112 independently verified values; mobile80/3.928s/342.5ms. Local blocking worsens; all slower/raw samples retained."
+        },
+        {
+          "ciRun": 47493115860,
+          "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+          "sourceCommit": "b514e62dc921a92afd11085e2e1cb8d1bab4fa0d",
+          "installedApplicationCommit": "3e43ad167dba45e2ee19b72f0f2e0e203ce65df5",
+          "runnerHarnessSourceProof": "PRODUCT-CONSENT-FONT-LAB-HARNESS-SOURCE.json",
+          "mobile": {
+            "score": 93,
+            "LCP": 2897.9495,
+            "FCP": 1446.5165000000002,
+            "TBT": 190.39499999999998,
+            "CLS": 0,
+            "bytes": 667611,
+            "benchmark": 2942.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 689.0535,
+            "FCP": 393.80449999999996,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 707280,
+            "benchmark": 3035.5
+          },
+          "matchedHomeMobile": {
+            "score": 98,
+            "LCP": 2218.2735000000002,
+            "FCP": 1272.183,
+            "TBT": 110.5,
+            "CLS": 0.00619588116323832,
+            "bytes": 519461,
+            "benchmark": 2876.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 658.441,
+            "FCP": 343.25100000000003,
+            "TBT": 0,
+            "CLS": 0.007929110045822023,
+            "bytes": 746795,
+            "benchmark": 3015
+          },
+          "evidence": "PUBCRAWL-CONSENT-FONT-CI-INDEPENDENT.json",
+          "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero writes and112 independent checks. Five/eight relative and two/four absolute mobile aims pass. Runner source and installed PHP differ; five immutable lab/policy files and client assets match, while independent installed/head/font-request witnesses bind actual website. No source closure or full-route acceptance."
+        },
+        {
+          "localRun": "pubcrawl-thumbnails-native-labs",
+          "runner": "Windows local isolated headless Chrome",
+          "sourceCommit": "dec7c5185d9b7842b7e2cca5b4bf0f1ef428c22d",
+          "installedApplicationCommit": "5190cf52a307a11205cf1180eab46048aac59381",
+          "mobile": {
+            "score": 80,
+            "LCP": 3904.1639999999998,
+            "FCP": 1562.54,
+            "TBT": 325.231,
+            "CLS": 0,
+            "bytes": 624787,
+            "benchmark": 2292
+          },
+          "desktop": {
+            "score": 98,
+            "LCP": 998.745000000001,
+            "FCP": 375.51800000000003,
+            "TBT": 1.5,
+            "CLS": 0,
+            "bytes": 708160,
+            "benchmark": 2256.5
+          },
+          "matchedHomeMobile": {
+            "score": 93,
+            "LCP": 2414.3405000000002,
+            "FCP": 1311.3405,
+            "TBT": 243.5,
+            "CLS": 0.004975875536518105,
+            "bytes": 519507,
+            "benchmark": 2243
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 659.0205,
+            "FCP": 336.02049999999997,
+            "TBT": 1,
+            "CLS": 0.008178895419256925,
+            "bytes": 746890,
+            "benchmark": 2263
+          },
+          "evidence": "PUBCRAWL-THUMBNAILS-NATIVE-INDEPENDENT.json",
+          "scope": "Twelve valid native HIT rows/112 independently verified values; every sample retained. Local mobile80/3.904s/325.2ms, desktop98/.999s. Download reduction does not establish universal timing gain."
         }
       ],
       "rejectedPhotoHint": {
@@ -859,6 +956,11 @@
         "delivery": 121,
         "scope": "One guarded CSS presentation rule; separate36584-byte request removed with intended font outlines/metrics/rendered-font/pixel and functional recovery evidence. Two safe-fallback attempts remain failed and independently closed.",
         "evidence": "pubcrawl-consent-font-outer-staging-release/FINAL-FILE-WITNESS.json"
+      },
+      "smallThumbnailDelivery": {
+        "delivery": 122,
+        "scope": "Optional160/240/480px thumbnails only; originals/stage/larger fallbacks/layout unchanged,24 new assets retain sRGB. Mobile data reduction6.4% verified, while timings/gaps/failure remain qualified.",
+        "evidence": "pubcrawl-thumbnail-staging-release/FINAL-FILE-WITNESS.json"
       }
     },
     {
@@ -5632,6 +5734,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 8,
+  "stagingDeliveriesInProgramme": 9,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }

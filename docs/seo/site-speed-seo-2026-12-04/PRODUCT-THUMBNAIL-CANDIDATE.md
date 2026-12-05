@@ -1,6 +1,6 @@
 # Pub Crawl smaller thumbnail candidate
 
-Status: source `5190cf5` is installed as an unaccepted staging trial. Staging remains accepted delivery 121, roadmap revision 200. No additional route is accepted and production remains untouched. The earlier local-only evidence below retains its scope.
+Status: staging delivery122 verifies source5190cf5 at revision201 for download reduction and source/layout/function boundaries. Current valid CI/local cohorts and the earlier invalid cohort are retained; mobile aims/intermittent asset delivery and final source workflow remain. See [delivery evidence](PRODUCT-THUMBNAIL-DELIVERY.md). Following unaccepted-trial/local-only notes retain their dated scopes.
 
 Native local verification passes 370 checks/26 views, 48 new-image byte/MIME/cache reads (24 warmed HITs), 30 documents/15 warmed HITs and fourteen source-corrected frozen-provider views. The final witness verifies 29 installed targets, 2,596 other staging and 2,539 production files, selected state/seven receipts, 51 absent helper/temporary paths and 34 retained recovery members. Its one native four-index refresh and two edge requests (one JS prefix/eight HTML objects) are complete and must not be repeated. All three rules/version 23 remain exact.
 
