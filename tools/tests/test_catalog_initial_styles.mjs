@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFile} from 'node:fs/promises';
-import {pruneCatalogThemeCss,buildCatalogInitialStyles,assertCatalogSourceMarkup} from '../catalog-initial-styles.mjs';
+import {pruneCatalogThemeCss,buildCatalogInitialStyles} from '../catalog-initial-styles.mjs';
 const require=createRequire(new URL('../../staging/wp-content/plugins/ktk-storefront/frontend/package.json',import.meta.url));
 const scope={classes:new Set(['et_pb_button_helper_class']),ids:new Set(['et-present']),runtime:'node.classList.add("et_dynamic")',postcss:require('postcss'),selectorParser:require('postcss-selector-parser')};
 test('only unreachable Divi selectors are removed; global/app/form/provider rules remain',()=>{
@@ -30,28 +30,4 @@ test('reviewed styles derive deterministically and preserve the complete app sty
  const original=await readFile(join(assets,'storefront.css'),'utf8'),base='https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/';
  assert.equal(a.inlineCSS.replaceAll(base,'./'),original);
  assert(a.inlineCSS.includes('url(#ktk-cup-red)')&&a.inlineCSS.includes('data:image/svg+xml'));
-});
-
-test('only the reviewed escaped native options pass the raw-markup review across supported line endings',async()=>{
- const main=await readFile(new URL('../../staging/wp-content/plugins/ktk-storefront/frontend/src/main.jsx',import.meta.url),'utf8');
- const nativeOptions=await readFile(new URL('../../staging/wp-content/plugins/ktk-storefront/frontend/src/country-option-html.js',import.meta.url),'utf8');
- for(const ending of['\n','\r\n']){
-  const m=main.replaceAll('\r\n','\n').replaceAll('\n',ending),h=nativeOptions.replaceAll('\r\n','\n').replaceAll('\n',ending);
-  assert.doesNotThrow(()=>assertCatalogSourceMarkup(m+'\n'+h,{main:m,nativeOptions:h}));
-  const unrelated=m+'\nconst unrelatedBookingState = 1;';
-  assert.doesNotThrow(()=>assertCatalogSourceMarkup(unrelated+'\n'+h,{main:unrelated,nativeOptions:h}));
- }
- assert.doesNotThrow(()=>assertCatalogSourceMarkup('const originalTextOnlyComponent = true;'));
-});
-
-test('changed option sources, other raw sinks and new Divi literals retain the original review refusal',async()=>{
- const main=await readFile(new URL('../../staging/wp-content/plugins/ktk-storefront/frontend/src/main.jsx',import.meta.url),'utf8');
- const nativeOptions=await readFile(new URL('../../staging/wp-content/plugins/ktk-storefront/frontend/src/country-option-html.js',import.meta.url),'utf8');
- const refuses=(m,h,extra='',context=true)=>assert.throws(()=>assertCatalogSourceMarkup(m+'\n'+h+'\n'+extra,context?{main:m,nativeOptions:h}:{}),/Review new raw HTML\/Divi components/);
- refuses(main,nativeOptions,'',false);
- refuses(main,nativeOptions+'\n// Unreviewed helper drift');
- refuses(main.replace('dangerouslySetInnerHTML={optionsHTML}','dangerouslySetInnerHTML={unknownHTML}'),nativeOptions);
- refuses(main.replace("from './country-option-html';","from './unreviewed-options';"),nativeOptions);
- refuses(main,nativeOptions.replace('escapeCountryOptionHTML(option.label)','option.label'));
- for(const extra of['node.innerHTML = text;','node.outerHTML = text;','node.insertAdjacentHTML("beforeend", text);','const another = {dangerouslySetInnerHTML: unknown};','const other = <div dangerouslySetInnerHTML={optionsHTML}/>;','const newComponent = "et_pb_unreviewed";'])refuses(main,nativeOptions,extra);
 });

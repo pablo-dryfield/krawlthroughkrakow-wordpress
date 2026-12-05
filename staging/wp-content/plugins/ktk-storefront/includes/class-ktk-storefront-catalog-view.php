@@ -178,8 +178,8 @@ final class KTK_Storefront_Catalog_View {
                 || ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready() ) { return $html; }
             // A newer client may introduce block/theme-dependent markup. Keep its original head until reviewed.
             $client = dirname( __DIR__ ) . '/assets/storefront.js';
-            if ( ! is_file( $client ) || is_link( $client ) || filesize( $client ) !== 452141
-                || hash_file( 'sha256', $client ) !== '71b4b16bdca2ea6874e3b56cba36004352b8d51d9ad5f3851a77d1daec25a994' ) { return $html; }
+            if ( ! is_file( $client ) || is_link( $client ) || filesize( $client ) !== 451936
+                || hash_file( 'sha256', $client ) !== '9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca' ) { return $html; }
             $known = array(
                 'wp-block-library-inline-css' => 'c76f9234817c5139f28bac9eba69557195846475369163956aa72539ae57796c',
                 'global-styles-inline-css' => '8e7f80d723d8ad297e46ef4843f796342c0cb54b3885c4058e56c6ad2405756b',
