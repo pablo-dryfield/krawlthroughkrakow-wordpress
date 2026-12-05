@@ -510,6 +510,34 @@ final class KTK_Storefront {
 
 		self::dequeue_unused_asset_group( wp_styles(), 'style' );
 		self::dequeue_unused_asset_group( wp_scripts(), 'script' );
+		self::dequeue_empty_product_forms();
+	}
+
+	/** The first-party transform already omits this exact empty legacy integration. */
+	public static function dequeue_empty_product_forms() {
+		try {
+			if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! KTK_Storefront_Catalog_View::product_request_eligible()
+				|| ! defined( 'KTK_FIRST_PARTY_CONSENT' ) || KTK_FIRST_PARTY_CONSENT !== true
+				|| ! function_exists( 'ktk_consent_request_scope' ) || ! ktk_consent_request_scope()
+				|| ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready()
+				|| ! function_exists( 'wp_scripts' ) || ! function_exists( 'wp_script_is' ) || ! function_exists( 'wp_dequeue_script' ) ) { return; }
+			$registry = wp_scripts();
+			$asset = $registry->registered['iubenda-forms'] ?? null;
+			if ( ! is_object( $registry ) || ! method_exists( $registry, 'get_data' ) || ! is_object( $asset )
+				|| ! in_array( 'iubenda-forms', (array) $registry->queue, true )
+				|| $asset->src !== 'https://krawlthroughkrakow.com/staging/wp-content/plugins/iubenda-cookie-law-solution/assets/js/frontend.js'
+				|| $asset->ver !== '3.13.8' || $asset->deps !== array( 'jquery' ) ) { return; }
+			$extra = (array) $asset->extra;
+			$keys = array_keys( $extra ); sort( $keys, SORT_STRING );
+			$data = $registry->get_data( 'iubenda-forms', 'data' );
+			if ( $keys !== array( 'data', 'group' ) || ! in_array( $extra['group'], array( 0, 1 ), true ) || ! is_string( $data )
+				|| ! hash_equals( '34ecdaa23163aa9a347f8041142738946e71f21b92beb830dd246212d3e819cf', hash( 'sha256', $data ) )
+				|| trim( $data ) !== 'var iubFormParams = [];'
+				|| wp_script_is( 'iubenda-cons-cdn', 'enqueued' ) || wp_script_is( 'iubenda-cons', 'enqueued' ) ) { return; }
+			// Keep every registration and dependency intact. WordPress still resolves
+			// jQuery, or this integration, if another queued script depends on it.
+			wp_dequeue_script( 'iubenda-forms' );
+		} catch ( Throwable $error ) { return; }
 	}
 
 	private static function dequeue_unused_asset_group( $registry, $type ) {
