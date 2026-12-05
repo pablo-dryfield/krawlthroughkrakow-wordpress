@@ -166,6 +166,49 @@ final class KTK_Storefront_Catalog_View {
             && ! ( function_exists( 'is_admin' ) && is_admin() ) && ! ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() );
     }
 
+    /** Reviewed complete cached Pub Crawl only; retain theme reset/customizer and all functional sources. */
+    public static function product_theme_styles_head( $html ) {
+        try {
+            if ( ! is_string( $html ) || strlen( $html ) > 2097152 || ! self::product_request_eligible()
+                || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
+                || ! in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/store2/pub-crawl-28', '/staging/store2/pub-crawl-28/' ), true )
+                || ! self::product_fonts_in_head( $html ) || substr_count( $html, '<head>' ) !== 1
+                || substr_count( $html, '</head>' ) !== 1 || substr_count( $html, '</body>' ) !== 1
+                || substr_count( $html, 'id="ktk-product-consent-font-reuse"' ) !== 1
+                || ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready() ) { return $html; }
+            // A newer client may introduce block/theme-dependent markup. Keep its original head until reviewed.
+            $client = dirname( __DIR__ ) . '/assets/storefront.js';
+            if ( ! is_file( $client ) || is_link( $client ) || filesize( $client ) !== 451936
+                || hash_file( 'sha256', $client ) !== '9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca' ) { return $html; }
+            $known = array(
+                'wp-block-library-inline-css' => 'c76f9234817c5139f28bac9eba69557195846475369163956aa72539ae57796c',
+                'global-styles-inline-css' => '8e7f80d723d8ad297e46ef4843f796342c0cb54b3885c4058e56c6ad2405756b',
+                'divi-dynamic-critical-inline-css' => 'ca00a281612f3be615bd7b8030920f861e82e73cef0b5c4ab722108086ffe455',
+            );
+            $expected = array_fill_keys( array_keys( $known ), 'STYLE' );
+            $expected['ktk-product-consent-font-reuse'] = 'STYLE'; $expected['ktk-storefront-root'] = 'DIV';
+            $seen = array_fill_keys( array_keys( $expected ), 0 ); $tags = new WP_HTML_Tag_Processor( $html );
+            while ( $tags->next_tag() ) {
+                $id = $tags->get_attribute( 'id' );
+                if ( ! is_string( $id ) || ! isset( $expected[$id] ) ) { continue; }
+                if ( $tags->get_tag() !== $expected[$id] ) { return $html; }
+                $seen[$id]++;
+            }
+            foreach ( $seen as $count ) { if ( $count !== 1 ) { return $html; } }
+            $head_start = strpos( $html, '<head>' ); $head_end = strpos( $html, '</head>' ); $remove = array();
+            foreach ( $known as $id => $hash ) {
+                $pattern = '~<style\b[^>]*\bid="' . preg_quote( $id, '~' ) . '"[^>]*>.*?</style>~is';
+                if ( preg_match_all( $pattern, $html, $matches, PREG_OFFSET_CAPTURE ) !== 1 ) { return $html; }
+                list( $block, $start ) = $matches[0][0];
+                if ( $start < $head_start || $start + strlen( $block ) > $head_end
+                    || hash( 'sha256', $block ) !== $hash ) { return $html; }
+                $remove[$block] = '';
+            }
+            // Validate all three actual head elements before one atomic replacement.
+            return strtr( $html, $remove );
+        } catch ( Throwable $error ) { return $html; }
+    }
+
     /** Original faces, outlines and combined character coverage; source-bound delivery. */
     private static function product_font_data() {
         if ( ! self::product_request_eligible() || null === self::templates() ) { return null; }

@@ -224,7 +224,8 @@ final class KTK_Storefront {
 			try {
 				$html = KTK_Storefront_Catalog_View::initial_head( $html );
 				$html = method_exists( 'KTK_Storefront_Catalog_View', 'product_initial_head' ) ? KTK_Storefront_Catalog_View::product_initial_head( $html ) : $html;
-				return self::product_consent_font_html( $html );
+				$html = self::product_consent_font_html( $html );
+				return is_callable( array( 'KTK_Storefront_Catalog_View', 'product_theme_styles_head' ) ) ? KTK_Storefront_Catalog_View::product_theme_styles_head( $html ) : $html;
 			} catch ( Throwable $error ) { return $html; }
 		}
 		return $html;
