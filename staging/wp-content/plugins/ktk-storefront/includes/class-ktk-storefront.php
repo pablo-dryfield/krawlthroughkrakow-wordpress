@@ -33,7 +33,6 @@ final class KTK_Storefront {
 		add_action( 'wp_head', array( __CLASS__, 'output_storefront_metadata' ), 1 );
 		add_action( 'wp_head', array( __CLASS__, 'output_font_preloads' ), 2 );
 		add_action( 'wp_head', array( __CLASS__, 'output_catalog_font' ), PHP_INT_MAX );
-		add_action( 'wp_head', array( __CLASS__, 'output_product_early_read' ), PHP_INT_MAX );
 		add_filter( 'pre_get_document_title', array( __CLASS__, 'filter_pre_document_title' ), 99 );
 		add_filter( 'document_title_parts', array( __CLASS__, 'filter_document_title' ) );
 		add_filter( 'wp_robots', array( __CLASS__, 'filter_robots' ), 99 );
@@ -46,33 +45,6 @@ final class KTK_Storefront {
 		add_filter( 'rocket_exclude_defer_js', array( __CLASS__, 'exclude_rocket_js' ) );
 		add_filter( 'rocket_delay_js_exclusions', array( __CLASS__, 'exclude_rocket_js' ) );
 		add_filter( 'wp_speculation_rules_href_exclude_paths', array( __CLASS__, 'exclude_storefront_speculation' ) );
-	}
-
-	/** Optional single-document GET; unknown sources keep the ordinary client read. */
-	public static function output_product_early_read() {
-		try {
-			if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! KTK_Storefront_Catalog_View::product_request_eligible()
-				|| ! class_exists( 'KTK_Product_API_Cache' ) || ! is_callable( array( 'KTK_Product_API_Cache', 'page_read_url' ) ) ) { return; }
-			$root = dirname( __DIR__ );
-			$files = array(
-				$root . '/assets/public-product-early.js' => 'fd309a3cc03af7163f9d2c336fe7e3b3504f5abce24e3cf6e7eef2ca523b1816',
-				$root . '/assets/storefront.js' => '82ffc626cfcff7ca2c544752d32eb073abb290b6e897f8146fae13dcc034f830',
-				WP_CONTENT_DIR . '/mu-plugins/ktk-product-api-cache.php' => '5818e87ca727ac96784b35bffc55e2fe1ca2a122ec0c6478d458748dafd91a2f',
-			);
-			foreach ( $files as $path => $hash ) {
-				if ( ! is_file( $path ) || is_link( $path ) || ! hash_equals( $hash, hash_file( 'sha256', $path ) ) ) { return; }
-			}
-			$config = array( 'path' => 'pub-crawl-28', 'baseUrl' => 'https://krawlthroughkrakow.com/staging/store2',
-				'siteUrl' => 'https://krawlthroughkrakow.com/staging/', 'restUrl' => 'https://krawlthroughkrakow.com/staging/wp-json/ktk-storefront/v1' );
-			$config['publicProductReadUrl'] = KTK_Product_API_Cache::page_read_url( $config );
-			if ( $config['publicProductReadUrl'] !== 'https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/data.json' ) { return; }
-			$script = file_get_contents( $root . '/assets/public-product-early.js' );
-			$json = wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
-			if ( ! is_string( $script ) || strlen( $script ) > 8192 || substr_count( $script, '__KTK_PUBLIC_READ_CONFIG__' ) !== 1
-				|| ! is_string( $json ) || preg_match( '~</script~i', $script ) ) { return; }
-			echo '<script id="ktk-public-read-early" class="_iub_cs_skip" data-cfasync="false" data-no-minify="1" data-no-optimize="1" nowprocket>'
-				. str_replace( '__KTK_PUBLIC_READ_CONFIG__', $json, $script ) . '</script>';
-		} catch ( Throwable $error ) { return; }
 	}
 
 	public static function activate() {

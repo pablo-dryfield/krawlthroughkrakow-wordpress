@@ -1,4 +1,3 @@
-import { takePublicRead } from './public-product-early';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { getCountryCallingCode } from 'libphonenumber-js/min';
@@ -219,8 +218,7 @@ async function requestJson(path, options = {}) {
       pathname: window.location.pathname,
       getCookie: () => document.cookie,
     });
-    const earlyRead = takePublicRead(request, options, { target: window, now: () => performance.now() });
-    response = (earlyRead ? await earlyRead : null) || await fetch(request.url, {
+    response = await fetch(request.url, {
       method: options.method ?? 'GET',
       ...(request.credentials ? { credentials: request.credentials } : {}),
       headers: {

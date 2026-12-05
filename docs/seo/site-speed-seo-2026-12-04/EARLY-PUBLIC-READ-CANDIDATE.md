@@ -1,3 +1,9 @@
+# Early public-read trial rejected after native measurement - rollback pending
+
+The f777a759 staging trial passed its source/protected-state,19 HTTP,300 browser checks/22 views and16 full-provider states. Native CI47561775519 independently verifies12 HIT rows/112 values, but mobile81/LCP3.755s/TBT352ms versus before86/3.873s/153.55ms does not establish a reproducible overall improvement. The early request actually runs once from the head and is consumed; the slower blocking samples and benchmark changes remain. Restore the exact44eaa908 application; source rollback is prepared, hosting rollback/cache/final verification is still pending. No new delivery acceptance or production change is inferred. The candidate source/tests remain in commitf777a759 and private evidence.
+
+The original local-only candidate note below retains its dated preparation scope.
+
 # Pub Crawl early public read — local candidate
 
 This candidate starts the existing eligible staging public product GET in the head and lets the existing application consume that response once. The existing cookie-name and credential decision is reused. Other products, query entries, signed-in/admin requests, unknown cookies and unavailable optional dependencies retain the ordinary client path. Production is excluded by the current staging producer and remains the protected completed-release baseline.
