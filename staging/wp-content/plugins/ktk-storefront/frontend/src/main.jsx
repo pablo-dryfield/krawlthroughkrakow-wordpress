@@ -5,7 +5,7 @@ import { getCountryOptions, getRegionName, cartDateFormatter } from './booking-f
 import { getProductContent } from './product-content';
 import CatalogView, { FEATURED_CATALOG_NAMES } from './CatalogView';
 import ProductImage from './ProductImage';
-import { productRequestUrl } from './public-product-api';
+import { publicProductRequest } from './public-product-api';
 import { responsiveCatalogImage, catalogCoverImage } from './responsive-catalog-images';
 import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog, prepareCatalogHydration, resolveCatalogRefresh } from './public-content';
 import ProductConfigurator, {
@@ -213,12 +213,14 @@ function followAvailabilityRedirect(availability, navigate) {
 async function requestJson(path, options = {}) {
   let response;
   try {
-    response = await fetch(productRequestUrl(config, path, options, {
+    const request = publicProductRequest(config, path, options, {
       origin: window.location.origin,
       pathname: window.location.pathname,
       getCookie: () => document.cookie,
-    }), {
+    });
+    response = await fetch(request.url, {
       method: options.method ?? 'GET',
+      ...(request.credentials ? { credentials: request.credentials } : {}),
       headers: {
         Accept: 'application/json',
         ...(options.body ? { 'Content-Type': 'application/json' } : {}),
