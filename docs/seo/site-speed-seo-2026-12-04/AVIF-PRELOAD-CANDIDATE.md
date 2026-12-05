@@ -1,3 +1,5 @@
+Status: [Staging trial and rollback delivery127](AVIF-HINT-TRIAL-DELIVERY.md) is verified; hint rejected. The following candidate/prepared-rollback notes retain their earlier capture-time scopes.
+
 # Measured AVIF hint trial rejected; staging rollback prepared
 
 Local/CI cohorts each pass12 native loads/112 independent values. CI mobile91/LCP2.755s/TBT255ms versus preceding95/2.727s/129.8ms on a faster benchmark; local81/3.774s/351ms versus80/3.815s/349.8ms. Desktop CI remains100 but local becomes99/.869s/7ms versus100/.815s/1ms. All samples/benchmarks remain; no reproducible overall gain. Native image discovery is already early; the new hint provides only small timing differences. Remove the two additions and restore all2779 application paths exactly to e706/installed998a. Rejected trial tests remain in commit68f8a003 and private evidence, while active CI/pipeline tests return to the accepted baseline. No loader, dependency, design or business change. Bounded fresh staging rollback/readback/cache/function verification remains; counters stay205/126 until complete.

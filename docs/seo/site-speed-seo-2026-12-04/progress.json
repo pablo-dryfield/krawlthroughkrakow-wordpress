@@ -322,9 +322,9 @@
       "seoAcceptance": {
         "passed": true,
         "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
-        "evidence": "PUBCRAWL-ENCODER-REFINEMENT-NORMAL-HTTP.json"
+        "evidence": "PUBCRAWL-AVIF-PRELOAD-ROLLBACK-NORMAL-HTTP.json"
       },
-      "verifiedDelivery": 126,
+      "verifiedDelivery": 127,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -333,6 +333,7 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
+        "The AVIF-only early hint trial was rejected and rolled back after valid but mixed local/CI results. Current application exactly matches delivery126; further startup/rendering investigation remains, no relaxed targets or full-route acceptance.",
         "CI mobile LCP2.727s misses2.5s and same-run Home2.347s+0.2s; seven/eight relative and three/four absolute mobile aims pass without changed thresholds",
         "Slower local mobile80/LCP3.815s/TBT349.8ms remains; all raw samples/benchmarks and prior delivery124 cohorts preserved. Download reduction is not causal overall timing certification",
         "Known two preference/four observed measurement names retain verified cached reads; cold, unknown/auth/security/unreviewed names retain original API behavior",
@@ -1182,6 +1183,98 @@
           },
           "evidence": "PUBCRAWL-ENCODER-REFINEMENT-NATIVE-INDEPENDENT.json",
           "scope": "Twelve valid native HIT rows/112 independently verified values; every sample/benchmark retained. Local mobile80/3.815s/349.8ms, desktop100/.815s/1ms. Slower than CI; no causal overall timing or full-route acceptance."
+        },
+        {
+          "experiment": "AVIF-only responsive head hint",
+          "rejected": true,
+          "rollbackVerified": true,
+          "runner": "Windows local",
+          "sourceCommit": "68f8a003fa302f53d108920bef7ffa493bae83ab",
+          "installedApplicationCommit": "68f8a003fa302f53d108920bef7ffa493bae83ab",
+          "mobile": {
+            "score": 81,
+            "LCP": 3774.198,
+            "FCP": 1548.7335,
+            "TBT": 351,
+            "CLS": 0,
+            "bytes": 599572,
+            "benchmark": 2256.5
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 869.163,
+            "FCP": 427.4335,
+            "TBT": 7,
+            "CLS": 0,
+            "bytes": 676419,
+            "benchmark": 2065
+          },
+          "matchedHomeMobile": {
+            "score": 93,
+            "LCP": 2413.834,
+            "FCP": 1349.8339999999998,
+            "TBT": 238,
+            "CLS": 0.0045130368218936545,
+            "bytes": 519618,
+            "benchmark": 2184.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 809.8820000000001,
+            "FCP": 340.13999999999993,
+            "TBT": 11.367999999999995,
+            "CLS": 0.008148911179698216,
+            "bytes": 747011,
+            "benchmark": 2183.5
+          },
+          "evidence": "PUBCRAWL-AVIF-PRELOAD-NATIVE-INDEPENDENT.json",
+          "scope": "Twelve valid native HIT rows/112 independently verified values. Mixed timing and changed benchmark; no reproducible overall gain. Exact accepted application restored; trial not current installed behavior. All raw rows retained."
+        },
+        {
+          "experiment": "AVIF-only responsive head hint",
+          "rejected": true,
+          "rollbackVerified": true,
+          "runner": "GitHub isolated Ubuntu runner",
+          "sourceCommit": "e706e6385a6fc1439eb30a9b0a8b38bc3839b2d1",
+          "installedApplicationCommit": "68f8a003fa302f53d108920bef7ffa493bae83ab",
+          "mobile": {
+            "score": 91,
+            "LCP": 2754.7904999999996,
+            "FCP": 1429.6734999999999,
+            "TBT": 255,
+            "CLS": 0,
+            "bytes": 599600,
+            "benchmark": 2900
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 667.7624999999999,
+            "FCP": 362.6495,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 676472,
+            "benchmark": 2913.5
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2266.5299999999997,
+            "FCP": 1258.027,
+            "TBT": 110,
+            "CLS": 0.00619588116323832,
+            "bytes": 519430,
+            "benchmark": 2955
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 648.079,
+            "FCP": 345.299,
+            "TBT": 0.5,
+            "CLS": 0.007899125806263316,
+            "bytes": 746842,
+            "benchmark": 2893
+          },
+          "evidence": "PUBCRAWL-AVIF-PRELOAD-CI-INDEPENDENT.json",
+          "scope": "Twelve valid native HIT rows/112 independently verified values. Mixed timing and changed benchmark; no reproducible overall gain. Exact accepted application restored; trial not current installed behavior. All raw rows retained."
         }
       ],
       "rejectedPhotoHint": {
@@ -1278,6 +1371,17 @@
         "typical720pxSavingBytes": 916,
         "compiledProgramExactOutsideFourPhotoPathLiterals": true,
         "scope": "Same first photo/framing/dimensions; every earlier image/fallback/other-photo file remains. Smaller deterministic bytes with qualified lossy visual review, no causal overall timing acceptance."
+      },
+      "rejectedAvifPhotoHint": {
+        "rejected": true,
+        "rollbackPending": false,
+        "verifiedDelivery": 127,
+        "trialSourceCommit": "68f8a003fa302f53d108920bef7ffa493bae83ab",
+        "rollbackSourceCommit": "20d99142905708d20b2b577904e5873884440526",
+        "restoredApplicationEquals": "e706e6385a6fc1439eb30a9b0a8b38bc3839b2d1",
+        "evidence": "pubcrawl-avif-preload-rollback-release/FINAL-FILE-WITNESS.json",
+        "performanceCI": 47519583405,
+        "scope": "Distinct AVIF hint, not the earlier rejected JPEG hint. Mixed two-cohort results; source/tests/raw failures retained, all2779 application paths restored,443 rollback checks/26 views/16 provider states. Current accepted baseline measurements remain delivery126, not a new timing claim."
       }
     },
     {
@@ -6051,6 +6155,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 13,
+  "stagingDeliveriesInProgramme": 14,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
