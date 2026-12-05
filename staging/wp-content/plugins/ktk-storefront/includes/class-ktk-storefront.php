@@ -883,6 +883,12 @@ final class KTK_Storefront {
 		$name = ! empty( $product ) ? self::normalized_text( $product['name'] ?? '' ) : $metadata['title'];
 
 		echo "<!-- KTK Storefront metadata -->\n";
+        if ( ! empty( $product ) && class_exists( 'KTK_Storefront_Catalog_View' )
+            && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_request_eligible' ) )
+            && KTK_Storefront_Catalog_View::product_request_eligible()
+            && is_callable( array( 'KTK_Storefront_Public_Content', 'avif_hero_preload' ) ) ) {
+            echo KTK_Storefront_Public_Content::avif_hero_preload( $product );
+        }
 		self::output_meta_tag( 'name', 'description', $metadata['description'] );
 		printf( "<link rel=\"canonical\" href=\"%s\" />\n", esc_url( $metadata['canonical'] ) );
 		self::output_meta_tag( 'property', 'og:title', $metadata['title'] );
