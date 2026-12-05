@@ -7,6 +7,11 @@ from PIL import Image,features
 ROOT=Path(__file__).resolve().parents[1]
 PLUGIN=ROOT/'staging/wp-content/plugins/ktk-storefront'
 sha=lambda b:hashlib.sha256(b).hexdigest()
+REVIEWED_PREVIOUS_METADATA={
+    'staging/wp-content/plugins/ktk-storefront/includes/product-avif-images.json':'19645cbb516f08e2ec93326f9ba96121fc6563c30af6f6c811d182a18c3fea1a',
+    'staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront-product-avif.php':'f309bc58eb979f4a62566c1c744fced711230cf715c913b0ac466c25751d1004',
+    'tools/fixtures/product-avif-images.json':'0a3feee37c30ec0f3e17d930e89e156c411e32295ae15f327b2bd4f68e42c525',
+}
 
 def build(originals):
     if PIL.__version__!='12.3.0' or features.version('avif')!='1.4.2':
@@ -16,6 +21,7 @@ def build(originals):
     if ledger['productId']!=28 or len(ledger['images'])!=8:raise ValueError('Original eight-photo ledger required')
     manifest={'schemaVersion':1,'productId':28,'sizes':runtime['sizes'],'images':{}}
     recipe={'schemaVersion':1,'productId':28,'pillow':PIL.__version__,'libavif':features.version('avif'),'encoding':{'quality':75,'speed':6,'subsampling':'4:4:4','max_threads':1},'scope':'First six reviewed JPEG photos only. Same dimensions/pixels supplied to encoder; original JPEG/WebP paths and all fallback candidates remain. Existing WebP photos7/8 are unchanged.','images':{}}
+    recipe['firstPhotoEncoding']={'source':'Exact original full-size JPEG resized directly with Lanczos, avoiding an intermediate JPEG encode','qualityByWidth':{'360':55,'720':55,'1080':65,'1440':65},'scope':'Same photo, framing and dimensions; original JPEG and prior AVIF files remain. Every other photo/thumbnail source stays unchanged. Lossy choices require separate visual/native acceptance.'}
     output={};hashes={}
     for index,(url,image)in enumerate(ledger['images'].items(),1):
         if index>6:continue
@@ -28,12 +34,25 @@ def build(originals):
             if len(raw)!=description['bytes'] or sha(raw)!=description['sha256']:raise ValueError('Exact reviewed source bytes required: '+str(path))
             decoded=Image.open(io.BytesIO(raw)).convert('RGB')
             if decoded.size!=(description['width'],description['height']):raise ValueError('Original dimensions differ')
-            buffer=io.BytesIO();decoded.save(buffer,'AVIF',**recipe['encoding']);candidate=buffer.getvalue()
-            if len(candidate)>=len(raw):raise ValueError('Every candidate must be smaller at the same dimension')
+            encoding=dict(recipe['encoding']);source_description=description;source_raw=raw
+            if index==1:
+                source_raw=original.read_bytes()
+                if len(source_raw)!=image['bytes'] or sha(source_raw)!=image['sha256']:raise ValueError('Exact full-size first photo required')
+                full=Image.open(io.BytesIO(source_raw))
+                if full.size!=(image['width'],image['height']) or full.getexif().get(274,1)!=1 or full.info.get('icc_profile'):raise ValueError('Reviewed unprofiled/oriented first photo required')
+                decoded=full.convert('RGB')
+                if decoded.size!=(description['width'],description['height']):decoded=decoded.resize((description['width'],description['height']),Image.Resampling.LANCZOS)
+                encoding['quality']=recipe['firstPhotoEncoding']['qualityByWidth'][str(decoded.width)]
+                source_description={**image,'path':url}
+            buffer=io.BytesIO();decoded.save(buffer,'AVIF',**encoding);candidate=buffer.getvalue()
+            if len(candidate)>=len(source_raw):raise ValueError('Every candidate must be smaller at the same dimension')
+            if index==1 and len(candidate)>={360:18913,720:53386,1080:93159,1440:112829}[decoded.width]:raise ValueError('First photo must also improve on accepted AVIF bytes')
             name=f"product-images/pub-crawl-{index:02d}-{decoded.width}-{sha(candidate)[:12]}.avif"
             output[name]=candidate;hashes[name]=sha(candidate)
             current['variants'].append({'path':name,'width':decoded.width})
-            records.append({'path':name,'width':decoded.width,'height':decoded.height,'bytes':len(candidate),'sha256':sha(candidate),'sourcePath':description['path'],'sourceBytes':len(raw),'sourceSHA256':description['sha256']})
+            record={'path':name,'width':decoded.width,'height':decoded.height,'bytes':len(candidate),'sha256':sha(candidate),'sourcePath':source_description['path'],'sourceBytes':len(source_raw),'sourceSHA256':source_description['sha256']}
+            if index==1:record.update(encoding=encoding,resizedFromOriginal=True)
+            records.append(record)
         manifest['images'][url]=current;recipe['images'][url]={'width':image['width'],'height':image['height'],'variants':records}
     if len(output)!=24:raise ValueError('Complete24-photo-size AVIF cohort required')
     manifest_bytes=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode()
@@ -46,17 +65,21 @@ def build(originals):
     return output,manifest_bytes,(json.dumps(recipe,ensure_ascii=False,indent=2)+'\n').encode(),helper
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--originals',type=Path,required=True);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--originals',type=Path,required=True);parser.add_argument('--update-reviewed-first-photo',action='store_true');args=parser.parse_args()
     images,manifest,recipe,helper=build(args.originals.resolve())
     outputs={PLUGIN/'includes/product-avif-images.json':manifest,ROOT/'tools/fixtures/product-avif-images.json':recipe,PLUGIN/'includes/class-ktk-storefront-product-avif.php':helper}
     for name,value in images.items():
         for folder in [PLUGIN/'assets',PLUGIN/'frontend/public']:outputs[folder/name]=value
-    # Verify a second complete encode before any output; no unchanged source is overwritten.
+    # Verify a second complete encode before any output. An explicit one-time
+    # exception permits only the three pinned previous metadata files; every
+    # original/fallback/other-photo file remains immutable.
     second=build(args.originals.resolve())
     if (images,manifest,recipe,helper)!=second:raise ValueError('Non-deterministic encoder output')
     for path,raw in outputs.items():
         path.parent.mkdir(parents=True,exist_ok=True)
-        if path.exists() and path.read_bytes()!=raw:raise ValueError('Existing candidate differs; review before changing: '+str(path))
+        if path.exists() and path.read_bytes()!=raw:
+            relative=path.relative_to(ROOT).as_posix()
+            if not args.update_reviewed_first_photo or sha(path.read_bytes())!=REVIEWED_PREVIOUS_METADATA.get(relative):raise ValueError('Existing candidate differs; review before changing: '+str(path))
     for path,raw in outputs.items():
-        if not path.exists():path.write_bytes(raw)
+        if not path.exists() or path.read_bytes()!=raw:path.write_bytes(raw)
     print(json.dumps({'passed':True,'images':len(images),'outputPaths':len(outputs),'manifestSHA256':sha(manifest),'helperSHA256':sha(helper),'sourceOriginals':str(args.originals.resolve()),'scope':'Local source generation only; no hosting, purge or route acceptance'}))
