@@ -56,7 +56,13 @@ test('missing or stale activity identity rejects before DOM access', async () =>
 });
 
 test('activity lookup and runtime outside the reviewed enquiry and ad-attribution additions remain exact', async () => {
-  const current = await readFile('staging/wp-content/mu-plugins/ktk-code-pages-assets/runtime.js', 'utf8');
+  let current = await readFile('staging/wp-content/mu-plugins/ktk-code-pages-assets/runtime.js', 'utf8');
+  const suffixReader = `  // Google appends the suffix after the original URL: last usable value wins.
+  const incomingValue = (params, key) => params.getAll(key).map(value => value.trim()).filter(value => value && !/[{}]/.test(value)).at(-1) || '';
+`;
+  assert.equal(current.split(suffixReader).length, 2, 'Only the exact reviewed suffix reader is normalized');
+  assert.equal(current.split('incomingValue(query, key)').length, 4, 'All three existing capture reads use the reviewed reader');
+  current = current.replace(suffixReader, '').replaceAll('incomingValue(query, key)', 'query.get(key)');
   assert.equal(current.split("'shooting-range-34': 34").length, 2);
   const start="  document.querySelectorAll('form[data-ktk-form]')", end='/* BEGIN shared event promotion runtime */';
   assert.equal(current.split(start).length,2); assert.equal(current.split(end).length,2);
