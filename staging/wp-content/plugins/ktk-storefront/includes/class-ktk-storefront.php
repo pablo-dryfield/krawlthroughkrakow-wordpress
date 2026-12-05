@@ -238,7 +238,10 @@ final class KTK_Storefront {
 				|| ! defined( 'KTK_FIRST_PARTY_CONSENT' ) || KTK_FIRST_PARTY_CONSENT !== true
 				|| ! function_exists( 'ktk_consent_request_scope' ) || ! ktk_consent_request_scope()
 				|| ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready()
-				|| substr_count( $html, '</head>' ) !== 1 || str_contains( $html, 'ktk-product-consent-font-reuse' ) ) { return $html; }
+				|| str_contains( $html, 'ktk-product-consent-font-reuse' ) ) { return $html; }
+			// The template passes wp_head's fragment; Rocket may pass the full document.
+			$fragment = ! preg_match( '~</?(?:html|head|body)\b~i', $html );
+			if ( ! $fragment && substr_count( $html, '</head>' ) !== 1 ) { return $html; }
 			$files = array(
 				'ktk-consent-assets/consent.css' => 'f4d8445ebc135d17f2d387b6ceb2719927fa3107e04627e538c79dbcb9dd4191',
 				'ktk-homepage-assets/montserrat-variable-latin.woff2' => 'b8d2045405eac276464149f823f9cd02d7d41518832b113041b4d37b730bdbb5',
@@ -248,14 +251,15 @@ final class KTK_Storefront {
 				if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536 || hash_file( 'sha256', $file ) !== $hash ) { return $html; }
 			}
 			$link = 'https://krawlthroughkrakow.com/staging/wp-content/mu-plugins/ktk-consent-assets/consent.css?v=f4d8445ebc13';
-			$tags = new WP_HTML_Tag_Processor( $html ); $links = 0; $roots = 0;
+			$tags = new WP_HTML_Tag_Processor( $html ); $links = 0; $roots = 0; $bootstraps = 0;
 			while ( $tags->next_tag() ) {
 				if ( $tags->get_attribute( 'id' ) === 'ktk-consent' ) { if ( $tags->get_tag() !== 'SECTION' ) { return $html; } $roots++; }
+				if ( $tags->get_attribute( 'id' ) === 'ktk-consent-bootstrap' ) { if ( $tags->get_tag() !== 'SCRIPT' ) { return $html; } $bootstraps++; }
 				if ( $tags->get_attribute( 'href' ) === $link ) { if ( $tags->get_tag() !== 'LINK' || $tags->get_attribute( 'rel' ) !== 'stylesheet' ) { return $html; } $links++; }
 			}
-			if ( $links !== 1 || $roots !== 1 ) { return $html; }
+			if ( $links !== 1 || $bootstraps !== 1 || $roots !== ( $fragment ? 0 : 1 ) ) { return $html; }
 			$style = '<style id="ktk-product-consent-font-reuse">#ktk-consent{font-family:Montserrat,Arial,sans-serif}</style>';
-			return str_replace( '</head>', $style . '</head>', $html );
+			return $fragment ? $html . $style : str_replace( '</head>', $style . '</head>', $html );
 		} catch ( Throwable $error ) { return $html; }
 	}
 

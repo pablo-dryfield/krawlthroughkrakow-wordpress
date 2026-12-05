@@ -13,7 +13,7 @@ function get_body_class(){return $GLOBALS['bodyClasses'];}
 $input=json_decode(file_get_contents(dirname(__DIR__).'/catalog-style-inputs.json'),true,512,JSON_THROW_ON_ERROR);
 $GLOBALS['bodyClasses']=$input['bodyClasses'];$GLOBALS['query']['ktk_storefront_path']='pub-crawl-28';
 $_SERVER=array('REQUEST_METHOD'=>'GET','QUERY_STRING'=>'','REQUEST_URI'=>'/staging/store2/pub-crawl-28/');
-$head='<html><head><meta name="test" content="unchanged"><script>window.__sentinel=1;</script>';
+$head='<html><head><meta name="test" content="unchanged"><script>window.__sentinel=1;</script><script id="ktk-consent-bootstrap">window.__consentSentinel=1;</script>';
 foreach($input['styles']as$id=>$style)$head.='<style id="'.$id.'">'.$style['css'].'</style>';
 $head.=$input['stylesheetLink'];ob_start();KTK_Storefront::output_font_preloads();$head.=ob_get_clean();
 $link='<link rel="stylesheet" href="https://krawlthroughkrakow.com/staging/wp-content/mu-plugins/ktk-consent-assets/consent.css?v=f4d8445ebc13">';
@@ -30,6 +30,12 @@ font_check(str_replace($style,'',$new)===$original,'Every original document byte
 font_check(KTK_Storefront::product_consent_font_html($new)===$new,'Repeated late cache pass is idempotent');
 font_check(KTK_Storefront::performance_head_html($head)===$new,'Actual performance pipeline applies the same guarded rule');
 font_check(KTK_Storefront::performance_head_html($new)===$new,'Actual late pipeline preserves exactly one rule');
+$offset=strlen('<html><head>');$fragment=substr($original,$offset,strpos($original,'</head>')-$offset);
+font_check(KTK_Storefront::product_consent_font_html($fragment)===$fragment.$style,'Actual wp_head fragment appends one rule before the template closes the head');
+$rawFragment=substr($head,$offset,strpos($head,'</head>')-$offset);
+font_check(KTK_Storefront::performance_head_html($rawFragment)===$fragment.$style,'Actual template pipeline transforms the original head fragment');
+font_check(KTK_Storefront::performance_head_html($fragment.$style)===$fragment.$style,'Repeated fragment pipeline stays idempotent');
+foreach(array(str_replace('id="ktk-consent-bootstrap"','id="changed-bootstrap"',$fragment),str_replace('<script id="ktk-consent-bootstrap">','<span id="ktk-consent-bootstrap">',$fragment),$fragment.'<section id="ktk-consent"></section>',$fragment.'<head>')as$bad)font_check(KTK_Storefront::product_consent_font_html($bad)===$bad,'Only the known head fragment with one real bootstrap can authorize font reuse');
 foreach(array(str_replace($link,'',$original),str_replace($link,$link.$link,$original),str_replace('consent.css?v=f4d8445ebc13','consent.css?v=unknown',$original),str_replace('rel="stylesheet"','rel="preload"',$original),str_replace('<section id="ktk-consent">','<div id="ktk-consent">',$original),str_replace('id="ktk-consent"','id="changed-consent"',$original),str_replace('</head>','</head></head>',$original),str_replace('</head>','',$original),str_replace('id="ktk-product-montserrat-preload"','id="missing-font"',$original),str_replace('id="ktk-product-initial-css"','id="missing-style"',$original),str_replace('format("woff2"),url(','format("woff"),url(',$original))as$bad){font_check(KTK_Storefront::product_consent_font_html($bad)===$bad,'Missing, duplicate, changed or fake dependency keeps original');}
 foreach(array('ready','scope')as$key){$GLOBALS[$key]=false;font_check(KTK_Storefront::product_consent_font_html($original)===$original,'Consent recovery retains original font');$GLOBALS[$key]=true;}
 foreach(array('home','site')as$key){$old=$GLOBALS[$key];$GLOBALS[$key]='https://krawlthroughkrakow.com/';font_check(KTK_Storefront::product_consent_font_html($original)===$original,'Production identity cannot enable reuse');$GLOBALS[$key]=$old;}
