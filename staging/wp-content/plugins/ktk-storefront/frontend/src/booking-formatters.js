@@ -14,11 +14,15 @@ export function getCountryOptions() {
   countryOptions ??= [
     { value: '', label: 'Select a country' },
     ...getCountries()
-      .map((code) => ({
-        value: code,
-        label: `${getRegionName(code) || code} (+${getCountryCallingCode(code)})`,
-        searchText: `${getRegionName(code) || code} ${code} +${getCountryCallingCode(code)}`,
-      }))
+      .map((code) => {
+        const name = getRegionName(code) || code;
+        const callingCode = getCountryCallingCode(code);
+        return {
+          value: code,
+          label: `${name} (+${callingCode})`,
+          searchText: `${name} ${code} +${callingCode}`,
+        };
+      })
       .sort((a, b) => a.label.localeCompare(b.label)),
   ];
   return countryOptions;

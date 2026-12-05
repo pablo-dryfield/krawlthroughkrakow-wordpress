@@ -401,11 +401,11 @@ function DatePicker({
   const isCurrentMonth = visibleMonth.getFullYear() === today.getFullYear()
     && visibleMonth.getMonth() === today.getMonth();
   const weekdayLabels = useMemo(
-    () => Array.from({ length: 7 }, (_, index) => {
+    () => open ? Array.from({ length: 7 }, (_, index) => {
       const monday = new Date(2024, 0, 1 + index);
       return weekdayFormatter.format(monday).slice(0, 2);
-    }),
-    [],
+    }) : [],
+    [open],
   );
 
   useEffect(() => {

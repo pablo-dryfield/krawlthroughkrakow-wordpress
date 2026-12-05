@@ -1,0 +1,16 @@
+# Local booking-control startup reduction - 5 December 2026
+
+Status: locally implemented and verified; not deployed, not a new delivery or route acceptance. Both roadmaps remain revision195. The cache pilot remains disabled pending the separate second-rule decision.
+
+Three native staging mobile CPU profiles use4x CPU throttling, real current assets and strict read-only/collection blocking. All documents are HITs; the Google SDK initializes, with no runtime error or forwarded write. A private hidden sourcemap reproduces the deployed446038-byte script exactly (SHA`d3e4bf0bfa248989e251663a409e39d5f59b7d89bc9e17ef74d451ddc1808fc0`). It maps sampled storefront self-time to React rendering and locale formatting. Google code has about430-455ms sampled self-time, storefront code209-251ms; these are profiler diagnostics with sampling overhead, not Lighthouse or independent speed acceptance. Native(program) work remains unassigned; it is not mislabelled as application code.
+
+Two frontend changes remove measured unnecessary startup work:
+
+- The closed date picker no longer constructs/formats its weekday labels. Opening it still constructs the same formatter and produces the same seven labels synchronously.
+- Each country builds its unchanged label and search text from one region-name/calling-code lookup, instead of repeating both lookups.
+
+The compiled before/candidate browser comparison passes298 checks/22 views, including320/390/768/1440px, clean/cookie states, simulated server/invalid/network errors, retries and keyboard calendar opening/Escape. Native instrumentation observes490 region-name calls become245, and the initial weekday constructor becomes0 instead of1; first opening has exactly one constructor on both sides, with identical weekdays/month. All text, links, controls, computed styles and geometry remain, with the original1px tolerance. Every product API response/error is synthetic; zero API/write/collection requests are forwarded. The screenshot is inspected. This is functional/source verification, not hosted timing evidence.
+
+All146 frontend cases,22 catalogue/font source-binding cases and51 product-style boundaries pass; the normal build succeeds. Six inverse/source/hash checks preserve the complete booking component outside the weekday gate, all formatter definitions/order outside duplicate lookups, and every other source path outside the compiled script/manifest. Existing CSS/templates/media/fonts, price/date/availability/validation/cart logic, events, consent and attribution stay exact. The new compiled JS is SHA`82dccb5eb28e3ef84dfdddbcf9c6a0ea5f74ed1e52b9c2430a6aa812a3cc2724`; the manifest changes only that checksum. No source map is published. Source push/CI, guarded staging delivery and repeated native after-measurements remain pending.
+
+Private evidence: `pubcrawl-javascript-profile/REPORT.json`, `pubcrawl-profile-source-map/PROOF.json`, `PUBCRAWL-JAVASCRIPT-SOURCE-PROFILE.json`, `booking-locale-frontend-local/REPORT.json` and `BOOKING-LOCALE-SOURCE-SCOPE.json`, under`C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204`. Retain the earlier empty-trace-profile diagnostic, failed observers, raw timings and recovery data. Production/accounts/real messages/orders, D08 and owner-discarded decisions remain protected.
