@@ -1,3 +1,5 @@
+Verified staging delivery130 follows in PRODUCT-THEME-CSS-DELIVERY.md. This original candidate note retains its dated local scope.
+
 # Pub Crawl theme CSS candidate ? local, not delivered
 
 The new branch `codex/staging-product-theme-css-20261205` starts at current main `46e99d5`. Font delivery129 is source-closed: PR178 and main47570956761 pass all four normal jobs; both independent reports account for1,400 cases/134 source hashes and the exact reviewed tree. No further hosting action closes that delivery.
