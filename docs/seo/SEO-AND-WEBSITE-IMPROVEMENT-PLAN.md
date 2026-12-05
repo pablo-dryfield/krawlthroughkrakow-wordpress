@@ -1,3 +1,9 @@
+## Current Pub Crawl mobile work
+
+The complete staging cohort47465677272 passes112 independent raw/median checks. Pub Crawl mobile median is89/LCP3.128s/TBT110ms/CLS0; desktop100/LCP0.745s/TBT0/CLS0. Six of eight homepage-relative checks pass; mobile LCP and score still miss their frozen aims. The failed preceding collection and every slower sample remain. This is not route acceptance or a new counted delivery.
+
+A local early-photo hint experiment passes33 PHP boundaries and334 paired checks/24 views without changing the selected photo, framing, body, scripts, fonts or controls, and without duplicate image downloads. Real WordPress, staging and native performance checks remain. Both roadmaps stay revision194:115 staging deliveries, ten production releases and128 records. Detailed chronology is in [the Pub Crawl batch](site-speed-seo-2026-12-04/PUB-CRAWL-PRODUCT.md). Production, original criteria/batches, D08, retained recovery data and owner-discarded decisions remain protected.
+
 # Pub Crawl staging trial: mobile gaps and font/loading candidate in progress
 
 The first staging Pub Crawl candidate is installed but unaccepted. Native CI47461586387 passes112 independent raw/median checks with all12 documents HIT, SDK initialization and zero forwarded writes. Mobile91/LCP3.018s/TBT206.5ms/CLS0 versus Home97/2.335s/153ms; desktop100/0.771s/3ms/0 versus Home100/0.645s/3ms. Mobile LCP, score and blocking aims fail. Store counts and both roadmaps remain revision194:115 staging deliveries, ten production releases and128 records. No new product delivery or full-route acceptance is counted.

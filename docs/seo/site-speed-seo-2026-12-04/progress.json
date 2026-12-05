@@ -284,7 +284,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "candidate_installed_collection_retry_pending",
+      "state": "candidate_installed_hero_experiment_local",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
@@ -329,51 +329,52 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Mobile LCP/score/blocking aims and homepage parity remain unmet",
-        "Current single-registration/minified-core candidate is source/HTTP/layout verified; a new complete lab cohort remains pending",
+        "Mobile LCP3.128s exceeds2.5s aim and score89 is below95; both relative LCP/score criteria remain unmet",
+        "Early first-photo hint is locally verified; guarded staging and native acceptance pending",
         "Query/UTM-entry and shared-JavaScript work remains explicit"
       ],
       "latestMeasuredAttempt": {
-        "run": 47461586387,
-        "sourceCommit": "d15c16d7c4ecead9cea210c91e69a58c1ef49611",
+        "run": 47465677272,
+        "sourceCommit": "4a32eecf77510eb0d86d1cf9be3045519ec7ac1d",
+        "applicationSource": "b88a1e52a30df4a0cab4017621e41b693bb71d19",
         "mobile": {
-          "score": 91,
-          "LCP": 3018.423,
-          "FCP": 1426.423,
-          "TBT": 206.5,
+          "score": 89,
+          "LCP": 3127.6049999999996,
+          "FCP": 1477.264,
+          "TBT": 110,
           "CLS": 0,
-          "bytes": 929543,
-          "benchmark": 2549.5
+          "bytes": 839548,
+          "benchmark": 3437
         },
         "desktop": {
           "score": 100,
-          "LCP": 771.283,
-          "FCP": 364.283,
-          "TBT": 3,
+          "LCP": 745.4839999999999,
+          "FCP": 369.9155,
+          "TBT": 0,
           "CLS": 0,
-          "bytes": 986338,
-          "benchmark": 2475.5
+          "bytes": 896260,
+          "benchmark": 3426.5
         },
         "matchedHomeMobile": {
           "score": 97,
-          "LCP": 2335.4905,
-          "FCP": 1210.4904999999999,
-          "TBT": 153,
-          "CLS": 0.00619588116323832,
-          "bytes": 519365,
-          "benchmark": 2491
+          "LCP": 2521.846,
+          "FCP": 1262.4260000000002,
+          "TBT": 73,
+          "CLS": 0.00399579103677542,
+          "bytes": 519563,
+          "benchmark": 3369
         },
         "matchedHomeDesktop": {
           "score": 100,
-          "LCP": 644.7395,
-          "FCP": 327.0155,
-          "TBT": 3,
-          "CLS": 0.007914694714414966,
-          "bytes": 746814,
-          "benchmark": 2546
+          "LCP": 674.797,
+          "FCP": 354.06899999999996,
+          "TBT": 0,
+          "CLS": 0.007929110045822023,
+          "bytes": 746908,
+          "benchmark": 3426.5
         },
-        "evidence": "PUBCRAWL-AFTER-CI-INDEPENDENT.json",
-        "scope": "Valid raw collection, failed mobile aims. The apparent full-image text omission is disproved by cropped image and source pixels. Next font/loading candidate remains local."
+        "evidence": "PUBCRAWL-FONT-V3-CI-INDEPENDENT.json",
+        "scope": "Complete valid collection; six/eight relative and two/four absolute mobile checks pass. LCP/score remain unmet. No route acceptance."
       },
       "diagnosticAttempts": [
         {
@@ -383,6 +384,50 @@
           "acceptedAsPerformanceCohort": false,
           "failure": "One unchanged-home desktop image /9z78/a remains blocked-unknown; source-proved diagnostic classification correction remains blocked-collection. New cohort pending.",
           "evidence": "GOOGLE-A-ROLE-PROOF.json"
+        }
+      ],
+      "completedLabCohorts": [
+        {
+          "run": 47461586387,
+          "sourceCommit": "d15c16d7c4ecead9cea210c91e69a58c1ef49611",
+          "mobile": {
+            "score": 91,
+            "LCP": 3018.423,
+            "FCP": 1426.423,
+            "TBT": 206.5,
+            "CLS": 0,
+            "bytes": 929543,
+            "benchmark": 2549.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 771.283,
+            "FCP": 364.283,
+            "TBT": 3,
+            "CLS": 0,
+            "bytes": 986338,
+            "benchmark": 2475.5
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2335.4905,
+            "FCP": 1210.4904999999999,
+            "TBT": 153,
+            "CLS": 0.00619588116323832,
+            "bytes": 519365,
+            "benchmark": 2491
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 644.7395,
+            "FCP": 327.0155,
+            "TBT": 3,
+            "CLS": 0.007914694714414966,
+            "bytes": 746814,
+            "benchmark": 2546
+          },
+          "evidence": "PUBCRAWL-AFTER-CI-INDEPENDENT.json",
+          "scope": "Valid raw collection, failed mobile aims. The apparent full-image text omission is disproved by cropped image and source pixels. Next font/loading candidate remains local."
         }
       ]
     },

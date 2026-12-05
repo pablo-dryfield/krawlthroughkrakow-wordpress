@@ -162,6 +162,23 @@ final class KTK_Storefront_Public_Content {
 		return ' srcset="' . esc_attr( implode( ', ', $candidates ) ) . '" sizes="' . esc_attr( $manifest['sizes']['stage'] ) . '" width="' . (int) $image['width'] . '" height="' . (int) $image['height'] . '"';
 	}
 
+	/** The same first native image candidates; no API call or additional format. */
+	public static function product_image_preload( $product, $asset_base = '' ) {
+		if ( ! is_array( $product ) || ! in_array( $product['id'] ?? null, array( 28, '28' ), true )
+			|| ( $product['slug'] ?? '' ) !== 'pub-crawl-28' || ! class_exists( 'WP_HTML_Tag_Processor' ) ) { return ''; }
+		$content = self::resolve( $product ); $first = $content['gallery'][0] ?? null;
+		if ( ! is_string( $first ) ) { return ''; }
+		$attributes = self::image_attributes( $product, $first, $asset_base );
+		$tag = new WP_HTML_Tag_Processor( '<img' . $attributes . '>' );
+		if ( ! $tag->next_tag( 'IMG' ) ) { return ''; }
+		$srcset = $tag->get_attribute( 'srcset' ); $sizes = $tag->get_attribute( 'sizes' );
+		if ( ! is_string( $srcset ) || '' === $srcset || ! is_string( $sizes ) || '' === $sizes ) { return ''; }
+		// Browsers without responsive-preload support can ignore this hint. An href
+		// fallback would risk downloading a second, incorrectly sized image.
+		return '<link id="ktk-product-hero-preload" rel="preload" as="image" fetchpriority="high" imagesrcset="'
+			. esc_attr( $srcset ) . '" imagesizes="' . esc_attr( $sizes ) . '">' . "\n";
+	}
+
 	private static function product( $data ) {
 		$product = $data['product']; $content = self::resolve( $product );
 		?><main class="ktk-detail">
