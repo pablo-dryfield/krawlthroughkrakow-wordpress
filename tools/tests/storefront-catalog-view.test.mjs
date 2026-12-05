@@ -20,3 +20,15 @@ for(const [name,file,body,expected,fontExpected=expected,stylesExpected=fontExpe
   assert.equal(result.rendered,expected);assert.equal(result.rocketImagesEnabled,!expected);assert.equal(result.fontEmitted,fontExpected);assert.equal(result.embeddedPreload,fontExpected);assert.equal(result.externalPreload,!fontExpected);assert.equal(result.stylesEmitted,stylesExpected);assert.deepEqual(result.requests,[]);assert.deepEqual(result.transients,[]);
  }finally{assert.equal(dirname(owned),resolve(tmpdir()));assert.ok(owned.includes('ktk-catalog-binding-'));await rm(owned,{recursive:true,force:true})}
 });
+
+test('a prior helper with a private product predicate retains the original core without a fatal call',async()=>{
+ const owned=await mkdtemp(join(tmpdir(),'ktk-catalog-binding-'));
+ try{
+  for(const file of files){const dest=join(owned,file);await mkdir(dirname(dest),{recursive:true});await copyFile(join(root,file),dest)}
+  const helper=join(owned,plugin,'includes/class-ktk-storefront-catalog-view.php'),source=await readFile(helper,'utf8');
+  assert.equal(source.split('public static function product_request_eligible()').length,2);
+  await writeFile(helper,source.replace('public static function product_request_eligible()','private static function product_request_eligible()'));
+  const result=JSON.parse(execFileSync(process.env.PHP_BINARY||'php',[join(owned,'tools/tests/storefront-catalog-view-fixture.php'),'private-product-helper'],{encoding:'utf8'}));
+  assert.equal(result.source,result.original);assert.deepEqual(result.requests,[]);assert.deepEqual(result.transients,[]);
+ }finally{assert.equal(dirname(owned),resolve(tmpdir()));assert.ok(owned.includes('ktk-catalog-binding-'));await rm(owned,{recursive:true,force:true})}
+});

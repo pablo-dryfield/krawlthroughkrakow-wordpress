@@ -5,6 +5,13 @@ define('KTK_STOREFRONT_URL', 'https://krawlthroughkrakow.com/staging/wp-content/
 $_SERVER['REQUEST_METHOD']='GET'; $_SERVER['QUERY_STRING']=''; $_SERVER['REQUEST_URI']='/staging/store2/';
 $style_inputs=json_decode(file_get_contents(dirname(__DIR__).'/catalog-style-inputs.json'),true,512,JSON_THROW_ON_ERROR);
 function get_body_class() { return $GLOBALS['style_inputs']['bodyClasses']; }
+if ( ( $argv[1] ?? '' ) === 'private-product-helper' ) {
+    $GLOBALS['query']['ktk_storefront_path'] = 'pub-crawl-28';
+    $_SERVER['REQUEST_URI'] = '/staging/store2/pub-crawl-28/';
+    $original = home_url( '/wp-includes/js/jquery/jquery.js?ver=3.7.1' );
+    echo json_encode( array( 'original' => $original, 'source' => KTK_Storefront::catalog_jquery_src( $original, 'jquery-core' ), 'requests' => $GLOBALS['requests'], 'transients' => $GLOBALS['transients'] ), JSON_THROW_ON_ERROR );
+    exit;
+}
 $data=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR);
 $html=KTK_Storefront::catalog_hydration_html($data);
 ob_start();KTK_Storefront::output_font_preloads();$preloads=ob_get_clean();

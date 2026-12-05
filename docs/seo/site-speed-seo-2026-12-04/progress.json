@@ -284,7 +284,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "baseline_verified_local_candidate",
+      "state": "candidate_installed_performance_gaps",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
@@ -329,9 +329,52 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Mobile LCP and score aims remain unmet; baseline only",
-        "Product-specific layout/function/SEO acceptance and measured after-delivery remain pending"
-      ]
+        "Mobile LCP/score/blocking aims and homepage parity remain unmet",
+        "New local single-registration/minified-core candidate pending hosted verification",
+        "Query/UTM-entry and shared-JavaScript work remains explicit"
+      ],
+      "latestMeasuredAttempt": {
+        "run": 47461586387,
+        "sourceCommit": "d15c16d7c4ecead9cea210c91e69a58c1ef49611",
+        "mobile": {
+          "score": 91,
+          "LCP": 3018.423,
+          "FCP": 1426.423,
+          "TBT": 206.5,
+          "CLS": 0,
+          "bytes": 929543,
+          "benchmark": 2549.5
+        },
+        "desktop": {
+          "score": 100,
+          "LCP": 771.283,
+          "FCP": 364.283,
+          "TBT": 3,
+          "CLS": 0,
+          "bytes": 986338,
+          "benchmark": 2475.5
+        },
+        "matchedHomeMobile": {
+          "score": 97,
+          "LCP": 2335.4905,
+          "FCP": 1210.4904999999999,
+          "TBT": 153,
+          "CLS": 0.00619588116323832,
+          "bytes": 519365,
+          "benchmark": 2491
+        },
+        "matchedHomeDesktop": {
+          "score": 100,
+          "LCP": 644.7395,
+          "FCP": 327.0155,
+          "TBT": 3,
+          "CLS": 0.007914694714414966,
+          "bytes": 746814,
+          "benchmark": 2546
+        },
+        "evidence": "PUBCRAWL-AFTER-CI-INDEPENDENT.json",
+        "scope": "Valid raw collection, failed mobile aims. The apparent full-image text omission is disproved by cropped image and source pixels. Next font/loading candidate remains local."
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",

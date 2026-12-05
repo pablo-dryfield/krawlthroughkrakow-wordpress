@@ -191,8 +191,10 @@ final class KTK_Storefront {
             $product = method_exists( 'KTK_Storefront_Catalog_View', 'product_fonts_in_head' ) && KTK_Storefront_Catalog_View::product_fonts_in_head( $html );
             if ( ! $product && '' === KTK_Storefront_Catalog_View::font_style() ) { return $html; }
             if ( $product ) { $inline_id = 'ktk-product-initial-css'; }
-            if ( 1 !== preg_match_all( '~<style\b[^>]*\bid="' . preg_quote( $inline_id, '~' ) . '"[^>]*>(.*?)</style>~is', $html, $inline )
-                || ! hash_equals( '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef', hash( 'sha256', str_replace( 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/', './', $inline[1][0] ) ) ) ) { return $html; }
+            if ( 1 !== preg_match_all( '~<style\b[^>]*\bid="' . preg_quote( $inline_id, '~' ) . '"[^>]*>(.*?)</style>~is', $html, $inline ) ) { return $html; }
+            $original_css = $product && method_exists( 'KTK_Storefront_Catalog_View', 'product_css_original' )
+                ? KTK_Storefront_Catalog_View::product_css_original( $inline[1][0] ) : $inline[1][0];
+            if ( ! is_string( $original_css ) || ! hash_equals( '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef', hash( 'sha256', str_replace( 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/', './', $original_css ) ) ) ) { return $html; }
         }
         if ( ! str_contains( $html, '/ktk-storefront/assets/storefront.css' ) ) {
             $inline_tags = new WP_HTML_Tag_Processor( $html ); $inline_count = 0;
@@ -286,7 +288,8 @@ final class KTK_Storefront {
 	public static function catalog_jquery_src( $src, $handle ) {
 		if ( 'jquery-core' !== $handle || ! is_string( $src )
 			|| $src !== home_url( '/wp-includes/js/jquery/jquery.js?ver=3.7.1' )
-			|| false !== self::catalog_native_lazyload( true ) ) { return $src; }
+			|| ( false !== self::catalog_native_lazyload( true )
+				&& ! ( class_exists( 'KTK_Storefront_Catalog_View' ) && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_request_eligible' ) ) && KTK_Storefront_Catalog_View::product_request_eligible() ) ) ) { return $src; }
 		static $ready;
 		if ( null === $ready ) {
 			$ready = true;
