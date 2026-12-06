@@ -1,3 +1,9 @@
+# Local Store optional consent-font candidate; PR190 closed
+
+One existing storefront class adds a source-bound, anonymous staging Store-only CSS alias to its already preloaded font, retaining optional display, full weight/Unicode coverage and fallback. Shared consent files, choices/events, products, private/query requests and production remain. Cold JS/no-JS and font-outage comparisons pass; a retained warm-cache font-availability difference makes the notice22.390625px taller without CLS. Separate intended-primary-font reference passes with zero changed pixels in four banner/dialog crops. All26 integration commands, source fallbacks, canonical build and four production variants pass. Native staging publication and acceptance remain. Both roadmaps stay226/146staging/11production/160records/full0of143; no new delivery.
+
+PR190 source closure is complete at6139951bbf1c71185566dde182d7aa1eee47279c/tree843fc56e4cb6ea7223e9cca83c1a6c5ebaed4c62. Allfour PR47708998786/main47712002775 checks and independent1415-case/137-source audits pass, full offline production protocol once each. All3051 accepted application source paths and13 archived native witnesses match; no hosting replay occurs. See docs/seo/site-speed-seo-2026-12-04/STORE-CONSENT-FONT-CANDIDATE.md. Protected production/booking/forms/functional consent/attribution, D08, retained recovery and discarded decisions remain.
+
 # Original Airport cover head verified - revision 226
 
 Delivery 146 verifies an earlier hint for the same original Airport Transfer cover, directly after validated viewport metadata. One existing staging renderer changes; photo bytes, body/copy/layout, fonts/styles/scripts, booking/forms/attribution and effective consent remain. Other routes, including Pub/NYE responsive hints, retain their output. Production remains unchanged.
