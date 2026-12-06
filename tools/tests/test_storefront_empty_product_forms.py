@@ -39,4 +39,17 @@ class EmptyProductFormsTests(unittest.TestCase):
             with self.subTest(consumer=consumer):
                 value=case(consumer=consumer);self.assertEqual(value['removed'],['iubenda-forms']);self.assertTrue(value['registrationsExact']);self.assertTrue(value['stateExact']);self.assertIn('jquery-core',value['resolved']);self.assertIn('jquery-migrate',value['resolved']);self.assertIn('other',value['queue'])
 
+    def test_nye_empty_integration_and_dependency_consumers_match_pub_crawl(self):
+        for method in ['GET','HEAD']:
+            for consumer in [None,'jquery','iubenda-forms']:
+                with self.subTest(method=method,consumer=consumer):
+                    value=case(path='nye-pub-crawl-32',uri='/staging/store2/nye-pub-crawl-32/',method=method,consumer=consumer)
+                    self.assertEqual(value['removed'],['iubenda-forms']);self.assertTrue(value['registrationsExact']);self.assertTrue(value['stateExact'])
+                    self.assertEqual('jquery-core'in value['resolved'],consumer is not None)
+
+    def test_nye_nonempty_forms_auth_query_and_unknown_contexts_remain_original(self):
+        for changes in [{'data':'var iubFormParams = [{"form":1}];'},{'query':'utm_source=test'},{'logged':True},{'admin':True},{'method':'POST'},{'ready':False},{'scope':False},{'consQueued':['iubenda-cons']}]:
+            with self.subTest(changes=changes):
+                self.assert_original(path='nye-pub-crawl-32',uri='/staging/store2/nye-pub-crawl-32/',**changes)
+
 if __name__=='__main__':unittest.main()

@@ -12,13 +12,14 @@ if ( ( $argv[1] ?? '' ) === 'private-product-helper' ) {
     echo json_encode( array( 'original' => $original, 'source' => KTK_Storefront::catalog_jquery_src( $original, 'jquery-core' ), 'requests' => $GLOBALS['requests'], 'transients' => $GLOBALS['transients'] ), JSON_THROW_ON_ERROR );
     exit;
 }
-if ( in_array( $argv[1] ?? '', array( 'product-initial-head', 'product-font-core' ), true ) ) {
-    $GLOBALS['query']['ktk_storefront_path']='pub-crawl-28';$_SERVER['REQUEST_URI']='/staging/store2/pub-crawl-28/';
+if ( in_array( $argv[1] ?? '', array( 'product-initial-head', 'product-font-core', 'product-font-nye' ), true ) ) {
+    $path = ( $argv[1] ?? '' ) === 'product-font-nye' ? 'nye-pub-crawl-32' : 'pub-crawl-28';
+    $GLOBALS['query']['ktk_storefront_path']=$path;$_SERVER['REQUEST_URI']='/staging/store2/'.$path.'/';
     $head='';foreach($style_inputs['styles']as$id=>$style)$head.='<style id="'.$id.'">'.$style['css'].'</style>';
     $head.=$style_inputs['stylesheetLink'];ob_start();KTK_Storefront::output_font_preloads();$head.=ob_get_clean();
     $result=KTK_Storefront_Catalog_View::product_initial_head($head);
     $proof = array('unchanged'=>$head===$result,'complete'=>str_contains($result,'id="ktk-product-initial-css"'),'requests'=>$GLOBALS['requests'],'transients'=>$GLOBALS['transients']);
-    if ( ( $argv[1] ?? '' ) === 'product-font-core' ) {
+    if ( in_array( $argv[1] ?? '', array( 'product-font-core', 'product-font-nye' ), true ) ) {
         $method = new ReflectionMethod( KTK_Storefront_Catalog_View::class, 'product_font_data' ); $method->setAccessible( true );
         $proof['fonts'] = $method->invoke( null ); $proof['rendered'] = $result;
     }

@@ -428,6 +428,9 @@ final class KTK_Storefront {
 			$thumbnails = self::product_thumbnail_images();
 			if ( null !== $thumbnails ) { $config['publicGalleryThumbnails'] = $thumbnails; }
 		}
+		$native_media = is_callable( array( 'KTK_Storefront_Public_Content', 'responsive_gallery_configuration' ) )
+			? KTK_Storefront_Public_Content::responsive_gallery_configuration() : null;
+		if ( null !== $native_media ) { $config['publicProductMedia'] = $native_media; }
 
 		wp_add_inline_script(
 			'ktk-storefront',

@@ -87,9 +87,9 @@ final class KTK_Storefront_Catalog_View {
             // These sources own every current gallery/description/media path on this route.
             $root = dirname( __DIR__ );
             $sources = array(
-                '/assets/storefront.js' => array( 273114, '8e711f625d6a0d665a444acbc4c357512beafd864873172549dbeed602477cfe' ),
+                '/assets/storefront.js' => array( 274892, 'd8037e7112abd7fdbc6fe0d965c8c0525e56ea9e0c3443d4ba3c9975a0876374' ),
                 '/assets/storefront.css' => array( 87008, '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef' ),
-                '/includes/class-ktk-storefront-public-content.php' => array( 16913, 'e3aa7accfcac91928d3343dbbd0cb0b84b98bf75f81af29f3b8483392cad878d' ),
+                '/includes/class-ktk-storefront-public-content.php' => array( 18057, 'b818af5ad552cb379a7de238461ec6dd02c79859983b581b936b20704a1bee07' ),
             );
             foreach ( $sources as $name => $entry ) {
                 $file = $root . $name;
@@ -183,12 +183,13 @@ final class KTK_Storefront_Catalog_View {
     }
 
 
-    /** Only the reviewed public Pub Crawl presentation, never a transactional URL. */
+    /** Reviewed public product presentation only, never a transactional URL. */
     public static function product_request_eligible() {
+        $path = trim( (string) get_query_var( 'ktk_storefront_path' ), '/' );
         return home_url( '/' ) === 'https://krawlthroughkrakow.com/staging/' && site_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'
-            && '1' === (string) get_query_var( 'ktk_storefront' ) && 'pub-crawl-28' === trim( (string) get_query_var( 'ktk_storefront_path' ), '/' )
+            && '1' === (string) get_query_var( 'ktk_storefront' ) && in_array( $path, array( 'pub-crawl-28', 'nye-pub-crawl-32' ), true )
             && in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true ) && empty( $_SERVER['QUERY_STRING'] )
-            && in_array( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), array( '/staging/store2/pub-crawl-28', '/staging/store2/pub-crawl-28/' ), true )
+            && in_array( parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), array( '/staging/store2/' . $path, '/staging/store2/' . $path . '/' ), true )
             && defined( 'KTK_STOREFRONT_URL' ) && KTK_STOREFRONT_URL === 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/'
             && ! ( function_exists( 'is_admin' ) && is_admin() ) && ! ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() );
     }
@@ -205,8 +206,8 @@ final class KTK_Storefront_Catalog_View {
                 || ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready() ) { return $html; }
             // A newer client may introduce block/theme-dependent markup. Keep its original head until reviewed.
             $client = dirname( __DIR__ ) . '/assets/storefront.js';
-            if ( ! is_file( $client ) || is_link( $client ) || filesize( $client ) !== 273114
-                || hash_file( 'sha256', $client ) !== '8e711f625d6a0d665a444acbc4c357512beafd864873172549dbeed602477cfe' ) { return $html; }
+            if ( ! is_file( $client ) || is_link( $client ) || filesize( $client ) !== 274892
+                || hash_file( 'sha256', $client ) !== 'd8037e7112abd7fdbc6fe0d965c8c0525e56ea9e0c3443d4ba3c9975a0876374' ) { return $html; }
             $known = array(
                 'wp-block-library-inline-css' => 'c76f9234817c5139f28bac9eba69557195846475369163956aa72539ae57796c',
                 'global-styles-inline-css' => '8e7f80d723d8ad297e46ef4843f796342c0cb54b3885c4058e56c6ad2405756b',

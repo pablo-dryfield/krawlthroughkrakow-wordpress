@@ -142,6 +142,11 @@ final class KTK_Storefront_Public_Content {
 
 	private static function image_attributes( $product, $url, $asset_base = '' ) {
 		$fallback = ' width="1200" height="750"';
+		if ( in_array( $product['id'] ?? null, array( 32, '32' ), true ) && null !== self::responsive_gallery_configuration() ) {
+			if ( '' === $asset_base ) { $asset_base = KTK_STOREFRONT_URL . 'assets/'; }
+			$attributes = KTK_Storefront_Product_Responsive::image_attributes( $product['id'], $url, 'stage', $asset_base );
+			return '' !== $attributes ? $attributes : $fallback;
+		}
 		if ( ! in_array( $product['id'] ?? null, array( 28, '28' ), true ) || ! is_string( $url ) ) { return $fallback; }
 		if ( '' === $asset_base && defined( 'KTK_STOREFRONT_URL' ) ) { $asset_base = KTK_STOREFRONT_URL . 'assets/'; }
 		if ( ! is_string( $asset_base ) || ! str_ends_with( $asset_base, '/' ) || preg_match( '/[\s,]/', $asset_base ) || ! filter_var( $asset_base, FILTER_VALIDATE_URL ) ) { return $fallback; }
@@ -162,6 +167,13 @@ final class KTK_Storefront_Public_Content {
 		return ' srcset="' . esc_attr( implode( ', ', $candidates ) ) . '" sizes="' . esc_attr( $manifest['sizes']['stage'] ) . '" width="' . (int) $image['width'] . '" height="' . (int) $image['height'] . '"';
 	}
 
+	public static function responsive_gallery_configuration() {
+		$file = __DIR__ . '/class-ktk-storefront-product-responsive.php';
+		if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== '92cefcdd7b9bda8ae43c00d9626386528072d829d51a31b76f1f1743c7f37616' ) { return null; }
+		require_once $file;
+		return class_exists( 'KTK_Storefront_Product_Responsive' ) ? KTK_Storefront_Product_Responsive::configuration() : null;
+	}
+
 	public static function avif_gallery_ready() {
 		$file = __DIR__ . '/class-ktk-storefront-product-avif.php';
 		if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== '9826e5c1b7cbe1ec14fc0f010634f8085039051ef7f8eac54b39d8d4fbe34fbc' ) { return false; }
@@ -170,6 +182,10 @@ final class KTK_Storefront_Public_Content {
 	}
 
 	public static function avif_gallery_picture( $image_html, $product, $url, $asset_base = '' ) {
+		if ( in_array( $product['id'] ?? null, array( 32, '32' ), true ) && null !== self::responsive_gallery_configuration() ) {
+			if ( '' === $asset_base ) { $asset_base = KTK_STOREFRONT_URL . 'assets/'; }
+			return KTK_Storefront_Product_Responsive::picture( $image_html, $product['id'], $url, 'stage', $asset_base );
+		}
 		if ( ! self::avif_gallery_ready() ) { return $image_html; }
 		if ( '' === $asset_base && defined( 'KTK_STOREFRONT_URL' ) ) { $asset_base = KTK_STOREFRONT_URL . 'assets/'; }
 		return KTK_Storefront_Product_AVIF::picture( $image_html, $product['id'] ?? null, $url, 'stage', $asset_base );
