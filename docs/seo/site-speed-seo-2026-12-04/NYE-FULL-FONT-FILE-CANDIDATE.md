@@ -1,3 +1,5 @@
+> Installed on staging from 1ab8cf90, but unaccepted. A real desktop no-JavaScript policy omission stopped timing; see [the request-snapshot correction](NYE-POLICY-SNAPSHOT-CANDIDATE.md). The text below retains the earlier local proposal.
+
 # NYE complete-font file delivery candidate
 
 Status: locally verified candidate, not installed or accepted on staging. Staging retains qualified [viewport-preload delivery 138](NYE-VIEWPORT-PRELOAD-DELIVERY.md): mobile 91 / LCP 2.5219505 s / TBT 277.1815 ms / CLS 0, desktop 100. The mobile LCP, blocking and score targets remain open; the latest native runner was materially slower than its control baseline.

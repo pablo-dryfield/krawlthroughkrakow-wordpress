@@ -15,6 +15,7 @@ final class KTK_Storefront {
 	// Dedicated verified staging stream; the identity guard below excludes production.
 	const STAGING_GA4_MEASUREMENT_ID = 'G-83YXQK49KB';
 	private static $missing_products = array();
+	private static $public_product_policies = array();
 
 	public static function boot() {
 		self::register_meta_ordering();
@@ -314,9 +315,8 @@ final class KTK_Storefront {
 		$product = self::product_payload( $slug );
 		if ( self::public_not_found() ) { return array( 'kind' => 'not-found' ); }
 		if ( empty( $product['name'] ) || ( $product['slug'] ?? '' ) !== $slug ) { return null; }
-		$payload = get_transient( 'ktk_sf_' . md5( 'product_' . $slug ) );
 		return array( 'kind' => 'product', 'product' => $product,
-			'cancellationPolicy' => is_array( $payload['storefrontConfig']['cancellationPolicy'] ?? null ) ? $payload['storefrontConfig']['cancellationPolicy'] : null );
+			'cancellationPolicy' => self::$public_product_policies[ $slug ] ?? null );
 	}
 
 	public static function product_native_lazyload( $enabled ) {
@@ -705,6 +705,8 @@ final class KTK_Storefront {
 		$cache_key = 'product_' . $slug;
 		$cached = get_transient( 'ktk_sf_' . md5( $cache_key ) );
 		if ( is_array( $cached ) && isset( $cached['product'] ) && is_array( $cached['product'] ) ) {
+			// Match the in-flight product even if its shared transient expires before body rendering.
+			self::$public_product_policies[ $slug ] = is_array( $cached['storefrontConfig']['cancellationPolicy'] ?? null ) ? $cached['storefrontConfig']['cancellationPolicy'] : null;
 			$products[ $slug ] = $cached['product'];
 			return $products[ $slug ];
 		}
@@ -736,6 +738,7 @@ final class KTK_Storefront {
 			return $products[ $slug ];
 		}
 
+		self::$public_product_policies[ $slug ] = is_array( $payload['storefrontConfig']['cancellationPolicy'] ?? null ) ? $payload['storefrontConfig']['cancellationPolicy'] : null;
 		set_transient( 'ktk_sf_' . md5( $cache_key ), $payload, self::CACHE_TTL );
 		$products[ $slug ] = $payload['product'];
 		return $products[ $slug ];
