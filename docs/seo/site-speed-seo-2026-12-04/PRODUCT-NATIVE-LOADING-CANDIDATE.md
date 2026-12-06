@@ -1,3 +1,5 @@
+Verified staging delivery132 follows in PRODUCT-NATIVE-LOADING-DELIVERY.md. The original candidate note retains its local scope.
+
 # Pub Crawl native media candidate — not delivered
 
 The retained worktree now uses `codex/staging-pub-native-loading-20261205` from main `5c99ec23`. PR179 and main47585237624 are closed: all four required jobs pass, both independent reports account for1,400 cases/134 source hashes and tree9f0ebef7, and two optional main jobs are correctly skipped. No additional hosting operation closes deliveries130–131.
