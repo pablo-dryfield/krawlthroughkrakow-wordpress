@@ -1,3 +1,9 @@
+# Local shared public API candidate; catalogue edge caching disabled
+
+The source candidate extends exact public aliases/current-SPA-route selection to 24 known products and Store, preserving the original REST/security pipeline, expiry and private/production/cookie behavior. Only the already approved initial Pub Crawl cookie exception remains. Store edge caching stays source-disabled until its automatic JSON invalidation is verified; the private one-line staging-only backend payload patch is not deployed or authorised for production. Local compiler, 233 frontend tests, 23-command PHP/paired-Node integration, both disabled/ready catalogue variants, original whole-source inverses and compiled initial/SPA browser checks pass. No new hosting, rule, backend, production, real-message/order or roadmap delivery is claimed. See docs/seo/site-speed-seo-2026-12-04/SHARED-PUBLIC-API-CANDIDATE.md.
+
+PR188 is merged at 650d2073/tree df4a391b02d7c54362b5e183848df9303984a09e. All four PR47692533660 checks and independent1415-case/137-source proof pass; main47694703258 remains. Both roadmaps stay224/144staging/11production/158records/full0of143. All protected scopes, recovery and discarded decisions remain.
+
 # Staging additional product presentation verified - revision224
 
 Delivery 144 extends the source-bound complete product font/CSS presentation and exact same-version minified jQuery to 22 further known public products. Original Pub Crawl/NYE output and separate native-media/form/API/cover request eligibility remain. Client/CSS/font binaries/images/copy/policies/booking/attribution/consent scripts stay unchanged.
