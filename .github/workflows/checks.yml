@@ -266,7 +266,7 @@ jobs:
           php tools/tests/test_storefront_product_schema_serialization.php
           php tools/tests/test_product_api_cache.php
           node --test tools/tests/test_catalog_initial_styles.mjs
-          node --test tools/tests/storefront-catalog-view.test.mjs
+          node --test tools/tests/storefront-catalog-view.test.mjs tools/tests/test_storefront_product_presentation.mjs
           php tools/tests/test_storefront_meta_ordering.php
       - name: Build storefront (never uploads or deploys)
         run: |

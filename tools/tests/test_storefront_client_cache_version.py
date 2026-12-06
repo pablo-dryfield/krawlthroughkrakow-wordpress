@@ -25,7 +25,9 @@ class ClientCacheVersionTests(unittest.TestCase):
         # correction while removing only this older cache-recovery URL block.
         # The complete remainder is still pinned, including all booking,
         # transport, attribution, consent and policy code.
-        self.assertEqual(hashlib.sha256(before).hexdigest(),'872cd2b7477afe95b7c2b8ae78576a5150a8e31c88f46a36c30ab40bd6e06b6d')
+        self.assertEqual(before.count(b'product_presentation_eligible'),2)
+        historical=before.replace(b'product_presentation_eligible',b'product_request_eligible')
+        self.assertEqual(hashlib.sha256(historical).hexdigest(),'872cd2b7477afe95b7c2b8ae78576a5150a8e31c88f46a36c30ab40bd6e06b6d')
         return before,raw
 
     def test_exact_whole_class_inverse_preserves_all_other_code(self):

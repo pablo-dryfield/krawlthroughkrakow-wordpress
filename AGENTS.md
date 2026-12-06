@@ -1,3 +1,9 @@
+# Local additional product presentation candidate
+
+Extend only the reviewed complete font/CSS presentation and exact same-version minified jQuery to22 further public products. Two PHP application files change; whole-class inverses preserve all other source, and native-media/form/API/cover eligibility remains separate. Current client/CSS/fonts/images/copy/policies/booking/consent stay. All24 compiled contexts,317 guard/fallback cases,176 paired browser views/158288 checks and the complete23-command PHP/paired-Node integration pass. A malformed raw-URL regression is fixed before publication, preserving the original strict theme guard. Three exact published Bubble Football photos are admitted only as read-only images in its own lab; commerce/provider/write boundaries remain.
+
+The private six-load comparison reduces LCP6.753 to5.642s and transfer674338 to562459B but worsens TBT337 to379ms in all pairs. It is not a native speed result or route acceptance. A backed-up staging trial and native acceptance remain. PR187 is merged at5a31d375/tree3379ae0ba14ad56e7fd5e27a46c9f081bb752c30, with all four PR checks and independent1415-case/137-source proof; main47687293406 remains. Both roadmaps stay223/143staging/11production/157records/full0of143. No production/account/rule/policy, real-message/order or retained-data change. See docs/seo/site-speed-seo-2026-12-04/PRODUCT-PRESENTATION-CANDIDATE.md. All earlier evidence and discarded decisions remain.
+
 # Staging homepage public campaign presentation verified - revision 223
 
 Delivery 143 verifies the same optimized staging homepage presentation for twelve bounded public scalar campaign keys. Raw landing URLs, parameters and existing attribution behavior remain. Canonical output is byte-exact; unknown/private/malformed/array/oversized contexts retain their original output.

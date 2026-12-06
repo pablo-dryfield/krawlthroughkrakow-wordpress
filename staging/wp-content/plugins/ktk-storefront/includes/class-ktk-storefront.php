@@ -336,7 +336,7 @@ final class KTK_Storefront {
 		if ( 'jquery-core' !== $handle || ! is_string( $src )
 			|| $src !== home_url( '/wp-includes/js/jquery/jquery.js?ver=3.7.1' )
 			|| ( false !== self::catalog_native_lazyload( true )
-				&& ! ( class_exists( 'KTK_Storefront_Catalog_View' ) && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_request_eligible' ) ) && KTK_Storefront_Catalog_View::product_request_eligible() ) ) ) { return $src; }
+				&& ! ( class_exists( 'KTK_Storefront_Catalog_View' ) && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_presentation_eligible' ) ) && KTK_Storefront_Catalog_View::product_presentation_eligible() ) ) ) { return $src; }
 		static $ready;
 		if ( null === $ready ) {
 			$ready = true;
