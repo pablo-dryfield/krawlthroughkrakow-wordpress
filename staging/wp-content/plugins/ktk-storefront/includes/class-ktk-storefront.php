@@ -27,6 +27,8 @@ final class KTK_Storefront {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'dequeue_unused_assets' ), 999 );
 		add_filter( 'do_rocket_lazyload', array( __CLASS__, 'catalog_native_lazyload' ) );
+		add_filter( 'do_rocket_lazyload', array( __CLASS__, 'product_native_lazyload' ) );
+		add_filter( 'do_rocket_lazyload_iframes', array( __CLASS__, 'product_native_lazyload' ) );
 		add_filter( 'script_loader_src', array( __CLASS__, 'catalog_jquery_src' ), 10, 2 );
 		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
 		add_action( 'wp_head', array( __CLASS__, 'output_clarity_consent_bridge' ), 0 );
@@ -315,6 +317,12 @@ final class KTK_Storefront {
 		$payload = get_transient( 'ktk_sf_' . md5( 'product_' . $slug ) );
 		return array( 'kind' => 'product', 'product' => $product,
 			'cancellationPolicy' => is_array( $payload['storefrontConfig']['cancellationPolicy'] ?? null ) ? $payload['storefrontConfig']['cancellationPolicy'] : null );
+	}
+
+	public static function product_native_lazyload( $enabled ) {
+		if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! is_callable( array( 'KTK_Storefront_Catalog_View', 'product_native_loading' ) ) ) { return $enabled; }
+		try { return KTK_Storefront_Catalog_View::product_native_loading( $enabled ); }
+		catch ( Throwable $error ) { return $enabled; }
 	}
 
 	public static function catalog_native_lazyload( $enabled ) {

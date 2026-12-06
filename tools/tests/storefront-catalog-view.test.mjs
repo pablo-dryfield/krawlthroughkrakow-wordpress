@@ -72,3 +72,50 @@ test('public product theme styles preserve the complete head on every unknown de
   if(process.platform!=='win32')assert.equal(result.symlinkChecked,true);
  }finally{assert.equal(dirname(owned),resolve(tmpdir()));assert.ok(basename(owned).startsWith('ktk-product-theme-styles-'));await rm(owned,{recursive:true,force:true})}
 });
+
+const nativeLoadingFixture='tools/tests/test_storefront_product_native_loading.php';
+async function withNativeLoadingFixture(callback){
+ const owned=await mkdtemp(join(tmpdir(),'ktk-product-native-loading-'));
+ try{
+  for(const name of [...files,nativeLoadingFixture]){const dest=join(owned,name);await mkdir(dirname(dest),{recursive:true});await copyFile(join(root,name),dest)}
+  await writeFile(join(owned,'.ktk-native-loading-test-owned'),basename(owned));
+  return await callback(owned,mode=>JSON.parse(execFileSync(process.env.PHP_BINARY||'php',[join(owned,nativeLoadingFixture),mode],{encoding:'utf8'})));
+ }finally{
+  assert.equal(dirname(owned),resolve(tmpdir()));assert.ok(basename(owned).startsWith('ktk-product-native-loading-'));
+  await rm(owned,{recursive:true,force:true});
+ }
+}
+test('Pub Crawl native media: actual registered hooks, request boundaries and source recovery',async()=>{
+ await withNativeLoadingFixture(async(owned,run)=>{
+  const result=run('current');assert.equal(result.passed,true);assert.ok(result.checks>=54);assert.equal(result.registeredHookDispatch,true);assert.deepEqual(result.requests,[]);assert.deepEqual(result.transients,[]);
+ });
+});
+test('Pub Crawl native media: current dependencies, readiness and old optional helpers',async()=>{
+ for(const [name,file,body,expected]of cases){
+  await withNativeLoadingFixture(async(owned,run)=>{
+   if(file){const dest=join(owned,plugin,file);if(body===null)await rm(dest);else await writeFile(dest,body)}
+   const result=run(expected?'current':'dependency-refusal');assert.equal(result.passed,true,name);
+  });
+ }
+ await withNativeLoadingFixture(async(owned,run)=>{assert.equal(run('missing-bundle').passed,true)});
+ await withNativeLoadingFixture(async(owned,run)=>{
+  await writeFile(join(owned,plugin,'includes/class-ktk-storefront-catalog-view.php'),'<?php final class KTK_Storefront_Catalog_View {}');
+  const result=run('old-helper');assert.equal(result.passed,true);assert.equal(result.checks,5);
+ });
+});
+test('Pub Crawl native media rejects exact-content source symlinks on supported native filesystems',async t=>{
+ let exercised=0;
+ for(const name of ['assets/storefront.js','assets/storefront.css','includes/class-ktk-storefront-public-content.php']){
+  await withNativeLoadingFixture(async(owned,run)=>{
+   const target=join(owned,plugin,name),copy=join(owned,'identical-native-source-'+exercised);
+   await copyFile(target,copy);await rm(target);
+   try{await symlink(copy,target,'file')}catch(error){
+    if(process.platform==='win32'&&['EPERM','EACCES','UNKNOWN'].includes(error.code)){t.diagnostic('Native Windows symlink unavailable: '+error.code);return}
+    throw error;
+   }
+   assert.equal(run('dependency-refusal').passed,true,name);exercised++;
+  });
+ }
+ if(process.platform!=='win32')assert.equal(exercised,3,'Linux must exercise all three exact-content symlink refusals');
+ if(!exercised)t.skip('This native Windows account cannot create file symlinks; Linux execution remains required');
+});
