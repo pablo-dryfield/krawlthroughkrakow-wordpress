@@ -20,7 +20,7 @@ function ktk_homepage_performance_data() {
             || hash_file( 'sha256', $file ) !== '__MANIFEST_SHA256__' ) { return null; }
         $data = json_decode( file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR );
         if ( ! is_array( $data ) || ( $data['version'] ?? null ) !== 1
-            || count( $data['inputs'] ?? array() ) !== 19 || count( $data['members'] ?? array() ) !== 5
+            || count( $data['inputs'] ?? array() ) !== 24 || count( $data['members'] ?? array() ) !== 5
             || array_keys( $data['styles'] ?? array() ) !== array( 'font-resilience.css', 'consent.css' ) ) { return null; }
         $groups = array( array( $data['inputs'], dirname( __DIR__ ) . '/' ), array( $data['members'], __DIR__ . '/' ) );
         foreach ( $groups as $group ) {

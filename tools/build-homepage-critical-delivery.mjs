@@ -3,6 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {buildReviewedHomepageCss} from './homepage-reviewed-css.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const require=createRequire(root+'/staging/wp-content/plugins/ktk-storefront/frontend/package.json');
@@ -47,7 +48,8 @@ export async function buildHomepageCriticalDelivery({write=false}={}){
  for(const name of['parity.css','parity-runtime.css','hero.css','font-resilience.css','parity.js']){
   const raw=await readFile(root+'/'+assets+name);
   inputs['ktk-homepage-assets/'+name]={bytes:raw.length,sha256:sha(raw)};
-  const result=await esbuild.transform(raw.toString('utf8'),{loader:name.endsWith('.css')?'css':'js',minify:true,legalComments:'inline',target:'esnext',charset:'utf8'});
+  const source=name==='parity.css'?(await buildReviewedHomepageCss(raw.toString('utf8'))).css:raw.toString('utf8');
+  const result=await esbuild.transform(source,{loader:name.endsWith('.css')?'css':'js',minify:true,legalComments:'inline',target:'esnext',charset:'utf8'});
   if(result.warnings.length)throw Error('Review minifier diagnostics');
   const min=Buffer.from(result.code),file=name.replace(/\.(css|js)$/,'.min.$1');
   outputs.set(assets+file,min);members[file]={bytes:min.length,sha256:sha(min)};
@@ -79,10 +81,14 @@ export async function buildHomepageCriticalDelivery({write=false}={}){
   if(sha(raw)!==expected)throw Error('Review homepage font usage before rebuilding: '+file);
   inputs[file]={bytes:raw.length,sha256:sha(raw)};
  }
- for(const file of['ktk-consent-assets/consent.css','ktk-homepage-assets/montserrat-variable-latin.woff2','ktk-homepage-assets/homepage-icons-critical-2418ec749d4d.woff2','ktk-homepage-assets/social-icons-homepage.woff2']){
+ for(const file of['ktk-consent-assets/consent.css','ktk-homepage-assets/montserrat-variable-latin.woff2','ktk-homepage-assets/homepage-icons-critical-2418ec749d4d.woff2','ktk-homepage-assets/social-icons-homepage.woff2','ktk-homepage-assets/journey.js','ktk-homepage-assets/nojs-navigation.php','ktk-homepage-assets/integrations.php','ktk-homepage-assets/tag-loading.php','ktk-consent-assets/consent.js']){
   const raw=await readFile(root+'/staging/wp-content/mu-plugins/'+file);
   inputs[file]={bytes:raw.length,sha256:sha(raw)};
-  if(file.endsWith('consent.css'))styles['consent.css']=portableCSS(raw.toString('utf8'),file);
+  if(file.endsWith('consent.css')){
+   const result=await esbuild.transform(raw.toString('utf8'),{loader:'css',minify:true,legalComments:'inline',target:'esnext',charset:'utf8'});
+   if(result.warnings.length)throw Error('Review consent stylesheet diagnostics');
+   styles['consent.css']=portableCSS(result.code,file);
+  }
  }
  const manifest=Buffer.from(JSON.stringify({version:1,minifier:'esbuild0.28.1',inputs,members,styles,scope:'Staging homepage CSS/script delivery only; original files and complete font coverage remain.'})+'\n');
  outputs.set(assets+'performance-manifest.json',manifest);

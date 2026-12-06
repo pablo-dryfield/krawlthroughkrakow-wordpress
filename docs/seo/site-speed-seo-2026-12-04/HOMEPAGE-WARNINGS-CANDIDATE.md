@@ -1,4 +1,34 @@
-# Homepage warnings: rejected trial and narrower local candidate
+# Homepage retained external CSS and reviewed pruning candidate
+
+Staging now retains source672c078. Native acceptance passes120 checks/six views, with three external stylesheets/two inline stylesheets, expected assets, menus/preferences, no-JavaScript, body/links and SEO. Eight exact runtime targets, protected state/2621 production files and8 prior receipts verify. Four native indexes and eight exact homepage slash/device objects were refreshed. Twelve native loads and an independent112-value audit verify execution/identity; no full-route acceptance is inferred.
+
+Both home/page measurement labels target the actual homepage. Pooled six-load device medians retain every sample; the three-row subsets do not replace them:
+
+| Metric | Original | Retained external CSS |
+| --- | ---: | ---: |
+| Mobile score | 91 | 93 |
+| Mobile LCP | 2.413227s | 2.273697s |
+| Mobile TBT | 342.747ms | 249.588ms |
+| Mobile CLS | 0 | 0.003789 |
+| Mobile transfer | 530194B | 505443.5B |
+| Mobile benchmark | 1979 | 2344.75 |
+| Desktop score | 100 | 100 |
+| Desktop LCP | 0.756482s | 0.673271s |
+| Desktop TBT | 7ms | 12.5ms |
+
+These are local lab observations, not field or causal ranking/conversion proof. Mobile score95 and blocking200ms aims still fail. All six retained mobile LCP samples are below2.5s. Profiling identifies substantial owned style/layout work as well as Google SDK work; third-party code is not assumed to be the only cause.
+
+The next candidate is local and changes three existing runtime outputs. It removes356 explicitly reviewed absent selector branches from parity.min.css, reducing141890to114105bytes before transport compression. The review uses the whole static DOM, including hidden/below-fold content, and retains runtime-mentioned IDs/classes, owned/provider prefixes, complex alternative/negative selectors, keyframes and unsupported projections. All61 original font faces and animations stay. The original stylesheets remain unchanged. Private gzip17330 versus21823bytes is an estimate, not a native transfer gain.
+
+Only the inline consent stylesheet's presentation string is additionally minified. The original consent.css, all consent JavaScript/options/provider calls, attribution, booking, copy, artwork, layout, forms and prices remain unchanged. Twenty-four dependencies are SHA256-bound; changed source, malformed/unknown/private/production context or absent readiness retains the entire original document.
+
+Nine focused generation/inversion/fallback/pruning groups and canonical generation pass. Matched-font scrolling matrices pass440039 primary and440195 failed-font comparisons over eight views each. Primary availability is controlled with the same test-only Latin preload in both documents; neither deployed source receives that preload. Earlier cold optional-font geometry differences remain. The normal-motion/no-JavaScript matrix waits for existing finite animations before comparing. Its initial different-animation-frame observation and interrupted no-JavaScript frame observer remain failed probes; no application or comparison tolerance changes result.
+
+This three-output candidate still needs a backed-up staging transaction, native acceptance, exact readback and matched timing decision. Logos remain unadopted trials: strong visual/alpha constraints produced small savings, and current image/render-blocking diagnostics estimate zero FCP/LCP gain. Managed Google unused code/source maps and Cloudflare cache/polyfills stay separately attributed; no account or zone setting is changed to clear warnings. No universal100 score is promised. Both roadmaps remain220/140staging/11production/154records/full0of143. No homepage push/PR yet. Continue homepage first, then Store/experiences and unfinished NYE/site work.
+
+Private evidence: NARROW-POOLED-COMPARISON.json, release-v3, native-after-narrow and local-css-final controls under the evidence directory below. Historical observations, recovery data and owner decisions remain.
+
+# Earlier rejected trial and then-local external-CSS candidate
 
 Homepage remains the priority before Store, experiences and unfinished NYE work. The complete-CSS-inline trial is rejected and fully recovered. Production is unchanged. Both roadmaps remain revision220 /140staging deliveries /11production releases /154records; fully accepted routes remain0/143. No new delivery or speed gain is counted.
 

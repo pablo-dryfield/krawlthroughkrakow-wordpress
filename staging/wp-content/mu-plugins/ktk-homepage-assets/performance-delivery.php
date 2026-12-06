@@ -17,10 +17,10 @@ function ktk_homepage_performance_data() {
         }
         $file = __DIR__ . '/performance-manifest.json';
         if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 524288
-            || hash_file( 'sha256', $file ) !== 'eab3094f7555367d7a9ab036645837b0767f9d03af7123364fc0e899f618aa80' ) { return null; }
+            || hash_file( 'sha256', $file ) !== 'edcab266f64ce575f8b5fabda0945de767c7d8674cc99f3d0bae7edae6d1190c' ) { return null; }
         $data = json_decode( file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR );
         if ( ! is_array( $data ) || ( $data['version'] ?? null ) !== 1
-            || count( $data['inputs'] ?? array() ) !== 19 || count( $data['members'] ?? array() ) !== 5
+            || count( $data['inputs'] ?? array() ) !== 24 || count( $data['members'] ?? array() ) !== 5
             || array_keys( $data['styles'] ?? array() ) !== array( 'font-resilience.css', 'consent.css' ) ) { return null; }
         $groups = array( array( $data['inputs'], dirname( __DIR__ ) . '/' ), array( $data['members'], __DIR__ . '/' ) );
         foreach ( $groups as $group ) {
