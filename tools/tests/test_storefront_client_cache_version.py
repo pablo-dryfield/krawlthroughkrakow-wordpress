@@ -4,6 +4,7 @@ import hashlib,json,shutil,subprocess,tempfile,unittest
 
 ROOT=Path(__file__).resolve().parents[2]
 PLUGIN=ROOT/'staging/wp-content/plugins/ktk-storefront'
+LEGACY_CLIENT=ROOT/'tools/fixtures/storefront-react-9c3686ca8fd6.js'
 BLOCK="""		// Retire the staging URL briefly cached with the rejected transport response.
 		if ( '9c3686ca8fd6' === $js_version && function_exists( 'site_url' )
 			&& home_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'
@@ -25,17 +26,20 @@ class ClientCacheVersionTests(unittest.TestCase):
 
     def test_exact_whole_class_inverse_preserves_all_other_code(self):
         self.sources()
-        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca')
+        self.assertEqual(hashlib.sha256(LEGACY_CLIENT.read_bytes()).hexdigest(),'9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca')
+        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'9a72f30aa13cf4b5120ce90e04330ed504b2f2b5cc806ca95c4317cf3d1e9260')
         self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.css').read_bytes()).hexdigest(),'8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef')
 
     def enqueue(self,source,context=None):
         parent=Path(tempfile.gettempdir()).resolve();owned=Path(tempfile.mkdtemp(prefix='ktk-client-version-',dir=parent)).resolve()
-        c={'home':'https://krawlthroughkrakow.com/staging/','site':'https://krawlthroughkrakow.com/staging/','assetURL':'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/','path':'pub-crawl-28','future':False,**(context or {})}
+        c={'home':'https://krawlthroughkrakow.com/staging/','site':'https://krawlthroughkrakow.com/staging/','assetURL':'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/','path':'pub-crawl-28','future':False,'currentClient':False,**(context or {})}
         try:
             (owned/'includes').mkdir();(owned/'assets').mkdir()
             (owned/'includes/class-ktk-storefront.php').write_bytes(source)
             shutil.copyfile(PLUGIN/'includes/class-ktk-storefront-public-content.php',owned/'includes/class-ktk-storefront-public-content.php')
-            for name in ['storefront.js','storefront.css']:shutil.copyfile(PLUGIN/'assets'/name,owned/'assets'/name)
+            for name in ['storefront.js','storefront.css']:
+                origin=LEGACY_CLIENT if name=='storefront.js'and not c['currentClient']else PLUGIN/'assets'/name
+                shutil.copyfile(origin,owned/'assets'/name)
             if c['future']:(owned/'assets/storefront.js').write_bytes(b'/* future reviewed client fixture */\n')
             php=r'''<?php
 $c=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR);
@@ -59,7 +63,7 @@ echo json_encode(['scripts'=>$GLOBALS['scripts']??[],'styles'=>$GLOBALS['styles'
 
     def test_actual_enqueue_only_versions_the_reviewed_staging_client(self):
         before,after=self.sources()
-        cases=[({},True),({'path':''},True),({'path':'cart'},True),({'path':'checkout/success'},True),({'home':'https://krawlthroughkrakow.com/','site':'https://krawlthroughkrakow.com/','assetURL':'https://krawlthroughkrakow.com/wp-content/plugins/ktk-storefront/'},False),({'site':'https://other.example/'},False),({'assetURL':'https://other.example/plugin/'},False),({'future':True},False)]
+        cases=[({},True),({'path':''},True),({'path':'cart'},True),({'path':'checkout/success'},True),({'home':'https://krawlthroughkrakow.com/','site':'https://krawlthroughkrakow.com/','assetURL':'https://krawlthroughkrakow.com/wp-content/plugins/ktk-storefront/'},False),({'site':'https://other.example/'},False),({'assetURL':'https://other.example/plugin/'},False),({'future':True},False),({'currentClient':True},False)]
         for context,changes in cases:
             with self.subTest(context=context):
                 a=self.enqueue(before,context);b=self.enqueue(after,context)

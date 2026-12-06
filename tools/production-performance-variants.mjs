@@ -101,7 +101,14 @@ export function productionTagLoading(source){
 
 /** Only the two catalog-path checks change; payment/confirmation and GA4 code stay exact. */
 export function productionLegacyJS(source){
- const before=String.raw`if(c.origin!=="https://krawlthroughkrakow.com"||d.origin!==c.origin||d.pathname.replace(/\/+$/,"")!=="/staging/store2"||c.pathname.replace(/\/+$/,"")!=="/staging/store2"||!c.hash.startsWith("#!"))return null;`;
+ // The unchanged legacy mapper has different local names in the two reviewed builds.
+ const anchors=[
+  String.raw`if(c.origin!=="https://krawlthroughkrakow.com"||d.origin!==c.origin||d.pathname.replace(/\/+$/,"")!=="/staging/store2"||c.pathname.replace(/\/+$/,"")!=="/staging/store2"||!c.hash.startsWith("#!"))return null;`,
+  String.raw`if(r.origin!=="https://krawlthroughkrakow.com"||n.origin!==r.origin||n.pathname.replace(/\/+$/,"")!=="/staging/store2"||r.pathname.replace(/\/+$/,"")!=="/staging/store2"||!r.hash.startsWith("#!"))return null;`,
+ ];
+ const matches=anchors.filter(anchor=>source.includes(anchor));
+ if(matches.length!==1)throw Error('One reviewed legacy mapper required');
+ const before=matches[0];
  return exact(source,before,before.replaceAll('"/staging/store2"','"/store2"'));
 }
 
