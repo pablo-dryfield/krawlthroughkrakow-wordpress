@@ -33,6 +33,17 @@ test('existing SDK and owned static resources remain allowed',()=>{
  assert.equal(classify('https://krawlthroughkrakow.com/staging/wp-content/mu-plugins/ktk-consent-assets/consent.js?v=1','GET','script',urls.nye),'allowed');
  assert.equal(classify('https://krawlthroughkrakow.com/staging/wp-json/ktk-storefront/v1/products/nye-pub-crawl-32','GET','fetch',urls.nye),'allowed-readonly-api');
 });
+
+test('real static Cloudflare SDK is measured without enabling RUM or neighboring endpoints',()=>{
+ const sdk='https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092';
+ for(const env of['staging','production'])for(const target of Object.values(nyeLabTargets(env))){
+  for(const method of['GET','HEAD'])assert.equal(classify(sdk,method,'script',target),'allowed');
+  for(const method of['POST','PUT','PATCH','DELETE','OPTIONS'])assert.equal(classify(sdk,method,'script',target),'blocked-write');
+  for(const suffix of['?collect=1','#fragment','/extra'])assert(!classify(sdk+suffix,'GET','script',target).startsWith('allowed'));
+  for(const type of['fetch','xhr','ping','image','document'])assert(!classify(sdk,'GET',type,target).startsWith('allowed'));
+  for(const method of['GET','POST'])for(const type of['fetch','xhr','ping'])assert(!classify('https://krawlthroughkrakow.com/cdn-cgi/rum',method,type,target).startsWith('allowed'));
+ }
+});
 const rows=()=>['mobile','desktop'].flatMap(device=>['home','nye'].flatMap(route=>[1,2,3].map(run=>({device,route,run,score:99,LCP:1000,FCP:500,TBT:50,CLS:0,bytes:500000,benchmark:1900}))));
 test('frozen assessment requires every sample and retains failed targets',()=>{
  assert(assessNyeLab(rows()).passed);assert.throws(()=>assessNyeLab(rows().slice(1)),/Three unique/);

@@ -2972,7 +2972,7 @@
         "explicit public entry",
         "declared sitemap"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/",
@@ -2989,10 +2989,88 @@
         "h1Count": 1,
         "schemaJSONValid": true
       },
-      "mobile": null,
-      "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null
+      "mobile": {
+        "score": 93.5,
+        "LCP": 2345.8915,
+        "FCP": 1433.2692500000003,
+        "TBT": 244.2500000000001,
+        "CLS": 0.003788558833417876,
+        "bytes": 501082.5,
+        "benchmark": 2373.25
+      },
+      "desktop": {
+        "score": 100.0,
+        "LCP": 637.73325,
+        "FCP": 360.33975,
+        "TBT": 20.0,
+        "CLS": 0.008148911179698216,
+        "bytes": 728463.0,
+        "benchmark": 2340.75
+      },
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Six native staging homepage documents retain body, links, single H1, canonical, noindex and SEO controls. Technical preservation only; no production/account/ranking certification.",
+        "evidence": "native-functional-v3/REPORT.json"
+      },
+      "verifiedDelivery": 141,
+      "performanceAccepted": false,
+      "performanceGaps": [
+        "Homepage mobile score95 and TBT200ms aims still fail; full-route acceptance remains0/143. Every final mobile LCP sample is below2.5s, and CLS is low. All12 final runs pass font-display, unused-CSS and owned CSS/JS minification audits. Three required external CSS sheets remain with zero estimated render-blocking FCP/LCP gain in this cohort. Google SDK unused-code/source-map and Cloudflare cache/polyfill costs remain with current tracking preserved. Logo trials are unadopted under visual/alpha constraints and zero estimated current LCP/FCP gain. Continue owned startup/layout analysis on Home first, then apply route-specific checks to Store/experiences and unfinished NYE/site work. Production remains unchanged; no field INP, ranking, conversion or universal100-score claim."
+      ],
+      "currentStagingApplication": {
+        "sourceCommit": "7255b317f78c10c9007333a244ebf030828f6fa5",
+        "runtimeFiles": 8,
+        "originalAssetsRemain": true,
+        "preservedTrackingBookingConsent": true,
+        "evidence": "HOMEPAGE-WARNINGS-DELIVERY.md"
+      },
+      "homepageWarningDelivery": {
+        "delivery": 141,
+        "sourceCommit": "7255b317f78c10c9007333a244ebf030828f6fa5",
+        "samples": 48,
+        "pooledSamplesPerDevicePerPhase": 6,
+        "currentSamples": 12,
+        "warnings": {
+          "render-blocking-insight": {
+            "pass": 0,
+            "samples": 12,
+            "maxNumericValue": 0,
+            "maxEstimatedLCPms": 0
+          },
+          "font-display-insight": {
+            "pass": 12,
+            "samples": 12,
+            "maxNumericValue": 0,
+            "maxEstimatedLCPms": 0
+          },
+          "unused-css-rules": {
+            "pass": 12,
+            "samples": 12,
+            "maxNumericValue": 0,
+            "maxEstimatedLCPms": 0
+          },
+          "unminified-css": {
+            "pass": 12,
+            "samples": 12,
+            "maxNumericValue": 0,
+            "maxEstimatedLCPms": 0
+          },
+          "unminified-javascript": {
+            "pass": 12,
+            "samples": 12,
+            "maxNumericValue": 0,
+            "maxEstimatedLCPms": 0
+          },
+          "server-response-time": {
+            "pass": 12,
+            "samples": 12,
+            "maxNumericValue": 92,
+            "maxEstimatedLCPms": 0
+          }
+        },
+        "performanceAccepted": false,
+        "evidence": "HOMEPAGE-WARNINGS-DELIVERY.md"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/2017/12/13/the-ultimate-guide-to-the-best-bars-and-clubs-in-krakow/",
@@ -7673,7 +7751,7 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 27,
+  "stagingDeliveriesInProgramme": 28,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
     "sourceCommit": "41247347b771cc30e6c10a9ed94e704079f3ebb9",

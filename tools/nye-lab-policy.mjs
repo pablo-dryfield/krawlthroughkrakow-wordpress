@@ -21,6 +21,10 @@ export function nyeLabClassification(raw, method, type, target) {
   // Google SDK endpoints61/56 send destination/page/sequence diagnostics as an
   // image. Keep the observed gateway telemetry blocked, not a required asset.
   if (u.origin === ORIGIN && ['/9z78/td', '/9z78/a'].includes(u.pathname) && type === 'image') return 'blocked-collection';
+  // Measure the real static SDK, while still blocking its /cdn-cgi/rum writes.
+  // This precedes the general beacon/collection deny, which previously hid it.
+  if (u.origin === 'https://static.cloudflareinsights.com' && type === 'script'
+    && !u.search && !u.hash && /^\/beacon\.min\.js\/v[a-f0-9]{32}[0-9]{13}$/.test(u.pathname)) return 'allowed';
   if (['fetch', 'xhr', 'ping', 'eventsource', 'websocket'].includes(type)) return 'blocked-dynamic';
   if (/(?:collect|conversion|\/tr\/?$|\/rum\/?$|csdata|\/beacon|\/ping\/?$|c\.gif)/i.test(u.pathname)) return 'blocked-collection';
   if (u.href === target && type === 'document') return 'allowed';
@@ -30,7 +34,6 @@ export function nyeLabClassification(raw, method, type, target) {
   }
   if (u.hostname === 'www.googletagmanager.com' && ['/gtm.js', '/gtag/js'].includes(u.pathname) && type === 'script') return 'allowed';
   if (['embeds.iubenda.com', 'cdn.iubenda.com'].includes(u.hostname) && type === 'script' && u.pathname.endsWith('.js')) return 'allowed';
-  if (u.hostname === 'static.cloudflareinsights.com' && type === 'script' && u.pathname.includes('/beacon.min.js/')) return 'allowed';
   return 'blocked-unknown';
 }
 
