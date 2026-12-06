@@ -1,3 +1,5 @@
+> Verified closure: [staging delivery139](NYE-POLICY-SNAPSHOT-DELIVERY.md) retains the policy correction and fully restores the prior inline font. The external-font trial is rejected; no new restored speed gain is claimed. Historical proposals and failed observations remain below.
+
 > Rejected by the matched native run: mobile 85 / LCP 3.423262 s. Recover the prior font delivery while retaining the policy fix; see [the recovery candidate](NYE-FONT-RESTORE-CANDIDATE.md). Historical proposal and failed results remain.
 
 > Installed on staging from 1ab8cf90, but unaccepted. A real desktop no-JavaScript policy omission stopped timing; see [the request-snapshot correction](NYE-POLICY-SNAPSHOT-CANDIDATE.md). The text below retains the earlier local proposal.

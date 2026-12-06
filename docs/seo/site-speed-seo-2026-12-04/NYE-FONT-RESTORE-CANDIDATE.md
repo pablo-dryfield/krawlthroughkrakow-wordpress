@@ -1,3 +1,5 @@
+> Verified closure: [staging delivery139](NYE-POLICY-SNAPSHOT-DELIVERY.md) retains the policy correction and fully restores the prior inline font. The external-font trial is rejected; no new restored speed gain is claimed. Historical proposals and failed observations remain below.
+
 # External-font trial rejected; retain the policy consistency fix
 
 Status: exact inline-font renderer restored locally, not yet restored on staging. Staging currently holds 5ddc9eca: the complete external-font trial plus the independently verified request-local policy correction. Keep that policy correction; recover only the font delivery. No new delivery or route acceptance is counted. Both roadmaps remain revision 218 with 138 staging deliveries, eleven production releases, 152 records and fully accepted 0/143.

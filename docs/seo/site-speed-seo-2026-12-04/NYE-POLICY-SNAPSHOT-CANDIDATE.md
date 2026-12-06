@@ -1,3 +1,5 @@
+> Verified closure: [staging delivery139](NYE-POLICY-SNAPSHOT-DELIVERY.md) retains the policy correction and fully restores the prior inline font. The external-font trial is rejected; no new restored speed gain is claimed. Historical proposals and failed observations remain below.
+
 > Installed from 5ddc9eca and verified for consistent policy rendering. The combined font experiment fails native timing; keep this policy correction while [recovering only font delivery](NYE-FONT-RESTORE-CANDIDATE.md). No new delivery or timing success is counted yet.
 
 # NYE policy snapshot correction before font acceptance

@@ -2366,10 +2366,10 @@
       },
       "seoAcceptance": {
         "passed": true,
-        "scope": "25 native public documents retain previous title/description/schema/forms/canonical/headings and staging noindex. No production/account/ranking certification.",
-        "evidence": "NYE-VIEWPORT-PUBLIC-DOCUMENTS-AFTER-V2.json"
+        "scope": "25 native public documents retain previous SEO/forms/noindex and all24 original policy sections after recovery. No production/account/ranking certification.",
+        "evidence": "NYE-FONT-RESTORE-PUBLIC-DOCUMENTS-AFTER-V2.json"
       },
-      "verifiedDelivery": 138,
+      "verifiedDelivery": 139,
       "baselineCohort": {
         "run": 47453070168,
         "sourceCommit": "edb8f620b1c2311a8c88e03cdd4bff5c80f2e51c",
@@ -2378,6 +2378,7 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
+        "This is a correctness/recovery delivery, not a new speed gain. No new timing cohort is run after restoration. The last measurement of the retained font configuration remains the earlier 91 / LCP 2.5219505 s / TBT 277.1815 ms / CLS 0 cohort from 641249fb; it is not a measurement of the later policy correction. Its LCP, blocking, score and relative gaps remain. The rejected 85-score external-font trial is retained and marked inactive. Fully accepted routes remain 0/143. Continue measured startup/API work and the remaining public routes after consolidated NYE source closure, without unchanged-code score fishing or relaxed thresholds. Production, protected behavior/accounts/security/cache scope, D08, retained recovery and owner-discarded decisions remain.",
         "Five of eight frozen homepage-relative checks and only one of four absolute mobile aims pass. Mobile LCP remains 21.9505 ms above 2.5 s, TBT is 77.1815 ms above 200 ms, and score 91 is below 95. Relative mobile LCP, blocking and score also fail. This is a qualified resource/loading delivery, not accepted NYE performance. Fully accepted routes remain 0/143. Continue measured font/startup work without unchanged-code score fishing or relaxed thresholds, then consolidated NYE source closure and the remaining routes. Pub Crawl cold/cookie-preserving API and strict parity gaps remain. Production, attribution/booking/forms/functional consent, security/cache/account boundaries, D08, retained recovery and owner-discarded decisions stay protected.",
         "The early NYE cover-preload trial from 0e91bd3a is rejected and fully rolled back. Staging again equals the retained round-two application 3007b2df, whose last matched medians were mobile 96 / LCP 2.5594545 s and desktop 100. No new website delivery, route acceptance or performance success is counted. All three native mobile traces download both the 51,133-byte 720 px cover and the 80,469-byte 1000 px cover. The hint appears before the viewport declaration. The previous viewport checks used desktop layout at narrow widths and missed this. Real mobile layout emulation reproduces the duplicate before any screenshot or gallery interaction. Moving only the hint after the unchanged viewport declaration eliminates the duplicate in the private prototype: 243 checks / 17 views pass, including one matching cover request before screenshots, no-JavaScript and original-format fallback. This correction is local, not installed or accepted. The retained staging version still misses the absolute 2.5 s mobile LCP target by 59.4545 ms. Fully accepted routes remain 0/143. Continue the corrected viewport-order candidate, then the consolidated NYE source workflow and wider site programme. Production, attribution/booking/forms/functional consent, accounts/cache/security configuration, D08, retained recovery data and owner-discarded decisions remain protected.",
         "All eight frozen homepage-relative checks pass; three of four absolute mobile aims pass. Mobile LCP remains 59.4545 ms above 2.5 s, so NYE performance is not accepted. Fully accepted routes remain 0/143. Next investigate a matching early responsive cover preload: native desktop unnecessarily fetches the original cover as well as AVIF, while mobile discovers its cover after a large head. This is measured discovery evidence, not a delivered preload or guaranteed gain. Continue NYE before consolidated source closure. Pub Crawl cold/cookie-preserving API and earlier strict parity gaps remain. Production, attribution/booking/forms/functional consent, accounts/security/cache configuration, D08, retained recovery and owner-discarded decisions stay protected.",
@@ -2641,55 +2642,103 @@
           "absolutePassCount": 1,
           "performanceAccepted": false,
           "rolledBack": false
+        },
+        {
+          "ciRun": 47645972074,
+          "sourceCommit": "13465be63a0ae847ff781b16cf6cdd44e98a8140",
+          "installedApplicationCommit": "5ddc9eca6f4e63be70b9637fad6fc1149321e887",
+          "mobile": {
+            "score": 85,
+            "LCP": 3423.2619999999997,
+            "FCP": 1249.678,
+            "TBT": 251.50000000000023,
+            "CLS": 0,
+            "bytes": 657531,
+            "benchmark": 2498.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 793.9985,
+            "FCP": 382.63750000000005,
+            "TBT": 4.999999999999943,
+            "CLS": 0,
+            "bytes": 896132,
+            "benchmark": 2463.5
+          },
+          "matchedHomeMobile": {
+            "score": 96,
+            "LCP": 2051.9155,
+            "FCP": 1260.8854999999999,
+            "TBT": 201.1875,
+            "CLS": 0.00619588116323832,
+            "bytes": 519520,
+            "benchmark": 2491
+          },
+          "matchedHomeDesktop": {
+            "score": 99,
+            "LCP": 828.784,
+            "FCP": 371.2855,
+            "TBT": 8.500000000000057,
+            "CLS": 0.007929110045822023,
+            "bytes": 747005,
+            "benchmark": 2518
+          },
+          "activeOnStaging": false,
+          "evidence": "NYE-POLICY-SNAPSHOT-DELIVERY.md",
+          "scope": "Rejected external-font trial; exact prior font delivery restored while retaining the policy consistency fix. All samples remain. No restored timing gain.",
+          "relativePassCount": 5,
+          "absolutePassCount": 1,
+          "performanceAccepted": false,
+          "rolledBack": true
         }
       ],
       "latestMeasuredAttempt": {
-        "ciRun": 47639979833,
+        "ciRun": 47645972074,
         "sourceCommit": "13465be63a0ae847ff781b16cf6cdd44e98a8140",
-        "installedApplicationCommit": "641249fb7ce2f1954c6fe80ff6aa0e5261e59dc3",
+        "installedApplicationCommit": "5ddc9eca6f4e63be70b9637fad6fc1149321e887",
         "mobile": {
-          "score": 91,
-          "LCP": 2521.9505000000004,
-          "FCP": 1538.2515,
-          "TBT": 277.18150000000014,
+          "score": 85,
+          "LCP": 3423.2619999999997,
+          "FCP": 1249.678,
+          "TBT": 251.50000000000023,
           "CLS": 0,
-          "bytes": 657638,
-          "benchmark": 2543.5
+          "bytes": 657531,
+          "benchmark": 2498.5
         },
         "desktop": {
           "score": 100,
-          "LCP": 792.8140000000001,
-          "FCP": 464.06399999999996,
-          "TBT": 6,
+          "LCP": 793.9985,
+          "FCP": 382.63750000000005,
+          "TBT": 4.999999999999943,
           "CLS": 0,
-          "bytes": 896210,
-          "benchmark": 2539
+          "bytes": 896132,
+          "benchmark": 2463.5
         },
         "matchedHomeMobile": {
           "score": 96,
-          "LCP": 2190.5125,
-          "FCP": 1303.3125,
-          "TBT": 197.64999999999986,
+          "LCP": 2051.9155,
+          "FCP": 1260.8854999999999,
+          "TBT": 201.1875,
           "CLS": 0.00619588116323832,
-          "bytes": 519461,
-          "benchmark": 2385.5
+          "bytes": 519520,
+          "benchmark": 2491
         },
         "matchedHomeDesktop": {
-          "score": 100,
-          "LCP": 665.1105,
-          "FCP": 369.25849999999997,
-          "TBT": 4.5,
-          "CLS": 0.007914694714414966,
-          "bytes": 746818,
-          "benchmark": 2508
+          "score": 99,
+          "LCP": 828.784,
+          "FCP": 371.2855,
+          "TBT": 8.500000000000057,
+          "CLS": 0.007929110045822023,
+          "bytes": 747005,
+          "benchmark": 2518
         },
-        "activeOnStaging": true,
-        "evidence": "NYE-VIEWPORT-PRELOAD-DELIVERY.md",
-        "scope": "Qualified responsive discovery/resource delivery. All slow and worse timing samples remain; performance targets fail.",
+        "activeOnStaging": false,
+        "evidence": "NYE-POLICY-SNAPSHOT-DELIVERY.md",
+        "scope": "Rejected external-font trial; exact prior font delivery restored while retaining the policy consistency fix. All samples remain. No restored timing gain.",
         "relativePassCount": 5,
         "absolutePassCount": 1,
         "performanceAccepted": false,
-        "rolledBack": false
+        "rolledBack": true
       },
       "coverThemeRefinementDelivery": {
         "delivery": 137,
@@ -2790,13 +2839,14 @@
           "bytes": 746818,
           "benchmark": 2508
         },
-        "activeOnStaging": true,
+        "activeOnStaging": false,
         "evidence": "NYE-VIEWPORT-PRELOAD-DELIVERY.md",
-        "scope": "Qualified responsive discovery/resource delivery. All slow and worse timing samples remain; performance targets fail.",
+        "scope": "Last measured retained font configuration only. Later main-policy correction is verified functionally but has no new timing cohort.",
         "relativePassCount": 5,
         "absolutePassCount": 1,
         "performanceAccepted": false,
-        "rolledBack": false
+        "rolledBack": false,
+        "representsCurrentApplication": false
       },
       "coverPreloadRejectedTrial": {
         "sourceCommit": "0e91bd3ae1afb30769e8ce9ac99e1e94b1dc885e",
@@ -2863,6 +2913,28 @@
         },
         "performanceAccepted": false,
         "evidence": "NYE-VIEWPORT-PRELOAD-DELIVERY.md"
+      },
+      "currentStagingApplication": {
+        "sourceCommit": "f49c873f7ddf55b7785abcaeecd384944f5459e5",
+        "catalogueRendererSHA256": "76d74b84bea4e626ab5a36f4582344d53ff6086bdee94805dab7137bbce19262",
+        "mainSHA256": "93769c5d94662bf721c5fe339b43b09894e8cdb2197adb7ba61bbaa0ff38ae9f",
+        "policyConsistencyVerified": true,
+        "exactPriorFontDeliveryRestored": true,
+        "newTimingCohort": null,
+        "performanceAccepted": false,
+        "evidence": "NYE-POLICY-SNAPSHOT-DELIVERY.md"
+      },
+      "policySnapshotDelivery": {
+        "delivery": 139,
+        "sourceCommit": "f49c873f7ddf55b7785abcaeecd384944f5459e5",
+        "netRuntimePathsChangedSinceDelivery138": 1,
+        "otherExistingApplicationPathsExact": 3043,
+        "nativeChecks": 287,
+        "nativeViews": 15,
+        "providerStates": 16,
+        "rejectedFontRun": 47645972074,
+        "performanceAccepted": false,
+        "evidence": "NYE-POLICY-SNAPSHOT-DELIVERY.md"
       }
     },
     {
@@ -7574,6 +7646,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 25,
+  "stagingDeliveriesInProgramme": 26,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
