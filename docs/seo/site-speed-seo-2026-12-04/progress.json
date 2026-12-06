@@ -2366,10 +2366,10 @@
       },
       "seoAcceptance": {
         "passed": true,
-        "scope": "25 native public documents retain previous SEO/forms/noindex and all24 original policy sections after recovery. No production/account/ranking certification.",
-        "evidence": "NYE-FONT-RESTORE-PUBLIC-DOCUMENTS-AFTER-V2.json"
+        "scope": "25 native public documents retain all previous SEO/forms/noindex and24original policies. No production/account/ranking certification.",
+        "evidence": "NYE-API-FINAL-PUBLIC-DOCUMENTS-AFTER-V2.json"
       },
-      "verifiedDelivery": 139,
+      "verifiedDelivery": 140,
       "baselineCohort": {
         "run": 47453070168,
         "sourceCommit": "edb8f620b1c2311a8c88e03cdd4bff5c80f2e51c",
@@ -2378,6 +2378,7 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
+        "Whole-page acceptance remains0/143. No new whole-page lab cohort is claimed for this API delivery. The earlier retained-font91/LCP2.522s/TBT277.1815ms cohort predates the policy/API changes; the rejected85-score external-font trial stays rejected. Initial device misses take0.783–0.915s, natural-expiry reads1.596–1.895s, controlled post-purge misses0.887–1.257s and cookie/private contexts retain the origin path. Existing automatic product-directory prefix invalidation covers the child URL; no real product edit or OmniLodge production/worker change is performed. Store catalogue and other product APIs are not covered by the new NYE rules. Continue current matched homepage/product measurements and remaining routes; no threshold, field, ranking or conversion criterion is waived.",
         "This is a correctness/recovery delivery, not a new speed gain. No new timing cohort is run after restoration. The last measurement of the retained font configuration remains the earlier 91 / LCP 2.5219505 s / TBT 277.1815 ms / CLS 0 cohort from 641249fb; it is not a measurement of the later policy correction. Its LCP, blocking, score and relative gaps remain. The rejected 85-score external-font trial is retained and marked inactive. Fully accepted routes remain 0/143. Continue measured startup/API work and the remaining public routes after consolidated NYE source closure, without unchanged-code score fishing or relaxed thresholds. Production, protected behavior/accounts/security/cache scope, D08, retained recovery and owner-discarded decisions remain.",
         "Five of eight frozen homepage-relative checks and only one of four absolute mobile aims pass. Mobile LCP remains 21.9505 ms above 2.5 s, TBT is 77.1815 ms above 200 ms, and score 91 is below 95. Relative mobile LCP, blocking and score also fail. This is a qualified resource/loading delivery, not accepted NYE performance. Fully accepted routes remain 0/143. Continue measured font/startup work without unchanged-code score fishing or relaxed thresholds, then consolidated NYE source closure and the remaining routes. Pub Crawl cold/cookie-preserving API and strict parity gaps remain. Production, attribution/booking/forms/functional consent, security/cache/account boundaries, D08, retained recovery and owner-discarded decisions stay protected.",
         "The early NYE cover-preload trial from 0e91bd3a is rejected and fully rolled back. Staging again equals the retained round-two application 3007b2df, whose last matched medians were mobile 96 / LCP 2.5594545 s and desktop 100. No new website delivery, route acceptance or performance success is counted. All three native mobile traces download both the 51,133-byte 720 px cover and the 80,469-byte 1000 px cover. The hint appears before the viewport declaration. The previous viewport checks used desktop layout at narrow widths and missed this. Real mobile layout emulation reproduces the duplicate before any screenshot or gallery interaction. Moving only the hint after the unchanged viewport declaration eliminates the duplicate in the private prototype: 243 checks / 17 views pass, including one matching cover request before screenshots, no-JavaScript and original-format fallback. This correction is local, not installed or accepted. The retained staging version still misses the absolute 2.5 s mobile LCP target by 59.4545 ms. Fully accepted routes remain 0/143. Continue the corrected viewport-order candidate, then the consolidated NYE source workflow and wider site programme. Production, attribution/booking/forms/functional consent, accounts/cache/security configuration, D08, retained recovery data and owner-discarded decisions remain protected.",
@@ -2915,14 +2916,15 @@
         "evidence": "NYE-VIEWPORT-PRELOAD-DELIVERY.md"
       },
       "currentStagingApplication": {
-        "sourceCommit": "f49c873f7ddf55b7785abcaeecd384944f5459e5",
-        "catalogueRendererSHA256": "76d74b84bea4e626ab5a36f4582344d53ff6086bdee94805dab7137bbce19262",
+        "sourceCommit": "41247347b771cc30e6c10a9ed94e704079f3ebb9",
+        "catalogueRendererSHA256": "83165230cd53ecc4afeeaa3dc4c8e4da33329eae931cba62ea31089e2b128f78",
         "mainSHA256": "93769c5d94662bf721c5fe339b43b09894e8cdb2197adb7ba61bbaa0ff38ae9f",
+        "compiledClientSHA256": "1892f9126c629224e8a7270db8b418f2040f9a93386778d06c6f1452eb5c546b",
         "policyConsistencyVerified": true,
         "exactPriorFontDeliveryRestored": true,
         "newTimingCohort": null,
         "performanceAccepted": false,
-        "evidence": "NYE-POLICY-SNAPSHOT-DELIVERY.md"
+        "evidence": "NYE-API-CACHE-DELIVERY.md"
       },
       "policySnapshotDelivery": {
         "delivery": 139,
@@ -2935,6 +2937,31 @@
         "rejectedFontRun": 47645972074,
         "performanceAccepted": false,
         "evidence": "NYE-POLICY-SNAPSHOT-DELIVERY.md"
+      },
+      "apiCacheDelivery": {
+        "delivery": 140,
+        "warmGETSamples": 10,
+        "medianWarmMs": 62.15854999027215,
+        "minWarmMs": 56.01030000252649,
+        "maxWarmMs": 93.93829997861758,
+        "originalBaselineSamples": 3,
+        "medianOriginalBaselineMs": 795.1971000002231,
+        "cacheProtocolResponses": 23,
+        "originalAliasComparisons": 12,
+        "bodyBytes": 4801,
+        "traceCases": 14,
+        "allNativeSamplesRetained": true,
+        "scope": "Request elapsed times from this computer, declared desktop/mobile cache variants. No throttled phone, LCP, INP, ranking, conversion or universal latency claim.",
+        "sourceCommit": "41247347b771cc30e6c10a9ed94e704079f3ebb9",
+        "runtimeFiles": 4,
+        "otherExistingApplicationPathsExact": 3038,
+        "browserChecks": 359,
+        "browserViews": 17,
+        "providerViews": 16,
+        "cloudflareRuleVersion": "28",
+        "fiveOriginalRulesExact": true,
+        "performanceAccepted": false,
+        "evidence": "NYE-API-CACHE-DELIVERY.md"
       }
     },
     {
@@ -7646,6 +7673,18 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 26,
-  "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
+  "stagingDeliveriesInProgramme": 27,
+  "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
+  "currentSharedStagingStorefrontApplication": {
+    "sourceCommit": "41247347b771cc30e6c10a9ed94e704079f3ebb9",
+    "catalogueRendererSHA256": "83165230cd53ecc4afeeaa3dc4c8e4da33329eae931cba62ea31089e2b128f78",
+    "mainSHA256": "93769c5d94662bf721c5fe339b43b09894e8cdb2197adb7ba61bbaa0ff38ae9f",
+    "compiledClientSHA256": "1892f9126c629224e8a7270db8b418f2040f9a93386778d06c6f1452eb5c546b",
+    "policyConsistencyVerified": true,
+    "exactPriorFontDeliveryRestored": true,
+    "newTimingCohort": null,
+    "performanceAccepted": false,
+    "evidence": "NYE-API-CACHE-DELIVERY.md",
+    "scope": "Current shared client/manifest on25catalogue/product documents; exact preservation bindings on Pub Crawl/NYE. Other per-route source records remain dated evidence rather than new timing acceptance."
+  }
 }
