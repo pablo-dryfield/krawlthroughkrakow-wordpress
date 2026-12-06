@@ -72,6 +72,33 @@ final class KTK_Storefront_Catalog_View {
             || ! defined( 'KTK_STOREFRONT_URL' ) || KTK_STOREFRONT_URL !== 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/' );
     }
 
+
+    /** Source-reviewed Pub Crawl supplies native media hints; retain existing filter values elsewhere. */
+    public static function product_native_loading( $enabled ) {
+        if ( true !== $enabled ) { return $enabled; }
+        try {
+            if ( ! self::product_request_eligible() || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
+                || ! in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/store2/pub-crawl-28', '/staging/store2/pub-crawl-28/' ), true )
+                || ! empty( $_GET ) || ! empty( $_COOKIE ) || ! function_exists( 'ktk_consent_bundle_ready' )
+                || true !== ktk_consent_bundle_ready() || null === self::templates() ) { return $enabled; }
+            foreach ( array( 'QUERY_STRING', 'HTTP_COOKIE', 'HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION', 'HTTP_X_WP_NONCE', 'HTTP_ORIGIN' ) as $header ) {
+                if ( ( $_SERVER[$header] ?? '' ) !== '' ) { return $enabled; }
+            }
+            // These sources own every current gallery/description/media path on this route.
+            $root = dirname( __DIR__ );
+            $sources = array(
+                '/assets/storefront.js' => array( 451936, '9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca' ),
+                '/assets/storefront.css' => array( 87008, '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef' ),
+                '/includes/class-ktk-storefront-public-content.php' => array( 16913, 'e3aa7accfcac91928d3343dbbd0cb0b84b98bf75f81af29f3b8483392cad878d' ),
+            );
+            foreach ( $sources as $name => $entry ) {
+                $file = $root . $name;
+                if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) !== $entry[0] || hash_file( 'sha256', $file ) !== $entry[1] ) { return $enabled; }
+            }
+            return false;
+        } catch ( Throwable $error ) { return $enabled; }
+    }
+
     public static function native_images( $enabled ) {
         // Rocket removes loading="lazy" from excluded images. This exact
         // catalogue already supplies native hints; other requests stay intact.

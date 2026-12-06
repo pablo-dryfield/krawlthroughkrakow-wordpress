@@ -25,6 +25,11 @@ export function staticAssetFailure(raw, type, status, headers = {}, requestHeade
   return {url: url.origin + url.pathname, type, status, headers: publicHeaders, requestHeaders: publicRequestHeaders};
 }
 export function publicAssetBodyMarkers(body) {
-  return ['Imunify360', 'imunify', 'captcha', 'cloudflare', 'Access denied', 'Unsupported Media Type', 'Bot verification']
+  // Return only this fixed vocabulary. Challenge HTML can contain opaque tokens;
+  // never record its arbitrary title, text, script URLs or raw response body.
+  return ['Imunify360', 'imunify', 'captcha', 'cloudflare', 'Access denied', 'Unsupported Media Type', 'Bot verification',
+    '<!doctype html', '<html', '<title', 'One moment, please', 'Just a moment',
+    'Checking your browser', 'Enable JavaScript', 'JavaScript is required',
+    'Making sure you', 'not a bot', 'DDoS-Guard', 'BitNinja', 'BotGuard', 'Sucuri', 'LiteSpeed']
     .filter(marker => body.toLowerCase().includes(marker.toLowerCase()));
 }

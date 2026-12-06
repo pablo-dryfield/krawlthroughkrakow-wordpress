@@ -18,6 +18,14 @@ test('static HTML impostors and failed images are diagnosed without retaining co
  assert.equal(staticAssetFailure(url,'fetch',500,{}),null);
  assert.deepEqual(publicAssetBodyMarkers('<h1>Imunify360</h1> secret-cookie=never-retain'),['Imunify360','imunify']);
 });
+
+test('challenge diagnostics expose only fixed public markers and never arbitrary challenge data',()=>{
+ const body='<!DOCTYPE html><html><title>One moment, please: private-title-token</title><script src="/private-token?secret=hidden">opaque-secret</script><p>Enable JavaScript</p></html>';
+ assert.deepEqual(publicAssetBodyMarkers(body),['<!doctype html','<html','<title','One moment, please','Enable JavaScript']);
+ assert.deepEqual(publicAssetBodyMarkers('<title>private-title-token</title>'),['<title']);
+ assert.deepEqual(publicAssetBodyMarkers('opaque-secret'),[]);
+ assert.deepEqual(publicAssetBodyMarkers('<html><title>Making sure you are not a bot!</title>'),['<html','<title','Making sure you','not a bot']);
+});
 test('all143 final public destinations are available; aliases cannot add an arbitrary target',()=>{
  const paths=publicLabPaths(inventory);assert.equal(paths.size,143);
  for(const path of paths)for(const env of['staging','production']){
