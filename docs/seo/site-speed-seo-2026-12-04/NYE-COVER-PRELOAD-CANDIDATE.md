@@ -1,3 +1,5 @@
+> Delivered as qualified staging delivery 138; see [the verified viewport-preload result](NYE-VIEWPORT-PRELOAD-DELIVERY.md). The text below is the retained earlier proposal, not current deployment status. Mobile timing targets remain open.
+
 # NYE viewport-aware cover preload candidate
 
 Status: corrected candidate verified locally, not installed or accepted on staging. The earlier hint-before-viewport version was [rejected and fully rolled back](NYE-PRELOAD-TRIAL-ROLLED-BACK.md). Staging equals [round two](NYE-RESPONSIVE-ROUND2.md): its latest retained matched result is mobile 96 / LCP 2.5594545 s, desktop 100, eight relative checks passing and the absolute mobile LCP target still missed by 59.4545 ms.

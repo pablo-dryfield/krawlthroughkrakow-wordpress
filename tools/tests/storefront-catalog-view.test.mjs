@@ -80,7 +80,14 @@ test('NYE reuses the same complete font faces and initial presentation without A
   for(const file of files){const dest=join(owned,file);await mkdir(dirname(dest),{recursive:true});await copyFile(join(root,file),dest)}
   const run=mode=>JSON.parse(execFileSync(process.env.PHP_BINARY||'php',[join(owned,'tools/tests/storefront-catalog-view-fixture.php'),mode],{encoding:'utf8'}));
   const pub=run('product-font-core'),nye=run('product-font-nye');
-  assert.equal(nye.complete,true);assert.equal(nye.unchanged,false);assert.deepEqual(nye.fonts,pub.fonts);
+  assert.equal(nye.complete,true);assert.equal(nye.unchanged,false);
+  const url='https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/storefront-montserrat-latin.woff2';
+  const raw=await readFile(join(root,plugin,'assets/storefront-montserrat-latin.woff2')),data='data:font/woff2;base64,'+raw.toString('base64');
+  const source='url('+url+') format("woff2")',inline='url('+data+') format("woff2"),'+source;
+  const expected={...pub.fonts,inlineCSS:pub.fonts.inlineCSS.replace(inline,source),style:pub.fonts.style.replace(inline,source),preloads:Object.fromEntries(Object.entries(pub.fonts.preloads).map(([key,value])=>[key,value.replace(data,url)]))};
+  assert.equal(JSON.stringify(nye.fonts)===JSON.stringify(expected),true,'Only original complete Montserrat delivery changes; other faces, coverage, metrics and source guards remain');
+  let rendered=pub.rendered.replace(inline,source);for(const [key,value]of Object.entries(pub.fonts.preloads))rendered=rendered.replace(value,expected.preloads[key]);
+  assert.equal(nye.rendered===rendered,true,'Both actual initial-head paths differ in exactly the two reviewed font delivery edits');
   assert.deepEqual(nye.requests,[]);assert.deepEqual(nye.transients,[]);
  }finally{assert.equal(dirname(owned),resolve(tmpdir()));assert.ok(basename(owned).startsWith('ktk-product-font-nye-'));await rm(owned,{recursive:true,force:true})}
 });

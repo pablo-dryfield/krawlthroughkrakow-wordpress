@@ -322,7 +322,9 @@ final class KTK_Storefront_Catalog_View {
             if ( ! is_file( $path ) || is_link( $path ) || filesize( $path ) > 65536 || hash_file( 'sha256', $path ) !== $hash ) { return null; }
             $source = 'url(./' . $file . ') format("woff2")'; $selected = array_values( array_filter( $matches[0], static function ( $face ) use ( $source ) { return str_contains( $face, $source ); } ) );
             if ( count( $selected ) !== 1 || substr_count( $selected[0], $source ) !== 1 ) { return null; }
-            $url = KTK_STOREFRONT_URL . 'assets/' . $file; $data = 'data:font/woff2;base64,' . base64_encode( file_get_contents( $path ) );
+            $url = KTK_STOREFRONT_URL . 'assets/' . $file;
+            $external_montserrat = 'montserrat' === $name && trim( (string) get_query_var( 'ktk_storefront_path' ), '/' ) === 'nye-pub-crawl-32';
+            $data = $external_montserrat ? $url : 'data:font/woff2;base64,' . base64_encode( file_get_contents( $path ) );
             // Only the source-proved Pub Crawl face; missing/changed data retains the full original.
             if ( 'oswald' === $name ) {
                 $core = $root . '/assets/storefront-oswald-core.woff2';
@@ -336,7 +338,7 @@ final class KTK_Storefront_Catalog_View {
             $old = '<link rel="preload" href="' . esc_url( $url ) . '" as="font" type="font/woff2" crossorigin>';
             // Keep early decoding while registering each range only once.
             $preloads[$old] = '<link id="ktk-product-' . $name . '-preload" rel="preload" href="' . $data . '" as="font" type="font/woff2" crossorigin>';
-            $sources['url(' . $url . ') format("woff2")'] = 'oswald' === $name && '' !== $oswald_core
+            $sources['url(' . $url . ') format("woff2")'] = $external_montserrat || ( 'oswald' === $name && '' !== $oswald_core )
                 ? 'url(' . $url . ') format("woff2")'
                 : 'url(' . $data . ') format("woff2"),url(' . $url . ') format("woff2")';
             $urls[] = $url;
