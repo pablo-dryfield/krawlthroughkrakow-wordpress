@@ -1,7 +1,7 @@
 """Exact picture/preload selection and recovery; isolated PHP files, no HTTP."""
 from pathlib import Path
 from html.parser import HTMLParser
-import base64,json,shutil,subprocess,tempfile,unittest
+import json,shutil,subprocess,tempfile,unittest
 
 ROOT=Path(__file__).resolve().parents[2]
 PREFIX='staging/wp-content/plugins/ktk-storefront/'
@@ -28,10 +28,6 @@ require __DIR__.'/tools/tests/storefront-public-stubs.php';require __DIR__.'/too
 $c=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR);
 function is_admin(){return $GLOBALS['c']['admin']??false;}function is_user_logged_in(){return $GLOBALS['c']['logged']??false;}function ktk_consent_bundle_ready(){return $GLOBALS['c']['ready']??true;}function get_body_class(){return $GLOBALS['bodyClasses'];}
 $GLOBALS['query']['ktk_storefront_path']='nye-pub-crawl-32';$_SERVER=array('REQUEST_METHOD'=>'GET','QUERY_STRING'=>'','REQUEST_URI'=>'/staging/store2/nye-pub-crawl-32/','HTTP_HOST'=>'krawlthroughkrakow.com');$_GET=array();$_COOKIE=array();
-if(($c['mode']??'')==='font-data'){
- $GLOBALS['home']=$c['home']??'https://krawlthroughkrakow.com/staging/';$GLOBALS['site']=$c['site']??$GLOBALS['home'];$GLOBALS['query']['ktk_storefront_path']=$c['path']??'nye-pub-crawl-32';$_SERVER=array_merge($_SERVER,$c['server']??array());
- $method=new ReflectionMethod('KTK_Storefront_Catalog_View','product_font_data');echo json_encode(array('fonts'=>$method->invoke(null),'requests'=>$GLOBALS['requests'],'transients'=>$GLOBALS['transients']),JSON_THROW_ON_ERROR);exit;
-}
 if(($c['mode']??'')==='build'){
  $input=json_decode(file_get_contents(__DIR__.'/tools/catalog-style-inputs.json'),true);$GLOBALS['bodyClasses']=$input['bodyClasses'];$head='';foreach($input['styles']as$id=>$style)$head.='<style id="'.$id.'">'.$style['css'].'</style>';$head.=$input['stylesheetLink'];
  ob_start();KTK_Storefront::output_font_preloads();$head.=ob_get_clean();$head=KTK_Storefront_Catalog_View::product_initial_head($head);
@@ -109,37 +105,5 @@ echo json_encode(array('html'=>$out,'requests'=>$GLOBALS['requests'],'transients
         damages=[('assets/storefront.js',None),('assets/storefront.css',b'changed'),('includes/class-ktk-storefront-public-content.php',b'<?php final class KTK_Storefront_Public_Content {}'),('includes/class-ktk-storefront-product-responsive.php',None),('includes/product-responsive-32.json',b'{}'),(last,None),(last,b'changed'),('assets/storefront-oswald-latin.woff2',b'changed')]
         for damage in damages:
             with self.subTest(file=damage[0],missing=damage[1]is None):self.assertEqual(self.case(before,damage=damage),before)
-
-    def font_case(self,context=None,damage=None):
-        path=self.owned/PREFIX/damage[0] if damage else None; before=path.read_bytes() if path else None
-        try:
-            if path:
-                if damage[1] is None:path.unlink()
-                else:path.write_bytes(damage[1])
-            result=json.loads(subprocess.check_output(['php',str(self.php)],input=json.dumps({'mode':'font-data',**(context or {})}).encode()))
-            self.assertEqual(result['requests'],[]);self.assertEqual(result['transients'],[])
-            return result['fonts']
-        finally:
-            if path:path.write_bytes(before)
-
-    def test_nye_preloads_the_complete_original_font_while_pub_crawl_keeps_inline_delivery(self):
-        nye=self.font_case();pub=self.font_case({'path':'pub-crawl-28','server':{'REQUEST_URI':'/staging/store2/pub-crawl-28/'}})
-        url='https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/storefront-montserrat-latin.woff2'
-        data='data:font/woff2;base64,'+base64.b64encode((self.owned/PREFIX/'assets/storefront-montserrat-latin.woff2').read_bytes()).decode()
-        source='url('+url+') format("woff2")';inline='url('+data+') format("woff2"),'+source
-        self.assertEqual(pub['inlineCSS'].count(inline),1);self.assertEqual(nye['inlineCSS'].count(source),1)
-        self.assertNotIn(data,nye['inlineCSS']);self.assertTrue(nye['inlineCSS']==pub['inlineCSS'].replace(inline,source))
-        self.assertEqual(nye['originalCSS'],pub['originalCSS']);self.assertEqual(nye['urls'],pub['urls'])
-        for original,preload in pub['preloads'].items():
-            self.assertTrue(nye['preloads'][original]==preload.replace(data,url))
-        self.assertTrue(nye['style']==pub['style'].replace(inline,source))
-        self.assertEqual(nye,self.font_case({'server':{'REQUEST_METHOD':'HEAD'}}))
-
-    def test_full_font_delivery_keeps_original_request_and_source_recovery_guards(self):
-        contexts=[{'home':'https://krawlthroughkrakow.com/'},{'site':'https://krawlthroughkrakow.com/'},{'path':'cart'},{'path':''},{'admin':True},{'logged':True},*({'server':s}for s in [{'REQUEST_METHOD':'POST'},{'REQUEST_URI':'/store2/nye-pub-crawl-32/'},{'QUERY_STRING':'utm_source=ktk'}])]
-        for context in contexts:
-            with self.subTest(context=context):self.assertIsNone(self.font_case(context))
-        for damage in [('assets/storefront-montserrat-latin.woff2',None),('assets/storefront-montserrat-latin.woff2',b'changed'),('assets/storefront.css',b'changed')]:
-            with self.subTest(damage=damage[0]):self.assertIsNone(self.font_case(damage=damage))
 
 if __name__=='__main__':unittest.main()

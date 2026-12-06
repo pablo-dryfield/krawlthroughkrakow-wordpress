@@ -1,3 +1,5 @@
+> Installed from 5ddc9eca and verified for consistent policy rendering. The combined font experiment fails native timing; keep this policy correction while [recovering only font delivery](NYE-FONT-RESTORE-CANDIDATE.md). No new delivery or timing success is counted yet.
+
 # NYE policy snapshot correction before font acceptance
 
 Status: local correction awaiting staging installation and verification. The complete-font candidate from 1ab8cf90 is installed on staging but is not a verified delivery. No performance cohort was dispatched and no delivery/route acceptance was counted. Both roadmaps remain revision 218: 138 staging deliveries, eleven production releases, 152 records and fully accepted 0/143.

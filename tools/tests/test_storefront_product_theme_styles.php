@@ -26,7 +26,6 @@ $head = '';
 foreach ($input['styles'] as $id=>$style) { $head .= '<style id="'.$id.'">'.$style['css'].'</style>'; }
 $head .= $input['stylesheetLink'];
 ob_start(); KTK_Storefront::output_font_preloads(); $head .= ob_get_clean();
-$raw_head = $head;
 $head = KTK_Storefront_Catalog_View::product_initial_head($head);
 // Reuse existing renderer output, including its complete exact CSS/font payloads.
 $head = preg_replace('~<style id="divi-dynamic-critical-inline-css">.*?</style>~s', '', $head);
@@ -62,27 +61,17 @@ foreach (array('cart', 'checkout', 'orders', 'beauty-the-beast-31', '') as $path
     theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($before) === $before, 'Other routes retain original presentation');
 }
 $GLOBALS['query']['ktk_storefront_path'] = 'pub-crawl-28'; $_SERVER['REQUEST_URI'] = '/staging/store2/pub-crawl-28/';
-// Build NYE through its actual initial-head path: its complete font file is preloaded externally.
-$GLOBALS['query']['ktk_storefront_path'] = 'nye-pub-crawl-32'; $_SERVER['REQUEST_URI'] = '/staging/store2/nye-pub-crawl-32/';
-$nye_head = KTK_Storefront_Catalog_View::product_initial_head($raw_head);
-$nye_head = preg_replace('~<style id="divi-dynamic-critical-inline-css">.*?</style>~s', '', $nye_head);
-foreach ($fixture['blocks'] as $entry) { $nye_head .= $entry['block']; }
-$nye_head .= '<style id="ktk-product-consent-font-reuse" data-no-minify="1" data-no-optimize="1" nowprocket>#ktk-consent{font-family:Montserrat,Arial,sans-serif}</style>';
-$nye_before = '<!DOCTYPE html><html><head>'.$nye_head.'</head>'.$body.'</html>';
-$nye_expected = str_replace(array_column($fixture['blocks'], 'block'), '', $nye_before);
-theme_check($nye_before !== $before, 'The fixture exercises the actual distinct NYE font delivery');
-// Both routes reuse the same witnessed unused blocks; unknown/query targets still fall back.
+// The exact NYE route now reuses the same witnessed theme blocks; unknown/query targets still fall back.
 foreach (array('GET', 'HEAD') as $method) {
     $GLOBALS['query']['ktk_storefront_path'] = 'nye-pub-crawl-32'; $_SERVER['REQUEST_METHOD'] = $method;
     foreach (array('/staging/store2/nye-pub-crawl-32', '/staging/store2/nye-pub-crawl-32/') as $uri) {
         $_SERVER['REQUEST_URI'] = $uri;
-        theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($nye_before) === $nye_expected, 'NYE exact GET/HEAD targets reuse only known unused blocks');
-        theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($before) === $before, 'A Pub Crawl font head cannot satisfy NYE source guards');
+        theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($before) === $expected, 'NYE exact GET/HEAD targets reuse only known unused blocks');
     }
     $_SERVER['REQUEST_URI'] = '/staging/store2/nye-pub-crawl-32/?utm_source=ktk'; $_SERVER['QUERY_STRING'] = 'utm_source=ktk';
-    theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($nye_before) === $nye_before, 'NYE attribution queries keep the original head');
+    theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($before) === $before, 'NYE attribution queries keep the original head');
     $_SERVER['QUERY_STRING'] = ''; $_SERVER['REQUEST_URI'] = '/staging/store2/pub-crawl-28/';
-    theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($nye_before) === $nye_before, 'Mismatched NYE route and Pub Crawl target keep the original head');
+    theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($before) === $before, 'Mismatched NYE route and Pub Crawl target keep the original head');
 }
 $GLOBALS['query']['ktk_storefront_path'] = 'pub-crawl-28'; $_SERVER['REQUEST_URI'] = '/staging/store2/pub-crawl-28/'; $_SERVER['REQUEST_METHOD'] = 'GET';
 foreach (array('POST', 'PUT', 'DELETE') as $method) {
