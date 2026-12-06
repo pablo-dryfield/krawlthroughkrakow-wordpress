@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { evaluateProductAvailability, normalizeAvailabilityConfig } from './availability';
 import { resolveBookingSectionOrder } from './booking-sections';
@@ -712,7 +712,7 @@ export default function ProductConfigurator({
     setAddonDateNotice(`Unavailable add-ons were removed for this date: ${unavailableSelections.map(addon => addon.name).join(', ')}.`);
   }, [product.addons, resolvedExperienceDate, addons]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!activeAddonInfo) return undefined;
 
     const previousOverflow = document.body.style.overflow;

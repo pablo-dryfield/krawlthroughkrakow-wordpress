@@ -27,7 +27,7 @@ class ClientCacheVersionTests(unittest.TestCase):
     def test_exact_whole_class_inverse_preserves_all_other_code(self):
         self.sources()
         self.assertEqual(hashlib.sha256(LEGACY_CLIENT.read_bytes()).hexdigest(),'9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca')
-        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'9a72f30aa13cf4b5120ce90e04330ed504b2f2b5cc806ca95c4317cf3d1e9260')
+        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'8e711f625d6a0d665a444acbc4c357512beafd864873172549dbeed602477cfe')
         self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.css').read_bytes()).hexdigest(),'8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef')
 
     def enqueue(self,source,context=None):
