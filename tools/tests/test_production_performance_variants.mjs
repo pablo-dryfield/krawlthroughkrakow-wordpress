@@ -66,7 +66,14 @@ test('Production Google bridge uses only the exact existing mapping and refuses 
  for(const html of [head+original,head.replace('GTM-PHXGRZ','GTM-UNKNOWN'),'unrelated'])assert.equal(transform(html,'https://krawlthroughkrakow.com/'),html);
 });
 test('The production legacy fragment variant changes only its two catalog path checks',async()=>{
- const source=await readFile(root+'/staging/wp-content/plugins/ktk-storefront/assets/storefront.js','utf8'),candidate=productionLegacyJS(source);
- assert.equal(candidate.length,source.length-16);assert.equal(candidate.replaceAll('!=="/store2"','!=="/staging/store2"'),source);
- assert.throws(()=>productionLegacyJS(source.replace('d.origin!==c.origin','d.origin===c.origin')));
+ const paths=['staging/wp-content/plugins/ktk-storefront/assets/storefront.js','tools/fixtures/storefront-react-9c3686ca8fd6.js'];
+ for(const name of paths){
+  const source=await readFile(root+'/'+name,'utf8'),candidate=productionLegacyJS(source);
+  assert.equal(candidate.length,source.length-16);assert.equal(candidate.replaceAll('!=="/store2"','!=="/staging/store2"'),source);
+  const origin=name.startsWith('tools/')?'d.origin!==c.origin':'n.origin!==r.origin';
+  assert(source.includes(origin));
+  assert.throws(()=>productionLegacyJS(source.replace(origin,origin.replace('!==','==='))));
+  assert.throws(()=>productionLegacyJS(source+source));
+  assert.throws(()=>productionLegacyJS(source.replaceAll('"/staging/store2"','"/unknown"')));
+ }
 });

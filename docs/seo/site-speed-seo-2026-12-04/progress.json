@@ -324,7 +324,7 @@
         "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
         "evidence": "PUBCRAWL-AVIF-PRELOAD-ROLLBACK-NORMAL-HTTP.json"
       },
-      "verifiedDelivery": 133,
+      "verifiedDelivery": 134,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -333,6 +333,7 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
+        "Seven of eight relative and two of four absolute mobile aims pass. Mobile LCP now meets 2.5 s, but TBT exceeds 200 ms by 71.975 ms, exceeds matched Home plus 50 ms by 60.522 ms, and score remains two points below 95. Individual mobile LCP includes 2.522 s and the slowest blocking is 291.940 ms. A cold public API read takes 933 ms; cookie-preserving fallback takes about 700 to 776 ms, alongside warm reads around 18 to 82 ms. Pub Crawl remains open for measured startup/blocking and cold/fallback work, followed by NYE and all public routes. Fully accepted routes remain 0/143. Production, protected behavior/accounts, D08, retained recovery data and owner-discarded decisions remain protected.",
         "Recovery delivery133 restores original client and retires a cached failed response; no compression/speed gain. Fresh pre-trial baseline47596381566 mobile 93, LCP 2.714 s, TBT 188 ms and CLS 0 and desktop100. Five/eight relative, two/four absolute mobile aims. Keep LCP/score/blocking, cold API1.042s and cookie BYPASS0.76-0.80s gaps. No after cohort;0/143 fully accepted.",
         "Native media cohort: mobile94/LCP 2.712 s/TBT 164 ms/CLS 0. LCP exceeds 2.5 s by 212.318 ms, score is one below 95, blocking exceeds matched Home+50 ms by 46.5 ms; five/eight relative and two/four absolute aims. Download is 7,112 B smaller; timing is mixed. Earlier wrong-MIME CI remains unexplained/excluded. Continue critical startup without relaxed consent/booking/attribution boundaries;0/143 fully accepted.",
         "Rejected native country-option trial92/LCP2.706s/TBT212ms/CLS0 has no reliable overall gain; exact CSS release restored. Last accepted native cohort remains94/2.709s/153ms/CLS0, with its LCP/score/relative-blocking gaps. No fresh post-rollback timing gain, relaxed target or full-route claim;0/143.",
@@ -348,48 +349,48 @@
         "Earlier intermittent static-response cause stays unproved. Current normal PR174/exact-tree source/PR/main closure remains; no production/full-route or field acceptance"
       ],
       "latestMeasuredAttempt": {
-        "ciRun": 47589403947,
-        "sourceCommit": "2c570607860b659af3f2df80f7f89739f3d62a13",
-        "installedApplicationCommit": "2c570607860b659af3f2df80f7f89739f3d62a13",
+        "ciRun": 47609589874,
+        "sourceCommit": "bd2d1225b3fc253ab4de3a6dd87faae0b82db1d9",
+        "installedApplicationCommit": "76c89cac6409052fc66e1630d77bc8d603020672",
         "mobile": {
-          "score": 94,
-          "LCP": 2712.318,
-          "FCP": 1398.4859999999999,
-          "TBT": 164,
+          "score": 93,
+          "LCP": 2412.0920000000006,
+          "FCP": 1418.2450000000001,
+          "TBT": 271.97500000000014,
           "CLS": 0,
-          "bytes": 577336,
-          "benchmark": 3498.5
+          "bytes": 526069,
+          "benchmark": 2493.5
         },
         "desktop": {
           "score": 100,
-          "LCP": 789.373,
-          "FCP": 349.373,
-          "TBT": 0,
+          "LCP": 779.912,
+          "FCP": 369.91200000000003,
+          "TBT": 4.5,
           "CLS": 0,
-          "bytes": 654112,
-          "benchmark": 3599
+          "bytes": 602882,
+          "benchmark": 2479.5
         },
         "matchedHomeMobile": {
-          "score": 98,
-          "LCP": 2259.7275,
-          "FCP": 1256.6395,
-          "TBT": 67.5,
+          "score": 96,
+          "LCP": 2332.5355,
+          "FCP": 1218.9654999999998,
+          "TBT": 161.45300000000066,
           "CLS": 0.00619588116323832,
-          "bytes": 519659,
-          "benchmark": 3536.5
+          "bytes": 519432,
+          "benchmark": 2430
         },
         "matchedHomeDesktop": {
           "score": 100,
-          "LCP": 653.2574999999999,
-          "FCP": 329.409,
-          "TBT": 0,
+          "LCP": 629.1374999999999,
+          "FCP": 340.2489999999999,
+          "TBT": 8.500000000000057,
           "CLS": 1.556890815165047e-05,
-          "bytes": 747020,
-          "benchmark": 3556.5
+          "bytes": 746989,
+          "benchmark": 2511
         },
-        "activeAfterRollback": true,
-        "evidence": "PRODUCT-NATIVE-LOADING-DELIVERY.md",
-        "scope": "Twelve valid native HIT loads/112 independently verified values; complete original client and unused loader absent in all six products. Download reduction only, mixed timing; five/eight relative and two/four absolute mobile aims. No field/full-route acceptance."
+        "activeOnStaging": true,
+        "evidence": "STOREFRONT-RUNTIME-DELIVERY.md",
+        "scope": "Twelve valid native HIT loads/112 independent values; correct full client and initialized Google SDK. Same frozen measurement source; all samples, controls and benchmarks retained. No field/full-route certification."
       },
       "diagnosticAttempts": [
         {
@@ -1504,6 +1505,94 @@
           "activeAfterRollback": true,
           "evidence": "PRODUCT-NATIVE-LOADING-DELIVERY.md",
           "scope": "Twelve valid native HIT loads/112 independently verified values; complete original client and unused loader absent in all six products. Download reduction only, mixed timing; five/eight relative and two/four absolute mobile aims. No field/full-route acceptance."
+        },
+        {
+          "ciRun": 47607776246,
+          "sourceCommit": "bd2d1225b3fc253ab4de3a6dd87faae0b82db1d9",
+          "installedApplicationCommit": "6e29831e17ce7099a87a09f68a00401a14315d00",
+          "mobile": {
+            "score": 85,
+            "LCP": 2700.858,
+            "FCP": 1440.5720000000001,
+            "TBT": 426,
+            "CLS": 0,
+            "bytes": 577250,
+            "benchmark": 2492
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 772.1009999999999,
+            "FCP": 364.72400000000005,
+            "TBT": 4,
+            "CLS": 0,
+            "bytes": 654151,
+            "benchmark": 2498
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2138.9815,
+            "FCP": 1225.3975,
+            "TBT": 168.73599999999988,
+            "CLS": 0.00399579103677542,
+            "bytes": 519665,
+            "benchmark": 2462.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 635.407,
+            "FCP": 336.5465000000001,
+            "TBT": 6.5,
+            "CLS": 0.007899125806263316,
+            "bytes": 747020,
+            "benchmark": 2479
+          },
+          "activeOnStaging": false,
+          "evidence": "STOREFRONT-RUNTIME-DELIVERY.md",
+          "scope": "Twelve valid native HIT loads/112 independent values; correct full client and initialized Google SDK. Same frozen measurement source; all samples, controls and benchmarks retained. No field/full-route certification."
+        },
+        {
+          "ciRun": 47609589874,
+          "sourceCommit": "bd2d1225b3fc253ab4de3a6dd87faae0b82db1d9",
+          "installedApplicationCommit": "76c89cac6409052fc66e1630d77bc8d603020672",
+          "mobile": {
+            "score": 93,
+            "LCP": 2412.0920000000006,
+            "FCP": 1418.2450000000001,
+            "TBT": 271.97500000000014,
+            "CLS": 0,
+            "bytes": 526069,
+            "benchmark": 2493.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 779.912,
+            "FCP": 369.91200000000003,
+            "TBT": 4.5,
+            "CLS": 0,
+            "bytes": 602882,
+            "benchmark": 2479.5
+          },
+          "matchedHomeMobile": {
+            "score": 96,
+            "LCP": 2332.5355,
+            "FCP": 1218.9654999999998,
+            "TBT": 161.45300000000066,
+            "CLS": 0.00619588116323832,
+            "bytes": 519432,
+            "benchmark": 2430
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 629.1374999999999,
+            "FCP": 340.2489999999999,
+            "TBT": 8.500000000000057,
+            "CLS": 1.556890815165047e-05,
+            "bytes": 746989,
+            "benchmark": 2511
+          },
+          "activeOnStaging": true,
+          "evidence": "STOREFRONT-RUNTIME-DELIVERY.md",
+          "scope": "Twelve valid native HIT loads/112 independent values; correct full client and initialized Google SDK. Same frozen measurement source; all samples, controls and benchmarks retained. No field/full-route certification."
         }
       ],
       "rejectedPhotoHint": {
@@ -2016,6 +2105,65 @@
         "afterPerformanceRun": null,
         "performanceAccepted": false,
         "evidence": "CLIENT-CACHE-RECOVERY-DELIVERY.md"
+      },
+      "runtimeDelivery": {
+        "delivery": 134,
+        "sourceCommit": "76c89cac6409052fc66e1630d77bc8d603020672",
+        "clientSHA256": "9a72f30aa13cf4b5120ce90e04330ed504b2f2b5cc806ca95c4317cf3d1e9260",
+        "nativeBeforeRun": 47607776246,
+        "nativeAfterRun": 47609589874,
+        "decodedClientBytesBefore": 451936,
+        "decodedClientBytesAfter": 273023,
+        "nativeBrotliBytesBefore": 127189,
+        "nativeBrotliBytesAfter": 75889,
+        "nativeMobileMedianBytesSaved": 51181,
+        "nativeDesktopMedianBytesSaved": 51269,
+        "previousMeasuredAttemptPreserved": {
+          "ciRun": 47589403947,
+          "sourceCommit": "2c570607860b659af3f2df80f7f89739f3d62a13",
+          "installedApplicationCommit": "2c570607860b659af3f2df80f7f89739f3d62a13",
+          "mobile": {
+            "score": 94,
+            "LCP": 2712.318,
+            "FCP": 1398.4859999999999,
+            "TBT": 164,
+            "CLS": 0,
+            "bytes": 577336,
+            "benchmark": 3498.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 789.373,
+            "FCP": 349.373,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 654112,
+            "benchmark": 3599
+          },
+          "matchedHomeMobile": {
+            "score": 98,
+            "LCP": 2259.7275,
+            "FCP": 1256.6395,
+            "TBT": 67.5,
+            "CLS": 0.00619588116323832,
+            "bytes": 519659,
+            "benchmark": 3536.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 653.2574999999999,
+            "FCP": 329.409,
+            "TBT": 0,
+            "CLS": 1.556890815165047e-05,
+            "bytes": 747020,
+            "benchmark": 3556.5
+          },
+          "activeAfterRollback": true,
+          "evidence": "PRODUCT-NATIVE-LOADING-DELIVERY.md",
+          "scope": "Twelve valid native HIT loads/112 independently verified values; complete original client and unused loader absent in all six products. Download reduction only, mixed timing; five/eight relative and two/four absolute mobile aims. No field/full-route acceptance."
+        },
+        "performanceAccepted": false,
+        "evidence": "STOREFRONT-RUNTIME-DELIVERY.md"
       }
     },
     {
@@ -6789,6 +6937,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 20,
+  "stagingDeliveriesInProgramme": 21,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
