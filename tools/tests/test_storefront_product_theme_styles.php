@@ -56,11 +56,24 @@ foreach ($fixture['blocks'] as $entry) {
         theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($bad) === $bad, 'Missing, changed, duplicated, fake and misplaced dependencies fall back atomically');
     }
 }
-foreach (array('cart', 'checkout', 'orders', 'nye-pub-crawl-32', '') as $path) {
+foreach (array('cart', 'checkout', 'orders', 'beauty-the-beast-31', '') as $path) {
     $GLOBALS['query']['ktk_storefront_path'] = $path; $_SERVER['REQUEST_URI'] = '/staging/store2/'.$path.'/';
     theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($before) === $before, 'Other routes retain original presentation');
 }
 $GLOBALS['query']['ktk_storefront_path'] = 'pub-crawl-28'; $_SERVER['REQUEST_URI'] = '/staging/store2/pub-crawl-28/';
+// The exact NYE route now reuses the same witnessed theme blocks; unknown/query targets still fall back.
+foreach (array('GET', 'HEAD') as $method) {
+    $GLOBALS['query']['ktk_storefront_path'] = 'nye-pub-crawl-32'; $_SERVER['REQUEST_METHOD'] = $method;
+    foreach (array('/staging/store2/nye-pub-crawl-32', '/staging/store2/nye-pub-crawl-32/') as $uri) {
+        $_SERVER['REQUEST_URI'] = $uri;
+        theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($before) === $expected, 'NYE exact GET/HEAD targets reuse only known unused blocks');
+    }
+    $_SERVER['REQUEST_URI'] = '/staging/store2/nye-pub-crawl-32/?utm_source=ktk'; $_SERVER['QUERY_STRING'] = 'utm_source=ktk';
+    theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($before) === $before, 'NYE attribution queries keep the original head');
+    $_SERVER['QUERY_STRING'] = ''; $_SERVER['REQUEST_URI'] = '/staging/store2/pub-crawl-28/';
+    theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($before) === $before, 'Mismatched NYE route and Pub Crawl target keep the original head');
+}
+$GLOBALS['query']['ktk_storefront_path'] = 'pub-crawl-28'; $_SERVER['REQUEST_URI'] = '/staging/store2/pub-crawl-28/'; $_SERVER['REQUEST_METHOD'] = 'GET';
 foreach (array('POST', 'PUT', 'DELETE') as $method) {
     $_SERVER['REQUEST_METHOD'] = $method;
     theme_check(KTK_Storefront_Catalog_View::product_theme_styles_head($before) === $before, 'Writes retain original presentation');

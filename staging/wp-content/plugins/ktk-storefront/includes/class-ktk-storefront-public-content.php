@@ -169,7 +169,7 @@ final class KTK_Storefront_Public_Content {
 
 	public static function responsive_gallery_configuration() {
 		$file = __DIR__ . '/class-ktk-storefront-product-responsive.php';
-		if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== '92cefcdd7b9bda8ae43c00d9626386528072d829d51a31b76f1f1743c7f37616' ) { return null; }
+		if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== 'f73a3775593bedbf53fefd24053ad169d7c9209d2bfc98f724c891c5542d26d0' ) { return null; }
 		require_once $file;
 		return class_exists( 'KTK_Storefront_Product_Responsive' ) ? KTK_Storefront_Product_Responsive::configuration() : null;
 	}

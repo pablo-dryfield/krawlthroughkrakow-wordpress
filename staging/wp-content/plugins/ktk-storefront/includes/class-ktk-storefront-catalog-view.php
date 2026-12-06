@@ -89,7 +89,7 @@ final class KTK_Storefront_Catalog_View {
             $sources = array(
                 '/assets/storefront.js' => array( 274892, 'd8037e7112abd7fdbc6fe0d965c8c0525e56ea9e0c3443d4ba3c9975a0876374' ),
                 '/assets/storefront.css' => array( 87008, '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef' ),
-                '/includes/class-ktk-storefront-public-content.php' => array( 18057, 'b818af5ad552cb379a7de238461ec6dd02c79859983b581b936b20704a1bee07' ),
+                '/includes/class-ktk-storefront-public-content.php' => array( 18057, '679117ef80787e2344d7ab2c6a620ff4da7b7852435f4fce2a0332134b849214' ),
             );
             foreach ( $sources as $name => $entry ) {
                 $file = $root . $name;
@@ -199,7 +199,7 @@ final class KTK_Storefront_Catalog_View {
         try {
             if ( ! is_string( $html ) || strlen( $html ) > 2097152 || ! self::product_request_eligible()
                 || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
-                || ! in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/store2/pub-crawl-28', '/staging/store2/pub-crawl-28/' ), true )
+                || ! in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/store2/pub-crawl-28', '/staging/store2/pub-crawl-28/', '/staging/store2/nye-pub-crawl-32', '/staging/store2/nye-pub-crawl-32/' ), true )
                 || ! self::product_fonts_in_head( $html ) || substr_count( $html, '<head>' ) !== 1
                 || substr_count( $html, '</head>' ) !== 1 || substr_count( $html, '</body>' ) !== 1
                 || substr_count( $html, 'id="ktk-product-consent-font-reuse"' ) !== 1
