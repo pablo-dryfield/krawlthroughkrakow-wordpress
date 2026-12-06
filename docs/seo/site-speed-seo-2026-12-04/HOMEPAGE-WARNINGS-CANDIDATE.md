@@ -1,4 +1,8 @@
-# Homepage retained external CSS and reviewed pruning candidate
+# Homepage candidate delivered - revision221
+
+Delivery141 now verifies the final pruning/minified-consent candidate from7255b317. All48 native samples and exact recovery/readback evidence remain. Current pooled mobile93.5/LCP2.345892s/TBT244.25ms/CLS0.003789 retains the score/blocking gaps; production is unchanged. See [the verified delivery](HOMEPAGE-WARNINGS-DELIVERY.md). The sections below preserve the earlier proposal/checkpoint states and do not supersede that delivery.
+
+# Earlier retained external CSS and reviewed pruning proposal
 
 Staging now retains source672c078. Native acceptance passes120 checks/six views, with three external stylesheets/two inline stylesheets, expected assets, menus/preferences, no-JavaScript, body/links and SEO. Eight exact runtime targets, protected state/2621 production files and8 prior receipts verify. Four native indexes and eight exact homepage slash/device objects were refreshed. Twelve native loads and an independent112-value audit verify execution/identity; no full-route acceptance is inferred.
 
