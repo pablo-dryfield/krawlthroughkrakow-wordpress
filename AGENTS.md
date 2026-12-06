@@ -21,6 +21,13 @@ Native seventeen-view verification catches the new client entering strict source
 # Approved NYE API-cache candidate; verification pending
 
 The owner approves the precise two-new-rule staging NYE JSON pilot in docs/seo/site-speed-seo-2026-12-04/NYE-API-CACHE-PILOT.md. Preserve all five original Cloudflare rule objects and production. Add only exact NYE eligible/bypass refs; keep normal REST/security, original residual TTL, all-cookie NYE fallback, booking/forms/consent/attribution and retained recovery. Local142PHP assertions/all231frontend cases and canonical generation pass; native delivery/performance remains unverified. PR184 source1b80feb8 remains fixed while its normal CI finishes; the new candidate uses a separate local branch. Both roadmaps remain219/139staging/11production/153records/full0of143. No production or rule write has occurred for this candidate yet.
+# Complete PHP integration fixture correction
+
+The third source run47651315852 passes both complete offline groups but stops later at an older PHP stylesheet fixture that still treats reviewed NYE as excluded. NYE now has exact GET/HEAD positive coverage; a real other product retains the negative route. All23commands from the complete PHP/paired-Node integration step pass locally, with original private/request/source recovery negatives preserved. No application, hosting, consent, performance criterion or account configuration changes for this source correction. Source closure remains pending; both roadmaps stay219. The separate owner-approved staging API candidate is tracked on its own branch and does not widen this PR.
+
+# Source CI historical baseline pins corrected
+
+Source run47649292470 accounts for708part-zero cases and passes the complementary707-case group, secret scan and Windows contracts, but fails two older client-cache-version assertions. Delivery139 intentionally retains the independently verified four-edit request-policy correction and reviewed d8037e7112ab client. Rebind the complete inverse main-class fingerprint to872cd2b7 and current client fingerprint tod8037e71; retain the exact historical rejected-client fixture, stylesheet pin and all nine actual PHP enqueue contexts. Six focused cache-version/generated-production cases pass locally. No application, hosting, consent behavior, performance criterion or account setting changes. All3044application paths stay byte-exact to verified f49c873f. Both failures/logs remain; exact-tree normal PR/main closure is still pending. Roadmaps remain219/139staging/11production/153records/full0of143.
 
 # Source CI fixture correction - no application or hosting change
 

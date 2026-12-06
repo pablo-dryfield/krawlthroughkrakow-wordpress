@@ -14,6 +14,14 @@ Whole-page acceptance remains0/143. No new whole-page lab cohort is claimed for 
 
 Evidence: docs/seo/site-speed-seo-2026-12-04/NYE-API-CACHE-DELIVERY.md. Source closure remains; all earlier dated scopes/evidence and discarded decisions remain.
 
+# Complete PHP integration fixture correction
+
+The third source run47651315852 passes both complete offline groups but stops later at an older PHP stylesheet fixture that still treats reviewed NYE as excluded. NYE now has exact GET/HEAD positive coverage; a real other product retains the negative route. All23commands from the complete PHP/paired-Node integration step pass locally, with original private/request/source recovery negatives preserved. No application, hosting, consent, performance criterion or account configuration changes for this source correction. Source closure remains pending; both roadmaps stay219. The separate owner-approved staging API candidate is tracked on its own branch and does not widen this PR.
+
+# Source CI historical baseline pins corrected
+
+Source run47649292470 accounts for708part-zero cases and passes the complementary707-case group, secret scan and Windows contracts, but fails two older client-cache-version assertions. Delivery139 intentionally retains the independently verified four-edit request-policy correction and reviewed d8037e7112ab client. Rebind the complete inverse main-class fingerprint to872cd2b7 and current client fingerprint tod8037e71; retain the exact historical rejected-client fixture, stylesheet pin and all nine actual PHP enqueue contexts. Six focused cache-version/generated-production cases pass locally. No application, hosting, consent behavior, performance criterion or account setting changes. All3044application paths stay byte-exact to verified f49c873f. Both failures/logs remain; exact-tree normal PR/main closure is still pending. Roadmaps remain219/139staging/11production/153records/full0of143.
+
 # Source CI fixture correction - no application or hosting change
 
 PR184 first normal run47648595391 fails the generated-production font proof because an older negative fixture still classifies the reviewed NYE font route as excluded. The isolated production-variant generator correctly reuses the full-font presentation for NYE; the fixture now proves exact GET/HEAD reuse on both reviewed product routes and keeps other/private/request/source recovery negatives, including an explicit other product. All4production-variant local contracts pass. No application file, consent behavior, performance criterion, hosting file or cache changes; all3044application paths remain exact to verified recovery f49c873f. The first failure/logs remain retained and normal exact-tree PR/main closure is still pending. Both roadmaps remain219/139staging/11production/153records/full0of143.
