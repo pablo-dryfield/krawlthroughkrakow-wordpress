@@ -2364,8 +2364,12 @@
         "bytes": 2083484,
         "benchmark": 2881
       },
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "25native public documents preserve original title/description/schema/forms/canonical/headings and intended staging noindex. No production/account/ranking certification.",
+        "evidence": "NYE-RESPONSIVE-PUBLIC-DOCUMENTS-AFTER.json"
+      },
+      "verifiedDelivery": 136,
       "baselineCohort": {
         "run": 47453070168,
         "sourceCommit": "edb8f620b1c2311a8c88e03cdd4bff5c80f2e51c",
@@ -2374,6 +2378,7 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
+        "Five of eight frozen relative and three of four absolute mobile aims pass. Mobile LCP remains 236.612 ms above2.5 s and237.74475 ms above its matched relative limit; relative mobile blocking misses by 10 ms and desktop LCP by 108.7685 ms. Fully accepted routes remain 0/143. Continue NYE cover/critical-path optimization before the consolidated source PR, retaining this qualified result. Pub Crawl cold/cookie-preserving API and strict prior parity gaps remain. Production, attribution/booking/forms/functional consent, accounts/security/cache configuration, D08, retained recovery and owner-discarded decisions stay protected.",
         "Mobile LCP and score aims remain unmet; baseline only",
         "Product-specific layout/function/SEO acceptance and measured after-delivery remain pending"
       ],
@@ -2381,6 +2386,160 @@
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "responsiveGalleryDelivery": {
+        "delivery": 136,
+        "sourceCommit": "3f5254754ed2bee729db1d8b485ea1cb645b9210",
+        "clientSHA256": "d8037e7112abd7fdbc6fe0d965c8c0525e56ea9e0c3443d4ba3c9975a0876374",
+        "nativeBeforeRun": 47625255117,
+        "nativeAfterRun": 47629084692,
+        "sourcePathsChanged": 7,
+        "newApplicationPaths": 260,
+        "otherExistingSourcePathsExact": 2773,
+        "photos": 14,
+        "derivatives": 128,
+        "nativeBrowserChecks": 214,
+        "nativePubControlChecks": 30,
+        "relativePassCount": 5,
+        "absolutePassCount": 3,
+        "previousMeasuredAttemptPreserved": null,
+        "previousSEOAcceptancePreserved": null,
+        "performanceAccepted": false,
+        "evidence": "NYE-RESPONSIVE-ROUND1.md"
+      },
+      "completedLabCohorts": [
+        {
+          "ciRun": 47625255117,
+          "sourceCommit": "13465be63a0ae847ff781b16cf6cdd44e98a8140",
+          "installedApplicationCommit": "756d09035b1e18a50085dff06e23fc40a4c805f1",
+          "mobile": {
+            "score": 91,
+            "LCP": 3318.0679999999993,
+            "FCP": 1258.6760000000002,
+            "TBT": 102,
+            "CLS": 0,
+            "bytes": 2048084,
+            "benchmark": 2940.5
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 850.914,
+            "FCP": 359.783,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 2033934,
+            "benchmark": 2968.5
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2446.4855000000002,
+            "FCP": 1270.1975000000002,
+            "TBT": 85.5,
+            "CLS": 0.00619588116323832,
+            "bytes": 519619,
+            "benchmark": 2911
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 669.297,
+            "FCP": 351.90700000000004,
+            "TBT": 0,
+            "CLS": 0.007899125806263316,
+            "bytes": 746941,
+            "benchmark": 2973
+          },
+          "activeOnStaging": false,
+          "evidence": "NYE-RESPONSIVE-ROUND1.md",
+          "scope": "Twelve valid native HIT loads/112 independent values, full expected client/SDK. Identical frozen measurement source/settings and original thresholds. All samples/benchmarks retained; no causal, field or full-route acceptance."
+        },
+        {
+          "ciRun": 47629084692,
+          "sourceCommit": "13465be63a0ae847ff781b16cf6cdd44e98a8140",
+          "installedApplicationCommit": "3f5254754ed2bee729db1d8b485ea1cb645b9210",
+          "mobile": {
+            "score": 95,
+            "LCP": 2736.612,
+            "FCP": 1420.826,
+            "TBT": 129.5,
+            "CLS": 0,
+            "bytes": 682964,
+            "benchmark": 3460
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 954.933,
+            "FCP": 425.571,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 1065682,
+            "benchmark": 3412.5
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2271.6975,
+            "FCP": 1245.6165,
+            "TBT": 69.5,
+            "CLS": 0.00619588116323832,
+            "bytes": 519483,
+            "benchmark": 3402
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 646.1645,
+            "FCP": 326.522,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 746992,
+            "benchmark": 3409
+          },
+          "activeOnStaging": true,
+          "evidence": "NYE-RESPONSIVE-ROUND1.md",
+          "scope": "Twelve valid native HIT loads/112 independent values, full expected client/SDK. Identical frozen measurement source/settings and original thresholds. All samples/benchmarks retained; no causal, field or full-route acceptance."
+        }
+      ],
+      "latestMeasuredAttempt": {
+        "ciRun": 47629084692,
+        "sourceCommit": "13465be63a0ae847ff781b16cf6cdd44e98a8140",
+        "installedApplicationCommit": "3f5254754ed2bee729db1d8b485ea1cb645b9210",
+        "mobile": {
+          "score": 95,
+          "LCP": 2736.612,
+          "FCP": 1420.826,
+          "TBT": 129.5,
+          "CLS": 0,
+          "bytes": 682964,
+          "benchmark": 3460
+        },
+        "desktop": {
+          "score": 99,
+          "LCP": 954.933,
+          "FCP": 425.571,
+          "TBT": 0,
+          "CLS": 0,
+          "bytes": 1065682,
+          "benchmark": 3412.5
+        },
+        "matchedHomeMobile": {
+          "score": 97,
+          "LCP": 2271.6975,
+          "FCP": 1245.6165,
+          "TBT": 69.5,
+          "CLS": 0.00619588116323832,
+          "bytes": 519483,
+          "benchmark": 3402
+        },
+        "matchedHomeDesktop": {
+          "score": 100,
+          "LCP": 646.1645,
+          "FCP": 326.522,
+          "TBT": 0,
+          "CLS": 0,
+          "bytes": 746992,
+          "benchmark": 3409
+        },
+        "activeOnStaging": true,
+        "evidence": "NYE-RESPONSIVE-ROUND1.md",
+        "scope": "Twelve valid native HIT loads/112 independent values, full expected client/SDK. Identical frozen measurement source/settings and original thresholds. All samples/benchmarks retained; no causal, field or full-route acceptance."
       }
     },
     {
@@ -7092,6 +7251,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 22,
+  "stagingDeliveriesInProgramme": 23,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
