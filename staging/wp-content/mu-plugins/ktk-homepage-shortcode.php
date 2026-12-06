@@ -63,6 +63,9 @@ require_once __DIR__ . '/ktk-homepage-assets/tag-loading.php';
 require_once __DIR__ . '/ktk-homepage-assets/hero.php';
 require_once __DIR__ . '/ktk-homepage-assets/parity-seasonal-content.php';
 require_once __DIR__ . '/ktk-homepage-assets/nojs-navigation.php';
+if ( is_file( __DIR__ . '/ktk-homepage-assets/performance-delivery.php' ) ) {
+    try { require_once __DIR__ . '/ktk-homepage-assets/performance-delivery.php'; } catch ( Throwable $error ) { /* Keep the original loader. */ }
+}
 add_action( 'init', function () { add_shortcode( 'ktk_homepage', 'ktk_homepage_static_body' ); }, 20 );
 
 function ktk_homepage_metadata() {

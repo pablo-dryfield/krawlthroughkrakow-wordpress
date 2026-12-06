@@ -1,3 +1,9 @@
+# Local homepage warning candidate - staging verification pending
+
+Prioritise the homepage CSS/font warnings before Store, experiences and remaining NYE work. The local complete-CSS/minified-script candidate preserves consent/provider scripts and all copy/layout/booking/attribution. Source-bound used-font selection retains original complete files and all fallback declarations. Local primary-font and deliberately failed-font matrices pass; the original cold cookie-banner font-availability difference is retained explicitly. New native labs include the actual static Cloudflare SDK while blocking its collection. No hosting acceptance, speed gain, roadmap increment, production promotion or full-route acceptance is claimed. See docs/seo/site-speed-seo-2026-12-04/HOMEPAGE-WARNINGS-CANDIDATE.md.
+
+PR185 source closure is verified at merge07cb0f2531fe05d7f2de22ff0413e63ffa5585e2: exact reviewed tree42e7ebc39000aeb7727a49f4007418a6f3f94b9d; all four normal PR47658962790/main47661915897 checks pass, independently accounting for1415cases/137source hashes and full production HTTP/rollback protocol once each. No hosting replay or purge. Both roadmaps remain220/140staging/11production/154records/full0of143. All earlier dated scopes, protected behavior, D08, retained recovery and discarded decisions remain.
+
 # Staging NYE public API delivery verified - revision220
 
 Delivery140 verifies the owner-approved staging NYE public JSON cache and its guarded frontend. All4,801JSON bytes, prices, policy and browser policy remain exact. Ten warmed desktop/mobile cache-variant GETs take56.0–93.9ms, median62.2ms; the three original-API observations have median795.2ms. These are native request timings from this computer, not real-phone or whole-page speed scores.

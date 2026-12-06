@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import {buildHomepageCriticalDelivery} from './build-homepage-critical-delivery.mjs';
 import path from 'node:path';
 import {buildHeroOfferFacts} from './build-hero-offer-facts.mjs';
 import {buildEventPromotionRuntime} from './event-promotion-runtime.mjs';
@@ -264,4 +265,5 @@ await writeFile(path.join(sourceDir, 'parity-build.json'), JSON.stringify({
   imageDescriptionRevisions:data.imageDescriptionRevisions,
   accessibilityRevisions:data.accessibilityRevisions,
 }, null, 2));
+await buildHomepageCriticalDelivery({write:true});
 console.log(JSON.stringify({ htmlBytes: Buffer.byteLength(data.html), cssBytes: Buffer.byteLength(css), assetCount: files.size, title: data.title }));
