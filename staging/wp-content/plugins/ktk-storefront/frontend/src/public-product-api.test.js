@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import {describe,it} from 'node:test';
 import assert from 'node:assert/strict';
 import {productRequestUrl,publicProductRequest} from './public-product-api.js';
@@ -46,5 +47,30 @@ describe('NYE empty-cookie public read',()=>{
   for(const product of ['beauty-the-beast-31','pub-crawl-28','nye-pub-crawl-320'])assert.deepEqual(publicProductRequest(nye,`/products/${product}`,{},closed),{url:nye.restUrl+`/products/${product}`});
   const production={...nye,restUrl:nye.restUrl.replace('/staging/','/'),baseUrl:nye.baseUrl.replace('/staging/','/'),siteUrl:'https://krawlthroughkrakow.com/'};
   assert.deepEqual(publicProductRequest(production,requestPath,{},closed),{url:production.restUrl+requestPath});
+ });
+});
+
+
+describe('validated public initial/current route matrix',()=>{
+ const known=JSON.parse(readFileSync(new URL('../../../../../../tools/tests/storefront-product-presentation-routes.json',import.meta.url),'utf8'));
+ const identities=['',...known];
+ it('binds all25 initial public documents to their current public SPA metadata GET without changing cookies or source config',()=>{
+  assert.equal(known.length,24);
+  for(const initial of identities)for(const target of identities){
+   const sourcePage='/staging/store2'+(initial?'/'+initial:''),page='/staging/store2'+(target?'/'+target:''),requestPath='/products'+(target?'/'+target:'');
+   const cfg={...config,path:initial,publicProductReadUrl:'https://krawlthroughkrakow.com'+sourcePage+'/data.json'},ctx={...context,pathname:page+'/'},url='https://krawlthroughkrakow.com'+page+'/data.json',original=cfg.restUrl+requestPath,options={signal:{current:true}},before=JSON.stringify({cfg,options,ctx});let reads=0;
+   assert.deepEqual(publicProductRequest(cfg,requestPath,options,{...ctx,getCookie:()=>{reads++;return'';}}),{url});assert.equal(reads,1);assert.equal(JSON.stringify({cfg,options,ctx}),before);
+   assert.deepEqual(publicProductRequest(cfg,requestPath,{}, {...ctx,pathname:page}),{url});
+   const legacy=initial==='pub-crawl-28'&&target===initial;
+   assert.deepEqual(publicProductRequest(cfg,requestPath,{}, {...ctx,getCookie:()=> 'ktk_consent_staging_v1=fixture'}),legacy?{url,credentials:'omit'}:{url:original});
+  }
+ });
+ it('leaves private/unknown initial pages, non-GET operations, foreign source keys and private current routes exact',()=>{
+  for(const target of identities){const page='/staging/store2'+(target?'/'+target:''),requestPath='/products'+(target?'/'+target:''),cfg={...config,path:'',publicProductReadUrl:'https://krawlthroughkrakow.com/staging/store2/data.json'},ctx={...context,pathname:page+'/',getCookie:()=>{throw Error('must not inspect this private context');}},original=cfg.restUrl+requestPath;
+   for(const initial of['cart','checkout','checkout/success','future-product-999',undefined])assert.deepEqual(publicProductRequest({...cfg,path:initial},requestPath,{},ctx),{url:original});
+   for(const pathname of['/staging/store2/cart/','/staging/store2/checkout/','/store2/'+target+'/'])assert.deepEqual(publicProductRequest(cfg,requestPath,{}, {...ctx,pathname}),{url:original});
+   for(const method of['POST','PATCH','DELETE','HEAD','OPTIONS'])assert.deepEqual(publicProductRequest(cfg,requestPath,{method},ctx),{url:original});
+   assert.deepEqual(publicProductRequest({...cfg,publicProductReadUrl:cfg.publicProductReadUrl+'?private=1'},requestPath,{},ctx),{url:original});
+  }
  });
 });
