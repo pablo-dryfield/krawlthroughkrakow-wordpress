@@ -1,4 +1,8 @@
-# Homepage native loading candidate
+# Homepage native loading delivered - revision 222
+
+Delivery 142 now verifies source1742b9eb on staging, including 132 native checks, 16 hosted-document provider states, twelve independently audited native lab loads and final protected-state/readback checks. See [the verified delivery](HOMEPAGE-NATIVE-LOADING-DELIVERY.md). The earlier proposal below retains its checkpoint scope. Mobile score/blocking targets remain open; production is unchanged.
+
+# Earlier homepage native loading candidate
 
 Staging still has verified delivery 141. This candidate removes only four exact WP Rocket blocks from the staging homepage, after the existing request, consent-readiness and 24-source guards. It changes one generated runtime PHP file; the manifest, original media markup, CSS, JavaScript, fonts, copy, prices, booking and functional consent remain unchanged. Production and other routes retain their current output.
 

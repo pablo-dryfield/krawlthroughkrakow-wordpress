@@ -2990,39 +2990,39 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 93.5,
-        "LCP": 2345.8915,
-        "FCP": 1433.2692500000003,
-        "TBT": 244.2500000000001,
+        "score": 94.0,
+        "LCP": 2218.26,
+        "FCP": 1470.757,
+        "TBT": 228.50000000000023,
         "CLS": 0.003788558833417876,
-        "bytes": 501082.5,
-        "benchmark": 2373.25
+        "bytes": 493247.0,
+        "benchmark": 2412.0
       },
       "desktop": {
-        "score": 100.0,
-        "LCP": 637.73325,
-        "FCP": 360.33975,
-        "TBT": 20.0,
-        "CLS": 0.008148911179698216,
-        "bytes": 728463.0,
-        "benchmark": 2340.75
+        "score": 99.5,
+        "LCP": 748.2429999999999,
+        "FCP": 363.937,
+        "TBT": 9.750000000000028,
+        "CLS": 0.005884450313567113,
+        "bytes": 720705.5,
+        "benchmark": 2313.25
       },
       "seoAcceptance": {
         "passed": true,
-        "scope": "Six native staging homepage documents retain body, links, single H1, canonical, noindex and SEO controls. Technical preservation only; no production/account/ranking certification.",
-        "evidence": "native-functional-v3/REPORT.json"
+        "scope": "Six native staging homepage documents retain body, links, single H1, canonical, noindex and SEO controls. Technical preservation only.",
+        "evidence": "native-functional-v4/REPORT.json"
       },
-      "verifiedDelivery": 141,
+      "verifiedDelivery": 142,
       "performanceAccepted": false,
       "performanceGaps": [
-        "Homepage mobile score95 and TBT200ms aims still fail; full-route acceptance remains0/143. Every final mobile LCP sample is below2.5s, and CLS is low. All12 final runs pass font-display, unused-CSS and owned CSS/JS minification audits. Three required external CSS sheets remain with zero estimated render-blocking FCP/LCP gain in this cohort. Google SDK unused-code/source-map and Cloudflare cache/polyfill costs remain with current tracking preserved. Logo trials are unadopted under visual/alpha constraints and zero estimated current LCP/FCP gain. Continue owned startup/layout analysis on Home first, then apply route-specific checks to Store/experiences and unfinished NYE/site work. Production remains unchanged; no field INP, ranking, conversion or universal100-score claim."
+        "Mobile score 95 and blocking 200 ms aims still fail; fully accepted routes remain 0/143. Every final mobile LCP sample is below 2.5 s and CLS stays low. The same-URL desktop home/page self-comparison also fails one relative check, and its slower samples remain. Google/Cloudflare managed code and the unadopted logo opportunities remain separately attributed. Continue homepage startup and public campaign-URL eligibility analysis before Store/experiences and unfinished NYE/site work. No field INP, ranking, conversion or universal 100-score certification."
       ],
       "currentStagingApplication": {
-        "sourceCommit": "7255b317f78c10c9007333a244ebf030828f6fa5",
-        "runtimeFiles": 8,
+        "sourceCommit": "1742b9ebcffc619ad8a31bf73ee0e11d3c1bdc5d",
+        "newRuntimeFiles": 1,
         "originalAssetsRemain": true,
         "preservedTrackingBookingConsent": true,
-        "evidence": "HOMEPAGE-WARNINGS-DELIVERY.md"
+        "evidence": "HOMEPAGE-NATIVE-LOADING-DELIVERY.md"
       },
       "homepageWarningDelivery": {
         "delivery": 141,
@@ -3070,6 +3070,55 @@
         },
         "performanceAccepted": false,
         "evidence": "HOMEPAGE-WARNINGS-DELIVERY.md"
+      },
+      "homepageNativeLoadingDelivery": {
+        "delivery": 142,
+        "sourceCommit": "1742b9ebcffc619ad8a31bf73ee0e11d3c1bdc5d",
+        "currentSamples": 12,
+        "allHomepageSamplesRetained": 60,
+        "pooledSamplesPerDevice": 6,
+        "providerViews": 16,
+        "nativeParserChecks": 24,
+        "warnings": {
+          "render-blocking-insight": {
+            "pass": 0,
+            "samples": 12,
+            "maxNumericValue": 0,
+            "maxEstimatedLCPms": 0
+          },
+          "font-display-insight": {
+            "pass": 12,
+            "samples": 12,
+            "maxNumericValue": 0,
+            "maxEstimatedLCPms": 0
+          },
+          "unused-css-rules": {
+            "pass": 12,
+            "samples": 12,
+            "maxNumericValue": 0,
+            "maxEstimatedLCPms": 0
+          },
+          "unminified-css": {
+            "pass": 12,
+            "samples": 12,
+            "maxNumericValue": 0,
+            "maxEstimatedLCPms": 0
+          },
+          "unminified-javascript": {
+            "pass": 12,
+            "samples": 12,
+            "maxNumericValue": 0,
+            "maxEstimatedLCPms": 0
+          },
+          "server-response-time": {
+            "pass": 12,
+            "samples": 12,
+            "maxNumericValue": 72,
+            "maxEstimatedLCPms": 0
+          }
+        },
+        "performanceAccepted": false,
+        "evidence": "HOMEPAGE-NATIVE-LOADING-DELIVERY.md"
       }
     },
     {
@@ -7751,7 +7800,7 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 28,
+  "stagingDeliveriesInProgramme": 29,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
     "sourceCommit": "41247347b771cc30e6c10a9ed94e704079f3ebb9",
