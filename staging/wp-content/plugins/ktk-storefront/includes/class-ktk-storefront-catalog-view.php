@@ -248,7 +248,7 @@ final class KTK_Storefront_Catalog_View {
                 $remove[$block] = '';
             }
             // Validate all three actual head elements before one atomic replacement.
-            return self::product_cover_preload_head( strtr( $html, $remove ) );
+            return self::product_original_cover_preload_head( self::product_cover_preload_head( strtr( $html, $remove ) ) );
         } catch ( Throwable $error ) { return $html; }
     }
 
@@ -317,6 +317,59 @@ final class KTK_Storefront_Catalog_View {
             $largest = $image['avif'][count( $image['avif'] ) - 1];
             $preload = '<link id="ktk-nye-cover-preload" rel="preload" as="image" type="image/avif" href="' . esc_attr( $base . $largest['path'] ) . '" imagesrcset="' . esc_attr( $srcset ) . '" imagesizes="' . esc_attr( $sizes ) . '" fetchpriority="high">';
             // Declare the unchanged viewport before responsive selection. Charset, consent, body and all other tags stay exact.
+            return str_replace( $viewport, $viewport . $preload, str_replace( $original, '', $html ) );
+        } catch ( Throwable $error ) { return $html; }
+    }
+
+    /** Only the existing original Airport cover, earlier in the validated public head. */
+    public static function product_original_cover_preload_head( $html ) {
+        try {
+            if ( ! is_string( $html ) || strlen( $html ) > 2097152 || ! self::product_presentation_eligible()
+                || trim( (string) get_query_var( 'ktk_storefront_path' ), '/' ) !== 'airport-transfer-42'
+                || ( $_SERVER['HTTP_COOKIE'] ?? '' ) !== '' || ! empty( $_COOKIE )
+                || ! class_exists( 'WP_HTML_Tag_Processor' )
+                || substr_count( $html, '<head>' ) !== 1 || substr_count( $html, '</head>' ) !== 1
+                || substr_count( $html, '</body>' ) !== 1 || str_contains( $html, 'ktk-original-product-cover-preload' ) ) { return $html; }
+            $head_start = strpos( $html, '<head>' ); $head_end = strpos( $html, '</head>' );
+            if ( preg_match_all( '~<meta\b[^>]*\bname="viewport"[^>]*>~i', $html, $viewports, PREG_OFFSET_CAPTURE ) !== 1 ) { return $html; }
+            list( $viewport, $offset ) = $viewports[0][0];
+            if ( $offset <= $head_start || $offset + strlen( $viewport ) > $head_end ) { return $html; }
+            $seen = array( 'charset' => 0, 'viewport' => 0, 'fallback' => 0, 'root' => 0, 'stage' => 0, 'cover' => 0, 'preload' => 0 );
+            $cover = ''; $after_stage = false; $tags = new WP_HTML_Tag_Processor( $html );
+            while ( $tags->next_tag() ) {
+                $tag = $tags->get_tag();
+                if ( 'META' === $tag && $tags->get_attribute( 'charset' ) !== null ) {
+                    if ( strtolower( (string) $tags->get_attribute( 'charset' ) ) !== 'utf-8' ) { return $html; }
+                    $seen['charset']++;
+                }
+                if ( 'META' === $tag && strtolower( (string) $tags->get_attribute( 'name' ) ) === 'viewport' ) {
+                    if ( ! preg_match( '~(?:^|,)\s*width=device-width\s*(?:,|$)~', (string) $tags->get_attribute( 'content' ) ) ) { return $html; }
+                    $seen['viewport']++;
+                }
+                if ( 'DIV' === $tag && $tags->get_attribute( 'id' ) === 'ktk-storefront-public-content' ) { $seen['fallback']++; }
+                if ( 'DIV' === $tag && $tags->get_attribute( 'id' ) === 'ktk-storefront-root' ) { $seen['root']++; }
+                if ( $after_stage ) {
+                    if ( 'IMG' !== $tag || $tags->get_attribute( 'srcset' ) !== null || $tags->get_attribute( 'sizes' ) !== null
+                        || $tags->get_attribute( 'fetchpriority' ) !== 'high' || $tags->get_attribute( 'data-no-lazy' ) !== '1' ) { return $html; }
+                    $cover = $tags->get_attribute( 'src' ); $parts = is_string( $cover ) ? parse_url( $cover ) : false;
+                    if ( ! is_array( $parts ) || ( $parts['scheme'] ?? '' ) !== 'https'
+                        || ( $parts['host'] ?? '' ) !== 'media.krawlthroughkrakow.com'
+                        || array_intersect( array_keys( $parts ), array( 'user', 'pass', 'port', 'query', 'fragment' ) )
+                        || ! preg_match( '~^/products/42/[A-Za-z0-9._-]+\.(?:webp|jpg|jpeg|png|avif)$~Di', $parts['path'] ?? '' ) ) { return $html; }
+                    $seen['cover']++; $after_stage = false;
+                }
+                if ( 'DIV' === $tag && $tags->get_attribute( 'class' ) === 'ktk-gallery__stage' ) { $seen['stage']++; $after_stage = true; }
+            }
+            foreach ( array( 'charset', 'viewport', 'fallback', 'root', 'stage', 'cover' ) as $key ) { if ( $seen[$key] !== 1 ) { return $html; } }
+            if ( $after_stage ) { return $html; }
+            $tags = new WP_HTML_Tag_Processor( $html );
+            while ( $tags->next_tag( 'LINK' ) ) {
+                if ( $tags->get_attribute( 'rel' ) === 'preload' && $tags->get_attribute( 'as' ) === 'image' && $tags->get_attribute( 'href' ) === $cover ) { $seen['preload']++; }
+            }
+            $original = '<link rel="preload" data-rocket-preload as="image" href="' . esc_attr( $cover ) . '" fetchpriority="high">';
+            if ( $seen['preload'] > 1 || substr_count( $html, $original ) !== $seen['preload'] ) { return $html; }
+            if ( $seen['preload'] === 1 && ( strpos( $html, $original ) < $head_start || strpos( $html, $original ) + strlen( $original ) > $head_end ) ) { return $html; }
+            $preload = '<link id="ktk-original-product-cover-preload" rel="preload" as="image" href="' . esc_attr( $cover ) . '" fetchpriority="high">';
             return str_replace( $viewport, $viewport . $preload, str_replace( $original, '', $html ) );
         } catch ( Throwable $error ) { return $html; }
     }

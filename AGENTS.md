@@ -1,3 +1,9 @@
+# Local Airport cover-head candidate; previous main checks pending
+
+A single existing renderer adds only an earlier hint for the same Airport Transfer image, after validated viewport metadata. Original body, image, layout, scripts, fonts, booking, forms, attribution and consent stay. Other routes, including Pub/NYE responsive hints, retain their output. Private actual-throttling medians improve observed LCP3.216to2.680s in all three pairs; this is not Lighthouse or staging acceptance. Native parser186 cases, full caller/source inverses, four compiled views, complete23-command integration, canonical generation and four production-variant cases pass. New hosting and native acceptance remain.
+
+PR189 merged bc4b8b61/tree e9939980863f45147448638f6ddba8d46e9792cd; all four PR47701194704 checks and independent1415-case/137-source proof pass, full offline production protocol once. Main47704108446 is running. Staging stays delivery145, Cloudflare9/version31 and roadmaps225/145staging/11production/159records/full0of143. The balanced private homepage Google paint-gate experiment remains unadopted because later collected long tasks worsen. No current SDK/consent timing, production, account, retained-data or discarded-decision change. See docs/seo/site-speed-seo-2026-12-04/PRODUCT-COVER-HEAD-CANDIDATE.md.
+
 # Shared public API delivery verified - revision 225
 
 Delivery 145 verifies guarded public metadata aliases for 24 staging products and Store, including matching current SPA routes. The owner-approved pilot adds two rules for the22 other product JSON URLs; existing Pub Crawl/NYE and all seven original rules remain exact. Store JSON stays source-disabled/no-store pending its separate automatic refresh dependency. Production remains unchanged.
