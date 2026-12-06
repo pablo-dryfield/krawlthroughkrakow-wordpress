@@ -29,13 +29,21 @@ test('complete CSS/cascade and unrelated page/provider bytes invert exactly',asy
  const result=run();assert.equal(result.unchanged,false);
  assert.deepEqual(result.hooks,[{name:'muplugins_loaded',priority:-10001}]);
  let inverse=result.html;
- for(const [name,id]of Object.entries({'parity.css':'ktk-homepage-parity-inline','parity-runtime.css':'ktk-homepage-runtime-inline','hero.css':'ktk-homepage-hero-inline','font-resilience.css':'ktk-homepage-font-inline','consent.css':'ktk-homepage-consent-inline'})){
+ for(const [name,id]of Object.entries({'font-resilience.css':'ktk-homepage-font-inline','consent.css':'ktk-homepage-consent-inline'})){
   const expression=new RegExp('<style id="'+id+'"[^>]*>([\\s\\S]*?)</style>\\n','g'),matches=[...inverse.matchAll(expression)];assert.equal(matches.length,1);
   assert.equal(sha(matches[0][1]),sha(manifest.styles[name].replaceAll('__KTK_MU_BASE__','https://krawlthroughkrakow.com/staging/wp-content/mu-plugins/')));
   const original=[...result.input.matchAll(/<link rel="stylesheet" href="[^"]+">/g)].map(m=>m[0]).find(s=>s.includes('/'+name+'?v='));assert(original);
   inverse=inverse.replace(expression,original);
  }
- assert.equal((inverse.match(/<link rel="preload" as="font"/g)||[]).length,3);
+ for(const name of['parity.css','parity-runtime.css','hero.css']){
+  const file=name.replace('.css','.min.css'),version=manifest.members[file].sha256.slice(0,12);
+  const actual='<link rel="stylesheet" href="https://krawlthroughkrakow.com/staging/wp-content/mu-plugins/ktk-homepage-assets/'+file+'?v='+version+'">\n';
+  assert.equal(inverse.split(actual).length,2,'One exact complete minified sheet');
+  const original=[...result.input.matchAll(/<link rel="stylesheet" href="[^"]+">/g)].map(m=>m[0]).find(s=>s.includes('/'+name+'?v='));assert(original);
+  inverse=inverse.replace(actual,original);
+ }
+ assert.equal((inverse.match(/<link rel="preload" as="font"/g)||[]).length,2);
+ assert(!result.html.includes('crossorigin href="https://krawlthroughkrakow.com/staging/wp-content/mu-plugins/ktk-homepage-assets/montserrat-variable-latin.woff2"'),'Do not compete with the hero using a forced large text-font preload');
  inverse=inverse.replace(/<link rel="preload" as="font"[^>]+>\n/g,'');
  const originalScript=result.input.match(/<script src="[^"]+parity\.js[^"]+" defer><\/script>/)[0];
  inverse=inverse.replace(/<script src="[^"]+parity\.min\.js[^"]+" defer><\/script>/,originalScript);
@@ -58,10 +66,10 @@ test('used font retains both exact original binaries and ranges; complete origin
 });
 
 test('production, other routes, private/mutating/unknown requests and unavailable readiness keep every original byte',async()=>fixture(async run=>{
- const cases=[{home:'https://krawlthroughkrakow.com/'},{site:'https://other.invalid/'},{content:'https://other.invalid/wp-content'},{admin:true},{loggedIn:true},{bundleReady:false},{withoutParser:true},{get:{unknown:'1'}},...Object.entries({HTTP_HOST:'other.invalid',REQUEST_METHOD:'POST',REQUEST_URI:'/staging/store2/',QUERY_STRING:'x=1',HTTP_AUTHORIZATION:'fixture',REDIRECT_HTTP_AUTHORIZATION:'fixture',HTTP_X_WP_NONCE:'fixture',HTTP_ORIGIN:'https://other.invalid'}).map(([k,v])=>({server:{[k]:v}}))];
+ const cases=[{home:'https://krawlthroughkrakow.com/'},{site:'https://other.invalid/'},{content:'https://other.invalid/wp-content'},{admin:true},{loggedIn:true},{bundleReady:false},{withoutParser:true},{get:{unknown:'1'}},{server:{REQUEST_URI:'/staging/homepage-shortcode/'}},...Object.entries({HTTP_HOST:'other.invalid',REQUEST_METHOD:'POST',REQUEST_URI:'/staging/store2/',QUERY_STRING:'x=1',HTTP_AUTHORIZATION:'fixture',REDIRECT_HTTP_AUTHORIZATION:'fixture',HTTP_X_WP_NONCE:'fixture',HTTP_ORIGIN:'https://other.invalid'}).map(([k,v])=>({server:{[k]:v}}))];
  for(const context of cases)assert.equal(run(context).unchanged,true,JSON.stringify(context));
  for(const name of['QUERY_STRING','HTTP_AUTHORIZATION','REDIRECT_HTTP_AUTHORIZATION','HTTP_X_WP_NONCE','HTTP_ORIGIN'])assert.equal(run({server:{[name]:'0'}}).unchanged,true,name);
- for(const method of['GET','HEAD'])for(const uri of['/staging/','/staging/homepage-shortcode/'])assert.equal(run({server:{REQUEST_METHOD:method,REQUEST_URI:uri}}).unchanged,false);
+ for(const method of['GET','HEAD'])assert.equal(run({server:{REQUEST_METHOD:method,REQUEST_URI:'/staging/'}}).unchanged,false);
 }));
 
 test('missing, duplicate, commented or malformed dependencies reject atomically',async()=>fixture(async run=>{

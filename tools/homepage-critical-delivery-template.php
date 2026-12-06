@@ -8,7 +8,7 @@ function ktk_homepage_performance_data() {
             || site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
             || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
             || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true )
-            || ! in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/', '/staging/homepage-shortcode/' ), true )
+            || ( $_SERVER['REQUEST_URI'] ?? '' ) !== '/staging/'
             || ! empty( $_GET ) || ( function_exists( 'is_admin' ) && is_admin() )
             || ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() )
             || ! function_exists( 'ktk_consent_bundle_ready' ) || true !== ktk_consent_bundle_ready() ) { return null; }
@@ -21,7 +21,7 @@ function ktk_homepage_performance_data() {
         $data = json_decode( file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR );
         if ( ! is_array( $data ) || ( $data['version'] ?? null ) !== 1
             || count( $data['inputs'] ?? array() ) !== 19 || count( $data['members'] ?? array() ) !== 5
-            || array_keys( $data['styles'] ?? array() ) !== array( 'parity.css', 'parity-runtime.css', 'hero.css', 'font-resilience.css', 'consent.css' ) ) { return null; }
+            || array_keys( $data['styles'] ?? array() ) !== array( 'font-resilience.css', 'consent.css' ) ) { return null; }
         $groups = array( array( $data['inputs'], dirname( __DIR__ ) . '/' ), array( $data['members'], __DIR__ . '/' ) );
         foreach ( $groups as $group ) {
             foreach ( $group[0] as $name => $entry ) {
@@ -83,19 +83,25 @@ function ktk_homepage_performance_document( $html ) {
             return '<style id="' . $id . '" data-no-minify="1" data-no-optimize="1" nowprocket>'
                 . str_replace( '__KTK_MU_BASE__', $base, $data['styles'][$name] ) . '</style>' . "\n";
         };
-        // Same complete CSS/cascade order. No change to consent scripts, options or provider calls.
+        // Keep large complete sheets external and parallel with HTML/image discovery.
+        // The rejected full-inline trial grew the document and slowed mobile LCP.
+        $sheet = static function ( $name ) {
+            $minified = substr( $name, 0, -4 ) . '.min.css';
+            return '<link rel="stylesheet" href="' . esc_url( ktk_homepage_asset( $minified ) ) . '">' . "\n";
+        };
+        // No change to consent scripts, options or provider calls.
         $font_preload = '';
-        foreach ( array( 'montserrat-variable-latin.woff2', 'homepage-icons-critical-2418ec749d4d.woff2', 'social-icons-homepage.woff2' ) as $font ) {
+        foreach ( array( 'homepage-icons-critical-2418ec749d4d.woff2', 'social-icons-homepage.woff2' ) as $font ) {
             // Exact CSS URLs: no second query-versioned font response or glyph/display change.
             $font_preload .= '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url( $base . 'ktk-homepage-assets/' . $font ) . '">' . "\n";
         }
         $replace = array(
-            $originals['parity.css'] => $style( 'parity.css', 'ktk-homepage-parity-inline' ),
+            $originals['parity.css'] => $sheet( 'parity.css' ),
             // Both complete ranges of the used face are immediately available.
             // Unused weights retain exact external declarations under the same family.
             $originals['font-resilience.css'] => $style( 'font-resilience.css', 'ktk-homepage-font-inline' ),
-            $originals['parity-runtime.css'] => $style( 'parity-runtime.css', 'ktk-homepage-runtime-inline' ),
-            $originals['hero.css'] => $style( 'hero.css', 'ktk-homepage-hero-inline' ),
+            $originals['parity-runtime.css'] => $sheet( 'parity-runtime.css' ),
+            $originals['hero.css'] => $sheet( 'hero.css' ),
             $originals['consent.css'] => $style( 'consent.css', 'ktk-homepage-consent-inline' ),
             $script => '<script src="' . esc_url( ktk_homepage_asset( 'parity.min.js' ) ) . '" defer></script>',
             $viewport => $viewport . $font_preload,

@@ -51,7 +51,6 @@ export async function buildHomepageCriticalDelivery({write=false}={}){
   if(result.warnings.length)throw Error('Review minifier diagnostics');
   const min=Buffer.from(result.code),file=name.replace(/\.(css|js)$/,'.min.$1');
   outputs.set(assets+file,min);members[file]={bytes:min.length,sha256:sha(min)};
-  if(['parity.css','parity-runtime.css','hero.css'].includes(name))styles[name]=portableCSS(result.code,'ktk-homepage-assets/'+name);
   if(name==='font-resilience.css'){
    const tree=postcss.parse(raw.toString('utf8')),faces=[];
    const fontFiles=['9a85f9dd83f8-normal.woff2','5ce9de1245a2-normal.woff2','439b984dd637-normal.woff2','4a7c7715e061-normal.woff2','cc2d52198935-normal.woff2','d9102ba86e67-normal.woff2'];
