@@ -21,13 +21,17 @@ class ClientCacheVersionTests(unittest.TestCase):
         block=BLOCK.replace('\n',nl.decode()).encode()
         self.assertEqual(raw.count(nl+block),1)
         before=raw.replace(nl+block,b'',1)
-        self.assertEqual(hashlib.sha256(before).hexdigest(),'8e74aac57ba7583a3db564f40794e7682fec3cb35291503b3bdab226f4af854c')
+        # Retain delivery139's independently inverted four-edit policy snapshot
+        # correction while removing only this older cache-recovery URL block.
+        # The complete remainder is still pinned, including all booking,
+        # transport, attribution, consent and policy code.
+        self.assertEqual(hashlib.sha256(before).hexdigest(),'872cd2b7477afe95b7c2b8ae78576a5150a8e31c88f46a36c30ab40bd6e06b6d')
         return before,raw
 
     def test_exact_whole_class_inverse_preserves_all_other_code(self):
         self.sources()
         self.assertEqual(hashlib.sha256(LEGACY_CLIENT.read_bytes()).hexdigest(),'9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca')
-        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'8e711f625d6a0d665a444acbc4c357512beafd864873172549dbeed602477cfe')
+        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'1892f9126c629224e8a7270db8b418f2040f9a93386778d06c6f1452eb5c546b')
         self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.css').read_bytes()).hexdigest(),'8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef')
 
     def enqueue(self,source,context=None):
