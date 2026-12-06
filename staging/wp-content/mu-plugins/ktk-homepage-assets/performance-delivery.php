@@ -2,17 +2,39 @@
 /** Staging homepage presentation only. Unknown requests/sources keep the original head. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+function ktk_homepage_performance_public_query($uri,$query,$parameters,$path) {
+    if (!is_string($uri)||!is_string($query)||!is_array($parameters)||!is_string($path)||strlen($uri)>8192||strlen($query)>4096||str_contains($query,';')||preg_match('/[\x00-\x20\x7f]/',$uri)) { return false; }
+    $parts=parse_url($uri);
+    if (!is_array($parts)||array_diff(array_keys($parts),array('path','query'))||($parts['path']??null)!==$path||($parts['query']??'')!==$query) { return false; }
+    if ($query==='') { return $parameters===array(); }
+    $allowed=array('utm_source','utm_medium','utm_campaign','utm_id','utm_term','utm_content','ad_id','gclid','gbraid','wbraid','fbclid','_gl');$keys=array();$pairs=explode('&',$query);
+    if(count($pairs)>32) { return false; }
+    foreach($pairs as$pair) {
+        if($pair==='') { return false; }
+        $fields=explode('=',$pair,2);$key=urldecode($fields[0]);$value=urldecode($fields[1]??'');
+        if(!in_array($key,$allowed,true)||strlen($value)>2048||preg_match('/[\x00-\x1f\x7f]/',$value)) { return false; }
+        $keys[$key]=true;
+    }
+    if(count($keys)!==count($parameters)) { return false; }
+    // WordPress may add slashes to GET values. Only check their bounded type;
+    // never normalize, compare, set or remove a value used by the existing SDKs.
+    foreach($parameters as$key=>$value) {
+        if(!isset($keys[$key])||!is_string($value)||strlen($value)>4096) { return false; }
+    }
+    return true;
+}
+
 function ktk_homepage_performance_data() {
     try {
         if ( ! function_exists( 'site_url' ) || home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
             || site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
             || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
             || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true )
-            || ( $_SERVER['REQUEST_URI'] ?? '' ) !== '/staging/'
-            || ! empty( $_GET ) || ( function_exists( 'is_admin' ) && is_admin() )
+            || ! ktk_homepage_performance_public_query( $_SERVER['REQUEST_URI'] ?? '', $_SERVER['QUERY_STRING'] ?? '', $_GET, '/staging/' )
+            || ( function_exists( 'is_admin' ) && is_admin() )
             || ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() )
             || ! function_exists( 'ktk_consent_bundle_ready' ) || true !== ktk_consent_bundle_ready() ) { return null; }
-        foreach ( array( 'QUERY_STRING', 'HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION', 'HTTP_X_WP_NONCE', 'HTTP_ORIGIN' ) as $header ) {
+        foreach ( array( 'HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION', 'HTTP_X_WP_NONCE', 'HTTP_ORIGIN' ) as $header ) {
             if ( ( $_SERVER[$header] ?? '' ) !== '' ) { return null; }
         }
         $file = __DIR__ . '/performance-manifest.json';
@@ -38,6 +60,41 @@ function ktk_homepage_performance_data() {
         }
         return $data;
     } catch ( Throwable $error ) { return null; }
+}
+
+function ktk_homepage_performance_remove_unused_rocket($html) {
+    if (!is_string($html) || strlen($html)>2097152 || !class_exists('WP_HTML_Tag_Processor')) { return $html; }
+    try {
+        $expected=array(
+            '0ca0aaec4a64bcd622b5f574ef94b2d9def1de744610f12ed2061041f37c32d0'=>147,
+            '2490b83483c4952aa91c2aa5dcafd6c2c365e89d25e86718b7740596d3c4c236'=>1783,
+            '6156175bcaecbf8cbb5d237bdf10ba5d7631f25a2c1d3b7805c2c183f1b2222c'=>3364,
+            'cd345ad4f3282403bcab8712a9a04fd17253111379d84580e24afd2e93e41d42'=>154,
+        );
+        if (!preg_match_all('~<script\b[^>]*>[\s\S]*?</script\s*>~i',$html,$matches) || count($matches[0])>100) { return $html; }
+        $tags=new WP_HTML_Tag_Processor($html);$script_count=0;
+        while ($tags->next_tag()) {
+            if ('SCRIPT'===$tags->get_tag()) { $script_count++; }
+            if ('TEMPLATE'===$tags->get_tag()) { return $html; }
+            foreach (array('data-lazy-src','data-lazy-srcset','data-lazy-sizes','data-bg','data-bgset','data-bg-multi','data-bg-multi-hidpi','data-bg-hidpi','data-rocket-lazy-bg','data-poster') as $attribute) {
+                if (null!==$tags->get_attribute($attribute)) { return $html; }
+            }
+            $class=$tags->get_attribute('class');
+            if (is_string($class) && preg_match('/(?:^|\s)rocket-lazyload(?:\s|$)/',$class)) { return $html; }
+        }
+        // A commented/inert or malformed script match must never authorize removal.
+        if ($script_count!==count($matches[0])) { return $html; }
+        $remove=array();$seen=array();
+        foreach ($matches[0] as $script) {
+            $hash=hash('sha256',$script);
+            if (isset($expected[$hash]) && strlen($script)===$expected[$hash]) {
+                if (isset($seen[$hash]) || substr_count($html,$script)!==1) { return $html; }
+                $seen[$hash]=true;$remove[]=$script;
+            } elseif (preg_match('~lazyLoadOptions|rocket_lazyload_css|rocket_pairs|/lazyload/~i',$script)) { return $html; }
+        }
+        if (count($seen)!==4) { return $html; }
+        return str_replace($remove,'',$html);
+    } catch (Throwable $error) { return $html; }
 }
 
 function ktk_homepage_performance_document( $html ) {
@@ -107,7 +164,7 @@ function ktk_homepage_performance_document( $html ) {
             $viewport => $viewport . $font_preload,
         );
         // Validate the complete cohort before one atomic edit. Every other document byte remains.
-        return strtr( $html, $replace );
+        return ktk_homepage_performance_remove_unused_rocket( strtr( $html, $replace ) );
     } catch ( Throwable $error ) { return $html; }
 }
 

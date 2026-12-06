@@ -146,7 +146,7 @@ jobs:
       - name: Staging homepage critical delivery and intact fallback contracts (no deployment)
         run: |
           node tools/build-homepage-critical-delivery.mjs
-          node --test tools/tests/test_homepage_critical_delivery.mjs tools/tests/test_homepage_reviewed_css.mjs
+          node --test tools/tests/test_homepage_critical_delivery.mjs tools/tests/test_homepage_reviewed_css.mjs tools/tests/test_homepage_native_loading.mjs tools/tests/test_homepage_public_query.mjs
       - name: Memorial visitor-guide source contracts
         run: node --test tools/tests/test_memorial_editorial.mjs
       - name: Memorial phone text contracts

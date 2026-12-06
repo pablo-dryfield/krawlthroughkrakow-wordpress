@@ -28,5 +28,6 @@ $consent_file = $root . '/staging/wp-content/mu-plugins/ktk-consent-assets/conse
 $head .= '<link rel="stylesheet" href="' . content_url( '/mu-plugins/ktk-consent-assets/consent.css?v=' . ( is_file( $consent_file ) ? substr( hash_file( 'sha256', $consent_file ), 0, 12 ) : '1' ) ) . '">';
 $html = '<!doctype html><html>' . $head . '</head><body><main><h1>Original page</h1><a href="/staging/store2/pub-crawl-28/#book">Book now</a></main><script src="' . esc_url( ktk_homepage_asset( 'parity.js' ) ) . '" defer></script><script type="text/plain" data-ktk-purpose="5">window.fixtureMetaCall();</script></body></html>';
 if ( isset( $context['html'] ) ) { $html = $context['html']; }
-$result = ktk_homepage_performance_document( $html );
-echo json_encode( array( 'html' => $result, 'input' => $html, 'hooks' => $GLOBALS['hooks'], 'unchanged' => $result === $html ), JSON_THROW_ON_ERROR );
+$request_before = array($_SERVER, $_GET);
+$result = !empty($context['nativeLoadingOnly']) ? ktk_homepage_performance_remove_unused_rocket($html) : ktk_homepage_performance_document( $html );
+echo json_encode( array( 'requestExact' => $request_before === array($_SERVER, $_GET), 'html' => $result, 'input' => $html, 'hooks' => $GLOBALS['hooks'], 'unchanged' => $result === $html ), JSON_THROW_ON_ERROR );
