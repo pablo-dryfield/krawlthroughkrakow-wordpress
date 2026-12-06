@@ -47,11 +47,14 @@ test('used font retains both exact original binaries and ranges; complete origin
  const original=await readFile(join(root,assets,'font-resilience.css'),'utf8');
  const faces=[...original.matchAll(/@font-face\s*\{[^}]+\}/g)].map(m=>m[0]);assert.equal(faces.length,6);
  const used=faces.filter(s=>/font-weight:\s*400;/.test(s));assert.equal(used.length,2);
- const css=manifest.styles['font-resilience.css'];assert.equal((css.match(/@font-face/g)||[]).length,2);
+ const css=manifest.styles['font-resilience.css'];assert.equal((css.match(/@font-face/g)||[]).length,6);
  for(const face of used){const binary=face.match(/data:font\/woff2;base64,([^"\)]+)/)[1];assert(css.includes(binary),'Exact licensed font outlines');}
- assert(!/font-weight:(?:700|900)/.test(css));
- const full=await readFile(join(root,assets,'parity.min.css'),'utf8');
- for(const weight of[400,700,900])assert(full.includes('font-weight:'+weight+';'),'Original complete external face '+weight);
+ for(const weight of[400,700,900])assert(css.includes('font-weight:'+weight+';'),'Complete actual-family face '+weight);
+ for(const face of faces.filter(s=>!/font-weight:\s*400;/.test(s))){
+  const binary=face.match(/data:font\/woff2;base64,([^"\)]+)/)[1];assert(!css.includes(binary),'Unused binary is not embedded');
+  const exact=Object.keys(manifest.inputs).find(n=>n.includes('/parity/')&&manifest.inputs[n].sha256===sha(Buffer.from(binary,'base64')));assert(exact);
+  assert(css.includes('__KTK_MU_BASE__'+exact),'Exact unused face remains externally available');
+ }
 });
 
 test('production, other routes, private/mutating/unknown requests and unavailable readiness keep every original byte',async()=>fixture(async run=>{

@@ -17,15 +17,15 @@ function ktk_homepage_performance_data() {
         }
         $file = __DIR__ . '/performance-manifest.json';
         if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 524288
-            || hash_file( 'sha256', $file ) !== 'cee449f74e5ecba8be32228959cea3bfce4a27e03a5484f0182024357f24ab13' ) { return null; }
+            || hash_file( 'sha256', $file ) !== 'dc2947caa31452cbe73ca085572124193e890d5c9f7196065305b46218e511ce' ) { return null; }
         $data = json_decode( file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR );
         if ( ! is_array( $data ) || ( $data['version'] ?? null ) !== 1
-            || count( $data['inputs'] ?? array() ) !== 13 || count( $data['members'] ?? array() ) !== 5
+            || count( $data['inputs'] ?? array() ) !== 19 || count( $data['members'] ?? array() ) !== 5
             || array_keys( $data['styles'] ?? array() ) !== array( 'parity.css', 'parity-runtime.css', 'hero.css', 'font-resilience.css', 'consent.css' ) ) { return null; }
         $groups = array( array( $data['inputs'], dirname( __DIR__ ) . '/' ), array( $data['members'], __DIR__ . '/' ) );
         foreach ( $groups as $group ) {
             foreach ( $group[0] as $name => $entry ) {
-                if ( ! is_string( $name ) || ! preg_match( '~^(?:ktk-(?:homepage|consent)-assets/)?[a-z0-9.-]+$~D', $name )
+                if ( ! is_string( $name ) || ! preg_match( '~^(?:ktk-(?:homepage|consent)-assets/(?:parity/)?)?[a-z0-9.-]+$~D', $name )
                     || ! is_array( $entry ) || ! is_int( $entry['bytes'] ?? null ) || $entry['bytes'] < 1
                     || ! is_string( $entry['sha256'] ?? null ) || ! preg_match( '/^[a-f0-9]{64}$/D', $entry['sha256'] ) ) { return null; }
                 $path = $group[1] . $name;
@@ -92,7 +92,7 @@ function ktk_homepage_performance_document( $html ) {
         $replace = array(
             $originals['parity.css'] => $style( 'parity.css', 'ktk-homepage-parity-inline' ),
             // Both complete ranges of the used face are immediately available.
-            // Original parity CSS still defines every weight/range; no glyph is removed.
+            // Unused weights retain exact external declarations under the same family.
             $originals['font-resilience.css'] => $style( 'font-resilience.css', 'ktk-homepage-font-inline' ),
             $originals['parity-runtime.css'] => $style( 'parity-runtime.css', 'ktk-homepage-runtime-inline' ),
             $originals['hero.css'] => $style( 'hero.css', 'ktk-homepage-hero-inline' ),

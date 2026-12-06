@@ -54,11 +54,22 @@ export async function buildHomepageCriticalDelivery({write=false}={}){
   if(['parity.css','parity-runtime.css','hero.css'].includes(name))styles[name]=portableCSS(result.code,'ktk-homepage-assets/'+name);
   if(name==='font-resilience.css'){
    const tree=postcss.parse(raw.toString('utf8')),faces=[];
+   const fontFiles=['9a85f9dd83f8-normal.woff2','5ce9de1245a2-normal.woff2','439b984dd637-normal.woff2','4a7c7715e061-normal.woff2','cc2d52198935-normal.woff2','d9102ba86e67-normal.woff2'];
+   const binaries=new Map();
+   for(const font of fontFiles){
+    const file='ktk-homepage-assets/parity/'+font,bytes=await readFile(root+'/staging/wp-content/mu-plugins/'+file);
+    inputs[file]={bytes:bytes.length,sha256:sha(bytes)};binaries.set(bytes.toString('base64'),font);
+   }
    tree.walkAtRules('font-face',face=>{
     const weight=face.nodes.find(n=>n.prop==='font-weight')?.value;
-    if(weight==='400')faces.push(face.toString());
+    const src=face.nodes.find(n=>n.prop==='src'),encoded=src?.value.match(/^url\("data:font\/woff2;base64,([^"]+)"\) format\("woff2"\)$/)?.[1];
+    if(!encoded||!binaries.has(encoded))throw Error('Exact original licensed font required');
+    // Keep every original face under its actual family name. Unused weights
+    // reference their existing files rather than downloading embedded copies.
+    if(weight!=='400')src.value='url("parity/'+binaries.get(encoded)+'") format("woff2")';
+    faces.push(face.toString());
    });
-   if(faces.length!==2)throw Error('Both reviewed 400 Unicode ranges required');
+   if(faces.length!==6||faces.filter(s=>/font-weight:\s*400;/.test(s)).length!==2)throw Error('Complete reviewed font coverage required');
    const used=await esbuild.transform(faces.join('\n'),{loader:'css',minify:true,target:'esnext',charset:'utf8'});
    if(used.warnings.length)throw Error('Review font diagnostics');
    styles[name]=portableCSS(used.code,'ktk-homepage-assets/'+name);
