@@ -268,18 +268,26 @@ final class KTK_Storefront_Catalog_View {
             $source = '<source type="image/avif" srcset="' . esc_attr( $srcset ) . '" sizes="' . esc_attr( $sizes ) . '">';
             $stage = '<div class="ktk-gallery__stage"><picture style="display:contents">' . $source;
             $charset = '<meta charset="UTF-8">';
+            if ( preg_match_all( '~<meta\b[^>]*\bname="viewport"[^>]*>~i', $html, $viewports, PREG_OFFSET_CAPTURE ) !== 1 ) { return $html; }
+            list( $viewport, $viewport_start ) = $viewports[0][0];
             $original = '<link rel="preload" data-rocket-preload as="image" href="' . esc_attr( $cover ) . '" fetchpriority="high">';
             if ( substr_count( $html, $stage ) !== 1 || substr_count( $html, $charset ) !== 1 || substr_count( $html, $source ) !== 1 ) { return $html; }
             $head_start = strpos( $html, '<head>' ); $head_end = strpos( $html, '</head>' ); $charset_start = strpos( $html, $charset );
             if ( $charset_start < $head_start || $charset_start + strlen( $charset ) > $head_end || $charset_start >= 1024
+                || $viewport_start <= $charset_start || $viewport_start + strlen( $viewport ) > $head_end
                 || strpos( $html, $stage ) < $head_end ) { return $html; }
             // Confirm real elements as well as exact byte witnesses; comments/scripts cannot satisfy these counts.
-            $seen = array( 'charset' => 0, 'stage' => 0, 'source' => 0, 'cover' => 0, 'root' => 0, 'original' => 0 );
+            $seen = array( 'charset' => 0, 'stage' => 0, 'source' => 0, 'cover' => 0, 'root' => 0, 'original' => 0, 'viewport' => 0 );
             $tags = new WP_HTML_Tag_Processor( $html );
             while ( $tags->next_tag() ) {
                 $tag = $tags->get_tag();
                 if ( 'META' === $tag && $tags->get_attribute( 'charset' ) !== null ) {
                     if ( $tags->get_attribute( 'charset' ) !== 'UTF-8' ) { return $html; } $seen['charset']++;
+                }
+                if ( 'META' === $tag && $tags->get_attribute( 'name' ) === 'viewport' ) {
+                    $content = $tags->get_attribute( 'content' );
+                    if ( ! is_string( $content ) || ! preg_match( '~(?:^|,)\s*width=device-width\s*(?:,|$)~', $content ) ) { return $html; }
+                    $seen['viewport']++;
                 }
                 if ( 'DIV' === $tag && $tags->get_attribute( 'class' ) === 'ktk-gallery__stage' ) { $seen['stage']++; }
                 if ( 'DIV' === $tag && $tags->get_attribute( 'id' ) === 'ktk-storefront-public-content' ) { $seen['root']++; }
@@ -287,14 +295,14 @@ final class KTK_Storefront_Catalog_View {
                 if ( 'IMG' === $tag && $tags->get_attribute( 'src' ) === $cover ) { $seen['cover']++; }
                 if ( 'LINK' === $tag && $tags->get_attribute( 'rel' ) === 'preload' && $tags->get_attribute( 'as' ) === 'image' && $tags->get_attribute( 'href' ) === $cover ) { $seen['original']++; }
             }
-            foreach ( array( 'charset', 'stage', 'source', 'cover', 'root' ) as $key ) { if ( $seen[$key] !== 1 ) { return $html; } }
+            foreach ( array( 'charset', 'stage', 'source', 'cover', 'root', 'viewport' ) as $key ) { if ( $seen[$key] !== 1 ) { return $html; } }
             $original_count = substr_count( $html, $original );
             if ( $original_count !== $seen['original'] || $original_count > 1 ) { return $html; }
             if ( $original_count === 1 && ( strpos( $html, $original ) < $head_start || strpos( $html, $original ) + strlen( $original ) > $head_end ) ) { return $html; }
             $largest = $image['avif'][count( $image['avif'] ) - 1];
             $preload = '<link id="ktk-nye-cover-preload" rel="preload" as="image" type="image/avif" href="' . esc_attr( $base . $largest['path'] ) . '" imagesrcset="' . esc_attr( $srcset ) . '" imagesizes="' . esc_attr( $sizes ) . '" fetchpriority="high">';
-            // Charset stays early, all picture/body bytes stay exact, and all candidates/sizes match the final source.
-            return str_replace( $charset, $charset . $preload, str_replace( $original, '', $html ) );
+            // Declare the unchanged viewport before responsive selection. Charset, consent, body and all other tags stay exact.
+            return str_replace( $viewport, $viewport . $preload, str_replace( $original, '', $html ) );
         } catch ( Throwable $error ) { return $html; }
     }
 

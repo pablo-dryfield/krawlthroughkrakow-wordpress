@@ -50,8 +50,10 @@ echo json_encode(array('html'=>$out,'requests'=>$GLOBALS['requests'],'transients
         assert cls.owned.parent==cls.parent and cls.owned.name.startswith('ktk-cover-preload-')
         shutil.rmtree(cls.owned)
 
+    viewport='<meta name="viewport" content="width=device-width, initial-scale=1">'
+
     def document(self,original=False):
-        return '<!DOCTYPE html><html><head><meta charset="UTF-8">'+(self.original if original else '')+self.fixture['head']+'</head>'+self.fixture['body']+'</html>'
+        return '<!DOCTYPE html><html><head><meta charset="UTF-8">'+(self.original if original else '')+self.viewport+self.fixture['head']+'</head>'+self.fixture['body']+'</html>'
 
     def case(self,text=None,context=None,damage=None):
         file=self.owned/PREFIX/damage[0]if damage else None;before=file.read_bytes()if file else None
@@ -72,7 +74,7 @@ echo json_encode(array('html'=>$out,'requests'=>$GLOBALS['requests'],'transients
                 tags=Tags(after).tags;preloads=[(a,raw)for t,a,raw in tags if t=='link'and a.get('id')=='ktk-nye-cover-preload'];self.assertEqual(len(preloads),1)
                 a,raw=preloads[0];source=next(a for t,a,_ in tags if t=='source'and a.get('type')=='image/avif')
                 self.assertEqual(a['imagesrcset'],source['srcset']);self.assertEqual(a['imagesizes'],source['sizes']);self.assertEqual(a['type'],'image/avif');self.assertEqual(a['as'],'image');self.assertEqual(a['fetchpriority'],'high')
-                self.assertLess(after.index('<meta charset="UTF-8">'),1024);self.assertTrue(after.startswith('<!DOCTYPE html><html><head><meta charset="UTF-8">'+raw))
+                self.assertLess(after.index('<meta charset="UTF-8">'),1024);self.assertEqual(after.index(raw),after.index(self.viewport)+len(self.viewport));self.assertEqual(after.count(self.viewport),1)
                 self.assertNotIn(self.original,after);self.assertEqual(after.replace(raw,''),before.replace(self.original,''));self.assertIn(self.fixture['body'],after)
                 self.assertEqual(self.case(after),after)
 
@@ -94,7 +96,7 @@ echo json_encode(array('html'=>$out,'requests'=>$GLOBALS['requests'],'transients
 
     def test_unknown_or_ambiguous_markup_keeps_the_complete_head(self):
         before=self.document(True);charset='<meta charset="UTF-8">';tags=Tags(before).tags;source=next(raw for t,a,raw in tags if t=='source');stage='<div class="ktk-gallery__stage">'
-        variations=[before.replace(charset,''),before.replace(charset,charset+charset),before.replace(charset,'<!--'+charset+'-->'),before.replace(charset,'<meta charset="ISO-8859-1">'),before.replace(charset,'x'*1024+charset),before.replace(stage,'<div class="unknown-stage">'),before.replace(source,'<!--'+source+'-->'),before.replace(source,source+source),before.replace(self.original,self.original+self.original),before.replace(self.original,self.original.replace(' data-rocket-preload',' nonce="unknown" data-rocket-preload')),before.replace('</head>',''),before.replace('</body>',''),before.replace('id="ktk-storefront-public-content"','id="changed-root"'),before.replace('id="ktk-product-initial-css"','id="changed-css"'),before.replace('sizes="','sizes="changed-',1),'x'*2097153]
+        variations=[before.replace(charset,''),before.replace(charset,charset+charset),before.replace(charset,'<!--'+charset+'-->'),before.replace(charset,'<meta charset="ISO-8859-1">'),before.replace(charset,'x'*1024+charset),before.replace(stage,'<div class="unknown-stage">'),before.replace(source,'<!--'+source+'-->'),before.replace(source,source+source),before.replace(self.original,self.original+self.original),before.replace(self.original,self.original.replace(' data-rocket-preload',' nonce="unknown" data-rocket-preload')),before.replace(self.viewport,''),before.replace(self.viewport,self.viewport+self.viewport),before.replace(self.viewport,'<!--'+self.viewport+'-->'),before.replace('width=device-width','width=980'),before.replace(self.viewport,'').replace('</body>',self.viewport+'</body>'),before.replace('</head>',''),before.replace('</body>',''),before.replace('id="ktk-storefront-public-content"','id="changed-root"'),before.replace('id="ktk-product-initial-css"','id="changed-css"'),before.replace('sizes="','sizes="changed-',1),'x'*2097153]
         for i,text in enumerate(variations):
             with self.subTest(variation=i):self.assertEqual(self.case(text),text)
 

@@ -2378,6 +2378,7 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
+        "The early NYE cover-preload trial from 0e91bd3a is rejected and fully rolled back. Staging again equals the retained round-two application 3007b2df, whose last matched medians were mobile 96 / LCP 2.5594545 s and desktop 100. No new website delivery, route acceptance or performance success is counted. All three native mobile traces download both the 51,133-byte 720 px cover and the 80,469-byte 1000 px cover. The hint appears before the viewport declaration. The previous viewport checks used desktop layout at narrow widths and missed this. Real mobile layout emulation reproduces the duplicate before any screenshot or gallery interaction. Moving only the hint after the unchanged viewport declaration eliminates the duplicate in the private prototype: 243 checks / 17 views pass, including one matching cover request before screenshots, no-JavaScript and original-format fallback. This correction is local, not installed or accepted. The retained staging version still misses the absolute 2.5 s mobile LCP target by 59.4545 ms. Fully accepted routes remain 0/143. Continue the corrected viewport-order candidate, then the consolidated NYE source workflow and wider site programme. Production, attribution/booking/forms/functional consent, accounts/cache/security configuration, D08, retained recovery data and owner-discarded decisions remain protected.",
         "All eight frozen homepage-relative checks pass; three of four absolute mobile aims pass. Mobile LCP remains 59.4545 ms above 2.5 s, so NYE performance is not accepted. Fully accepted routes remain 0/143. Next investigate a matching early responsive cover preload: native desktop unnecessarily fetches the original cover as well as AVIF, while mobile discovers its cover after a large head. This is measured discovery evidence, not a delivered preload or guaranteed gain. Continue NYE before consolidated source closure. Pub Crawl cold/cookie-preserving API and earlier strict parity gaps remain. Production, attribution/booking/forms/functional consent, accounts/security/cache configuration, D08, retained recovery and owner-discarded decisions stay protected.",
         "Five of eight frozen relative and three of four absolute mobile aims pass. Mobile LCP remains 236.612 ms above2.5 s and237.74475 ms above its matched relative limit; relative mobile blocking misses by 10 ms and desktop LCP by 108.7685 ms. Fully accepted routes remain 0/143. Continue NYE cover/critical-path optimization before the consolidated source PR, retaining this qualified result. Pub Crawl cold/cookie-preserving API and strict prior parity gaps remain. Production, attribution/booking/forms/functional consent, accounts/security/cache configuration, D08, retained recovery and owner-discarded decisions stay protected.",
         "Mobile LCP and score aims remain unmet; baseline only",
@@ -2543,54 +2544,103 @@
           "relativePassCount": 8,
           "absolutePassCount": 3,
           "performanceAccepted": false
+        },
+        {
+          "ciRun": 47636649964,
+          "sourceCommit": "13465be63a0ae847ff781b16cf6cdd44e98a8140",
+          "installedApplicationCommit": "0e91bd3ae1afb30769e8ce9ac99e1e94b1dc885e",
+          "mobile": {
+            "score": 92,
+            "LCP": 3016.38,
+            "FCP": 1756.092,
+            "TBT": 150.5,
+            "CLS": 0,
+            "bytes": 738685,
+            "benchmark": 2896
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 580.941,
+            "FCP": 403.94100000000003,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 896322,
+            "benchmark": 2931.5
+          },
+          "matchedHomeMobile": {
+            "score": 97,
+            "LCP": 2483.6485000000002,
+            "FCP": 1266.4235,
+            "TBT": 103,
+            "CLS": 0.00619588116323832,
+            "bytes": 519511,
+            "benchmark": 2915.5
+          },
+          "matchedHomeDesktop": {
+            "score": 100,
+            "LCP": 654.0314999999998,
+            "FCP": 335.63749999999993,
+            "TBT": 0,
+            "CLS": 1.556890815165047e-05,
+            "bytes": 746998,
+            "benchmark": 2885
+          },
+          "activeOnStaging": false,
+          "evidence": "NYE-PRELOAD-TRIAL-ROLLED-BACK.md",
+          "scope": "Rejected early-hint trial; all twelve samples retained. Duplicate mobile cover request reproduced before screenshot. Exact round-two application restored and independently verified.",
+          "relativePassCount": 6,
+          "absolutePassCount": 2,
+          "performanceAccepted": false,
+          "rolledBack": true
         }
       ],
       "latestMeasuredAttempt": {
-        "ciRun": 47634194552,
+        "ciRun": 47636649964,
         "sourceCommit": "13465be63a0ae847ff781b16cf6cdd44e98a8140",
-        "installedApplicationCommit": "3007b2dfe2adfbfd74a203e62f5eb41ea5612929",
+        "installedApplicationCommit": "0e91bd3ae1afb30769e8ce9ac99e1e94b1dc885e",
         "mobile": {
-          "score": 96,
-          "LCP": 2559.4545,
-          "FCP": 1407.673,
-          "TBT": 99.5,
+          "score": 92,
+          "LCP": 3016.38,
+          "FCP": 1756.092,
+          "TBT": 150.5,
           "CLS": 0,
-          "bytes": 657630,
-          "benchmark": 3429
+          "bytes": 738685,
+          "benchmark": 2896
         },
         "desktop": {
           "score": 100,
-          "LCP": 739.0799999999999,
-          "FCP": 405.94399999999996,
+          "LCP": 580.941,
+          "FCP": 403.94100000000003,
           "TBT": 0,
           "CLS": 0,
-          "bytes": 1021609,
-          "benchmark": 3573.5
+          "bytes": 896322,
+          "benchmark": 2931.5
         },
         "matchedHomeMobile": {
           "score": 97,
-          "LCP": 2345.95,
-          "FCP": 1244.625,
-          "TBT": 70,
+          "LCP": 2483.6485000000002,
+          "FCP": 1266.4235,
+          "TBT": 103,
           "CLS": 0.00619588116323832,
-          "bytes": 519574,
-          "benchmark": 3530
+          "bytes": 519511,
+          "benchmark": 2915.5
         },
         "matchedHomeDesktop": {
           "score": 100,
-          "LCP": 634.9515,
-          "FCP": 328.03200000000004,
+          "LCP": 654.0314999999998,
+          "FCP": 335.63749999999993,
           "TBT": 0,
           "CLS": 1.556890815165047e-05,
-          "bytes": 746984,
-          "benchmark": 3547
+          "bytes": 746998,
+          "benchmark": 2885
         },
-        "activeOnStaging": true,
-        "evidence": "NYE-ROUND2-AFTER-INDEPENDENT.json",
-        "scope": "Independently verified twelve HIT loads and 112 values with matched Home controls. All eight relative checks pass; absolute mobile LCP 2559.4545 ms remains 59.4545 ms above target. No performance/field/ranking/conversion acceptance.",
-        "relativePassCount": 8,
-        "absolutePassCount": 3,
-        "performanceAccepted": false
+        "activeOnStaging": false,
+        "evidence": "NYE-PRELOAD-TRIAL-ROLLED-BACK.md",
+        "scope": "Rejected early-hint trial; all twelve samples retained. Duplicate mobile cover request reproduced before screenshot. Exact round-two application restored and independently verified.",
+        "relativePassCount": 6,
+        "absolutePassCount": 2,
+        "performanceAccepted": false,
+        "rolledBack": true
       },
       "coverThemeRefinementDelivery": {
         "delivery": 137,
@@ -2650,6 +2700,60 @@
         },
         "performanceAccepted": false,
         "evidence": "NYE-RESPONSIVE-ROUND2.md"
+      },
+      "retainedStagingMeasuredAttempt": {
+        "ciRun": 47634194552,
+        "sourceCommit": "13465be63a0ae847ff781b16cf6cdd44e98a8140",
+        "installedApplicationCommit": "3007b2dfe2adfbfd74a203e62f5eb41ea5612929",
+        "mobile": {
+          "score": 96,
+          "LCP": 2559.4545,
+          "FCP": 1407.673,
+          "TBT": 99.5,
+          "CLS": 0,
+          "bytes": 657630,
+          "benchmark": 3429
+        },
+        "desktop": {
+          "score": 100,
+          "LCP": 739.0799999999999,
+          "FCP": 405.94399999999996,
+          "TBT": 0,
+          "CLS": 0,
+          "bytes": 1021609,
+          "benchmark": 3573.5
+        },
+        "matchedHomeMobile": {
+          "score": 97,
+          "LCP": 2345.95,
+          "FCP": 1244.625,
+          "TBT": 70,
+          "CLS": 0.00619588116323832,
+          "bytes": 519574,
+          "benchmark": 3530
+        },
+        "matchedHomeDesktop": {
+          "score": 100,
+          "LCP": 634.9515,
+          "FCP": 328.03200000000004,
+          "TBT": 0,
+          "CLS": 1.556890815165047e-05,
+          "bytes": 746984,
+          "benchmark": 3547
+        },
+        "activeOnStaging": true,
+        "evidence": "NYE-ROUND2-AFTER-INDEPENDENT.json",
+        "scope": "Independently verified twelve HIT loads and 112 values with matched Home controls. All eight relative checks pass; absolute mobile LCP 2559.4545 ms remains 59.4545 ms above target. No performance/field/ranking/conversion acceptance.",
+        "relativePassCount": 8,
+        "absolutePassCount": 3,
+        "performanceAccepted": false
+      },
+      "coverPreloadRejectedTrial": {
+        "sourceCommit": "0e91bd3ae1afb30769e8ce9ac99e1e94b1dc885e",
+        "rollbackClosed": true,
+        "rollbackEvidence": "NYE-PRELOAD-ROLLBACK-CLOSED.json",
+        "stagingSourceClassSHA256": "55e7561baf240e3a34d49c7cf2e1949319d2296bd8b819ca203b3a3e973c7463",
+        "newDeliveryCounted": false
       }
     },
     {
