@@ -1,3 +1,9 @@
+# Homepage public campaign presentation candidate; PR186 source closed
+
+The local candidate reuses the accepted homepage delivery for twelve bounded public scalar campaign keys without rewriting raw URLs, values or attribution. Unknown/private/malformed contexts retain original output. Seventy-two pure and compiled cases, five additional private/production/readiness cases, sixteen focused Node groups and twenty paired browser views pass. All nineteen Store links per view, ten existing stored fields, raw fbclid/_gl, booking-click events and effective consent remain. An iframe fixture reseeding failure is retained and corrected at the observer only. One generated staging helper changes; other assets, production and account/cache configuration stay. Native acceptance remains; no new speed claim or roadmap increment. See docs/seo/site-speed-seo-2026-12-04/HOMEPAGE-PUBLIC-CAMPAIGN-CANDIDATE.md.
+
+PR186 source closure is complete at bd7b635e/tree05a59700ce9e9374da50f680aa2550a6d2a58fcc. All four PR47677171891/main47679347422 checks and independent1415-case/137-source audits pass, with full offline production HTTP/rollback once each. Archived delivery141 source is verified; later delivery142 legitimately supersedes one helper. No hosting replay, rollback or purge. Both roadmaps stay222/142staging/11production/156records/full0of143. Continue Home first, then Store/experiences and unfinished NYE/site work. Protected boundaries, recovery and discarded decisions remain.
+
 # Staging homepage native-loading cleanup verified - revision 222
 
 Delivery 142 verifies the staging homepage cleanup of four exact, unused WP Rocket blocks. Native startup previously found two library instances with zero loading or remaining elements. All 29 static images, the consent icon, native lazy loading, original markup, CSS, fonts, JavaScript, booking, forms, attribution and consent behavior remain.

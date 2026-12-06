@@ -2,17 +2,39 @@
 /** Staging homepage presentation only. Unknown requests/sources keep the original head. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+function ktk_homepage_performance_public_query($uri,$query,$parameters,$path) {
+    if (!is_string($uri)||!is_string($query)||!is_array($parameters)||!is_string($path)||strlen($uri)>8192||strlen($query)>4096||str_contains($query,';')||preg_match('/[\x00-\x20\x7f]/',$uri)) { return false; }
+    $parts=parse_url($uri);
+    if (!is_array($parts)||array_diff(array_keys($parts),array('path','query'))||($parts['path']??null)!==$path||($parts['query']??'')!==$query) { return false; }
+    if ($query==='') { return $parameters===array(); }
+    $allowed=array('utm_source','utm_medium','utm_campaign','utm_id','utm_term','utm_content','ad_id','gclid','gbraid','wbraid','fbclid','_gl');$keys=array();$pairs=explode('&',$query);
+    if(count($pairs)>32) { return false; }
+    foreach($pairs as$pair) {
+        if($pair==='') { return false; }
+        $fields=explode('=',$pair,2);$key=urldecode($fields[0]);$value=urldecode($fields[1]??'');
+        if(!in_array($key,$allowed,true)||strlen($value)>2048||preg_match('/[\x00-\x1f\x7f]/',$value)) { return false; }
+        $keys[$key]=true;
+    }
+    if(count($keys)!==count($parameters)) { return false; }
+    // WordPress may add slashes to GET values. Only check their bounded type;
+    // never normalize, compare, set or remove a value used by the existing SDKs.
+    foreach($parameters as$key=>$value) {
+        if(!isset($keys[$key])||!is_string($value)||strlen($value)>4096) { return false; }
+    }
+    return true;
+}
+
 function ktk_homepage_performance_data() {
     try {
         if ( ! function_exists( 'site_url' ) || home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
             || site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
             || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
             || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true )
-            || ( $_SERVER['REQUEST_URI'] ?? '' ) !== '/staging/'
-            || ! empty( $_GET ) || ( function_exists( 'is_admin' ) && is_admin() )
+            || ! ktk_homepage_performance_public_query( $_SERVER['REQUEST_URI'] ?? '', $_SERVER['QUERY_STRING'] ?? '', $_GET, '/staging/' )
+            || ( function_exists( 'is_admin' ) && is_admin() )
             || ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() )
             || ! function_exists( 'ktk_consent_bundle_ready' ) || true !== ktk_consent_bundle_ready() ) { return null; }
-        foreach ( array( 'QUERY_STRING', 'HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION', 'HTTP_X_WP_NONCE', 'HTTP_ORIGIN' ) as $header ) {
+        foreach ( array( 'HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION', 'HTTP_X_WP_NONCE', 'HTTP_ORIGIN' ) as $header ) {
             if ( ( $_SERVER[$header] ?? '' ) !== '' ) { return null; }
         }
         $file = __DIR__ . '/performance-manifest.json';
