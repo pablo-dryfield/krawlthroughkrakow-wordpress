@@ -182,7 +182,7 @@
         "scope": "Staging catalogue title/description/schema/forms/canonical/robots preserved; one approved H1/current H2-H3 structure,24 public offers; staging intentionally noindex. Not indexing/ranking acceptance.",
         "evidence": "STORE-REFRESH-NORMAL-HTTP.json"
       },
-      "verifiedDelivery": 115,
+      "verifiedDelivery": 145,
       "stagingTrialCommit": "e2f6587cb7df9560d1c128406b04546faf97510f",
       "performanceAccepted": false,
       "performanceGaps": [
@@ -274,6 +274,14 @@
             "score": true
           }
         }
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "explicitly_disabled_pending_catalogue_invalidation",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -324,7 +332,7 @@
         "scope": "Fresh25public documents and19native responses preserve original status, intended staging noindex, canonical/title/description/headings/structured data/forms and decoded product JSON. No production/account/ranking certification.",
         "evidence": "MODAL-NATIVE-HTTP.json / MODAL-PUBLIC-DOCUMENTS-AFTER.json"
       },
-      "verifiedDelivery": 135,
+      "verifiedDelivery": 145,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -2319,6 +2327,14 @@
         },
         "performanceAccepted": false,
         "evidence": "STOREFRONT-DIALOG-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "existing_Pub_NYE_scope",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -2329,7 +2345,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "baseline_verified_queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
@@ -2369,7 +2385,7 @@
         "scope": "25 native public documents retain all previous SEO/forms/noindex and24original policies. No production/account/ranking certification.",
         "evidence": "NYE-API-FINAL-PUBLIC-DOCUMENTS-AFTER-V2.json"
       },
-      "verifiedDelivery": 140,
+      "verifiedDelivery": 145,
       "baselineCohort": {
         "run": 47453070168,
         "sourceCommit": "edb8f620b1c2311a8c88e03cdd4bff5c80f2e51c",
@@ -2962,6 +2978,14 @@
         "fiveOriginalRulesExact": true,
         "performanceAccepted": false,
         "evidence": "NYE-API-CACHE-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "existing_Pub_NYE_scope",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -3132,27 +3156,27 @@
         "evidence": "HOMEPAGE-PUBLIC-CAMPAIGN-DELIVERY.md"
       },
       "latestMatchedNativeControl": {
-        "scope": "Unchanged homepage control in Airport delivery144 cohort; not a new homepage application delivery or replacement of earlier dated samples.",
+        "scope": "Unchanged homepage control in delivery145 Airport API cohort; not a new homepage application delivery or replacement of dated results.",
         "mobile": {
-          "score": 89,
-          "LCP": 2202.432,
-          "FCP": 1417.6019999999999,
-          "TBT": 385,
-          "CLS": 0.003788558833417876,
-          "bytes": 493125,
-          "benchmark": 2045
+          "score": 87,
+          "LCP": 2398.8320000000003,
+          "FCP": 1227.3649999999998,
+          "TBT": 401.72950000000014,
+          "CLS": 0,
+          "bytes": 493065,
+          "benchmark": 2391
         },
         "desktop": {
-          "score": 100,
-          "LCP": 705.611,
-          "FCP": 391.07899999999995,
-          "TBT": 19,
-          "CLS": 0.008148911179698216,
-          "bytes": 720585,
-          "benchmark": 1986.5
+          "score": 99,
+          "LCP": 835.5939999999998,
+          "FCP": 420.124,
+          "TBT": 26.5,
+          "CLS": 0.003619989447436009,
+          "bytes": 720586,
+          "benchmark": 2210.5
         },
-        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
-        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+        "sourceCommit": "2be5c17bb8fbe9f0ca2fd1b9c556037c011be2dc",
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6331,29 +6355,29 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 88,
-        "LCP": 3255.2715000000003,
-        "FCP": 1553.4474999999998,
-        "TBT": 230.50000000000045,
+        "score": 82,
+        "LCP": 4340.866499999999,
+        "FCP": 1462.9565,
+        "TBT": 184.99999999999955,
         "CLS": 0,
-        "bytes": 583370,
-        "benchmark": 2041
+        "bytes": 583414,
+        "benchmark": 2419
       },
       "desktop": {
-        "score": 99,
-        "LCP": 876.682,
-        "FCP": 364.386,
-        "TBT": 5.5,
+        "score": 98,
+        "LCP": 1193.027,
+        "FCP": 451.76349999999996,
+        "TBT": 8,
         "CLS": 0,
-        "bytes": 583279,
-        "benchmark": 2029.5
+        "bytes": 583450,
+        "benchmark": 2262.5
       },
       "seoAcceptance": {
         "passed": true,
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6379,6 +6403,111 @@
         },
         "assessmentPassed": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
+      },
+      "publicAPINativePerformance": {
+        "sourceCommit": "2be5c17bb8fbe9f0ca2fd1b9c556037c011be2dc",
+        "samples": 12,
+        "rawMetricChecks": 112,
+        "assessment": {
+          "passed": false,
+          "medians": {
+            "mobile-home": {
+              "score": 87,
+              "LCP": 2398.8320000000003,
+              "FCP": 1227.3649999999998,
+              "TBT": 401.72950000000014,
+              "CLS": 0,
+              "bytes": 493065,
+              "benchmark": 2391
+            },
+            "mobile-page": {
+              "score": 82,
+              "LCP": 4340.866499999999,
+              "FCP": 1462.9565,
+              "TBT": 184.99999999999955,
+              "CLS": 0,
+              "bytes": 583414,
+              "benchmark": 2419
+            },
+            "desktop-home": {
+              "score": 99,
+              "LCP": 835.5939999999998,
+              "FCP": 420.124,
+              "TBT": 26.5,
+              "CLS": 0.003619989447436009,
+              "bytes": 720586,
+              "benchmark": 2210.5
+            },
+            "desktop-page": {
+              "score": 98,
+              "LCP": 1193.027,
+              "FCP": 451.76349999999996,
+              "TBT": 8,
+              "CLS": 0,
+              "bytes": 583450,
+              "benchmark": 2262.5
+            }
+          },
+          "checks": [
+            {
+              "device": "mobile",
+              "metric": "LCP",
+              "pass": false
+            },
+            {
+              "device": "mobile",
+              "metric": "TBT",
+              "pass": true
+            },
+            {
+              "device": "mobile",
+              "metric": "CLS",
+              "pass": true
+            },
+            {
+              "device": "mobile",
+              "metric": "score",
+              "pass": false
+            },
+            {
+              "device": "desktop",
+              "metric": "LCP",
+              "pass": false
+            },
+            {
+              "device": "desktop",
+              "metric": "TBT",
+              "pass": true
+            },
+            {
+              "device": "desktop",
+              "metric": "CLS",
+              "pass": true
+            },
+            {
+              "device": "desktop",
+              "metric": "score",
+              "pass": true
+            }
+          ],
+          "absoluteMobileAims": {
+            "LCP": false,
+            "TBT": true,
+            "CLS": true,
+            "score": false
+          },
+          "scope": "Three interleaved first-visit samples per page/device, same-runner homepage control. All samples and absolute gaps retained. Route acceptance separately requires source, layout, function and SEO evidence; no field, ranking, conversion or universal score claim."
+        },
+        "individualRouteAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6412,7 +6541,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6425,6 +6554,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6459,7 +6596,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6472,6 +6609,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6505,7 +6650,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6518,6 +6663,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6551,7 +6704,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6564,6 +6717,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6597,7 +6758,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6610,6 +6771,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6643,7 +6812,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6656,6 +6825,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6689,7 +6866,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6702,6 +6879,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6735,7 +6920,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6748,6 +6933,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6782,7 +6975,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6795,6 +6988,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6828,7 +7029,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6841,6 +7042,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6874,7 +7083,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6887,6 +7096,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6920,7 +7137,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6933,6 +7150,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -6966,7 +7191,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6979,6 +7204,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -7013,7 +7246,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -7026,6 +7259,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -7059,7 +7300,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -7072,6 +7313,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -7105,7 +7354,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -7118,6 +7367,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -7151,7 +7408,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -7164,6 +7421,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -7197,7 +7462,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -7210,6 +7475,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -7244,7 +7517,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -7257,6 +7530,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -7290,7 +7571,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -7303,6 +7584,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -7336,7 +7625,7 @@
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 144,
+      "verifiedDelivery": 145,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -7349,6 +7638,14 @@
         "nativeConsentFontAvailabilityDifferencesRetained": true,
         "individualTimingAccepted": false,
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "sharedPublicAPIDelivery": {
+        "delivery": 145,
+        "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+        "currentSPARouteGuardVerified": true,
+        "cacheScope": "approved_other22_protocol_verified",
+        "newIndividualTimingAccepted": false,
+        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       }
     },
     {
@@ -8127,18 +8424,21 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 31,
+  "stagingDeliveriesInProgramme": 32,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
-    "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
-    "catalogueRendererSHA256": "a5aa5abc2be2ae5404a145ec64de7db5f9744116935a9aaa9ed67e3a67d38b61",
+    "sourceCommit": "07bcfc03f5a61f891203d4028f8a645668762957",
+    "catalogueRendererSHA256": "47506cbbce65750bbe2f1843b7378dd379bb045dedcf621defd913356679fb06",
     "mainSHA256": "c789bb788a534ae27f2e409fd2134691d57ce5285fa7b54a4fdcf64b9c6cabb7",
-    "compiledClientSHA256": "1892f9126c629224e8a7270db8b418f2040f9a93386778d06c6f1452eb5c546b",
+    "compiledClientSHA256": "1d4b54dc4c7c32fc7598e2f7ca30fb6855e3ddcf7ac3a095d651c6dc087506a2",
     "policyConsistencyVerified": true,
     "exactPriorFontDeliveryRestored": true,
     "newTimingCohort": null,
     "performanceAccepted": false,
-    "evidence": "PRODUCT-PRESENTATION-DELIVERY.md",
-    "scope": "Two shared PHP files extend presentation to22 known products; Pub Crawl/NYE outputs and native-media/form/API/cover scopes remain. All JS/CSS/media stay. Individual timings remain dated and are not accepted by shared-file delivery."
+    "evidence": "SHARED-PUBLIC-API-DELIVERY.md",
+    "scope": "Guarded staging Store/24-product aliases with exact current-SPA route. Original REST/security pipeline, residual expiry and private/production boundaries retained. Store no-store pending separate backend invalidation.22-product cache protocol verified; individual route acceptance remains separate.",
+    "catalogueJSONCacheEnabled": false,
+    "productAPICacheRules": 9,
+    "originalSevenRulesPreserved": true
   }
 }
