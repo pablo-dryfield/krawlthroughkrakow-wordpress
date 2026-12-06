@@ -388,6 +388,13 @@ final class KTK_Storefront {
 		$asset_url = KTK_STOREFRONT_URL . 'assets/';
 		$css_version = self::asset_version( $asset_dir . 'storefront.css' );
 		$js_version = self::asset_version( $asset_dir . 'storefront.js' );
+		// Retire the staging URL briefly cached with the rejected transport response.
+		if ( '9c3686ca8fd6' === $js_version && function_exists( 'site_url' )
+			&& home_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'
+			&& site_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'
+			&& KTK_STOREFRONT_URL === 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/' ) {
+			$js_version .= '-staging-recovery1';
+		}
 
 		wp_enqueue_style(
 			'ktk-storefront',
