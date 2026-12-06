@@ -112,3 +112,17 @@ test('gateway telemetry is blocked on every selected public page and is never a 
   assert.equal(p.classify('https://krawlthroughkrakow.com/9z78/a-new','GET','image',p.page),'blocked-unknown');
  }
 });
+
+
+test('only the three published Bubble Football photos are admitted as images on their own declared product',()=>{
+ const p=createSiteLabPolicy(inventory,'staging','/store2/bubble-football-43/');
+ const urls=['4185643684','4185643685','4185643686'].map(id=>'https://d2j6dbq0eux0bg.cloudfront.net/images/100323031/products/637225330/'+id+'.jpg');
+ for(const url of urls){
+  for(const method of['GET','HEAD'])assert.equal(p.classify(url,method,'image',p.page),'allowed-reviewed-gallery-image');
+  for(const method of['POST','PUT','PATCH','DELETE'])assert.equal(p.classify(url,method,'image',p.page),'blocked-write');
+  for(const type of['fetch','xhr','script','stylesheet','document'])assert.match(p.classify(url,'GET',type,p.page),/^blocked/);
+  for(const altered of[url+'?collect=1',url+'#fragment',url.replace('.net/','.net:444/'),url.replace('4185643684','9999999999'),url.replace('https:','http:'),url.replace('https://','https://user:pass@')])if(!urls.includes(altered))assert.match(p.classify(altered,'GET','image',p.page),/^blocked/);
+  for(const path of['/','/store2/','/store2/pub-crawl-28/','/store2/nye-pub-crawl-32/','/store2/airport-transfer-42/']){const other=createSiteLabPolicy(inventory,'staging',path);assert.match(other.classify(url,'GET','image',other.page),/^blocked/);}
+ }
+ for(const url of['https://app.ecwid.com/script.js','https://app.ecwid.com/api/v3/store/1','https://d2j6dbq0eux0bg.cloudfront.net/collect','https://www.facebook.com/tr/'])assert.match(p.classify(url,'GET','image',p.page),/^blocked/);
+});

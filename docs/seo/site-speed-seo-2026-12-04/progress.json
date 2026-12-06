@@ -3130,6 +3130,29 @@
         "newSpeedClaim": false,
         "performanceAccepted": false,
         "evidence": "HOMEPAGE-PUBLIC-CAMPAIGN-DELIVERY.md"
+      },
+      "latestMatchedNativeControl": {
+        "scope": "Unchanged homepage control in Airport delivery144 cohort; not a new homepage application delivery or replacement of earlier dated samples.",
+        "mobile": {
+          "score": 89,
+          "LCP": 2202.432,
+          "FCP": 1417.6019999999999,
+          "TBT": 385,
+          "CLS": 0.003788558833417876,
+          "bytes": 493125,
+          "benchmark": 2045
+        },
+        "desktop": {
+          "score": 100,
+          "LCP": 705.611,
+          "FCP": 391.07899999999995,
+          "TBT": 19,
+          "CLS": 0.008148911179698216,
+          "bytes": 720585,
+          "benchmark": 1986.5
+        },
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6290,7 +6313,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/airport-transfer-42/",
@@ -6307,14 +6330,55 @@
         "h1Count": 1,
         "schemaJSONValid": true
       },
-      "mobile": null,
-      "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "mobile": {
+        "score": 88,
+        "LCP": 3255.2715000000003,
+        "FCP": 1553.4474999999998,
+        "TBT": 230.50000000000045,
+        "CLS": 0,
+        "bytes": 583370,
+        "benchmark": 2041
+      },
+      "desktop": {
+        "score": 99,
+        "LCP": 876.682,
+        "FCP": 364.386,
+        "TBT": 5.5,
+        "CLS": 0,
+        "bytes": 583279,
+        "benchmark": 2029.5
+      },
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "presentationNativePerformance": {
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "samples": 12,
+        "rawMetricChecks": 112,
+        "absoluteMobileAims": {
+          "LCP": false,
+          "TBT": false,
+          "CLS": true,
+          "score": false
+        },
+        "assessmentPassed": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6324,7 +6388,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/beauty-the-beast-stag-45/",
@@ -6343,12 +6407,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6359,7 +6435,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/boat-party-41/",
@@ -6378,12 +6454,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6393,7 +6481,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/bottomless-brunch-29/",
@@ -6412,12 +6500,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6427,7 +6527,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/brewery-tour-40/",
@@ -6446,12 +6546,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6461,7 +6573,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/bubble-football-43/",
@@ -6480,12 +6592,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6495,7 +6619,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/cycle-tour-50/",
@@ -6514,12 +6638,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6529,7 +6665,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/dwarf-arrest-38/",
@@ -6548,12 +6684,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6563,7 +6711,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/food-tour-krakow-48/",
@@ -6582,12 +6730,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6598,7 +6758,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/go-karting-30/",
@@ -6617,12 +6777,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6632,7 +6804,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/halloween-pub-crawl-51/",
@@ -6651,12 +6823,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6666,7 +6850,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/kazimierz-pub-crawl-33/",
@@ -6685,12 +6869,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6700,7 +6896,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/kidnapping-stag-prank-39/",
@@ -6719,12 +6915,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6734,7 +6942,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/krakow-late-night-bites-polish-street-food-and-drinks-tour-49/",
@@ -6753,12 +6961,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6769,7 +6989,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/life-drawing-session-37/",
@@ -6788,12 +7008,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6803,7 +7035,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/morning-wake-up-47/",
@@ -6822,12 +7054,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6837,7 +7081,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/paintball-35/",
@@ -6856,12 +7100,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6871,7 +7127,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/party-bus-46/",
@@ -6890,12 +7146,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6905,7 +7173,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/polish-vodka-tasting-44/",
@@ -6924,12 +7192,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6940,7 +7220,7 @@
         "public catalogue",
         "declared sitemap"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/private-pub-crawl-31/",
@@ -6959,12 +7239,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -6974,7 +7266,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/shooting-range-34/",
@@ -6993,12 +7285,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -7008,7 +7312,7 @@
       "sources": [
         "public catalogue"
       ],
-      "state": "queued",
+      "state": "staging_delivered_with_performance_gap",
       "baselineHTML": {
         "status": 200,
         "finalURL": "https://krawlthroughkrakow.com/store2/strip-club-36/",
@@ -7027,12 +7331,24 @@
       },
       "mobile": null,
       "desktop": null,
-      "seoAcceptance": null,
-      "verifiedDelivery": null,
+      "seoAcceptance": {
+        "passed": true,
+        "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
+      },
+      "verifiedDelivery": 144,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
         "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+      },
+      "sharedPresentationDelivery": {
+        "delivery": 144,
+        "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+        "mainProductGeometryPreserved": true,
+        "nativeConsentFontAvailabilityDifferencesRetained": true,
+        "individualTimingAccepted": false,
+        "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       }
     },
     {
@@ -7811,18 +8127,18 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 30,
+  "stagingDeliveriesInProgramme": 31,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
-    "sourceCommit": "41247347b771cc30e6c10a9ed94e704079f3ebb9",
-    "catalogueRendererSHA256": "83165230cd53ecc4afeeaa3dc4c8e4da33329eae931cba62ea31089e2b128f78",
-    "mainSHA256": "93769c5d94662bf721c5fe339b43b09894e8cdb2197adb7ba61bbaa0ff38ae9f",
+    "sourceCommit": "1dae556092b184953deb76a72032bfdc877def0f",
+    "catalogueRendererSHA256": "a5aa5abc2be2ae5404a145ec64de7db5f9744116935a9aaa9ed67e3a67d38b61",
+    "mainSHA256": "c789bb788a534ae27f2e409fd2134691d57ce5285fa7b54a4fdcf64b9c6cabb7",
     "compiledClientSHA256": "1892f9126c629224e8a7270db8b418f2040f9a93386778d06c6f1452eb5c546b",
     "policyConsistencyVerified": true,
     "exactPriorFontDeliveryRestored": true,
     "newTimingCohort": null,
     "performanceAccepted": false,
-    "evidence": "NYE-API-CACHE-DELIVERY.md",
-    "scope": "Current shared client/manifest on25catalogue/product documents; exact preservation bindings on Pub Crawl/NYE. Other per-route source records remain dated evidence rather than new timing acceptance."
+    "evidence": "PRODUCT-PRESENTATION-DELIVERY.md",
+    "scope": "Two shared PHP files extend presentation to22 known products; Pub Crawl/NYE outputs and native-media/form/API/cover scopes remain. All JS/CSS/media stay. Individual timings remain dated and are not accepted by shared-file delivery."
   }
 }

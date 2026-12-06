@@ -1,4 +1,8 @@
 import {nyeLabClassification,nyeLabTargets} from './nye-lab-policy.mjs';
+import galleryFallbacks from '../staging/wp-content/plugins/ktk-storefront/includes/product-content-fallbacks.json' with {type:'json'};
+// Published fallback photos only; the retired commerce SDK/API remains blocked.
+const reviewedGallerySlugs=['bubble-football-43'];
+const reviewedGalleryImages=new Map(reviewedGallerySlugs.map(slug=>['/store2/'+slug+'/',new Set((galleryFallbacks[slug]?.gallery||[]).filter(url=>typeof url==='string'&&/^https:\/\/d2j6dbq0eux0bg\.cloudfront\.net\/images\/100323031\/products\/[0-9]+\/[0-9]+\.(?:jpg|jpeg|png|webp)$/.test(url)))]));
 const ORIGIN='https://krawlthroughkrakow.com';
 const PRIVATE=/^\/(?:staging(?:\/|$)|wp-(?:admin|json|login)|(?:store2|store)\/(?:cart|checkout|orders?|order-confirmation|payment|account|api)(?:\/|$))/i;
 export const FORM_TOKEN_KEYS=Object.freeze(['contact','krakow-hen-do','krakow-stag-do','post-welcome-to-alcohol','pub-crawl-jobs','stagshens','student-trips-poland']);
@@ -45,6 +49,7 @@ export function createSiteLabPolicy(inventory,environment,path){
   }
   if(u.origin===ORIGIN&&/^\/(?:staging\/)?wp-json\/ktk-storefront\/v1\//.test(u.pathname)
     &&(u.search||!u.pathname.startsWith(new URL(home).pathname+'wp-json/')))return 'blocked-dynamic';
+  if(type==='image'&&reviewedGalleryImages.get(path)?.has(u.href))return 'allowed-reviewed-gallery-image';
   return nyeLabClassification(raw,method,type,home);
  }
  return Object.freeze({environment,path,home,page,classify});
