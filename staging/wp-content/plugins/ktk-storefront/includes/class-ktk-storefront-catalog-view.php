@@ -233,7 +233,68 @@ final class KTK_Storefront_Catalog_View {
                 $remove[$block] = '';
             }
             // Validate all three actual head elements before one atomic replacement.
-            return strtr( $html, $remove );
+            return self::product_cover_preload_head( strtr( $html, $remove ) );
+        } catch ( Throwable $error ) { return $html; }
+    }
+
+    /** Match the reviewed NYE picture source; never preload an original plus its AVIF alternative. */
+    public static function product_cover_preload_head( $html ) {
+        try {
+            if ( ! is_string( $html ) || strlen( $html ) > 2097152 || ! self::product_request_eligible()
+                || ! in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/store2/nye-pub-crawl-32', '/staging/store2/nye-pub-crawl-32/' ), true )
+                || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com' || ! empty( $_GET ) || ! empty( $_COOKIE )
+                || ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready()
+                || ! self::product_fonts_in_head( $html ) || ! is_callable( array( 'KTK_Storefront_Public_Content', 'responsive_gallery_configuration' ) )
+                || substr_count( $html, '<head>' ) !== 1 || substr_count( $html, '</head>' ) !== 1
+                || substr_count( $html, '</body>' ) !== 1 || str_contains( $html, 'ktk-nye-cover-preload' ) ) { return $html; }
+            foreach ( array( 'QUERY_STRING', 'HTTP_COOKIE', 'HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION', 'HTTP_X_WP_NONCE', 'HTTP_ORIGIN' ) as $header ) {
+                if ( ( $_SERVER[$header] ?? '' ) !== '' ) { return $html; }
+            }
+            foreach ( array(
+                '/assets/storefront.js' => array( 274892, 'd8037e7112abd7fdbc6fe0d965c8c0525e56ea9e0c3443d4ba3c9975a0876374' ),
+                '/assets/storefront.css' => array( 87008, '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef' ),
+                '/includes/class-ktk-storefront-public-content.php' => array( 18057, '679117ef80787e2344d7ab2c6a620ff4da7b7852435f4fce2a0332134b849214' ),
+            ) as $name => $entry ) {
+                $file = dirname( __DIR__ ) . $name;
+                if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) !== $entry[0] || hash_file( 'sha256', $file ) !== $entry[1] ) { return $html; }
+            }
+            $config = KTK_Storefront_Public_Content::responsive_gallery_configuration();
+            if ( ! is_array( $config ) || empty( $config['images'] ) ) { return $html; }
+            $cover = array_key_first( $config['images'] ); $image = $config['images'][$cover];
+            if ( empty( $image['avifStage'] ) || empty( $image['avif'] ) ) { return $html; }
+            $base = KTK_STOREFRONT_URL . 'assets/'; $candidates = array();
+            foreach ( $image['avif'] as $variant ) { $candidates[] = $base . $variant['path'] . ' ' . $variant['width'] . 'w'; }
+            $srcset = implode( ', ', $candidates ); $sizes = $config['sizes']['stage'];
+            $source = '<source type="image/avif" srcset="' . esc_attr( $srcset ) . '" sizes="' . esc_attr( $sizes ) . '">';
+            $stage = '<div class="ktk-gallery__stage"><picture style="display:contents">' . $source;
+            $charset = '<meta charset="UTF-8">';
+            $original = '<link rel="preload" data-rocket-preload as="image" href="' . esc_attr( $cover ) . '" fetchpriority="high">';
+            if ( substr_count( $html, $stage ) !== 1 || substr_count( $html, $charset ) !== 1 || substr_count( $html, $source ) !== 1 ) { return $html; }
+            $head_start = strpos( $html, '<head>' ); $head_end = strpos( $html, '</head>' ); $charset_start = strpos( $html, $charset );
+            if ( $charset_start < $head_start || $charset_start + strlen( $charset ) > $head_end || $charset_start >= 1024
+                || strpos( $html, $stage ) < $head_end ) { return $html; }
+            // Confirm real elements as well as exact byte witnesses; comments/scripts cannot satisfy these counts.
+            $seen = array( 'charset' => 0, 'stage' => 0, 'source' => 0, 'cover' => 0, 'root' => 0, 'original' => 0 );
+            $tags = new WP_HTML_Tag_Processor( $html );
+            while ( $tags->next_tag() ) {
+                $tag = $tags->get_tag();
+                if ( 'META' === $tag && $tags->get_attribute( 'charset' ) !== null ) {
+                    if ( $tags->get_attribute( 'charset' ) !== 'UTF-8' ) { return $html; } $seen['charset']++;
+                }
+                if ( 'DIV' === $tag && $tags->get_attribute( 'class' ) === 'ktk-gallery__stage' ) { $seen['stage']++; }
+                if ( 'DIV' === $tag && $tags->get_attribute( 'id' ) === 'ktk-storefront-public-content' ) { $seen['root']++; }
+                if ( 'SOURCE' === $tag && $tags->get_attribute( 'type' ) === 'image/avif' && $tags->get_attribute( 'srcset' ) === $srcset && $tags->get_attribute( 'sizes' ) === $sizes ) { $seen['source']++; }
+                if ( 'IMG' === $tag && $tags->get_attribute( 'src' ) === $cover ) { $seen['cover']++; }
+                if ( 'LINK' === $tag && $tags->get_attribute( 'rel' ) === 'preload' && $tags->get_attribute( 'as' ) === 'image' && $tags->get_attribute( 'href' ) === $cover ) { $seen['original']++; }
+            }
+            foreach ( array( 'charset', 'stage', 'source', 'cover', 'root' ) as $key ) { if ( $seen[$key] !== 1 ) { return $html; } }
+            $original_count = substr_count( $html, $original );
+            if ( $original_count !== $seen['original'] || $original_count > 1 ) { return $html; }
+            if ( $original_count === 1 && ( strpos( $html, $original ) < $head_start || strpos( $html, $original ) + strlen( $original ) > $head_end ) ) { return $html; }
+            $largest = $image['avif'][count( $image['avif'] ) - 1];
+            $preload = '<link id="ktk-nye-cover-preload" rel="preload" as="image" type="image/avif" href="' . esc_attr( $base . $largest['path'] ) . '" imagesrcset="' . esc_attr( $srcset ) . '" imagesizes="' . esc_attr( $sizes ) . '" fetchpriority="high">';
+            // Charset stays early, all picture/body bytes stay exact, and all candidates/sizes match the final source.
+            return str_replace( $charset, $charset . $preload, str_replace( $original, '', $html ) );
         } catch ( Throwable $error ) { return $html; }
     }
 
