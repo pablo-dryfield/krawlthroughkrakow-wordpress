@@ -3156,27 +3156,27 @@
         "evidence": "HOMEPAGE-PUBLIC-CAMPAIGN-DELIVERY.md"
       },
       "latestMatchedNativeControl": {
-        "scope": "Unchanged homepage control in delivery145 Airport API cohort; not a new homepage application delivery or replacement of dated results.",
+        "scope": "Unchanged homepage control in delivery146 Airport cover cohort; not a new homepage application delivery or replacement of dated results. Separate private Google scheduling experiment is unadopted.",
         "mobile": {
-          "score": 87,
-          "LCP": 2398.8320000000003,
-          "FCP": 1227.3649999999998,
-          "TBT": 401.72950000000014,
-          "CLS": 0,
-          "bytes": 493065,
-          "benchmark": 2391
+          "score": 91,
+          "LCP": 1851.567,
+          "FCP": 1430.904,
+          "TBT": 299.4999999999998,
+          "CLS": 0.003788558833417876,
+          "bytes": 493171,
+          "benchmark": 2567
         },
         "desktop": {
-          "score": 99,
-          "LCP": 835.5939999999998,
-          "FCP": 420.124,
-          "TBT": 26.5,
-          "CLS": 0.003619989447436009,
-          "bytes": 720586,
-          "benchmark": 2210.5
+          "score": 100,
+          "LCP": 775.952,
+          "FCP": 412.42499999999995,
+          "TBT": 10.5,
+          "CLS": 0.008148911179698216,
+          "bytes": 720634,
+          "benchmark": 2563.5
         },
-        "sourceCommit": "2be5c17bb8fbe9f0ca2fd1b9c556037c011be2dc",
-        "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
+        "sourceCommit": "8ac710e0895c2b1aad4ee3430c68eba5c1ad35c2",
+        "evidence": "PRODUCT-COVER-HEAD-DELIVERY.md"
       }
     },
     {
@@ -6355,29 +6355,29 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 82,
-        "LCP": 4340.866499999999,
-        "FCP": 1462.9565,
-        "TBT": 184.99999999999955,
+        "score": 80,
+        "LCP": 4088.448,
+        "FCP": 1513.4479999999999,
+        "TBT": 295,
         "CLS": 0,
-        "bytes": 583414,
-        "benchmark": 2419
+        "bytes": 583454,
+        "benchmark": 2527.5
       },
       "desktop": {
-        "score": 98,
-        "LCP": 1193.027,
-        "FCP": 451.76349999999996,
-        "TBT": 8,
+        "score": 99,
+        "LCP": 919.9805,
+        "FCP": 414.37149999999997,
+        "TBT": 0,
         "CLS": 0,
-        "bytes": 583450,
-        "benchmark": 2262.5
+        "bytes": 583504,
+        "benchmark": 2539
       },
       "seoAcceptance": {
         "passed": true,
         "scope": "Three actual device headers, normal/warm HTML, unchanged title/description/canonical/noindex/headings and parsed exact JSON-LD. Source inverses preserve all other behavior. Not an account, ranking or performance certification.",
         "evidence": "PRODUCT-PRESENTATION-DELIVERY.md"
       },
-      "verifiedDelivery": 145,
+      "verifiedDelivery": 146,
       "sharedLocaleDelivery": {
         "delivery": 118,
         "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
@@ -6508,6 +6508,183 @@
         },
         "individualRouteAccepted": false,
         "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
+      },
+      "originalCoverHeadDelivery": {
+        "delivery": 146,
+        "sourceCommit": "8ac710e0895c2b1aad4ee3430c68eba5c1ad35c2",
+        "photoAndBodyUnchanged": true,
+        "nativeViews": 16,
+        "nativeLayoutChecks": 12556,
+        "providerViews": 16,
+        "rawMetricChecksEach": 112,
+        "before": {
+          "mobile-home": {
+            "score": 93,
+            "LCP": 1816.6085000000003,
+            "FCP": 1450.801,
+            "TBT": 305.836,
+            "CLS": 0,
+            "bytes": 493144,
+            "benchmark": 2322
+          },
+          "mobile-page": {
+            "score": 75,
+            "LCP": 4359.39,
+            "FCP": 1512.203,
+            "TBT": 306,
+            "CLS": 0,
+            "bytes": 583349,
+            "benchmark": 2283.5
+          },
+          "desktop-home": {
+            "score": 100,
+            "LCP": 746.596,
+            "FCP": 414.2510000000001,
+            "TBT": 36.5,
+            "CLS": 0.008148911179698216,
+            "bytes": 720572,
+            "benchmark": 1807.5
+          },
+          "desktop-page": {
+            "score": 98,
+            "LCP": 1113.9075,
+            "FCP": 421.0685,
+            "TBT": 1.5,
+            "CLS": 0,
+            "bytes": 583347,
+            "benchmark": 2256
+          }
+        },
+        "after": {
+          "mobile-home": {
+            "score": 91,
+            "LCP": 1851.567,
+            "FCP": 1430.904,
+            "TBT": 299.4999999999998,
+            "CLS": 0.003788558833417876,
+            "bytes": 493171,
+            "benchmark": 2567
+          },
+          "mobile-page": {
+            "score": 80,
+            "LCP": 4088.448,
+            "FCP": 1513.4479999999999,
+            "TBT": 295,
+            "CLS": 0,
+            "bytes": 583454,
+            "benchmark": 2527.5
+          },
+          "desktop-home": {
+            "score": 100,
+            "LCP": 775.952,
+            "FCP": 412.42499999999995,
+            "TBT": 10.5,
+            "CLS": 0.008148911179698216,
+            "bytes": 720634,
+            "benchmark": 2563.5
+          },
+          "desktop-page": {
+            "score": 99,
+            "LCP": 919.9805,
+            "FCP": 414.37149999999997,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 583504,
+            "benchmark": 2539
+          }
+        },
+        "assessment": {
+          "passed": false,
+          "medians": {
+            "mobile-home": {
+              "score": 91,
+              "LCP": 1851.567,
+              "FCP": 1430.904,
+              "TBT": 299.4999999999998,
+              "CLS": 0.003788558833417876,
+              "bytes": 493171,
+              "benchmark": 2567
+            },
+            "mobile-page": {
+              "score": 80,
+              "LCP": 4088.448,
+              "FCP": 1513.4479999999999,
+              "TBT": 295,
+              "CLS": 0,
+              "bytes": 583454,
+              "benchmark": 2527.5
+            },
+            "desktop-home": {
+              "score": 100,
+              "LCP": 775.952,
+              "FCP": 412.42499999999995,
+              "TBT": 10.5,
+              "CLS": 0.008148911179698216,
+              "bytes": 720634,
+              "benchmark": 2563.5
+            },
+            "desktop-page": {
+              "score": 99,
+              "LCP": 919.9805,
+              "FCP": 414.37149999999997,
+              "TBT": 0,
+              "CLS": 0,
+              "bytes": 583504,
+              "benchmark": 2539
+            }
+          },
+          "checks": [
+            {
+              "device": "mobile",
+              "metric": "LCP",
+              "pass": false
+            },
+            {
+              "device": "mobile",
+              "metric": "TBT",
+              "pass": true
+            },
+            {
+              "device": "mobile",
+              "metric": "CLS",
+              "pass": true
+            },
+            {
+              "device": "mobile",
+              "metric": "score",
+              "pass": false
+            },
+            {
+              "device": "desktop",
+              "metric": "LCP",
+              "pass": true
+            },
+            {
+              "device": "desktop",
+              "metric": "TBT",
+              "pass": true
+            },
+            {
+              "device": "desktop",
+              "metric": "CLS",
+              "pass": true
+            },
+            {
+              "device": "desktop",
+              "metric": "score",
+              "pass": true
+            }
+          ],
+          "absoluteMobileAims": {
+            "LCP": false,
+            "TBT": false,
+            "CLS": true,
+            "score": false
+          },
+          "scope": "Three interleaved first-visit samples per page/device, same-runner homepage control. All samples and absolute gaps retained. Route acceptance separately requires source, layout, function and SEO evidence; no field, ranking, conversion or universal score claim."
+        },
+        "individualRouteAccepted": false,
+        "evidence": "PRODUCT-COVER-HEAD-DELIVERY.md"
       }
     },
     {
@@ -8424,21 +8601,23 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 32,
+  "stagingDeliveriesInProgramme": 33,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
-    "sourceCommit": "07bcfc03f5a61f891203d4028f8a645668762957",
-    "catalogueRendererSHA256": "47506cbbce65750bbe2f1843b7378dd379bb045dedcf621defd913356679fb06",
+    "sourceCommit": "8ac710e0895c2b1aad4ee3430c68eba5c1ad35c2",
+    "catalogueRendererSHA256": "38f85b9e69b8ff67e9ca5a3e5c8a90cb1defc4dd0b44eec4e5d62bb9487fa70e",
     "mainSHA256": "c789bb788a534ae27f2e409fd2134691d57ce5285fa7b54a4fdcf64b9c6cabb7",
     "compiledClientSHA256": "1d4b54dc4c7c32fc7598e2f7ca30fb6855e3ddcf7ac3a095d651c6dc087506a2",
     "policyConsistencyVerified": true,
     "exactPriorFontDeliveryRestored": true,
     "newTimingCohort": null,
     "performanceAccepted": false,
-    "evidence": "SHARED-PUBLIC-API-DELIVERY.md",
+    "evidence": "PRODUCT-COVER-HEAD-DELIVERY.md",
     "scope": "Guarded staging Store/24-product aliases with exact current-SPA route. Original REST/security pipeline, residual expiry and private/production boundaries retained. Store no-store pending separate backend invalidation.22-product cache protocol verified; individual route acceptance remains separate.",
     "catalogueJSONCacheEnabled": false,
     "productAPICacheRules": 9,
-    "originalSevenRulesPreserved": true
+    "originalSevenRulesPreserved": true,
+    "lastVerifiedDelivery": 146,
+    "originalAirportCoverHeadVerified": true
   }
 }
