@@ -87,7 +87,7 @@ final class KTK_Storefront_Catalog_View {
             // These sources own every current gallery/description/media path on this route.
             $root = dirname( __DIR__ );
             $sources = array(
-                '/assets/storefront.js' => array( 274892, 'd8037e7112abd7fdbc6fe0d965c8c0525e56ea9e0c3443d4ba3c9975a0876374' ),
+                '/assets/storefront.js' => array( 274952, '1892f9126c629224e8a7270db8b418f2040f9a93386778d06c6f1452eb5c546b' ),
                 '/assets/storefront.css' => array( 87008, '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef' ),
                 '/includes/class-ktk-storefront-public-content.php' => array( 18057, '679117ef80787e2344d7ab2c6a620ff4da7b7852435f4fce2a0332134b849214' ),
             );
@@ -206,8 +206,8 @@ final class KTK_Storefront_Catalog_View {
                 || ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready() ) { return $html; }
             // A newer client may introduce block/theme-dependent markup. Keep its original head until reviewed.
             $client = dirname( __DIR__ ) . '/assets/storefront.js';
-            if ( ! is_file( $client ) || is_link( $client ) || filesize( $client ) !== 274892
-                || hash_file( 'sha256', $client ) !== 'd8037e7112abd7fdbc6fe0d965c8c0525e56ea9e0c3443d4ba3c9975a0876374' ) { return $html; }
+            if ( ! is_file( $client ) || is_link( $client ) || filesize( $client ) !== 274952
+                || hash_file( 'sha256', $client ) !== '1892f9126c629224e8a7270db8b418f2040f9a93386778d06c6f1452eb5c546b' ) { return $html; }
             $known = array(
                 'wp-block-library-inline-css' => 'c76f9234817c5139f28bac9eba69557195846475369163956aa72539ae57796c',
                 'global-styles-inline-css' => '8e7f80d723d8ad297e46ef4843f796342c0cb54b3885c4058e56c6ad2405756b',
@@ -251,7 +251,7 @@ final class KTK_Storefront_Catalog_View {
                 if ( ( $_SERVER[$header] ?? '' ) !== '' ) { return $html; }
             }
             foreach ( array(
-                '/assets/storefront.js' => array( 274892, 'd8037e7112abd7fdbc6fe0d965c8c0525e56ea9e0c3443d4ba3c9975a0876374' ),
+                '/assets/storefront.js' => array( 274952, '1892f9126c629224e8a7270db8b418f2040f9a93386778d06c6f1452eb5c546b' ),
                 '/assets/storefront.css' => array( 87008, '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef' ),
                 '/includes/class-ktk-storefront-public-content.php' => array( 18057, '679117ef80787e2344d7ab2c6a620ff4da7b7852435f4fce2a0332134b849214' ),
             ) as $name => $entry ) {

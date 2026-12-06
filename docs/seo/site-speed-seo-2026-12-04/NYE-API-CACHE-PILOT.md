@@ -1,3 +1,7 @@
+# Native acceptance pending exact client-binding repair
+
+Native seventeen-view verification catches the new client entering strict source-guard fallback: the NYE preload/style cleanup is absent, so the pilot is not accepted. Rebind exactly three SHA256 and three byte-count literals to the reviewed1892f9126c62/274952-byte client; renderer83165230 inverses byte-exactly to76d74b84. No route, security, font, image, copy, booking, consent or attribution logic changes. All23PHP/Node integration commands and12focused viewport/cache-version/generated-production tests pass locally. Repair publication and only Pub Crawl/NYE cache refresh remain. Retain the failed native views, private dependency/observer failures, existing originals and all source CI failures. API protocol already passes58-87ms warmed reads, natural expiry, controlled invalidation and14origin-free traces; seven Cloudflare rules stay version28 with the original five exact. Roadmaps remain219/139staging/11production/153records/full0of143. Production remains protected.
+
 # NYE public JSON cache pilot — prepared, not deployed
 
 Fresh read-only checks show NYE's original public API taking 1.686, 0.795 and 0.788 seconds, returning the same 4,801 bytes each time. This pilot would let eligible warmed reads avoid WordPress startup. The earlier verified Pub Crawl pilot achieved 42–76 ms warmed reads; that is context, not a forecast or a NYE result.
