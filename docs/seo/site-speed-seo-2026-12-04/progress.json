@@ -324,7 +324,7 @@
         "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
         "evidence": "PUBCRAWL-AVIF-PRELOAD-ROLLBACK-NORMAL-HTTP.json"
       },
-      "verifiedDelivery": 132,
+      "verifiedDelivery": 133,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -333,6 +333,7 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
+        "Recovery delivery133 restores original client and retires a cached failed response; no compression/speed gain. Fresh pre-trial baseline47596381566 mobile 93, LCP 2.714 s, TBT 188 ms and CLS 0 and desktop100. Five/eight relative, two/four absolute mobile aims. Keep LCP/score/blocking, cold API1.042s and cookie BYPASS0.76-0.80s gaps. No after cohort;0/143 fully accepted.",
         "Native media cohort: mobile94/LCP 2.712 s/TBT 164 ms/CLS 0. LCP exceeds 2.5 s by 212.318 ms, score is one below 95, blocking exceeds matched Home+50 ms by 46.5 ms; five/eight relative and two/four absolute aims. Download is 7,112 B smaller; timing is mixed. Earlier wrong-MIME CI remains unexplained/excluded. Continue critical startup without relaxed consent/booking/attribution boundaries;0/143 fully accepted.",
         "Rejected native country-option trial92/LCP2.706s/TBT212ms/CLS0 has no reliable overall gain; exact CSS release restored. Last accepted native cohort remains94/2.709s/153ms/CLS0, with its LCP/score/relative-blocking gaps. No fresh post-rollback timing gain, relaxed target or full-route claim;0/143.",
         "Current theme CSS cohort: mobile94/LCP2.709s/TBT153ms/CLS0 misses absolute LCP2.5s/score95 and matched Home+50ms blocking. Six/eight relative and two/four absolute aims pass. Earlier entries retain dated scope; the old absolute blocking gap is closed in this cohort. No causal/field/full-route claim. Continue startup;0/143 fully accepted.",
@@ -1966,6 +1967,55 @@
         "performanceAccepted": false,
         "evidence": "PRODUCT-NATIVE-LOADING-DELIVERY.md",
         "intermittentWrongMIMEObservation": "Invalid47587162807 excluded; later valid runs do not explain the earlier delivery failure."
+      },
+      "clientCacheRecovery": {
+        "delivery": 133,
+        "sourceCommit": "6e29831e17ce7099a87a09f68a00401a14315d00",
+        "rejectedTransportCommit": "a30891c48f20e7eece50b9374e96427093c1d18b",
+        "unchangedClientSHA256": "9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca",
+        "version": "9c3686ca8fd6-staging-recovery1",
+        "nativeBaselineRun": 47596381566,
+        "nativeBaselineMedians": {
+          "mobile-home": {
+            "score": 97,
+            "LCP": 2270.5695,
+            "FCP": 1247.25,
+            "TBT": 75,
+            "CLS": 0.00619588116323832,
+            "bytes": 519596,
+            "benchmark": 3395.5
+          },
+          "mobile-page": {
+            "score": 93,
+            "LCP": 2713.8959999999997,
+            "FCP": 1411.896,
+            "TBT": 188,
+            "CLS": 0,
+            "bytes": 577238,
+            "benchmark": 3414
+          },
+          "desktop-home": {
+            "score": 100,
+            "LCP": 651.0364999999999,
+            "FCP": 331.0365,
+            "TBT": 0,
+            "CLS": 0.007899125806263316,
+            "bytes": 746991,
+            "benchmark": 3404
+          },
+          "desktop-page": {
+            "score": 100,
+            "LCP": 629.4419999999999,
+            "FCP": 363.115,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 654215,
+            "benchmark": 3415.5
+          }
+        },
+        "afterPerformanceRun": null,
+        "performanceAccepted": false,
+        "evidence": "CLIENT-CACHE-RECOVERY-DELIVERY.md"
       }
     },
     {
@@ -6739,6 +6789,6 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 19,
+  "stagingDeliveriesInProgramme": 20,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance."
 }
