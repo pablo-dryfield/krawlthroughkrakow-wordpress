@@ -40,6 +40,41 @@ function ktk_homepage_performance_data() {
     } catch ( Throwable $error ) { return null; }
 }
 
+function ktk_homepage_performance_remove_unused_rocket($html) {
+    if (!is_string($html) || strlen($html)>2097152 || !class_exists('WP_HTML_Tag_Processor')) { return $html; }
+    try {
+        $expected=array(
+            '0ca0aaec4a64bcd622b5f574ef94b2d9def1de744610f12ed2061041f37c32d0'=>147,
+            '2490b83483c4952aa91c2aa5dcafd6c2c365e89d25e86718b7740596d3c4c236'=>1783,
+            '6156175bcaecbf8cbb5d237bdf10ba5d7631f25a2c1d3b7805c2c183f1b2222c'=>3364,
+            'cd345ad4f3282403bcab8712a9a04fd17253111379d84580e24afd2e93e41d42'=>154,
+        );
+        if (!preg_match_all('~<script\b[^>]*>[\s\S]*?</script\s*>~i',$html,$matches) || count($matches[0])>100) { return $html; }
+        $tags=new WP_HTML_Tag_Processor($html);$script_count=0;
+        while ($tags->next_tag()) {
+            if ('SCRIPT'===$tags->get_tag()) { $script_count++; }
+            if ('TEMPLATE'===$tags->get_tag()) { return $html; }
+            foreach (array('data-lazy-src','data-lazy-srcset','data-lazy-sizes','data-bg','data-bgset','data-bg-multi','data-bg-multi-hidpi','data-bg-hidpi','data-rocket-lazy-bg','data-poster') as $attribute) {
+                if (null!==$tags->get_attribute($attribute)) { return $html; }
+            }
+            $class=$tags->get_attribute('class');
+            if (is_string($class) && preg_match('/(?:^|\s)rocket-lazyload(?:\s|$)/',$class)) { return $html; }
+        }
+        // A commented/inert or malformed script match must never authorize removal.
+        if ($script_count!==count($matches[0])) { return $html; }
+        $remove=array();$seen=array();
+        foreach ($matches[0] as $script) {
+            $hash=hash('sha256',$script);
+            if (isset($expected[$hash]) && strlen($script)===$expected[$hash]) {
+                if (isset($seen[$hash]) || substr_count($html,$script)!==1) { return $html; }
+                $seen[$hash]=true;$remove[]=$script;
+            } elseif (preg_match('~lazyLoadOptions|rocket_lazyload_css|rocket_pairs|/lazyload/~i',$script)) { return $html; }
+        }
+        if (count($seen)!==4) { return $html; }
+        return str_replace($remove,'',$html);
+    } catch (Throwable $error) { return $html; }
+}
+
 function ktk_homepage_performance_document( $html ) {
     try {
         $data = ktk_homepage_performance_data();
@@ -107,7 +142,7 @@ function ktk_homepage_performance_document( $html ) {
             $viewport => $viewport . $font_preload,
         );
         // Validate the complete cohort before one atomic edit. Every other document byte remains.
-        return strtr( $html, $replace );
+        return ktk_homepage_performance_remove_unused_rocket( strtr( $html, $replace ) );
     } catch ( Throwable $error ) { return $html; }
 }
 

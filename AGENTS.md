@@ -1,3 +1,9 @@
+# Local homepage unused Rocket cleanup candidate
+
+The one-runtime-file candidate removes only four byte-pinned Rocket blocks after the existing staging homepage guards and a zero-matching-element check. Manifest/CSS/JavaScript/media, copy, booking, attribution and consent behavior stay. Byte-correct32-view controls,25pure/8compiled PHP checks and24actual native-parser checks pass;16private provider states are accounted with the retained narrow blocked-network diagnostic correction. Earlier CRLF fixture probes were correctly refused, their helpers removed and protected state verified; binary-correct fixtures now match the captured document. Cleanup activation and native timing acceptance remain. Both roadmaps stay221/141staging/11production/155records/full0of143.
+
+PR186 is merged at bd7b635e, exact tree05a59700ce9e9374da50f680aa2550a6d2a58fcc. All four PR checks and independent1415-case/137-source audit pass; main47679347422 remains running. Source closure performs no hosting replay. Continue Home first, then Store/experiences and unfinished NYE/site work. See docs/seo/site-speed-seo-2026-12-04/HOMEPAGE-NATIVE-LOADING-CANDIDATE.md. All protected scopes, recovery and discarded decisions remain.
+
 # Staging homepage CSS/font delivery verified - revision221
 
 Delivery141 verifies the staging homepage CSS/font/script delivery and reviewed removal of356 absent selectors. Original copy, artwork, geometry, booking, forms, Ads attribution and functional consent remain. Three normal external minified stylesheets retain their cascade positions; compact complete-family font declarations and minified consent presentation are inline, two small icon fonts are preloaded and the original optional text-font behavior stays.
