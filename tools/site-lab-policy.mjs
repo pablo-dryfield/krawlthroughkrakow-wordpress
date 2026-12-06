@@ -25,6 +25,13 @@ export function createSiteLabPolicy(inventory,environment,path){
   let u;try{u=new URL(raw)}catch{return 'blocked-unknown'}
   if(u.username||u.password||!['https:','data:'].includes(u.protocol))return 'blocked-unknown';
   if(type==='document')return raw===target?'allowed-document':'blocked-document';
+  // The approved NYE staging alias is a read on this exact product only.
+  // Keep the older Pub Crawl classification and every collection/write block.
+  if(u.origin===ORIGIN&&u.pathname==='/staging/store2/nye-pub-crawl-32/data.json'){
+   return environment==='staging'&&path==='/store2/nye-pub-crawl-32/'&&target===page
+    &&raw==='https://krawlthroughkrakow.com/staging/store2/nye-pub-crawl-32/data.json'
+    &&['fetch','xhr'].includes(type)?'allowed-readonly-api':'blocked-dynamic';
+  }
   // Only the reviewed public staging JSON alias in its own product document.
   // Reject neighboring paths/queries and retain the global write block above.
   if(u.origin===ORIGIN&&u.pathname==='/staging/store2/pub-crawl-28/data.json'){
