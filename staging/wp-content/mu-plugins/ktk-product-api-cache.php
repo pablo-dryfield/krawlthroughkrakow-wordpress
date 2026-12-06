@@ -5,9 +5,17 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 final class KTK_Product_API_Cache {
     const PATH = '/staging/store2/pub-crawl-28/data.json';
     const ROUTE = '/ktk-storefront/v1/products/pub-crawl-28';
+    const PRODUCTS = array( 'pub-crawl-28' => 28, 'nye-pub-crawl-32' => 32 );
+
+    private static function alias_slug() {
+        foreach ( self::PRODUCTS as $slug => $id ) {
+            if ( ( $_SERVER['REQUEST_URI'] ?? '' ) === '/staging/store2/' . $slug . '/data.json' ) { return $slug; }
+        }
+        return '';
+    }
 
     public static function alias_request() {
-        return ( $_SERVER['REQUEST_URI'] ?? '' ) === self::PATH
+        return self::alias_slug() !== ''
             && ( $_SERVER['HTTP_HOST'] ?? '' ) === 'krawlthroughkrakow.com'
             && empty( $_SERVER['QUERY_STRING'] )
             && in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true )
@@ -19,14 +27,16 @@ final class KTK_Product_API_Cache {
         if ( self::alias_request() && is_object( $wp ) ) {
             // Core rest_api_loaded runs next: normal authentication, permissions,
             // Wordfence, controller, response filters, CORS and JSON serialization.
-            $wp->query_vars = array( 'rest_route' => self::ROUTE );
+            $wp->query_vars = array( 'rest_route' => '/ktk-storefront/v1/products/' . self::alias_slug() );
         }
     }
 
     public static function page_read_url( $config ) {
-        $path = parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH );
-        if ( ! is_array( $config ) || ( $config['path'] ?? '' ) !== 'pub-crawl-28'
-            || ! in_array( $path, array( '/staging/store2/pub-crawl-28/', '/staging/store2/pub-crawl-28' ), true )
+        $uri = $_SERVER['REQUEST_URI'] ?? '';
+        $path = is_string( $uri ) ? parse_url( $uri, PHP_URL_PATH ) : null;
+        $slug = is_array( $config ) ? ( $config['path'] ?? '' ) : '';
+        if ( ! is_string( $slug ) || ! isset( self::PRODUCTS[$slug] )
+            || ! in_array( $path, array( '/staging/store2/' . $slug . '/', '/staging/store2/' . $slug ), true )
             || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
             || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true )
             || home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
@@ -36,11 +46,12 @@ final class KTK_Product_API_Cache {
             || ( $config['siteUrl'] ?? '' ) !== 'https://krawlthroughkrakow.com/staging/'
             || ( function_exists( 'is_admin' ) && is_admin() )
             || ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() ) ) { return ''; }
-        return 'https://krawlthroughkrakow.com' . self::PATH;
+        return 'https://krawlthroughkrakow.com/staging/store2/' . $slug . '/data.json';
     }
 
     public static function response( $response, $server, $request ) {
-        if ( ! self::alias_request() || $request->get_route() !== self::ROUTE
+        $slug = self::alias_slug();
+        if ( ! self::alias_request() || $request->get_route() !== '/ktk-storefront/v1/products/' . $slug
             || ! ( $response instanceof WP_REST_Response ) ) { return $response; }
         $original_headers = $response->get_headers();
         $response->header( 'X-Robots-Tag', 'noindex, nofollow' );
@@ -54,13 +65,13 @@ final class KTK_Product_API_Cache {
                 || ( in_array( strtolower( $name ), array( 'cache-control', 'cdn-cache-control', 'cloudflare-cdn-cache-control', 'surrogate-control' ), true )
                     && preg_match( '/(?:private|no-store|no-cache)/i', (string) $value ) ) ) { return $response; }
         }
-        $key = 'ktk_sf_' . md5( 'product_pub-crawl-28' );
+        $key = 'ktk_sf_' . md5( 'product_' . $slug );
         $expires = (int) get_option( '_transient_timeout_' . $key, 0 );
         $remaining = $expires - time();
         if ( $remaining < 1 || $remaining > 300 ) { return $response; }
         $cached = get_transient( $key ); $data = $response->get_data();
-        if ( ! is_array( $cached ) || ! is_array( $data ) || ( $data['product']['id'] ?? null ) !== 28
-            || ( $data['product']['slug'] ?? '' ) !== 'pub-crawl-28'
+        if ( ! is_array( $cached ) || ! is_array( $data ) || ( $data['product']['id'] ?? null ) !== self::PRODUCTS[$slug]
+            || ( $data['product']['slug'] ?? '' ) !== $slug
             || ( $cached['product'] ?? null ) !== $data['product'] ) { return $response; }
         // The CDN never outlives the existing five-minute cache. No stale grace,
         // browser cache lifetime or price/availability freshness is introduced.
@@ -69,7 +80,7 @@ final class KTK_Product_API_Cache {
     }
 
     public static function final_headers( $served, $response, $request, $server ) {
-        if ( ! self::alias_request() || $request->get_route() !== self::ROUTE
+        if ( ! self::alias_request() || $request->get_route() !== '/ktk-storefront/v1/products/' . self::alias_slug()
             || ! ( $response instanceof WP_REST_Response ) || headers_sent() ) { return $served; }
         // Run after authentication, Wordfence response checks and normal CORS.
         // Work on a copy: original REST status, data and headers are untouched.

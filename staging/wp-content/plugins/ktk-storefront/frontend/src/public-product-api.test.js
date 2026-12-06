@@ -18,3 +18,33 @@ describe('scoped public product GET',()=>{
  for(const options of [{headers:{Authorization:'fixture'}},{headers:{'X-WP-Nonce':'fixture'}},{body:{}},{body:null},{credentials:'include'},{nonce:'fixture'},{cache:'force-cache'}])it('does not anonymise explicit request options '+Object.keys(options)[0],()=>assert.deepEqual(publicProductRequest(config,path,options,{...context,getCookie:()=> 'ktk_consent_staging_choice_v1=1'}),{url:original}));
  it('makes one atomic cookie decision without mutating cookie values, config or options',()=>{let calls=0;const options={signal:{current:true}},before=JSON.stringify({config,options});const result=publicProductRequest(config,path,options,{...context,getCookie:()=> ++calls===1?'ktk_consent_staging_choice_v1=1':'wordpress_logged_in_fixture=1'});assert.deepEqual(result,{url:config.publicProductReadUrl,credentials:'omit'});assert.equal(calls,1);assert.equal(JSON.stringify({config,options}),before);});
 });
+
+describe('NYE empty-cookie public read',()=>{
+ const slug='nye-pub-crawl-32';
+ const nye={...config,path:slug,publicProductReadUrl:`https://krawlthroughkrakow.com/staging/store2/${slug}/data.json`};
+ const requestPath=`/products/${slug}`,rest=nye.restUrl+requestPath;
+ const page={...context,pathname:`/staging/store2/${slug}/`};
+ it('uses the exact alias for an initial anonymous NYE document without overriding credentials',()=>{
+  const options={signal:{current:true}},before=JSON.stringify({nye,options,page});let calls=0;
+  assert.deepEqual(publicProductRequest(nye,requestPath,options,{...page,getCookie:()=>{calls++;return'';}}),{url:nye.publicProductReadUrl});
+  assert.equal(calls,1);assert.equal(JSON.stringify({nye,options,page}),before);
+  assert.deepEqual(publicProductRequest(nye,requestPath,{}, {...page,pathname:page.pathname.slice(0,-1)}),{url:nye.publicProductReadUrl});
+ });
+ for(const cookie of ['_ga=fixture','_fbp=fixture','ktk_consent_staging_v1=fixture','ktk_consent_staging_choice_v1=1','wordpress_logged_in_fixture=1','PHPSESSID=fixture','cf_clearance=fixture','__cf_bm=fixture','_gcl_au=fixture','unknown=value',' ',';','bad','x=one; x=two',null,undefined,{}])it('retains the original NYE API and credentials for cookie context '+String(cookie),()=>{
+  assert.deepEqual(publicProductRequest(nye,requestPath,{}, {...page,getCookie:()=>cookie}),{url:rest});
+ });
+ for(const method of ['POST','PUT','PATCH','DELETE','HEAD','OPTIONS'])it('does not redirect NYE '+method,()=>assert.deepEqual(publicProductRequest(nye,requestPath,{method},page),{url:rest}));
+ for(const pathname of ['/store2/nye-pub-crawl-32/','/staging/store2/pub-crawl-28/','/staging/store2/cart/','/staging/store2/checkout/','/staging/store2/'])it('protects another document '+pathname,()=>assert.deepEqual(publicProductRequest(nye,requestPath,{}, {...page,pathname}),{url:rest}));
+ for(const key of ['path','publicProductReadUrl','restUrl','baseUrl','siteUrl'])it('fails closed for missing/foreign NYE '+key,()=>{
+  for(const value of [undefined,'https://other.example/']){
+   const changed={...nye,[key]:value};assert.deepEqual(publicProductRequest(changed,requestPath,{},page),{url:`${changed.restUrl}${requestPath}`});
+  }
+ });
+ for(const options of [{headers:{Authorization:'fixture'}},{headers:{'X-WP-Nonce':'fixture'}},{body:null},{credentials:'include'},{cache:'force-cache'}])it('preserves explicit NYE request options '+Object.keys(options)[0],()=>assert.deepEqual(publicProductRequest(nye,requestPath,options,page),{url:rest}));
+ it('preserves production and other product reads without accessing their cookie jars',()=>{
+  const closed={...page,getCookie:()=>{throw Error('must not inspect');}};
+  for(const product of ['beauty-the-beast-31','pub-crawl-28','nye-pub-crawl-320'])assert.deepEqual(publicProductRequest(nye,`/products/${product}`,{},closed),{url:nye.restUrl+`/products/${product}`});
+  const production={...nye,restUrl:nye.restUrl.replace('/staging/','/'),baseUrl:nye.baseUrl.replace('/staging/','/'),siteUrl:'https://krawlthroughkrakow.com/'};
+  assert.deepEqual(publicProductRequest(production,requestPath,{},closed),{url:production.restUrl+requestPath});
+ });
+});

@@ -1,5 +1,4 @@
-const PRODUCT_PATH = '/products/pub-crawl-28';
-const READ_URL = 'https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/data.json';
+const PUBLIC_PRODUCTS = new Set(['pub-crawl-28', 'nye-pub-crawl-32']);
 const PUBLIC_READ_COOKIES = new Set([
   'ktk_consent_staging_v1',
   'ktk_consent_staging_choice_v1',
@@ -12,19 +11,25 @@ const PUBLIC_READ_COOKIES = new Set([
 /** Only this public GET in its initial staging product document can use the pilot. */
 export function publicProductRequest(config, path, options = {}, context = {}) {
   const original = `${config.restUrl}${path}`;
-  if (path !== PRODUCT_PATH || (options.method ?? 'GET') !== 'GET'
-    || config.publicProductReadUrl !== READ_URL || config.path !== 'pub-crawl-28'
+  const slug = config.path;
+  if (!PUBLIC_PRODUCTS.has(slug)) return { url: original };
+  const readUrl = `https://krawlthroughkrakow.com/staging/store2/${slug}/data.json`;
+  if (path !== `/products/${slug}` || (options.method ?? 'GET') !== 'GET'
+    || config.publicProductReadUrl !== readUrl
     || config.restUrl !== 'https://krawlthroughkrakow.com/staging/wp-json/ktk-storefront/v1'
     || config.baseUrl !== 'https://krawlthroughkrakow.com/staging/store2'
     || config.siteUrl !== 'https://krawlthroughkrakow.com/staging/'
     || context.origin !== 'https://krawlthroughkrakow.com'
-    || !['/staging/store2/pub-crawl-28/', '/staging/store2/pub-crawl-28'].includes(context.pathname)
+    || ![`/staging/store2/${slug}/`, `/staging/store2/${slug}`].includes(context.pathname)
     || Object.keys(options).some(key => !['method', 'signal'].includes(key))) return { url: original };
   try {
     if (typeof context.getCookie !== 'function') return { url: original };
     // Read once: a changing cookie jar must not split the URL/credentials decision.
     const cookies = context.getCookie();
-    if (cookies === '') return { url: READ_URL };
+    if (cookies === '') return { url: readUrl };
+    // NYE extends only empty-cookie reads. Keep every cookie-bearing NYE
+    // request on the original REST URL with its original credentials.
+    if (slug !== 'pub-crawl-28') return { url: original };
     if (typeof cookies !== 'string' || cookies.length > 16384 || /[\u0000-\u001f\u007f]/.test(cookies)) return { url: original };
     const names = cookies.split(';').map(part => {
       const cookie = part.trim(), equals = cookie.indexOf('=');
@@ -35,7 +40,7 @@ export function publicProductRequest(config, path, options = {}, context = {}) {
     // tests may be left out of this public-data read. The cookies themselves,
     // consent state and every booking/attribution request are unchanged.
     // Server/CDN cookie guards stay; no cookie-name patterns are accepted.
-    return { url: READ_URL, credentials: 'omit' };
+    return { url: readUrl, credentials: 'omit' };
   } catch { return { url: original }; }
 }
 
