@@ -33,7 +33,8 @@ if ( ( $argv[1] ?? '' ) === '--case' ) {
         case 'known-cached':
         case 'known-fresh':
             $GLOBALS['query']['ktk_storefront_path'] = $product['slug'];
-            $payload = array( 'product' => $product, 'customer' => array( 'email' => 'synthetic-private-marker' ) );
+            $payload = array( 'product' => $product, 'customer' => array( 'email' => 'synthetic-private-marker' ),
+                'storefrontConfig' => array( 'cancellationPolicy' => array( 'title' => 'Original policy', 'summary' => 'Exact policy snapshot' ) ) );
             if ( $case === 'known-cached' ) { $GLOBALS['transients']['ktk_sf_' . md5( 'product_' . $product['slug'] )] = $payload; }
             else { $GLOBALS['response'] = array( 'status' => 200, 'body' => $payload ); }
             $expect_native = 'product'; break;
@@ -104,6 +105,15 @@ if ( ( $argv[1] ?? '' ) === '--case' ) {
     } elseif ( $expect_native ) {
         $assert( $data['kind'] === $expect_native && ! str_contains( $html, 'Experience not found' ), 'Valid product/catalog native content retained' );
         $assert( str_contains( $html, 'Pub Crawl' ) && str_contains( $html, '135.00' ), 'Actual configured offer retained' );
+        if ( in_array( $case, array( 'known-cached', 'known-fresh' ), true ) ) {
+            $key = 'ktk_sf_' . md5( 'product_' . $product['slug'] );
+            $assert( $data['cancellationPolicy'] === $payload['storefrontConfig']['cancellationPolicy'], 'Cached and fetched products retain their exact matching policy' );
+            unset( $GLOBALS['transients'][$key] );
+            $again = KTK_Storefront::public_html_data();
+            $assert( $again === $data && ! isset( $GLOBALS['transients'][$key] ), 'Expiry preserves the in-flight product/policy without restoring the shared cache' );
+            $GLOBALS['transients'][$key] = array( 'product' => $product, 'storefrontConfig' => array( 'cancellationPolicy' => array( 'title' => 'A future request policy' ) ) );
+            $assert( KTK_Storefront::public_html_data() === $data && $GLOBALS['transients'][$key]['storefrontConfig']['cancellationPolicy']['title'] === 'A future request policy', 'Concurrent cache updates remain untouched and cannot mix policy snapshots' );
+        }
     } else {
         $assert( $data === null && $html === '', 'Original client fallback or utility exclusion retained' );
     }

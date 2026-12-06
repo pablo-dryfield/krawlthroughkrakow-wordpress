@@ -52,6 +52,26 @@ foreach (array('private@example.invalid','private-marker','<script','<iframe','<
 check(str_contains($html,'data-no-lazy="1"'),'First public product image is never lazy rewritten');
 check(KTK_Storefront::public_style_tag('<link>','unrelated-style')==='<link>','Unrelated stylesheet remains unchanged');
 check(!$GLOBALS['requests'],'Existing public cache reused without second product request');
+// Expiry or invalidation after metadata has read the product must not lose its matching policy.
+$key='ktk_sf_'.md5('product_pub-crawl-28');$observed_policy=$data['cancellationPolicy'];
+unset($GLOBALS['transients'][$key]);
+$expired=KTK_Storefront::public_html_data();
+check($expired['product']===$data['product'] && $expired['cancellationPolicy']===$observed_policy,'Request-local product and policy remain one snapshot after cache expiry');
+check(!isset($GLOBALS['transients'][$key]) && !$GLOBALS['requests'],'Snapshot recovery neither restores an expired cache nor makes another API request');
+$GLOBALS['transients'][$key]=array('product'=>$product,'storefrontConfig'=>array('cancellationPolicy'=>array('title'=>'Future request policy','summary'=>'New cache contents')));
+$later=KTK_Storefront::public_html_data();
+check($later['cancellationPolicy']===$observed_policy,'A concurrent new cache value cannot mix a different policy into the in-flight product snapshot');
+check($GLOBALS['transients'][$key]['storefrontConfig']['cancellationPolicy']['title']==='Future request policy','Concurrent cache contents remain untouched');
+$second_product=$product;$second_product['id']=200;$second_product['slug']='policy-snapshot-other-200';
+$second_policy=array('title'=>'Other original policy','summary'=>'Other product terms');
+$GLOBALS['query']['ktk_storefront_path']=$second_product['slug'];
+$second_key='ktk_sf_'.md5('product_'.$second_product['slug']);
+$GLOBALS['transients'][$second_key]=array('product'=>$second_product,'storefrontConfig'=>array('cancellationPolicy'=>$second_policy));
+$second=KTK_Storefront::public_html_data();
+check($second['product']['id']===200 && $second['cancellationPolicy']===$second_policy,'Policy snapshots are keyed to their matching product');
+unset($GLOBALS['transients'][$second_key]);$GLOBALS['query']['ktk_storefront_path']='pub-crawl-28';
+check(KTK_Storefront::public_html_data()['cancellationPolicy']===$observed_policy && !$GLOBALS['requests'],'Other product lookup cannot replace the first policy or cause an API request');
+
 $attack=$product; $attack['name']='<script>alert(1)</script>'; $attack['config']['content']['description']='<img src=x onerror=alert(1)>';
 $attack['config']['content']['meetingPoint']['mapUrl']='javascript:alert(1)';
 $html=KTK_Storefront_Public_Content::render(array('kind'=>'product','product'=>$attack));

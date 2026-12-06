@@ -74,6 +74,16 @@ test('public product theme styles preserve the complete head on every unknown de
 });
 
 const nativeLoadingFixture='tools/tests/test_storefront_product_native_loading.php';
+test('NYE reuses the same complete font faces and initial presentation without API activity', async()=>{
+ const owned=await mkdtemp(join(tmpdir(),'ktk-product-font-nye-'));
+ try{
+  for(const file of files){const dest=join(owned,file);await mkdir(dirname(dest),{recursive:true});await copyFile(join(root,file),dest)}
+  const run=mode=>JSON.parse(execFileSync(process.env.PHP_BINARY||'php',[join(owned,'tools/tests/storefront-catalog-view-fixture.php'),mode],{encoding:'utf8'}));
+  const pub=run('product-font-core'),nye=run('product-font-nye');
+  assert.equal(nye.complete,true);assert.equal(nye.unchanged,false);assert.deepEqual(nye.fonts,pub.fonts);
+  assert.deepEqual(nye.requests,[]);assert.deepEqual(nye.transients,[]);
+ }finally{assert.equal(dirname(owned),resolve(tmpdir()));assert.ok(basename(owned).startsWith('ktk-product-font-nye-'));await rm(owned,{recursive:true,force:true})}
+});
 async function withNativeLoadingFixture(callback){
  const owned=await mkdtemp(join(tmpdir(),'ktk-product-native-loading-'));
  try{

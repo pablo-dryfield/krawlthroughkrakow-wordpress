@@ -959,6 +959,7 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
                   role="stage"
                   assetBaseUrl={config.assetBaseUrl}
                   modernEnabled={config.publicGalleryAvif}
+                  nativeMedia={config.publicProductMedia}
                   alt={`${product.name} experience`}
                   decoding="async"
                   fetchPriority="high"
@@ -985,6 +986,7 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
                       role="thumbnail"
                       assetBaseUrl={config.assetBaseUrl}
                       modernEnabled={config.publicGalleryAvif}
+                      nativeMedia={config.publicProductMedia}
                       thumbnailImages={config.publicGalleryThumbnails}
                       alt=""
                       loading="lazy"

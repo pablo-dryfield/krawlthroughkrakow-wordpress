@@ -1,0 +1,26 @@
+# NYE product candidate - local verification, hosting pending
+
+The retained branch codex/staging-api-bootstrap-20261205 starts at main 13465be6. Accepted staging application remains 756d0903 with client 8e711f625d6a. Local candidate client d8037e7112ab is 274,892 bytes, growing by 1,778 bytes. No new candidate is installed, uploaded, purged, accepted or counted here.
+
+The same 14 existing photos are captured from exact public URLs with byte/hash/format/dimension witnesses. The corrected JPEG capture reuses the already downloaded originals; its first failure remains. All 128 private derivatives retain the originals, use orientation-normalized resizing without crop/upscale, preserve available ICC/remaining EXIF, and meet the 35 dB decoded RGB PSNR floor or lossless WebP fallback. Oversized original-format derivatives are omitted. All 14 reference/AVIF thumbnail pairs and the 720-pixel cover pair were visually reviewed. Some large AVIFs exceed original bytes; their main-stage use is disabled.
+
+The optional shared PHP photo helper and browser resolver are implemented locally. Initial HTML and the interactive gallery share per-page metadata; photo metadata is absent from the shared JavaScript bundle. All 128 derivatives are source-bound. Six photos use main-stage AVIF because their full-size AVIF is smaller than the original. Every photo has responsive thumbnails and original URL fallbacks. Missing/changed optional dependencies fall back atomically. Browser decode failure removes that photo's derivative candidates and returns to the original URL.
+
+NYE qualifies locally for the existing source-bound initial CSS/font setup and the exact empty Iubenda forms-queue optimization. All original font outlines, full glyph fallbacks and registrations/dependency resolution remain. Nonempty forms, unknown integrations and authenticated/query/private contexts retain their original transport. Pub Crawl-only theme-style removal and native media/iframe filtering remain Pub Crawl-only.
+
+Local checks pass 191 frontend tests, 19 PHP/Python contracts, 27 catalogue Node contracts (one additional Windows symlink case remains for Linux), and the unchanged 116-route/2,320-check code-page build. Fifteen isolated browser views pass 203 checks across 320/390/430/768/1440 widths, JavaScript disabled and simulated derivative failure. All fourteen gallery selections decode. The actual fixed 31 December 2026 date and both 17:00/19:30 keyboard selections remain. Paired visible text, headings, links and layout agree within the original one-CSS-pixel tolerance. All external writes are blocked.
+
+At the tested 390 px/DPR 1.75 viewport, initial gallery photo bytes are 1,454,874 versus 226,002 in the local response-substitution fixture (84.5% less). This is not a native Lighthouse or field result. Candidate screenshots at 390 and 1440 were visually reviewed. Earlier failed observer selectors, fixed-date assumptions and incomplete SSR policy/edge projection remain. The corrected fixture supplies the same captured cancellation policy as the real caller and projects the existing edge email node only after decoding and verifying the identical original address. Native edge behavior still requires hosted readback. Those observer corrections do not change app, copy or policy.
+
+Fresh quiet baseline 47625255117 from exact main 13465be6 independently verifies 12 loads/112 values, all HIT, full Google SDK and zero forwarded writes. Mobile NYE medians: score 91, LCP 3.318 s, TBT 102 ms, CLS 0, 2,048,084 bytes. Home mobile control: 97 / 2.446 s / 85.5 ms. Desktop NYE: 99 / 0.851 s / 0 ms / CLS 0. All raw samples and benchmark indices remain; this replaces the overlapping discovery as the candidate's before cohort.
+
+Still required:
+
+- Finish exact source inverses and a clean candidate checkpoint; preserve every other existing staging application file.
+- Publish through a bounded backed-up staging transaction with fresh full state/file/receipt witnesses and only necessary existing staging invalidations.
+- Verify native MIME/bytes, no-JavaScript and interactive layout, gallery failure recovery, full provider/attribution/booking states and SEO. Native account behavior and real purchases remain protected.
+- Run the quiet matched after cohort against the original criteria, retaining every slow/failing sample. Update both roadmaps and the combined report only after verified delivery, then close one consolidated normal PR/main workflow.
+
+The Pub Crawl cold-response/strict relative/slow-visit gaps stay open. OPcache activation needs actual environment scope and rollback review; it is not an implemented candidate. No production, shared hosting, security, provider/account, price/availability/booking, functional consent, form or real-message change is inferred. D08, retained recovery and owner-discarded decisions remain protected.
+
+Private evidence: resume-20261205/nye-product-study/ contains CAPTURE-V2.json, VARIANTS-V2.json, quality-review/, browser-v4/REPORT.json, local observer correction records and local contract/build reports. The independent before audit is NYE-RESPONSIVE-QUIET-BEFORE-INDEPENDENT.json. The earlier discovery and API limitations remain in API-BOOTSTRAP-AND-NYE-DISCOVERY.md. Both roadmaps remain revision 215 with no new delivery count or fully accepted route.
