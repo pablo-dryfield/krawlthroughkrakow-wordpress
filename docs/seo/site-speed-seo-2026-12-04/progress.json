@@ -3012,17 +3012,17 @@
         "scope": "Six native staging homepage documents retain body, links, single H1, canonical, noindex and SEO controls. Technical preservation only.",
         "evidence": "native-functional-v4/REPORT.json"
       },
-      "verifiedDelivery": 142,
+      "verifiedDelivery": 143,
       "performanceAccepted": false,
       "performanceGaps": [
         "Mobile score 95 and blocking 200 ms aims still fail; fully accepted routes remain 0/143. Every final mobile LCP sample is below 2.5 s and CLS stays low. The same-URL desktop home/page self-comparison also fails one relative check, and its slower samples remain. Google/Cloudflare managed code and the unadopted logo opportunities remain separately attributed. Continue homepage startup and public campaign-URL eligibility analysis before Store/experiences and unfinished NYE/site work. No field INP, ranking, conversion or universal 100-score certification."
       ],
       "currentStagingApplication": {
-        "sourceCommit": "1742b9ebcffc619ad8a31bf73ee0e11d3c1bdc5d",
+        "sourceCommit": "362d0acf1e63729c1c159884c3a8292c602f4087",
         "newRuntimeFiles": 1,
         "originalAssetsRemain": true,
         "preservedTrackingBookingConsent": true,
-        "evidence": "HOMEPAGE-NATIVE-LOADING-DELIVERY.md"
+        "evidence": "HOMEPAGE-PUBLIC-CAMPAIGN-DELIVERY.md"
       },
       "homepageWarningDelivery": {
         "delivery": 141,
@@ -3119,6 +3119,17 @@
         },
         "performanceAccepted": false,
         "evidence": "HOMEPAGE-NATIVE-LOADING-DELIVERY.md"
+      },
+      "homepagePublicCampaignDelivery": {
+        "delivery": 143,
+        "sourceCommit": "362d0acf1e63729c1c159884c3a8292c602f4087",
+        "nativeQueryCases": 72,
+        "browserViews": 20,
+        "nativeDocumentViews": 6,
+        "canonicalOutputExact": true,
+        "newSpeedClaim": false,
+        "performanceAccepted": false,
+        "evidence": "HOMEPAGE-PUBLIC-CAMPAIGN-DELIVERY.md"
       }
     },
     {
@@ -7800,7 +7811,7 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 29,
+  "stagingDeliveriesInProgramme": 30,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
     "sourceCommit": "41247347b771cc30e6c10a9ed94e704079f3ebb9",
