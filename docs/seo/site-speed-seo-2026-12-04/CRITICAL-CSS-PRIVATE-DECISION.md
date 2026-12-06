@@ -1,0 +1,13 @@
+# Inline consent CSS rejected before staging
+
+The private prototype works: it preserves the exact current stylesheet and every other document byte, passes the source/request/recovery/HTTP/buffer checks, and retains appearance and consent behavior in its recorded browser comparisons. It was never installed on hosting. Its prospective normal contracts and the five local worktree changes are retained in a CRC-checked nine-member private archive; only those owned local changes were restored or removed. All 2,780 existing application source paths return to the accepted native-media source.
+
+The deeper performance review does not justify adding another response buffer. All six valid product samples in CI47589403947 report zero estimated FCP/LCP saving for the stylesheet, despite flagging it as render-blocking. This is a Lighthouse model observation, not a measured native counterfactual. The earlier synthetic timing study also showed weak/mixed results.
+
+The exact replacement adds 6,385 uncompressed HTML bytes. With fixed Brotli5, the document grows 1,633 bytes and the separate stylesheet body would have been 1,714 bytes: only81 bytes less on an uncached first visit, excluding headers, but1,633 bytes more when the stylesheet is already cached. Fixed gzip6 instead adds six first-visit body bytes and1,915 repeat-visit bytes. Those fixed-encoder estimates are not native transfer measurements. Removing a request alone does not establish a paint or overall speed improvement.
+
+The decision is therefore to keep the current external stylesheet and reject this prototype under the observed conditions. This is not an owner-discarded legal/account decision and does not erase the evidence. No native CSS trial, cache invalidation, new website delivery, production write or functional consent change occurred. Staging remains delivery132; both roadmaps remain revision212, with132 staging deliveries, eleven production releases,146 records and0/143 fully accepted.
+
+Next investigate the larger storefront JavaScript transfer while preserving its decoded bytes and all behavior. The private compression budget suggests a possible stronger Brotli representation, but actual native encoding, cache, validators, fallback and browser behavior must be established before choosing a delivery design. No Cloudflare rule/account change is authorized by this private investigation.
+
+Evidence: `C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204/resume-20261205/consent-css-native-study/LOCAL-DECISION.json`, `PAYLOAD-BUDGET.json`, `RENDER-BLOCKING-NATIVE-OPPORTUNITY.json`, `REJECTED-LOCAL-PROTOTYPE.zip` and the preserved PHP/browser/provider/control reports. Prior main source checks remain separate.

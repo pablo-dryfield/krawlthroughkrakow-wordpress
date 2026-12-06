@@ -70,6 +70,7 @@
 **/*.gz
 !/staging/wp-content/mu-plugins/ktk-homepage-assets/hero-statue-regular.svg.gz
 !/staging/wp-content/mu-plugins/ktk-homepage-assets/hero-statue-seasonal.svg.gz
+!/staging/wp-content/plugins/ktk-storefront/assets/storefront-9c3686ca8fd6.js.gz
 **/*.sql
 **/*.sqlite*
 

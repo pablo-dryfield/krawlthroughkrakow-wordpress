@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "version": "9c3686ca8fd6",
+  "modifiedAt": 1796500786,
+  "original": {
+    "bytes": 451936,
+    "sha256": "9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca"
+  },
+  "representations": {
+    "identity": {
+      "file": "storefront.js",
+      "bytes": 451936,
+      "sha256": "9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca"
+    },
+    "br": {
+      "file": "storefront-9c3686ca8fd6.js.br",
+      "bytes": 112866,
+      "sha256": "4a55b9dacbb2e62220efade373c4123c62d144f3af556b8cc335c534e1cde8b5"
+    },
+    "gzip": {
+      "file": "storefront-9c3686ca8fd6.js.gz",
+      "bytes": 132102,
+      "sha256": "1c2da4d8fc00dd4db840bd3979ce75ac80a0ff3640f5e3e5b5946f8f28fe3ab9"
+    }
+  },
+  "encoders": {
+    "brotli": {
+      "quality": 11,
+      "node": "v22.14.0"
+    },
+    "gzip": {
+      "level": 9,
+      "mtime": 0,
+      "python": "3.13.14",
+      "zlib": "1.3.1"
+    }
+  },
+  "scope": "Optional source-bound staging client representation only. Binary sidecars are retained build inputs; exact decoded bytes verified before metadata compilation. New client versions retain normal static delivery until separately reviewed. No functional client, account, cache rule or production change."
+}
