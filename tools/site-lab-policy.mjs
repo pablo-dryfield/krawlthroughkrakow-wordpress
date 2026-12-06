@@ -23,23 +23,17 @@ export function createSiteLabPolicy(inventory,environment,path){
  const home=nyeLabTargets(environment).home,paths=publicLabPaths(inventory);
  if(typeof path!=='string'||!paths.has(path))throw Error('Exact public final inventory path required');
  const page=home+path.slice(1),documents=new Set([home,page]);
+ const publicRead=path==='/store2/'||/^\/store2\/[a-z0-9-]+-[1-9][0-9]*\/$/.test(path)?page+'data.json':null;
  function classify(raw,method,type,target){
   if(!documents.has(target))throw Error('Selected public document required');
   if(!['GET','HEAD'].includes(method))return 'blocked-write';
   let u;try{u=new URL(raw)}catch{return 'blocked-unknown'}
   if(u.username||u.password||!['https:','data:'].includes(u.protocol))return 'blocked-unknown';
   if(type==='document')return raw===target?'allowed-document':'blocked-document';
-  // The approved NYE staging alias is a read on this exact product only.
-  // Keep the older Pub Crawl classification and every collection/write block.
-  if(u.origin===ORIGIN&&u.pathname==='/staging/store2/nye-pub-crawl-32/data.json'){
-   return environment==='staging'&&path==='/store2/nye-pub-crawl-32/'&&target===page
-    &&raw==='https://krawlthroughkrakow.com/staging/store2/nye-pub-crawl-32/data.json'
-    &&['fetch','xhr'].includes(type)?'allowed-readonly-api':'blocked-dynamic';
-  }
-  // Only the reviewed public staging JSON alias in its own product document.
-  // Reject neighboring paths/queries and retain the global write block above.
-  if(u.origin===ORIGIN&&u.pathname==='/staging/store2/pub-crawl-28/data.json'){
-   return environment==='staging'&&path==='/store2/pub-crawl-28/'&&target===page&&!u.search
+  // Only the exact public metadata alias for the selected inventory document.
+  // Store metadata stays uncached; allowing its read does not authorise caching.
+  if(u.origin===ORIGIN&&u.pathname.startsWith('/staging/store2/')&&u.pathname.endsWith('/data.json')){
+   return environment==='staging'&&target===page&&raw===publicRead
     &&['fetch','xhr'].includes(type)?'allowed-readonly-api':'blocked-dynamic';
   }
   // Only the existing seven form-token reads, never a submission or other action.

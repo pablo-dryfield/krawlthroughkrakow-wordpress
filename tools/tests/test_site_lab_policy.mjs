@@ -3,7 +3,25 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {publicLabPaths,createSiteLabPolicy,assessSiteLab,FORM_TOKEN_KEYS} from '../site-lab-policy.mjs';
 import {staticAssetFailure,publicAssetBodyMarkers} from '../site-asset-diagnostics.mjs';
+import publicProducts from './storefront-product-presentation-routes.json' with {type:'json'};
 const inventory=JSON.parse(await readFile(new URL('../../docs/seo/site-speed-seo-2026-12-04/progress.json',import.meta.url)));
+
+test('all25 exact public staging metadata aliases are confined to their own selected document',()=>{
+ assert.equal(publicProducts.length,24);
+ const selected=['/store2/',...publicProducts.map(slug=>'/store2/'+slug+'/')];
+ for(const path of selected){
+  const p=createSiteLabPolicy(inventory,'staging',path),url=p.page+'data.json';
+  for(const method of['GET','HEAD'])for(const type of['fetch','xhr'])assert.equal(p.classify(url,method,type,p.page),'allowed-readonly-api');
+  for(const method of['POST','PUT','PATCH','DELETE','OPTIONS'])assert.equal(p.classify(url,method,'fetch',p.page),'blocked-write');
+  for(const type of['script','image','stylesheet','font','ping','eventsource','websocket','document'])assert.match(p.classify(url,'GET',type,p.page),/^blocked/);
+  for(const changed of[url+'?x=1',url+'#fragment',url+'/',url.replace('/staging/','/'),url.replace('https:','http:'),url.replace('krawlthroughkrakow.com','foreign.test')])assert.match(p.classify(changed,'GET','fetch',p.page),/^blocked/);
+  assert.match(p.classify(url,'GET','fetch',p.home),/^blocked/);
+  for(const otherPath of selected.filter(other=>other!==path)){
+   const other=createSiteLabPolicy(inventory,'staging',otherPath);assert.match(other.classify(url,'GET','fetch',other.page),/^blocked/);
+  }
+  const production=createSiteLabPolicy(inventory,'production',path);assert.match(production.classify(url,'GET','fetch',production.page),/^blocked/);
+ }
+});
 
 test('static HTML impostors and failed images are diagnosed without retaining cookies or query secrets',()=>{
  const url='https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/storefront.js?token=private';
