@@ -1,3 +1,7 @@
+# Source CI fixture correction - no application or hosting change
+
+PR184 first normal run47648595391 fails the generated-production font proof because an older negative fixture still classifies the reviewed NYE font route as excluded. The isolated production-variant generator correctly reuses the full-font presentation for NYE; the fixture now proves exact GET/HEAD reuse on both reviewed product routes and keeps other/private/request/source recovery negatives, including an explicit other product. All4production-variant local contracts pass. No application file, consent behavior, performance criterion, hosting file or cache changes; all3044application paths remain exact to verified recovery f49c873f. The first failure/logs remain retained and normal exact-tree PR/main closure is still pending. Both roadmaps remain219/139staging/11production/153records/full0of143.
+
 # Staging public policy consistency and font recovery verified - revision219
 
 Delivery 139 verifies consistent staging public-product policy rendering and exact recovery of the prior inline-font delivery. A request-local policy now follows the same validated cached or fetched product through metadata/body rendering. Expiry or a concurrent shared-cache update cannot erase or mix its policy. Existing policy words, contact details, 300-second expiry, API/security, attribution, booking, forms and functional consent remain. Only the main class differs from retained application 641249fb; all 3,043 other application paths, including the recovered catalogue renderer, are byte-exact.
