@@ -1,3 +1,7 @@
+# PR194 exact client-hash test correction - 7 December 2026
+
+PR194 first normal CI run47830567474 is retained as failed: all1417 offline cases are started/completed across709/708 groups, with one stale client-hash assertion in test_storefront_client_cache_version. The test expected the first thumbnail clienta3e6590f after recovery had correctly installed87a91030. The same failure is reproduced locally. Only that exact test pin changes; all three cache-version/inverse/negative cases now pass. Every historical whole-class hash and mutation rejection remains. All staging application files remain exact toee451239, with no hosting upload, purge, database or production change. A corrective push in the same consolidated PR and complete normal CI remain pending; no failed run is replaced or called successful.
+
 # Pub Crawl thumbnail/recovery component verified - revision230
 
 Delivery150 verifies smaller Pub Crawl gallery thumbnails and recovery from an image failure completed before hydration. Twenty-six same-dimension AVIF derivatives retain the original artwork, crop and ICC profile, with no lower independently checked RGB PSNR against the original resize. The six existing WebP thumbnail fallbacks and all larger/original photos remain. A stable callback ref enters the existing failed-image state when a completed image has no natural width; no timer, polling or new dependency is added. Approved healthy copy, prices, layout, CSS, six original fonts, booking callbacks, forms, effective consent and Ads attribution remain.

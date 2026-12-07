@@ -23,3 +23,7 @@ Two bounded staging installations total42 unique runtime targets:10 original pat
 The consolidated thumbnail branch is locally committed and staging-verified; its normal four-check PR and main source closure remain pending. This component record does not claim a source merge, production promotion or full-route acceptance. PR193 remains independently closed at56a78e92.
 
 Both roadmaps: revision230 /150 verified staging deliveries /11 production releases /164 records /programme37 /fully accepted0of143. Original40 ticket states, eight historical batches and153 other route records remain exact. Applicationee451239; protected functionality, production, D08, discarded owner decisions, original worktrees and retained recovery data remain.
+
+## First CI failure retained; exact binding corrected
+
+PR194 first normal CI run47830567474 is retained as failed: all1417 offline cases are started/completed across709/708 groups, with one stale client-hash assertion in test_storefront_client_cache_version. The test expected the first thumbnail clienta3e6590f after recovery had correctly installed87a91030. The same failure is reproduced locally. Only that exact test pin changes; all three cache-version/inverse/negative cases now pass. Every historical whole-class hash and mutation rejection remains. All staging application files remain exact toee451239, with no hosting upload, purge, database or production change. A corrective push in the same consolidated PR and complete normal CI remain pending; no failed run is replaced or called successful.
