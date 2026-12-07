@@ -1,4 +1,5 @@
 import {inverseProductModuleRoot} from '../product-module-root-inverse.mjs';
+import {inverseNYEResolverBinding, inverseNYECatalogBinding} from '../nye-thumbnail-source-inverse.mjs';
 import {inverseThumbnailCatalogBinding} from '../product-thumbnail-source-inverse.mjs';
 import test from 'node:test';import assert from'node:assert/strict';import{readFile,readdir,mkdir,mkdtemp,copyFile,writeFile,rm}from'node:fs/promises';import{tmpdir}from'node:os';import{resolve,dirname,join}from'node:path';import{fileURLToPath}from'node:url';import{execFileSync}from'node:child_process';import{createHash}from'node:crypto';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..'),P='staging/wp-content/plugins/ktk-storefront/',routes=JSON.parse(await readFile(join(root,'tools/tests/storefront-product-presentation-routes.json'),'utf8')),legacy=['pub-crawl-28','nye-pub-crawl-32'],sha=b=>createHash('sha256').update(b).digest('hex');
@@ -20,3 +21,16 @@ test('original Airport cover hint is atomic, after viewport and confined to anon
  for(const options of negatives){const r=run({coverHead:true,...options});assert(!r.changed&&r.before===r.after&&r.bodyExact&&r.inputsExact,JSON.stringify(options));assert.deepEqual(r.requests,[]);assert.deepEqual(r.transients,[]);}
  const moved=run({coverHead:true,html:original.replace('</head>',old+'</head>')});assert(moved.changed&&moved.bodyExact&&moved.inputsExact);assert.equal(moved.after.replace(hint,''),original);
 }));
+
+
+test('NYE image metadata inverses preserve both entire preceding resolvers and reject any unrelated edit',async()=>{
+ const content=await readFile(join(root,P,'includes/class-ktk-storefront-public-content.php'),'utf8');
+ const catalog=await readFile(join(root,P,'includes/class-ktk-storefront-catalog-view.php'),'utf8');
+ assert.equal(sha(await inverseNYEResolverBinding(root,content)),'dd92b79e9ef3008546b5ad1ac057bf55d03486fdcbe7d049f92589a6b0cff2f6');
+ assert.equal(sha(await inverseNYECatalogBinding(root,catalog)),'1e50c4ebe2d23a6aeefa3b5b0116808d5d8932b89c36f998a4c59b597f8c6ce4');
+ await assert.rejects(inverseNYEResolverBinding(root,content+'\n/* changed business source */'));
+ await assert.rejects(inverseNYECatalogBinding(root,catalog+'\n/* changed rendering source */'));
+ const binding='248fc0f6d14e05115c888277046e169f3f8a8a49325498c742c47bde7a09a644';
+ assert.equal(catalog.split(binding).length,3);
+ await assert.rejects(inverseNYECatalogBinding(root,catalog.replace(binding,'0'.repeat(64))));
+});

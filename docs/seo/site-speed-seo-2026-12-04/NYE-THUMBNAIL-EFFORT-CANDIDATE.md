@@ -2,6 +2,16 @@
 
 The current deployment remains application `ee451239`. Pub Crawl remains the active deployment focus. This private study prepares a later NYE improvement while the existing precise Smart Tiered Cache/no-extra-charge decision remains pending. It authorizes no account change or wider module rollout.
 
+## Local source integration checkpoint
+
+The240px candidate is integrated locally and remains undeployed. A deterministic generator, `tools/refine-nye-thumbnail-codec.py`, reproduces the selected bytes from exact original sources. Seven existing application files change only metadata/dependency hashes;26 asset copies are added. All3,126 other original application files, including every JavaScript/CSS/font/previous media file, remain exact. All128 previous responsive files remain in the atomic dependency set. Full older source hashes/inverses remain.
+
+Canonical generation/checks, read-only encoder reproduction, eight focused Python cases,74 passing Node contracts/one supported Windows skip, all28 existing integration commands,168PHP syntax checks, four compiled production variants and all240 storefront unit cases pass. The earlier stale catalogue legacy-source assertion is retained; the fix applies only the new dependency inverse before checking its unchanged historical whole-class hash.
+
+Twenty private browser views verify six width/DPR profiles, two JS-disabled profiles and both early-cover/new-thumbnail failures. All168 keyboard gallery selections, complete product geometry/styles/copy/SEO/booking controls and original-image recovery match. Both configurations come from actual isolated PHP source. Native carriers differ only in13 image filenames and invert exactly. The complete627013B native Google library is frozen identically, with every collection/write blocked; screenshots have been inspected. This is compatibility evidence, not native page-speed or field acceptance.
+
+At390px/DPR1.75, Chrome requests12 new240px thumbnails and reuses the already-loaded720px cover for thumbnail1, avoiding another download. Other profiles select160px/480px files. The initial13-download observer expectation was incorrect and remains as a failed run. The current observer checks every actual choice against its legal source set. A separate bounded160/240/480px study is now running to cover higher-density phones and desktop; its candidates have not entered this source checkpoint. Do not equate aggregate file savings with real page transfer.
+
 ## Current repeated native baseline
 
 The current source-built shared runner records twelve interleaved first-visit Home/NYE mobile/desktop views. Its independent strict audit verifies all112 raw metrics/medians, complete Google SDK bodies, native content/dependencies, worker filtering and zero forwarded writes. All documents are HTML HITs; that does not imply warm regional images or product JSON.
@@ -23,7 +33,7 @@ Fourteen current240px AVIF thumbnails total170684bytes. Re-encoding from the exa
 
 Every eligible choice must preserve dimensions, orientation-normalized framing, ICC profile and remaining EXIF, and have no lower independently computed whole-image RGB PSNR against the original Lanczos resize than the existing encode. The complete original sources and all old physical assets remain. Each selected result is re-encoded a second time and must reproduce its exact digest. The trial uses pinned Pillow12.3.0/libavif1.4.2, speed2 and4:4:4 subsampling; all tested qualities and unsuccessful choices remain. Photo14 has no eligible choice in the tested set, so its original stays.
 
-An independent byte-wise RGB error audit confirms every selected quality/size/profile witness using a separate calculation. All fourteen original/current/candidate comparison rows have been inspected at native240px derivative width, above the usual mobile thumbnail slot size, with no material visible framing/detail/logo/colour change at that view. Actual stage/DPR/browser selection and native timing remain unverified. PSNR is a diagnostic gate; browser/native acceptance is still required. No image, manifest, PHP helper, JavaScript, form, price, booking, consent, attribution or production file has adopted this study.
+An independent byte-wise RGB error audit confirms every selected quality/size/profile witness using a separate calculation. All fourteen original/current/candidate comparison rows have been inspected at native240px derivative width, above the usual mobile thumbnail slot size, with no material visible framing/detail/logo/colour change at that view. Actual stage/DPR/browser selection and native timing remain unverified. PSNR is a diagnostic gate; browser/native acceptance is still required. The local source candidate adopts the image metadata described above. Native staging and production remain unchanged; JavaScript, forms, prices, booking, consent and attribution are unchanged. Broader-family integration and native timing acceptance remain pending.
 
 ## Required before adoption
 

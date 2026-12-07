@@ -1,4 +1,5 @@
 /** Narrow test-only inverses for the reviewed thumbnail/generated bindings. */
+import {inverseNYECatalogBinding} from './nye-thumbnail-source-inverse.mjs';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -21,6 +22,7 @@ export async function inverseThumbnailRootBinding(root, code) {
 }
 
 export async function inverseThumbnailCatalogBinding(root, code) {
+  code = await inverseNYECatalogBinding(root, code);
   const client = await readFile(join(root,prefix,'assets/storefront.js'));
   assert.equal(sha(client),'87a91030acbabd3e5e92f65b14735af6ae127816e9b3fe75574cd419dd24496d');
   assert.equal(client.length,281526);

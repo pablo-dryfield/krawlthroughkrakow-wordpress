@@ -1,3 +1,4 @@
+import {inverseNYEResolverBinding} from '../nye-thumbnail-source-inverse.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir,mkdir,mkdtemp,copyFile,writeFile,rm,rename,symlink} from 'node:fs/promises';
@@ -14,7 +15,7 @@ test('all seven AVIF files, manifests and optional method availability fail back
   assert.match(run(),/50\/50 passed/);
   const optional=[P+'includes/class-ktk-storefront-catalog-avif.php',P+'includes/catalog-avif-images.json',P+'includes/catalog-image-sizes.json',...images];
   for(const name of optional){const path=join(owned,name),original=await readFile(path);try{await writeFile(path,Buffer.concat([original,Buffer.from(' ')]));assert.match(run(true,name+' changed'),/retained exactly/);await writeFile(path,original);await rename(path,path+'.missing');assert.match(run(true,name+' missing'),/retained exactly/);await rename(path+'.missing',path);}finally{await writeFile(path,original);}}
-  const shared=join(owned,P,'includes/class-ktk-storefront-public-content.php'),original=await readFile(shared),a=original.indexOf(Buffer.from('\tpublic static function catalog_avif_configuration()')),b=original.indexOf(Buffer.from('\tpublic static function catalog_image_attributes('),a);assert(a>=0&&b>a);const legacy=Buffer.concat([original.subarray(0,a),original.subarray(b)]);assert.equal(sha(legacy),'679117ef80787e2344d7ab2c6a620ff4da7b7852435f4fce2a0332134b849214');try{await writeFile(shared,legacy);assert.match(run(true,'older shared class without optional methods'),/retained exactly/);}finally{await writeFile(shared,original);}
+  const shared=join(owned,P,'includes/class-ktk-storefront-public-content.php'),original=await readFile(shared),preceding=Buffer.from(await inverseNYEResolverBinding(root,original.toString('utf8'))),a=preceding.indexOf(Buffer.from('\tpublic static function catalog_avif_configuration()')),b=preceding.indexOf(Buffer.from('\tpublic static function catalog_image_attributes('),a);assert(a>=0&&b>a);const legacy=Buffer.concat([preceding.subarray(0,a),preceding.subarray(b)]);assert.equal(sha(legacy),'679117ef80787e2344d7ab2c6a620ff4da7b7852435f4fce2a0332134b849214');try{await writeFile(shared,legacy);assert.match(run(true,'older shared class without optional methods'),/retained exactly/);}finally{await writeFile(shared,original);}
   // Native Windows symlinks require an external OS privilege; CI covers POSIX.
   if(process.platform!=='win32'){
    for(const name of optional){const path=join(owned,name);await rename(path,path+'.target');try{await symlink(path+'.target',path);assert.match(run(true,name+' symlink'),/retained exactly/);}finally{await rm(path,{force:true});await rename(path+'.target',path);}}
