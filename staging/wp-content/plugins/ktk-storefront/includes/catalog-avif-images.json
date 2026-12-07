@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "originalManifestSHA256": "275836a50f2423a40f4cb1952a77427ad8058cad0cc17776e342d6a551740b9f",
+  "images": {
+    "https://media.krawlthroughkrakow.com/products/29/01-521c9f7a1ae6.jpg": {
+      "productId": 29,
+      "width": 1000,
+      "height": 1500,
+      "sourceSHA256": "521c9f7a1ae68ee34922c39bb623769cbe4174970a45e23284e6481dfe37ac70",
+      "sourceBytes": 141321,
+      "variants": [
+        {
+          "path": "catalog-images/product-29-384-94e4138db225.avif",
+          "width": 384,
+          "height": 576,
+          "bytes": 26613,
+          "sha256": "94e4138db22550f05d3b87bccd3051b3d41b6328aee37c82fddc4239be80f856"
+        },
+        {
+          "path": "catalog-images/product-29-768-adb5bdff6672.avif",
+          "width": 768,
+          "height": 1152,
+          "bytes": 80727,
+          "sha256": "adb5bdff66721bc95af9d7a951f42b6aa5c3961348e00f4befadee64dca4dee9"
+        },
+        {
+          "path": "catalog-images/product-29-1000-d2bae47bf821.avif",
+          "width": 1000,
+          "height": 1500,
+          "bytes": 123067,
+          "sha256": "d2bae47bf82107c8527e1d89ebfc8d10e453bdafad942c8fbb41cf376f63b449"
+        }
+      ]
+    },
+    "https://media.krawlthroughkrakow.com/products/40/01-90cc8bfed7ab.jpg": {
+      "productId": 40,
+      "width": 1500,
+      "height": 1000,
+      "sourceSHA256": "90cc8bfed7ab0c419b8d5a0fa129a8cf39cdfe48b0bdbd6a4f832c91fbe2679d",
+      "sourceBytes": 240505,
+      "variants": [
+        {
+          "path": "catalog-images/product-40-384-d448b30b0240.avif",
+          "width": 384,
+          "height": 256,
+          "bytes": 15091,
+          "sha256": "d448b30b02408f955730d97ea7d43a3a64692c430a46dae573eb44dd5334e5e3"
+        },
+        {
+          "path": "catalog-images/product-40-768-cfcede752027.avif",
+          "width": 768,
+          "height": 512,
+          "bytes": 33049,
+          "sha256": "cfcede752027a11bb6506559c08ccc79d08bf6e19fb7b35f79560068f619d290"
+        },
+        {
+          "path": "catalog-images/product-40-1152-5f2c793cbcb4.avif",
+          "width": 1152,
+          "height": 768,
+          "bytes": 56726,
+          "sha256": "5f2c793cbcb4b8e24b7f31c29110ab3de6269729a65e527a9a7d403335ad7472"
+        },
+        {
+          "path": "catalog-images/product-40-1500-dba86961c1e0.avif",
+          "width": 1500,
+          "height": 1000,
+          "bytes": 90362,
+          "sha256": "dba86961c1e0a211762f0872912bee257474e3a964606211234b25a12542ac55"
+        }
+      ]
+    }
+  }
+}

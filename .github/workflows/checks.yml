@@ -266,6 +266,8 @@ jobs:
           php tools/tests/test_storefront_catalog_consent_font.php
           php tools/tests/test_storefront_catalog_consent_font_pipeline.php
           node --test tools/tests/test_storefront_catalog_consent_font.mjs
+          php tools/tests/test_storefront_catalog_avif.php
+          node --test tools/tests/test_storefront_catalog_avif.mjs
           php tools/tests/test_storefront_product_schema_serialization.php
           php tools/tests/test_product_api_cache.php
           node --test tools/tests/test_catalog_initial_styles.mjs

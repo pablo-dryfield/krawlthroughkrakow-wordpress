@@ -37,6 +37,9 @@ class ClientCacheVersionTests(unittest.TestCase):
         caller=b'\t\t\t\t$html = self::catalog_consent_font_html( $html );'+nl
         self.assertEqual(historical.count(caller),1)
         historical=historical.replace(caller,b'',1)
+        catalog_config=b"\t\t$catalog_media = is_callable( array( 'KTK_Storefront_Public_Content', 'catalog_avif_configuration' ) )\n\t\t\t? KTK_Storefront_Public_Content::catalog_avif_configuration() : null;\n\t\tif ( null !== $catalog_media ) { $config['publicCatalogMedia'] = $catalog_media; }\n"
+        self.assertEqual(historical.count(catalog_config),1)
+        historical=historical.replace(catalog_config,b'',1)
         historical=historical.replace(b'product_presentation_eligible',b'product_request_eligible')
         self.assertEqual(hashlib.sha256(historical).hexdigest(),'872cd2b7477afe95b7c2b8ae78576a5150a8e31c88f46a36c30ab40bd6e06b6d')
         return before,raw
@@ -44,7 +47,7 @@ class ClientCacheVersionTests(unittest.TestCase):
     def test_exact_whole_class_inverse_preserves_all_other_code(self):
         self.sources()
         self.assertEqual(hashlib.sha256(LEGACY_CLIENT.read_bytes()).hexdigest(),'9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca')
-        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'1d4b54dc4c7c32fc7598e2f7ca30fb6855e3ddcf7ac3a095d651c6dc087506a2')
+        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'e6db36e1570ef3c28498005ac97b39d291fd5032ad982cc0eaf4e7e3381bfb99')
         self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.css').read_bytes()).hexdigest(),'8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef')
 
     def enqueue(self,source,context=None):

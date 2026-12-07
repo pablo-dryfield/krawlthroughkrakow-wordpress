@@ -7,6 +7,7 @@ import CatalogView, { FEATURED_CATALOG_NAMES } from './CatalogView';
 import ProductImage from './ProductImage';
 import { publicProductRequest } from './public-product-api';
 import { responsiveCatalogImage, catalogCoverImage } from './responsive-catalog-images';
+import { responsiveCatalogAVIF } from './responsive-catalog-avif';
 import { completePublicContentHandoff, followPublicLink, publicStorefrontHref, readInitialCatalog, prepareCatalogHydration, resolveCatalogRefresh } from './public-content';
 import ProductConfigurator, {
   CustomSelect,
@@ -724,17 +725,22 @@ function ProductCardMedia({ product, index, priority = false, navigate }) {
 
   if (!coverImage) return <ProductArt product={product} index={index} />;
 
+  const modern = responsiveCatalogAVIF(product.id, coverImage, index, config.assetBaseUrl, config.publicCatalogMedia, window.location);
+  const image = (
+    <img
+      src={coverImage}
+      {...responsiveCatalogImage(product.id, coverImage, index, config.assetBaseUrl)}
+      alt={`${product.name} experience in Krakow`}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      decoding="async"
+      data-no-lazy="1"
+    />
+  );
+
   return (
     <a className="ktk-product-card__media" href={publicStorefrontHref(config.baseUrl, product.slug)} aria-label={product.name} onClick={(event) => followPublicLink(event, navigate, product.slug)}>
-      <img
-        src={coverImage}
-        {...responsiveCatalogImage(product.id, coverImage, index, config.assetBaseUrl)}
-        alt={`${product.name} experience in Krakow`}
-        loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : undefined}
-        decoding="async"
-        data-no-lazy="1"
-      />
+      {modern ? <picture style={{ display: 'contents' }}><source {...modern} />{image}</picture> : image}
       <span>{product.productType?.name || 'Krakow experience'}</span>
     </a>
   );
