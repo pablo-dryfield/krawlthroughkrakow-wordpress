@@ -15,12 +15,43 @@ BLOCK="""		// Retire the staging URL briefly cached with the rejected transport 
 """.rstrip('\n')
 
 class ClientCacheVersionTests(unittest.TestCase):
-    def sources(self):
-        raw=(PLUGIN/'includes/class-ktk-storefront.php').read_bytes()
-        nl=b'\r\n'if b'\r\n'in raw else b'\n'
-        block=BLOCK.replace('\n',nl.decode()).encode()
-        self.assertEqual(raw.count(nl+block),1)
-        before=raw.replace(nl+block,b'',1)
+    def sources(self, raw=None):
+        raw=(PLUGIN/'includes/class-ktk-storefront.php').read_bytes() if raw is None else raw
+        helper_hash=hashlib.sha256((PLUGIN/'includes/class-ktk-storefront-product-view.php').read_bytes()).hexdigest()
+        # Reuse the complete independently pinned module inverse. It preserves
+        # exact mixed line endings and rejects any unrelated renderer mutation.
+        javascript="""import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+const root=process.argv[1],input=JSON.parse(readFileSync(0,'utf8'));
+const {inverseProductModuleRoot}=await import(pathToFileURL(root+'/tools/product-module-root-inverse.mjs'));
+process.stdout.write(JSON.stringify(await inverseProductModuleRoot(root,input.code,input.helperSHA256)));
+"""
+        result=subprocess.run(['node','--input-type=module','-e',javascript,str(ROOT)],
+            input=json.dumps({'code':raw.decode('utf-8'),'helperSHA256':helper_hash}).encode(),
+            capture_output=True,check=True,timeout=10)
+        self.assertFalse(result.stderr,result.stderr.decode(errors='replace'))
+        prior=json.loads(result.stdout).encode('utf-8')
+        start=prior.index(b'\t/** Optional source-bound initial product; unknown or production requests keep the original output. */')
+        end=prior.index(b'\tpublic static function catalog_hydration_html(',start)
+        caller=prior[start:end]
+        binding=("$expected = '"+helper_hash+"'; // Generated product-view binding.").encode()
+        self.assertEqual(caller.count(binding),1)
+        self.assertEqual(hashlib.sha256(caller.replace(helper_hash.encode(),b'0'*64)).hexdigest(),
+            '321cfd7b10048b24352646b93e669e648b3e8b4d9ec49fe8bb4683f4bb611b82')
+        prior=prior[:start]+prior[end:]
+        self.assertEqual(hashlib.sha256(prior).hexdigest(),'bd07a409e1b589df4f4253ec8f8fbaf0e2e36567c54537316174a4524a5e00b1')
+
+        def without_recovery_block(source):
+            blocks=[b'\n'+BLOCK.encode(),b'\r\n'+BLOCK.replace('\n','\r\n').encode()]
+            self.assertEqual(sum(source.count(block)for block in blocks),1)
+            block=next(block for block in blocks if block in source)
+            return source.replace(block,b'',1)
+
+        actual_before=without_recovery_block(raw)
+        # The older cache-version witness is projected only through the two
+        # already pinned later additions; its whole historical hash stays exact.
+        nl=b'\r\n'if b'\r\n'in prior else b'\n'
+        before=without_recovery_block(prior)
         # Retain delivery139's independently inverted four-edit policy snapshot
         # correction while removing only this older cache-recovery URL block.
         # The complete remainder is still pinned, including all booking,
@@ -42,13 +73,20 @@ class ClientCacheVersionTests(unittest.TestCase):
         historical=historical.replace(catalog_config,b'',1)
         historical=historical.replace(b'product_presentation_eligible',b'product_request_eligible')
         self.assertEqual(hashlib.sha256(historical).hexdigest(),'872cd2b7477afe95b7c2b8ae78576a5150a8e31c88f46a36c30ab40bd6e06b6d')
-        return before,raw
+        return actual_before,raw
 
     def test_exact_whole_class_inverse_preserves_all_other_code(self):
         self.sources()
         self.assertEqual(hashlib.sha256(LEGACY_CLIENT.read_bytes()).hexdigest(),'9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca')
-        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'e6db36e1570ef3c28498005ac97b39d291fd5032ad982cc0eaf4e7e3381bfb99')
+        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'d91dfcc288598b6d9bef80600a7ea472d385f3cd4524b9ccc292b3910e8eb0e2')
         self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.css').read_bytes()).hexdigest(),'8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef')
+
+    def test_unrelated_current_renderer_change_is_not_hidden_by_historical_projection(self):
+        raw=(PLUGIN/'includes/class-ktk-storefront.php').read_bytes()
+        changed=raw.replace(b'final class KTK_Storefront {',b'final class KTK_Storefront { /* unreviewed */',1)
+        self.assertNotEqual(changed,raw)
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.sources(changed)
 
     def enqueue(self,source,context=None):
         parent=Path(tempfile.gettempdir()).resolve();owned=Path(tempfile.mkdtemp(prefix='ktk-client-version-',dir=parent)).resolve()
