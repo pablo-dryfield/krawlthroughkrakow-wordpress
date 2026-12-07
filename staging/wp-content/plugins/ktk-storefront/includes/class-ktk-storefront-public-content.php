@@ -123,6 +123,18 @@ final class KTK_Storefront_Public_Content {
 		</main><?php
 	}
 
+	public static function catalog_avif_configuration() {
+		$file = __DIR__ . '/class-ktk-storefront-catalog-avif.php';
+		if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== '6d120f3e6bf77b38709cfeafebfd092a250213f937abb3d6a32d1e4711e54d9e' ) { return null; }
+		require_once $file;
+		return class_exists( 'KTK_Storefront_Catalog_AVIF' ) ? KTK_Storefront_Catalog_AVIF::configuration() : null;
+	}
+
+	public static function catalog_avif_picture( $html, $product, $url, $asset_base ) {
+		if ( null === self::catalog_avif_configuration() ) { return $html; }
+		return KTK_Storefront_Catalog_AVIF::picture( $html, $product['id'] ?? null, $url, $asset_base );
+	}
+
 	public static function catalog_image_attributes( $product, $url, $index, $asset_base = '' ) {
 		$fallback = ' width="640" height="420"';
 		if ( ! is_string( $url ) || ! is_int( $index ) || $index < 0 ) { return $fallback; }

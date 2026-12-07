@@ -1,3 +1,9 @@
+# Local Store catalogue photo candidate; PR 191 main checks pending
+
+The next candidate begins from PR 191 merge 4218ac62/tree c403e191, equal to the independently verified corrected PR tree. PR run 47720261449 has all four checks and its 1,415-case / 137-source audit passing; the earlier failed run and necessary test-only corrective second push remain. Main run 47722654321 is running. Closure must bind immutable merge objects/archived witnesses, since the current worktree now develops the next candidate. No hosting upload, refresh or purge occurs before that closure.
+
+A source-bound staging Store picture candidate adds seven smaller AVIF variants for the same two JPEG photos while retaining every original IMG/fallback and all CSS/fonts/copy/SEO/business behavior. Canonical generation, 29 integration commands, 235 frontend tests, 50 PHP caller/enqueue cases and optional-source/older-method negatives pass. Private static/hydration/SPA comparisons pass; native WordPress/staging/provider/lab/recovery acceptance remains. No new delivery or roadmap revision: 227 / 147 staging / 11 production / 161 records / fully accepted 0 of 143. Cloudflare 9 rules / version 31, source-disabled Store JSON, production, booking/forms/consent/attribution, D08, retained recovery and discarded decisions stay protected. Separate Omni backend proposal f331d9a6 is local only, awaiting a shared-production-backend release exception. See docs/seo/site-speed-seo-2026-12-04/STORE-CATALOGUE-PICTURES-CANDIDATE.md.
+
 # Store optional cookie-panel font verified - revision227
 
 Delivery 147 verifies Store cookie-panel font reuse on staging. One existing storefront class adds a source-bound, anonymous Store-only CSS alias to its already preloaded Montserrat file. The original optional display, 100-900 weights, Unicode range and Arial fallback remain. Shared consent files, choices/events, products, private/query requests and production remain unchanged.
