@@ -682,29 +682,29 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 94,
-        "LCP": 1986.9289999999996,
-        "FCP": 1663.8249999999998,
-        "TBT": 238,
+        "score": 93,
+        "LCP": 2287.2160000000003,
+        "FCP": 1596.627,
+        "TBT": 257.66899999999987,
         "CLS": 0,
-        "bytes": 517284,
-        "benchmark": 2347.5
+        "bytes": 492889,
+        "benchmark": 2194
       },
       "desktop": {
-        "score": 98,
-        "LCP": 1072.328,
-        "FCP": 423.55499999999995,
-        "TBT": 12,
+        "score": 99,
+        "LCP": 1023.8035,
+        "FCP": 400,
+        "TBT": 2.9999999999998863,
         "CLS": 0,
-        "bytes": 630304,
-        "benchmark": 2307
+        "bytes": 613755,
+        "benchmark": 2175
       },
       "seoAcceptance": {
         "passed": true,
         "scope": "Fresh25public documents and19native responses preserve original status, intended staging noindex, canonical/title/description/headings/structured data/forms and decoded product JSON. No production/account/ranking certification.",
         "evidence": "MODAL-NATIVE-HTTP.json / MODAL-PUBLIC-DOCUMENTS-AFTER.json"
       },
-      "verifiedDelivery": 149,
+      "verifiedDelivery": 150,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -713,9 +713,9 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Full-route acceptance stays0/143. Pub Crawl mobile median TBT238ms misses the unchanged200ms aim and score94 misses95; desktop LCP misses the homepage-relative allowance. Only2of4 absolute mobile aims and7of8 relative checks pass. Investigate desktop eager proximity work/critical delivery and the remaining mobile script cost before wider module rollout or production promotion. Field INP, rankings, conversions and universal100 scores are not certified. Store JSON stays source-disabled/no-store pending the separate owner decision and verified shared-backend invalidation path; no cache-rule/account or production exception is inferred.",
-        "Classic shared client grows3443 decoded bytes on other routes; native component remains a Pub Crawl pilot. All earlier measurements and rejected native attempt remain dated evidence.",
-        "Current consolidated startup PR/main source closure remains pending."
+        "Full-route acceptance stays0/143. Pub Crawl meets2of4 absolute mobile aims: median LCP and CLS pass, but TBT257.669ms exceeds200ms and score93 misses95. Sevenof8 Home-relative checks pass; desktop LCP misses the Home-plus200ms allowance. Continue the critical hero delivery and remaining script-cost work before wider product rollout or production promotion. Field INP, rankings, conversions and universal100 scores are not certified. Store JSON remains disabled/no-store pending the separate shared OmniLodge backend decision and verified invalidation path; no cache-rule, account or production exception is inferred.",
+        "Other Store/products share1420 decoded bytes of cumulative classic-client overhead without the Pub Crawl image saving. All historical/rejected/worse cohorts and observer failures remain dated evidence.",
+        "Current consolidated thumbnail PR/main source closure remains pending."
       ],
       "latestMeasuredAttempt": {
         "ciRun": 47616071447,
@@ -2696,9 +2696,9 @@
         "newIndividualTimingAccepted": false,
         "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       },
-      "stagingTrialCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
+      "stagingTrialCommit": "ee4512392f6bd24599e602f61514d575b56cfd4b",
       "performanceRun": null,
-      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-STARTUP-DELIVERY.md",
+      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-THUMBNAIL-RECOVERY-DELIVERY.md",
       "guardedStartupDelivery": {
         "delivery": 149,
         "sourceCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
@@ -2920,7 +2920,2564 @@
           "scope": null
         }
       },
-      "scope": "Verified staging Pub Crawl initial presentation/module component; explicit desktop regression, mobile blocking/score gaps, source closure and full-route acceptance remain."
+      "scope": "Verified staging Pub Crawl thumbnail and pre-hydration recovery component; mobile blocking/score and desktop-relative LCP gaps remain, with source closure and full-route acceptance separate.",
+      "thumbnailRecoveryDelivery": {
+        "delivery": 150,
+        "sourceCommit": "ee4512392f6bd24599e602f61514d575b56cfd4b",
+        "imageDerivatives": 26,
+        "uniqueRuntimeTargets": 42,
+        "HTTPResponses": 150,
+        "warmedHITs": 75,
+        "nativeSmokeViews": 2,
+        "responsivePairs": 9,
+        "providerStates": 16,
+        "preHydrationRecoveryViews": 1,
+        "nativeBoundaryReads": 6,
+        "nativeTimingVisits": 36,
+        "rawMetricChecksEachCohort": 112,
+        "cohorts": {
+          "Before thumbnails": {
+            "passed": false,
+            "medians": {
+              "mobile-home": {
+                "score": 91,
+                "LCP": 2228.6760000000004,
+                "FCP": 1462.879,
+                "TBT": 280,
+                "CLS": 0,
+                "bytes": 493279,
+                "benchmark": 2297.5
+              },
+              "mobile-page": {
+                "score": 83,
+                "LCP": 3300.435,
+                "FCP": 1530.118,
+                "TBT": 381.34550000000036,
+                "CLS": 0,
+                "bytes": 505713,
+                "benchmark": 2250
+              },
+              "desktop-home": {
+                "score": 100,
+                "LCP": 657.033,
+                "FCP": 368.16100000000006,
+                "TBT": 21.5,
+                "CLS": 0.008148911179698216,
+                "bytes": 720619,
+                "benchmark": 2294
+              },
+              "desktop-page": {
+                "score": 100,
+                "LCP": 758.3009999999999,
+                "FCP": 423.17600000000004,
+                "TBT": 6.5,
+                "CLS": 0,
+                "bytes": 620782,
+                "benchmark": 2317.5
+              }
+            },
+            "checks": [
+              {
+                "device": "mobile",
+                "metric": "LCP",
+                "pass": false
+              },
+              {
+                "device": "mobile",
+                "metric": "TBT",
+                "pass": false
+              },
+              {
+                "device": "mobile",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "score",
+                "pass": false
+              },
+              {
+                "device": "desktop",
+                "metric": "LCP",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "score",
+                "pass": true
+              }
+            ],
+            "absoluteMobileAims": {
+              "LCP": false,
+              "TBT": false,
+              "CLS": true,
+              "score": false
+            },
+            "scope": "Three interleaved first-visit samples per page/device, same-runner homepage control. All samples and absolute gaps retained. Route acceptance separately requires source, layout, function and SEO evidence; no field, ranking, conversion or universal score claim."
+          },
+          "Thumbnails before recovery fix": {
+            "passed": false,
+            "medians": {
+              "mobile-home": {
+                "score": 91,
+                "LCP": 1817.7675,
+                "FCP": 1404.454,
+                "TBT": 371.59699999999975,
+                "CLS": 0,
+                "bytes": 493257,
+                "benchmark": 2323.5
+              },
+              "mobile-page": {
+                "score": 87,
+                "LCP": 3341.202,
+                "FCP": 1590.202,
+                "TBT": 253.25099999999975,
+                "CLS": 0,
+                "bytes": 493476,
+                "benchmark": 2037
+              },
+              "desktop-home": {
+                "score": 100,
+                "LCP": 716.0550000000001,
+                "FCP": 399.28700000000003,
+                "TBT": 15.5,
+                "CLS": 0.008148911179698216,
+                "bytes": 720849,
+                "benchmark": 2247
+              },
+              "desktop-page": {
+                "score": 99,
+                "LCP": 824.8330000000001,
+                "FCP": 421.4789999999999,
+                "TBT": 6,
+                "CLS": 0,
+                "bytes": 623328,
+                "benchmark": 2109.5
+              }
+            },
+            "checks": [
+              {
+                "device": "mobile",
+                "metric": "LCP",
+                "pass": false
+              },
+              {
+                "device": "mobile",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "score",
+                "pass": false
+              },
+              {
+                "device": "desktop",
+                "metric": "LCP",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "score",
+                "pass": true
+              }
+            ],
+            "absoluteMobileAims": {
+              "LCP": false,
+              "TBT": false,
+              "CLS": true,
+              "score": false
+            },
+            "scope": "Three interleaved first-visit samples per page/device, same-runner homepage control. All samples and absolute gaps retained. Route acceptance separately requires source, layout, function and SEO evidence; no field, ranking, conversion or universal score claim."
+          },
+          "Current thumbnails and recovery": {
+            "passed": false,
+            "medians": {
+              "mobile-home": {
+                "score": 92,
+                "LCP": 2251.989,
+                "FCP": 1505.1430000000003,
+                "TBT": 304.2275000000002,
+                "CLS": 0,
+                "bytes": 493277,
+                "benchmark": 2213
+              },
+              "mobile-page": {
+                "score": 93,
+                "LCP": 2287.2160000000003,
+                "FCP": 1596.627,
+                "TBT": 257.66899999999987,
+                "CLS": 0,
+                "bytes": 492889,
+                "benchmark": 2194
+              },
+              "desktop-home": {
+                "score": 100,
+                "LCP": 651.6005,
+                "FCP": 341.09,
+                "TBT": 18.5,
+                "CLS": 0.008148911179698216,
+                "bytes": 720703,
+                "benchmark": 2158
+              },
+              "desktop-page": {
+                "score": 99,
+                "LCP": 1023.8035,
+                "FCP": 400,
+                "TBT": 2.9999999999998863,
+                "CLS": 0,
+                "bytes": 613755,
+                "benchmark": 2175
+              }
+            },
+            "checks": [
+              {
+                "device": "mobile",
+                "metric": "LCP",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "score",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "LCP",
+                "pass": false
+              },
+              {
+                "device": "desktop",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "score",
+                "pass": true
+              }
+            ],
+            "absoluteMobileAims": {
+              "LCP": true,
+              "TBT": false,
+              "CLS": true,
+              "score": false
+            },
+            "scope": "Three interleaved first-visit samples per page/device, same-runner homepage control. All samples and absolute gaps retained. Route acceptance separately requires source, layout, function and SEO evidence; no field, ranking, conversion or universal score claim."
+          }
+        },
+        "priorRouteRecord": {
+          "url": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
+          "kind": "product",
+          "priority": 3,
+          "sources": [
+            "public catalogue",
+            "declared sitemap"
+          ],
+          "state": "staging_delivered_with_performance_gap",
+          "baselineHTML": {
+            "status": 200,
+            "finalURL": "https://krawlthroughkrakow.com/store2/pub-crawl-28/",
+            "redirects": [],
+            "canonical": [
+              "https://krawlthroughkrakow.com/store2/pub-crawl-28/"
+            ],
+            "robots": [
+              "max-image-preview:large, index, follow"
+            ],
+            "title": [
+              "Pub Crawl | Krawl Through Krakow"
+            ],
+            "h1Count": 1,
+            "schemaJSONValid": true
+          },
+          "mobile": {
+            "score": 94,
+            "LCP": 1986.9289999999996,
+            "FCP": 1663.8249999999998,
+            "TBT": 238,
+            "CLS": 0,
+            "bytes": 517284,
+            "benchmark": 2347.5
+          },
+          "desktop": {
+            "score": 98,
+            "LCP": 1072.328,
+            "FCP": 423.55499999999995,
+            "TBT": 12,
+            "CLS": 0,
+            "bytes": 630304,
+            "benchmark": 2307
+          },
+          "seoAcceptance": {
+            "passed": true,
+            "scope": "Fresh25public documents and19native responses preserve original status, intended staging noindex, canonical/title/description/headings/structured data/forms and decoded product JSON. No production/account/ranking certification.",
+            "evidence": "MODAL-NATIVE-HTTP.json / MODAL-PUBLIC-DOCUMENTS-AFTER.json"
+          },
+          "verifiedDelivery": 149,
+          "baselineCohort": {
+            "run": 47450891604,
+            "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
+            "scope": "Native staging before-cohort; not after-change or route acceptance. All12 raw rows/HITs/SDK initialization and112 independent checks retained.",
+            "evidence": "PUBCRAWL-BASELINE-CI-INDEPENDENT.json"
+          },
+          "performanceAccepted": false,
+          "performanceGaps": [
+            "Full-route acceptance stays0/143. Pub Crawl mobile median TBT238ms misses the unchanged200ms aim and score94 misses95; desktop LCP misses the homepage-relative allowance. Only2of4 absolute mobile aims and7of8 relative checks pass. Investigate desktop eager proximity work/critical delivery and the remaining mobile script cost before wider module rollout or production promotion. Field INP, rankings, conversions and universal100 scores are not certified. Store JSON stays source-disabled/no-store pending the separate owner decision and verified shared-backend invalidation path; no cache-rule/account or production exception is inferred.",
+            "Classic shared client grows3443 decoded bytes on other routes; native component remains a Pub Crawl pilot. All earlier measurements and rejected native attempt remain dated evidence.",
+            "Current consolidated startup PR/main source closure remains pending."
+          ],
+          "latestMeasuredAttempt": {
+            "ciRun": 47616071447,
+            "sourceCommit": "613c400585d120e92b3a7478843fe933dce5a36f",
+            "installedApplicationCommit": "756d09035b1e18a50085dff06e23fc40a4c805f1",
+            "mobile": {
+              "score": 97,
+              "LCP": 2416.261,
+              "FCP": 1410.261,
+              "TBT": 116,
+              "CLS": 0,
+              "bytes": 526024,
+              "benchmark": 3411
+            },
+            "desktop": {
+              "score": 100,
+              "LCP": 574.9599999999999,
+              "FCP": 357.881,
+              "TBT": 0,
+              "CLS": 0,
+              "bytes": 603234,
+              "benchmark": 3406
+            },
+            "matchedHomeMobile": {
+              "score": 98,
+              "LCP": 2190.8015,
+              "FCP": 1254.3490000000002,
+              "TBT": 78,
+              "CLS": 0.00619588116323832,
+              "bytes": 519657,
+              "benchmark": 3411.5
+            },
+            "matchedHomeDesktop": {
+              "score": 100,
+              "LCP": 649.3745,
+              "FCP": 329.3745,
+              "TBT": 0,
+              "CLS": 0.007899125806263316,
+              "bytes": 747010,
+              "benchmark": 3437
+            },
+            "activeOnStaging": true,
+            "evidence": "STOREFRONT-DIALOG-DELIVERY.md",
+            "scope": "Twelve valid native HIT loads/112 independently recomputed values, full expected client/SDK. Same frozen measurement source, settings and original thresholds. All samples/benchmarks retained; no causal, field or full-route acceptance."
+          },
+          "diagnosticAttempts": [
+            {
+              "run": 47464605052,
+              "applicationSource": "b88a1e52a30df4a0cab4017621e41b693bb71d19",
+              "executionPassed": false,
+              "acceptedAsPerformanceCohort": false,
+              "failure": "One unchanged-home desktop image /9z78/a remains blocked-unknown; source-proved diagnostic classification correction remains blocked-collection. New cohort pending.",
+              "evidence": "GOOGLE-A-ROLE-PROOF.json"
+            },
+            {
+              "ciRun": 47497806766,
+              "sourceCommit": "6447b52a628e6c9a831c8947a0292051886f6137",
+              "installedApplicationCommit": "5190cf52a307a11205cf1180eab46048aac59381",
+              "accepted": false,
+              "evidence": "PUBCRAWL-THUMBNAILS-INVALID-CI-47497806766.json",
+              "scope": "Six incomplete product loads: original AVIF415/text-html, compiled JS200/text-html. Apparent99/98 scores excluded. Raw cohort/screenshot retained. Cause unproved; stronger diagnostics precede successful CI, without application/security/account change or purge."
+            }
+          ],
+          "completedLabCohorts": [
+            {
+              "run": 47461586387,
+              "sourceCommit": "d15c16d7c4ecead9cea210c91e69a58c1ef49611",
+              "mobile": {
+                "score": 91,
+                "LCP": 3018.423,
+                "FCP": 1426.423,
+                "TBT": 206.5,
+                "CLS": 0,
+                "bytes": 929543,
+                "benchmark": 2549.5
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 771.283,
+                "FCP": 364.283,
+                "TBT": 3,
+                "CLS": 0,
+                "bytes": 986338,
+                "benchmark": 2475.5
+              },
+              "matchedHomeMobile": {
+                "score": 97,
+                "LCP": 2335.4905,
+                "FCP": 1210.4904999999999,
+                "TBT": 153,
+                "CLS": 0.00619588116323832,
+                "bytes": 519365,
+                "benchmark": 2491
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 644.7395,
+                "FCP": 327.0155,
+                "TBT": 3,
+                "CLS": 0.007914694714414966,
+                "bytes": 746814,
+                "benchmark": 2546
+              },
+              "evidence": "PUBCRAWL-AFTER-CI-INDEPENDENT.json",
+              "scope": "Valid raw collection, failed mobile aims. The apparent full-image text omission is disproved by cropped image and source pixels. Next font/loading candidate remains local."
+            },
+            {
+              "run": 47465677272,
+              "sourceCommit": "4a32eecf77510eb0d86d1cf9be3045519ec7ac1d",
+              "applicationSource": "b88a1e52a30df4a0cab4017621e41b693bb71d19",
+              "mobile": {
+                "score": 89,
+                "LCP": 3127.6049999999996,
+                "FCP": 1477.264,
+                "TBT": 110,
+                "CLS": 0,
+                "bytes": 839548,
+                "benchmark": 3437
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 745.4839999999999,
+                "FCP": 369.9155,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 896260,
+                "benchmark": 3426.5
+              },
+              "matchedHomeMobile": {
+                "score": 97,
+                "LCP": 2521.846,
+                "FCP": 1262.4260000000002,
+                "TBT": 73,
+                "CLS": 0.00399579103677542,
+                "bytes": 519563,
+                "benchmark": 3369
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 674.797,
+                "FCP": 354.06899999999996,
+                "TBT": 0,
+                "CLS": 0.007929110045822023,
+                "bytes": 746908,
+                "benchmark": 3426.5
+              },
+              "evidence": "PUBCRAWL-FONT-V3-CI-INDEPENDENT.json",
+              "scope": "Complete valid collection; six/eight relative and two/four absolute mobile checks pass. LCP/score remain unmet. No route acceptance."
+            },
+            {
+              "run": 47468381092,
+              "sourceCommit": "daaa6a3172129312c5c1dd8f501941728242c153",
+              "mobile": {
+                "score": 92,
+                "LCP": 3229.5829999999996,
+                "FCP": 1415.532,
+                "TBT": 74,
+                "CLS": 0,
+                "bytes": 839550,
+                "benchmark": 3475.5
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 809.1915,
+                "FCP": 357.4635,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 896123,
+                "benchmark": 3526
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2194.9489999999996,
+                "FCP": 1257.462,
+                "TBT": 74.5,
+                "CLS": 0.00619588116323832,
+                "bytes": 519530,
+                "benchmark": 3476
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 649.3395,
+                "FCP": 327.88,
+                "TBT": 0,
+                "CLS": 0.007899125806263316,
+                "bytes": 746779,
+                "benchmark": 3464.5
+              },
+              "evidence": "PUBCRAWL-HERO-CI-INDEPENDENT.json",
+              "scope": "Valid complete collection; photo hint rejected because LCP did not improve. Six/eight relative and two/four absolute mobile checks pass. No route acceptance."
+            },
+            {
+              "run": 47469797555,
+              "sourceCommit": "3bed522f59053b7c09b3d56c977ce62242cb81b4",
+              "mobile": {
+                "score": 87,
+                "LCP": 3169.2709999999997,
+                "FCP": 1433.882,
+                "TBT": 292.52099999999996,
+                "CLS": 0,
+                "bytes": 772245,
+                "benchmark": 2499.5
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 738.7139999999999,
+                "FCP": 372.759,
+                "TBT": 4,
+                "CLS": 0,
+                "bytes": 828784,
+                "benchmark": 2524
+              },
+              "matchedHomeMobile": {
+                "score": 96,
+                "LCP": 2157.623,
+                "FCP": 1295.489,
+                "TBT": 180.15549999999962,
+                "CLS": 0.00619588116323832,
+                "bytes": 519450,
+                "benchmark": 2514.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 638.687,
+                "FCP": 346.8065,
+                "TBT": 5.499999999999943,
+                "CLS": 0,
+                "bytes": 746913,
+                "benchmark": 2473
+              },
+              "evidence": "PUBCRAWL-POLISH-CI-INDEPENDENT.json",
+              "scope": "Valid complete collection and verified font/data/layout delivery; five/eight relative checks and only absolute mobile CLS pass. No full-route acceptance."
+            },
+            {
+              "localRun": "pubcrawl-api-client-native-labs",
+              "runner": "Windows local isolated headless Chrome; not a new CI cohort",
+              "sourceCommit": "6a3b5d6d7218a2eb3b7041947c7dede8bd1d3495",
+              "mobile": {
+                "score": 84,
+                "LCP": 3264.9349999999995,
+                "FCP": 1576.5840000000003,
+                "TBT": 349.49999999999955,
+                "CLS": 0,
+                "bytes": 772385,
+                "benchmark": 2262.5
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 949.6600000000001,
+                "FCP": 421.92600000000004,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 829060,
+                "benchmark": 2270
+              },
+              "matchedHomeMobile": {
+                "score": 91,
+                "LCP": 2412.8600000000006,
+                "FCP": 1247.1725,
+                "TBT": 318.12199999999984,
+                "CLS": 0.004975875536518105,
+                "bytes": 519571,
+                "benchmark": 2187
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 799.1195,
+                "FCP": 347.87749999999994,
+                "TBT": 5.5,
+                "CLS": 0.008178895419256925,
+                "bytes": 746947,
+                "benchmark": 2063.5
+              },
+              "evidence": "PUBCRAWL-API-CLIENT-NATIVE-INDEPENDENT.json",
+              "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero forwarded writes and112 independent checks. Six/eight relative checks, only absolute mobile CLS pass. No whole-page timing or full-route acceptance."
+            },
+            {
+              "localRun": "pubcrawl-avif-native-labs",
+              "runner": "Windows local isolated headless Chrome",
+              "sourceCommit": "8c8ebf0ebdee14377ec02c1dbd9db06c619507ae",
+              "mobile": {
+                "score": 76,
+                "LCP": 4360.512000000001,
+                "FCP": 1529.5120000000002,
+                "TBT": 363.3810000000001,
+                "CLS": 0,
+                "bytes": 741093,
+                "benchmark": 2358.5
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 886.5029999999999,
+                "FCP": 381.85,
+                "TBT": 1,
+                "CLS": 0,
+                "bytes": 781008,
+                "benchmark": 2290
+              },
+              "matchedHomeMobile": {
+                "score": 93,
+                "LCP": 2415.704,
+                "FCP": 1290.027,
+                "TBT": 234.5,
+                "CLS": 0.004975875536518105,
+                "bytes": 519455,
+                "benchmark": 2302
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 687.8739999999999,
+                "FCP": 330.94849999999997,
+                "TBT": 3,
+                "CLS": 0.008178895419256925,
+                "bytes": 746880,
+                "benchmark": 2233.5
+              },
+              "evidence": "PUBCRAWL-AVIF-NATIVE-INDEPENDENT.json",
+              "scope": "All12 valid HIT rows/112 independently verified values; mobile76/4.361s/363.4ms is slower and is retained without a causal improvement claim."
+            },
+            {
+              "ciRun": 47485774610,
+              "runner": "GitHub isolated Ubuntu runner; Chrome/Lighthouse native public staging pages",
+              "sourceCommit": "2be7ce5de4bbf300fa18cbc6f155147f7ffe20b0",
+              "mobile": {
+                "score": 92,
+                "LCP": 3180,
+                "FCP": 1451.071,
+                "TBT": 150.5,
+                "CLS": 0,
+                "bytes": 741119,
+                "benchmark": 3906
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 729.831,
+                "FCP": 354.831,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 781033,
+                "benchmark": 3933.5
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2177.413,
+                "FCP": 1245.413,
+                "TBT": 71,
+                "CLS": 0.00619588116323832,
+                "bytes": 519318,
+                "benchmark": 3901
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 648.9515,
+                "FCP": 325.31550000000004,
+                "TBT": 0,
+                "CLS": 1.556890815165047e-05,
+                "bytes": 746849,
+                "benchmark": 3839.5
+              },
+              "evidence": "PUBCRAWL-AVIF-CI-INDEPENDENT.json",
+              "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero forwarded writes and112 independent checks. 5/8 relative and 2/4 absolute mobile aims pass. Image delivery/geometry is verified; no full-route or universal timing acceptance. Slower local cohort retained in history."
+            },
+            {
+              "localRun": "pubcrawl-empty-forms-native-labs",
+              "runner": "Windows local isolated headless Chrome",
+              "sourceCommit": "c59740992625d04dd6181212f7d8e37b6a5cfecf",
+              "mobile": {
+                "score": 80,
+                "LCP": 3997.87,
+                "FCP": 1543.483,
+                "TBT": 317.5,
+                "CLS": 0,
+                "bytes": 704681,
+                "benchmark": 2184.5
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 883.131,
+                "FCP": 411.498,
+                "TBT": 3,
+                "CLS": 0,
+                "bytes": 744374,
+                "benchmark": 2189
+              },
+              "matchedHomeMobile": {
+                "score": 94,
+                "LCP": 2477.776,
+                "FCP": 1288.2390000000003,
+                "TBT": 214,
+                "CLS": 0.004975875536518105,
+                "bytes": 519592,
+                "benchmark": 2279.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 663.6655000000001,
+                "FCP": 342.898,
+                "TBT": 1.5,
+                "CLS": 0.008178895419256925,
+                "bytes": 746859,
+                "benchmark": 2191
+              },
+              "evidence": "PUBCRAWL-EMPTY-FORMS-NATIVE-INDEPENDENT.json",
+              "scope": "All12 valid HIT rows/112 independently verified raw/median values, zero forwarded writes. Mobile80/3.998s/317.5ms; mixed separate-cohort timing, remaining aims retained."
+            },
+            {
+              "ciRun": 47489842839,
+              "runner": "GitHub isolated Ubuntu runner; native public staging pages",
+              "sourceCommit": "c59740992625d04dd6181212f7d8e37b6a5cfecf",
+              "mobile": {
+                "score": 87,
+                "LCP": 3015.9,
+                "FCP": 1467.9,
+                "TBT": 341,
+                "CLS": 0,
+                "bytes": 704747,
+                "benchmark": 3343.5
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 863.612,
+                "FCP": 359.61199999999997,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 744293,
+                "benchmark": 3357
+              },
+              "matchedHomeMobile": {
+                "score": 97,
+                "LCP": 2344.548,
+                "FCP": 1246.9299999999998,
+                "TBT": 80,
+                "CLS": 0.00619588116323832,
+                "bytes": 519438,
+                "benchmark": 3423
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 653.453,
+                "FCP": 328.534,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 746856,
+                "benchmark": 3416
+              },
+              "evidence": "PUBCRAWL-EMPTY-FORMS-CI-INDEPENDENT.json",
+              "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero forwarded writes and112 independent checks. Four/eight relative and one/four absolute mobile aims pass. Downloads reduced; blocking worsens relative to prior CI. All local/CI raw/slower history retained."
+            },
+            {
+              "localRun": "pubcrawl-consent-font-native-labs",
+              "runner": "Windows local isolated headless Chrome",
+              "sourceCommit": "3e43ad167dba45e2ee19b72f0f2e0e203ce65df5",
+              "mobile": {
+                "score": 80,
+                "LCP": 3928.0029999999997,
+                "FCP": 1462.434,
+                "TBT": 342.5,
+                "CLS": 0,
+                "bytes": 667440,
+                "benchmark": 2092
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 849.4060000000001,
+                "FCP": 388.89,
+                "TBT": 4.000000000000057,
+                "CLS": 0,
+                "bytes": 707157,
+                "benchmark": 2100.5
+              },
+              "matchedHomeMobile": {
+                "score": 91,
+                "LCP": 2461.19,
+                "FCP": 1311.7720000000002,
+                "TBT": 290.0000000000002,
+                "CLS": 0.004975875536518105,
+                "bytes": 519644,
+                "benchmark": 2188
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 808.467,
+                "FCP": 334.59950000000003,
+                "TBT": 2,
+                "CLS": 0.008178895419256925,
+                "bytes": 747010,
+                "benchmark": 2098.5
+              },
+              "evidence": "PUBCRAWL-CONSENT-FONT-NATIVE-INDEPENDENT.json",
+              "scope": "All12 valid HIT rows/112 independently verified values; mobile80/3.928s/342.5ms. Local blocking worsens; all slower/raw samples retained."
+            },
+            {
+              "ciRun": 47493115860,
+              "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+              "sourceCommit": "b514e62dc921a92afd11085e2e1cb8d1bab4fa0d",
+              "installedApplicationCommit": "3e43ad167dba45e2ee19b72f0f2e0e203ce65df5",
+              "runnerHarnessSourceProof": "PRODUCT-CONSENT-FONT-LAB-HARNESS-SOURCE.json",
+              "mobile": {
+                "score": 93,
+                "LCP": 2897.9495,
+                "FCP": 1446.5165000000002,
+                "TBT": 190.39499999999998,
+                "CLS": 0,
+                "bytes": 667611,
+                "benchmark": 2942.5
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 689.0535,
+                "FCP": 393.80449999999996,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 707280,
+                "benchmark": 3035.5
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2218.2735000000002,
+                "FCP": 1272.183,
+                "TBT": 110.5,
+                "CLS": 0.00619588116323832,
+                "bytes": 519461,
+                "benchmark": 2876.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 658.441,
+                "FCP": 343.25100000000003,
+                "TBT": 0,
+                "CLS": 0.007929110045822023,
+                "bytes": 746795,
+                "benchmark": 3015
+              },
+              "evidence": "PUBCRAWL-CONSENT-FONT-CI-INDEPENDENT.json",
+              "scope": "Twelve valid native rows/all document HITs/SDK initialization/zero writes and112 independent checks. Five/eight relative and two/four absolute mobile aims pass. Runner source and installed PHP differ; five immutable lab/policy files and client assets match, while independent installed/head/font-request witnesses bind actual website. No source closure or full-route acceptance."
+            },
+            {
+              "localRun": "pubcrawl-thumbnails-native-labs",
+              "runner": "Windows local isolated headless Chrome",
+              "sourceCommit": "dec7c5185d9b7842b7e2cca5b4bf0f1ef428c22d",
+              "installedApplicationCommit": "5190cf52a307a11205cf1180eab46048aac59381",
+              "mobile": {
+                "score": 80,
+                "LCP": 3904.1639999999998,
+                "FCP": 1562.54,
+                "TBT": 325.231,
+                "CLS": 0,
+                "bytes": 624787,
+                "benchmark": 2292
+              },
+              "desktop": {
+                "score": 98,
+                "LCP": 998.745000000001,
+                "FCP": 375.51800000000003,
+                "TBT": 1.5,
+                "CLS": 0,
+                "bytes": 708160,
+                "benchmark": 2256.5
+              },
+              "matchedHomeMobile": {
+                "score": 93,
+                "LCP": 2414.3405000000002,
+                "FCP": 1311.3405,
+                "TBT": 243.5,
+                "CLS": 0.004975875536518105,
+                "bytes": 519507,
+                "benchmark": 2243
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 659.0205,
+                "FCP": 336.02049999999997,
+                "TBT": 1,
+                "CLS": 0.008178895419256925,
+                "bytes": 746890,
+                "benchmark": 2263
+              },
+              "evidence": "PUBCRAWL-THUMBNAILS-NATIVE-INDEPENDENT.json",
+              "scope": "Twelve valid native HIT rows/112 independently verified values; every sample retained. Local mobile80/3.904s/325.2ms, desktop98/.999s. Download reduction does not establish universal timing gain."
+            },
+            {
+              "ciRun": 47498427518,
+              "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+              "sourceCommit": "dec7c5185d9b7842b7e2cca5b4bf0f1ef428c22d",
+              "installedApplicationCommit": "5190cf52a307a11205cf1180eab46048aac59381",
+              "runnerHarnessSourceProof": "PRODUCT-THUMBNAIL-LAB-HARNESS-SOURCE-V2.json",
+              "mobile": {
+                "score": 93,
+                "LCP": 2868.5035,
+                "FCP": 1429.5035,
+                "TBT": 166,
+                "CLS": 0,
+                "bytes": 624796,
+                "benchmark": 3003
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 860.546,
+                "FCP": 397.54600000000005,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 708180,
+                "benchmark": 2924
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2185.8469999999998,
+                "FCP": 1288.655,
+                "TBT": 104,
+                "CLS": 0.00619588116323832,
+                "bytes": 519358,
+                "benchmark": 2968.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 814.275,
+                "FCP": 432.81399999999996,
+                "TBT": 0,
+                "CLS": 0.007929110045822023,
+                "bytes": 746791,
+                "benchmark": 2925.5
+              },
+              "evidence": "PUBCRAWL-THUMBNAILS-CI-INDEPENDENT.json",
+              "scope": "Twelve valid HIT rows/112 independent values, real SDK/no writes and no failed owned static response. Runner/installed application subtrees match all2763 paths; measurement changes are source-only. Five/eight relative/two/four absolute mobile aims pass. Failed previous remote cohort retained. No full-route/field acceptance."
+            },
+            {
+              "localRun": "pubcrawl-first-photo-native-labs",
+              "runner": "Windows local isolated headless Chrome",
+              "sourceCommit": "f30b7347063dc91677adc13b9794a4c355048cd2",
+              "mobile": {
+                "score": 80,
+                "LCP": 3765.0285,
+                "FCP": 1562.38,
+                "TBT": 338.7465000000002,
+                "CLS": 0,
+                "bytes": 600191,
+                "benchmark": 2329
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 823.7235,
+                "FCP": 398.17949999999996,
+                "TBT": 10,
+                "CLS": 0,
+                "bytes": 683364,
+                "benchmark": 2263.5
+              },
+              "matchedHomeMobile": {
+                "score": 93,
+                "LCP": 2441.9825,
+                "FCP": 1333.1225000000002,
+                "TBT": 240.51999999999998,
+                "CLS": 0.004975875536518105,
+                "bytes": 519473,
+                "benchmark": 2354.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 658.7695,
+                "FCP": 347.53749999999997,
+                "TBT": 1.5,
+                "CLS": 0.008178895419256925,
+                "bytes": 746926,
+                "benchmark": 2262.5
+              },
+              "evidence": "PUBCRAWL-FIRST-PHOTO-NATIVE-INDEPENDENT.json",
+              "scope": "Twelve valid native HIT rows/112 independently verified values; every sample retained. Local mobile80/3.765s/338.7ms, desktop99/.824s/10ms. Both local and CI blocking worsen; download reduction is not an overall timing gain."
+            },
+            {
+              "ciRun": 47501612437,
+              "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+              "sourceCommit": "dec7c5185d9b7842b7e2cca5b4bf0f1ef428c22d",
+              "installedApplicationCommit": "f30b7347063dc91677adc13b9794a4c355048cd2",
+              "runnerHarnessSourceProof": "PRODUCT-FIRST-PHOTO-LAB-HARNESS-SOURCE.json",
+              "mobile": {
+                "score": 88,
+                "LCP": 2746.2225,
+                "FCP": 1415.9009999999998,
+                "TBT": 342,
+                "CLS": 0,
+                "bytes": 600131,
+                "benchmark": 3099
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 834.0989999999999,
+                "FCP": 365.60749999999996,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 683434,
+                "benchmark": 2906.5
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2182.2255,
+                "FCP": 1260.6799999999998,
+                "TBT": 103,
+                "CLS": 0.00619588116323832,
+                "bytes": 519477,
+                "benchmark": 2993.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 660.3620000000001,
+                "FCP": 347.75550000000004,
+                "TBT": 0,
+                "CLS": 0.007899125806263316,
+                "bytes": 746795,
+                "benchmark": 2886.5
+              },
+              "evidence": "PUBCRAWL-FIRST-PHOTO-CI-INDEPENDENT.json",
+              "scope": "Twelve valid HIT rows/112 independent values, actual SDK/no writes and no failed owned static response. Six measurement code files and every155-route public policy input match across different runner/installed source. Transfer/LCP lower but TBT342ms/score88 worsen; five/eight relative/one/four absolute mobile aims pass. No application-source equivalence, normal final source closure, full-route or field acceptance."
+            },
+            {
+              "localRun": "pubcrawl-public-read-native-labs",
+              "runner": "Windows local isolated headless Chrome",
+              "sourceCommit": "1b341e671c306541d8e0d4853215d2086498cbd4",
+              "mobile": {
+                "score": 72,
+                "LCP": 4780,
+                "FCP": 1578.366,
+                "TBT": 403,
+                "CLS": 0,
+                "bytes": 600531,
+                "benchmark": 2204.5
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 822.6195,
+                "FCP": 388.991,
+                "TBT": 1,
+                "CLS": 0,
+                "bytes": 683740,
+                "benchmark": 2224.5
+              },
+              "matchedHomeMobile": {
+                "score": 91,
+                "LCP": 2481.944,
+                "FCP": 1412.888,
+                "TBT": 290,
+                "CLS": 0,
+                "bytes": 519518,
+                "benchmark": 2265.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 689.3394999999999,
+                "FCP": 363.3515,
+                "TBT": 2.999999999999943,
+                "CLS": 0.008178895419256925,
+                "bytes": 746865,
+                "benchmark": 2229.5
+              },
+              "evidence": "PUBCRAWL-PUBLIC-READ-NATIVE-INDEPENDENT.json",
+              "scope": "Twelve valid HIT rows/112 independently recomputed values. Mobile72/4.780s/403ms is worse than prior; no rerun or sample exclusion."
+            },
+            {
+              "ciRun": 47505177059,
+              "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+              "sourceCommit": "558246ec06c2706233623e53def17a79ae02edd0",
+              "installedApplicationCommit": "1b341e671c306541d8e0d4853215d2086498cbd4",
+              "runnerHarnessSourceProof": "PRODUCT-PUBLIC-READ-LAB-HARNESS-SOURCE.json",
+              "mobile": {
+                "score": 92,
+                "LCP": 2716.322,
+                "FCP": 1410.2775000000001,
+                "TBT": 231,
+                "CLS": 0,
+                "bytes": 600455,
+                "benchmark": 3032
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 847.1225000000002,
+                "FCP": 392.43450000000007,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 683608,
+                "benchmark": 2981.5
+              },
+              "matchedHomeMobile": {
+                "score": 97,
+                "LCP": 2188.4745000000003,
+                "FCP": 1259.2794999999999,
+                "TBT": 91,
+                "CLS": 0.00619588116323832,
+                "bytes": 519520,
+                "benchmark": 2975.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 645.2980000000001,
+                "FCP": 344.53600000000006,
+                "TBT": 0,
+                "CLS": 1.556890815165047e-05,
+                "bytes": 746911,
+                "benchmark": 2935
+              },
+              "evidence": "PUBCRAWL-PUBLIC-READ-CI-INDEPENDENT.json",
+              "scope": "Twelve valid HIT rows/112 values, actual SDK/no writes and no failed owned static response. Six measurement code files/all155 public policy inputs match across runner/installed source. Preference API gain is separately witnessed; clean-cookie whole-page timing is variable. Four/eight relative/one/four absolute mobile aims pass. No application-source equivalence, current normal source closure, full-route or field acceptance."
+            },
+            {
+              "localRun": "pubcrawl-encoder-refinement-native-labs",
+              "runner": "Windows local isolated headless Chrome",
+              "sourceCommit": "998a1a31aee9e2e819d35d214d9d46e145e7a2ba",
+              "mobile": {
+                "score": 80,
+                "LCP": 3815.1055,
+                "FCP": 1524.1685,
+                "TBT": 349.80849999999964,
+                "CLS": 0,
+                "bytes": 599446,
+                "benchmark": 2202
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 815.027,
+                "FCP": 375.7625,
+                "TBT": 1,
+                "CLS": 0,
+                "bytes": 676330,
+                "benchmark": 2125
+              },
+              "matchedHomeMobile": {
+                "score": 93,
+                "LCP": 2503.761,
+                "FCP": 1333.6755000000003,
+                "TBT": 241.5,
+                "CLS": 0.004975875536518105,
+                "bytes": 519584,
+                "benchmark": 2139
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 664.7950000000001,
+                "FCP": 340.295,
+                "TBT": 1.5,
+                "CLS": 0.008178895419256925,
+                "bytes": 746949,
+                "benchmark": 2149.5
+              },
+              "evidence": "PUBCRAWL-ENCODER-REFINEMENT-NATIVE-INDEPENDENT.json",
+              "scope": "Twelve valid native HIT rows/112 independently verified values; every sample/benchmark retained. Local mobile80/3.815s/349.8ms, desktop100/.815s/1ms. Slower than CI; no causal overall timing or full-route acceptance."
+            },
+            {
+              "experiment": "AVIF-only responsive head hint",
+              "rejected": true,
+              "rollbackVerified": true,
+              "runner": "Windows local",
+              "sourceCommit": "68f8a003fa302f53d108920bef7ffa493bae83ab",
+              "installedApplicationCommit": "68f8a003fa302f53d108920bef7ffa493bae83ab",
+              "mobile": {
+                "score": 81,
+                "LCP": 3774.198,
+                "FCP": 1548.7335,
+                "TBT": 351,
+                "CLS": 0,
+                "bytes": 599572,
+                "benchmark": 2256.5
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 869.163,
+                "FCP": 427.4335,
+                "TBT": 7,
+                "CLS": 0,
+                "bytes": 676419,
+                "benchmark": 2065
+              },
+              "matchedHomeMobile": {
+                "score": 93,
+                "LCP": 2413.834,
+                "FCP": 1349.8339999999998,
+                "TBT": 238,
+                "CLS": 0.0045130368218936545,
+                "bytes": 519618,
+                "benchmark": 2184.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 809.8820000000001,
+                "FCP": 340.13999999999993,
+                "TBT": 11.367999999999995,
+                "CLS": 0.008148911179698216,
+                "bytes": 747011,
+                "benchmark": 2183.5
+              },
+              "evidence": "PUBCRAWL-AVIF-PRELOAD-NATIVE-INDEPENDENT.json",
+              "scope": "Twelve valid native HIT rows/112 independently verified values. Mixed timing and changed benchmark; no reproducible overall gain. Exact accepted application restored; trial not current installed behavior. All raw rows retained."
+            },
+            {
+              "experiment": "AVIF-only responsive head hint",
+              "rejected": true,
+              "rollbackVerified": true,
+              "runner": "GitHub isolated Ubuntu runner",
+              "sourceCommit": "e706e6385a6fc1439eb30a9b0a8b38bc3839b2d1",
+              "installedApplicationCommit": "68f8a003fa302f53d108920bef7ffa493bae83ab",
+              "mobile": {
+                "score": 91,
+                "LCP": 2754.7904999999996,
+                "FCP": 1429.6734999999999,
+                "TBT": 255,
+                "CLS": 0,
+                "bytes": 599600,
+                "benchmark": 2900
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 667.7624999999999,
+                "FCP": 362.6495,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 676472,
+                "benchmark": 2913.5
+              },
+              "matchedHomeMobile": {
+                "score": 97,
+                "LCP": 2266.5299999999997,
+                "FCP": 1258.027,
+                "TBT": 110,
+                "CLS": 0.00619588116323832,
+                "bytes": 519430,
+                "benchmark": 2955
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 648.079,
+                "FCP": 345.299,
+                "TBT": 0.5,
+                "CLS": 0.007899125806263316,
+                "bytes": 746842,
+                "benchmark": 2893
+              },
+              "evidence": "PUBCRAWL-AVIF-PRELOAD-CI-INDEPENDENT.json",
+              "scope": "Twelve valid native HIT rows/112 independently verified values. Mixed timing and changed benchmark; no reproducible overall gain. Exact accepted application restored; trial not current installed behavior. All raw rows retained."
+            },
+            {
+              "ciRun": 47561775519,
+              "sourceCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+              "installedApplicationCommit": "f777a75908ae5a6186b06716c78c546e7f50ea6a",
+              "mobile": {
+                "score": 81,
+                "LCP": 3754.7690000000002,
+                "FCP": 1463.6220000000003,
+                "TBT": 352,
+                "CLS": 0,
+                "bytes": 601687,
+                "benchmark": 3332
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 805.2415,
+                "FCP": 349.0895,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 678470,
+                "benchmark": 3455.5
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2181.3075,
+                "FCP": 1246.3075,
+                "TBT": 83,
+                "CLS": 0.00619588116323832,
+                "bytes": 519525,
+                "benchmark": 3322.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 632.113,
+                "FCP": 328.4605,
+                "TBT": 0,
+                "CLS": 0.007929110045822023,
+                "bytes": 747005,
+                "benchmark": 3447.5
+              },
+              "rejected": true,
+              "activeAfterRollback": false,
+              "restoredApplicationCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+              "evidence": "EARLY-READ-TRIAL-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independent values; early GET really executes once. No reproducible overall gain; additional code removed. No fresh post-rollback timing or full-route/field acceptance."
+            },
+            {
+              "ciRun": 47567312840,
+              "sourceCommit": "215ee175b855ab9b0bbf04adabc66ec5755ca84a",
+              "installedApplicationCommit": "fb6fba2d5a9c6db448d3c18f635fe233f94872e5",
+              "mobile": {
+                "score": 93,
+                "LCP": 2683.2565,
+                "FCP": 1432.5014999999999,
+                "TBT": 208.5,
+                "CLS": 0,
+                "bytes": 592755,
+                "benchmark": 3436.5
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 825.3794999999998,
+                "FCP": 373.4095,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 669536,
+                "benchmark": 3470
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2285.2705,
+                "FCP": 1256.375,
+                "TBT": 76,
+                "CLS": 0.00619588116323832,
+                "bytes": 519587,
+                "benchmark": 3440
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 641.1915000000001,
+                "FCP": 343.49550000000005,
+                "TBT": 0,
+                "CLS": 0.007899125806263316,
+                "bytes": 746928,
+                "benchmark": 3388.5
+              },
+              "activeAfterRollback": true,
+              "evidence": "OSWALD-CORE-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independent values. Smaller transfer verified; mixed timing, mobile targets and full-route/field acceptance remain open. Runner differs from independently pinned installed PHP/font; all measurement inputs exact."
+            },
+            {
+              "ciRun": 47575022473,
+              "sourceCommit": "46e99d500681462fc98ec4d1d4f038b965d460a6",
+              "installedApplicationCommit": "49d34188fe013c38505338dc4aa9d3ae67f6aeeb",
+              "mobile": {
+                "score": 94,
+                "LCP": 2709.425,
+                "FCP": 1448.425,
+                "TBT": 153,
+                "CLS": 0,
+                "bytes": 584499,
+                "benchmark": 3429
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 625.409,
+                "FCP": 350.283,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 661209,
+                "benchmark": 3482
+              },
+              "matchedHomeMobile": {
+                "score": 97,
+                "LCP": 2461.5260000000003,
+                "FCP": 1250.8435,
+                "TBT": 69.5,
+                "CLS": 0.00619588116323832,
+                "bytes": 519394,
+                "benchmark": 3273.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 654.2465,
+                "FCP": 327.74649999999997,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 746909,
+                "benchmark": 3465
+              },
+              "activeAfterRollback": true,
+              "evidence": "PRODUCT-THEME-CSS-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independent values; exact current client/fonts and reduction in all six product captures. Qualified mixed timing; six/eight relative and two/four absolute mobile aims. No field/full-route acceptance."
+            },
+            {
+              "ciRun": 47581047790,
+              "sourceCommit": "46e99d500681462fc98ec4d1d4f038b965d460a6",
+              "installedApplicationCommit": "998e11c6746aba7c51b21efddc2e27e75f695a6c",
+              "mobile": {
+                "score": 92,
+                "LCP": 2706.3975,
+                "FCP": 1452.364,
+                "TBT": 212,
+                "CLS": 0,
+                "bytes": 584520,
+                "benchmark": 3389
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 607.958,
+                "FCP": 349.512,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 661277,
+                "benchmark": 3466.5
+              },
+              "matchedHomeMobile": {
+                "score": 97,
+                "LCP": 2467.956,
+                "FCP": 1248.0865,
+                "TBT": 72.5,
+                "CLS": 0.00619588116323832,
+                "bytes": 519563,
+                "benchmark": 3436
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 634.136,
+                "FCP": 332.36749999999995,
+                "TBT": 0,
+                "CLS": 0.007899125806263316,
+                "bytes": 747019,
+                "benchmark": 3469
+              },
+              "activeAfterRollback": false,
+              "candidateRejected": true,
+              "evidence": "COUNTRY-OPTIONS-TRIAL-ROLLBACK.md",
+              "scope": "Twelve valid native HIT loads/112 independent values; new client loaded correctly but no reliable startup gain. Candidate reverted; no full-route or field acceptance."
+            },
+            {
+              "ciRun": 47589403947,
+              "sourceCommit": "2c570607860b659af3f2df80f7f89739f3d62a13",
+              "installedApplicationCommit": "2c570607860b659af3f2df80f7f89739f3d62a13",
+              "mobile": {
+                "score": 94,
+                "LCP": 2712.318,
+                "FCP": 1398.4859999999999,
+                "TBT": 164,
+                "CLS": 0,
+                "bytes": 577336,
+                "benchmark": 3498.5
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 789.373,
+                "FCP": 349.373,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 654112,
+                "benchmark": 3599
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2259.7275,
+                "FCP": 1256.6395,
+                "TBT": 67.5,
+                "CLS": 0.00619588116323832,
+                "bytes": 519659,
+                "benchmark": 3536.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 653.2574999999999,
+                "FCP": 329.409,
+                "TBT": 0,
+                "CLS": 1.556890815165047e-05,
+                "bytes": 747020,
+                "benchmark": 3556.5
+              },
+              "activeAfterRollback": true,
+              "evidence": "PRODUCT-NATIVE-LOADING-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independently verified values; complete original client and unused loader absent in all six products. Download reduction only, mixed timing; five/eight relative and two/four absolute mobile aims. No field/full-route acceptance."
+            },
+            {
+              "ciRun": 47607776246,
+              "sourceCommit": "bd2d1225b3fc253ab4de3a6dd87faae0b82db1d9",
+              "installedApplicationCommit": "6e29831e17ce7099a87a09f68a00401a14315d00",
+              "mobile": {
+                "score": 85,
+                "LCP": 2700.858,
+                "FCP": 1440.5720000000001,
+                "TBT": 426,
+                "CLS": 0,
+                "bytes": 577250,
+                "benchmark": 2492
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 772.1009999999999,
+                "FCP": 364.72400000000005,
+                "TBT": 4,
+                "CLS": 0,
+                "bytes": 654151,
+                "benchmark": 2498
+              },
+              "matchedHomeMobile": {
+                "score": 97,
+                "LCP": 2138.9815,
+                "FCP": 1225.3975,
+                "TBT": 168.73599999999988,
+                "CLS": 0.00399579103677542,
+                "bytes": 519665,
+                "benchmark": 2462.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 635.407,
+                "FCP": 336.5465000000001,
+                "TBT": 6.5,
+                "CLS": 0.007899125806263316,
+                "bytes": 747020,
+                "benchmark": 2479
+              },
+              "activeOnStaging": false,
+              "evidence": "STOREFRONT-RUNTIME-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independent values; correct full client and initialized Google SDK. Same frozen measurement source; all samples, controls and benchmarks retained. No field/full-route certification."
+            },
+            {
+              "ciRun": 47609589874,
+              "sourceCommit": "bd2d1225b3fc253ab4de3a6dd87faae0b82db1d9",
+              "installedApplicationCommit": "76c89cac6409052fc66e1630d77bc8d603020672",
+              "mobile": {
+                "score": 93,
+                "LCP": 2412.0920000000006,
+                "FCP": 1418.2450000000001,
+                "TBT": 271.97500000000014,
+                "CLS": 0,
+                "bytes": 526069,
+                "benchmark": 2493.5
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 779.912,
+                "FCP": 369.91200000000003,
+                "TBT": 4.5,
+                "CLS": 0,
+                "bytes": 602882,
+                "benchmark": 2479.5
+              },
+              "matchedHomeMobile": {
+                "score": 96,
+                "LCP": 2332.5355,
+                "FCP": 1218.9654999999998,
+                "TBT": 161.45300000000066,
+                "CLS": 0.00619588116323832,
+                "bytes": 519432,
+                "benchmark": 2430
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 629.1374999999999,
+                "FCP": 340.2489999999999,
+                "TBT": 8.500000000000057,
+                "CLS": 1.556890815165047e-05,
+                "bytes": 746989,
+                "benchmark": 2511
+              },
+              "activeOnStaging": true,
+              "evidence": "STOREFRONT-RUNTIME-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independent values; correct full client and initialized Google SDK. Same frozen measurement source; all samples, controls and benchmarks retained. No field/full-route certification."
+            },
+            {
+              "ciRun": 47615043283,
+              "sourceCommit": "613c400585d120e92b3a7478843fe933dce5a36f",
+              "installedApplicationCommit": "76c89cac6409052fc66e1630d77bc8d603020672",
+              "mobile": {
+                "score": 96,
+                "LCP": 2411.81,
+                "FCP": 1408.8609999999999,
+                "TBT": 106,
+                "CLS": 0,
+                "bytes": 526175,
+                "benchmark": 3467.5
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 583.6669999999999,
+                "FCP": 351.099,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 602808,
+                "benchmark": 3459
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2342.603,
+                "FCP": 1252.8045,
+                "TBT": 70,
+                "CLS": 0.00619588116323832,
+                "bytes": 519536,
+                "benchmark": 3476
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 655.136,
+                "FCP": 332.08850000000007,
+                "TBT": 0,
+                "CLS": 0.007929110045822023,
+                "bytes": 746930,
+                "benchmark": 3483
+              },
+              "activeOnStaging": false,
+              "evidence": "STOREFRONT-DIALOG-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independently recomputed values, full expected client/SDK. Same frozen measurement source, settings and original thresholds. All samples/benchmarks retained; no causal, field or full-route acceptance."
+            },
+            {
+              "ciRun": 47616071447,
+              "sourceCommit": "613c400585d120e92b3a7478843fe933dce5a36f",
+              "installedApplicationCommit": "756d09035b1e18a50085dff06e23fc40a4c805f1",
+              "mobile": {
+                "score": 97,
+                "LCP": 2416.261,
+                "FCP": 1410.261,
+                "TBT": 116,
+                "CLS": 0,
+                "bytes": 526024,
+                "benchmark": 3411
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 574.9599999999999,
+                "FCP": 357.881,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 603234,
+                "benchmark": 3406
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2190.8015,
+                "FCP": 1254.3490000000002,
+                "TBT": 78,
+                "CLS": 0.00619588116323832,
+                "bytes": 519657,
+                "benchmark": 3411.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 649.3745,
+                "FCP": 329.3745,
+                "TBT": 0,
+                "CLS": 0.007899125806263316,
+                "bytes": 747010,
+                "benchmark": 3437
+              },
+              "activeOnStaging": true,
+              "evidence": "STOREFRONT-DIALOG-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independently recomputed values, full expected client/SDK. Same frozen measurement source, settings and original thresholds. All samples/benchmarks retained; no causal, field or full-route acceptance."
+            }
+          ],
+          "rejectedPhotoHint": {
+            "run": 47468381092,
+            "applicationSource": "daaa6a3172129312c5c1dd8f501941728242c153",
+            "rejected": true,
+            "rollbackPending": false,
+            "reason": "No demonstrated LCP gain; matched Home/benchmark variability retained.",
+            "evidence": "PUBCRAWL-HERO-CI-INDEPENDENT.json",
+            "removedBy": "3bed522f59053b7c09b3d56c977ce62242cb81b4"
+          },
+          "bookingEntryDelivery": {
+            "delivery": 117,
+            "scope": "Ancillary15-link/13-page navigation correction; existing query/hash behaviors and same cached booking controls verified. No full-route or new Lighthouse acceptance.",
+            "evidence": "pubcrawl-booking-fragment-staging-release/FINAL-FILE-WITNESS.json"
+          },
+          "sharedLocaleDelivery": {
+            "delivery": 118,
+            "scope": "Shared compiled file installed; duplicate country lookups/closed-calendar formatting reduced with exact definitions/output. Ancillary source delivery only; individual route performance/function acceptance is not inferred.",
+            "evidence": "BOOKING-LOCALE-SOURCE-SCOPE.json"
+          },
+          "apiCacheDelivery": {
+            "delivery": 118,
+            "scope": "Approved staging two-rule pilot and guarded frontend, exact data/prices, native expiry/invalidation/bypass/browser checks; no full-route or production acceptance.",
+            "evidence": "pubcrawl-api-frontend-staging-release/FINAL-FILE-WITNESS.json"
+          },
+          "avifImageDelivery": {
+            "delivery": 119,
+            "scope": "Optional source-bound AVIF with original fallback and native high-DPR/noJS/gallery/date/failed-image/old-config checks. All24 assets exact/MIME/warmHIT; source and full-route timing acceptance remain separate.",
+            "evidence": "pubcrawl-avif-staging-release/FINAL-FILE-WITNESS.json"
+          },
+          "emptyFormDependencyDelivery": {
+            "delivery": 120,
+            "scope": "One guarded empty integration dequeue; two unused script downloads removed, all registrations/dependencies and fallback behavior retained.198 native checks/12views,14 frozen-provider views, all protected source/state exact.",
+            "evidence": "pubcrawl-empty-forms-staging-release/FINAL-FILE-WITNESS.json"
+          },
+          "consentFontDelivery": {
+            "delivery": 121,
+            "scope": "One guarded CSS presentation rule; separate36584-byte request removed with intended font outlines/metrics/rendered-font/pixel and functional recovery evidence. Two safe-fallback attempts remain failed and independently closed.",
+            "evidence": "pubcrawl-consent-font-outer-staging-release/FINAL-FILE-WITNESS.json"
+          },
+          "smallThumbnailDelivery": {
+            "delivery": 122,
+            "scope": "Optional160/240/480px thumbnails only; originals/stage/larger fallbacks/layout unchanged,24 new assets retain sRGB. Mobile data reduction6.4% verified, while timings/gaps/failure remain qualified.",
+            "evidence": "pubcrawl-thumbnail-staging-release/FINAL-FILE-WITNESS.json"
+          },
+          "firstPhotoEncodingDelivery": {
+            "delivery": 123,
+            "scope": "Four AVIF first-photo choices only; same photo/framing/dimensions, retained earlier AVIF/JPEGs and all other images. Entire compiled program inverse outside four paths. Smaller bytes verified, while worse blocking/slower samples remain.",
+            "evidence": "pubcrawl-first-photo-staging-release/FINAL-FILE-WITNESS.json"
+          },
+          "preferencePublicReadDelivery": {
+            "delivery": 124,
+            "scope": "Only two exact first-party preference cookies may be omitted on this public GET. Stored consent and all other request/server/CDN behavior remain. Actual wire omission/exact data/HIT and two paired latency improvements verified; clean-cookie whole-page timing variable.",
+            "evidence": "pubcrawl-public-read-staging-release/FINAL-FILE-WITNESS.json"
+          },
+          "measurementCookieReadDelivery": {
+            "delivery": 125,
+            "installedApplicationCommit": "228c8f617edb34adb714d19f0c40c26f379110b2",
+            "addedExactNames": [
+              "_fbp",
+              "_ga",
+              "_ga_58KDXF12R8",
+              "_gcl_au"
+            ],
+            "evidence": "pubcrawl-measurement-read-staging-release/FINAL-FILE-WITNESS.json",
+            "nativeBrowserChecks": 466,
+            "pairedViews": 34,
+            "providerViews": 16,
+            "nativeAPIPairs": 4,
+            "beforeCompleteReadRangeMS": [
+              718.439,
+              938.487
+            ],
+            "afterCompleteReadRangeMS": [
+              30.924,
+              35.839
+            ],
+            "savedStateNetwork304WithEffectiveFetch200AndExactSHA": true,
+            "compiledProgramExactOutsideFourNameLiterals": true,
+            "extraUncompressedBytes": 40,
+            "latestWholePageLabDelivery": 124,
+            "scope": "New known-cookie eligibility only. Native wire/cache/body/UI/provider evidence, no new whole-page cohort/score or field acceptance. Existing fresh-cookie-free branch and all other compiled logic are exact."
+          },
+          "encoderRefinementDelivery": {
+            "delivery": 126,
+            "installedApplicationCommit": "998a1a31aee9e2e819d35d214d9d46e145e7a2ba",
+            "evidence": "pubcrawl-encoder-refinement-staging-release/FINAL-FILE-WITNESS.json",
+            "sourceInverseChecks": 18,
+            "nativeBrowserChecks": 360,
+            "pairedViews": 26,
+            "providerViews": 16,
+            "nativeQualityCapturesViewed": 6,
+            "typical720pxSavingBytes": 916,
+            "compiledProgramExactOutsideFourPhotoPathLiterals": true,
+            "scope": "Same first photo/framing/dimensions; every earlier image/fallback/other-photo file remains. Smaller deterministic bytes with qualified lossy visual review, no causal overall timing acceptance."
+          },
+          "rejectedAvifPhotoHint": {
+            "rejected": true,
+            "rollbackPending": false,
+            "verifiedDelivery": 127,
+            "trialSourceCommit": "68f8a003fa302f53d108920bef7ffa493bae83ab",
+            "rollbackSourceCommit": "20d99142905708d20b2b577904e5873884440526",
+            "restoredApplicationEquals": "e706e6385a6fc1439eb30a9b0a8b38bc3839b2d1",
+            "evidence": "pubcrawl-avif-preload-rollback-release/FINAL-FILE-WITNESS.json",
+            "performanceCI": 47519583405,
+            "scope": "Distinct AVIF hint, not the earlier rejected JPEG hint. Mixed two-cohort results; source/tests/raw failures retained, all2779 application paths restored,443 rollback checks/26 views/16 provider states. Current accepted baseline measurements remain delivery126, not a new timing claim."
+          },
+          "resumedBaseline": {
+            "sourceCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+            "run": 47558331440,
+            "mobile": {
+              "score": 86,
+              "LCP": 3872.5665000000004,
+              "FCP": 1488.621,
+              "TBT": 153.5485000000001,
+              "CLS": 0,
+              "bytes": 599402,
+              "benchmark": 3458
+            },
+            "desktop": {
+              "score": 100,
+              "LCP": 654.179,
+              "FCP": 363.63300000000004,
+              "TBT": 0,
+              "CLS": 0,
+              "bytes": 676387,
+              "benchmark": 3397.5
+            },
+            "relativePassed": 5,
+            "relativeTotal": 8,
+            "absoluteMobileAims": {
+              "LCP": false,
+              "TBT": true,
+              "CLS": true,
+              "score": false
+            },
+            "nativeCacheRepairVerified": true,
+            "fullRouteAccepted": false,
+            "evidence": "RESUME-BASELINE-20261205.md",
+            "scope": "Current after-integration staging control,not a new optimization delivery. Earlier cohorts remain dated evidence."
+          },
+          "rejectedEarlyPublicRead": {
+            "delivery": 128,
+            "trialCommit": "f777a75908ae5a6186b06716c78c546e7f50ea6a",
+            "rollbackCommit": "028c3a71a98aaae181b3e7480e8f210187ec0caf",
+            "previousMeasuredAttemptPreserved": {
+              "ciRun": 47515276632,
+              "runner": "GitHub isolated Ubuntu runner; actual native public staging pages",
+              "sourceCommit": "9b94925362a02ba979498502adcf7e07bb2823f0",
+              "installedApplicationCommit": "998a1a31aee9e2e819d35d214d9d46e145e7a2ba",
+              "runnerHarnessSourceProof": "PRODUCT-ENCODER-REFINEMENT-LAB-HARNESS-SOURCE.json",
+              "mobile": {
+                "score": 95,
+                "LCP": 2727.3385,
+                "FCP": 1454.1885,
+                "TBT": 129.82500000000005,
+                "CLS": 0,
+                "bytes": 599414,
+                "benchmark": 3441
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 647.2665,
+                "FCP": 350.119,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 676324,
+                "benchmark": 3416.5
+              },
+              "matchedHomeMobile": {
+                "score": 97,
+                "LCP": 2346.678,
+                "FCP": 1221.6779999999999,
+                "TBT": 83,
+                "CLS": 0.00619588116323832,
+                "bytes": 519514,
+                "benchmark": 3302.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 643.6089999999999,
+                "FCP": 327.7155000000001,
+                "TBT": 0,
+                "CLS": 0.007899125806263316,
+                "bytes": 746913,
+                "benchmark": 3452.5
+              },
+              "evidence": "PUBCRAWL-ENCODER-REFINEMENT-CI-INDEPENDENT.json",
+              "scope": "Twelve valid native HIT rows/112 independent values, actual SDK/no writes and no failed owned static response. Six harness files and entire155-route progress file exact across different runner/installed source. CI95/2.727s/129.8ms/CLS0; desktop100/.647s/0. Seven/eight relative and three/four absolute mobile aims pass; LCP remains above2.5s. Prior LCP2.716s is slightly better; faster benchmark and slower local samples retained. No source equivalence, normal workflow closure, causal/full-route/field acceptance."
+            },
+            "nativeBeforeRun": 47558331440,
+            "nativeTrialRun": 47561775519,
+            "finalApplicationExactTo": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+            "performanceAccepted": false,
+            "evidence": "EARLY-READ-TRIAL-DELIVERY.md"
+          },
+          "oswaldCoreDelivery": {
+            "delivery": 129,
+            "sourceCommit": "fb6fba2d5a9c6db448d3c18f635fe233f94872e5",
+            "fontSHA256": "75b3c290042903699655c00422c0cf43044c45f8e2a606c61393a82087918ac7",
+            "nativeBeforeRun": 47558331440,
+            "nativeAfterRun": 47567312840,
+            "sourceBytes": 21472,
+            "coreBytes": 14492,
+            "nativeMobileMedianBytesSaved": 6647,
+            "previousMeasuredAttemptPreserved": {
+              "ciRun": 47561775519,
+              "sourceCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+              "installedApplicationCommit": "f777a75908ae5a6186b06716c78c546e7f50ea6a",
+              "mobile": {
+                "score": 81,
+                "LCP": 3754.7690000000002,
+                "FCP": 1463.6220000000003,
+                "TBT": 352,
+                "CLS": 0,
+                "bytes": 601687,
+                "benchmark": 3332
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 805.2415,
+                "FCP": 349.0895,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 678470,
+                "benchmark": 3455.5
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2181.3075,
+                "FCP": 1246.3075,
+                "TBT": 83,
+                "CLS": 0.00619588116323832,
+                "bytes": 519525,
+                "benchmark": 3322.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 632.113,
+                "FCP": 328.4605,
+                "TBT": 0,
+                "CLS": 0.007929110045822023,
+                "bytes": 747005,
+                "benchmark": 3447.5
+              },
+              "rejected": true,
+              "activeAfterRollback": false,
+              "restoredApplicationCommit": "44eaa908de4b8551156a5418a1866deb2e64ae4f",
+              "evidence": "EARLY-READ-TRIAL-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independent values; early GET really executes once. No reproducible overall gain; additional code removed. No fresh post-rollback timing or full-route/field acceptance."
+            },
+            "performanceAccepted": false,
+            "evidence": "OSWALD-CORE-DELIVERY.md"
+          },
+          "themeCSSDelivery": {
+            "delivery": 130,
+            "sourceCommit": "49d34188fe013c38505338dc4aa9d3ae67f6aeeb",
+            "nativeBeforeRun": 47567312840,
+            "nativeAfterRun": 47575022473,
+            "rawDocumentBytesRemoved": 36638,
+            "privateBrotli5BytesSaved": 6683,
+            "nativeMobileMedianBytesSaved": 8256,
+            "previousMeasuredAttemptPreserved": {
+              "ciRun": 47567312840,
+              "sourceCommit": "215ee175b855ab9b0bbf04adabc66ec5755ca84a",
+              "installedApplicationCommit": "fb6fba2d5a9c6db448d3c18f635fe233f94872e5",
+              "mobile": {
+                "score": 93,
+                "LCP": 2683.2565,
+                "FCP": 1432.5014999999999,
+                "TBT": 208.5,
+                "CLS": 0,
+                "bytes": 592755,
+                "benchmark": 3436.5
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 825.3794999999998,
+                "FCP": 373.4095,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 669536,
+                "benchmark": 3470
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2285.2705,
+                "FCP": 1256.375,
+                "TBT": 76,
+                "CLS": 0.00619588116323832,
+                "bytes": 519587,
+                "benchmark": 3440
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 641.1915000000001,
+                "FCP": 343.49550000000005,
+                "TBT": 0,
+                "CLS": 0.007899125806263316,
+                "bytes": 746928,
+                "benchmark": 3388.5
+              },
+              "activeAfterRollback": true,
+              "evidence": "OSWALD-CORE-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independent values. Smaller transfer verified; mixed timing, mobile targets and full-route/field acceptance remain open. Runner differs from independently pinned installed PHP/font; all measurement inputs exact."
+            },
+            "performanceAccepted": false,
+            "evidence": "PRODUCT-THEME-CSS-DELIVERY.md"
+          },
+          "countryOptionsTrial": {
+            "delivery": 131,
+            "candidateCommit": "998e11c6746aba7c51b21efddc2e27e75f695a6c",
+            "rollbackCommit": "1dc559dd4b19b2a3dd76476ff408d1219ee1bbd1",
+            "restoredApplicationCommit": "49d34188fe013c38505338dc4aa9d3ae67f6aeeb",
+            "rejected": true,
+            "rollbackPending": false,
+            "exactRestoredSourcePaths": 2780,
+            "lastRejectedMeasuredAttempt": {
+              "ciRun": 47581047790,
+              "sourceCommit": "46e99d500681462fc98ec4d1d4f038b965d460a6",
+              "installedApplicationCommit": "998e11c6746aba7c51b21efddc2e27e75f695a6c",
+              "mobile": {
+                "score": 92,
+                "LCP": 2706.3975,
+                "FCP": 1452.364,
+                "TBT": 212,
+                "CLS": 0,
+                "bytes": 584520,
+                "benchmark": 3389
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 607.958,
+                "FCP": 349.512,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 661277,
+                "benchmark": 3466.5
+              },
+              "matchedHomeMobile": {
+                "score": 97,
+                "LCP": 2467.956,
+                "FCP": 1248.0865,
+                "TBT": 72.5,
+                "CLS": 0.00619588116323832,
+                "bytes": 519563,
+                "benchmark": 3436
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 634.136,
+                "FCP": 332.36749999999995,
+                "TBT": 0,
+                "CLS": 0.007899125806263316,
+                "bytes": 747019,
+                "benchmark": 3469
+              },
+              "activeAfterRollback": false,
+              "candidateRejected": true,
+              "evidence": "COUNTRY-OPTIONS-TRIAL-ROLLBACK.md",
+              "scope": "Twelve valid native HIT loads/112 independent values; new client loaded correctly but no reliable startup gain. Candidate reverted; no full-route or field acceptance."
+            },
+            "previousMeasuredAttemptPreserved": {
+              "ciRun": 47575022473,
+              "sourceCommit": "46e99d500681462fc98ec4d1d4f038b965d460a6",
+              "installedApplicationCommit": "49d34188fe013c38505338dc4aa9d3ae67f6aeeb",
+              "mobile": {
+                "score": 94,
+                "LCP": 2709.425,
+                "FCP": 1448.425,
+                "TBT": 153,
+                "CLS": 0,
+                "bytes": 584499,
+                "benchmark": 3429
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 625.409,
+                "FCP": 350.283,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 661209,
+                "benchmark": 3482
+              },
+              "matchedHomeMobile": {
+                "score": 97,
+                "LCP": 2461.5260000000003,
+                "FCP": 1250.8435,
+                "TBT": 69.5,
+                "CLS": 0.00619588116323832,
+                "bytes": 519394,
+                "benchmark": 3273.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 654.2465,
+                "FCP": 327.74649999999997,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 746909,
+                "benchmark": 3465
+              },
+              "activeAfterRollback": true,
+              "evidence": "PRODUCT-THEME-CSS-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independent values; exact current client/fonts and reduction in all six product captures. Qualified mixed timing; six/eight relative and two/four absolute mobile aims. No field/full-route acceptance."
+            },
+            "evidence": "COUNTRY-OPTIONS-TRIAL-ROLLBACK.md"
+          },
+          "nativeMediaDelivery": {
+            "delivery": 132,
+            "sourceCommit": "2c570607860b659af3f2df80f7f89739f3d62a13",
+            "nativeBeforeRun": 47588517652,
+            "nativeAfterRun": 47589403947,
+            "nativeMobileMedianBytesSaved": 7112,
+            "nativeDesktopMedianBytesSaved": 7249,
+            "previousMeasuredAttemptPreserved": {
+              "ciRun": 47575022473,
+              "sourceCommit": "46e99d500681462fc98ec4d1d4f038b965d460a6",
+              "installedApplicationCommit": "49d34188fe013c38505338dc4aa9d3ae67f6aeeb",
+              "mobile": {
+                "score": 94,
+                "LCP": 2709.425,
+                "FCP": 1448.425,
+                "TBT": 153,
+                "CLS": 0,
+                "bytes": 584499,
+                "benchmark": 3429
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 625.409,
+                "FCP": 350.283,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 661209,
+                "benchmark": 3482
+              },
+              "matchedHomeMobile": {
+                "score": 97,
+                "LCP": 2461.5260000000003,
+                "FCP": 1250.8435,
+                "TBT": 69.5,
+                "CLS": 0.00619588116323832,
+                "bytes": 519394,
+                "benchmark": 3273.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 654.2465,
+                "FCP": 327.74649999999997,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 746909,
+                "benchmark": 3465
+              },
+              "activeAfterRollback": true,
+              "evidence": "PRODUCT-THEME-CSS-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independent values; exact current client/fonts and reduction in all six product captures. Qualified mixed timing; six/eight relative and two/four absolute mobile aims. No field/full-route acceptance."
+            },
+            "performanceAccepted": false,
+            "evidence": "PRODUCT-NATIVE-LOADING-DELIVERY.md",
+            "intermittentWrongMIMEObservation": "Invalid47587162807 excluded; later valid runs do not explain the earlier delivery failure."
+          },
+          "clientCacheRecovery": {
+            "delivery": 133,
+            "sourceCommit": "6e29831e17ce7099a87a09f68a00401a14315d00",
+            "rejectedTransportCommit": "a30891c48f20e7eece50b9374e96427093c1d18b",
+            "unchangedClientSHA256": "9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca",
+            "version": "9c3686ca8fd6-staging-recovery1",
+            "nativeBaselineRun": 47596381566,
+            "nativeBaselineMedians": {
+              "mobile-home": {
+                "score": 97,
+                "LCP": 2270.5695,
+                "FCP": 1247.25,
+                "TBT": 75,
+                "CLS": 0.00619588116323832,
+                "bytes": 519596,
+                "benchmark": 3395.5
+              },
+              "mobile-page": {
+                "score": 93,
+                "LCP": 2713.8959999999997,
+                "FCP": 1411.896,
+                "TBT": 188,
+                "CLS": 0,
+                "bytes": 577238,
+                "benchmark": 3414
+              },
+              "desktop-home": {
+                "score": 100,
+                "LCP": 651.0364999999999,
+                "FCP": 331.0365,
+                "TBT": 0,
+                "CLS": 0.007899125806263316,
+                "bytes": 746991,
+                "benchmark": 3404
+              },
+              "desktop-page": {
+                "score": 100,
+                "LCP": 629.4419999999999,
+                "FCP": 363.115,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 654215,
+                "benchmark": 3415.5
+              }
+            },
+            "afterPerformanceRun": null,
+            "performanceAccepted": false,
+            "evidence": "CLIENT-CACHE-RECOVERY-DELIVERY.md"
+          },
+          "runtimeDelivery": {
+            "delivery": 134,
+            "sourceCommit": "76c89cac6409052fc66e1630d77bc8d603020672",
+            "clientSHA256": "9a72f30aa13cf4b5120ce90e04330ed504b2f2b5cc806ca95c4317cf3d1e9260",
+            "nativeBeforeRun": 47607776246,
+            "nativeAfterRun": 47609589874,
+            "decodedClientBytesBefore": 451936,
+            "decodedClientBytesAfter": 273023,
+            "nativeBrotliBytesBefore": 127189,
+            "nativeBrotliBytesAfter": 75889,
+            "nativeMobileMedianBytesSaved": 51181,
+            "nativeDesktopMedianBytesSaved": 51269,
+            "previousMeasuredAttemptPreserved": {
+              "ciRun": 47589403947,
+              "sourceCommit": "2c570607860b659af3f2df80f7f89739f3d62a13",
+              "installedApplicationCommit": "2c570607860b659af3f2df80f7f89739f3d62a13",
+              "mobile": {
+                "score": 94,
+                "LCP": 2712.318,
+                "FCP": 1398.4859999999999,
+                "TBT": 164,
+                "CLS": 0,
+                "bytes": 577336,
+                "benchmark": 3498.5
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 789.373,
+                "FCP": 349.373,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 654112,
+                "benchmark": 3599
+              },
+              "matchedHomeMobile": {
+                "score": 98,
+                "LCP": 2259.7275,
+                "FCP": 1256.6395,
+                "TBT": 67.5,
+                "CLS": 0.00619588116323832,
+                "bytes": 519659,
+                "benchmark": 3536.5
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 653.2574999999999,
+                "FCP": 329.409,
+                "TBT": 0,
+                "CLS": 1.556890815165047e-05,
+                "bytes": 747020,
+                "benchmark": 3556.5
+              },
+              "activeAfterRollback": true,
+              "evidence": "PRODUCT-NATIVE-LOADING-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independently verified values; complete original client and unused loader absent in all six products. Download reduction only, mixed timing; five/eight relative and two/four absolute mobile aims. No field/full-route acceptance."
+            },
+            "performanceAccepted": false,
+            "evidence": "STOREFRONT-RUNTIME-DELIVERY.md"
+          },
+          "dialogDelivery": {
+            "delivery": 135,
+            "sourceCommit": "756d09035b1e18a50085dff06e23fc40a4c805f1",
+            "clientSHA256": "8e711f625d6a0d665a444acbc4c357512beafd864873172549dbeed602477cfe",
+            "nativeBeforeRun": 47615043283,
+            "nativeAfterRun": 47616071447,
+            "sourcePathsChanged": 4,
+            "otherExistingSourcePathsExact": 2776,
+            "decodedClientBytes": 273114,
+            "nativeBrotliBytes": 75887,
+            "dialogRegressionChecks": 32,
+            "pairedInteractionChecks": 100,
+            "cartFunctionalChecks": 40,
+            "rawCartAggregatePassed": false,
+            "previousMeasuredAttemptPreserved": {
+              "ciRun": 47609589874,
+              "sourceCommit": "bd2d1225b3fc253ab4de3a6dd87faae0b82db1d9",
+              "installedApplicationCommit": "76c89cac6409052fc66e1630d77bc8d603020672",
+              "mobile": {
+                "score": 93,
+                "LCP": 2412.0920000000006,
+                "FCP": 1418.2450000000001,
+                "TBT": 271.97500000000014,
+                "CLS": 0,
+                "bytes": 526069,
+                "benchmark": 2493.5
+              },
+              "desktop": {
+                "score": 100,
+                "LCP": 779.912,
+                "FCP": 369.91200000000003,
+                "TBT": 4.5,
+                "CLS": 0,
+                "bytes": 602882,
+                "benchmark": 2479.5
+              },
+              "matchedHomeMobile": {
+                "score": 96,
+                "LCP": 2332.5355,
+                "FCP": 1218.9654999999998,
+                "TBT": 161.45300000000066,
+                "CLS": 0.00619588116323832,
+                "bytes": 519432,
+                "benchmark": 2430
+              },
+              "matchedHomeDesktop": {
+                "score": 100,
+                "LCP": 629.1374999999999,
+                "FCP": 340.2489999999999,
+                "TBT": 8.500000000000057,
+                "CLS": 1.556890815165047e-05,
+                "bytes": 746989,
+                "benchmark": 2511
+              },
+              "activeOnStaging": true,
+              "evidence": "STOREFRONT-RUNTIME-DELIVERY.md",
+              "scope": "Twelve valid native HIT loads/112 independent values; correct full client and initialized Google SDK. Same frozen measurement source; all samples, controls and benchmarks retained. No field/full-route certification."
+            },
+            "previousSEOAcceptancePreserved": {
+              "passed": true,
+              "scope": "Original title/description/canonical/headings/forms and correct original decoded JSON-LD fields remain; intended staging noindex. No production/account/ranking certification.",
+              "evidence": "PUBCRAWL-AVIF-PRELOAD-ROLLBACK-NORMAL-HTTP.json"
+            },
+            "performanceAccepted": false,
+            "evidence": "STOREFRONT-DIALOG-DELIVERY.md"
+          },
+          "sharedPublicAPIDelivery": {
+            "delivery": 145,
+            "applicationSource": "07bcfc03f5a61f891203d4028f8a645668762957",
+            "currentSPARouteGuardVerified": true,
+            "cacheScope": "existing_Pub_NYE_scope",
+            "newIndividualTimingAccepted": false,
+            "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
+          },
+          "stagingTrialCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
+          "performanceRun": null,
+          "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-STARTUP-DELIVERY.md",
+          "guardedStartupDelivery": {
+            "delivery": 149,
+            "sourceCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
+            "nativeViews": 18,
+            "providerViews": 16,
+            "HTTPResponses": 150,
+            "nativeBoundaryReads": 6,
+            "rawMetricChecksEach": 112,
+            "before": {
+              "mobile-home": {
+                "score": 94,
+                "LCP": 1853.933,
+                "FCP": 1455.842,
+                "TBT": 254.99999999999977,
+                "CLS": 0,
+                "bytes": 493105,
+                "benchmark": 2397
+              },
+              "mobile-page": {
+                "score": 83,
+                "LCP": 3420.615,
+                "FCP": 1548.545,
+                "TBT": 358.00000000000045,
+                "CLS": 0,
+                "bytes": 537320,
+                "benchmark": 2432.5
+              },
+              "desktop-home": {
+                "score": 100,
+                "LCP": 673.915,
+                "FCP": 347.09900000000005,
+                "TBT": 6,
+                "CLS": 0.008148911179698216,
+                "bytes": 720640,
+                "benchmark": 2312.5
+              },
+              "desktop-page": {
+                "score": 100,
+                "LCP": 788.608,
+                "FCP": 393.608,
+                "TBT": 2.5,
+                "CLS": 0,
+                "bytes": 614283,
+                "benchmark": 2410
+              }
+            },
+            "after": {
+              "mobile-home": {
+                "score": 95,
+                "LCP": 2277.888,
+                "FCP": 1442.416,
+                "TBT": 197.50000000000023,
+                "CLS": 0.003788558833417876,
+                "bytes": 493032,
+                "benchmark": 2373
+              },
+              "mobile-page": {
+                "score": 94,
+                "LCP": 1986.9289999999996,
+                "FCP": 1663.8249999999998,
+                "TBT": 238,
+                "CLS": 0,
+                "bytes": 517284,
+                "benchmark": 2347.5
+              },
+              "desktop-home": {
+                "score": 100,
+                "LCP": 670.771,
+                "FCP": 353.804,
+                "TBT": 21,
+                "CLS": 0.008148911179698216,
+                "bytes": 720658,
+                "benchmark": 2302.5
+              },
+              "desktop-page": {
+                "score": 98,
+                "LCP": 1072.328,
+                "FCP": 423.55499999999995,
+                "TBT": 12,
+                "CLS": 0,
+                "bytes": 630304,
+                "benchmark": 2307
+              }
+            },
+            "assessment": {
+              "passed": false,
+              "medians": {
+                "mobile-home": {
+                  "score": 95,
+                  "LCP": 2277.888,
+                  "FCP": 1442.416,
+                  "TBT": 197.50000000000023,
+                  "CLS": 0.003788558833417876,
+                  "bytes": 493032,
+                  "benchmark": 2373
+                },
+                "mobile-page": {
+                  "score": 94,
+                  "LCP": 1986.9289999999996,
+                  "FCP": 1663.8249999999998,
+                  "TBT": 238,
+                  "CLS": 0,
+                  "bytes": 517284,
+                  "benchmark": 2347.5
+                },
+                "desktop-home": {
+                  "score": 100,
+                  "LCP": 670.771,
+                  "FCP": 353.804,
+                  "TBT": 21,
+                  "CLS": 0.008148911179698216,
+                  "bytes": 720658,
+                  "benchmark": 2302.5
+                },
+                "desktop-page": {
+                  "score": 98,
+                  "LCP": 1072.328,
+                  "FCP": 423.55499999999995,
+                  "TBT": 12,
+                  "CLS": 0,
+                  "bytes": 630304,
+                  "benchmark": 2307
+                }
+              },
+              "checks": [
+                {
+                  "device": "mobile",
+                  "metric": "LCP",
+                  "pass": true
+                },
+                {
+                  "device": "mobile",
+                  "metric": "TBT",
+                  "pass": true
+                },
+                {
+                  "device": "mobile",
+                  "metric": "CLS",
+                  "pass": true
+                },
+                {
+                  "device": "mobile",
+                  "metric": "score",
+                  "pass": true
+                },
+                {
+                  "device": "desktop",
+                  "metric": "LCP",
+                  "pass": false
+                },
+                {
+                  "device": "desktop",
+                  "metric": "TBT",
+                  "pass": true
+                },
+                {
+                  "device": "desktop",
+                  "metric": "CLS",
+                  "pass": true
+                },
+                {
+                  "device": "desktop",
+                  "metric": "score",
+                  "pass": true
+                }
+              ],
+              "absoluteMobileAims": {
+                "LCP": true,
+                "TBT": false,
+                "CLS": true,
+                "score": false
+              },
+              "scope": "Three interleaved first-visit samples per page/device, same-runner homepage control. All samples and absolute gaps retained. Route acceptance separately requires source, layout, function and SEO evidence; no field, ranking, conversion or universal score claim."
+            },
+            "individualRouteAccepted": false,
+            "evidence": "PUB-CRAWL-STARTUP-DELIVERY.md",
+            "priorLatestMeasurements": {
+              "mobile": {
+                "score": 87,
+                "LCP": 3945.114000000001,
+                "FCP": 1266.4880000000003,
+                "TBT": 82.5,
+                "CLS": 0,
+                "bytes": 904049,
+                "benchmark": 3492
+              },
+              "desktop": {
+                "score": 99,
+                "LCP": 866.785,
+                "FCP": 426.275,
+                "TBT": 0,
+                "CLS": 0,
+                "bytes": 960558,
+                "benchmark": 3519
+              },
+              "verifiedDelivery": 145,
+              "state": "staging_delivered_with_performance_gap",
+              "stagingTrialCommit": null,
+              "performanceRun": null,
+              "performanceAccepted": false,
+              "performanceGaps": [
+                "Seven of eight frozen relative checks and all four absolute mobile aims pass. Keep the strict 6.37935 ms relative mobile LCP miss visible; do not round it into a pass. One after visit scores 88 with 432.5 ms blocking. A cold public API read is EXPIRED at 1.038 seconds; cookie-preserving REST BYPASS reads take 0.753–0.961 seconds, alongside warmed alias reads around 14–42 ms. Fully accepted routes remain 0/143. Continue the cold/fallback investigation on Pub Crawl, then NYE and all remaining routes. Preserve original criteria and batches, production, attribution, booking, forms, functional consent, accounts, D08, recovery data and owner-discarded decisions. Consolidated PR/main source closure follows separately.",
+                "Seven of eight relative and two of four absolute mobile aims pass. Mobile LCP now meets 2.5 s, but TBT exceeds 200 ms by 71.975 ms, exceeds matched Home plus 50 ms by 60.522 ms, and score remains two points below 95. Individual mobile LCP includes 2.522 s and the slowest blocking is 291.940 ms. A cold public API read takes 933 ms; cookie-preserving fallback takes about 700 to 776 ms, alongside warm reads around 18 to 82 ms. Pub Crawl remains open for measured startup/blocking and cold/fallback work, followed by NYE and all public routes. Fully accepted routes remain 0/143. Production, protected behavior/accounts, D08, retained recovery data and owner-discarded decisions remain protected.",
+                "Recovery delivery133 restores original client and retires a cached failed response; no compression/speed gain. Fresh pre-trial baseline47596381566 mobile 93, LCP 2.714 s, TBT 188 ms and CLS 0 and desktop100. Five/eight relative, two/four absolute mobile aims. Keep LCP/score/blocking, cold API1.042s and cookie BYPASS0.76-0.80s gaps. No after cohort;0/143 fully accepted.",
+                "Native media cohort: mobile94/LCP 2.712 s/TBT 164 ms/CLS 0. LCP exceeds 2.5 s by 212.318 ms, score is one below 95, blocking exceeds matched Home+50 ms by 46.5 ms; five/eight relative and two/four absolute aims. Download is 7,112 B smaller; timing is mixed. Earlier wrong-MIME CI remains unexplained/excluded. Continue critical startup without relaxed consent/booking/attribution boundaries;0/143 fully accepted.",
+                "Rejected native country-option trial92/LCP2.706s/TBT212ms/CLS0 has no reliable overall gain; exact CSS release restored. Last accepted native cohort remains94/2.709s/153ms/CLS0, with its LCP/score/relative-blocking gaps. No fresh post-rollback timing gain, relaxed target or full-route claim;0/143.",
+                "Current theme CSS cohort: mobile94/LCP2.709s/TBT153ms/CLS0 misses absolute LCP2.5s/score95 and matched Home+50ms blocking. Six/eight relative and two/four absolute aims pass. Earlier entries retain dated scope; the old absolute blocking gap is closed in this cohort. No causal/field/full-route claim. Continue startup;0/143 fully accepted.",
+                "Lossless heading-font transfer reduction delivered; native mobile93/LCP2.683s/TBT208.5ms/CLS0 still misses LCP2.5s, TBT200ms and score95. Blocking/desktop timings worsen versus the released baseline; no causal overall gain or field acceptance. Continue measured JavaScript/startup work; fully accepted0/143.",
+                "Early public-read trial is rejected and all application source/hosting files return exactly to 44eaa908. Native mobile81/LCP3.755s/TBT352ms does not establish a reliable overall gain over before86/3.873s/153.55ms; all raw samples remain. Actual image-paint diagnostics rule out the proposed DOM-adoption rewrite. Continue measured JavaScript/startup work without relaxed criteria or a post-rollback timing claim.",
+                "Current44eaa908 matched cohort47558331440 has mobile86/LCP3.873s/TBT153.55ms/CLS0; five/eight relative and two/four absolute aims pass. The earlier PR174/175/176 source workflow and combined production release are complete. A stale staging mobile index is repaired with exact application/protected state; optimization continues on the new branch. No full-route acceptance.",
+                "The AVIF-only early hint trial was rejected and rolled back after valid but mixed local/CI results. Current application exactly matches delivery126; further startup/rendering investigation remains, no relaxed targets or full-route acceptance.",
+                "CI mobile LCP2.727s misses2.5s and same-run Home2.347s+0.2s; seven/eight relative and three/four absolute mobile aims pass without changed thresholds",
+                "Slower local mobile80/LCP3.815s/TBT349.8ms remains; all raw samples/benchmarks and prior delivery124 cohorts preserved. Download reduction is not causal overall timing certification",
+                "Known two preference/four observed measurement names retain verified cached reads; cold, unknown/auth/security/unreviewed names retain original API behavior",
+                "Preact cart warning failure and mixed/worse option-HTML/Google-delay blocking reject promotion; conservative minifier remains size-only, closed font partition pending. Existing renderer/options/compiler/loader remain",
+                "Earlier intermittent static-response cause stays unproved. Current normal PR174/exact-tree source/PR/main closure remains; no production/full-route or field acceptance"
+              ],
+              "evidence": null,
+              "scope": null
+            }
+          },
+          "scope": "Verified staging Pub Crawl initial presentation/module component; explicit desktop regression, mobile blocking/score gaps, source closure and full-route acceptance remain."
+        },
+        "individualRouteAccepted": false,
+        "originalStrictPublishPassed": false,
+        "automaticClockReconciliationVerified": true,
+        "evidence": "PUB-CRAWL-THUMBNAIL-RECOVERY-DELIVERY.md"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
@@ -3741,27 +6298,50 @@
         "evidence": "HOMEPAGE-PUBLIC-CAMPAIGN-DELIVERY.md"
       },
       "latestMatchedNativeControl": {
-        "scope": "Unchanged homepage control in delivery149; no new Home application delivery or replacement of dated results.",
+        "scope": "Unchanged homepage control in delivery150; no new Home application delivery or replacement of dated results.",
         "mobile": {
-          "score": 95,
-          "LCP": 2277.888,
-          "FCP": 1442.416,
-          "TBT": 197.50000000000023,
-          "CLS": 0.003788558833417876,
-          "bytes": 493032,
-          "benchmark": 2373
+          "score": 92,
+          "LCP": 2251.989,
+          "FCP": 1505.1430000000003,
+          "TBT": 304.2275000000002,
+          "CLS": 0,
+          "bytes": 493277,
+          "benchmark": 2213
         },
         "desktop": {
           "score": 100,
-          "LCP": 670.771,
-          "FCP": 353.804,
-          "TBT": 21,
+          "LCP": 651.6005,
+          "FCP": 341.09,
+          "TBT": 18.5,
           "CLS": 0.008148911179698216,
-          "bytes": 720658,
-          "benchmark": 2302.5
+          "bytes": 720703,
+          "benchmark": 2158
         },
-        "sourceCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
-        "evidence": "PUB-CRAWL-STARTUP-DELIVERY.md"
+        "sourceCommit": "ee4512392f6bd24599e602f61514d575b56cfd4b",
+        "priorControl": {
+          "scope": "Unchanged homepage control in delivery149; no new Home application delivery or replacement of dated results.",
+          "mobile": {
+            "score": 95,
+            "LCP": 2277.888,
+            "FCP": 1442.416,
+            "TBT": 197.50000000000023,
+            "CLS": 0.003788558833417876,
+            "bytes": 493032,
+            "benchmark": 2373
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 670.771,
+            "FCP": 353.804,
+            "TBT": 21,
+            "CLS": 0.008148911179698216,
+            "bytes": 720658,
+            "benchmark": 2302.5
+          },
+          "sourceCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
+          "evidence": "PUB-CRAWL-STARTUP-DELIVERY.md"
+        },
+        "evidence": "PUB-CRAWL-THUMBNAIL-RECOVERY-DELIVERY.md"
       }
     },
     {
@@ -9186,26 +11766,28 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 36,
+  "stagingDeliveriesInProgramme": 37,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
-    "sourceCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
-    "catalogueRendererSHA256": "2dac376f7204eae7de9135180a1e429940b055aa20ff080e0900e8ab3b108202",
-    "mainSHA256": "62144045be63b3e8861460fc4878add01285559caddcbcb7d3bd0e74fe73266c",
-    "compiledClientSHA256": "d91dfcc288598b6d9bef80600a7ea472d385f3cd4524b9ccc292b3910e8eb0e2",
+    "sourceCommit": "ee4512392f6bd24599e602f61514d575b56cfd4b",
+    "catalogueRendererSHA256": "1e50c4ebe2d23a6aeefa3b5b0116808d5d8932b89c36f998a4c59b597f8c6ce4",
+    "mainSHA256": "bdb058f1a64045b5900aa5ba4ce45a5dbb6947e06eb1f21a6c0902600bd7467a",
+    "compiledClientSHA256": "87a91030acbabd3e5e92f65b14735af6ae127816e9b3fe75574cd419dd24496d",
     "policyConsistencyVerified": true,
     "exactPriorFontDeliveryRestored": true,
-    "newTimingCohort": null,
+    "newTimingCohort": "Three native cohorts/36visits/112values each; chronological and benchmark/SDK variation retained.",
     "performanceAccepted": false,
-    "evidence": "PUB-CRAWL-STARTUP-DELIVERY.md",
+    "evidence": "PUB-CRAWL-THUMBNAIL-RECOVERY-DELIVERY.md",
     "scope": "Guarded staging Store/24-product aliases with exact current-SPA route. Original REST/security pipeline, residual expiry and private/production boundaries retained. Store no-store pending separate backend invalidation.22-product cache protocol verified; individual route acceptance remains separate.",
     "catalogueJSONCacheEnabled": false,
     "productAPICacheRules": 9,
     "originalSevenRulesPreserved": true,
-    "lastVerifiedDelivery": 149,
+    "lastVerifiedDelivery": 150,
     "originalAirportCoverHeadVerified": true,
     "storeOptionalConsentFontReuseVerified": true,
     "storeCatalogueOptionalAVIFVerified": true,
-    "guardedPubCrawlModuleVerified": true
+    "guardedPubCrawlModuleVerified": true,
+    "pubCrawlThumbnailRecoveryVerified": true,
+    "pubCrawlAVIFThumbnailDerivatives": 26
   }
 }
