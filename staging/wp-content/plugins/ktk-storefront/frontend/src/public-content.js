@@ -13,6 +13,7 @@ export function completePublicContentHandoff(doc) {
   const fallback = doc.getElementById('ktk-storefront-public-content');
   const root = doc.getElementById('ktk-storefront-root');
   root?.removeAttribute?.('data-ktk-catalog-hydration');
+  root?.removeAttribute?.('data-ktk-product-hydration');
   if (!fallback || !root) return;
   root.hidden = false;
   fallback.remove();

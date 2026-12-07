@@ -92,6 +92,37 @@ class ProductionVariantTests(unittest.TestCase):
             result = subprocess.run(['php',str(proof_tools/'test_storefront_product_consent_font.php')],capture_output=True)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
             self.assertIn(b'passed',result.stdout)
+            # Execute the new product outer caller and actual template against
+            # the fully transformed production tree. The staging presentation
+            # pilot must remain disabled even after the compiler rebinds hashes.
+            fixture = (ROOT/'tools/tests/storefront-product-view-fixture.php').read_text(encoding='utf-8')
+            fixture = fixture.replace(builder.STAGING,builder.PRODUCTION).replace('/staging/store2','/store2')
+            (proof_tools/'storefront-product-view-fixture.php').write_text(fixture,encoding='utf-8')
+            probe = {'data': {'kind':'product','product': {'id':28,'slug':'pub-crawl-28','name':'Pub Crawl','price': {'amount':120,'currency':'PLN'},'config':{},'addons':[],'images':[]},'cancellationPolicy':None},'template': {'head':'<title>Owned production fixture</title>'}}
+            result = subprocess.run(['php',str(proof_tools/'storefront-product-view-fixture.php')],input=json.dumps(probe).encode(),capture_output=True)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            public = json.loads(result.stdout)
+            self.assertFalse(public['rendered']); self.assertIsNone(public['result'])
+            self.assertEqual(public['requests'],[]); self.assertTrue(public['templateCacheExact'])
+            self.assertNotIn('data-ktk-product-hydration',public['template'])
+            self.assertNotIn('id="ktk-storefront-product-bootstrap"',public['template'])
+            self.assertIn('id="ktk-storefront-public-content"',public['template'])
+            self.assertIn('<div id="ktk-storefront-root" hidden>',public['template'])
+            # The fully transformed caller must also keep the experimental modules
+            # disabled when a capable WordPress tag processor is present.
+            for name in ['storefront-product-module-fixture.php','storefront-module-processor-stub.php']:
+                text = (ROOT/'tools/tests'/name).read_text(encoding='utf-8')
+                text = text.replace(builder.STAGING,builder.PRODUCTION).replace('/staging/store2','/store2')
+                (proof_tools/name).write_text(text,encoding='utf-8')
+            result = subprocess.run(['php',str(proof_tools/'storefront-product-module-fixture.php')],input=b'{"core":true}',capture_output=True)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            module = json.loads(result.stdout)
+            self.assertEqual(module['scripts'][0][1],builder.PRODUCTION+'wp-content/plugins/ktk-storefront/assets/storefront.js')
+            self.assertEqual(module['scripts'][0][3],builder.sha(script.read_bytes())[:12])
+            self.assertEqual(module['tag'],module['originalTag'])
+            self.assertNotIn('type="module"',module['tag'])
+            self.assertEqual(module['requests'],[]); self.assertEqual(module['transients'],[])
+
         finally:
             self.assertEqual(directory.parent,Path(tempfile.gettempdir()).resolve())
             self.assertTrue(directory.name.startswith('ktk-production-storefront-'))

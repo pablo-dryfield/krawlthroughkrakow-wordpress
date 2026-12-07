@@ -31,6 +31,7 @@ final class KTK_Storefront {
 		add_filter( 'do_rocket_lazyload', array( __CLASS__, 'product_native_lazyload' ) );
 		add_filter( 'do_rocket_lazyload_iframes', array( __CLASS__, 'product_native_lazyload' ) );
 		add_filter( 'script_loader_src', array( __CLASS__, 'catalog_jquery_src' ), 10, 2 );
+		add_filter( 'script_loader_tag', array( __CLASS__, 'product_module_script_tag' ), 10, 3 );
 		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
 		add_action( 'wp_head', array( __CLASS__, 'output_clarity_consent_bridge' ), 0 );
 		add_action( 'wp_head', array( __CLASS__, 'output_storefront_metadata' ), 1 );
@@ -411,6 +412,47 @@ final class KTK_Storefront {
 		return $ready ? home_url( '/wp-includes/js/jquery/jquery.min.js?ver=3.7.1' ) : $src;
 	}
 
+	/** Exact optional modules; unsupported core/private requests keep the classic client. */
+	private static function product_module_asset() {
+		if ( home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+			|| ! class_exists( 'WP_HTML_Tag_Processor' ) || ! method_exists( 'WP_HTML_Tag_Processor', 'get_token_type' ) ) { return null; }
+		$file = __DIR__ . '/class-ktk-storefront-product-view.php';
+		$expected = '4f500ffdc981a2b698a3dea2b54d67d49e1f92505142a719a5120899f36025ee'; // Generated product-module binding.
+		if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536
+			|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }
+		try {
+			require_once $file;
+			return is_callable( array( 'KTK_Storefront_Product_View', 'client_asset' ) ) ? KTK_Storefront_Product_View::client_asset() : null;
+		} catch ( Throwable $error ) { return null; }
+	}
+
+	/** Preserve the native tag's nonce/other attributes and one query-free module identity. */
+	public static function product_module_script_tag( $tag, $handle, $src = '' ) {
+		if ( 'ktk-storefront' !== $handle ) { return $tag; }
+		$asset = self::product_module_asset();
+		if ( ! is_string( $asset ) ) { return $tag; }
+		$processor = new WP_HTML_Tag_Processor( $tag );
+		if ( ! $processor->next_tag( 'SCRIPT' ) ) { return $tag; }
+		$processor->set_attribute( 'type', 'module' );
+		$processor->set_attribute( 'src', KTK_STOREFRONT_URL . 'assets/' . $asset );
+		return $processor->get_updated_html();
+	}
+
+	/** Optional source-bound initial product; unknown or production requests keep the original output. */
+	public static function product_hydration_html( $data ) {
+		if ( home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
+			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/' ) { return null; }
+		$file = __DIR__ . '/class-ktk-storefront-product-view.php';
+		$expected = '4f500ffdc981a2b698a3dea2b54d67d49e1f92505142a719a5120899f36025ee'; // Generated product-view binding.
+		if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536
+			|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }
+		try {
+			require_once $file;
+			return is_callable( array( 'KTK_Storefront_Product_View', 'render' ) ) ? KTK_Storefront_Product_View::render( $data ) : null;
+		} catch ( Throwable $error ) { return null; }
+	}
+
 	public static function catalog_hydration_html( $data ) {
 		if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || '' === self::catalog_bootstrap_html( $data ) ) { return null; }
 		try { return KTK_Storefront_Catalog_View::render( $data ); }
@@ -449,6 +491,7 @@ final class KTK_Storefront {
 		$asset_url = KTK_STOREFRONT_URL . 'assets/';
 		$css_version = self::asset_version( $asset_dir . 'storefront.css' );
 		$js_version = self::asset_version( $asset_dir . 'storefront.js' );
+		$product_module = self::product_module_asset();
 		// Retire the staging URL briefly cached with the rejected transport response.
 		if ( '9c3686ca8fd6' === $js_version && function_exists( 'site_url' )
 			&& home_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'
@@ -466,9 +509,9 @@ final class KTK_Storefront {
 
 		wp_enqueue_script(
 			'ktk-storefront',
-			$asset_url . 'storefront.js',
+			$asset_url . ( is_string( $product_module ) ? $product_module : 'storefront.js' ),
 			array(),
-			$js_version,
+			is_string( $product_module ) ? null : $js_version,
 			true
 		);
 
@@ -1106,6 +1149,8 @@ final class KTK_Storefront {
 	public static function exclude_rocket_js( $excluded ) {
 		$excluded[] = '/wp-content/plugins/ktk-storefront/assets/storefront.js';
 		$excluded[] = 'ktk-storefront/assets/storefront.js';
+		$excluded[] = 'ktk-storefront/assets/storefront-product-';
+		$excluded[] = 'ktk-storefront/assets/storefront-booking-';
 		$excluded[] = 'window.KTK_STOREFRONT';
 		return array_values( array_unique( $excluded ) );
 	}

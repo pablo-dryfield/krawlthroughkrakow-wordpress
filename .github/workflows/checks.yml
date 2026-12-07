@@ -271,12 +271,14 @@ jobs:
           php tools/tests/test_storefront_product_schema_serialization.php
           php tools/tests/test_product_api_cache.php
           node --test tools/tests/test_catalog_initial_styles.mjs
-          node --test tools/tests/storefront-catalog-view.test.mjs tools/tests/test_storefront_product_presentation.mjs
+          node --test tools/tests/storefront-catalog-view.test.mjs tools/tests/test_storefront_product_presentation.mjs tools/tests/storefront-product-view.test.mjs tools/tests/storefront-product-module.test.mjs
           php tools/tests/test_storefront_meta_ordering.php
       - name: Build storefront (never uploads or deploys)
         run: |
           node tools/build-legacy-store-map.mjs --check
           node tools/build-catalog-view.mjs --check
+          node tools/build-product-client.mjs --check
+            node tools/build-product-view.mjs --check
           npm run build --prefix staging/wp-content/plugins/ktk-storefront/frontend
 
   offline_contracts:

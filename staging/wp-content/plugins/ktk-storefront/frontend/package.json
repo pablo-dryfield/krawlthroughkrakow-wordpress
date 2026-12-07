@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "node ../../../../../tools/build-storefront.mjs",
-    "postbuild": "node ../../../../../tools/build-catalog-view.mjs",
+    "postbuild": "node ../../../../../tools/build-catalog-view.mjs && node ../../../../../tools/build-product-client.mjs && node ../../../../../tools/build-product-view.mjs",
     "test": "node --test src/*.test.js",
     "preview": "vite preview --host 127.0.0.1"
   },
