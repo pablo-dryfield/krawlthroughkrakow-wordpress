@@ -21,7 +21,7 @@ export default function ProductImage({ productId, imageUrl, role, assetBaseUrl, 
   const small = modernEnabled === true && !failedImages.includes(imageUrl)
     ? responsiveProductThumbnail(productId, imageUrl, role, assetBaseUrl, thumbnailImages) : null;
   const source = modernEnabled === true && !failedImages.includes(imageUrl)
-    ? (small?.type === 'image/avif' ? small : responsiveProductAVIF(productId, imageUrl, role, assetBaseUrl)) : null;
+    ? (small?.avif ?? (small?.type === 'image/avif' ? small : responsiveProductAVIF(productId, imageUrl, role, assetBaseUrl))) : null;
   if (!source && small?.type === 'image/webp') {
     return <img {...original} src={imageUrl} {...props} srcSet={small.srcSet} onError={(event) => {
       setFailedImages((current) => current.includes(imageUrl) ? current : [...current, imageUrl]);
@@ -30,6 +30,7 @@ export default function ProductImage({ productId, imageUrl, role, assetBaseUrl, 
   }
   if (!source) return <img {...original} src={imageUrl} {...props} />;
 
+  const fallback = small?.type === 'image/webp' ? { ...original, srcSet: small.srcSet } : original;
   const style = role === 'stage'
     ? { ...props.style, display: 'block', width: '100%', height: '100%', objectFit: 'cover' }
     : props.style;
@@ -37,7 +38,7 @@ export default function ProductImage({ productId, imageUrl, role, assetBaseUrl, 
     <picture style={{ display: 'contents' }}>
       <source {...source} />
       <img
-        {...original}
+        {...fallback}
         src={imageUrl}
         {...props}
         style={style}

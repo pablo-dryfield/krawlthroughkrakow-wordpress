@@ -1,0 +1,21 @@
+# Pub Crawl thumbnail encoding candidate
+
+This local candidate replaces the six existing small AVIF photo sets with smaller same-dimension encodes and adds optional small AVIF sources for the two WebP originals. All eight original photos, large candidates, crops, dimensions and colour profiles remain. The six old WebP thumbnail files remain the exact image fallbacks. The new sources apply only within media-query ranges where the declared thumbnail slot needs at most 480 physical pixels; larger or denser views keep their existing larger WebP choices. Unsupported AVIF browsers also keep those original choices. No stylesheet, font, price, booking callback, form, consent or attribution source changes.
+
+The 24 selected files reproduce exactly with Pillow12.3.0/libavif1.4.2/libwebp1.6.0. Independent decoded RGB comparisons against the exact original Lanczos resize find no lower PSNR than each accepted same-size thumbnail. This measures a pixel difference, not universal perceived quality. All eight 240px before/after pairs were inspected with no obvious framing/content/quality regression. Browser fallback, interaction and native performance acceptance remain separate.
+
+| Width | Accepted eight-image total | Candidate total | Reduction |
+| --- | ---: | ---: | ---: |
+| 160px | 40,571 B | 33,837 B | 16.60% |
+| 240px | 73,619 B | 59,563 B | 19.09% |
+| 480px | 214,222 B | 175,971 B | 17.86% |
+
+The optional `avifVariants` extension preserves schema1 and the original WebP metadata. An absent or malformed extension cannot suppress valid existing WebP candidates. `ProductImage` uses the independently checked modern source while retaining the complete original small/large WebP srcset on its image fallback. The NYE native-media branch remains unchanged. Media conditions derive from the existing responsive slot sizes; changing those sizes disables this optional source until reviewed.
+
+`tools/prepare-product-thumbnail-codec.py --originals <reviewed-original-directory>` reproduces the current outputs. Its first local update uses `--update-reviewed-thumbnails`, permitting only three pinned preceding generated metadata files. All original thumbnail files remain immutable. The new generator validates the accepted baseline files directly: rerunning the historical generator against the newer, smaller main-photo AVIF incorrectly compares an old thumbnail with a later large-image revision. The first local attempt stopped on that historical input mismatch before writing outputs. No image-quality check was relaxed.
+
+The canonical build updates only the necessary client/template bindings. Exact inverses restore the preceding complete PHP thumbnail method and catalogue renderer before the existing whole-class checks. Two negative cases reject unknown helper bindings or unrelated method changes. Historical whole-class hashes, the original main/callback inverse and all production/private eligibility boundaries remain. The first focused test run retained failures in older pinned bindings; the corrected run passes all46 product/source cases. All240 frontend cases, five actual thumbnail/PHP recovery tests and three cache-version tests pass at their recorded local scopes.
+
+Pending: actual browser gallery/focus/resize/DPR/no-JavaScript checks; AVIF-disabled and decoding-error fallbacks; metadata/provider/private-protocol checks; matched mobile/desktop speed measurements; the guarded staging transaction, independent readback/cache checks, both roadmap/report updates and normal PR/main closure. No new staging or production delivery is claimed. Roadmaps remain revision229 /149 staging deliveries /11 production releases /163 records /programme36 /fully accepted0of143. The original Pub Crawl TBT238ms/score94 and desktop-relative LCP gaps remain until fresh measurements prove otherwise.
+
+Private evidence: `product-initial-data-study-20261207/thumbnail-all-widths-study-v1/INDEPENDENT-READINESS-v1.json`, the 240px contact sheet, source baseline copies and `THUMBNAIL-*-v1/v2.log` under the existing private site-speed evidence directory. Rejected startup/CSS/containment/font studies remain unadopted. Production/accounts/Cloudflare rules, Store JSON's pending shared-backend decision, D08, discarded choices, every recovery archive and original worktrees remain protected.

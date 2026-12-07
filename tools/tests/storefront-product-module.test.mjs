@@ -34,12 +34,26 @@ test('both complete source inverses retain the classic main, business callbacks 
   assert.equal(inverseProductClient(source.code, source.recipe), source.original);
   assert.equal(sha(source.original), 'c08657dd4ed7cc5dd8630f0343fb1153b40a807d23fd6cc50346f5b84e9ccea2');
   assert.equal(sha(await readFile(join(plugin, 'assets/storefront.js'))), manifest.classicSHA256);
-  assert.equal(manifest.classicSHA256, 'd91dfcc288598b6d9bef80600a7ea472d385f3cd4524b9ccc292b3910e8eb0e2');
+  assert.equal(manifest.classicSHA256, '7e875181db09672f4ba2686c71fb378549db37d51bd705d3d25beccd4d747349');
   const helper = sha(await readFile(join(plugin, 'includes/class-ktk-storefront-product-view.php')));
   const restored = await inverseProductModuleRoot(root,
     await readFile(join(plugin, 'includes/class-ktk-storefront.php'), 'utf8'), helper);
   assert(!restored.includes('product_module_asset'));
   assert(!restored.includes('product_module_script_tag'));
+});
+
+test('the thumbnail binding inverse rejects an unknown binding or any other method change', async () => {
+  const helper = sha(await readFile(join(plugin,'includes/class-ktk-storefront-product-view.php')));
+  const code = await readFile(join(plugin,'includes/class-ktk-storefront.php'),'utf8');
+  const binding = 'ead96fa7551ff1ce56973a4489160c23b9a80e2e4b106d26050798b47ce894d1';
+  assert.equal(code.split(binding).length,2);
+  await assert.rejects(inverseProductModuleRoot(root,code.replace(binding,'0'.repeat(64)),helper));
+  const start = code.indexOf('public static function product_thumbnail_images()');
+  const end = code.indexOf('public static function staging_ga4_purchase_config()',start);
+  const method = code.slice(start,end);
+  assert.equal(method.split('filesize( $file ) > 16384').length,2);
+  const changed = code.slice(0,start)+method.replace('filesize( $file ) > 16384','filesize( $file ) > 16385')+code.slice(end);
+  await assert.rejects(inverseProductModuleRoot(root,changed,helper));
 });
 
 test('the compiled graph has one versioned entry identity and the complete original on-demand engine', async () => {
