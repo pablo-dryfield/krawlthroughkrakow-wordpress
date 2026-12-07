@@ -72,19 +72,37 @@
     {
       "file": "staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront.php",
       "beforeSHA256": "e6aa73b9381d38abb365cd5e76364ccc5603cdfa546eed88df957ed2b4436240",
-      "afterSHA256": "d5d73ab33a6e29cfb8a8cb44f4b9f590a8b8f65ab45b13fde8855765372dccde",
+      "afterSHA256": "bbcbfac7bbefd88c0c67262ffb789b859efaf07975648a5d533838d700320e6a",
       "operations": [
         {
-          "start": 6866,
-          "afterStart": 6866,
+          "start": 6868,
+          "afterStart": 6868,
           "before": "",
-          "after": "\t\tif ( class_exists( 'KTK_Storefront_Catalog_View' ) && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_query_cache_bypass' ) )\n\t\t\t&& KTK_Storefront_Catalog_View::product_query_cache_bypass() ) {\n\t\t\tif ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }\n\t\t\tnocache_headers();\n\t\t\tif ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }\n\t\t}\n\n"
+          "after": "if ( class_exists( 'KTK_Storefront_Catalog_View' ) && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_query_cache_bypass' ) )\n\t\t\t&& KTK_Storefront_Catalog_View::product_query_cache_bypass() ) {\n\t\t\tif ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }\n\t\t\tnocache_headers();\n\t\t\tif ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }\n\t\t}\n\n\t\t"
         },
         {
-          "start": 7476,
-          "afterStart": 7863,
+          "start": 7475,
+          "afterStart": 7862,
           "before": "",
-          "after": "\t\t\tif ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }\n"
+          "after": "\n\t\t\tif ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }"
+        },
+        {
+          "start": 39397,
+          "afterStart": 39858,
+          "before": " ",
+          "after": "\n\t\t\t\t"
+        },
+        {
+          "start": 39402,
+          "afterStart": 39867,
+          "before": "",
+          "after": " ("
+        },
+        {
+          "start": 39457,
+          "afterStart": 39924,
+          "before": "",
+          "after": ") || KTK_Storefront_Catalog_View::product_attribution_request_eligible() "
         }
       ]
     }

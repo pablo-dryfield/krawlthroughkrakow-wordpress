@@ -716,7 +716,8 @@ final class KTK_Storefront {
 	/** The first-party transform already omits this exact empty legacy integration. */
 	public static function dequeue_empty_product_forms() {
 		try {
-			if ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! KTK_Storefront_Catalog_View::product_request_eligible()
+			if ( ! class_exists( 'KTK_Storefront_Catalog_View' )
+				|| ! ( KTK_Storefront_Catalog_View::product_request_eligible() || KTK_Storefront_Catalog_View::product_attribution_request_eligible() )
 				|| ! defined( 'KTK_FIRST_PARTY_CONSENT' ) || KTK_FIRST_PARTY_CONSENT !== true
 				|| ! function_exists( 'ktk_consent_request_scope' ) || ! ktk_consent_request_scope()
 				|| ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready()

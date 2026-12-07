@@ -13,6 +13,32 @@ function run(cases){
  return result.rows;
 }
 const keys=['utm_source','utm_medium','utm_campaign','utm_id','utm_term','utm_content','ad_id','gclid','gbraid','wbraid','fbclid'];
+function forms(cases){
+ const path=fileURLToPath(new URL('./storefront-product-forms-fixture.php',import.meta.url));
+ const result=JSON.parse(execFileSync(process.env.PHP_BINARY||'php',[path],{input:JSON.stringify(cases),encoding:'utf8'}));
+ assert.deepEqual(result.requests,[]);assert.deepEqual(result.transients,[]);
+ for(const row of result.rows){assert(row.idempotent);assert(row.registrationsAndInputsExact);}
+ return result.rows;
+}
+test('campaign-first Pub Crawl retains the clean empty-form dequeue without deleting dependencies',()=>{
+ const cases=[{},...keys.map(key=>({raw:key+'=fixture'})),{raw:'utm_source=google&utm_medium=cpc&ad_id=9876543210123456789'},
+  {raw:'gclid=fixture',queue:['ktk-storefront','iubenda-forms','another-consumer']}];
+ const rows=forms(cases);
+ for(let i=0;i<rows.length;i++){assert(rows[i].removed);assert.deepEqual(rows[i].queue,i===rows.length-1?['ktk-storefront','another-consumer']:['ktk-storefront']);}
+});
+test('ambiguous and private campaign requests retain the registered legacy integration',()=>{
+ const cases=[{raw:'utm_source=x&utm_source=y'},{raw:'book=1'},{raw:'gclid=fixture',cookies:{saved:'1'}},
+  {raw:'gclid=fixture',server:{HTTP_AUTHORIZATION:'0'}},{raw:'gclid=fixture',server:{HTTP_ORIGIN:'https://example.com'}},
+  {raw:'gclid=fixture',server:{REQUEST_METHOD:'POST'}},{raw:'gclid=fixture',slug:'nye-pub-crawl-32'},
+  {raw:'gclid=fixture',home:'https://krawlthroughkrakow.com/'},{raw:'gclid=fixture',admin:true},{raw:'gclid=fixture',logged:true}];
+ for(const row of forms(cases)){assert(!row.removed);assert.deepEqual(row.queue,['ktk-storefront','iubenda-forms']);}
+});
+test('nonempty or changed integration and unavailable consent retain all original queues',()=>{
+ const cases=[{asset:{extra:{data:'var iubFormParams = ["real-form"];',group:1}}},{asset:{ver:'new-version'}},
+  {asset:{deps:['different']}},{asset:{src:'https://example.com/changed.js'}},{consentScopeMissing:true},{consentBundleMissing:true},
+  {queue:['ktk-storefront','iubenda-forms','iubenda-cons-cdn']},{queue:['ktk-storefront','iubenda-forms','iubenda-cons']}];
+ for(const raw of ['','gclid=fixture'])for(const row of forms(cases.map(c=>({...c,raw}))))assert(!row.removed);
+});
 test('all supported attribution aliases retain raw globals and share the Pub Crawl presentation/module decision',()=>{
  const cases=keys.map(key=>({raw:key+'=fixture%20value'}));
  cases.push({raw:'utm_source=google&utm_medium=cpc&utm_term=pub+crawl&ad_id=123&gclid=synthetic-fixture'},
