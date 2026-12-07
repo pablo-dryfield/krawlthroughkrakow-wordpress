@@ -5,6 +5,8 @@ import { getCountryOptions, getRegionName, cartDateFormatter } from './booking-f
 import { getProductContent } from './product-content';
 import CatalogView, { FEATURED_CATALOG_NAMES } from './CatalogView';
 import ProductImage from './ProductImage';
+import ProductView, { PublicProductBooking } from './ProductView';
+import { readInitialProduct, prepareProductHydration, prepareProductFallback } from './initial-product';
 import { publicProductRequest } from './public-product-api';
 import { responsiveCatalogImage, catalogCoverImage } from './responsive-catalog-images';
 import { responsiveCatalogAVIF } from './responsive-catalog-avif';
@@ -85,7 +87,8 @@ function normalizeRoutePath(value) {
 }
 
 const publicResponsesEnabled = Boolean(document.getElementById('ktk-storefront-public-content')
-  || document.getElementById('ktk-storefront-root')?.getAttribute('data-ktk-catalog-hydration') === '1');
+  || document.getElementById('ktk-storefront-root')?.getAttribute('data-ktk-catalog-hydration') === '1'
+  || document.getElementById('ktk-storefront-root')?.getAttribute('data-ktk-product-hydration') === '1');
 const initialMissingProductPath = document.querySelector('#ktk-storefront-public-content [data-public-error="not-found"]')
   ? normalizeRoutePath(config.path) || null : null;
 
@@ -809,11 +812,11 @@ function Catalog({ navigate }) {
 }
 
 function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact }) {
-  const [state, setState] = useState({
-    loading: true,
-    product: null,
-    cancellationPolicy: null,
-    error: '',
+  const [state, setState] = useState(() => {
+    const initial = readInitialProduct(document, window.location, config);
+    return initial && initial.product.slug === normalizeRoutePath(slug)
+      ? { loading: false, product: initial.product, cancellationPolicy: initial.cancellationPolicy, error: '', initialPending: true }
+      : { loading: true, product: null, cancellationPolicy: null, error: '' };
   });
   const [attempt, setAttempt] = useState(0);
   const [activeImage, setActiveImage] = useState(0);
@@ -826,7 +829,9 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
   useEffect(() => {
     const controller = new AbortController();
     const productSlug = normalizeRoutePath(slug);
-    setState({ loading: true, product: null, cancellationPolicy: null, error: '' });
+    setState(current => current.initialPending && current.product?.slug === productSlug
+      ? current
+      : { loading: true, product: null, cancellationPolicy: null, error: '' });
     if (initialMissingProductPath && productSlug === initialMissingProductPath) {
       setState({ loading: false, product: null, cancellationPolicy: null, error: '' });
       return () => controller.abort();
@@ -878,16 +883,16 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
   }, [slug]);
 
   useEffect(() => {
-    if (!state.product) return;
+    if (!state.product || state.initialPending) return;
     trackJourney('product_viewed', {
       productId: state.product.id,
       productSlug: state.product.slug,
       productName: state.product.name,
     });
-  }, [state.product]);
+  }, [state.product, state.initialPending]);
 
   useEffect(() => {
-    if (!state.product) return undefined;
+    if (!state.product || state.initialPending) return undefined;
     const bookingSection = document.getElementById('build-your-booking');
     if (!bookingSection || typeof IntersectionObserver === 'undefined') return undefined;
     let recorded = false;
@@ -902,10 +907,10 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
     }, { threshold: 0.2 });
     observer.observe(bookingSection);
     return () => observer.disconnect();
-  }, [state.product]);
+  }, [state.product, state.initialPending]);
 
   useEffect(() => {
-    if (state.loading || !state.product) return undefined;
+    if (state.loading || !state.product || state.initialPending) return undefined;
 
     const bookQuery = new URLSearchParams(window.location.search).get('book');
     const bookHash = window.location.hash.toLowerCase();
@@ -924,7 +929,7 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [state.loading, state.product, slug]);
+  }, [state.loading, state.product, state.initialPending, slug]);
 
   if (state.missingPath === normalizeRoutePath(slug) || (initialMissingProductPath && normalizeRoutePath(slug) === initialMissingProductPath)) return <ProductNotFound />;
   if (state.loading) return <Loading />;
@@ -933,169 +938,8 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
   const product = state.product;
   const hasGallery = content.gallery.length > 0;
 
-  return (
-    <main className="ktk-detail">
-      <nav className="ktk-detail__nav" aria-label="Product navigation">
-        <StorefrontLink className="ktk-back" navigate={navigate}>
-          <span aria-hidden="true">{'\u2190'}</span> All experiences
-        </StorefrontLink>
-        <span>Local crew. Secure booking.</span>
-      </nav>
-
-      <header className="ktk-detail__hero">
-        <div className="ktk-detail__intro">
-          <h1>{product.name}</h1>
-          <p>{content.summary}</p>
-        </div>
-        {!content.pastCampaign && <div className="ktk-detail__starting-price">
-          <span>From</span>
-          <strong>{money.format(basePrice)}</strong>
-          <small>per person</small>
-        </div>}
-      </header>
-
-      <div className="ktk-detail__layout">
-        <div className="ktk-detail__main">
-          <section className="ktk-gallery" aria-label={`${product.name} gallery`}>
-            <div className="ktk-gallery__stage">
-              {hasGallery ? (
-                <ProductImage
-                  productId={product.id}
-                  imageUrl={content.gallery[activeImage]}
-                  role="stage"
-                  assetBaseUrl={config.assetBaseUrl}
-                  modernEnabled={config.publicGalleryAvif}
-                  nativeMedia={config.publicProductMedia}
-                  alt={`${product.name} experience`}
-                  decoding="async"
-                  fetchPriority="high"
-                />
-              ) : (
-                <ProductArt product={product} index={product.id} />
-              )}
-              <span>{String(activeImage + 1).padStart(2, '0')} / {String(Math.max(content.gallery.length, 1)).padStart(2, '0')}</span>
-            </div>
-            {content.gallery.length > 1 && (
-              <div className="ktk-gallery__thumbs">
-                {content.gallery.map((image, index) => (
-                  <button
-                    className={index === activeImage ? 'is-active' : ''}
-                    type="button"
-                    key={image}
-                    onClick={() => setActiveImage(index)}
-                    aria-label={`Show image ${index + 1}`}
-                    aria-pressed={index === activeImage}
-                  >
-                    <ProductImage
-                      productId={product.id}
-                      imageUrl={image}
-                      role="thumbnail"
-                      assetBaseUrl={config.assetBaseUrl}
-                      modernEnabled={config.publicGalleryAvif}
-                      nativeMedia={config.publicProductMedia}
-                      thumbnailImages={config.publicGalleryThumbnails}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      fetchPriority="low"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
-          </section>
-
-          {content.description && (
-            <section className="ktk-product-story">
-              <div>
-                <p className="ktk-eyebrow">The experience</p>
-                <h2>Organised chaos,<br />handled locally.</h2>
-              </div>
-              <p>{content.description}</p>
-            </section>
-          )}
-
-          {content.highlights.length > 0 && (
-            <section className="ktk-inclusions">
-              <p className="ktk-eyebrow ktk-inclusions__heading">{content.pastCampaign ? `${content.pastCampaign.lastDates[0].slice(0, 4)} inclusions` : 'Inclusions'}</p>
-              <div className="ktk-highlights">
-                {content.highlights.map((highlight, index) => (
-                  <article key={highlight}>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <p className="ktk-highlights__text">{highlight}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {(content.meetingPoint || content.importantInformation.length > 0) && (
-            <section className="ktk-practical-info" aria-label="Important product information">
-              {content.meetingPoint && (
-                <div className="ktk-practical-info__section ktk-practical-info__section--meeting">
-                  <p className="ktk-eyebrow">{content.pastCampaign ? `${content.pastCampaign.lastDates[0].slice(0, 4)} meeting point` : 'Meeting point'}</p>
-                  {content.meetingPoint.name && <h2>{content.meetingPoint.name}</h2>}
-                  {content.meetingPoint.address && <p>{content.meetingPoint.address}</p>}
-                  {content.meetingPoint.instructions && (
-                    <strong>{content.meetingPoint.instructions}</strong>
-                  )}
-                  {content.meetingPoint.mapUrl && (
-                    <a href={content.meetingPoint.mapUrl} target="_blank" rel="noreferrer">
-                      Open in Google Maps <span aria-hidden="true">{'â†—'}</span>
-                    </a>
-                  )}
-                </div>
-              )}
-              {content.importantInformation.length > 0 && (
-                <div className="ktk-practical-info__section ktk-practical-info__section--important">
-                  <p className="ktk-eyebrow">Important information</p>
-                  <ul>
-                    {content.importantInformation.map((item) => <li key={item}>{item}</li>)}
-                  </ul>
-                </div>
-              )}
-            </section>
-          )}
-
-          {state.cancellationPolicy && (
-            <section className="ktk-cancellation-policy">
-              <details>
-                <summary className="ktk-cancellation-policy__toggle">
-                  <span className="ktk-cancellation-policy__heading">
-                    <span className="ktk-eyebrow">Booking terms</span>
-                    <span className="ktk-cancellation-policy__title" role="heading" aria-level="2">
-                      {state.cancellationPolicy.title}
-                    </span>
-                  </span>
-                  <span className="ktk-cancellation-policy__icon" aria-hidden="true" />
-                </summary>
-                <div className="ktk-cancellation-policy__content">
-                  {state.cancellationPolicy.summary && <p>{state.cancellationPolicy.summary}</p>}
-                  {Array.isArray(state.cancellationPolicy.items)
-                    && state.cancellationPolicy.items.length > 0 && (
-                    <div className="ktk-cancellation-policy__items">
-                      {state.cancellationPolicy.items.map((item) => (
-                        <article key={`${item.title}-${item.description}`}>
-                          <strong>{item.title}</strong>
-                          <p>{item.description}</p>
-                        </article>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </details>
-            </section>
-          )}
-        </div>
-        {content.pastCampaign ? (
-          <aside className="ktk-public-booking ktk-past-campaign" aria-label="Past event">
-            <h2>{content.pastCampaign.label}</h2>
-            <p>{content.pastCampaign.nextDates}</p>
-            <StorefrontLink className="ktk-commerce__primary" path="pub-crawl-28" navigate={navigate}>
-              <span>View regular Pub Crawl</span><span aria-hidden="true">{'\u2197'}</span>
-            </StorefrontLink>
-          </aside>
-        ) : <aside id="build-your-booking" className="ktk-booking" aria-label="Configure this experience">
+  const booking = content.pastCampaign ? null : state.initialPending
+    ? <PublicProductBooking contactUrl={new URL('contact/', config.siteUrl).href} /> : (
           <ProductConfigurator
             product={product}
             initialItem={[...cart].reverse().find(item => Number(item.productId) === Number(product.id)) || null}
@@ -1138,9 +982,24 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
             onJourneyEvent={trackJourney}
             onAvailabilityRedirect={(availability) => followAvailabilityRedirect(availability, navigate)}
           />
-        </aside>}
-      </div>
-    </main>
+  );
+  return (
+    <ProductView
+      product={product}
+      content={content}
+      basePrice={basePrice}
+      cancellationPolicy={state.cancellationPolicy}
+      activeImage={activeImage}
+      setActiveImage={setActiveImage}
+      navigate={navigate}
+      money={money}
+      config={config}
+      StorefrontLink={StorefrontLink}
+      ProductArt={ProductArt}
+      booking={booking}
+      semanticHeadings={Boolean(state.initialPending)}
+      bookingClassName={state.initialPending ? 'ktk-public-booking' : 'ktk-booking'}
+    />
   );
 }
 
@@ -2704,8 +2563,14 @@ function canHydrateCatalog() {
   try { window.localStorage.getItem(CART_SESSION_STORAGE_KEY); return true; }
   catch { return false; }
 }
-if (canHydrateCatalog()) {
+function canHydrateProduct() {
+  if (!readInitialProduct(document, window.location, config)) return false;
+  try { window.localStorage.getItem(CART_SESSION_STORAGE_KEY); return true; }
+  catch { return false; }
+}
+if (canHydrateCatalog() || canHydrateProduct()) {
   prepareCatalogHydration(storefrontRoot);
+  prepareProductHydration(storefrontRoot);
   const initialCart = loadCart();
   const cartBadge = storefrontRoot.querySelector('.ktk-cart-link span');
   const cartControl = storefrontRoot.querySelector('.ktk-cart-link');
@@ -2714,13 +2579,16 @@ if (canHydrateCatalog()) {
   hydrateRoot(storefrontRoot, <App initialCart={initialCart} />);
 } else {
   // Unknown/query/hash states retain the existing public fallback and CSR path.
-  if (storefrontRoot?.getAttribute('data-ktk-catalog-hydration') === '1') {
+  if (storefrontRoot?.getAttribute('data-ktk-catalog-hydration') === '1'
+    || storefrontRoot?.getAttribute('data-ktk-product-hydration') === '1') {
+    prepareProductFallback(storefrontRoot);
     const fallback = document.createElement('div');
     fallback.id = 'ktk-storefront-public-content';
     while (storefrontRoot.firstChild) fallback.append(storefrontRoot.firstChild);
     storefrontRoot.before(fallback);
     storefrontRoot.hidden = true;
     storefrontRoot.removeAttribute('data-ktk-catalog-hydration');
+    storefrontRoot.removeAttribute('data-ktk-product-hydration');
   }
   createRoot(storefrontRoot).render(<App />);
 }

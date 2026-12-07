@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "originalRootSHA256": "2ab1e77a868ec6cc58ce62a02bc0a4a02f3b9f116e840d6c730b2bf393813212",
+  "originalHelperSHA256": "43fc22c8cfa3ad10ba41cb9651c459397408015c7d8d1756a3db5c7564799b0a",
+  "operations": [
+    {
+      "before": "\t\tadd_filter( 'script_loader_src', array( __CLASS__, 'catalog_jquery_src' ), 10, 2 );",
+      "after": "\t\tadd_filter( 'script_loader_src', array( __CLASS__, 'catalog_jquery_src' ), 10, 2 );\r\n\t\tadd_filter( 'script_loader_tag', array( __CLASS__, 'product_module_script_tag' ), 10, 3 );",
+      "index": 1672
+    },
+    {
+      "before": "\t/** Optional source-bound initial product; unknown or production requests keep the original output. */",
+      "after": "\t/** Exact optional modules; unsupported core/private requests keep the classic client. */\n\tprivate static function product_module_asset() {\n\t\tif ( home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'\n\t\t\t|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'\n\t\t\t|| ! class_exists( 'WP_HTML_Tag_Processor' ) || ! method_exists( 'WP_HTML_Tag_Processor', 'get_token_type' ) ) { return null; }\n\t\t$file = __DIR__ . '/class-ktk-storefront-product-view.php';\n\t\t$expected = '43fc22c8cfa3ad10ba41cb9651c459397408015c7d8d1756a3db5c7564799b0a'; // Generated product-module binding.\n\t\tif ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536\n\t\t\t|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }\n\t\ttry {\n\t\t\trequire_once $file;\n\t\t\treturn is_callable( array( 'KTK_Storefront_Product_View', 'client_asset' ) ) ? KTK_Storefront_Product_View::client_asset() : null;\n\t\t} catch ( Throwable $error ) { return null; }\n\t}\n\n\t/** Preserve the native tag's nonce/other attributes and one query-free module identity. */\n\tpublic static function product_module_script_tag( $tag, $handle, $src = '' ) {\n\t\tif ( 'ktk-storefront' !== $handle ) { return $tag; }\n\t\t$asset = self::product_module_asset();\n\t\tif ( ! is_string( $asset ) ) { return $tag; }\n\t\t// WordPress passes translations, inline configuration, the loader and\n\t\t// trailing inline scripts together. Only the single owned external tag\n\t\t// may change; its neighbouring configuration must execute as before.\n\t\t$probe = new WP_HTML_Tag_Processor( $tag ); $matches = 0;\n\t\twhile ( $probe->next_tag( 'SCRIPT' ) ) {\n\t\t\tif ( 'ktk-storefront-js' !== $probe->get_attribute( 'id' ) ) { continue; }\n\t\t\t$src_value = $probe->get_attribute( 'src' );\n\t\t\tif ( ! is_string( $src_value ) || '' === $src_value ) { return $tag; }\n\t\t\t$matches++;\n\t\t}\n\t\tif ( 1 !== $matches ) { return $tag; }\n\t\t$processor = new WP_HTML_Tag_Processor( $tag );\n\t\twhile ( $processor->next_tag( 'SCRIPT' ) ) {\n\t\t\tif ( 'ktk-storefront-js' !== $processor->get_attribute( 'id' ) ) { continue; }\n\t\t\t$processor->set_attribute( 'type', 'module' );\n\t\t\t$processor->set_attribute( 'src', KTK_STOREFRONT_URL . 'assets/' . $asset );\n\t\t\treturn $processor->get_updated_html();\n\t\t}\n\t\treturn $tag;\n\t}\n\n\t/** Optional source-bound initial product; unknown or production requests keep the original output. */",
+      "index": 26233
+    },
+    {
+      "before": "\t\t$js_version = self::asset_version( $asset_dir . 'storefront.js' );",
+      "after": "\t\t$js_version = self::asset_version( $asset_dir . 'storefront.js' );\r\n\t\t$product_module = self::product_module_asset();",
+      "index": 31248
+    },
+    {
+      "before": "\t\t\t$asset_url . 'storefront.js',",
+      "after": "\t\t\t$asset_url . ( is_string( $product_module ) ? $product_module : 'storefront.js' ),",
+      "index": 31961
+    },
+    {
+      "before": "\t\t\t$js_version,",
+      "after": "\t\t\tis_string( $product_module ) ? null : $js_version,",
+      "index": 32059
+    },
+    {
+      "before": "\t\t$excluded[] = 'ktk-storefront/assets/storefront.js';",
+      "after": "\t\t$excluded[] = 'ktk-storefront/assets/storefront.js';\r\n\t\t$excluded[] = 'ktk-storefront/assets/storefront-product-';\r\n\t\t$excluded[] = 'ktk-storefront/assets/storefront-booking-';",
+      "index": 58197
+    }
+  ]
+}

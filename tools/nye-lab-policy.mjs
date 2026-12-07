@@ -21,6 +21,8 @@ export function nyeLabClassification(raw, method, type, target) {
   // Google SDK endpoints61/56 send destination/page/sequence diagnostics as an
   // image. Keep the observed gateway telemetry blocked, not a required asset.
   if (u.origin === ORIGIN && ['/9z78/td', '/9z78/a'].includes(u.pathname) && type === 'image') return 'blocked-collection';
+  // The same observed destination diagnostic can use Google's direct endpoint.
+  if (u.origin === 'https://www.googletagmanager.com' && u.pathname === '/td' && type === 'image') return 'blocked-collection';
   // Measure the real static SDK, while still blocking its /cdn-cgi/rum writes.
   // This precedes the general beacon/collection deny, which previously hid it.
   if (u.origin === 'https://static.cloudflareinsights.com' && type === 'script'
