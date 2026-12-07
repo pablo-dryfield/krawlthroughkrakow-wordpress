@@ -418,7 +418,7 @@ final class KTK_Storefront {
 			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
 			|| ! class_exists( 'WP_HTML_Tag_Processor' ) || ! method_exists( 'WP_HTML_Tag_Processor', 'get_token_type' ) ) { return null; }
 		$file = __DIR__ . '/class-ktk-storefront-product-view.php';
-		$expected = 'e733ffde1ad50777d35aad66ebeedae400b03297bb5a2a0e21a44963070f998b'; // Generated product-module binding.
+		$expected = '20bbef77629d96a3d03efc9e14162c6e05010864977626f20085f9db3ab7a4b8'; // Generated product-module binding.
 		if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536
 			|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }
 		try {
@@ -458,7 +458,7 @@ final class KTK_Storefront {
 		if ( home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
 			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/' ) { return null; }
 		$file = __DIR__ . '/class-ktk-storefront-product-view.php';
-		$expected = 'e733ffde1ad50777d35aad66ebeedae400b03297bb5a2a0e21a44963070f998b'; // Generated product-view binding.
+		$expected = '20bbef77629d96a3d03efc9e14162c6e05010864977626f20085f9db3ab7a4b8'; // Generated product-view binding.
 		if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536
 			|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }
 		try {

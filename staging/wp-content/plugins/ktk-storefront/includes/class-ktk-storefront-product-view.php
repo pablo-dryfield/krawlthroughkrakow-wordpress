@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** Source-bound initial public presentation. Fresh API data still authorises booking. */
 final class KTK_Storefront_Product_View {
-    const MANIFEST_SHA256 = '2428e163f4a88796ead258c94255689252d0c693974cc92a047d9c9af58a5c9a';
+    const MANIFEST_SHA256 = '91ccb693db6bdc419b97e55edf1a2cf10d1cda1864c1643b043b76e612841f5c';
 
     private static function eligible() {
         return home_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'

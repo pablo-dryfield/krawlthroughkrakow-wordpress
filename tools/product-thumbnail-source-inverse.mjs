@@ -22,8 +22,8 @@ export async function inverseThumbnailRootBinding(root, code) {
 
 export async function inverseThumbnailCatalogBinding(root, code) {
   const client = await readFile(join(root,prefix,'assets/storefront.js'));
-  assert.equal(sha(client),'a3e6590f40aad2d920e4671b1ddb8084c8dadfc0b21ccb60f707b08f4f899de2');
-  assert.equal(client.length,281403);
+  assert.equal(sha(client),'87a91030acbabd3e5e92f65b14735af6ae127816e9b3fe75574cd419dd24496d');
+  assert.equal(client.length,281526);
   assert.equal(code.split(sha(client)).length,4);
   assert.equal(code.split(String(client.length)).length,4);
   const original = code.replaceAll(sha(client),'d91dfcc288598b6d9bef80600a7ea472d385f3cd4524b9ccc292b3910e8eb0e2')
