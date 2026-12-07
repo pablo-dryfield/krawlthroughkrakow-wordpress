@@ -164,4 +164,34 @@ $nye_preload = ktk_pages_image_preload_html(array('key'=>'new-years-eve'));
 check(substr_count($nye_preload, 'rel="preload"') === 3 && substr_count($nye_preload, 'fetchpriority="high"') === 3, 'Only the hero photograph gets the three mutually exclusive priority hints');
 check(str_contains($nye_preload, '(max-width: 480px)') && str_contains($nye_preload, '(min-width: 481px) and (max-width: 767px)') && str_contains($nye_preload, '(min-width: 768px)') && str_contains($nye_preload, 'nye-fireworks-phone-824-d54967326841.avif') && !str_contains($nye_preload, 'image/webp'), 'Phone crop and original wider AVIF hints preserve breakpoints without duplicating fallback downloads');
 check(ktk_pages_image_preload_html(array('key'=>'how-to-join')) === '' && ktk_pages_image_preload_html(array()) === '', 'No image preload on other pages');
+// Real How to Join source/route boundary and complete body inverse.
+$nav_context = array($home, $GLOBALS['site'] ?? null, $_SERVER, $_GET);
+$home = 'https://krawlthroughkrakow.com/staging'; $GLOBALS['site'] = $home;
+$_SERVER['REQUEST_METHOD'] = 'GET'; $_SERVER['REQUEST_URI'] = '/staging/about-us/how-to-join/'; $_SERVER['QUERY_STRING'] = ''; $_GET = array();
+$nav_page = require $asset . 'pages/how-to-join.php';
+$nav_body = '<header id="main-header"><div id="et-top-navigation"><ul id="top-menu"></ul><ul id="mobile_menu"></ul></div></header><main>Original content</main>';
+$nav_result = ktk_pages_how_to_join_navigation_body($nav_body, $nav_page);
+check($nav_result !== $nav_body && substr_count($nav_result, 'id="ktk-how-to-join-early-navigation"') === 1, 'Current complete How to Join sources select one early initializer');
+check(preg_replace('~<script id="ktk-how-to-join-early-navigation"[^>]*>.*?</script>~s', '', $nav_result) === $nav_body, 'Complete body inverse; every original byte remains');
+check(ktk_pages_how_to_join_navigation_body($nav_result, $nav_page) === $nav_result, 'Early navigation is idempotent');
+check(str_contains($nav_result, 'nowprocket data-cfasync="false"') && !str_contains($nav_result, "document.addEventListener('DOMContentLoaded',initialize,{once:true})"), 'Initial layout runs after the header; original event listeners retain their normal runtime ordering');
+foreach (array('key', 'route', 'main_file', 'shell_file', 'css') as $field) { $wrong = $nav_page; $wrong[$field] = 'unreviewed'; check(ktk_pages_how_to_join_navigation_body($nav_body, $wrong) === $nav_body, 'Unknown How to Join metadata retains original body: ' . $field); }
+$home = 'https://krawlthroughkrakow.com'; $GLOBALS['site'] = $home;
+check(ktk_pages_how_to_join_navigation_body($nav_body, $nav_page) === $nav_body, 'This enhancement is inactive in production');
+$home = 'https://krawlthroughkrakow.com/staging'; $GLOBALS['site'] = $home;
+$_SERVER['REQUEST_METHOD'] = 'POST'; check(ktk_pages_how_to_join_navigation_body($nav_body, $nav_page) === $nav_body, 'No POST enhancement'); $_SERVER['REQUEST_METHOD'] = 'GET';
+$_SERVER['QUERY_STRING'] = 'preview=1'; check(ktk_pages_how_to_join_navigation_body($nav_body, $nav_page) === $nav_body, 'Query-bearing context retains normal original navigation'); $_SERVER['QUERY_STRING'] = '';
+foreach (array(str_replace('id="main-header"', 'id="other-header"', $nav_body), $nav_body . '<header id="main-header"></header>', str_replace('id="mobile_menu"', 'id="other-menu"', $nav_body)) as $wrong) { check(ktk_pages_how_to_join_navigation_body($wrong, $nav_page) === $wrong, 'Incomplete or duplicate header is not enhanced'); }
+check(ktk_pages_how_to_join_navigation_body(null, $nav_page) === null && ktk_pages_how_to_join_navigation_body($nav_body, null) === $nav_body, 'Unexpected input types remain untouched');
+$untouched_navigation_routes = 0;
+foreach ($font_registry['routes'] as $entry) {
+    $other_page = require $asset . $entry['file'];
+    if ($other_page['key'] === 'how-to-join') { continue; }
+    check(ktk_pages_how_to_join_navigation_body($nav_body, $other_page) === $nav_body, 'Other registered page retains exact body: ' . $other_page['key']);
+    $untouched_navigation_routes++;
+}
+check($untouched_navigation_routes === 115, 'Complete other-route navigation census remains unchanged');
+list($home, $nav_site, $_SERVER, $_GET) = $nav_context;
+if ($nav_site === null) { unset($GLOBALS['site']); } else { $GLOBALS['site'] = $nav_site; }
+
 echo "Code page integration: {$checks}/{$checks} passed\n";

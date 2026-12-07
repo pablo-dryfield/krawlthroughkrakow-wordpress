@@ -67,6 +67,53 @@ function ktk_pages_font_preload_html($page, $asset_base) {
     return $html;
 }
 
+/** How to Join only: run the unchanged owner navigation after its complete header. */
+function ktk_pages_how_to_join_navigation_body($body, $page) {
+    if (!is_string($body) || !is_array($page) || ($page['key'] ?? '') !== 'how-to-join' ||
+        ($page['route'] ?? '') !== '/about-us/how-to-join/' || ($page['main_file'] ?? '') !== 'content/how-to-join.html' ||
+        ($page['shell_file'] ?? '') !== 'shells/80927ded8bef48a8392e.html' || ($page['css'] ?? '') !== 'styles/697861746ed85378a991.css' ||
+        home_url('/') !== 'https://krawlthroughkrakow.com/staging/' || site_url('/') !== 'https://krawlthroughkrakow.com/staging/' ||
+        !in_array($_SERVER['REQUEST_METHOD'] ?? '', array('GET', 'HEAD'), true) ||
+        !in_array($_SERVER['REQUEST_URI'] ?? '', array('/staging/about-us/how-to-join/', '/staging/about-us/how-to-join'), true) ||
+        !empty($_GET) || !empty($_SERVER['QUERY_STRING']) ||
+        (function_exists('is_admin') && is_admin()) || (function_exists('is_user_logged_in') && is_user_logged_in()) ||
+        str_contains($body, 'id="ktk-how-to-join-early-navigation"')) { return $body; }
+    $root = __DIR__ . '/ktk-code-pages-assets/';
+    $inputs = array('runtime.js' => '55fb53639bccccb926795164c2db72d6be04390dbf5c0d5a45633f776bc309ae','content/how-to-join.html' => 'fee36b073476b73b671718ddb5cfb0a373f67bd4febb64acf9961879d48c753d','shells/80927ded8bef48a8392e.html' => '80927ded8bef48a8392e434c1f4b2c630d8680feadc21f5165b679baa2c500a5','styles/697861746ed85378a991.css' => '697861746ed85378a99177a3d74808cc159366ea2b1e09954a6e9224196082cc');
+    foreach ($inputs as $name => $hash) {
+        $file = $root . $name;
+        if (!is_file($file) || is_link($file) || !hash_equals($hash, hash_file('sha256', $file))) { return $body; }
+    }
+    $runtime = file_get_contents($root . 'runtime.js');
+    $begin = '/* BEGIN owner progressive navigation */'; $finish = '/* END owner progressive navigation */';
+    if (!is_string($runtime) || substr_count($runtime, $begin) !== 1 || substr_count($runtime, $finish) !== 1) { return $body; }
+    $start = strpos($runtime, $begin) + strlen($begin); $end = strpos($runtime, $finish);
+    if ($end <= $start) { return $body; }
+    $navigation = substr($runtime, $start, $end - $start);
+    $deferred = "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();";
+    if (substr_count($navigation, $deferred) !== 1 || stripos($navigation, '</script') !== false) { return $body; }
+    $navigation = str_replace($deferred, 'initialize();', $navigation);
+    // Measure the initial layout early. Keep original event-handler ordering
+    // after the normal runtime has installed its base menu listeners.
+    $listener_marker = '  // The old ArrowDown handler selected the first item even when it was hidden.';
+    $update_marker = '  update();';
+    if (substr_count($navigation, $listener_marker) !== 1 || substr_count($navigation, $update_marker) !== 1) { return $body; }
+    $binding_start = strpos($navigation, $listener_marker); $binding_end = strpos($navigation, $update_marker, $binding_start);
+    if ($binding_end === false || $binding_end <= $binding_start) { return $body; }
+    $bindings = substr($navigation, $binding_start, $binding_end - $binding_start);
+    $bind = "  function bindAfterRuntime(){\n" . $bindings . "   update();\n  }\n" .
+        "  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindAfterRuntime,{once:true});else bindAfterRuntime();\n";
+    $navigation = substr($navigation, 0, $binding_start) . $bind . substr($navigation, $binding_end);
+
+    if (substr_count($body, '<header id="main-header"') !== 1 || substr_count($body, 'id="et-top-navigation"') !== 1 ||
+        substr_count($body, 'id="top-menu"') !== 1 || substr_count($body, 'id="mobile_menu"') !== 1) { return $body; }
+    $header = strpos($body, '<header id="main-header"'); $end = strpos($body, '</header>', $header);
+    if ($end === false) { return $body; }
+    $at = $end + strlen('</header>');
+    $script = '<script id="ktk-how-to-join-early-navigation" nowprocket data-cfasync="false">' . $navigation . '</script>';
+    return substr($body, 0, $at) . $script . substr($body, $at);
+}
+
 /** Slow first visits keep their visible fallback instead of moving text on font arrival. */
 function ktk_pages_nye_stable_variable_font_html($html, $page, $active) {
     if (true !== $active || ($page['key'] ?? '') !== 'new-years-eve' || !is_string($html) ||
@@ -294,7 +341,7 @@ add_action('template_redirect', function () {
 <body class="<?php echo esc_attr($page['body_class']); ?> ktk-code-page" data-ktk-page="<?php echo esc_attr($page['key'] ?? 'how-to-join'); ?>" data-ktk-form-token-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
     <a class="ktk-parity-skip-link" href="#main-content">Skip to content</a>
     <?php echo ktk_pages_required_body_open_html(); ?>
-    <?php echo ktk_pages_nye_bootstrap_body(ktk_pages_nojs_navigation_body(ktk_pages_static_body(), home_url('/')), $page); ?>
+    <?php echo ktk_pages_how_to_join_navigation_body(ktk_pages_nye_bootstrap_body(ktk_pages_nojs_navigation_body(ktk_pages_static_body(), home_url('/')), $page), $page); ?>
     <script src="<?php echo esc_url(ktk_pages_asset('runtime.js')); ?>" defer></script>
     <?php echo ktk_pages_captured_footer(); ?>
 </body>
