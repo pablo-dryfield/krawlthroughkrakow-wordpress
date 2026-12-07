@@ -23,6 +23,21 @@ test('all25 exact public staging metadata aliases are confined to their own sele
  }
 });
 
+test('production metadata aliases admit only their selected public read, with all write and cross-environment boundaries retained',()=>{
+ const selected=['/store2/',...publicProducts.map(slug=>'/store2/'+slug+'/')];
+ for(const path of selected){
+  const p=createSiteLabPolicy(inventory,'production',path),url=p.page+'data.json';
+  for(const method of['GET','HEAD'])for(const type of['fetch','xhr'])assert.equal(p.classify(url,method,type,p.page),'allowed-readonly-api');
+  for(const method of['POST','PUT','PATCH','DELETE','OPTIONS'])assert.equal(p.classify(url,method,'fetch',p.page),'blocked-write');
+  for(const type of['script','image','document','ping','eventsource','websocket'])assert.match(p.classify(url,'GET',type,p.page),/^blocked/);
+  for(const changed of[url+'?x=1',url+'#fragment',url+'/',url.replace('/store2/','/staging/store2/'),url.replace('https:','http:'),url.replace('krawlthroughkrakow.com','foreign.test')])assert.match(p.classify(changed,'GET','fetch',p.page),/^blocked/);
+  assert.match(p.classify(url,'GET','fetch',p.home),/^blocked/);
+  for(const otherPath of selected.filter(other=>other!==path)){
+   const other=createSiteLabPolicy(inventory,'production',otherPath);assert.match(other.classify(url,'GET','fetch',other.page),/^blocked/);
+  }
+ }
+});
+
 test('static HTML impostors and failed images are diagnosed without retaining cookies or query secrets',()=>{
  const url='https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/storefront.js?token=private';
  const d=staticAssetFailure(url,'script',200,{'Content-Type':'text/html','CF-Ray':'public-colo','Set-Cookie':'must not retain'},{Accept:'*/*',Cookie:'must not retain',Authorization:'must not retain'});

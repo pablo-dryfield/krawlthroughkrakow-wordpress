@@ -20,6 +20,16 @@ class ProductionVariantTests(unittest.TestCase):
             self.assertEqual(builder.environment_variant(name, b'\xff\x00\x81'), b'\xff\x00\x81')
         self.assertEqual(builder.environment_variant('plugins/ktk-storefront/includes/unchanged.php', b'<?php // untouched'), b'<?php // untouched')
 
+    def test_promoted_image_guards_keep_all_private_request_exclusions(self):
+        for filename in ['class-ktk-storefront-catalog-avif.php', 'class-ktk-storefront-product-responsive.php']:
+            name = 'plugins/ktk-storefront/includes/' + filename
+            original = (ROOT / 'staging/wp-content' / name).read_bytes()
+            promoted = builder.environment_variant(name, original)
+            self.assertNotEqual(original, promoted)
+            self.assertEqual(promoted.replace(builder.PRODUCTION.encode(), builder.STAGING.encode()).replace(b'/store2', b'/staging/store2'), original)
+            for guard in [b'HTTP_COOKIE', b'HTTP_AUTHORIZATION', b'HTTP_ORIGIN', b'is_user_logged_in']:
+                self.assertEqual(original.count(guard), promoted.count(guard))
+
     def test_production_public_guards_retain_the_staging_test_analytics_method(self):
         plugin = ROOT/'staging/wp-content/plugins/ktk-storefront'
         source = (plugin/'includes/class-ktk-storefront.php').read_bytes()
@@ -122,6 +132,36 @@ class ProductionVariantTests(unittest.TestCase):
             self.assertEqual(module['tag'],module['originalTag'])
             self.assertNotIn('type="module"',module['tag'])
             self.assertEqual(module['requests'],[]); self.assertEqual(module['transients'],[])
+
+            # Run the real positive/negative media and stylesheet contracts on
+            # the fully compiled production tree. Digest-only rebinding used
+            # to leave three staging byte lengths behind and silently disable
+            # these optimizations after URL specialization.
+            for fixture_name, prefix, marker in [
+                ('test_storefront_product_native_loading.php', 'ktk-product-native-loading-', '.ktk-native-loading-test-owned'),
+                ('test_storefront_product_theme_styles.php', 'ktk-product-theme-styles-', '.ktk-theme-test-owned'),
+            ]:
+                native_root = Path(tempfile.mkdtemp(prefix=prefix)).resolve()
+                try:
+                    (native_root / marker).write_text(native_root.name, encoding='utf-8')
+                    shutil.copytree(proof_root / 'staging/wp-content', native_root / 'staging/wp-content')
+                    native_tools = native_root / 'tools/tests'; native_tools.mkdir(parents=True)
+                    for name in ['storefront-public-stubs.php', 'storefront-style-processor-stub.php', fixture_name]:
+                        text = (ROOT / 'tools/tests' / name).read_text(encoding='utf-8')
+                        text = text.replace("'https://krawlthroughkrakow.com/'", "'https://foreign.invalid/'")
+                        text = text.replace(builder.STAGING, builder.PRODUCTION).replace('/staging/store2', '/store2')
+                        (native_tools / name).write_text(text, encoding='utf-8')
+                    (native_root / 'tools/catalog-style-inputs.json').write_text(json.dumps(production_inputs), encoding='utf-8')
+                    (native_tools / 'fixtures').mkdir()
+                    shutil.copyfile(ROOT / 'tools/tests/fixtures/product-theme-styles.json', native_tools / 'fixtures/product-theme-styles.json')
+                    result = subprocess.run(['php', str(native_tools / fixture_name)], capture_output=True)
+                    self.assertEqual(result.returncode, 0, (result.stdout + result.stderr).decode(errors='replace')[:2000])
+                    witness = json.loads(result.stdout)
+                    self.assertTrue(witness['passed']); self.assertGreater(witness['checks'], 30)
+                finally:
+                    self.assertEqual(native_root.parent, Path(tempfile.gettempdir()).resolve())
+                    self.assertTrue(native_root.name.startswith(prefix))
+                    shutil.rmtree(native_root)
 
         finally:
             self.assertEqual(directory.parent,Path(tempfile.gettempdir()).resolve())
