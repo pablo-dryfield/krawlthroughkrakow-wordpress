@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {inverseProductHeadCatalog,inverseProductHeadRoot,inverseProductHeadView} from '../product-head-source-inverse.mjs';
+const fixture=fileURLToPath(new URL('./storefront-product-request-fixture.php',import.meta.url));
+function run(cases){
+ const result=JSON.parse(execFileSync(process.env.PHP_BINARY||'php',[fixture],{input:JSON.stringify(cases),encoding:'utf8'}));
+ assert.deepEqual(result.requests,[]);assert.deepEqual(result.transients,[]);
+ for(const row of result.rows)assert(row.inputsExact);
+ return result.rows;
+}
+const keys=['utm_source','utm_medium','utm_campaign','utm_id','utm_term','utm_content','ad_id','gclid','gbraid','wbraid','fbclid'];
+test('all supported attribution aliases retain raw globals and share the Pub Crawl presentation/module decision',()=>{
+ const cases=keys.map(key=>({raw:key+'=fixture%20value'}));
+ cases.push({raw:'utm_source=google&utm_medium=cpc&utm_term=pub+crawl&ad_id=123&gclid=synthetic-fixture'},
+  {raw:'utm_content=O%27Hara%20%26%20friends'},{raw:'utm_campaign=Krak%C3%B3w'},{raw:'utm_source='},
+  {raw:'gclid=fixture',server:{REQUEST_METHOD:'HEAD'}},{raw:'gclid=fixture',server:{REQUEST_URI:'/staging/store2/pub-crawl-28?gclid=fixture'}});
+ for(const row of run(cases))assert.deepEqual(row,{tracked:true,bypass:false,presentation:true,module:true,inputsExact:true});
+});
+test('unknown, functional, ambiguous or malformed queries cannot seed the clean cache or select the module',()=>{
+ const raw=['book=1','preview=true','onlywprocket=1','ao_noptimize=1','age-verified=1','utm_source=x&utm_source=y','utm_source[]=x','utm.source=x','%75tm_source=x','UTM_SOURCE=x','utm_source=x&','utm_source','utm_source=x;book=1','utm_source=%00','utm_source=%0d%0a','utm_source=%ff','utm_source=%','utm_source=x#ignored','utm_source='+('x'.repeat(1025))];
+ const cases=raw.map(raw=>({raw}));cases.push({raw:'gclid=fixture',get:{gclid:'different'}},{raw:'gclid=fixture',get:{gclid:['fixture']}},
+  {raw:'gclid=fixture',post:{send:'1'}},{raw:'gclid=fixture',cookies:{saved:'1'}},{raw:'gclid=fixture',admin:true},{raw:'gclid=fixture',logged:true});
+ for(const key of ['HTTP_COOKIE','HTTP_AUTHORIZATION','REDIRECT_HTTP_AUTHORIZATION','HTTP_X_WP_NONCE','PHP_AUTH_USER','PHP_AUTH_PW','REMOTE_USER','HTTP_ORIGIN'])cases.push({raw:'gclid=fixture',server:{[key]:'0'}});
+ for(const row of run(cases))assert.deepEqual(row,{tracked:false,bypass:true,presentation:false,module:false,inputsExact:true});
+});
+test('production, another route and non-read methods remain outside the staging campaign pilot',()=>{
+ const cases=[{raw:'gclid=fixture',home:'https://krawlthroughkrakow.com/'},{raw:'gclid=fixture',server:{HTTP_HOST:'www.krawlthroughkrakow.com'}},
+  {raw:'gclid=fixture',server:{REQUEST_METHOD:'POST'}},{raw:'gclid=fixture',server:{REQUEST_URI:'/staging/store2/cart/?gclid=fixture'}},
+  ...['nye-pub-crawl-32','boat-party-41','cart','checkout','order-confirmation'].map(slug=>({raw:'gclid=fixture',slug}))];
+ for(const row of run(cases)){assert(!row.tracked&&!row.bypass&&!row.module);}
+ const clean=run([{}])[0];assert(!clean.tracked&&!clean.bypass&&clean.presentation&&clean.module);
+ for(const uri of ['/staging/store2/pub-crawl-28/?','/staging/store2/pub-crawl-28/?unexpected=1']){
+  const row=run([{server:{REQUEST_URI:uri}}])[0];assert(!row.tracked&&row.bypass&&!row.module);
+ }
+});
+
+test('exact source inverses retain the preceding callbacks and reject an unrelated change in every renderer',async()=>{
+ const root=fileURLToPath(new URL('../../',import.meta.url)),prefix=new URL('../../staging/wp-content/plugins/ktk-storefront/includes/',import.meta.url);
+ const catalog=await readFile(new URL('class-ktk-storefront-catalog-view.php',prefix),'utf8');
+ const view=await readFile(new URL('class-ktk-storefront-product-view.php',prefix),'utf8');
+ const main=await readFile(new URL('class-ktk-storefront.php',prefix),'utf8');
+ const sha=value=>createHash('sha256').update(value).digest('hex');
+ assert.equal(sha(await inverseProductHeadCatalog(root,catalog)),'b58b860840552252fb1bf4b0464aaab1b1422e638f907f21eac66a1faebabca7');
+ assert.equal(sha(await inverseProductHeadView(root,view)),'f0f5ec8039d96d18b9ab8c79571d864ba3156bd45e598dddad64efe7edeb271f');
+ const restored=await inverseProductHeadRoot(root,main),helper=sha(view);
+ assert.equal(sha(restored.replaceAll(helper,'f0f5ec8039d96d18b9ab8c79571d864ba3156bd45e598dddad64efe7edeb271f')),'e6aa73b9381d38abb365cd5e76364ccc5603cdfa546eed88df957ed2b4436240');
+ for(const [fn,code]of[[inverseProductHeadCatalog,catalog],[inverseProductHeadView,view],[inverseProductHeadRoot,main]])await assert.rejects(fn(root,code+'\n/* unrelated callback change */'));
+});

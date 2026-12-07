@@ -147,6 +147,12 @@ final class KTK_Storefront {
 			return $template;
 		}
 
+		if ( class_exists( 'KTK_Storefront_Catalog_View' ) && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_query_cache_bypass' ) )
+			&& KTK_Storefront_Catalog_View::product_query_cache_bypass() ) {
+			if ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }
+			nocache_headers();
+		}
+
 		$missing = self::public_not_found();
 		$path = self::storefront_path();
 		if ( self::public_html_enabled() && in_array( $_SERVER['REQUEST_METHOD'] ?? 'GET', array( 'GET', 'HEAD' ), true )
@@ -418,7 +424,7 @@ final class KTK_Storefront {
 			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
 			|| ! class_exists( 'WP_HTML_Tag_Processor' ) || ! method_exists( 'WP_HTML_Tag_Processor', 'get_token_type' ) ) { return null; }
 		$file = __DIR__ . '/class-ktk-storefront-product-view.php';
-		$expected = 'f0f5ec8039d96d18b9ab8c79571d864ba3156bd45e598dddad64efe7edeb271f'; // Generated product-module binding.
+		$expected = 'e131a29a935819045923a1f2bbbe7a22da009e0580ac509c9e99acdddbbc0227'; // Generated product-module binding.
 		if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536
 			|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }
 		try {
@@ -458,7 +464,7 @@ final class KTK_Storefront {
 		if ( home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
 			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/' ) { return null; }
 		$file = __DIR__ . '/class-ktk-storefront-product-view.php';
-		$expected = 'f0f5ec8039d96d18b9ab8c79571d864ba3156bd45e598dddad64efe7edeb271f'; // Generated product-view binding.
+		$expected = 'e131a29a935819045923a1f2bbbe7a22da009e0580ac509c9e99acdddbbc0227'; // Generated product-view binding.
 		if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536
 			|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }
 		try {

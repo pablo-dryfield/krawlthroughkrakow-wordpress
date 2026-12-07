@@ -80,12 +80,13 @@ final class KTK_Storefront_Catalog_View {
     public static function product_native_loading( $enabled ) {
         if ( true !== $enabled ) { return $enabled; }
         try {
-            if ( ! self::product_request_eligible() || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
-                || ! in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/store2/pub-crawl-28', '/staging/store2/pub-crawl-28/' ), true )
-                || ! empty( $_GET ) || ! empty( $_COOKIE ) || ! function_exists( 'ktk_consent_bundle_ready' )
+            $tracked = self::product_attribution_request_eligible();
+            if ( ! ( self::product_request_eligible() || $tracked ) || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
+                || ! in_array( ( $tracked ? parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) : ( $_SERVER['REQUEST_URI'] ?? '' ) ), array( '/staging/store2/pub-crawl-28', '/staging/store2/pub-crawl-28/' ), true )
+                || ( ! $tracked && ! empty( $_GET ) ) || ! empty( $_COOKIE ) || ! function_exists( 'ktk_consent_bundle_ready' )
                 || true !== ktk_consent_bundle_ready() || null === self::templates() ) { return $enabled; }
             foreach ( array( 'QUERY_STRING', 'HTTP_COOKIE', 'HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION', 'HTTP_X_WP_NONCE', 'HTTP_ORIGIN' ) as $header ) {
-                if ( ( $_SERVER[$header] ?? '' ) !== '' ) { return $enabled; }
+                if ( ( $_SERVER[$header] ?? '' ) !== '' && ! ( $tracked && $header === 'QUERY_STRING' ) ) { return $enabled; }
             }
             // These sources own every current gallery/description/media path on this route.
             $root = dirname( __DIR__ );
@@ -134,6 +135,54 @@ final class KTK_Storefront_Catalog_View {
         return self::initial_styles_head( $html, 'ktk-catalog-initial-css' );
     }
 
+    private static function stylesheet_link_span($html, $expected_tag) {
+        if (!is_string($html) || strlen($html)>2097152 || !is_string($expected_tag) || strlen($expected_tag)>4096
+            || !class_exists('WP_HTML_Tag_Processor') || str_contains($html,'data-ktk-style-witness')) { return null; }
+        foreach (array('get_attribute_names_with_prefix','set_attribute','get_updated_html') as $method) {
+            if (!method_exists('WP_HTML_Tag_Processor',$method)) { return null; }
+        }
+        $expected=new WP_HTML_Tag_Processor($expected_tag);
+        if (!$expected->next_tag('LINK') || $expected->get_attribute('id')!=='ktk-storefront-css') { return null; }
+        $names=$expected->get_attribute_names_with_prefix(''); if (!is_array($names)) { return null; }
+        sort($names,SORT_STRING);
+        if ($names!==array('data-no-minify','href','id','media','rel')) { return null; }
+        $attributes=array(); foreach ($names as $name) {
+            $value=$expected->get_attribute($name); if (!is_string($value)) { return null; }
+            $attributes[$name]=$value;
+        }
+        if ($attributes['data-no-minify']!=='1' || $attributes['rel']!=='stylesheet' || $attributes['media']!=='all'
+            || $expected->next_tag()) { return null; }
+        $tags=new WP_HTML_Tag_Processor($html);$count=0;
+        while ($tags->next_tag()) {
+            if ($tags->get_attribute('id')!=='ktk-storefront-css') { continue; }
+            if (++$count!==1 || $tags->get_tag()!=='LINK') { return null; }
+            $actual_names=$tags->get_attribute_names_with_prefix('');
+            if (!is_array($actual_names)) { return null; }sort($actual_names,SORT_STRING);
+            if ($actual_names!==$names) { return null; }
+            foreach ($attributes as $name=>$value) { if ($tags->get_attribute($name)!==$value) { return null; } }
+            if (!$tags->set_attribute('data-ktk-style-witness','1')) { return null; }
+        }
+        if ($count!==1) { return null; }
+        $marked=$tags->get_updated_html();$addition=' data-ktk-style-witness="1"';
+        if (substr_count($marked,$addition)!==1 || str_replace($addition,'',$marked)!==$html) { return null; }
+        if (preg_match_all('~<link\b[^>]*\bdata-ktk-style-witness="1"[^>]*>~i',$marked,$matches,PREG_OFFSET_CAPTURE)!==1) { return null; }
+        list($tag,$start)=$matches[0][0];$offset=5;$lexed=array();
+        $pattern=<<<'REGEX'
+~\G\s+([A-Za-z_:][A-Za-z0-9_:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>\x60]+))~
+REGEX;
+        while (preg_match($pattern,$tag,$match,PREG_UNMATCHED_AS_NULL,$offset)===1) {
+            $name=strtolower($match[1]);if (array_key_exists($name,$lexed)) { return null; }
+            $value=$match[2]??$match[3]??$match[4];$lexed[$name]=html_entity_decode($value,ENT_QUOTES|ENT_HTML5,'UTF-8');
+            $offset+=strlen($match[0]);
+        }
+        if (!preg_match('~^\s*/?>$~D',substr($tag,$offset))) { return null; }
+        $lexical_expected=$attributes;$lexical_expected['data-ktk-style-witness']='1';ksort($lexical_expected);ksort($lexed);
+        if ($lexed!==$lexical_expected) { return null; }
+        $original_tag=str_replace($addition,'',$tag);
+        if (substr($html,$start,strlen($original_tag))!==$original_tag) { return null; }
+        return array('start'=>$start,'length'=>strlen($original_tag),'tag'=>$original_tag);
+    }
+
     /** Shared source validation; callers retain their separate request/font guards. */
     private static function initial_styles_head( $html, $inline_id, $after_css = '' ) {
         if ( ! in_array( $inline_id, array( 'ktk-catalog-initial-css', 'ktk-product-initial-css' ), true ) ) { return $html; }
@@ -156,7 +205,9 @@ final class KTK_Storefront_Catalog_View {
             || ! hash_equals( $data['cssSHA256'], hash_file( 'sha256', $css ) )
             || ! hash_equals( $data['cssSHA256'], hash( 'sha256', str_replace( $base, './', $data['inlineCSS'] ) ) )
             || substr_count( $data['inlineCSS'], $base ) !== 4 || preg_match( '~</style\b|<script\b~i', $data['inlineCSS'] )
-            || substr_count( $html, $data['stylesheetLink'] ) !== 1 ) { return $html; }
+            ) { return $html; }
+        $link = self::stylesheet_link_span( $html, $data['stylesheetLink'] );
+        if ( null === $link ) { return $html; }
         $ids = array( 'divi-style-inline-inline-css', 'divi-dynamic-critical-inline-css', 'et-divi-customizer-global-cached-inline-styles' );
         // Only actual HTML elements count. Identical strings inside scripts or
         // comments cannot satisfy a missing dependency or receive a CSS edit.
@@ -181,14 +232,16 @@ final class KTK_Storefront_Catalog_View {
             $replacements[$matches[0][0]] = $matches[0][1] . $style['css'] . '</style>';
         }
         // Validate every dependency before replacing anything; unknown heads stay exact.
-        $replacements[$data['stylesheetLink']] = '<style id="' . $inline_id . '" data-no-minify="1" data-no-optimize="1" nowprocket>' . $data['inlineCSS'] . '</style>' . $after_css;
-        return strtr( $html, $replacements );
+        $replacement = '<style id="' . $inline_id . '" data-no-minify="1" data-no-optimize="1" nowprocket>' . $data['inlineCSS'] . '</style>' . $after_css;
+        // Replace the parser-identified real link, then the independently validated style blocks.
+        return strtr( substr_replace( $html, $replacement, $link['start'], $link['length'] ), $replacements );
     }
 
 
     /** Reviewed public product presentation only, never a transactional URL. */
     /** Additional public product presentation only; media/form eligibility stays separate. */
     public static function product_presentation_eligible() {
+        if (self::product_attribution_request_eligible()) { return true; }
         if (self::product_request_eligible()) { return true; }
         $path=trim((string)get_query_var('ktk_storefront_path'),'/');
         if(home_url('/')!=='https://krawlthroughkrakow.com/staging/'||site_url('/')!=='https://krawlthroughkrakow.com/staging/'
@@ -200,6 +253,50 @@ final class KTK_Storefront_Catalog_View {
             ||!defined('KTK_STOREFRONT_URL')||KTK_STOREFRONT_URL!=='https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/') { return false; }
         foreach(array('QUERY_STRING','HTTP_AUTHORIZATION','REDIRECT_HTTP_AUTHORIZATION','HTTP_X_WP_NONCE','HTTP_ORIGIN')as$key){if(($_SERVER[$key]??'')!==''){return false;}}
         return true;
+    }
+
+
+    /** Public campaign aliases: validate the original request without changing attribution globals. */
+    public static function product_attribution_request_eligible() {
+        if (home_url('/')!=='https://krawlthroughkrakow.com/staging/' || site_url('/')!=='https://krawlthroughkrakow.com/staging/'
+            || !defined('KTK_STOREFRONT_URL') || KTK_STOREFRONT_URL!=='https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/'
+            || ($_SERVER['HTTP_HOST']??'')!=='krawlthroughkrakow.com' || (string)get_query_var('ktk_storefront')!=='1'
+            || (string)get_query_var('ktk_storefront_path')!=='pub-crawl-28'
+            || !in_array($_SERVER['REQUEST_METHOD']??'',array('GET','HEAD'),true)
+            || !empty($_POST) || !empty($_COOKIE) || (function_exists('is_admin')&&is_admin())
+            || (function_exists('is_user_logged_in')&&is_user_logged_in())) { return false; }
+        foreach(array('HTTP_COOKIE','HTTP_AUTHORIZATION','REDIRECT_HTTP_AUTHORIZATION','HTTP_X_WP_NONCE','PHP_AUTH_USER','PHP_AUTH_PW','REMOTE_USER','HTTP_ORIGIN') as $key) {
+            if (($_SERVER[$key]??'')!=='') { return false; }
+        }
+        $raw=$_SERVER['QUERY_STRING']??''; $uri=$_SERVER['REQUEST_URI']??'';
+        if (!is_string($raw) || $raw==='' || strlen($raw)>4096 || !is_string($uri)
+            || preg_match('/[\x00-\x20\x7f#;]/',$raw) || preg_match('/%(?![0-9a-f]{2})/i',$raw)) { return false; }
+        $parts=explode('?',$uri,2);
+        if (count($parts)!==2 || $parts[1]!==$raw
+            || !in_array($parts[0],array('/staging/store2/pub-crawl-28','/staging/store2/pub-crawl-28/'),true)) { return false; }
+        $keys=array('utm_source','utm_medium','utm_campaign','utm_id','utm_term','utm_content','ad_id','gclid','gbraid','wbraid','fbclid');
+        $decoded=array();
+        foreach(explode('&',$raw) as $pair) {
+            $item=explode('=',$pair,2);$key=$item[0];
+            if (count($item)!==2 || !in_array($key,$keys,true) || array_key_exists($key,$decoded)) { return false; }
+            $value=urldecode($item[1]);
+            if (strlen($value)>1024 || preg_match('/[\x00-\x1f\x7f]/',$value) || preg_match('//u',$value)!==1) { return false; }
+            $decoded[$key]=$value;
+        }
+        $get=function_exists('wp_unslash')?wp_unslash($_GET):$_GET;
+        if (!is_array($get)) { return false; }
+        ksort($get,SORT_STRING);ksort($decoded,SORT_STRING);
+        return $get===$decoded;
+    }
+
+    /** Never let an unsupported query populate the clean product's shared cache bucket. */
+    public static function product_query_cache_bypass() {
+        return home_url('/')==='https://krawlthroughkrakow.com/staging/' && site_url('/')==='https://krawlthroughkrakow.com/staging/'
+            && ($_SERVER['HTTP_HOST']??'')==='krawlthroughkrakow.com' && (string)get_query_var('ktk_storefront')==='1'
+            && (string)get_query_var('ktk_storefront_path')==='pub-crawl-28'
+            && in_array($_SERVER['REQUEST_METHOD']??'',array('GET','HEAD'),true)
+            && in_array(parse_url($_SERVER['REQUEST_URI']??'',PHP_URL_PATH),array('/staging/store2/pub-crawl-28','/staging/store2/pub-crawl-28/'),true)
+            && (($_SERVER['QUERY_STRING']??'')!=='' || !empty($_GET) || str_contains($_SERVER['REQUEST_URI']??'','?')) && !self::product_attribution_request_eligible();
     }
 
     public static function product_request_eligible() {
@@ -217,7 +314,7 @@ final class KTK_Storefront_Catalog_View {
         try {
             if ( ! is_string( $html ) || strlen( $html ) > 2097152 || ! self::product_presentation_eligible()
                 || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
-                || ! in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/store2/' . trim( (string) get_query_var( 'ktk_storefront_path' ), '/' ), '/staging/store2/' . trim( (string) get_query_var( 'ktk_storefront_path' ), '/' ) . '/' ), true )
+                || ! in_array( ( self::product_attribution_request_eligible() ? parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) : ( $_SERVER['REQUEST_URI'] ?? '' ) ), array( '/staging/store2/' . trim( (string) get_query_var( 'ktk_storefront_path' ), '/' ), '/staging/store2/' . trim( (string) get_query_var( 'ktk_storefront_path' ), '/' ) . '/' ), true )
                 || ! self::product_fonts_in_head( $html ) || substr_count( $html, '<head>' ) !== 1
                 || substr_count( $html, '</head>' ) !== 1 || substr_count( $html, '</body>' ) !== 1
                 || substr_count( $html, 'id="ktk-product-consent-font-reuse"' ) !== 1

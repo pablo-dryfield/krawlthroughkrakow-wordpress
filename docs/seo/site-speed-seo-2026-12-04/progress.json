@@ -11883,5 +11883,18 @@
     "pubCrawlAVIFThumbnailDerivatives": 26,
     "nyeResponsiveEffortVariants": 42,
     "nyeNativeOriginalAssetsRetained": 128
+  },
+  "currentLocalStudy": {
+    "branch": "codex/product-tracking-presentation-20261207",
+    "base": "4a51c5305f839f4ca60cb6708fab11638a7d8ec6",
+    "scope": "Pub Crawl campaign/cache/head candidate only; unshipped, no timing or route acceptance.",
+    "evidence": "PRODUCT-CAMPAIGN-HEAD-LOCAL.md"
+  },
+  "howToJoinSourceClosure": {
+    "pr": 198,
+    "merge": "4a51c5305f839f4ca60cb6708fab11638a7d8ec6",
+    "prRun": 47927677748,
+    "mainRun": 47931639983,
+    "verified": true
   }
 }

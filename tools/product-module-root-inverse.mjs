@@ -4,9 +4,11 @@ import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {inverseThumbnailRootBinding} from './product-thumbnail-source-inverse.mjs';
+import {inverseProductHeadRoot} from './product-head-source-inverse.mjs';
 const sha = value => createHash('sha256').update(value).digest('hex');
 
 export async function inverseProductModuleRoot(root, code, helperSHA256) {
+  code = await inverseProductHeadRoot(root, code);
   code = await inverseThumbnailRootBinding(root, code);
   const raw = await readFile(join(root, 'tools/fixtures/storefront-product-module-root-inverse-20261207.json'));
   assert.equal(sha(raw), '7b0617f7352d5bb7dc34cf2a13480489287fc74d83aeae00a70c95565151c8e0');

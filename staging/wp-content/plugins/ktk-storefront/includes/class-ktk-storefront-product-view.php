@@ -3,9 +3,11 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** Source-bound initial public presentation. Fresh API data still authorises booking. */
 final class KTK_Storefront_Product_View {
-    const MANIFEST_SHA256 = 'e39f17a40da67a2e75376cd16c49b41b90141cc707e7f3bce1f5b616e1796414';
+    const MANIFEST_SHA256 = 'd1a112b8403996d6596dfc92043032df1c88386b22b531a9dad0eef65417e10d';
 
     private static function eligible() {
+        if (class_exists('KTK_Storefront_Catalog_View') && is_callable(array('KTK_Storefront_Catalog_View','product_attribution_request_eligible'))
+            && KTK_Storefront_Catalog_View::product_attribution_request_eligible()) { return true; }
         return home_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'
             && site_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'
             && defined( 'KTK_STOREFRONT_URL' )
