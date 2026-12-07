@@ -7,7 +7,7 @@ const sha = value => createHash('sha256').update(value).digest('hex');
 
 export async function inverseProductModuleRoot(root, code, helperSHA256) {
   const raw = await readFile(join(root, 'tools/fixtures/storefront-product-module-root-inverse-20261207.json'));
-  assert.equal(sha(raw), '4788f24f9dadf3167d9f8042d624fd0110804ed62f426faab2b7083f2b3c04ef');
+  assert.equal(sha(raw), '7b0617f7352d5bb7dc34cf2a13480489287fc74d83aeae00a70c95565151c8e0');
   const recipe = JSON.parse(raw);
   for (const kind of ['view', 'module']) {
     const pattern = new RegExp("\\$expected = '([a-f0-9]{64})'; // Generated product-" + kind + ' binding\\.', 'g');

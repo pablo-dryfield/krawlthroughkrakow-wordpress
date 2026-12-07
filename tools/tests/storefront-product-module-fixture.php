@@ -27,6 +27,14 @@ KTK_Storefront::enqueue_assets();
 $script = $GLOBALS['scripts'][0] ?? null;
 $src = $script[1] . ( null === $script[3] ? '' : '?ver=' . $script[3] );
 $tag = $input['tag'] ?? '<script id="ktk-storefront-js" src="' . esc_attr( $src ) . '" nonce="owned-nonce" data-owned="retained"></script>';
+if ( $input['combined'] ?? false ) {
+    // Native WP_Scripts::do_item filters this entire fragment, not just its loader.
+    $fragment_before = '<script id="owned-translations">window.__ownedTranslations = "retained";</script>' . "\n"
+        . '<script id="ktk-storefront-js-before">' . $GLOBALS['inline'][0][1] . '</script>' . "\n";
+    $fragment_after = "\n" . '<script id="ktk-storefront-js-after">window.__ownedAfter = "retained";</script>';
+    $tag = $fragment_before . $tag . $fragment_after;
+}
+$tag .= $input['suffix'] ?? '';
 $filtered = KTK_Storefront::product_module_script_tag( $tag, $input['handle'] ?? 'ktk-storefront', $src );
 echo json_encode( array( 'scripts' => $GLOBALS['scripts'], 'styles' => $GLOBALS['styles'], 'inline' => $GLOBALS['inline'], 'originalTag' => $tag, 'tag' => $filtered,
     'requests' => $GLOBALS['requests'], 'transients' => $GLOBALS['transients'],

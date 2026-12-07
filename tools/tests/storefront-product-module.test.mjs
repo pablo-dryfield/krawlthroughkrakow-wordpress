@@ -82,6 +82,36 @@ test('the actual anonymous staging caller emits a query-free native module and p
   assert.equal(another.tag, another.originalTag);
 });
 
+test('the full WordPress fragment retains translations/config/after scripts and types only its owned external loader', () => {
+  const result = execute({core: true, combined: true}); safe(result);
+  const tag = (html, id) => html.match(new RegExp('<script\\b(?=[^>]*\\bid="' + id + '")[^>]*>[\\s\\S]*?<\\/script>'))?.[0];
+  for (const id of ['owned-translations', 'ktk-storefront-js-before', 'ktk-storefront-js-after']) {
+    assert.equal(tag(result.tag, id), tag(result.originalTag, id), 'Exact neighbouring script remains: ' + id);
+  }
+  assert.equal((result.tag.match(/window[.]KTK_STOREFRONT/g) || []).length, 1);
+  const external = tag(result.tag, 'ktk-storefront-js');
+  assert(external.includes('type="module"'));
+  assert(external.includes('src="' + baseURL + manifest.entry + '"'));
+  assert(external.includes('nonce="owned-nonce"') && external.includes('data-owned="retained"'));
+  assert.equal((result.tag.match(/type="module"/g) || []).length, 1);
+});
+
+test('ambiguous or missing external targets retain the entire input fragment before any mutation', () => {
+  const external = '<script id="ktk-storefront-js" src="' + baseURL + manifest.entry + '"></script>';
+  for (const tag of [
+    '<script id="unrelated" src="/unchanged.js"></script>',
+    '<script id="ktk-storefront-js">window.inlineOnly = true;</script>',
+    '<script id="ktk-storefront-js" src=""></script>',
+    external + external,
+  ]) {
+    const result = execute({core: true, combined: true, tag}); safe(result);
+    assert.equal(result.tag, result.originalTag);
+  }
+  const unrelated = '<script type="module" id="other-module" src="/other.js" nonce="keep"></script>';
+  const result = execute({core: true, combined: true, suffix: unrelated}); safe(result);
+  assert(result.tag.includes(unrelated));
+});
+
 test('private, foreign, unsupported and other product contexts keep the classic client exactly', () => {
   const cases = [
     {}, {core: false}, {core: true, server: {REQUEST_METHOD: 'POST'}},

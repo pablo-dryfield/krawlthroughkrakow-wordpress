@@ -432,11 +432,25 @@ final class KTK_Storefront {
 		if ( 'ktk-storefront' !== $handle ) { return $tag; }
 		$asset = self::product_module_asset();
 		if ( ! is_string( $asset ) ) { return $tag; }
+		// WordPress passes translations, inline configuration, the loader and
+		// trailing inline scripts together. Only the single owned external tag
+		// may change; its neighbouring configuration must execute as before.
+		$probe = new WP_HTML_Tag_Processor( $tag ); $matches = 0;
+		while ( $probe->next_tag( 'SCRIPT' ) ) {
+			if ( 'ktk-storefront-js' !== $probe->get_attribute( 'id' ) ) { continue; }
+			$src_value = $probe->get_attribute( 'src' );
+			if ( ! is_string( $src_value ) || '' === $src_value ) { return $tag; }
+			$matches++;
+		}
+		if ( 1 !== $matches ) { return $tag; }
 		$processor = new WP_HTML_Tag_Processor( $tag );
-		if ( ! $processor->next_tag( 'SCRIPT' ) ) { return $tag; }
-		$processor->set_attribute( 'type', 'module' );
-		$processor->set_attribute( 'src', KTK_STOREFRONT_URL . 'assets/' . $asset );
-		return $processor->get_updated_html();
+		while ( $processor->next_tag( 'SCRIPT' ) ) {
+			if ( 'ktk-storefront-js' !== $processor->get_attribute( 'id' ) ) { continue; }
+			$processor->set_attribute( 'type', 'module' );
+			$processor->set_attribute( 'src', KTK_STOREFRONT_URL . 'assets/' . $asset );
+			return $processor->get_updated_html();
+		}
+		return $tag;
 	}
 
 	/** Optional source-bound initial product; unknown or production requests keep the original output. */
