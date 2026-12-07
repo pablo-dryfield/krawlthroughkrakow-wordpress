@@ -20,6 +20,16 @@ class ProductionVariantTests(unittest.TestCase):
             self.assertEqual(builder.environment_variant(name, b'\xff\x00\x81'), b'\xff\x00\x81')
         self.assertEqual(builder.environment_variant('plugins/ktk-storefront/includes/unchanged.php', b'<?php // untouched'), b'<?php // untouched')
 
+    def test_promoted_image_guards_keep_all_private_request_exclusions(self):
+        for filename in ['class-ktk-storefront-catalog-avif.php', 'class-ktk-storefront-product-responsive.php']:
+            name = 'plugins/ktk-storefront/includes/' + filename
+            original = (ROOT / 'staging/wp-content' / name).read_bytes()
+            promoted = builder.environment_variant(name, original)
+            self.assertNotEqual(original, promoted)
+            self.assertEqual(promoted.replace(builder.PRODUCTION.encode(), builder.STAGING.encode()).replace(b'/store2', b'/staging/store2'), original)
+            for guard in [b'HTTP_COOKIE', b'HTTP_AUTHORIZATION', b'HTTP_ORIGIN', b'is_user_logged_in']:
+                self.assertEqual(original.count(guard), promoted.count(guard))
+
     def test_production_public_guards_retain_the_staging_test_analytics_method(self):
         plugin = ROOT/'staging/wp-content/plugins/ktk-storefront'
         source = (plugin/'includes/class-ktk-storefront.php').read_bytes()

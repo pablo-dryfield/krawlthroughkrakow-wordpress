@@ -56,7 +56,7 @@ def environment_variant(name, raw):
     if name.endswith('/assets/storefront.js'):
         # Only exact canonical environment literals change, never event/config IDs.
         return text.replace(STAGING, PRODUCTION).replace('/staging/store2', '/store2').replace('ktk_consent_staging_', 'ktk_consent_production_').encode('utf-8')
-    if name.endswith('/class-ktk-storefront-catalog-view.php') or name.endswith('/class-ktk-storefront-product-avif.php') or name == 'mu-plugins/ktk-product-api-cache.php':
+    if name.endswith(('/class-ktk-storefront-catalog-view.php', '/class-ktk-storefront-product-avif.php', '/class-ktk-storefront-catalog-avif.php', '/class-ktk-storefront-product-responsive.php')) or name == 'mu-plugins/ktk-product-api-cache.php':
         return text.replace(STAGING, PRODUCTION).replace('/staging/store2', '/store2').encode('utf-8')
     return raw
 

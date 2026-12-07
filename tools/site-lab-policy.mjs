@@ -32,8 +32,8 @@ export function createSiteLabPolicy(inventory,environment,path){
   if(type==='document')return raw===target?'allowed-document':'blocked-document';
   // Only the exact public metadata alias for the selected inventory document.
   // Store metadata stays uncached; allowing its read does not authorise caching.
-  if(u.origin===ORIGIN&&u.pathname.startsWith('/staging/store2/')&&u.pathname.endsWith('/data.json')){
-   return environment==='staging'&&target===page&&raw===publicRead
+  if(u.origin===ORIGIN&&/^\/(?:staging\/)?store2\//.test(u.pathname)&&u.pathname.endsWith('/data.json')){
+   return target===page&&raw===publicRead
     &&['fetch','xhr'].includes(type)?'allowed-readonly-api':'blocked-dynamic';
   }
   // Only the existing seven form-token reads, never a submission or other action.
