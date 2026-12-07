@@ -72,13 +72,19 @@
     {
       "file": "staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront.php",
       "beforeSHA256": "e6aa73b9381d38abb365cd5e76364ccc5603cdfa546eed88df957ed2b4436240",
-      "afterSHA256": "1e535cdb258334af8f47a58b056556502e03f59ba74eca36b94027c89715ea32",
+      "afterSHA256": "d5d73ab33a6e29cfb8a8cb44f4b9f590a8b8f65ab45b13fde8855765372dccde",
       "operations": [
         {
-          "start": 6859,
+          "start": 6866,
+          "afterStart": 6866,
           "before": "",
-          "after": ";\n\t\t}\n\n\t\tif ( class_exists( 'KTK_Storefront_Catalog_View' ) && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_query_cache_bypass' ) )\n\t\t\t&& KTK_Storefront_Catalog_View::product_query_cache_bypass() ) {\n\t\t\tif ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }\n\t\t\tnocache_headers()",
-          "afterStart": 6859
+          "after": "\t\tif ( class_exists( 'KTK_Storefront_Catalog_View' ) && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_query_cache_bypass' ) )\n\t\t\t&& KTK_Storefront_Catalog_View::product_query_cache_bypass() ) {\n\t\t\tif ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }\n\t\t\tnocache_headers();\n\t\t\tif ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }\n\t\t}\n\n"
+        },
+        {
+          "start": 7476,
+          "afterStart": 7863,
+          "before": "",
+          "after": "\t\t\tif ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }\n"
         }
       ]
     }

@@ -151,6 +151,7 @@ final class KTK_Storefront {
 			&& KTK_Storefront_Catalog_View::product_query_cache_bypass() ) {
 			if ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }
 			nocache_headers();
+			if ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }
 		}
 
 		$missing = self::public_not_found();
@@ -162,6 +163,7 @@ final class KTK_Storefront {
 			// Do not persist an unavailable lookup as a successful full-page cache hit.
 			if ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }
 			nocache_headers();
+			if ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }
 		}
 		status_header( $missing ? 404 : 200 );
 		return KTK_STOREFRONT_DIR . 'templates/storefront.php';
