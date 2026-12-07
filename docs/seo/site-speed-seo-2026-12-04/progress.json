@@ -682,29 +682,29 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 87,
-        "LCP": 3945.114000000001,
-        "FCP": 1266.4880000000003,
-        "TBT": 82.5,
+        "score": 94,
+        "LCP": 1986.9289999999996,
+        "FCP": 1663.8249999999998,
+        "TBT": 238,
         "CLS": 0,
-        "bytes": 904049,
-        "benchmark": 3492
+        "bytes": 517284,
+        "benchmark": 2347.5
       },
       "desktop": {
-        "score": 99,
-        "LCP": 866.785,
-        "FCP": 426.275,
-        "TBT": 0,
+        "score": 98,
+        "LCP": 1072.328,
+        "FCP": 423.55499999999995,
+        "TBT": 12,
         "CLS": 0,
-        "bytes": 960558,
-        "benchmark": 3519
+        "bytes": 630304,
+        "benchmark": 2307
       },
       "seoAcceptance": {
         "passed": true,
         "scope": "Fresh25public documents and19native responses preserve original status, intended staging noindex, canonical/title/description/headings/structured data/forms and decoded product JSON. No production/account/ranking certification.",
         "evidence": "MODAL-NATIVE-HTTP.json / MODAL-PUBLIC-DOCUMENTS-AFTER.json"
       },
-      "verifiedDelivery": 145,
+      "verifiedDelivery": 149,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -713,21 +713,9 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Seven of eight frozen relative checks and all four absolute mobile aims pass. Keep the strict 6.37935 ms relative mobile LCP miss visible; do not round it into a pass. One after visit scores 88 with 432.5 ms blocking. A cold public API read is EXPIRED at 1.038 seconds; cookie-preserving REST BYPASS reads take 0.753–0.961 seconds, alongside warmed alias reads around 14–42 ms. Fully accepted routes remain 0/143. Continue the cold/fallback investigation on Pub Crawl, then NYE and all remaining routes. Preserve original criteria and batches, production, attribution, booking, forms, functional consent, accounts, D08, recovery data and owner-discarded decisions. Consolidated PR/main source closure follows separately.",
-        "Seven of eight relative and two of four absolute mobile aims pass. Mobile LCP now meets 2.5 s, but TBT exceeds 200 ms by 71.975 ms, exceeds matched Home plus 50 ms by 60.522 ms, and score remains two points below 95. Individual mobile LCP includes 2.522 s and the slowest blocking is 291.940 ms. A cold public API read takes 933 ms; cookie-preserving fallback takes about 700 to 776 ms, alongside warm reads around 18 to 82 ms. Pub Crawl remains open for measured startup/blocking and cold/fallback work, followed by NYE and all public routes. Fully accepted routes remain 0/143. Production, protected behavior/accounts, D08, retained recovery data and owner-discarded decisions remain protected.",
-        "Recovery delivery133 restores original client and retires a cached failed response; no compression/speed gain. Fresh pre-trial baseline47596381566 mobile 93, LCP 2.714 s, TBT 188 ms and CLS 0 and desktop100. Five/eight relative, two/four absolute mobile aims. Keep LCP/score/blocking, cold API1.042s and cookie BYPASS0.76-0.80s gaps. No after cohort;0/143 fully accepted.",
-        "Native media cohort: mobile94/LCP 2.712 s/TBT 164 ms/CLS 0. LCP exceeds 2.5 s by 212.318 ms, score is one below 95, blocking exceeds matched Home+50 ms by 46.5 ms; five/eight relative and two/four absolute aims. Download is 7,112 B smaller; timing is mixed. Earlier wrong-MIME CI remains unexplained/excluded. Continue critical startup without relaxed consent/booking/attribution boundaries;0/143 fully accepted.",
-        "Rejected native country-option trial92/LCP2.706s/TBT212ms/CLS0 has no reliable overall gain; exact CSS release restored. Last accepted native cohort remains94/2.709s/153ms/CLS0, with its LCP/score/relative-blocking gaps. No fresh post-rollback timing gain, relaxed target or full-route claim;0/143.",
-        "Current theme CSS cohort: mobile94/LCP2.709s/TBT153ms/CLS0 misses absolute LCP2.5s/score95 and matched Home+50ms blocking. Six/eight relative and two/four absolute aims pass. Earlier entries retain dated scope; the old absolute blocking gap is closed in this cohort. No causal/field/full-route claim. Continue startup;0/143 fully accepted.",
-        "Lossless heading-font transfer reduction delivered; native mobile93/LCP2.683s/TBT208.5ms/CLS0 still misses LCP2.5s, TBT200ms and score95. Blocking/desktop timings worsen versus the released baseline; no causal overall gain or field acceptance. Continue measured JavaScript/startup work; fully accepted0/143.",
-        "Early public-read trial is rejected and all application source/hosting files return exactly to 44eaa908. Native mobile81/LCP3.755s/TBT352ms does not establish a reliable overall gain over before86/3.873s/153.55ms; all raw samples remain. Actual image-paint diagnostics rule out the proposed DOM-adoption rewrite. Continue measured JavaScript/startup work without relaxed criteria or a post-rollback timing claim.",
-        "Current44eaa908 matched cohort47558331440 has mobile86/LCP3.873s/TBT153.55ms/CLS0; five/eight relative and two/four absolute aims pass. The earlier PR174/175/176 source workflow and combined production release are complete. A stale staging mobile index is repaired with exact application/protected state; optimization continues on the new branch. No full-route acceptance.",
-        "The AVIF-only early hint trial was rejected and rolled back after valid but mixed local/CI results. Current application exactly matches delivery126; further startup/rendering investigation remains, no relaxed targets or full-route acceptance.",
-        "CI mobile LCP2.727s misses2.5s and same-run Home2.347s+0.2s; seven/eight relative and three/four absolute mobile aims pass without changed thresholds",
-        "Slower local mobile80/LCP3.815s/TBT349.8ms remains; all raw samples/benchmarks and prior delivery124 cohorts preserved. Download reduction is not causal overall timing certification",
-        "Known two preference/four observed measurement names retain verified cached reads; cold, unknown/auth/security/unreviewed names retain original API behavior",
-        "Preact cart warning failure and mixed/worse option-HTML/Google-delay blocking reject promotion; conservative minifier remains size-only, closed font partition pending. Existing renderer/options/compiler/loader remain",
-        "Earlier intermittent static-response cause stays unproved. Current normal PR174/exact-tree source/PR/main closure remains; no production/full-route or field acceptance"
+        "Full-route acceptance stays0/143. Pub Crawl mobile median TBT238ms misses the unchanged200ms aim and score94 misses95; desktop LCP misses the homepage-relative allowance. Only2of4 absolute mobile aims and7of8 relative checks pass. Investigate desktop eager proximity work/critical delivery and the remaining mobile script cost before wider module rollout or production promotion. Field INP, rankings, conversions and universal100 scores are not certified. Store JSON stays source-disabled/no-store pending the separate owner decision and verified shared-backend invalidation path; no cache-rule/account or production exception is inferred.",
+        "Classic shared client grows3443 decoded bytes on other routes; native component remains a Pub Crawl pilot. All earlier measurements and rejected native attempt remain dated evidence.",
+        "Current consolidated startup PR/main source closure remains pending."
       ],
       "latestMeasuredAttempt": {
         "ciRun": 47616071447,
@@ -2707,7 +2695,232 @@
         "cacheScope": "existing_Pub_NYE_scope",
         "newIndividualTimingAccepted": false,
         "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
-      }
+      },
+      "stagingTrialCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
+      "performanceRun": null,
+      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-STARTUP-DELIVERY.md",
+      "guardedStartupDelivery": {
+        "delivery": 149,
+        "sourceCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
+        "nativeViews": 18,
+        "providerViews": 16,
+        "HTTPResponses": 150,
+        "nativeBoundaryReads": 6,
+        "rawMetricChecksEach": 112,
+        "before": {
+          "mobile-home": {
+            "score": 94,
+            "LCP": 1853.933,
+            "FCP": 1455.842,
+            "TBT": 254.99999999999977,
+            "CLS": 0,
+            "bytes": 493105,
+            "benchmark": 2397
+          },
+          "mobile-page": {
+            "score": 83,
+            "LCP": 3420.615,
+            "FCP": 1548.545,
+            "TBT": 358.00000000000045,
+            "CLS": 0,
+            "bytes": 537320,
+            "benchmark": 2432.5
+          },
+          "desktop-home": {
+            "score": 100,
+            "LCP": 673.915,
+            "FCP": 347.09900000000005,
+            "TBT": 6,
+            "CLS": 0.008148911179698216,
+            "bytes": 720640,
+            "benchmark": 2312.5
+          },
+          "desktop-page": {
+            "score": 100,
+            "LCP": 788.608,
+            "FCP": 393.608,
+            "TBT": 2.5,
+            "CLS": 0,
+            "bytes": 614283,
+            "benchmark": 2410
+          }
+        },
+        "after": {
+          "mobile-home": {
+            "score": 95,
+            "LCP": 2277.888,
+            "FCP": 1442.416,
+            "TBT": 197.50000000000023,
+            "CLS": 0.003788558833417876,
+            "bytes": 493032,
+            "benchmark": 2373
+          },
+          "mobile-page": {
+            "score": 94,
+            "LCP": 1986.9289999999996,
+            "FCP": 1663.8249999999998,
+            "TBT": 238,
+            "CLS": 0,
+            "bytes": 517284,
+            "benchmark": 2347.5
+          },
+          "desktop-home": {
+            "score": 100,
+            "LCP": 670.771,
+            "FCP": 353.804,
+            "TBT": 21,
+            "CLS": 0.008148911179698216,
+            "bytes": 720658,
+            "benchmark": 2302.5
+          },
+          "desktop-page": {
+            "score": 98,
+            "LCP": 1072.328,
+            "FCP": 423.55499999999995,
+            "TBT": 12,
+            "CLS": 0,
+            "bytes": 630304,
+            "benchmark": 2307
+          }
+        },
+        "assessment": {
+          "passed": false,
+          "medians": {
+            "mobile-home": {
+              "score": 95,
+              "LCP": 2277.888,
+              "FCP": 1442.416,
+              "TBT": 197.50000000000023,
+              "CLS": 0.003788558833417876,
+              "bytes": 493032,
+              "benchmark": 2373
+            },
+            "mobile-page": {
+              "score": 94,
+              "LCP": 1986.9289999999996,
+              "FCP": 1663.8249999999998,
+              "TBT": 238,
+              "CLS": 0,
+              "bytes": 517284,
+              "benchmark": 2347.5
+            },
+            "desktop-home": {
+              "score": 100,
+              "LCP": 670.771,
+              "FCP": 353.804,
+              "TBT": 21,
+              "CLS": 0.008148911179698216,
+              "bytes": 720658,
+              "benchmark": 2302.5
+            },
+            "desktop-page": {
+              "score": 98,
+              "LCP": 1072.328,
+              "FCP": 423.55499999999995,
+              "TBT": 12,
+              "CLS": 0,
+              "bytes": 630304,
+              "benchmark": 2307
+            }
+          },
+          "checks": [
+            {
+              "device": "mobile",
+              "metric": "LCP",
+              "pass": true
+            },
+            {
+              "device": "mobile",
+              "metric": "TBT",
+              "pass": true
+            },
+            {
+              "device": "mobile",
+              "metric": "CLS",
+              "pass": true
+            },
+            {
+              "device": "mobile",
+              "metric": "score",
+              "pass": true
+            },
+            {
+              "device": "desktop",
+              "metric": "LCP",
+              "pass": false
+            },
+            {
+              "device": "desktop",
+              "metric": "TBT",
+              "pass": true
+            },
+            {
+              "device": "desktop",
+              "metric": "CLS",
+              "pass": true
+            },
+            {
+              "device": "desktop",
+              "metric": "score",
+              "pass": true
+            }
+          ],
+          "absoluteMobileAims": {
+            "LCP": true,
+            "TBT": false,
+            "CLS": true,
+            "score": false
+          },
+          "scope": "Three interleaved first-visit samples per page/device, same-runner homepage control. All samples and absolute gaps retained. Route acceptance separately requires source, layout, function and SEO evidence; no field, ranking, conversion or universal score claim."
+        },
+        "individualRouteAccepted": false,
+        "evidence": "PUB-CRAWL-STARTUP-DELIVERY.md",
+        "priorLatestMeasurements": {
+          "mobile": {
+            "score": 87,
+            "LCP": 3945.114000000001,
+            "FCP": 1266.4880000000003,
+            "TBT": 82.5,
+            "CLS": 0,
+            "bytes": 904049,
+            "benchmark": 3492
+          },
+          "desktop": {
+            "score": 99,
+            "LCP": 866.785,
+            "FCP": 426.275,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 960558,
+            "benchmark": 3519
+          },
+          "verifiedDelivery": 145,
+          "state": "staging_delivered_with_performance_gap",
+          "stagingTrialCommit": null,
+          "performanceRun": null,
+          "performanceAccepted": false,
+          "performanceGaps": [
+            "Seven of eight frozen relative checks and all four absolute mobile aims pass. Keep the strict 6.37935 ms relative mobile LCP miss visible; do not round it into a pass. One after visit scores 88 with 432.5 ms blocking. A cold public API read is EXPIRED at 1.038 seconds; cookie-preserving REST BYPASS reads take 0.753–0.961 seconds, alongside warmed alias reads around 14–42 ms. Fully accepted routes remain 0/143. Continue the cold/fallback investigation on Pub Crawl, then NYE and all remaining routes. Preserve original criteria and batches, production, attribution, booking, forms, functional consent, accounts, D08, recovery data and owner-discarded decisions. Consolidated PR/main source closure follows separately.",
+            "Seven of eight relative and two of four absolute mobile aims pass. Mobile LCP now meets 2.5 s, but TBT exceeds 200 ms by 71.975 ms, exceeds matched Home plus 50 ms by 60.522 ms, and score remains two points below 95. Individual mobile LCP includes 2.522 s and the slowest blocking is 291.940 ms. A cold public API read takes 933 ms; cookie-preserving fallback takes about 700 to 776 ms, alongside warm reads around 18 to 82 ms. Pub Crawl remains open for measured startup/blocking and cold/fallback work, followed by NYE and all public routes. Fully accepted routes remain 0/143. Production, protected behavior/accounts, D08, retained recovery data and owner-discarded decisions remain protected.",
+            "Recovery delivery133 restores original client and retires a cached failed response; no compression/speed gain. Fresh pre-trial baseline47596381566 mobile 93, LCP 2.714 s, TBT 188 ms and CLS 0 and desktop100. Five/eight relative, two/four absolute mobile aims. Keep LCP/score/blocking, cold API1.042s and cookie BYPASS0.76-0.80s gaps. No after cohort;0/143 fully accepted.",
+            "Native media cohort: mobile94/LCP 2.712 s/TBT 164 ms/CLS 0. LCP exceeds 2.5 s by 212.318 ms, score is one below 95, blocking exceeds matched Home+50 ms by 46.5 ms; five/eight relative and two/four absolute aims. Download is 7,112 B smaller; timing is mixed. Earlier wrong-MIME CI remains unexplained/excluded. Continue critical startup without relaxed consent/booking/attribution boundaries;0/143 fully accepted.",
+            "Rejected native country-option trial92/LCP2.706s/TBT212ms/CLS0 has no reliable overall gain; exact CSS release restored. Last accepted native cohort remains94/2.709s/153ms/CLS0, with its LCP/score/relative-blocking gaps. No fresh post-rollback timing gain, relaxed target or full-route claim;0/143.",
+            "Current theme CSS cohort: mobile94/LCP2.709s/TBT153ms/CLS0 misses absolute LCP2.5s/score95 and matched Home+50ms blocking. Six/eight relative and two/four absolute aims pass. Earlier entries retain dated scope; the old absolute blocking gap is closed in this cohort. No causal/field/full-route claim. Continue startup;0/143 fully accepted.",
+            "Lossless heading-font transfer reduction delivered; native mobile93/LCP2.683s/TBT208.5ms/CLS0 still misses LCP2.5s, TBT200ms and score95. Blocking/desktop timings worsen versus the released baseline; no causal overall gain or field acceptance. Continue measured JavaScript/startup work; fully accepted0/143.",
+            "Early public-read trial is rejected and all application source/hosting files return exactly to 44eaa908. Native mobile81/LCP3.755s/TBT352ms does not establish a reliable overall gain over before86/3.873s/153.55ms; all raw samples remain. Actual image-paint diagnostics rule out the proposed DOM-adoption rewrite. Continue measured JavaScript/startup work without relaxed criteria or a post-rollback timing claim.",
+            "Current44eaa908 matched cohort47558331440 has mobile86/LCP3.873s/TBT153.55ms/CLS0; five/eight relative and two/four absolute aims pass. The earlier PR174/175/176 source workflow and combined production release are complete. A stale staging mobile index is repaired with exact application/protected state; optimization continues on the new branch. No full-route acceptance.",
+            "The AVIF-only early hint trial was rejected and rolled back after valid but mixed local/CI results. Current application exactly matches delivery126; further startup/rendering investigation remains, no relaxed targets or full-route acceptance.",
+            "CI mobile LCP2.727s misses2.5s and same-run Home2.347s+0.2s; seven/eight relative and three/four absolute mobile aims pass without changed thresholds",
+            "Slower local mobile80/LCP3.815s/TBT349.8ms remains; all raw samples/benchmarks and prior delivery124 cohorts preserved. Download reduction is not causal overall timing certification",
+            "Known two preference/four observed measurement names retain verified cached reads; cold, unknown/auth/security/unreviewed names retain original API behavior",
+            "Preact cart warning failure and mixed/worse option-HTML/Google-delay blocking reject promotion; conservative minifier remains size-only, closed font partition pending. Existing renderer/options/compiler/loader remain",
+            "Earlier intermittent static-response cause stays unproved. Current normal PR174/exact-tree source/PR/main closure remains; no production/full-route or field acceptance"
+          ],
+          "evidence": null,
+          "scope": null
+        }
+      },
+      "scope": "Verified staging Pub Crawl initial presentation/module component; explicit desktop regression, mobile blocking/score gaps, source closure and full-route acceptance remain."
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
@@ -3528,27 +3741,27 @@
         "evidence": "HOMEPAGE-PUBLIC-CAMPAIGN-DELIVERY.md"
       },
       "latestMatchedNativeControl": {
-        "scope": "Unchanged homepage control in delivery148 Store picture cohort; not a new homepage application delivery or replacement of dated results.",
+        "scope": "Unchanged homepage control in delivery149; no new Home application delivery or replacement of dated results.",
         "mobile": {
-          "score": 92,
-          "LCP": 2291.3689999999997,
-          "FCP": 1425.521,
-          "TBT": 264.58799999999997,
+          "score": 95,
+          "LCP": 2277.888,
+          "FCP": 1442.416,
+          "TBT": 197.50000000000023,
           "CLS": 0.003788558833417876,
-          "bytes": 493117,
-          "benchmark": 2255.5
+          "bytes": 493032,
+          "benchmark": 2373
         },
         "desktop": {
           "score": 100,
-          "LCP": 646.739,
-          "FCP": 349.446,
-          "TBT": 15,
+          "LCP": 670.771,
+          "FCP": 353.804,
+          "TBT": 21,
           "CLS": 0.008148911179698216,
-          "bytes": 720397,
-          "benchmark": 2244
+          "bytes": 720658,
+          "benchmark": 2302.5
         },
-        "sourceCommit": "ab135472701e44d327806615f64e9b25ba4b6d63",
-        "evidence": "STORE-CATALOGUE-PICTURES-DELIVERY.md"
+        "sourceCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
+        "evidence": "PUB-CRAWL-STARTUP-DELIVERY.md"
       }
     },
     {
@@ -8973,25 +9186,26 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 35,
+  "stagingDeliveriesInProgramme": 36,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
-    "sourceCommit": "ab135472701e44d327806615f64e9b25ba4b6d63",
-    "catalogueRendererSHA256": "d78a51828e8c9971b1c106739c49d0118ad4e5f2c675ddbb0b04d07b1c21ead1",
-    "mainSHA256": "bd07a409e1b589df4f4253ec8f8fbaf0e2e36567c54537316174a4524a5e00b1",
-    "compiledClientSHA256": "e6db36e1570ef3c28498005ac97b39d291fd5032ad982cc0eaf4e7e3381bfb99",
+    "sourceCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
+    "catalogueRendererSHA256": "2dac376f7204eae7de9135180a1e429940b055aa20ff080e0900e8ab3b108202",
+    "mainSHA256": "62144045be63b3e8861460fc4878add01285559caddcbcb7d3bd0e74fe73266c",
+    "compiledClientSHA256": "d91dfcc288598b6d9bef80600a7ea472d385f3cd4524b9ccc292b3910e8eb0e2",
     "policyConsistencyVerified": true,
     "exactPriorFontDeliveryRestored": true,
     "newTimingCohort": null,
     "performanceAccepted": false,
-    "evidence": "STORE-CATALOGUE-PICTURES-DELIVERY.md",
+    "evidence": "PUB-CRAWL-STARTUP-DELIVERY.md",
     "scope": "Guarded staging Store/24-product aliases with exact current-SPA route. Original REST/security pipeline, residual expiry and private/production boundaries retained. Store no-store pending separate backend invalidation.22-product cache protocol verified; individual route acceptance remains separate.",
     "catalogueJSONCacheEnabled": false,
     "productAPICacheRules": 9,
     "originalSevenRulesPreserved": true,
-    "lastVerifiedDelivery": 148,
+    "lastVerifiedDelivery": 149,
     "originalAirportCoverHeadVerified": true,
     "storeOptionalConsentFontReuseVerified": true,
-    "storeCatalogueOptionalAVIFVerified": true
+    "storeCatalogueOptionalAVIFVerified": true,
+    "guardedPubCrawlModuleVerified": true
   }
 }
