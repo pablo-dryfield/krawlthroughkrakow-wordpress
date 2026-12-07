@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "productId": 32,
+  "pillow": "12.3.0",
+  "libavif": "1.4.2",
+  "speed": 2,
+  "subsampling": "4:4:4",
+  "maxThreads": 1,
+  "beforeRecipeSHA256": "13ec334835d64b3441879beff2fe01b49bb6d0710a4ac7e926c53823365c8a1e",
+  "choices": [
+    {
+      "index": 1,
+      "width": 160,
+      "quality": 75,
+      "sha256": "0260e044044ee6ac6e0f5ea6a53ecb21531b5b6f8b5bda22c0f488094f5abb0d",
+      "bytes": 6575,
+      "beforePath": "product-images/nye-32-01-160-aac8616211c1.avif",
+      "beforeSHA256": "aac8616211c1f5627decebbacdffe954b352582933aacabf78409cf128188ecd"
+    },
+    {
+      "index": 1,
+      "width": 240,
+      "quality": 75,
+      "sha256": "80b8fa7af41da1dd0fe4d5f7b3485064e3b75d5dc769d299d0f52ca83ab52a85",
+      "bytes": 11681,
+      "beforePath": "product-images/nye-32-01-240-7f4c0c8e793c.avif",
+      "beforeSHA256": "7f4c0c8e793cff00f393f6a862156d45df66710388d954baf38dd97ecdb50f0c"
+    },
+    {
+      "index": 1,
+      "width": 480,
+      "quality": 68,
+      "sha256": "52eb54d68c6d2b07a54c72b4f2e432f45df911657740ed6664518e334b4091d5",
+      "bytes": 30351,
+      "beforePath": "product-images/nye-32-01-480-dc2ae8f10824.avif",
+      "beforeSHA256": "dc2ae8f1082471da65e52840e4de9e652e134c1b1e31bd4bdc89c1dd6947f22b"
+    },
+    {
+      "index": 2,
+      "width": 160,
+      "quality": 77,
+      "sha256": "466890c54f57cfc23166d4913a2a0749f19ad7f457d32a781b58d360a767da6f",
+      "bytes": 6228,
+      "beforePath": "product-images/nye-32-02-160-2f9f6ecb6325.avif",
+      "beforeSHA256": "2f9f6ecb63254e89b739a62159287a7ab5932f8ce1ca472caa20671d49e1892f"
+    },
+    {
+      "index": 2,
+      "width": 240,
+      "quality": 77,
+      "sha256": "a28cf5b5cf0fe8ddd0c5e3c115c2d714a0f7b9163ad3931989982d4bcff0e7b9",
+      "bytes": 11600,
+      "beforePath": "product-images/nye-32-02-240-4ac05fd74b95.avif",
+      "beforeSHA256": "4ac05fd74b95896c136c5dbe9c514e70523b0ee209e9305ad7e5c4a66977850b"
+    },
+    {
+      "index": 2,
+      "width": 480,
+      "quality": 68,
+      "sha256": "6fa30fcb850609cfa5794061f4845ec3c3a2f8d2682a52799759382c329d1dbe",
+      "bytes": 25327,
+      "beforePath": "product-images/nye-32-02-480-39fda9d5ac8e.avif",
+      "beforeSHA256": "39fda9d5ac8eef1a4b2a3dceaac150835c31f491a811e9a3c9f892f9548f1eab"
+    },
+    {
+      "index": 3,
+      "width": 160,
+      "quality": 88,
+      "sha256": "d6a154b0f37c8f7663d6c6f2f8fb55469d3006519f7976e874fcd8bccdee227a",
+      "bytes": 11131,
+      "beforePath": "product-images/nye-32-03-160-4077acf4b8e0.avif",
+      "beforeSHA256": "4077acf4b8e0ba4323767e465f887f4907f8d4e412b1d6e17ae6f96d43fd7c3a"
+    },
+    {
+      "index": 3,
+      "width": 240,
+      "quality": 75,
+      "sha256": "a9ca73a3cd2edd7542a2c0e0409f605c12a17cfbd6481d8aa502625cc3b76d9b",
+      "bytes": 13235,
+      "beforePath": "product-images/nye-32-03-240-9485f6ed01ee.avif",
+      "beforeSHA256": "9485f6ed01ee86d2e49e69e74294427b06c25b8eebf692d606cd389e009c90cf"
+    },
+    {
+      "index": 3,
+      "width": 480,
+      "quality": 68,
+      "sha256": "e33d949fb7ad96df396d5a5f493a004ff4ad7f16f09a76e0768df3d22e9b997a",
+      "bytes": 29259,
+      "beforePath": "product-images/nye-32-03-480-16342eb11730.avif",
+      "beforeSHA256": "16342eb11730850c0f0fa237fc7f9d3e9c48a540f3e1700f41cdf6ef87d16529"
+    },
+    {
+      "index": 4,
+      "width": 160,
+      "quality": 88,
+      "sha256": "16236f841f4567b84c1e525311b3f6d77c0f689708fe83185180b1876cd01936",
+      "bytes": 10712,
+      "beforePath": "product-images/nye-32-04-160-acd215bca7cb.avif",
+      "beforeSHA256": "acd215bca7cb6c47ca220c3cfc4a3ebe54b5db5c09ab14becaf63946c46dfcfa"
+    },
+    {
+      "index": 4,
+      "width": 240,
+      "quality": 75,
+      "sha256": "836a748d459af964cf24ac5127f612b8fdfcbdb282394115a9086253ec6c7e58",
+      "bytes": 11992,
+      "beforePath": "product-images/nye-32-04-240-fe52e32d0a00.avif",
+      "beforeSHA256": "fe52e32d0a007088b32b6c93e7afb1c5c1508c11b8b5a736a87637c1e4535158"
+    },
+    {
+      "index": 4,
+      "width": 480,
+      "quality": 68,
+      "sha256": "54748f6c177f8e74257e0a9cc970a2f5aaa7b26d4dc7030627d8887607b623eb",
+      "bytes": 22934,
+      "beforePath": "product-images/nye-32-04-480-92759b86b225.avif",
+      "beforeSHA256": "92759b86b22567d77180719dd40b25d7fa7b7b8bce9b3efb076de50e676d8213"
+    },
+    {
+      "index": 5,
+      "width": 160,
+      "quality": 70,
+      "sha256": "597b0bf9f01eabd16b67264048c29440ffd2a6a89715264c560befff91f72f23",
+      "bytes": 3326,
+      "beforePath": "product-images/nye-32-05-160-1f53af42a3c4.avif",
+      "beforeSHA256": "1f53af42a3c473d7f4f3108df4ca461e2cdc3c696c8a1504c002f0d4330f8482"
+    },
+    {
+      "index": 5,
+      "width": 240,
+      "quality": 70,
+      "sha256": "b74957f5562e0846b033f2df2ac5f2e3e00c1e0763d2a6285bae68dd5745b5a9",
+      "bytes": 6044,
+      "beforePath": "product-images/nye-32-05-240-352170c360c1.avif",
+      "beforeSHA256": "352170c360c15133be5b67e6bb814bd1b813f552f4a6a953484ce1b830a868d2"
+    },
+    {
+      "index": 5,
+      "width": 480,
+      "quality": 70,
+      "sha256": "c2e1a813a8de48806814497f5a46d8d2235d43c84aa20ca78bfeed0f0e51f52c",
+      "bytes": 17681,
+      "beforePath": "product-images/nye-32-05-480-0074b54d8d9b.avif",
+      "beforeSHA256": "0074b54d8d9bc8b4624918b2f0650e6ee6af2fad1e42534abfc9689ad9938173"
+    },
+    {
+      "index": 6,
+      "width": 160,
+      "quality": 75,
+      "sha256": "359e8ed497162dc0e22d695f4c15803258e6bf90715f7e204ae29b919fab5a69",
+      "bytes": 5124,
+      "beforePath": "product-images/nye-32-06-160-1c3e75815d30.avif",
+      "beforeSHA256": "1c3e75815d30140eecccbe8b559242d2d2b9aa2b837a93b03f71f3591cd93958"
+    },
+    {
+      "index": 6,
+      "width": 240,
+      "quality": 68,
+      "sha256": "9c26c28fc05a5d2cd2796f5202bf924143d970cc73214f3fcd9a87bf295ae0d6",
+      "bytes": 7591,
+      "beforePath": "product-images/nye-32-06-240-c92ff71336b2.avif",
+      "beforeSHA256": "c92ff71336b205b7d4e7627c5800f9e160f4256740692f315003479656216f17"
+    },
+    {
+      "index": 6,
+      "width": 480,
+      "quality": 68,
+      "sha256": "51bd4616804987eb21df627e8b02cd241995b25fc026b09f8d7ad6c4b74d8e1b",
+      "bytes": 21498,
+      "beforePath": "product-images/nye-32-06-480-5aef3fabe0fb.avif",
+      "beforeSHA256": "5aef3fabe0fbd5ab9f82521197e13672c83a83cfb9cb28793247f67c2af52fb7"
+    },
+    {
+      "index": 7,
+      "width": 160,
+      "quality": 87,
+      "sha256": "05ce1c81b7de43202e4dd63929a04b30e844bbf1cd47668749bce3b4910de524",
+      "bytes": 10460,
+      "beforePath": "product-images/nye-32-07-160-69f9fe2076f9.avif",
+      "beforeSHA256": "69f9fe2076f9072881bf86bb2f1dd1575fc9ac8292f9280885a2b52be9326255"
+    },
+    {
+      "index": 7,
+      "width": 240,
+      "quality": 75,
+      "sha256": "761972311e827289819a4969cc9652fdc4dc64fcce5d5eba765eb3bccd52faef",
+      "bytes": 12576,
+      "beforePath": "product-images/nye-32-07-240-bc19e6520203.avif",
+      "beforeSHA256": "bc19e65202038061028a36f3534eaec4003dce3b403f942f8e0ad4705116a41e"
+    },
+    {
+      "index": 7,
+      "width": 480,
+      "quality": 68,
+      "sha256": "925ee7078b425eb0c272a7ea9a82c3379134a0b4e84d8fb7c70b099f3637d649",
+      "bytes": 26889,
+      "beforePath": "product-images/nye-32-07-480-1d2add967c7f.avif",
+      "beforeSHA256": "1d2add967c7f4ca5c5f52059c304d2acbf4ce0e64c36f9f4ae683a294d2b7199"
+    },
+    {
+      "index": 8,
+      "width": 160,
+      "quality": 88,
+      "sha256": "980de1fb83631a589ad3e5be98b17b85e7b4d1762efa51e09dd34c0d827e11c4",
+      "bytes": 10286,
+      "beforePath": "product-images/nye-32-08-160-02e9ccf7b989.avif",
+      "beforeSHA256": "02e9ccf7b98991b2b4cd16c4c7d62cf3684cca3f39c7f107f7ee100a0311e9d9"
+    },
+    {
+      "index": 8,
+      "width": 240,
+      "quality": 75,
+      "sha256": "4fcbe58b7e77a7411fff6d4767eb0821c481a00e8c92302a1886cfd0b921dee5",
+      "bytes": 11501,
+      "beforePath": "product-images/nye-32-08-240-aa86774ae9dd.avif",
+      "beforeSHA256": "aa86774ae9dd9e3077a61ade8caffec0e13c8134631760a12b2abfaa456b3857"
+    },
+    {
+      "index": 8,
+      "width": 480,
+      "quality": 68,
+      "sha256": "5d3b164aa19cc0e56c6390af9b67ca5a6c2443079476f1e1db9a7ec7a18d912f",
+      "bytes": 23390,
+      "beforePath": "product-images/nye-32-08-480-e942cf76e527.avif",
+      "beforeSHA256": "e942cf76e527ef2e118c563a203c7f94d51f14f6594e549d5f6861edec8644c4"
+    },
+    {
+      "index": 9,
+      "width": 160,
+      "quality": 70,
+      "sha256": "2613d9dae500c9004e0c4b0af4173d5f308599a850a16de7d0a83b39c6891e98",
+      "bytes": 2715,
+      "beforePath": "product-images/nye-32-09-160-8a26605f56a2.avif",
+      "beforeSHA256": "8a26605f56a269b0573c19cca978c91c889886ad5f387cbe67bd4ed02ac9058b"
+    },
+    {
+      "index": 9,
+      "width": 240,
+      "quality": 70,
+      "sha256": "b207cabbf14196b0f9e68b56c0d4e96cdb0c6e9c8c8b05715486ab8eb7c0e928",
+      "bytes": 4747,
+      "beforePath": "product-images/nye-32-09-240-672b30557905.avif",
+      "beforeSHA256": "672b30557905b74141d959afd381a04de6df141da1cb5d8cd0cc53e2b4bb9183"
+    },
+    {
+      "index": 9,
+      "width": 480,
+      "quality": 70,
+      "sha256": "03e4df1f56f2586d44e5956accac583abe08f7f3ac2ef3bff8f7f40ecf5dc5a4",
+      "bytes": 12898,
+      "beforePath": "product-images/nye-32-09-480-bb09e88db6e8.avif",
+      "beforeSHA256": "bb09e88db6e845768cbb8224a3d984a31fe37ca2178eea349e4787010f35335a"
+    },
+    {
+      "index": 10,
+      "width": 160,
+      "quality": 88,
+      "sha256": "f07c232a2ef5e51700ad44b03de37fc1b906dfcd0bd422c30201d22d3d0f520e",
+      "bytes": 12664,
+      "beforePath": "product-images/nye-32-10-160-204c277a4bdd.avif",
+      "beforeSHA256": "204c277a4bdd8c2a095dc4f0d9e469b5e2fd1a12609015ee9b3583fd7c8d4cd9"
+    },
+    {
+      "index": 10,
+      "width": 240,
+      "quality": 75,
+      "sha256": "b6ade526f4049a8a266e914c8ee353fa6f5c672a0f753f308f54fa07a0f42e55",
+      "bytes": 15458,
+      "beforePath": "product-images/nye-32-10-240-3433d24098c2.avif",
+      "beforeSHA256": "3433d24098c23e82f133b11065390bf76eca1a98786adf9a8a03935b1fedc677"
+    },
+    {
+      "index": 10,
+      "width": 480,
+      "quality": 70,
+      "sha256": "89d8f26f0ba5bffa1c0943287ddae54a01331f1474a4f41f7d2b2f58dd06b260",
+      "bytes": 39159,
+      "beforePath": "product-images/nye-32-10-480-10e726757006.avif",
+      "beforeSHA256": "10e726757006de6862538a62e4baf1917f7dcd6832d3f102314c2705b677cd34"
+    },
+    {
+      "index": 11,
+      "width": 160,
+      "quality": 75,
+      "sha256": "5f6bfb30ade801599a7bb935bbe63d718653993f8c69e257ff55628f0f893ad4",
+      "bytes": 5515,
+      "beforePath": "product-images/nye-32-11-160-93758bc885e8.avif",
+      "beforeSHA256": "93758bc885e8d88fbe29d0c68672f1a2f825edcd17c8437cee62d1983031318b"
+    },
+    {
+      "index": 11,
+      "width": 240,
+      "quality": 68,
+      "sha256": "af9de92de0be876efb0966e8457f3e9f8e6874f8f002e1e677a8140e62e5ae2e",
+      "bytes": 7634,
+      "beforePath": "product-images/nye-32-11-240-67ca4243ba00.avif",
+      "beforeSHA256": "67ca4243ba00403d29013378f10def017753eced6ffb694394b8f02714f4ac76"
+    },
+    {
+      "index": 11,
+      "width": 480,
+      "quality": 68,
+      "sha256": "8fa0e11d3bca0a39da0ba2ccc9a9343390c06909acf0537593e43434ab52d420",
+      "bytes": 17587,
+      "beforePath": "product-images/nye-32-11-480-6335f1b2643d.avif",
+      "beforeSHA256": "6335f1b2643daf4e666727449095fff3babe2c093d18a89efc2ff76d1020057a"
+    },
+    {
+      "index": 12,
+      "width": 160,
+      "quality": 77,
+      "sha256": "b3e03d9aae00af83ceb7981d0b519541185e77e27f99039a8f793c1fae94d7a5",
+      "bytes": 6630,
+      "beforePath": "product-images/nye-32-12-160-e0a2774d34c4.avif",
+      "beforeSHA256": "e0a2774d34c4ad3ae449e87cfd456fcc387fdf7fa7b335f56fe6a92271114b6d"
+    },
+    {
+      "index": 12,
+      "width": 240,
+      "quality": 68,
+      "sha256": "e09341ef6cae8a9f815620ee7fbcf49251375dc42f1ea6b2c5daf9aafd570d73",
+      "bytes": 9649,
+      "beforePath": "product-images/nye-32-12-240-2e2a23d9bd1c.avif",
+      "beforeSHA256": "2e2a23d9bd1c6fef464370402c0ea2c2aceb634ec02acc8fd179532fa2cce0b9"
+    },
+    {
+      "index": 12,
+      "width": 480,
+      "quality": 68,
+      "sha256": "e4c6148d0ce92db570988065fe612d9a4009e19ef998a7a3e671a46721301129",
+      "bytes": 28103,
+      "beforePath": "product-images/nye-32-12-480-4c232aaaf871.avif",
+      "beforeSHA256": "4c232aaaf871324424062015dba67c8edc5ac09666d395b4e00d4d4ef31e8079"
+    },
+    {
+      "index": 13,
+      "width": 160,
+      "quality": 67,
+      "sha256": "961f294a735da15764739613519b54dd9ba87e671e6018c6d401209c1d6aabbf",
+      "bytes": 5950,
+      "beforePath": "product-images/nye-32-13-160-a5edc1358528.avif",
+      "beforeSHA256": "a5edc1358528cb52db645a6047063c0465b387c1f7ca04ea3724e56a70062416"
+    },
+    {
+      "index": 13,
+      "width": 240,
+      "quality": 68,
+      "sha256": "84bee84393cf69e5e81583055f9d93e10ff55beed8c8cb19343467fb828efaa9",
+      "bytes": 10500,
+      "beforePath": "product-images/nye-32-13-240-3071d0b9f781.avif",
+      "beforeSHA256": "3071d0b9f781df7ef9df38571f73eb751335eb255a2e51c930381f3722334318"
+    },
+    {
+      "index": 13,
+      "width": 480,
+      "quality": 71,
+      "sha256": "f96e8fe700b55ce6e9f8aa448199f842eb1f76c26cca78f64d9cc3fe9faf1969",
+      "bytes": 28172,
+      "beforePath": "product-images/nye-32-13-480-5d14c72b478c.avif",
+      "beforeSHA256": "5d14c72b478c03d6f83611ee61ddc4a4baf535b557838f85826e2a121d0f442e"
+    },
+    {
+      "index": 14,
+      "width": 160,
+      "quality": 77,
+      "sha256": "adb1d3edd51902c12e44938fab93bf6d3e44061ba47eb9311bf6394056aa4143",
+      "bytes": 8302,
+      "beforePath": "product-images/nye-32-14-160-d114b6de3378.avif",
+      "beforeSHA256": "d114b6de3378e11d3e33cf6284894f91e3436c412f9cf8861ada470cf4f9facf"
+    },
+    {
+      "index": 14,
+      "width": 240,
+      "quality": 77,
+      "sha256": "d0c1eeccf29f142625754ac7ee46d9e389389bd803302c9dbdcfaa561f694a58",
+      "bytes": 15634,
+      "beforePath": "product-images/nye-32-14-240-b4f547fd0217.avif",
+      "beforeSHA256": "b4f547fd02177a62c77f06ed27b60f4d9bb3dd42bfba0772932bfa1a15ccf822"
+    },
+    {
+      "index": 14,
+      "width": 480,
+      "quality": 70,
+      "sha256": "c7a24cc01b510bba7feb8aab4febee4a679abfb08c3d86d598310ebb7198c76b",
+      "bytes": 38327,
+      "beforePath": "product-images/nye-32-14-480-c67ce9354c65.avif",
+      "beforeSHA256": "c67ce9354c656840a00d17b79ec90453f24e29f56f9687fb90f58ea9d1c67eae"
+    }
+  ],
+  "scope": "Reviewed160/240/480px source choices. Preserve exact original-reference quality, dimensions/ICC/EXIF, all original and intermediate physical assets; larger sizes and functionality remain exact. Browser/native timing acceptance is separate."
+}

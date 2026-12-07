@@ -2,7 +2,7 @@
 /** Optional responsive photos. Unknown contexts and changed assets retain original URLs. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 final class KTK_Storefront_Product_Responsive {
-    const MANIFEST_SHA256 = '7c891bc6a62bb0d5b24870d72382c616771a88a99b1a6cce9d0343ec8fd2d86c';
+    const MANIFEST_SHA256 = '6a07b8c9133fb9ca48a75e738037c21cbee03c6869af731133a4e82b586e4429';
 
     private static function in_scope() {
         return class_exists( 'KTK_Storefront' ) && KTK_Storefront::public_html_enabled()

@@ -30,7 +30,7 @@ test('NYE image metadata inverses preserve both entire preceding resolvers and r
  assert.equal(sha(await inverseNYECatalogBinding(root,catalog)),'1e50c4ebe2d23a6aeefa3b5b0116808d5d8932b89c36f998a4c59b597f8c6ce4');
  await assert.rejects(inverseNYEResolverBinding(root,content+'\n/* changed business source */'));
  await assert.rejects(inverseNYECatalogBinding(root,catalog+'\n/* changed rendering source */'));
- const binding='248fc0f6d14e05115c888277046e169f3f8a8a49325498c742c47bde7a09a644';
+ const binding=sha(content);
  assert.equal(catalog.split(binding).length,3);
  await assert.rejects(inverseNYECatalogBinding(root,catalog.replace(binding,'0'.repeat(64))));
 });

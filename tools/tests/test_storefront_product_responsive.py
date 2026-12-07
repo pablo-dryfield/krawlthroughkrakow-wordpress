@@ -59,7 +59,7 @@ echo json_encode(array('config'=>$config,'rows'=>$rows),JSON_THROW_ON_ERROR);
             if file:file.write_bytes(before)
 
     def test_exact_assets_quality_and_original_fallback_policy(self):
-        self.assertEqual(len(MANIFEST['files']),141)
+        self.assertEqual(len(MANIFEST['files']),170)
         for url,image in RECIPE['images'].items():
             actual=MANIFEST['images'][url]
             self.assertEqual(actual['avifStage'],image['variants']['avifVariants'][-1]['bytes']<image['originalBytes'])
@@ -104,27 +104,28 @@ echo json_encode(array('config'=>$config,'rows'=>$rows),JSON_THROW_ON_ERROR);
                 result=self.case(damage=damage);self.assertIsNone(result['config'])
                 for row in result['rows'].values():self.assertEqual(row['picture'],row['image']);self.assertEqual(row['attrs'],' width="1200" height="750"')
 
-    def test_only_thirteen_reviewed_240px_candidates_change_and_all_prior_files_remain(self):
+    def test_only_reviewed_small_family_candidates_change_and_all_native_files_remain(self):
         before_recipe=json.loads(BEFORE_RECIPE_RAW);before_manifest=json.loads(BEFORE_MANIFEST_RAW)
         restored_recipe=json.loads(json.dumps(RECIPE));restored_manifest=json.loads(json.dumps(MANIFEST))
-        effort=restored_recipe.pop('thumbnailEffort');self.assertEqual(len(effort['replacements']),13)
-        self.assertEqual([r['index']for r in effort['replacements']],list(range(1,14)))
+        effort=restored_recipe.pop('thumbnailEffort');self.assertEqual(len(effort['replacements']),42)
+        self.assertEqual([(r['index'],r['after']['width'])for r in effort['replacements']],[(i,w)for i in range(1,15)for w in[160,240,480]])
+        self.assertEqual(len(effort['retiredUnpublishedFiles']),5)
+        self.assertTrue(set(effort['retiredUnpublishedFiles']).isdisjoint(MANIFEST['files']))
         for name,metadata in before_manifest['files'].items():self.assertEqual(MANIFEST['files'][name],metadata)
         for row in effort['replacements']:
             url=list(before_recipe['images'])[row['index']-1];old=row['before'];new=row['after']
-            self.assertEqual((old['width'],old['height']),(new['width'],new['height']));self.assertEqual(new['width'],240)
+            self.assertEqual((old['width'],old['height']),(new['width'],new['height']));self.assertIn(new['width'],[160,240,480])
             self.assertLess(new['bytes'],old['bytes']);self.assertGreaterEqual(row['afterRGBPSNR'],row['beforeRGBPSNR'])
             old_variants=before_recipe['images'][url]['variants']['avifVariants']
             self.assertIn(old,old_variants);self.assertEqual(row['originalSHA256'],before_recipe['images'][url]['originalSHA256'])
             variants=restored_recipe['images'][url]['variants']['avifVariants'];self.assertIn(new,variants)
             variants[variants.index(new)]=old
-            manifest_variants=restored_manifest['images'][url]['avif'];candidate={'path':new['path'],'width':240}
-            self.assertIn(candidate,manifest_variants);manifest_variants[manifest_variants.index(candidate)]={'path':old['path'],'width':240}
+            manifest_variants=restored_manifest['images'][url]['avif'];candidate={'path':new['path'],'width':new['width']}
+            self.assertIn(candidate,manifest_variants);manifest_variants[manifest_variants.index(candidate)]={'path':old['path'],'width':old['width']}
             self.assertEqual(restored_manifest['files'].pop(new['path']),{'bytes':new['bytes'],'sha256':new['sha256']})
         self.assertEqual(restored_recipe,before_recipe)
         self.assertEqual((json.dumps(restored_manifest,ensure_ascii=False,separators=(',',':'))+'\n').encode(),BEFORE_MANIFEST_RAW)
-        self.assertEqual(RECIPE['images'][list(RECIPE['images'])[-1]],before_recipe['images'][list(before_recipe['images'])[-1]])
-        self.assertEqual(sum(r['before']['bytes']-r['after']['bytes']for r in effort['replacements']),17101)
+        self.assertEqual(sum(r['before']['bytes']-r['after']['bytes']for r in effort['replacements']),83630)
 
     def test_retained_old_and_new_candidates_remain_atomic_dependencies(self):
         row=RECIPE['thumbnailEffort']['replacements'][0]

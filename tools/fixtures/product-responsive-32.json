@@ -61,15 +61,17 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-01-160-aac8616211c1.avif",
+            "path": "product-images/nye-32-01-160-0260e044044e.avif",
             "width": 160,
             "height": 86,
             "format": "AVIF",
-            "bytes": 7150,
-            "sha256": "aac8616211c1f5627decebbacdffe954b352582933aacabf78409cf128188ecd",
-            "quality": 82,
+            "bytes": 6575,
+            "sha256": "0260e044044ee6ac6e0f5ea6a53ecb21531b5b6f8b5bda22c0f488094f5abb0d",
+            "quality": 75,
             "encodingMode": "lossy",
-            "PSNRdB": 35.1996
+            "PSNRdB": 35.3334,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-01-240-80b8fa7af41d.avif",
@@ -85,15 +87,17 @@
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-01-480-dc2ae8f10824.avif",
+            "path": "product-images/nye-32-01-480-52eb54d68c6d.avif",
             "width": 480,
             "height": 257,
             "format": "AVIF",
-            "bytes": 34361,
-            "sha256": "dc2ae8f1082471da65e52840e4de9e652e134c1b1e31bd4bdc89c1dd6947f22b",
-            "quality": 75,
+            "bytes": 30351,
+            "sha256": "52eb54d68c6d2b07a54c72b4f2e432f45df911657740ed6664518e334b4091d5",
+            "quality": 68,
             "encodingMode": "lossy",
-            "PSNRdB": 36.1401
+            "PSNRdB": 36.2219,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-01-720-5e697ab74243.avif",
@@ -180,39 +184,43 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-02-160-2f9f6ecb6325.avif",
+            "path": "product-images/nye-32-02-160-466890c54f57.avif",
             "width": 160,
             "height": 107,
             "format": "AVIF",
-            "bytes": 6972,
-            "sha256": "2f9f6ecb63254e89b739a62159287a7ab5932f8ce1ca472caa20671d49e1892f",
-            "quality": 82,
+            "bytes": 6228,
+            "sha256": "466890c54f57cfc23166d4913a2a0749f19ad7f457d32a781b58d360a767da6f",
+            "quality": 77,
             "encodingMode": "lossy",
-            "PSNRdB": 35.182
-          },
-          {
-            "path": "product-images/nye-32-02-240-ed1843f09d37.avif",
-            "width": 240,
-            "height": 160,
-            "format": "AVIF",
-            "bytes": 12704,
-            "sha256": "ed1843f09d37a5e531a8b15f611aa3a25eb450c2a4cceca8b01e111d31e7bf63",
-            "quality": 80,
-            "encodingMode": "lossy",
-            "PSNRdB": 37.3489,
+            "PSNRdB": 35.212,
             "speed": 2,
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-02-480-39fda9d5ac8e.avif",
+            "path": "product-images/nye-32-02-240-a28cf5b5cf0f.avif",
+            "width": 240,
+            "height": 160,
+            "format": "AVIF",
+            "bytes": 11600,
+            "sha256": "a28cf5b5cf0fe8ddd0c5e3c115c2d714a0f7b9163ad3931989982d4bcff0e7b9",
+            "quality": 77,
+            "encodingMode": "lossy",
+            "PSNRdB": 36.4744,
+            "speed": 2,
+            "subsampling": "4:4:4"
+          },
+          {
+            "path": "product-images/nye-32-02-480-6fa30fcb8506.avif",
             "width": 480,
             "height": 320,
             "format": "AVIF",
-            "bytes": 29594,
-            "sha256": "39fda9d5ac8eef1a4b2a3dceaac150835c31f491a811e9a3c9f892f9548f1eab",
-            "quality": 75,
+            "bytes": 25327,
+            "sha256": "6fa30fcb850609cfa5794061f4845ec3c3a2f8d2682a52799759382c329d1dbe",
+            "quality": 68,
             "encodingMode": "lossy",
-            "PSNRdB": 37.014
+            "PSNRdB": 37.0422,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-02-720-d125e17cb678.avif",
@@ -306,15 +314,17 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-03-160-4077acf4b8e0.avif",
+            "path": "product-images/nye-32-03-160-d6a154b0f37c.avif",
             "width": 160,
             "height": 107,
             "format": "AVIF",
-            "bytes": 11474,
-            "sha256": "4077acf4b8e0ba4323767e465f887f4907f8d4e412b1d6e17ae6f96d43fd7c3a",
-            "quality": 90,
+            "bytes": 11131,
+            "sha256": "d6a154b0f37c8f7663d6c6f2f8fb55469d3006519f7976e874fcd8bccdee227a",
+            "quality": 88,
             "encodingMode": "lossy",
-            "PSNRdB": 37.5201
+            "PSNRdB": 38.0186,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-03-240-a9ca73a3cd2e.avif",
@@ -330,15 +340,17 @@
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-03-480-16342eb11730.avif",
+            "path": "product-images/nye-32-03-480-e33d949fb7ad.avif",
             "width": 480,
             "height": 320,
             "format": "AVIF",
-            "bytes": 34046,
-            "sha256": "16342eb11730850c0f0fa237fc7f9d3e9c48a540f3e1700f41cdf6ef87d16529",
-            "quality": 75,
+            "bytes": 29259,
+            "sha256": "e33d949fb7ad96df396d5a5f493a004ff4ad7f16f09a76e0768df3d22e9b997a",
+            "quality": 68,
             "encodingMode": "lossy",
-            "PSNRdB": 36.3903
+            "PSNRdB": 36.4436,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-03-720-1538846e54c0.avif",
@@ -410,15 +422,17 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-04-160-acd215bca7cb.avif",
+            "path": "product-images/nye-32-04-160-16236f841f45.avif",
             "width": 160,
             "height": 107,
             "format": "AVIF",
-            "bytes": 11190,
-            "sha256": "acd215bca7cb6c47ca220c3cfc4a3ebe54b5db5c09ab14becaf63946c46dfcfa",
-            "quality": 90,
+            "bytes": 10712,
+            "sha256": "16236f841f4567b84c1e525311b3f6d77c0f689708fe83185180b1876cd01936",
+            "quality": 88,
             "encodingMode": "lossy",
-            "PSNRdB": 37.8103
+            "PSNRdB": 38.4322,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-04-240-836a748d459a.avif",
@@ -434,15 +448,17 @@
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-04-480-92759b86b225.avif",
+            "path": "product-images/nye-32-04-480-54748f6c177f.avif",
             "width": 480,
             "height": 321,
             "format": "AVIF",
-            "bytes": 27259,
-            "sha256": "92759b86b22567d77180719dd40b25d7fa7b7b8bce9b3efb076de50e676d8213",
-            "quality": 75,
+            "bytes": 22934,
+            "sha256": "54748f6c177f8e74257e0a9cc970a2f5aaa7b26d4dc7030627d8887607b623eb",
+            "quality": 68,
             "encodingMode": "lossy",
-            "PSNRdB": 37.69
+            "PSNRdB": 37.9012,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-04-720-8de9ef758d56.avif",
@@ -536,15 +552,17 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-05-160-1f53af42a3c4.avif",
+            "path": "product-images/nye-32-05-160-597b0bf9f01e.avif",
             "width": 160,
             "height": 90,
             "format": "AVIF",
-            "bytes": 3663,
-            "sha256": "1f53af42a3c473d7f4f3108df4ca461e2cdc3c696c8a1504c002f0d4330f8482",
-            "quality": 75,
+            "bytes": 3326,
+            "sha256": "597b0bf9f01eabd16b67264048c29440ffd2a6a89715264c560befff91f72f23",
+            "quality": 70,
             "encodingMode": "lossy",
-            "PSNRdB": 36.6599
+            "PSNRdB": 36.7184,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-05-240-b74957f5562e.avif",
@@ -560,15 +578,17 @@
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-05-480-0074b54d8d9b.avif",
+            "path": "product-images/nye-32-05-480-c2e1a813a8de.avif",
             "width": 480,
             "height": 269,
             "format": "AVIF",
-            "bytes": 20533,
-            "sha256": "0074b54d8d9bc8b4624918b2f0650e6ee6af2fad1e42534abfc9689ad9938173",
-            "quality": 75,
+            "bytes": 17681,
+            "sha256": "c2e1a813a8de48806814497f5a46d8d2235d43c84aa20ca78bfeed0f0e51f52c",
+            "quality": 70,
             "encodingMode": "lossy",
-            "PSNRdB": 38.6474
+            "PSNRdB": 38.7491,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-05-720-f44cce78f000.avif",
@@ -662,39 +682,43 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-06-160-1c3e75815d30.avif",
+            "path": "product-images/nye-32-06-160-359e8ed49716.avif",
             "width": 160,
             "height": 90,
             "format": "AVIF",
-            "bytes": 5899,
-            "sha256": "1c3e75815d30140eecccbe8b559242d2d2b9aa2b837a93b03f71f3591cd93958",
-            "quality": 82,
+            "bytes": 5124,
+            "sha256": "359e8ed497162dc0e22d695f4c15803258e6bf90715f7e204ae29b919fab5a69",
+            "quality": 75,
             "encodingMode": "lossy",
-            "PSNRdB": 35.5211
-          },
-          {
-            "path": "product-images/nye-32-06-240-2c25516b58f6.avif",
-            "width": 240,
-            "height": 135,
-            "format": "AVIF",
-            "bytes": 7782,
-            "sha256": "2c25516b58f6fdf4c419f5b2ca2fcdf29bf03a6af3756012a7f7838993afb6b0",
-            "quality": 70,
-            "encodingMode": "lossy",
-            "PSNRdB": 35.3573,
+            "PSNRdB": 35.5806,
             "speed": 2,
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-06-480-5aef3fabe0fb.avif",
+            "path": "product-images/nye-32-06-240-9c26c28fc05a.avif",
+            "width": 240,
+            "height": 135,
+            "format": "AVIF",
+            "bytes": 7591,
+            "sha256": "9c26c28fc05a5d2cd2796f5202bf924143d970cc73214f3fcd9a87bf295ae0d6",
+            "quality": 68,
+            "encodingMode": "lossy",
+            "PSNRdB": 35.127,
+            "speed": 2,
+            "subsampling": "4:4:4"
+          },
+          {
+            "path": "product-images/nye-32-06-480-51bd46168049.avif",
             "width": 480,
             "height": 269,
             "format": "AVIF",
-            "bytes": 25397,
-            "sha256": "5aef3fabe0fbd5ab9f82521197e13672c83a83cfb9cb28793247f67c2af52fb7",
-            "quality": 75,
+            "bytes": 21498,
+            "sha256": "51bd4616804987eb21df627e8b02cd241995b25fc026b09f8d7ad6c4b74d8e1b",
+            "quality": 68,
             "encodingMode": "lossy",
-            "PSNRdB": 37.2276
+            "PSNRdB": 37.231,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-06-720-7a55a0eeef59.avif",
@@ -788,15 +812,17 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-07-160-69f9fe2076f9.avif",
+            "path": "product-images/nye-32-07-160-05ce1c81b7de.avif",
             "width": 160,
             "height": 107,
             "format": "AVIF",
-            "bytes": 11343,
-            "sha256": "69f9fe2076f9072881bf86bb2f1dd1575fc9ac8292f9280885a2b52be9326255",
-            "quality": 90,
+            "bytes": 10460,
+            "sha256": "05ce1c81b7de43202e4dd63929a04b30e844bbf1cd47668749bce3b4910de524",
+            "quality": 87,
             "encodingMode": "lossy",
-            "PSNRdB": 37.4397
+            "PSNRdB": 37.4701,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-07-240-761972311e82.avif",
@@ -812,15 +838,17 @@
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-07-480-1d2add967c7f.avif",
+            "path": "product-images/nye-32-07-480-925ee7078b42.avif",
             "width": 480,
             "height": 320,
             "format": "AVIF",
-            "bytes": 31174,
-            "sha256": "1d2add967c7f4ca5c5f52059c304d2acbf4ce0e64c36f9f4ae683a294d2b7199",
-            "quality": 75,
+            "bytes": 26889,
+            "sha256": "925ee7078b425eb0c272a7ea9a82c3379134a0b4e84d8fb7c70b099f3637d649",
+            "quality": 68,
             "encodingMode": "lossy",
-            "PSNRdB": 36.7932
+            "PSNRdB": 36.8526,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-07-720-99f8f961d81d.avif",
@@ -903,15 +931,17 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-08-160-02e9ccf7b989.avif",
+            "path": "product-images/nye-32-08-160-980de1fb8363.avif",
             "width": 160,
             "height": 107,
             "format": "AVIF",
-            "bytes": 10785,
-            "sha256": "02e9ccf7b98991b2b4cd16c4c7d62cf3684cca3f39c7f107f7ee100a0311e9d9",
-            "quality": 90,
+            "bytes": 10286,
+            "sha256": "980de1fb83631a589ad3e5be98b17b85e7b4d1762efa51e09dd34c0d827e11c4",
+            "quality": 88,
             "encodingMode": "lossy",
-            "PSNRdB": 37.9037
+            "PSNRdB": 38.4746,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-08-240-4fcbe58b7e77.avif",
@@ -927,15 +957,17 @@
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-08-480-e942cf76e527.avif",
+            "path": "product-images/nye-32-08-480-5d3b164aa19c.avif",
             "width": 480,
             "height": 320,
             "format": "AVIF",
-            "bytes": 27354,
-            "sha256": "e942cf76e527ef2e118c563a203c7f94d51f14f6594e549d5f6861edec8644c4",
-            "quality": 75,
+            "bytes": 23390,
+            "sha256": "5d3b164aa19cc0e56c6390af9b67ca5a6c2443079476f1e1db9a7ec7a18d912f",
+            "quality": 68,
             "encodingMode": "lossy",
-            "PSNRdB": 37.7162
+            "PSNRdB": 37.8227,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-08-720-01a0b58c59d4.avif",
@@ -1018,15 +1050,17 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-09-160-8a26605f56a2.avif",
+            "path": "product-images/nye-32-09-160-2613d9dae500.avif",
             "width": 160,
             "height": 90,
             "format": "AVIF",
-            "bytes": 3067,
-            "sha256": "8a26605f56a269b0573c19cca978c91c889886ad5f387cbe67bd4ed02ac9058b",
-            "quality": 75,
+            "bytes": 2715,
+            "sha256": "2613d9dae500c9004e0c4b0af4173d5f308599a850a16de7d0a83b39c6891e98",
+            "quality": 70,
             "encodingMode": "lossy",
-            "PSNRdB": 38.5817
+            "PSNRdB": 38.7555,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-09-240-b207cabbf141.avif",
@@ -1042,15 +1076,17 @@
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-09-480-bb09e88db6e8.avif",
+            "path": "product-images/nye-32-09-480-03e4df1f56f2.avif",
             "width": 480,
             "height": 269,
             "format": "AVIF",
-            "bytes": 15101,
-            "sha256": "bb09e88db6e845768cbb8224a3d984a31fe37ca2178eea349e4787010f35335a",
-            "quality": 75,
+            "bytes": 12898,
+            "sha256": "03e4df1f56f2586d44e5956accac583abe08f7f3ac2ef3bff8f7f40ecf5dc5a4",
+            "quality": 70,
             "encodingMode": "lossy",
-            "PSNRdB": 40.7265
+            "PSNRdB": 40.8403,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-09-720-5bf836be181a.avif",
@@ -1133,15 +1169,17 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-10-160-204c277a4bdd.avif",
+            "path": "product-images/nye-32-10-160-f07c232a2ef5.avif",
             "width": 160,
             "height": 107,
             "format": "AVIF",
-            "bytes": 13063,
-            "sha256": "204c277a4bdd8c2a095dc4f0d9e469b5e2fd1a12609015ee9b3583fd7c8d4cd9",
-            "quality": 90,
+            "bytes": 12664,
+            "sha256": "f07c232a2ef5e51700ad44b03de37fc1b906dfcd0bd422c30201d22d3d0f520e",
+            "quality": 88,
             "encodingMode": "lossy",
-            "PSNRdB": 36.8049
+            "PSNRdB": 37.4245,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-10-240-b6ade526f404.avif",
@@ -1157,15 +1195,17 @@
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-10-480-10e726757006.avif",
+            "path": "product-images/nye-32-10-480-89d8f26f0ba5.avif",
             "width": 480,
             "height": 320,
             "format": "AVIF",
-            "bytes": 43254,
-            "sha256": "10e726757006de6862538a62e4baf1917f7dcd6832d3f102314c2705b677cd34",
-            "quality": 75,
+            "bytes": 39159,
+            "sha256": "89d8f26f0ba5bffa1c0943287ddae54a01331f1474a4f41f7d2b2f58dd06b260",
+            "quality": 70,
             "encodingMode": "lossy",
-            "PSNRdB": 36.1219
+            "PSNRdB": 36.2334,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-10-640-f3b0c655f33b.avif",
@@ -1237,39 +1277,43 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-11-160-93758bc885e8.avif",
+            "path": "product-images/nye-32-11-160-5f6bfb30ade8.avif",
             "width": 160,
             "height": 107,
             "format": "AVIF",
-            "bytes": 6391,
-            "sha256": "93758bc885e8d88fbe29d0c68672f1a2f825edcd17c8437cee62d1983031318b",
-            "quality": 82,
+            "bytes": 5515,
+            "sha256": "5f6bfb30ade801599a7bb935bbe63d718653993f8c69e257ff55628f0f893ad4",
+            "quality": 75,
             "encodingMode": "lossy",
-            "PSNRdB": 36.4999
-          },
-          {
-            "path": "product-images/nye-32-11-240-491b6dd96b9f.avif",
-            "width": 240,
-            "height": 160,
-            "format": "AVIF",
-            "bytes": 7862,
-            "sha256": "491b6dd96b9f98ac4ecba86c981b8b8f6e3f4f8f57dd8a874171599c9ed294ab",
-            "quality": 70,
-            "encodingMode": "lossy",
-            "PSNRdB": 36.9917,
+            "PSNRdB": 36.5089,
             "speed": 2,
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-11-480-6335f1b2643d.avif",
+            "path": "product-images/nye-32-11-240-af9de92de0be.avif",
+            "width": 240,
+            "height": 160,
+            "format": "AVIF",
+            "bytes": 7634,
+            "sha256": "af9de92de0be876efb0966e8457f3e9f8e6874f8f002e1e677a8140e62e5ae2e",
+            "quality": 68,
+            "encodingMode": "lossy",
+            "PSNRdB": 36.7348,
+            "speed": 2,
+            "subsampling": "4:4:4"
+          },
+          {
+            "path": "product-images/nye-32-11-480-8fa0e11d3bca.avif",
             "width": 480,
             "height": 320,
             "format": "AVIF",
-            "bytes": 20952,
-            "sha256": "6335f1b2643daf4e666727449095fff3babe2c093d18a89efc2ff76d1020057a",
-            "quality": 75,
+            "bytes": 17587,
+            "sha256": "8fa0e11d3bca0a39da0ba2ccc9a9343390c06909acf0537593e43434ab52d420",
+            "quality": 68,
             "encodingMode": "lossy",
-            "PSNRdB": 39.4656
+            "PSNRdB": 39.5518,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-11-720-659a3bbb0405.avif",
@@ -1352,39 +1396,43 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-12-160-e0a2774d34c4.avif",
+            "path": "product-images/nye-32-12-160-b3e03d9aae00.avif",
             "width": 160,
             "height": 107,
             "format": "AVIF",
-            "bytes": 7421,
-            "sha256": "e0a2774d34c4ad3ae449e87cfd456fcc387fdf7fa7b335f56fe6a92271114b6d",
-            "quality": 82,
+            "bytes": 6630,
+            "sha256": "b3e03d9aae00af83ceb7981d0b519541185e77e27f99039a8f793c1fae94d7a5",
+            "quality": 77,
             "encodingMode": "lossy",
-            "PSNRdB": 35.688
-          },
-          {
-            "path": "product-images/nye-32-12-240-0a1dafd29170.avif",
-            "width": 240,
-            "height": 160,
-            "format": "AVIF",
-            "bytes": 9982,
-            "sha256": "0a1dafd29170a5f64e69371dda278c819ca807ac9b4a0bef475996321b9e325b",
-            "quality": 70,
-            "encodingMode": "lossy",
-            "PSNRdB": 35.5951,
+            "PSNRdB": 35.8345,
             "speed": 2,
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-12-480-4c232aaaf871.avif",
+            "path": "product-images/nye-32-12-240-e09341ef6cae.avif",
+            "width": 240,
+            "height": 160,
+            "format": "AVIF",
+            "bytes": 9649,
+            "sha256": "e09341ef6cae8a9f815620ee7fbcf49251375dc42f1ea6b2c5daf9aafd570d73",
+            "quality": 68,
+            "encodingMode": "lossy",
+            "PSNRdB": 35.4156,
+            "speed": 2,
+            "subsampling": "4:4:4"
+          },
+          {
+            "path": "product-images/nye-32-12-480-e4c6148d0ce9.avif",
             "width": 480,
             "height": 320,
             "format": "AVIF",
-            "bytes": 32335,
-            "sha256": "4c232aaaf871324424062015dba67c8edc5ac09666d395b4e00d4d4ef31e8079",
-            "quality": 75,
+            "bytes": 28103,
+            "sha256": "e4c6148d0ce92db570988065fe612d9a4009e19ef998a7a3e671a46721301129",
+            "quality": 68,
             "encodingMode": "lossy",
-            "PSNRdB": 37.4924
+            "PSNRdB": 37.5068,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-12-720-de600f672f91.avif",
@@ -1456,39 +1504,43 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-13-160-a5edc1358528.avif",
+            "path": "product-images/nye-32-13-160-961f294a735d.avif",
             "width": 160,
             "height": 160,
             "format": "AVIF",
-            "bytes": 6897,
-            "sha256": "a5edc1358528cb52db645a6047063c0465b387c1f7ca04ea3724e56a70062416",
-            "quality": 75,
+            "bytes": 5950,
+            "sha256": "961f294a735da15764739613519b54dd9ba87e671e6018c6d401209c1d6aabbf",
+            "quality": 67,
             "encodingMode": "lossy",
-            "PSNRdB": 37.0198
-          },
-          {
-            "path": "product-images/nye-32-13-240-ea873b90b9e9.avif",
-            "width": 240,
-            "height": 240,
-            "format": "AVIF",
-            "bytes": 10819,
-            "sha256": "ea873b90b9e93d3685b51375aed2587da9b5a041a2675cea9fef2f5bc2b4dfd6",
-            "quality": 70,
-            "encodingMode": "lossy",
-            "PSNRdB": 38.5769,
+            "PSNRdB": 37.1046,
             "speed": 2,
             "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-13-480-5d14c72b478c.avif",
+            "path": "product-images/nye-32-13-240-84bee84393cf.avif",
+            "width": 240,
+            "height": 240,
+            "format": "AVIF",
+            "bytes": 10500,
+            "sha256": "84bee84393cf69e5e81583055f9d93e10ff55beed8c8cb19343467fb828efaa9",
+            "quality": 68,
+            "encodingMode": "lossy",
+            "PSNRdB": 38.2986,
+            "speed": 2,
+            "subsampling": "4:4:4"
+          },
+          {
+            "path": "product-images/nye-32-13-480-f96e8fe700b5.avif",
             "width": 480,
             "height": 480,
             "format": "AVIF",
-            "bytes": 31618,
-            "sha256": "5d14c72b478c03d6f83611ee61ddc4a4baf535b557838f85826e2a121d0f442e",
-            "quality": 75,
+            "bytes": 28172,
+            "sha256": "f96e8fe700b55ce6e9f8aa448199f842eb1f76c26cca78f64d9cc3fe9faf1969",
+            "quality": 71,
             "encodingMode": "lossy",
-            "PSNRdB": 40.3902
+            "PSNRdB": 40.537,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-13-526-450f8305a0e9.avif",
@@ -1571,37 +1623,43 @@
         ],
         "avifVariants": [
           {
-            "path": "product-images/nye-32-14-160-d114b6de3378.avif",
+            "path": "product-images/nye-32-14-160-adb1d3edd519.avif",
             "width": 160,
             "height": 120,
             "format": "AVIF",
-            "bytes": 9136,
-            "sha256": "d114b6de3378e11d3e33cf6284894f91e3436c412f9cf8861ada470cf4f9facf",
-            "quality": 82,
+            "bytes": 8302,
+            "sha256": "adb1d3edd51902c12e44938fab93bf6d3e44061ba47eb9311bf6394056aa4143",
+            "quality": 77,
             "encodingMode": "lossy",
-            "PSNRdB": 35.1378
+            "PSNRdB": 35.2186,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-14-240-b4f547fd0217.avif",
+            "path": "product-images/nye-32-14-240-d0c1eeccf29f.avif",
             "width": 240,
             "height": 180,
             "format": "AVIF",
-            "bytes": 17200,
-            "sha256": "b4f547fd02177a62c77f06ed27b60f4d9bb3dd42bfba0772932bfa1a15ccf822",
-            "quality": 82,
+            "bytes": 15634,
+            "sha256": "d0c1eeccf29f142625754ac7ee46d9e389389bd803302c9dbdcfaa561f694a58",
+            "quality": 77,
             "encodingMode": "lossy",
-            "PSNRdB": 36.2589
+            "PSNRdB": 36.5374,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
-            "path": "product-images/nye-32-14-480-c67ce9354c65.avif",
+            "path": "product-images/nye-32-14-480-c7a24cc01b51.avif",
             "width": 480,
             "height": 360,
             "format": "AVIF",
-            "bytes": 42552,
-            "sha256": "c67ce9354c656840a00d17b79ec90453f24e29f56f9687fb90f58ea9d1c67eae",
-            "quality": 75,
+            "bytes": 38327,
+            "sha256": "c7a24cc01b510bba7feb8aab4febee4a679abfb08c3d86d598310ebb7198c76b",
+            "quality": 70,
             "encodingMode": "lossy",
-            "PSNRdB": 37.1004
+            "PSNRdB": 37.2445,
+            "speed": 2,
+            "subsampling": "4:4:4"
           },
           {
             "path": "product-images/nye-32-14-720-77a42725ecea.avif",
@@ -1703,11 +1761,70 @@
     ]
   },
   "thumbnailEffort": {
-    "version": 1,
+    "version": 2,
     "pillow": "12.3.0",
     "libavif": "1.4.2",
-    "policy": "Thirteen smaller240px AVIF choices from exact original resizes. No lower RGB PSNR, unchanged dimensions/ICC/remaining EXIF; photo14 and every original/old physical asset retained. The shared srcset can select240px for stage too; all larger sizes are exact. Timing/browser/native acceptance is separate.",
+    "choicesSHA256": "39742cce24a0ff99f90f859e6a24cdb7e1335649c64bbd89b74dc5f5f90c53ba",
+    "policy": "Forty-two smaller160/240/480px AVIF choices from exact original resizes. No lower RGB PSNR against the native-before encodes, unchanged dimensions/ICC/remaining EXIF; all128 native/original assets and all larger variants retained. Shared stage/thumbnail srcsets both use the same checked replacements. Five superseded unpublished240px files remain in the verified Git/private archive; no hosting deletion. Timing/browser/native acceptance is separate.",
+    "retiredUnpublishedFiles": {
+      "product-images/nye-32-02-240-ed1843f09d37.avif": {
+        "bytes": 12704,
+        "sha256": "ed1843f09d37a5e531a8b15f611aa3a25eb450c2a4cceca8b01e111d31e7bf63"
+      },
+      "product-images/nye-32-06-240-2c25516b58f6.avif": {
+        "bytes": 7782,
+        "sha256": "2c25516b58f6fdf4c419f5b2ca2fcdf29bf03a6af3756012a7f7838993afb6b0"
+      },
+      "product-images/nye-32-11-240-491b6dd96b9f.avif": {
+        "bytes": 7862,
+        "sha256": "491b6dd96b9f98ac4ecba86c981b8b8f6e3f4f8f57dd8a874171599c9ed294ab"
+      },
+      "product-images/nye-32-12-240-0a1dafd29170.avif": {
+        "bytes": 9982,
+        "sha256": "0a1dafd29170a5f64e69371dda278c819ca807ac9b4a0bef475996321b9e325b"
+      },
+      "product-images/nye-32-13-240-ea873b90b9e9.avif": {
+        "bytes": 10819,
+        "sha256": "ea873b90b9e93d3685b51375aed2587da9b5a041a2675cea9fef2f5bc2b4dfd6"
+      }
+    },
     "replacements": [
+      {
+        "index": 1,
+        "originalSHA256": "56e45958b99f6e41bc85427d5840849b643196de38fa6064e5aef78e1ad4e0b8",
+        "before": {
+          "path": "product-images/nye-32-01-160-aac8616211c1.avif",
+          "width": 160,
+          "height": 86,
+          "format": "AVIF",
+          "bytes": 7150,
+          "sha256": "aac8616211c1f5627decebbacdffe954b352582933aacabf78409cf128188ecd",
+          "quality": 82,
+          "encodingMode": "lossy",
+          "PSNRdB": 35.1996
+        },
+        "after": {
+          "path": "product-images/nye-32-01-160-0260e044044e.avif",
+          "width": 160,
+          "height": 86,
+          "format": "AVIF",
+          "bytes": 6575,
+          "sha256": "0260e044044ee6ac6e0f5ea6a53ecb21531b5b6f8b5bda22c0f488094f5abb0d",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 35.3334,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 35.19958805064962,
+        "afterRGBPSNR": 35.33343358147197,
+        "encoding": {
+          "quality": 75,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
       {
         "index": 1,
         "originalSHA256": "56e45958b99f6e41bc85427d5840849b643196de38fa6064e5aef78e1ad4e0b8",
@@ -1745,6 +1862,78 @@
         }
       },
       {
+        "index": 1,
+        "originalSHA256": "56e45958b99f6e41bc85427d5840849b643196de38fa6064e5aef78e1ad4e0b8",
+        "before": {
+          "path": "product-images/nye-32-01-480-dc2ae8f10824.avif",
+          "width": 480,
+          "height": 257,
+          "format": "AVIF",
+          "bytes": 34361,
+          "sha256": "dc2ae8f1082471da65e52840e4de9e652e134c1b1e31bd4bdc89c1dd6947f22b",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.1401
+        },
+        "after": {
+          "path": "product-images/nye-32-01-480-52eb54d68c6d.avif",
+          "width": 480,
+          "height": 257,
+          "format": "AVIF",
+          "bytes": 30351,
+          "sha256": "52eb54d68c6d2b07a54c72b4f2e432f45df911657740ed6664518e334b4091d5",
+          "quality": 68,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.2219,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 36.14013405542414,
+        "afterRGBPSNR": 36.22191411393605,
+        "encoding": {
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 2,
+        "originalSHA256": "e2e9c1ac57e03f99f999295119b329e7a8afdf2096fb3fb5b24bc951f39730e5",
+        "before": {
+          "path": "product-images/nye-32-02-160-2f9f6ecb6325.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 6972,
+          "sha256": "2f9f6ecb63254e89b739a62159287a7ab5932f8ce1ca472caa20671d49e1892f",
+          "quality": 82,
+          "encodingMode": "lossy",
+          "PSNRdB": 35.182
+        },
+        "after": {
+          "path": "product-images/nye-32-02-160-466890c54f57.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 6228,
+          "sha256": "466890c54f57cfc23166d4913a2a0749f19ad7f457d32a781b58d360a767da6f",
+          "quality": 77,
+          "encodingMode": "lossy",
+          "PSNRdB": 35.212,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 35.18203981727805,
+        "afterRGBPSNR": 35.212015169351346,
+        "encoding": {
+          "quality": 77,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
         "index": 2,
         "originalSHA256": "e2e9c1ac57e03f99f999295119b329e7a8afdf2096fb3fb5b24bc951f39730e5",
         "before": {
@@ -1759,22 +1948,94 @@
           "PSNRdB": 36.3401
         },
         "after": {
-          "path": "product-images/nye-32-02-240-ed1843f09d37.avif",
+          "path": "product-images/nye-32-02-240-a28cf5b5cf0f.avif",
           "width": 240,
           "height": 160,
           "format": "AVIF",
-          "bytes": 12704,
-          "sha256": "ed1843f09d37a5e531a8b15f611aa3a25eb450c2a4cceca8b01e111d31e7bf63",
-          "quality": 80,
+          "bytes": 11600,
+          "sha256": "a28cf5b5cf0fe8ddd0c5e3c115c2d714a0f7b9163ad3931989982d4bcff0e7b9",
+          "quality": 77,
           "encodingMode": "lossy",
-          "PSNRdB": 37.3489,
+          "PSNRdB": 36.4744,
           "speed": 2,
           "subsampling": "4:4:4"
         },
         "beforeRGBPSNR": 36.34007054192071,
-        "afterRGBPSNR": 37.34893310989166,
+        "afterRGBPSNR": 36.47439897423758,
         "encoding": {
-          "quality": 80,
+          "quality": 77,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 2,
+        "originalSHA256": "e2e9c1ac57e03f99f999295119b329e7a8afdf2096fb3fb5b24bc951f39730e5",
+        "before": {
+          "path": "product-images/nye-32-02-480-39fda9d5ac8e.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 29594,
+          "sha256": "39fda9d5ac8eef1a4b2a3dceaac150835c31f491a811e9a3c9f892f9548f1eab",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.014
+        },
+        "after": {
+          "path": "product-images/nye-32-02-480-6fa30fcb8506.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 25327,
+          "sha256": "6fa30fcb850609cfa5794061f4845ec3c3a2f8d2682a52799759382c329d1dbe",
+          "quality": 68,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.0422,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 37.014004973598716,
+        "afterRGBPSNR": 37.042208021354284,
+        "encoding": {
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 3,
+        "originalSHA256": "8eaf8e9af2bd5980a899ec5ae5b99d59dc7c9f4a6642f48b844ce7b61580cbd1",
+        "before": {
+          "path": "product-images/nye-32-03-160-4077acf4b8e0.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 11474,
+          "sha256": "4077acf4b8e0ba4323767e465f887f4907f8d4e412b1d6e17ae6f96d43fd7c3a",
+          "quality": 90,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.5201
+        },
+        "after": {
+          "path": "product-images/nye-32-03-160-d6a154b0f37c.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 11131,
+          "sha256": "d6a154b0f37c8f7663d6c6f2f8fb55469d3006519f7976e874fcd8bccdee227a",
+          "quality": 88,
+          "encodingMode": "lossy",
+          "PSNRdB": 38.0186,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 37.520054780318844,
+        "afterRGBPSNR": 38.01856854313252,
+        "encoding": {
+          "quality": 88,
           "speed": 2,
           "subsampling": "4:4:4",
           "max_threads": 1
@@ -1817,6 +2078,78 @@
         }
       },
       {
+        "index": 3,
+        "originalSHA256": "8eaf8e9af2bd5980a899ec5ae5b99d59dc7c9f4a6642f48b844ce7b61580cbd1",
+        "before": {
+          "path": "product-images/nye-32-03-480-16342eb11730.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 34046,
+          "sha256": "16342eb11730850c0f0fa237fc7f9d3e9c48a540f3e1700f41cdf6ef87d16529",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.3903
+        },
+        "after": {
+          "path": "product-images/nye-32-03-480-e33d949fb7ad.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 29259,
+          "sha256": "e33d949fb7ad96df396d5a5f493a004ff4ad7f16f09a76e0768df3d22e9b997a",
+          "quality": 68,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.4436,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 36.39025350786945,
+        "afterRGBPSNR": 36.44364959700729,
+        "encoding": {
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 4,
+        "originalSHA256": "6451f0e98ec04ddfb4a11020fa8ec73012aaf997a84bca892a5a3d8b452301ad",
+        "before": {
+          "path": "product-images/nye-32-04-160-acd215bca7cb.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 11190,
+          "sha256": "acd215bca7cb6c47ca220c3cfc4a3ebe54b5db5c09ab14becaf63946c46dfcfa",
+          "quality": 90,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.8103
+        },
+        "after": {
+          "path": "product-images/nye-32-04-160-16236f841f45.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 10712,
+          "sha256": "16236f841f4567b84c1e525311b3f6d77c0f689708fe83185180b1876cd01936",
+          "quality": 88,
+          "encodingMode": "lossy",
+          "PSNRdB": 38.4322,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 37.81033651207427,
+        "afterRGBPSNR": 38.43223913321379,
+        "encoding": {
+          "quality": 88,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
         "index": 4,
         "originalSHA256": "6451f0e98ec04ddfb4a11020fa8ec73012aaf997a84bca892a5a3d8b452301ad",
         "before": {
@@ -1847,6 +2180,78 @@
         "afterRGBPSNR": 36.27650112955028,
         "encoding": {
           "quality": 75,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 4,
+        "originalSHA256": "6451f0e98ec04ddfb4a11020fa8ec73012aaf997a84bca892a5a3d8b452301ad",
+        "before": {
+          "path": "product-images/nye-32-04-480-92759b86b225.avif",
+          "width": 480,
+          "height": 321,
+          "format": "AVIF",
+          "bytes": 27259,
+          "sha256": "92759b86b22567d77180719dd40b25d7fa7b7b8bce9b3efb076de50e676d8213",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.69
+        },
+        "after": {
+          "path": "product-images/nye-32-04-480-54748f6c177f.avif",
+          "width": 480,
+          "height": 321,
+          "format": "AVIF",
+          "bytes": 22934,
+          "sha256": "54748f6c177f8e74257e0a9cc970a2f5aaa7b26d4dc7030627d8887607b623eb",
+          "quality": 68,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.9012,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 37.690014755223416,
+        "afterRGBPSNR": 37.901181434093736,
+        "encoding": {
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 5,
+        "originalSHA256": "a29f6fa70f31b0934079f2a95866d0aa1e884649617d7031d84300a74bdaead8",
+        "before": {
+          "path": "product-images/nye-32-05-160-1f53af42a3c4.avif",
+          "width": 160,
+          "height": 90,
+          "format": "AVIF",
+          "bytes": 3663,
+          "sha256": "1f53af42a3c473d7f4f3108df4ca461e2cdc3c696c8a1504c002f0d4330f8482",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.6599
+        },
+        "after": {
+          "path": "product-images/nye-32-05-160-597b0bf9f01e.avif",
+          "width": 160,
+          "height": 90,
+          "format": "AVIF",
+          "bytes": 3326,
+          "sha256": "597b0bf9f01eabd16b67264048c29440ffd2a6a89715264c560befff91f72f23",
+          "quality": 70,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.7184,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 36.65991879538363,
+        "afterRGBPSNR": 36.71843315523336,
+        "encoding": {
+          "quality": 70,
           "speed": 2,
           "subsampling": "4:4:4",
           "max_threads": 1
@@ -1889,6 +2294,78 @@
         }
       },
       {
+        "index": 5,
+        "originalSHA256": "a29f6fa70f31b0934079f2a95866d0aa1e884649617d7031d84300a74bdaead8",
+        "before": {
+          "path": "product-images/nye-32-05-480-0074b54d8d9b.avif",
+          "width": 480,
+          "height": 269,
+          "format": "AVIF",
+          "bytes": 20533,
+          "sha256": "0074b54d8d9bc8b4624918b2f0650e6ee6af2fad1e42534abfc9689ad9938173",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 38.6474
+        },
+        "after": {
+          "path": "product-images/nye-32-05-480-c2e1a813a8de.avif",
+          "width": 480,
+          "height": 269,
+          "format": "AVIF",
+          "bytes": 17681,
+          "sha256": "c2e1a813a8de48806814497f5a46d8d2235d43c84aa20ca78bfeed0f0e51f52c",
+          "quality": 70,
+          "encodingMode": "lossy",
+          "PSNRdB": 38.7491,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 38.64742499438115,
+        "afterRGBPSNR": 38.74908206726465,
+        "encoding": {
+          "quality": 70,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 6,
+        "originalSHA256": "6464975d9c0008505884c74c4d60abfabf472c55f073b67af08cb88abb9e3f1a",
+        "before": {
+          "path": "product-images/nye-32-06-160-1c3e75815d30.avif",
+          "width": 160,
+          "height": 90,
+          "format": "AVIF",
+          "bytes": 5899,
+          "sha256": "1c3e75815d30140eecccbe8b559242d2d2b9aa2b837a93b03f71f3591cd93958",
+          "quality": 82,
+          "encodingMode": "lossy",
+          "PSNRdB": 35.5211
+        },
+        "after": {
+          "path": "product-images/nye-32-06-160-359e8ed49716.avif",
+          "width": 160,
+          "height": 90,
+          "format": "AVIF",
+          "bytes": 5124,
+          "sha256": "359e8ed497162dc0e22d695f4c15803258e6bf90715f7e204ae29b919fab5a69",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 35.5806,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 35.52107889995689,
+        "afterRGBPSNR": 35.5805925634002,
+        "encoding": {
+          "quality": 75,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
         "index": 6,
         "originalSHA256": "6464975d9c0008505884c74c4d60abfabf472c55f073b67af08cb88abb9e3f1a",
         "before": {
@@ -1903,22 +2380,94 @@
           "PSNRdB": 35.0976
         },
         "after": {
-          "path": "product-images/nye-32-06-240-2c25516b58f6.avif",
+          "path": "product-images/nye-32-06-240-9c26c28fc05a.avif",
           "width": 240,
           "height": 135,
           "format": "AVIF",
-          "bytes": 7782,
-          "sha256": "2c25516b58f6fdf4c419f5b2ca2fcdf29bf03a6af3756012a7f7838993afb6b0",
-          "quality": 70,
+          "bytes": 7591,
+          "sha256": "9c26c28fc05a5d2cd2796f5202bf924143d970cc73214f3fcd9a87bf295ae0d6",
+          "quality": 68,
           "encodingMode": "lossy",
-          "PSNRdB": 35.3573,
+          "PSNRdB": 35.127,
           "speed": 2,
           "subsampling": "4:4:4"
         },
         "beforeRGBPSNR": 35.09756727121234,
-        "afterRGBPSNR": 35.35730819076789,
+        "afterRGBPSNR": 35.12704085905844,
         "encoding": {
-          "quality": 70,
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 6,
+        "originalSHA256": "6464975d9c0008505884c74c4d60abfabf472c55f073b67af08cb88abb9e3f1a",
+        "before": {
+          "path": "product-images/nye-32-06-480-5aef3fabe0fb.avif",
+          "width": 480,
+          "height": 269,
+          "format": "AVIF",
+          "bytes": 25397,
+          "sha256": "5aef3fabe0fbd5ab9f82521197e13672c83a83cfb9cb28793247f67c2af52fb7",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.2276
+        },
+        "after": {
+          "path": "product-images/nye-32-06-480-51bd46168049.avif",
+          "width": 480,
+          "height": 269,
+          "format": "AVIF",
+          "bytes": 21498,
+          "sha256": "51bd4616804987eb21df627e8b02cd241995b25fc026b09f8d7ad6c4b74d8e1b",
+          "quality": 68,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.231,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 37.22764258966271,
+        "afterRGBPSNR": 37.23100693797017,
+        "encoding": {
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 7,
+        "originalSHA256": "5c612ac975261ae304240fb43088430f85d3da88bcaf530e0ec3b532117e086c",
+        "before": {
+          "path": "product-images/nye-32-07-160-69f9fe2076f9.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 11343,
+          "sha256": "69f9fe2076f9072881bf86bb2f1dd1575fc9ac8292f9280885a2b52be9326255",
+          "quality": 90,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.4397
+        },
+        "after": {
+          "path": "product-images/nye-32-07-160-05ce1c81b7de.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 10460,
+          "sha256": "05ce1c81b7de43202e4dd63929a04b30e844bbf1cd47668749bce3b4910de524",
+          "quality": 87,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.4701,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 37.439675094807896,
+        "afterRGBPSNR": 37.470136332273086,
+        "encoding": {
+          "quality": 87,
           "speed": 2,
           "subsampling": "4:4:4",
           "max_threads": 1
@@ -1961,6 +2510,78 @@
         }
       },
       {
+        "index": 7,
+        "originalSHA256": "5c612ac975261ae304240fb43088430f85d3da88bcaf530e0ec3b532117e086c",
+        "before": {
+          "path": "product-images/nye-32-07-480-1d2add967c7f.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 31174,
+          "sha256": "1d2add967c7f4ca5c5f52059c304d2acbf4ce0e64c36f9f4ae683a294d2b7199",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.7932
+        },
+        "after": {
+          "path": "product-images/nye-32-07-480-925ee7078b42.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 26889,
+          "sha256": "925ee7078b425eb0c272a7ea9a82c3379134a0b4e84d8fb7c70b099f3637d649",
+          "quality": 68,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.8526,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 36.793237666147355,
+        "afterRGBPSNR": 36.85256216893541,
+        "encoding": {
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 8,
+        "originalSHA256": "da37fd6e85388dd241c011591d0d10e632a63ab040b4f53274c3c45137732641",
+        "before": {
+          "path": "product-images/nye-32-08-160-02e9ccf7b989.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 10785,
+          "sha256": "02e9ccf7b98991b2b4cd16c4c7d62cf3684cca3f39c7f107f7ee100a0311e9d9",
+          "quality": 90,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.9037
+        },
+        "after": {
+          "path": "product-images/nye-32-08-160-980de1fb8363.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 10286,
+          "sha256": "980de1fb83631a589ad3e5be98b17b85e7b4d1762efa51e09dd34c0d827e11c4",
+          "quality": 88,
+          "encodingMode": "lossy",
+          "PSNRdB": 38.4746,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 37.90368452614673,
+        "afterRGBPSNR": 38.47461837086224,
+        "encoding": {
+          "quality": 88,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
         "index": 8,
         "originalSHA256": "da37fd6e85388dd241c011591d0d10e632a63ab040b4f53274c3c45137732641",
         "before": {
@@ -1991,6 +2612,78 @@
         "afterRGBPSNR": 36.27837344858988,
         "encoding": {
           "quality": 75,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 8,
+        "originalSHA256": "da37fd6e85388dd241c011591d0d10e632a63ab040b4f53274c3c45137732641",
+        "before": {
+          "path": "product-images/nye-32-08-480-e942cf76e527.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 27354,
+          "sha256": "e942cf76e527ef2e118c563a203c7f94d51f14f6594e549d5f6861edec8644c4",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.7162
+        },
+        "after": {
+          "path": "product-images/nye-32-08-480-5d3b164aa19c.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 23390,
+          "sha256": "5d3b164aa19cc0e56c6390af9b67ca5a6c2443079476f1e1db9a7ec7a18d912f",
+          "quality": 68,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.8227,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 37.71621278831659,
+        "afterRGBPSNR": 37.82274536926973,
+        "encoding": {
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 9,
+        "originalSHA256": "412d9fc0a63ec0f632f7c8ddcf42ac3b2692b64b3243485de10542197bcaba4b",
+        "before": {
+          "path": "product-images/nye-32-09-160-8a26605f56a2.avif",
+          "width": 160,
+          "height": 90,
+          "format": "AVIF",
+          "bytes": 3067,
+          "sha256": "8a26605f56a269b0573c19cca978c91c889886ad5f387cbe67bd4ed02ac9058b",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 38.5817
+        },
+        "after": {
+          "path": "product-images/nye-32-09-160-2613d9dae500.avif",
+          "width": 160,
+          "height": 90,
+          "format": "AVIF",
+          "bytes": 2715,
+          "sha256": "2613d9dae500c9004e0c4b0af4173d5f308599a850a16de7d0a83b39c6891e98",
+          "quality": 70,
+          "encodingMode": "lossy",
+          "PSNRdB": 38.7555,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 38.5817485229893,
+        "afterRGBPSNR": 38.7554505618635,
+        "encoding": {
+          "quality": 70,
           "speed": 2,
           "subsampling": "4:4:4",
           "max_threads": 1
@@ -2033,6 +2726,78 @@
         }
       },
       {
+        "index": 9,
+        "originalSHA256": "412d9fc0a63ec0f632f7c8ddcf42ac3b2692b64b3243485de10542197bcaba4b",
+        "before": {
+          "path": "product-images/nye-32-09-480-bb09e88db6e8.avif",
+          "width": 480,
+          "height": 269,
+          "format": "AVIF",
+          "bytes": 15101,
+          "sha256": "bb09e88db6e845768cbb8224a3d984a31fe37ca2178eea349e4787010f35335a",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 40.7265
+        },
+        "after": {
+          "path": "product-images/nye-32-09-480-03e4df1f56f2.avif",
+          "width": 480,
+          "height": 269,
+          "format": "AVIF",
+          "bytes": 12898,
+          "sha256": "03e4df1f56f2586d44e5956accac583abe08f7f3ac2ef3bff8f7f40ecf5dc5a4",
+          "quality": 70,
+          "encodingMode": "lossy",
+          "PSNRdB": 40.8403,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 40.726461265540124,
+        "afterRGBPSNR": 40.84030966098538,
+        "encoding": {
+          "quality": 70,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 10,
+        "originalSHA256": "bf33140c2d67dfb9590f4220413afff786220619b34bfff603d830e84e03f35c",
+        "before": {
+          "path": "product-images/nye-32-10-160-204c277a4bdd.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 13063,
+          "sha256": "204c277a4bdd8c2a095dc4f0d9e469b5e2fd1a12609015ee9b3583fd7c8d4cd9",
+          "quality": 90,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.8049
+        },
+        "after": {
+          "path": "product-images/nye-32-10-160-f07c232a2ef5.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 12664,
+          "sha256": "f07c232a2ef5e51700ad44b03de37fc1b906dfcd0bd422c30201d22d3d0f520e",
+          "quality": 88,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.4245,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 36.80487552274055,
+        "afterRGBPSNR": 37.42452063007203,
+        "encoding": {
+          "quality": 88,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
         "index": 10,
         "originalSHA256": "bf33140c2d67dfb9590f4220413afff786220619b34bfff603d830e84e03f35c",
         "before": {
@@ -2069,6 +2834,78 @@
         }
       },
       {
+        "index": 10,
+        "originalSHA256": "bf33140c2d67dfb9590f4220413afff786220619b34bfff603d830e84e03f35c",
+        "before": {
+          "path": "product-images/nye-32-10-480-10e726757006.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 43254,
+          "sha256": "10e726757006de6862538a62e4baf1917f7dcd6832d3f102314c2705b677cd34",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.1219
+        },
+        "after": {
+          "path": "product-images/nye-32-10-480-89d8f26f0ba5.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 39159,
+          "sha256": "89d8f26f0ba5bffa1c0943287ddae54a01331f1474a4f41f7d2b2f58dd06b260",
+          "quality": 70,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.2334,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 36.12190278074436,
+        "afterRGBPSNR": 36.23342587393522,
+        "encoding": {
+          "quality": 70,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 11,
+        "originalSHA256": "86bc15f1ca8a33a16d483699289b69580ba22b534152c8767f3ab3cf99fb4898",
+        "before": {
+          "path": "product-images/nye-32-11-160-93758bc885e8.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 6391,
+          "sha256": "93758bc885e8d88fbe29d0c68672f1a2f825edcd17c8437cee62d1983031318b",
+          "quality": 82,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.4999
+        },
+        "after": {
+          "path": "product-images/nye-32-11-160-5f6bfb30ade8.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 5515,
+          "sha256": "5f6bfb30ade801599a7bb935bbe63d718653993f8c69e257ff55628f0f893ad4",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.5089,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 36.49989612248469,
+        "afterRGBPSNR": 36.50894948163844,
+        "encoding": {
+          "quality": 75,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
         "index": 11,
         "originalSHA256": "86bc15f1ca8a33a16d483699289b69580ba22b534152c8767f3ab3cf99fb4898",
         "before": {
@@ -2083,22 +2920,94 @@
           "PSNRdB": 36.5901
         },
         "after": {
-          "path": "product-images/nye-32-11-240-491b6dd96b9f.avif",
+          "path": "product-images/nye-32-11-240-af9de92de0be.avif",
           "width": 240,
           "height": 160,
           "format": "AVIF",
-          "bytes": 7862,
-          "sha256": "491b6dd96b9f98ac4ecba86c981b8b8f6e3f4f8f57dd8a874171599c9ed294ab",
-          "quality": 70,
+          "bytes": 7634,
+          "sha256": "af9de92de0be876efb0966e8457f3e9f8e6874f8f002e1e677a8140e62e5ae2e",
+          "quality": 68,
           "encodingMode": "lossy",
-          "PSNRdB": 36.9917,
+          "PSNRdB": 36.7348,
           "speed": 2,
           "subsampling": "4:4:4"
         },
         "beforeRGBPSNR": 36.590065737847745,
-        "afterRGBPSNR": 36.99167168947342,
+        "afterRGBPSNR": 36.734832902685724,
         "encoding": {
-          "quality": 70,
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 11,
+        "originalSHA256": "86bc15f1ca8a33a16d483699289b69580ba22b534152c8767f3ab3cf99fb4898",
+        "before": {
+          "path": "product-images/nye-32-11-480-6335f1b2643d.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 20952,
+          "sha256": "6335f1b2643daf4e666727449095fff3babe2c093d18a89efc2ff76d1020057a",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 39.4656
+        },
+        "after": {
+          "path": "product-images/nye-32-11-480-8fa0e11d3bca.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 17587,
+          "sha256": "8fa0e11d3bca0a39da0ba2ccc9a9343390c06909acf0537593e43434ab52d420",
+          "quality": 68,
+          "encodingMode": "lossy",
+          "PSNRdB": 39.5518,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 39.465570172843776,
+        "afterRGBPSNR": 39.55175816048528,
+        "encoding": {
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 12,
+        "originalSHA256": "30e603eff869325ffed621e71a8caea352f094f236b38439f5b91b84e8170a32",
+        "before": {
+          "path": "product-images/nye-32-12-160-e0a2774d34c4.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 7421,
+          "sha256": "e0a2774d34c4ad3ae449e87cfd456fcc387fdf7fa7b335f56fe6a92271114b6d",
+          "quality": 82,
+          "encodingMode": "lossy",
+          "PSNRdB": 35.688
+        },
+        "after": {
+          "path": "product-images/nye-32-12-160-b3e03d9aae00.avif",
+          "width": 160,
+          "height": 107,
+          "format": "AVIF",
+          "bytes": 6630,
+          "sha256": "b3e03d9aae00af83ceb7981d0b519541185e77e27f99039a8f793c1fae94d7a5",
+          "quality": 77,
+          "encodingMode": "lossy",
+          "PSNRdB": 35.8345,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 35.688032400660674,
+        "afterRGBPSNR": 35.83445957833811,
+        "encoding": {
+          "quality": 77,
           "speed": 2,
           "subsampling": "4:4:4",
           "max_threads": 1
@@ -2119,22 +3028,94 @@
           "PSNRdB": 35.4051
         },
         "after": {
-          "path": "product-images/nye-32-12-240-0a1dafd29170.avif",
+          "path": "product-images/nye-32-12-240-e09341ef6cae.avif",
           "width": 240,
           "height": 160,
           "format": "AVIF",
-          "bytes": 9982,
-          "sha256": "0a1dafd29170a5f64e69371dda278c819ca807ac9b4a0bef475996321b9e325b",
-          "quality": 70,
+          "bytes": 9649,
+          "sha256": "e09341ef6cae8a9f815620ee7fbcf49251375dc42f1ea6b2c5daf9aafd570d73",
+          "quality": 68,
           "encodingMode": "lossy",
-          "PSNRdB": 35.5951,
+          "PSNRdB": 35.4156,
           "speed": 2,
           "subsampling": "4:4:4"
         },
         "beforeRGBPSNR": 35.40509172803241,
-        "afterRGBPSNR": 35.595053277755994,
+        "afterRGBPSNR": 35.415590129627006,
         "encoding": {
-          "quality": 70,
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 12,
+        "originalSHA256": "30e603eff869325ffed621e71a8caea352f094f236b38439f5b91b84e8170a32",
+        "before": {
+          "path": "product-images/nye-32-12-480-4c232aaaf871.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 32335,
+          "sha256": "4c232aaaf871324424062015dba67c8edc5ac09666d395b4e00d4d4ef31e8079",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.4924
+        },
+        "after": {
+          "path": "product-images/nye-32-12-480-e4c6148d0ce9.avif",
+          "width": 480,
+          "height": 320,
+          "format": "AVIF",
+          "bytes": 28103,
+          "sha256": "e4c6148d0ce92db570988065fe612d9a4009e19ef998a7a3e671a46721301129",
+          "quality": 68,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.5068,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 37.49235090241736,
+        "afterRGBPSNR": 37.50681035719446,
+        "encoding": {
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 13,
+        "originalSHA256": "4f1713b27d959f0eaae6f2219533ef6907ee9510ec38246e6b9ac1f4ee393dfb",
+        "before": {
+          "path": "product-images/nye-32-13-160-a5edc1358528.avif",
+          "width": 160,
+          "height": 160,
+          "format": "AVIF",
+          "bytes": 6897,
+          "sha256": "a5edc1358528cb52db645a6047063c0465b387c1f7ca04ea3724e56a70062416",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.0198
+        },
+        "after": {
+          "path": "product-images/nye-32-13-160-961f294a735d.avif",
+          "width": 160,
+          "height": 160,
+          "format": "AVIF",
+          "bytes": 5950,
+          "sha256": "961f294a735da15764739613519b54dd9ba87e671e6018c6d401209c1d6aabbf",
+          "quality": 67,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.1046,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 37.01978069069716,
+        "afterRGBPSNR": 37.10460879093689,
+        "encoding": {
+          "quality": 67,
           "speed": 2,
           "subsampling": "4:4:4",
           "max_threads": 1
@@ -2155,20 +3136,164 @@
           "PSNRdB": 38.2268
         },
         "after": {
-          "path": "product-images/nye-32-13-240-ea873b90b9e9.avif",
+          "path": "product-images/nye-32-13-240-84bee84393cf.avif",
           "width": 240,
           "height": 240,
           "format": "AVIF",
-          "bytes": 10819,
-          "sha256": "ea873b90b9e93d3685b51375aed2587da9b5a041a2675cea9fef2f5bc2b4dfd6",
-          "quality": 70,
+          "bytes": 10500,
+          "sha256": "84bee84393cf69e5e81583055f9d93e10ff55beed8c8cb19343467fb828efaa9",
+          "quality": 68,
           "encodingMode": "lossy",
-          "PSNRdB": 38.5769,
+          "PSNRdB": 38.2986,
           "speed": 2,
           "subsampling": "4:4:4"
         },
         "beforeRGBPSNR": 38.22683432163216,
-        "afterRGBPSNR": 38.57692749010549,
+        "afterRGBPSNR": 38.29861138888789,
+        "encoding": {
+          "quality": 68,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 13,
+        "originalSHA256": "4f1713b27d959f0eaae6f2219533ef6907ee9510ec38246e6b9ac1f4ee393dfb",
+        "before": {
+          "path": "product-images/nye-32-13-480-5d14c72b478c.avif",
+          "width": 480,
+          "height": 480,
+          "format": "AVIF",
+          "bytes": 31618,
+          "sha256": "5d14c72b478c03d6f83611ee61ddc4a4baf535b557838f85826e2a121d0f442e",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 40.3902
+        },
+        "after": {
+          "path": "product-images/nye-32-13-480-f96e8fe700b5.avif",
+          "width": 480,
+          "height": 480,
+          "format": "AVIF",
+          "bytes": 28172,
+          "sha256": "f96e8fe700b55ce6e9f8aa448199f842eb1f76c26cca78f64d9cc3fe9faf1969",
+          "quality": 71,
+          "encodingMode": "lossy",
+          "PSNRdB": 40.537,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 40.39023843621763,
+        "afterRGBPSNR": 40.537018580865265,
+        "encoding": {
+          "quality": 71,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 14,
+        "originalSHA256": "f4a29a680858a2e47c460b8d87a05ec2813c0a892f607a385feb0a0c1df87f1b",
+        "before": {
+          "path": "product-images/nye-32-14-160-d114b6de3378.avif",
+          "width": 160,
+          "height": 120,
+          "format": "AVIF",
+          "bytes": 9136,
+          "sha256": "d114b6de3378e11d3e33cf6284894f91e3436c412f9cf8861ada470cf4f9facf",
+          "quality": 82,
+          "encodingMode": "lossy",
+          "PSNRdB": 35.1378
+        },
+        "after": {
+          "path": "product-images/nye-32-14-160-adb1d3edd519.avif",
+          "width": 160,
+          "height": 120,
+          "format": "AVIF",
+          "bytes": 8302,
+          "sha256": "adb1d3edd51902c12e44938fab93bf6d3e44061ba47eb9311bf6394056aa4143",
+          "quality": 77,
+          "encodingMode": "lossy",
+          "PSNRdB": 35.2186,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 35.13784592229965,
+        "afterRGBPSNR": 35.2186225617628,
+        "encoding": {
+          "quality": 77,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 14,
+        "originalSHA256": "f4a29a680858a2e47c460b8d87a05ec2813c0a892f607a385feb0a0c1df87f1b",
+        "before": {
+          "path": "product-images/nye-32-14-240-b4f547fd0217.avif",
+          "width": 240,
+          "height": 180,
+          "format": "AVIF",
+          "bytes": 17200,
+          "sha256": "b4f547fd02177a62c77f06ed27b60f4d9bb3dd42bfba0772932bfa1a15ccf822",
+          "quality": 82,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.2589
+        },
+        "after": {
+          "path": "product-images/nye-32-14-240-d0c1eeccf29f.avif",
+          "width": 240,
+          "height": 180,
+          "format": "AVIF",
+          "bytes": 15634,
+          "sha256": "d0c1eeccf29f142625754ac7ee46d9e389389bd803302c9dbdcfaa561f694a58",
+          "quality": 77,
+          "encodingMode": "lossy",
+          "PSNRdB": 36.5374,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 36.25891606642845,
+        "afterRGBPSNR": 36.53738098137052,
+        "encoding": {
+          "quality": 77,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      },
+      {
+        "index": 14,
+        "originalSHA256": "f4a29a680858a2e47c460b8d87a05ec2813c0a892f607a385feb0a0c1df87f1b",
+        "before": {
+          "path": "product-images/nye-32-14-480-c67ce9354c65.avif",
+          "width": 480,
+          "height": 360,
+          "format": "AVIF",
+          "bytes": 42552,
+          "sha256": "c67ce9354c656840a00d17b79ec90453f24e29f56f9687fb90f58ea9d1c67eae",
+          "quality": 75,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.1004
+        },
+        "after": {
+          "path": "product-images/nye-32-14-480-c7a24cc01b51.avif",
+          "width": 480,
+          "height": 360,
+          "format": "AVIF",
+          "bytes": 38327,
+          "sha256": "c7a24cc01b510bba7feb8aab4febee4a679abfb08c3d86d598310ebb7198c76b",
+          "quality": 70,
+          "encodingMode": "lossy",
+          "PSNRdB": 37.2445,
+          "speed": 2,
+          "subsampling": "4:4:4"
+        },
+        "beforeRGBPSNR": 37.10036498999337,
+        "afterRGBPSNR": 37.24451880477402,
         "encoding": {
           "quality": 70,
           "speed": 2,

@@ -1,3 +1,36 @@
+# NYE responsive image family - verified locally, native delivery pending
+
+The full42-image160/240/480px candidate supersedes the earlier13-image240px-only checkpoint below. All14 photos now improve at every reviewed small size. This is a responsive-image change: the same variants can serve the stage or thumbnails according to the existing sizes/DPR policy. Larger720px/full-size files and all original fallbacks remain exact.
+
+| Variant width | Native file-set bytes | Candidate bytes | Saved bytes |
+| --- | ---: | ---: | ---: |
+| 160px | 114451 | 105618 | 8833 (7.72%) |
+| 240px | 170684 | 149842 | 20842 (12.21%) |
+| 480px | 415530 | 361575 | 53955 (12.98%) |
+
+Every candidate preserves dimensions, orientation-normalized framing, ICC and remaining EXIF and has no lower independently calculated original-reference RGB PSNR. All42 exact bytes reproduce twice. Eleven native-size comparison sheets and two complete page screenshots are inspected. All128 native assets stay. Only five superseded unpublished local prototype files and their frontend copies retire after exact Git/CRC/archive verification; the1a6f932d checkpoint and45-file private archive stay. There is no native deletion.
+
+The canonical source build/checks, eight focused Python cases,74 Node passes/one supported Windows skip,240 frontend tests,28 normal integration commands,168PHP syntax reads and four compiled production variants pass. The source change is7 existing metadata/dependency files plus84 source image copies, with3126 other original application files exact. Actual source-PHP/native carrier whole-document inverses pass. Twenty browser views cover six screen-size/density profiles, two no-JavaScript profiles, both forced image failures and168 keyboard gallery selections; geometry/styles/copy/SEO/booking controls and image recovery match.
+
+Twelve alternating paired local visits use real compressed HTTP2, frozen complete627013B Google/216B health and exact current public metadata/consent/client/static bodies. Nine synthetic-only transport cases first prove gzip/body/MIME/query handling and POST/cookie/private-endpoint refusal. The independent audit recomputes128 raw metrics/medians and checks actual source/provider bodies and worker filtering.
+
+| Local device/cohort | Score | Median LCP | Median TBT | CLS | Image resource bytes | Page transfer |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile control | 74 | 2.317851s | 1041.647ms | 0 | 208714B | 712262B |
+| Mobile candidate | 75 | 2.348916s | 1013.010ms | 0 | 189294B | 692819B |
+| Desktop control | 100 | 0.318204s | 0ms | 0 | 576468B | 1066460B |
+| Desktop candidate | 100 | 0.299111s | 0ms | 0 | 522513B | 1012503B |
+
+The measured image reduction is19420B/mobile and53955B/desktop. Mobile LCP worsens31.065ms; the final candidate mobile score73/TBT1142.261ms also worsens against its paired control. Every sample, benchmark and trace remains. These devtools-throttled local results are separate from the native/simulated baseline below. They establish lower downloads and compatibility, not a universal speed gain, native/field/ranking/conversion result or full-route acceptance. The existing720px51133B cover stays high priority/eager/discoverable and remains mobile LCP; its transfer and Google startup remain separate frontiers.
+
+A49-file guarded native candidate consists of42 added physical images and7 existing metadata/dependency files. It remains UNDEPLOYED. Fresh native/protected-state preflight, strict backed-up transaction/readback, scoped native/edge cache work, repeated native measurements and one consolidated source workflow remain. Only a verified native delivery updates both roadmaps and the combined report. Both roadmaps stay230/150staging/11production/164records/programme37/full0of143; all existing protected/pending/discarded decisions retain scope.
+
+Private evidence: nye-family-source-v1/REPORT.json, nye-family-full-source-checks-v1/REPORT.json, nye-family-reproduction-v1/REPORT.json, nye-family-browser-v1/REPORT.json, nye-family-matched-labs-v1/INDEPENDENT.json, NYE-FAMILY-LOCAL-TRANSPORT-PROOF-v1.json under the existing product-initial-data-study-20261207 directory.
+
+The following earlier checkpoint is retained as historical evidence.
+
+---
+
 # NYE thumbnail effort candidate — private, not deployed
 
 The current deployment remains application `ee451239`. Pub Crawl remains the active deployment focus. This private study prepares a later NYE improvement while the existing precise Smart Tiered Cache/no-extra-charge decision remains pending. It authorizes no account change or wider module rollout.
