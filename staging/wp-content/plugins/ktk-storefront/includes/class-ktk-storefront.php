@@ -228,6 +228,7 @@ final class KTK_Storefront {
 				$html = KTK_Storefront_Catalog_View::initial_head( $html );
 				$html = method_exists( 'KTK_Storefront_Catalog_View', 'product_initial_head' ) ? KTK_Storefront_Catalog_View::product_initial_head( $html ) : $html;
 				$html = self::product_consent_font_html( $html );
+				$html = self::catalog_consent_font_html( $html );
 				return is_callable( array( 'KTK_Storefront_Catalog_View', 'product_theme_styles_head' ) ) ? KTK_Storefront_Catalog_View::product_theme_styles_head( $html ) : $html;
 			} catch ( Throwable $error ) { return $html; }
 		}
@@ -267,6 +268,66 @@ final class KTK_Storefront {
 			$pending = $fragment && $links === 0 && $bootstraps === 0 && $roots === 0;
 			if ( ! $pending && ( $links !== 1 || $bootstraps !== 1 || $roots !== ( $fragment ? 0 : 1 ) ) ) { return $html; }
 			$style = '<style id="ktk-product-consent-font-reuse" data-no-minify="1" data-no-optimize="1" nowprocket>#ktk-consent{font-family:Montserrat,Arial,sans-serif}</style>';
+			return $fragment ? $html . $style : str_replace( '</head>', $style . '</head>', $html );
+		} catch ( Throwable $error ) { return $html; }
+	}
+
+	/** Same optional consent face, served by the catalogue's already preloaded font. */
+	public static function catalog_consent_font_html( $html ) {
+		try {
+			if ( ! is_string( $html ) || strlen( $html ) > 2097152 || ! self::performance_assets_enabled()
+				|| self::storefront_path() !== '' || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'
+				|| ! in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/store2', '/staging/store2/' ), true )
+				|| ! empty( $_GET ) || ! empty( $_COOKIE ) || is_user_logged_in()
+				|| ! defined( 'KTK_STOREFRONT_URL' ) || KTK_STOREFRONT_URL !== 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/'
+				|| ! class_exists( 'WP_HTML_Tag_Processor' ) || ! class_exists( 'KTK_Storefront_Catalog_View' )
+				|| ! defined( 'KTK_FIRST_PARTY_CONSENT' ) || KTK_FIRST_PARTY_CONSENT !== true
+				|| ! function_exists( 'ktk_consent_request_scope' ) || ! ktk_consent_request_scope()
+				|| ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready()
+				|| str_contains( $html, 'ktk-catalog-consent-font-alias' ) ) { return $html; }
+			foreach ( array( 'QUERY_STRING', 'HTTP_COOKIE', 'HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION', 'HTTP_X_WP_NONCE', 'HTTP_ORIGIN' ) as $header ) {
+				if ( ( $_SERVER[$header] ?? '' ) !== '' ) { return $html; }
+			}
+			$font_style = KTK_Storefront_Catalog_View::font_style();
+			if ( $font_style === '' || substr_count( $html, $font_style ) !== 1 ) { return $html; }
+			$fragment = ! preg_match( '~</?(?:html|head|body)\b~i', $html );
+			if ( ! $fragment && substr_count( $html, '</head>' ) !== 1 ) { return $html; }
+			$base = KTK_STOREFRONT_URL . 'assets/';
+			if ( 1 !== preg_match_all( '~<style\b[^>]*\bid="ktk-catalog-initial-css"[^>]*>(.*?)</style>~is', $html, $styles )
+				|| ! hash_equals( '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef', hash( 'sha256', str_replace( $base, './', $styles[1][0] ) ) ) ) { return $html; }
+			$files = array(
+				'ktk-consent.php' => 'febb986dc00baca44ca571dfc4c93536b378807b84a2e2f42fe5cf216728737c',
+				'ktk-consent-assets/notice.html' => '48fb447b3fa5519be972f34921eb13d8f728c57e8944103281ddaeda4aac707d',
+				'ktk-consent-assets/consent.css' => 'f4d8445ebc135d17f2d387b6ceb2719927fa3107e04627e538c79dbcb9dd4191',
+				'ktk-homepage-assets/montserrat-variable-latin.woff2' => 'b8d2045405eac276464149f823f9cd02d7d41518832b113041b4d37b730bdbb5',
+			);
+			foreach ( $files as $name => $hash ) {
+				$file = dirname( __DIR__, 3 ) . '/mu-plugins/' . $name;
+				if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536 || hash_file( 'sha256', $file ) !== $hash ) { return $html; }
+			}
+			$font = dirname( __DIR__ ) . '/assets/storefront-montserrat-latin.woff2';
+			if ( ! is_file( $font ) || is_link( $font ) || filesize( $font ) !== 37956
+				|| hash_file( 'sha256', $font ) !== '06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879' ) { return $html; }
+			$link = 'https://krawlthroughkrakow.com/staging/wp-content/mu-plugins/ktk-consent-assets/consent.css?v=f4d8445ebc13';
+			$tags = new WP_HTML_Tag_Processor( $html ); $links = 0; $roots = 0; $bootstraps = 0; $inline = 0; $oswald = 0; $preloads = 0;
+			while ( $tags->next_tag() ) {
+				$id = $tags->get_attribute( 'id' ); $tag = $tags->get_tag();
+				if ( $id === 'ktk-consent' ) { if ( $tag !== 'SECTION' ) { return $html; } $roots++; }
+				if ( $id === 'ktk-consent-bootstrap' ) { if ( $tag !== 'SCRIPT' ) { return $html; } $bootstraps++; }
+				if ( $id === 'ktk-catalog-initial-css' ) { if ( $tag !== 'STYLE' ) { return $html; } $inline++; }
+				if ( $id === 'ktk-catalog-oswald' ) { if ( $tag !== 'STYLE' ) { return $html; } $oswald++; }
+				if ( $tags->get_attribute( 'href' ) === $link ) { if ( $tag !== 'LINK' || $tags->get_attribute( 'rel' ) !== 'stylesheet' ) { return $html; } $links++; }
+				if ( $tags->get_attribute( 'href' ) === $base . 'storefront-montserrat-latin.woff2' ) {
+					if ( $tag !== 'LINK' || $tags->get_attribute( 'rel' ) !== 'preload' || $tags->get_attribute( 'as' ) !== 'font'
+						|| $tags->get_attribute( 'type' ) !== 'font/woff2' || $tags->get_attribute( 'crossorigin' ) === null ) { return $html; }
+					$preloads++;
+				}
+			}
+			if ( $inline !== 1 || $oswald !== 1 || $preloads !== 1 ) { return $html; }
+			// The unchanged outer consent buffer inserts its markers after wp_head.
+			$pending = $fragment && $links === 0 && $roots === 0 && $bootstraps === 0;
+			if ( ! $pending && ( $links !== 1 || $bootstraps !== 1 || $roots !== ( $fragment ? 0 : 1 ) ) ) { return $html; }
+			$style = '<style id="ktk-catalog-consent-font-alias" data-no-minify="1" data-no-optimize="1" nowprocket>@font-face{font-family:"KTK Catalog Consent Montserrat";font-style:normal;font-weight:100 900;font-display:optional;src:url("' . $base . 'storefront-montserrat-latin.woff2") format("woff2");unicode-range:U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}#ktk-consent{font-family:"KTK Catalog Consent Montserrat",Arial,sans-serif}</style>';
 			return $fragment ? $html . $style : str_replace( '</head>', $style . '</head>', $html );
 		} catch ( Throwable $error ) { return $html; }
 	}

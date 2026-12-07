@@ -160,40 +160,40 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 98,
-        "LCP": 1290.9070000000002,
-        "FCP": 1290.9070000000002,
-        "TBT": 141,
+        "score": 95,
+        "LCP": 1483.966,
+        "FCP": 1483.966,
+        "TBT": 230,
         "CLS": 0,
-        "bytes": 945133,
-        "benchmark": 3337
+        "bytes": 869611,
+        "benchmark": 2446
       },
       "desktop": {
         "score": 100,
-        "LCP": 373.54150000000004,
-        "FCP": 344.62249999999995,
-        "TBT": 1.5,
+        "LCP": 443.749,
+        "FCP": 443.749,
+        "TBT": 0.5,
         "CLS": 0,
-        "bytes": 1819306,
-        "benchmark": 3406
+        "bytes": 1744035,
+        "benchmark": 2384.5
       },
       "seoAcceptance": {
         "passed": true,
         "scope": "Staging catalogue title/description/schema/forms/canonical/robots preserved; one approved H1/current H2-H3 structure,24 public offers; staging intentionally noindex. Not indexing/ranking acceptance.",
         "evidence": "STORE-REFRESH-NORMAL-HTTP.json"
       },
-      "verifiedDelivery": 145,
-      "stagingTrialCommit": "e2f6587cb7df9560d1c128406b04546faf97510f",
+      "verifiedDelivery": 147,
+      "stagingTrialCommit": "7f96e71126d15d2bd3ce5071d0dc0bfa9cd917d4",
       "performanceAccepted": false,
       "performanceGaps": [
-        "Relative mobile TBT141ms exceeds matched Home79ms plus unchanged50ms allowance by12ms; all four absolute median aims pass",
-        "Every slower/failed cohort retained; shared JavaScript cost and query/UTM-entry loading remain follow-up work",
-        "Consolidated Store PR/main CI and exact-tree source closure pending",
-        "Windows same-platform final medianTBT263ms exceeds200ms absolute aim by63ms; slower benchmark and all raw/controls retained. Isolated CI remains separate."
+        "Latest matched native mobile TBT230ms exceeds200ms absolute aim by30ms; all eight relative checks and three of four absolute mobile aims pass.",
+        "Mobile LCP1.479968to1.483966s and desktop0.386020to0.443749s worsen; every raw sample and unchanged Home control remains. No universal causal CPU/LCP gain claimed.",
+        "Store background JSON remains no-store pending verified backend invalidation; current native requests take749.581-1004.594ms.",
+        "Current consolidated Store-font PR/main closure remains; historical CI/native cohorts and their gaps stay dated in the retained records."
       ],
-      "evidence": "site-speed-seo-2026-12-04/STORE.md",
-      "scope": "Verified staging loading/layout delivery; relative TBT gap remains. No field or full-route acceptance.",
-      "performanceRun": 47449992196,
+      "evidence": "site-speed-seo-2026-12-04/STORE-CONSENT-FONT-DELIVERY.md",
+      "scope": "Verified staging Store font-loading/component delivery with qualified optional-font availability and current native measurements; mobile blocking remains above aim. No field or full-route acceptance.",
+      "performanceRun": null,
       "previousTrialCheckpoint": {
         "mobile": {
           "score": 97,
@@ -282,6 +282,192 @@
         "cacheScope": "explicitly_disabled_pending_catalogue_invalidation",
         "newIndividualTimingAccepted": false,
         "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
+      },
+      "fontReuseDelivery": {
+        "delivery": 147,
+        "sourceCommit": "7f96e71126d15d2bd3ce5071d0dc0bfa9cd917d4",
+        "nativeViews": 16,
+        "nativeLayoutChecks": 6944,
+        "providerViews": 16,
+        "rawMetricChecksEach": 112,
+        "before": {
+          "mobile-home": {
+            "score": 90,
+            "LCP": 2452.6669999999995,
+            "FCP": 1521.012,
+            "TBT": 247.49999999999977,
+            "CLS": 0,
+            "bytes": 493211,
+            "benchmark": 2548.5
+          },
+          "mobile-page": {
+            "score": 94,
+            "LCP": 1479.9675000000002,
+            "FCP": 1479.9675000000002,
+            "TBT": 277.5,
+            "CLS": 0,
+            "bytes": 906582,
+            "benchmark": 2580
+          },
+          "desktop-home": {
+            "score": 99,
+            "LCP": 854.4865,
+            "FCP": 358.4865,
+            "TBT": 15,
+            "CLS": 0.008148911179698216,
+            "bytes": 720450,
+            "benchmark": 2469.5
+          },
+          "desktop-page": {
+            "score": 100,
+            "LCP": 386.02049999999997,
+            "FCP": 386.02049999999997,
+            "TBT": 2,
+            "CLS": 0,
+            "bytes": 1781056,
+            "benchmark": 2547.5
+          }
+        },
+        "after": {
+          "mobile-home": {
+            "score": 95,
+            "LCP": 2188.474,
+            "FCP": 1418.2830000000001,
+            "TBT": 210.5,
+            "CLS": 0.003788558833417876,
+            "bytes": 493188,
+            "benchmark": 2423.5
+          },
+          "mobile-page": {
+            "score": 95,
+            "LCP": 1483.966,
+            "FCP": 1483.966,
+            "TBT": 230,
+            "CLS": 0,
+            "bytes": 869611,
+            "benchmark": 2446
+          },
+          "desktop-home": {
+            "score": 100,
+            "LCP": 637.6080000000002,
+            "FCP": 338.806,
+            "TBT": 13.000000000000057,
+            "CLS": 0.008148911179698216,
+            "bytes": 720557,
+            "benchmark": 2415
+          },
+          "desktop-page": {
+            "score": 100,
+            "LCP": 443.749,
+            "FCP": 443.749,
+            "TBT": 0.5,
+            "CLS": 0,
+            "bytes": 1744035,
+            "benchmark": 2384.5
+          }
+        },
+        "assessment": {
+          "passed": true,
+          "medians": {
+            "mobile-home": {
+              "score": 95,
+              "LCP": 2188.474,
+              "FCP": 1418.2830000000001,
+              "TBT": 210.5,
+              "CLS": 0.003788558833417876,
+              "bytes": 493188,
+              "benchmark": 2423.5
+            },
+            "mobile-page": {
+              "score": 95,
+              "LCP": 1483.966,
+              "FCP": 1483.966,
+              "TBT": 230,
+              "CLS": 0,
+              "bytes": 869611,
+              "benchmark": 2446
+            },
+            "desktop-home": {
+              "score": 100,
+              "LCP": 637.6080000000002,
+              "FCP": 338.806,
+              "TBT": 13.000000000000057,
+              "CLS": 0.008148911179698216,
+              "bytes": 720557,
+              "benchmark": 2415
+            },
+            "desktop-page": {
+              "score": 100,
+              "LCP": 443.749,
+              "FCP": 443.749,
+              "TBT": 0.5,
+              "CLS": 0,
+              "bytes": 1744035,
+              "benchmark": 2384.5
+            }
+          },
+          "checks": [
+            {
+              "device": "mobile",
+              "metric": "LCP",
+              "pass": true
+            },
+            {
+              "device": "mobile",
+              "metric": "TBT",
+              "pass": true
+            },
+            {
+              "device": "mobile",
+              "metric": "CLS",
+              "pass": true
+            },
+            {
+              "device": "mobile",
+              "metric": "score",
+              "pass": true
+            },
+            {
+              "device": "desktop",
+              "metric": "LCP",
+              "pass": true
+            },
+            {
+              "device": "desktop",
+              "metric": "TBT",
+              "pass": true
+            },
+            {
+              "device": "desktop",
+              "metric": "CLS",
+              "pass": true
+            },
+            {
+              "device": "desktop",
+              "metric": "score",
+              "pass": true
+            }
+          ],
+          "absoluteMobileAims": {
+            "LCP": true,
+            "TBT": false,
+            "CLS": true,
+            "score": true
+          },
+          "scope": "Three interleaved first-visit samples per page/device, same-runner homepage control. All samples and absolute gaps retained. Route acceptance separately requires source, layout, function and SEO evidence; no field, ranking, conversion or universal score claim."
+        },
+        "individualRouteAccepted": false,
+        "originalFontPolicyRetained": true,
+        "rawFontAvailabilityDifferencesRetained": true,
+        "priorPerformanceGaps": [
+          "Relative mobile TBT141ms exceeds matched Home79ms plus unchanged50ms allowance by12ms; all four absolute median aims pass",
+          "Every slower/failed cohort retained; shared JavaScript cost and query/UTM-entry loading remain follow-up work",
+          "Consolidated Store PR/main CI and exact-tree source closure pending",
+          "Windows same-platform final medianTBT263ms exceeds200ms absolute aim by63ms; slower benchmark and all raw/controls retained. Isolated CI remains separate."
+        ],
+        "priorStagingTrialCommit": "e2f6587cb7df9560d1c128406b04546faf97510f",
+        "priorPerformanceRun": 47449992196,
+        "evidence": "STORE-CONSENT-FONT-DELIVERY.md"
       }
     },
     {
@@ -3156,27 +3342,27 @@
         "evidence": "HOMEPAGE-PUBLIC-CAMPAIGN-DELIVERY.md"
       },
       "latestMatchedNativeControl": {
-        "scope": "Unchanged homepage control in delivery146 Airport cover cohort; not a new homepage application delivery or replacement of dated results. Separate private Google scheduling experiment is unadopted.",
+        "scope": "Unchanged homepage control in delivery147 Store font cohort; not a new homepage application delivery or replacement of dated results.",
         "mobile": {
-          "score": 91,
-          "LCP": 1851.567,
-          "FCP": 1430.904,
-          "TBT": 299.4999999999998,
+          "score": 95,
+          "LCP": 2188.474,
+          "FCP": 1418.2830000000001,
+          "TBT": 210.5,
           "CLS": 0.003788558833417876,
-          "bytes": 493171,
-          "benchmark": 2567
+          "bytes": 493188,
+          "benchmark": 2423.5
         },
         "desktop": {
           "score": 100,
-          "LCP": 775.952,
-          "FCP": 412.42499999999995,
-          "TBT": 10.5,
+          "LCP": 637.6080000000002,
+          "FCP": 338.806,
+          "TBT": 13.000000000000057,
           "CLS": 0.008148911179698216,
-          "bytes": 720634,
-          "benchmark": 2563.5
+          "bytes": 720557,
+          "benchmark": 2415
         },
-        "sourceCommit": "8ac710e0895c2b1aad4ee3430c68eba5c1ad35c2",
-        "evidence": "PRODUCT-COVER-HEAD-DELIVERY.md"
+        "sourceCommit": "7f96e71126d15d2bd3ce5071d0dc0bfa9cd917d4",
+        "evidence": "STORE-CONSENT-FONT-DELIVERY.md"
       }
     },
     {
@@ -8601,23 +8787,24 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 33,
+  "stagingDeliveriesInProgramme": 34,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
-    "sourceCommit": "8ac710e0895c2b1aad4ee3430c68eba5c1ad35c2",
+    "sourceCommit": "7f96e71126d15d2bd3ce5071d0dc0bfa9cd917d4",
     "catalogueRendererSHA256": "38f85b9e69b8ff67e9ca5a3e5c8a90cb1defc4dd0b44eec4e5d62bb9487fa70e",
-    "mainSHA256": "c789bb788a534ae27f2e409fd2134691d57ce5285fa7b54a4fdcf64b9c6cabb7",
+    "mainSHA256": "455c120eccada829a0eac2c70260deccf651c696479a45bc5a43bd9df858d947",
     "compiledClientSHA256": "1d4b54dc4c7c32fc7598e2f7ca30fb6855e3ddcf7ac3a095d651c6dc087506a2",
     "policyConsistencyVerified": true,
     "exactPriorFontDeliveryRestored": true,
     "newTimingCohort": null,
     "performanceAccepted": false,
-    "evidence": "PRODUCT-COVER-HEAD-DELIVERY.md",
+    "evidence": "STORE-CONSENT-FONT-DELIVERY.md",
     "scope": "Guarded staging Store/24-product aliases with exact current-SPA route. Original REST/security pipeline, residual expiry and private/production boundaries retained. Store no-store pending separate backend invalidation.22-product cache protocol verified; individual route acceptance remains separate.",
     "catalogueJSONCacheEnabled": false,
     "productAPICacheRules": 9,
     "originalSevenRulesPreserved": true,
-    "lastVerifiedDelivery": 146,
-    "originalAirportCoverHeadVerified": true
+    "lastVerifiedDelivery": 147,
+    "originalAirportCoverHeadVerified": true,
+    "storeOptionalConsentFontReuseVerified": true
   }
 }
