@@ -1,3 +1,7 @@
+# Candidate delivered on staging
+
+The full42-image family is now staging-verified as delivery151. See [the final delivery and measured limits](NYE-RESPONSIVE-IMAGES-DELIVERY.md). The earlier local checkpoints below remain historical; their53.955KB private desktop saving is separate from the49.945KB actual native saving.
+
 # NYE responsive image family - verified locally, native delivery pending
 
 The full42-image160/240/480px candidate supersedes the earlier13-image240px-only checkpoint below. All14 photos now improve at every reviewed small size. This is a responsive-image change: the same variants can serve the stage or thumbnails according to the existing sizes/DPR policy. Larger720px/full-size files and all original fallbacks remain exact.
