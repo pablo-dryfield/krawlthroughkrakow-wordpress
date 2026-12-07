@@ -133,6 +133,36 @@ class ProductionVariantTests(unittest.TestCase):
             self.assertNotIn('type="module"',module['tag'])
             self.assertEqual(module['requests'],[]); self.assertEqual(module['transients'],[])
 
+            # Run the real positive/negative media and stylesheet contracts on
+            # the fully compiled production tree. Digest-only rebinding used
+            # to leave three staging byte lengths behind and silently disable
+            # these optimizations after URL specialization.
+            for fixture_name, prefix, marker in [
+                ('test_storefront_product_native_loading.php', 'ktk-product-native-loading-', '.ktk-native-loading-test-owned'),
+                ('test_storefront_product_theme_styles.php', 'ktk-product-theme-styles-', '.ktk-theme-test-owned'),
+            ]:
+                native_root = Path(tempfile.mkdtemp(prefix=prefix)).resolve()
+                try:
+                    (native_root / marker).write_text(native_root.name, encoding='utf-8')
+                    shutil.copytree(proof_root / 'staging/wp-content', native_root / 'staging/wp-content')
+                    native_tools = native_root / 'tools/tests'; native_tools.mkdir(parents=True)
+                    for name in ['storefront-public-stubs.php', 'storefront-style-processor-stub.php', fixture_name]:
+                        text = (ROOT / 'tools/tests' / name).read_text(encoding='utf-8')
+                        text = text.replace("'https://krawlthroughkrakow.com/'", "'https://foreign.invalid/'")
+                        text = text.replace(builder.STAGING, builder.PRODUCTION).replace('/staging/store2', '/store2')
+                        (native_tools / name).write_text(text, encoding='utf-8')
+                    (native_root / 'tools/catalog-style-inputs.json').write_text(json.dumps(production_inputs), encoding='utf-8')
+                    (native_tools / 'fixtures').mkdir()
+                    shutil.copyfile(ROOT / 'tools/tests/fixtures/product-theme-styles.json', native_tools / 'fixtures/product-theme-styles.json')
+                    result = subprocess.run(['php', str(native_tools / fixture_name)], capture_output=True)
+                    self.assertEqual(result.returncode, 0, (result.stdout + result.stderr).decode(errors='replace')[:2000])
+                    witness = json.loads(result.stdout)
+                    self.assertTrue(witness['passed']); self.assertGreater(witness['checks'], 30)
+                finally:
+                    self.assertEqual(native_root.parent, Path(tempfile.gettempdir()).resolve())
+                    self.assertTrue(native_root.name.startswith(prefix))
+                    shutil.rmtree(native_root)
+
         finally:
             self.assertEqual(directory.parent,Path(tempfile.gettempdir()).resolve())
             self.assertTrue(directory.name.startswith('ktk-production-storefront-'))

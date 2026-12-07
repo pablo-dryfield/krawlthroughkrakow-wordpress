@@ -56,7 +56,19 @@ def environment_variant(name, raw):
     if name.endswith('/assets/storefront.js'):
         # Only exact canonical environment literals change, never event/config IDs.
         return text.replace(STAGING, PRODUCTION).replace('/staging/store2', '/store2').replace('ktk_consent_staging_', 'ktk_consent_production_').encode('utf-8')
-    if name.endswith(('/class-ktk-storefront-catalog-view.php', '/class-ktk-storefront-product-avif.php', '/class-ktk-storefront-catalog-avif.php', '/class-ktk-storefront-product-responsive.php')) or name == 'mu-plugins/ktk-product-api-cache.php':
+    if name.endswith('/class-ktk-storefront-catalog-view.php'):
+        client = (ROOT / 'staging/wp-content/plugins/ktk-storefront/assets/storefront.js').read_bytes()
+        production_client = environment_variant('plugins/ktk-storefront/assets/storefront.js', client)
+        # URL specialization changes the byte count as well as the digest.
+        # Retain exact guards; never make a differently sized client eligible.
+        array_guard = "'/assets/storefront.js' => array( " + str(len(client)) + ", '" + sha(client) + "' )"
+        size_guard = 'filesize( $client ) !== ' + str(len(client))
+        if text.count(array_guard) != 2 or text.count(size_guard) != 1:
+            raise ValueError('Three exact reviewed product client-size guards required')
+        text = text.replace(array_guard, array_guard.replace(str(len(client)), str(len(production_client)), 1))
+        text = text.replace(size_guard, 'filesize( $client ) !== ' + str(len(production_client)))
+        return text.replace(STAGING, PRODUCTION).replace('/staging/store2', '/store2').encode('utf-8')
+    if name.endswith(('/class-ktk-storefront-product-avif.php', '/class-ktk-storefront-catalog-avif.php', '/class-ktk-storefront-product-responsive.php')) or name == 'mu-plugins/ktk-product-api-cache.php':
         return text.replace(STAGING, PRODUCTION).replace('/staging/store2', '/store2').encode('utf-8')
     return raw
 

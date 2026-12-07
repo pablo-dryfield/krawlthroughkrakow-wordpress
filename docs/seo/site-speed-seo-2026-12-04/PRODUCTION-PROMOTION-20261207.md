@@ -1,5 +1,15 @@
 # Production promotion preparation — 7 December 2026
 
+## Production variant correction prepared
+
+The first 239-file installation, independent file witness, 22-index native cache refresh, five exact edge requests/408 page-device objects, fourteen native browser views and both 155-URL/143-document SEO captures pass. Core titles, headings, descriptions, canonicals, robots, forms and structured data remain exact. This is not yet a closed release.
+
+The first valid post-install lab cohort retains mixed results and slower machine benchmarks. A production compiler defect is identified: URL specialization changes the classic client from 281,526 to 281,396 bytes, but three exact byte guards retained the staging size while their SHA guards correctly changed. These guards safely retain the original presentation, disabling native-media/theme/preload optimizations. The correction derives all three lengths from the actual specialized client and propagates only its dependent PHP bindings. Four compiled PHP files differ; all other compiled bytes remain exact, including the classic client and the inactive staging-only product-module gate.
+
+The production compiler contract now executes the actual isolated native-media and theme-style positive/negative runtime fixtures. Reintroducing only the old size bug makes the new positive contract fail; the corrected complete compiler passes. A fresh exact backup, guarded four-file production patch, scoped Store/product cache refresh, repeated native acceptance and final protected-state/roadmap/report/source closure remain. A separately observed fresh Divi head profile uses the conservative complete-stylesheet fallback; do not strip an unreviewed profile or call the mixed initial lab cohort a universal speed gain. Original failures and all samples remain.
+
+The local cache operator's first checksum refusal is proved to be LF/CRLF only, before any native cache helper ran. Its second refusal handled the homepage index as a nested filename; all 22 root/nested index paths are then validated. Both stopped before a purge, and their failed records remain. The eventual native3 purge succeeds once; it is not replayed.
+
 The owner authorises posting the verified merged staging work to production before continuing the remaining pages. Source base: a4cb3befcf5f129b4c71506fe5c6a28ad8bba76c. The new How to Join experiments and both rejected NYE startup experiments remain private and excluded.
 
 The prepared production variant contains the existing optional homepage loading helper and five minified files, source-bound current production inputs, smaller Store/Pub Crawl/NYE images and the shared presentation/client improvements. The existing production compiler retains the staging-only Pub Crawl hydration/booking-module gate. This is not a wider module rollout or a claim that every route meets the performance aims.
