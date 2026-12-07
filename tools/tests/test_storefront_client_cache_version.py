@@ -26,7 +26,18 @@ class ClientCacheVersionTests(unittest.TestCase):
         # The complete remainder is still pinned, including all booking,
         # transport, attribution, consent and policy code.
         self.assertEqual(before.count(b'product_presentation_eligible'),2)
-        historical=before.replace(b'product_presentation_eligible',b'product_request_eligible')
+        # Delivery147 adds only its independently pinned catalogue font method
+        # and caller. Remove those exact additions for this older source witness;
+        # the historical whole-class hash below must remain unchanged.
+        start=before.index(b'\t/** Same optional consent face,')
+        end=before.index(b'\tpublic static function public_not_found()',start)
+        alias=before[start:end]
+        self.assertEqual(hashlib.sha256(alias.replace(nl,b'\n')).hexdigest(),'5020eb4113df0e797c67c795bedd43093a7901284cc838cd92260b33efb0feae')
+        historical=before[:start]+before[end:]
+        caller=b'\t\t\t\t$html = self::catalog_consent_font_html( $html );'+nl
+        self.assertEqual(historical.count(caller),1)
+        historical=historical.replace(caller,b'',1)
+        historical=historical.replace(b'product_presentation_eligible',b'product_request_eligible')
         self.assertEqual(hashlib.sha256(historical).hexdigest(),'872cd2b7477afe95b7c2b8ae78576a5150a8e31c88f46a36c30ab40bd6e06b6d')
         return before,raw
 
