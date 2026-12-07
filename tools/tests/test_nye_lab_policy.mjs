@@ -71,3 +71,14 @@ test('observed endpoint56 diagnostic images stay blocked under the exact gateway
   for(const type of['script','stylesheet','font','document'])assert.equal(classify('https://krawlthroughkrakow.com/9z78/a','GET',type,target),'blocked-unknown');
  }
 });
+
+
+test('direct Google destination diagnostic image remains blocked, with neighboring assets still unknown',()=>{
+ for(const env of['staging','production'])for(const target of Object.values(nyeLabTargets(env))){
+  for(const method of['GET','HEAD'])assert.equal(classify('https://www.googletagmanager.com/td?id=AW-test&v=3&t=t&seq=1',method,'image',target),'blocked-collection');
+  for(const method of['POST','PUT','PATCH','DELETE','OPTIONS'])assert.equal(classify('https://www.googletagmanager.com/td',method,'image',target),'blocked-write');
+  for(const url of['https://foreign.test/td','https://www.googletagmanager.com/td/','https://www.googletagmanager.com/td-other','http://www.googletagmanager.com/td','https://www.googletagmanager.com:8443/td'])assert.equal(classify(url,'GET','image',target),'blocked-unknown');
+  for(const type of['script','stylesheet','font','document'])assert.equal(classify('https://www.googletagmanager.com/td','GET',type,target),'blocked-unknown');
+  for(const type of['fetch','xhr','ping'])assert.equal(classify('https://www.googletagmanager.com/td','GET',type,target),'blocked-dynamic');
+ }
+});
