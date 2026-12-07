@@ -83,7 +83,7 @@ jobs:
           python -m unittest tools.tests.test_storefront_production_variant
           python -m unittest tools.tests.test_site_speed_seo_inventory
           node --test tools/tests/test_nye_performance_images.mjs tools/tests/test_nye_inline_styles.mjs tools/tests/test_nye_lab_policy.mjs tools/tests/test_nye_production_variant.mjs
-          node --test tools/tests/test_site_lab_policy.mjs
+          node --test tools/tests/test_site_lab_policy.mjs tools/tests/test_site_worker_network_guard.mjs
           python -m unittest tools.tests.test_site_performance_verifier
           php tools/tests/test_nye_inline_styles.php
           php tools/tests/test_nye_consent_styles.php
@@ -380,7 +380,7 @@ jobs:
         with:
           node-version: '22'
       - name: Validate read-only policy and frozen acceptance
-        run: node --test tools/tests/test_nye_lab_policy.mjs tools/tests/test_site_lab_policy.mjs
+        run: node --test tools/tests/test_nye_lab_policy.mjs tools/tests/test_site_lab_policy.mjs tools/tests/test_site_worker_network_guard.mjs
       - name: Install exact isolated lab dependencies (no browser download or install scripts)
         run: npm install --prefix "$RUNNER_TEMP/ktk-nye-lab" --ignore-scripts --no-audit --no-fund --save-exact lighthouse@13.6.0 puppeteer-core@25.19.0
       - name: Measure both native pages on the same isolated runner

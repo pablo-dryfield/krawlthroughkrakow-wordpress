@@ -27,7 +27,7 @@ def verify(folder):
         target = home + (data['path'].lstrip('/') if row['route'] == 'page' else '')
         assert row['target'] == target and row['forwardedWrites'] == 0 and row['googleSDKPresent']
         assert not row['runtimeErrors'] and not row['unknownDependencies'] and not row.get('assetFailures', [])
-        assert set(row['validity']) == {'nativeDocument', 'visibleCompleteContent', 'googleSDK', 'requiredDependencies', 'aboveFoldImages', 'noRuntimeError', 'noForwardedWrites'} and all(row['validity'].values())
+        assert set(row['validity']) == {'nativeDocument', 'visibleCompleteContent', 'googleSDK', 'expectedInstalledEntry', 'requiredDependencies', 'aboveFoldImages', 'noRuntimeError', 'noForwardedWrites', 'allWorkerTrafficFiltered', 'requiredWorkerDependencies'} and all(row['validity'].values())
         prefix = folder / 'labs' / key
         raw = Path(str(prefix) + '.json').read_bytes()
         lhr = json.loads(raw)
@@ -39,7 +39,30 @@ def verify(folder):
         sdk = [r for r in lhr['audits']['network-requests']['details']['items'] if r.get('resourceType') == 'Script' and
                ((urlsplit(r['url']).netloc == 'krawlthroughkrakow.com' and urlsplit(r['url']).path == '/9z78/') or
                 (urlsplit(r['url']).netloc == 'www.googletagmanager.com' and urlsplit(r['url']).path == '/gtag/js'))]
-        assert any(r['statusCode'] == 200 and r['resourceSize'] > 10000 for r in sdk)
+        assert sum(r['statusCode'] == 200 and r['resourceSize'] > 100000 for r in sdk) == 1
+        bodies = row.get('sdkBodyProofs', [])
+        assert any(r['status'] == 200 and r['bytes'] > 100000 and re.fullmatch('[a-f0-9]{64}', r['sha256']) for r in bodies)
+        worker = row['workerNetwork']
+        assert not worker['errors']
+        for request in worker['requests']:
+            assert not request['continued'] or (request['method'] in ['GET', 'HEAD'] and request['outcome'].startswith('allowed'))
+            assert request['method'] != 'GET' or request['outcome'] != 'blocked-unknown'
+        if data['environment'] == 'staging' and row['route'] == 'page' and b'id="ktk-storefront-product-bootstrap"' in doc:
+            client = load(ROOT / 'staging/wp-content/plugins/ktk-storefront/assets/product-client.json')
+            assert client['version'] == 1 and ('/' + client['entry'] + '"').encode() in doc
+            proofs = row['entryBodyProofs']
+            def name(proof):
+                if proof.get('file'):
+                    return proof['file']
+                # Earlier native observers bound one exact entry URL in source
+                # and recorded its body digest/size rather than repeating its name.
+                candidates = [key for key, value in client['files'].items() if value['sha256'] == proof['sha256'] and value['bytes'] == proof['bytes']]
+                assert len(candidates) == 1
+                return candidates[0]
+            assert any(name(proof) == client['entry'] for proof in proofs)
+            for proof in proofs:
+                expected = client['files'].get(name(proof))
+                assert expected and proof['status'] == 200 and proof['sha256'] == expected['sha256'] and proof['bytes'] == expected['bytes']
         a = lhr['audits']
         actual = {'score': lhr['categories']['performance']['score'] * 100,
                   'LCP': a['largest-contentful-paint']['numericValue'], 'FCP': a['first-contentful-paint']['numericValue'],
@@ -70,8 +93,8 @@ def verify(folder):
     return {'verified': True, 'sourceCommit': data['sourceCommit'], 'environment': data['environment'], 'path': data['path'],
             'rawRows': 12, 'rawMetricAndMedianChecks': checks, 'medians': medians, 'relativeChecks': relative,
             'absoluteMobileAims': absolute, 'sampleExtremes': extremes, 'allDocumentsHIT': all(r['cache'] == 'HIT' for r in reports),
-            'zeroForwardedWrites': True, 'existingGoogleSDKLoadedAndInitialized': True, 'rawReports': reports,
-            'scope': 'Independent offline raw-report and request-log audit. All samples, cold cache and timing failures remain. Not route/field/ranking/conversion or universal-score certification.'}
+            'zeroForwardedWrites': True, 'workerNetworkFiltered': True, 'sourceBoundOptionalProductModules': True, 'completeGoogleSDKBodyObserved': True, 'existingGoogleSDKLoadedAndInitialized': True, 'rawReports': reports,
+            'scope': 'Independent offline raw-report, complete SDK body, optional product-module source digest and page/worker request-log audit. All samples, cold cache and timing failures remain. Not route/field/ranking/conversion or universal-score certification.'}
 
 
 if __name__ == '__main__':
