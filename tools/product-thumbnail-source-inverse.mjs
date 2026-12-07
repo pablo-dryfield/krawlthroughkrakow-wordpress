@@ -8,7 +8,7 @@ const prefix = 'staging/wp-content/plugins/ktk-storefront/';
 
 export async function inverseThumbnailRootBinding(root, code) {
   const helper = sha(await readFile(join(root,prefix,'includes/class-ktk-storefront-product-thumbnails.php')));
-  assert.equal(helper,'ead96fa7551ff1ce56973a4489160c23b9a80e2e4b106d26050798b47ce894d1');
+  assert.equal(helper,'f8b541ea92750488c8e44fd903d3cdeed0d17071b27036d8c11a2c0f8e07a771');
   const start = code.indexOf('\t/** Missing/changed optional thumbnails retain the exact existing gallery. */');
   const end = code.indexOf('\tpublic static function staging_ga4_purchase_config()',start);
   assert(start>=0&&end>start);
@@ -22,8 +22,8 @@ export async function inverseThumbnailRootBinding(root, code) {
 
 export async function inverseThumbnailCatalogBinding(root, code) {
   const client = await readFile(join(root,prefix,'assets/storefront.js'));
-  assert.equal(sha(client),'7e875181db09672f4ba2686c71fb378549db37d51bd705d3d25beccd4d747349');
-  assert.equal(client.length,281395);
+  assert.equal(sha(client),'a3e6590f40aad2d920e4671b1ddb8084c8dadfc0b21ccb60f707b08f4f899de2');
+  assert.equal(client.length,281403);
   assert.equal(code.split(sha(client)).length,4);
   assert.equal(code.split(String(client.length)).length,4);
   const original = code.replaceAll(sha(client),'d91dfcc288598b6d9bef80600a7ea472d385f3cd4524b9ccc292b3910e8eb0e2')

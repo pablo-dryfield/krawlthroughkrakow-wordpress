@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "entry": "storefront-product-624e59610c47e51a.js",
+  "entry": "storefront-product-173d23b3ca7c7438.js",
   "files": {
-    "storefront-booking-9ebbb0c5d85d39e1.js": {
-      "sha256": "9b602fdb9d6f90df90aeaeeee5773ba31c9cf49c933212608797ccfa8c7e174e",
+    "storefront-booking-cf3f931b53c960cd.js": {
+      "sha256": "e07a5401fd473228bf3aa13c1abc123c9976ae5daac6d6fb3ebe4711558cc9b9",
       "bytes": 147819
     },
-    "storefront-product-624e59610c47e51a.js": {
-      "sha256": "56d38a01376299121da2f264c1f2478fe5f4f7d02854aa32473e9f9840b3a0d3",
-      "bytes": 138318
+    "storefront-product-173d23b3ca7c7438.js": {
+      "sha256": "bbb910adddada86c99e56f30aca3616e6d0314ecf29ee5c34e6a2c4c89cbe30e",
+      "bytes": 138326
     }
   },
   "sourceMainSHA256": "c08657dd4ed7cc5dd8630f0343fb1153b40a807d23fd6cc50346f5b84e9ccea2",
   "compiledMainSHA256": "dcf0726fa31f95a5849175c531754f6f5bb268af372ba0b710beac15dda50d85",
-  "classicSHA256": "7e875181db09672f4ba2686c71fb378549db37d51bd705d3d25beccd4d747349",
+  "classicSHA256": "a3e6590f40aad2d920e4671b1ddb8084c8dadfc0b21ccb60f707b08f4f899de2",
   "cssSHA256": "8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef",
-  "initialJSBytes": 138318,
-  "allJSBytes": 286137,
+  "initialJSBytes": 138326,
+  "allJSBytes": 286145,
   "initialPhoneOrConfiguratorModules": false
 }

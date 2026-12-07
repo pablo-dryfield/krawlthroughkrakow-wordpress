@@ -557,6 +557,24 @@
           }
         },
         {
+          "width": 360,
+          "height": 202,
+          "bytes": 9894,
+          "sha256": "904b44ac9fca0d458c9bde8932c76e6b9c0f3bbc1619b7559efcb131696d29fd",
+          "path": "product-images/pub-crawl-07-thumb-360-904b44ac9fca.avif",
+          "previousThumbnailPath": "product-images/pub-crawl-07-360-2be54559d8ce.webp",
+          "previousThumbnailBytes": 13982,
+          "previousThumbnailSHA256": "2be54559d8ce30bc0eb96071688bf8aa25800e6db11b411b647501b095433f4f",
+          "previousThumbnailPSNR": 35.76419724879103,
+          "PSNR": 36.29190118380551,
+          "encoding": {
+            "quality": 60,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
+        },
+        {
           "path": "product-images/pub-crawl-07-thumb-480-8db5a5456622.avif",
           "width": 480,
           "height": 269,
@@ -592,6 +610,12 @@
         },
         "480": {
           "quality": 70,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        },
+        "360": {
+          "quality": 60,
           "speed": 2,
           "subsampling": "4:4:4",
           "max_threads": 1
@@ -682,6 +706,24 @@
           }
         },
         {
+          "width": 360,
+          "height": 240,
+          "bytes": 22615,
+          "sha256": "22f83ba7e9cc8f8296bf175ca48d737747dd94fe041de56989cb77eeebfd9d2e",
+          "path": "product-images/pub-crawl-08-thumb-360-22f83ba7e9cc.avif",
+          "previousThumbnailPath": "product-images/pub-crawl-08-360-762f669b296f.webp",
+          "previousThumbnailBytes": 26178,
+          "previousThumbnailSHA256": "762f669b296ffbedbfd187bcbfc8bbcac701fb9d6c7c99e37ec8e0e307e4929a",
+          "previousThumbnailPSNR": 34.61767973020331,
+          "PSNR": 36.131100850402,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
+        },
+        {
           "path": "product-images/pub-crawl-08-thumb-480-2b4431c9643d.avif",
           "width": 480,
           "height": 320,
@@ -717,6 +759,12 @@
         },
         "480": {
           "quality": 75,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        },
+        "360": {
+          "quality": 70,
           "speed": 2,
           "subsampling": "4:4:4",
           "max_threads": 1

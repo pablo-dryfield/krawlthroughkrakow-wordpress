@@ -34,7 +34,7 @@ test('both complete source inverses retain the classic main, business callbacks 
   assert.equal(inverseProductClient(source.code, source.recipe), source.original);
   assert.equal(sha(source.original), 'c08657dd4ed7cc5dd8630f0343fb1153b40a807d23fd6cc50346f5b84e9ccea2');
   assert.equal(sha(await readFile(join(plugin, 'assets/storefront.js'))), manifest.classicSHA256);
-  assert.equal(manifest.classicSHA256, '7e875181db09672f4ba2686c71fb378549db37d51bd705d3d25beccd4d747349');
+  assert.equal(manifest.classicSHA256, 'a3e6590f40aad2d920e4671b1ddb8084c8dadfc0b21ccb60f707b08f4f899de2');
   const helper = sha(await readFile(join(plugin, 'includes/class-ktk-storefront-product-view.php')));
   const restored = await inverseProductModuleRoot(root,
     await readFile(join(plugin, 'includes/class-ktk-storefront.php'), 'utf8'), helper);
@@ -45,7 +45,7 @@ test('both complete source inverses retain the classic main, business callbacks 
 test('the thumbnail binding inverse rejects an unknown binding or any other method change', async () => {
   const helper = sha(await readFile(join(plugin,'includes/class-ktk-storefront-product-view.php')));
   const code = await readFile(join(plugin,'includes/class-ktk-storefront.php'),'utf8');
-  const binding = 'ead96fa7551ff1ce56973a4489160c23b9a80e2e4b106d26050798b47ce894d1';
+  const binding = 'f8b541ea92750488c8e44fd903d3cdeed0d17071b27036d8c11a2c0f8e07a771';
   assert.equal(code.split(binding).length,2);
   await assert.rejects(inverseProductModuleRoot(root,code.replace(binding,'0'.repeat(64)),helper));
   const start = code.indexOf('public static function product_thumbnail_images()');

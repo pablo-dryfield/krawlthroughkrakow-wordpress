@@ -56,10 +56,10 @@ export function responsiveProductThumbnail(productId, imageUrl, role, assetBaseU
   // The old WebP choices remain the image fallback. Optional AVIF metadata is
   // independently checked; a missing/invalid extension cannot disable them.
   if (index > 6 && original.sizes === REVIEWED_THUMBNAIL_SIZES
-    && Array.isArray(image.avifVariants) && image.avifVariants.length === 3) {
-    const avifPattern = new RegExp(`^product-images/pub-crawl-${String(index).padStart(2, '0')}-thumb-(160|240|480)-[a-f0-9]{12}\\.avif$`);
+    && Array.isArray(image.avifVariants) && image.avifVariants.length === 4) {
+    const avifPattern = new RegExp(`^product-images/pub-crawl-${String(index).padStart(2, '0')}-thumb-(160|240|360|480)-[a-f0-9]{12}\\.avif$`);
     const variants = image.avifVariants;
-    if ([160, 240, 480].every((width, at) => {
+    if ([160, 240, 360, 480].every((width, at) => {
       const variant = variants[at];
       const match = typeof variant?.path === 'string' && variant.path.match(avifPattern);
       return match && variant.width === width && Number(match[1]) === width;

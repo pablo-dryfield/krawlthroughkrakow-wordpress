@@ -418,7 +418,7 @@ final class KTK_Storefront {
 			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
 			|| ! class_exists( 'WP_HTML_Tag_Processor' ) || ! method_exists( 'WP_HTML_Tag_Processor', 'get_token_type' ) ) { return null; }
 		$file = __DIR__ . '/class-ktk-storefront-product-view.php';
-		$expected = '31e62d35e43263f57f85885bc912f836023fafe979f5bc8ad26b80d2888f96ab'; // Generated product-module binding.
+		$expected = 'e733ffde1ad50777d35aad66ebeedae400b03297bb5a2a0e21a44963070f998b'; // Generated product-module binding.
 		if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536
 			|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }
 		try {
@@ -458,7 +458,7 @@ final class KTK_Storefront {
 		if ( home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
 			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/' ) { return null; }
 		$file = __DIR__ . '/class-ktk-storefront-product-view.php';
-		$expected = '31e62d35e43263f57f85885bc912f836023fafe979f5bc8ad26b80d2888f96ab'; // Generated product-view binding.
+		$expected = 'e733ffde1ad50777d35aad66ebeedae400b03297bb5a2a0e21a44963070f998b'; // Generated product-view binding.
 		if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536
 			|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }
 		try {
@@ -566,7 +566,7 @@ final class KTK_Storefront {
 			if ( ! is_callable( array( 'KTK_Storefront_Public_Content', 'avif_gallery_ready' ) ) || ! KTK_Storefront_Public_Content::avif_gallery_ready() ) { return null; }
 			$file = __DIR__ . '/class-ktk-storefront-product-thumbnails.php';
 			if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 16384
-				|| hash_file( 'sha256', $file ) !== 'ead96fa7551ff1ce56973a4489160c23b9a80e2e4b106d26050798b47ce894d1' ) { return null; }
+				|| hash_file( 'sha256', $file ) !== 'f8b541ea92750488c8e44fd903d3cdeed0d17071b27036d8c11a2c0f8e07a771' ) { return null; }
 			require_once $file;
 			return KTK_Storefront_Product_Thumbnails::data();
 		} catch ( Throwable $error ) { return null; }

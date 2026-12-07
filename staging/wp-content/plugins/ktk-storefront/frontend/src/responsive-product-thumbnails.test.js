@@ -49,7 +49,7 @@ test('optional AVIF on the two WebP originals retains every old image fallback',
     delete before.images[url].avifVariants;
     const previous=responsiveProductThumbnail(28,url,'thumbnail',base,before);
     const extended=structuredClone(before);
-    extended.images[url].avifVariants=[160,240,480].map(width=>({
+    extended.images[url].avifVariants=[160,240,360,480].map(width=>({
       width,path:`product-images/pub-crawl-${String(index+1).padStart(2,'0')}-thumb-${width}-${'a'.repeat(12)}.avif`,
     }));
     const next=responsiveProductThumbnail(28,url,'thumbnail',base,extended);
@@ -59,7 +59,7 @@ test('optional AVIF on the two WebP originals retains every old image fallback',
     assert.equal(avif.type,'image/avif');
     assert.equal(avif.media,SMALL_THUMBNAIL_AVIF_MEDIA);
     assert.equal(avif.sizes,previous.sizes);
-    assert.deepEqual(avif.srcSet.split(', ').map(v=>Number(v.match(/ (\d+)w$/)[1])),[160,240,480]);
+    assert.deepEqual(avif.srcSet.split(', ').map(v=>Number(v.match(/ (\d+)w$/)[1])),[160,240,360,480]);
     assert(!avif.srcSet.includes('.webp'));
     assert(next.srcSet.includes('.webp'));
     assert(next.srcSet.includes(`${url} ${original.images[url].width}w`));
@@ -78,7 +78,7 @@ test('malformed optional AVIF metadata cannot remove valid WebP thumbnail choice
       v=>{v[2].path='https://example.test/unsafe.avif';},
       v=>{v[2].path+='?changed=1';},
       v=>{v[1].path=v[1].path.replace('.avif','.webp');},
-    ].map(mutate=>{const v=[160,240,480].map(width=>({width,path:`product-images/pub-crawl-07-thumb-${width}-${'b'.repeat(12)}.avif`}));mutate(v);return v;})]) {
+    ].map(mutate=>{const v=[160,240,360,480].map(width=>({width,path:`product-images/pub-crawl-07-thumb-${width}-${'b'.repeat(12)}.avif`}));mutate(v);return v;})]) {
     const changed=structuredClone(legacy);
     changed.images[url].avifVariants=variants;
     assert.deepEqual(responsiveProductThumbnail(28,url,'thumbnail',base,changed),expected);

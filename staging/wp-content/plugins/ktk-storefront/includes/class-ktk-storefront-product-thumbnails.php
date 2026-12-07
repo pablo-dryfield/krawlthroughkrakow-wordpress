@@ -32,16 +32,18 @@ final class KTK_Storefront_Product_Thumbnails {
             'assets/product-images/pub-crawl-07-thumb-160-7e0f46ec4ed6.webp' => '7e0f46ec4ed6df961ee813d3b65f013bec66de14598e6cdb0d5a9f628b2975ef',
             'assets/product-images/pub-crawl-07-thumb-240-4f0aae5781ba.webp' => '4f0aae5781ba029496fbe0c9364640b763e4feb1c603b6e19b82298da9acd25d',
             'assets/product-images/pub-crawl-07-thumb-240-ad8630b12f0d.avif' => 'ad8630b12f0ddba4c00e7e64b7dfcdfc5f91c12ac764e44dc8c0334a6bbd9011',
+            'assets/product-images/pub-crawl-07-thumb-360-904b44ac9fca.avif' => '904b44ac9fca0d458c9bde8932c76e6b9c0f3bbc1619b7559efcb131696d29fd',
             'assets/product-images/pub-crawl-07-thumb-480-8db5a5456622.avif' => '8db5a5456622afa7a60fed7786d403e780e246dff4bb66ca28d7c3019eee8794',
             'assets/product-images/pub-crawl-07-thumb-480-a978d94d79a3.webp' => 'a978d94d79a3cb783d3a943c296fd792ba143e0b1798b4bc06a4ddfc07616012',
             'assets/product-images/pub-crawl-08-thumb-160-3b5bedde1a8c.avif' => '3b5bedde1a8c0e5013e5efa152b9b5ee9276113ac2455db8145dfec8698b35ff',
             'assets/product-images/pub-crawl-08-thumb-160-a73d31b97556.webp' => 'a73d31b975566b8ddc8f48e42b083e7cd34c301c4eb056f98e315a78bf5c991c',
             'assets/product-images/pub-crawl-08-thumb-240-0b2742edda91.webp' => '0b2742edda913d991a5c191829a05d6fac002e944febd80d2849b192a657aee7',
             'assets/product-images/pub-crawl-08-thumb-240-93e77b35ba87.avif' => '93e77b35ba87f8abc978ba9cf2dbd2b79ee653328a38a1b2383cdbe4f5c89dea',
+            'assets/product-images/pub-crawl-08-thumb-360-22f83ba7e9cc.avif' => '22f83ba7e9cc8f8296bf175ca48d737747dd94fe041de56989cb77eeebfd9d2e',
             'assets/product-images/pub-crawl-08-thumb-480-2b4431c9643d.avif' => '2b4431c9643d0304f7db05c4248624cc39159cb5d29dc5ebf7600d2d087d26a5',
             'assets/product-images/pub-crawl-08-thumb-480-551b44973f12.webp' => '551b44973f1268e43d09815b4c51c725348cfb57fcc5f466d5931eea39901bff',
             'includes/product-image-sizes.json' => 'add10f7b74531fa2e253cac04cae647ef0e51bb0aefb9a25d70182c5d0e21bf0',
-            'includes/product-thumbnail-images.json' => '9c99c5e0d21a3de8cded1f4e60cbe2dd9211bcab83c53efd01a50c9540cf4e2f',
+            'includes/product-thumbnail-images.json' => '2d1f57feb816c2f6cada9d357444e4eff99dfd71cbd3cf903d259c0d0a482dca',
         );
         foreach ( $files as $name => $hash ) {
             $path = dirname( __DIR__ ) . '/' . $name;

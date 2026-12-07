@@ -17,6 +17,11 @@ PREVIOUS = {
     'includes/class-ktk-storefront-product-thumbnails.php': 'c312523c0ada0ae20a9d23a947e4dc5fcc2b7f34d5b4836e668d6c6db7916653',
     'tools/fixtures/product-thumbnail-images.json': '1d8a4eae48bc835376dfc7893f551792e3f41873fb06ab6cc60ab0081be7b469',
 }
+REVIEWED_INTERMEDIATE = {
+    'includes/product-thumbnail-images.json': '9c99c5e0d21a3de8cded1f4e60cbe2dd9211bcab83c53efd01a50c9540cf4e2f',
+    'includes/class-ktk-storefront-product-thumbnails.php': 'ead96fa7551ff1ce56973a4489160c23b9a80e2e4b106d26050798b47ce894d1',
+    'tools/fixtures/product-thumbnail-images.json': 'e49e0c011cb744fffbf7b2e80495b2877256b41022a6e87f176a82bfd0928bed',
+}
 
 
 def psnr(reference, decoded):
@@ -33,6 +38,10 @@ def build(originals):
         raise ValueError('Complete immutable baseline recipe differs')
     baseline = json.loads(baseline_raw)
     recipe = json.loads(baseline_raw)
+    original_recipe_raw = (ROOT / 'tools/fixtures/product-image-sizes.json').read_bytes()
+    if sha(original_recipe_raw) != '969c99932861c04cc47682d8afe7496325a9da4bfa8b3ff06caa508b419d9830':
+        raise ValueError('The complete accepted larger-image recipe differs')
+    original_recipe = json.loads(original_recipe_raw)
     # These are immutable accepted assets. The historical generator compared
     # them with the earlier large AVIF candidates; the main photo has since
     # received a smaller encode. Reproduction here verifies the actual old
@@ -105,6 +114,36 @@ def build(originals):
             recipe['images'][url]['variants'] = records
             recipe['images'][url]['encoding'] = encodings['160']
         else:
+            # The browser also selects the existing 360px WebP on desktop.
+            # Omitting that width from the optional AVIF source forced a
+            # larger 480px selection even when each same-size encode improved.
+            old = next(v for v in original_recipe['images'][url]['variants'] if v['width'] == 360)
+            old_raw = (PLUGIN / 'assets' / old['path']).read_bytes()
+            if sha(old_raw) != old['sha256'] or len(old_raw) != old['bytes']:
+                raise ValueError('The exact previously selected360px fallback differs')
+            reference = full.convert('RGB').resize((old['width'], old['height']), Image.Resampling.LANCZOS)
+            old_decoded = Image.open(BytesIO(old_raw))
+            if old_decoded.size != reference.size or old_decoded.info.get('icc_profile') != profile:
+                raise ValueError('The selected360px dimensions/profile differ')
+            encoding = {'quality': 60 if index == 7 else 70, 'speed': 2, 'subsampling': '4:4:4', 'max_threads': 1}
+            output = BytesIO()
+            reference.save(output, 'AVIF', **encoding, **({'icc_profile': profile} if profile else {}))
+            body = output.getvalue()
+            decoded = Image.open(BytesIO(body))
+            old_psnr, score = psnr(reference, old_decoded.convert('RGB')), psnr(reference, decoded.convert('RGB'))
+            if (decoded.size != reference.size or decoded.info.get('icc_profile') != profile
+                    or score < old_psnr or len(body) >= len(old_raw)):
+                raise ValueError('The selected360px replacement must also be smaller and no lower PSNR')
+            name = f'product-images/pub-crawl-{index:02d}-thumb-360-{sha(body)[:12]}.avif'
+            images[name] = body
+            variants.append({'path': name, 'width': 360})
+            variants.sort(key=lambda v: v['width'])
+            records.append({**old, 'path': name, 'bytes': len(body), 'sha256': sha(body),
+                            'previousThumbnailPath': old['path'], 'previousThumbnailBytes': len(old_raw),
+                            'previousThumbnailSHA256': sha(old_raw), 'previousThumbnailPSNR': old_psnr,
+                            'PSNR': score, 'encoding': encoding})
+            records.sort(key=lambda v: v['width'])
+            encodings['360'] = encoding
             manifest['images'][url]['avifVariants'] = variants
             recipe['images'][url]['avifVariants'] = records
             recipe['images'][url]['avifEncodingByWidth'] = encodings
@@ -114,8 +153,8 @@ def build(originals):
                     'includes/product-image-sizes.json': sha((PLUGIN / 'includes/product-image-sizes.json').read_bytes())}
     dependencies.update({'assets/' + name: sha(body) for name, body in images.items()})
     template = (ROOT / 'tools/product-thumbnail-template.php').read_text(encoding='utf-8')
-    if template.count('__FILES__') != 1 or len(images) != 30:
-        raise ValueError('Complete24new candidates and6exact WebP fallbacks required')
+    if template.count('__FILES__') != 1 or len(images) != 32:
+        raise ValueError('Complete26new candidates and6exact WebP fallbacks required')
     php_map = 'array(\n' + ''.join("            '" + name + "' => '" + digest + "',\n"
                                   for name, digest in sorted(dependencies.items())) + '        )'
     helper = template.replace('__FILES__', php_map).encode()
@@ -154,12 +193,12 @@ if __name__ == '__main__':
         key = str(path.relative_to(ROOT)).replace('\\', '/')
         key = key.removeprefix('staging/wp-content/plugins/ktk-storefront/')
         if (not args.update_reviewed_thumbnails or key not in PREVIOUS
-                or sha(path.read_bytes()) != PREVIOUS[key]):
+                or sha(path.read_bytes()) not in {PREVIOUS[key], REVIEWED_INTERMEDIATE[key]}):
             raise ValueError('Unreviewed existing output differs: ' + str(path))
     for path, body in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         if not path.exists() or path.read_bytes() != body:
             path.write_bytes(body)
-    print(json.dumps({'passed': True, 'newCandidates': 24, 'unchangedWebPFallbacks': 6,
+    print(json.dumps({'passed': True, 'newCandidates': 26, 'unchangedWebPFallbacks': 6,
                       'manifestSHA256': sha(manifest), 'helperSHA256': sha(helper),
                       'scope': 'Local deterministic source generation only; no hosting, purge or route acceptance'}))
