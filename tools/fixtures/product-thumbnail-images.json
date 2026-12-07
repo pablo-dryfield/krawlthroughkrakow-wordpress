@@ -9,7 +9,7 @@
     240,
     480
   ],
-  "scope": "Optional thumbnail candidates only. Exact original photos, unchanged crops/large candidates/fallbacks; browser and native acceptance remain separate.",
+  "scope": "Smaller same-dimension thumbnails from exact originals. Every original/large candidate remains. Photos7/8 retain their exact prior WebP thumbnail fallbacks and gain optional bounded AVIF sources. Selected AVIF encodes have no lower whole-image RGB PSNR against the original Lanczos resize. Visual/browser/native timing acceptance remains separate.",
   "images": {
     "https://media.krawlthroughkrakow.com/products/28/01-e2e9c1ac57e0.jpg": {
       "width": 1440,
@@ -20,38 +20,71 @@
       "sourceICCSHA256": null,
       "profilePolicy": "Unprofiled original remains unprofiled",
       "encoding": {
-        "quality": 75,
-        "speed": 6,
+        "quality": 70,
+        "speed": 2,
         "subsampling": "4:4:4",
         "max_threads": 1
       },
       "variants": [
         {
-          "path": "product-images/pub-crawl-01-thumb-160-5a46436dd38e.avif",
+          "path": "product-images/pub-crawl-01-thumb-160-69640ab348ed.avif",
           "width": 160,
           "height": 107,
-          "bytes": 5953,
-          "sha256": "5a46436dd38e2e06198e1f36d2a28a6e430cdbc609cb0a1ba24e9e5099c102f8",
+          "bytes": 5454,
+          "sha256": "69640ab348eddcdae1359df2e4eb80a9d7cb1ce9f20b5c02ba27e6ac3c8561f5",
           "previousCandidateWidth": 360,
-          "previousCandidateBytes": 18913
+          "previousCandidateBytes": 18913,
+          "previousThumbnailPath": "product-images/pub-crawl-01-thumb-160-5a46436dd38e.avif",
+          "previousThumbnailBytes": 5953,
+          "previousThumbnailSHA256": "5a46436dd38e2e06198e1f36d2a28a6e430cdbc609cb0a1ba24e9e5099c102f8",
+          "previousThumbnailPSNR": 33.75963835135646,
+          "PSNR": 33.90637421398223,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         },
         {
-          "path": "product-images/pub-crawl-01-thumb-240-eebbe635ea00.avif",
+          "path": "product-images/pub-crawl-01-thumb-240-eebb53df10c0.avif",
           "width": 240,
           "height": 160,
-          "bytes": 11088,
-          "sha256": "eebbe635ea009d2aa04d2bebd079a756a79d5058acbea0e0b9656995f844d244",
+          "bytes": 10021,
+          "sha256": "eebb53df10c033650b3fef85f9ade9051636615308788af44a5c3495baa6d034",
           "previousCandidateWidth": 360,
-          "previousCandidateBytes": 18913
+          "previousCandidateBytes": 18913,
+          "previousThumbnailPath": "product-images/pub-crawl-01-thumb-240-eebbe635ea00.avif",
+          "previousThumbnailBytes": 11088,
+          "previousThumbnailSHA256": "eebbe635ea009d2aa04d2bebd079a756a79d5058acbea0e0b9656995f844d244",
+          "previousThumbnailPSNR": 34.894505377989695,
+          "PSNR": 35.19091473280994,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         },
         {
-          "path": "product-images/pub-crawl-01-thumb-480-8f6cac87830c.avif",
+          "path": "product-images/pub-crawl-01-thumb-480-c3bb87afb2d0.avif",
           "width": 480,
           "height": 320,
-          "bytes": 29756,
-          "sha256": "8f6cac87830c7f36897a691e73d0c115604f0ee9a8a42e59c952f1936dd695d2",
+          "bytes": 26082,
+          "sha256": "c3bb87afb2d0ac283da3e0e8ee5e4655f05c8ddcfe26ed441873bf57e4d75cd9",
           "previousCandidateWidth": 720,
-          "previousCandidateBytes": 53386
+          "previousCandidateBytes": 53386,
+          "previousThumbnailPath": "product-images/pub-crawl-01-thumb-480-8f6cac87830c.avif",
+          "previousThumbnailBytes": 29756,
+          "previousThumbnailSHA256": "8f6cac87830c7f36897a691e73d0c115604f0ee9a8a42e59c952f1936dd695d2",
+          "previousThumbnailPSNR": 37.03752115443504,
+          "PSNR": 37.26558253211376,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         }
       ]
     },
@@ -64,38 +97,71 @@
       "sourceICCSHA256": null,
       "profilePolicy": "Unprofiled original remains unprofiled",
       "encoding": {
-        "quality": 75,
-        "speed": 6,
+        "quality": 70,
+        "speed": 2,
         "subsampling": "4:4:4",
         "max_threads": 1
       },
       "variants": [
         {
-          "path": "product-images/pub-crawl-02-thumb-160-77014712980c.avif",
+          "path": "product-images/pub-crawl-02-thumb-160-e5c82c5dba5b.avif",
           "width": 160,
           "height": 90,
-          "bytes": 3099,
-          "sha256": "77014712980ce17ed72fc5dd56096d34c9b472ba168da5309bd7a8c44dc950cd",
+          "bytes": 2712,
+          "sha256": "e5c82c5dba5bb19d541df3d6a7a3708c20c126bda723712d28a29de54fd8ab54",
           "previousCandidateWidth": 360,
-          "previousCandidateBytes": 8939
+          "previousCandidateBytes": 8939,
+          "previousThumbnailPath": "product-images/pub-crawl-02-thumb-160-77014712980c.avif",
+          "previousThumbnailBytes": 3099,
+          "previousThumbnailSHA256": "77014712980ce17ed72fc5dd56096d34c9b472ba168da5309bd7a8c44dc950cd",
+          "previousThumbnailPSNR": 38.538247022989225,
+          "PSNR": 38.781682924624754,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         },
         {
-          "path": "product-images/pub-crawl-02-thumb-240-31733ebb7908.avif",
+          "path": "product-images/pub-crawl-02-thumb-240-ae4111168768.avif",
           "width": 240,
           "height": 135,
-          "bytes": 4868,
-          "sha256": "31733ebb79089b61ab0b73a5778648fa183ee4841b0b9f8cf47e2f7fa9569d97",
+          "bytes": 4140,
+          "sha256": "ae4111168768e48ebe85db1b4242b06f0205d14d140d9fa779c8718abf6549ea",
           "previousCandidateWidth": 360,
-          "previousCandidateBytes": 8939
+          "previousCandidateBytes": 8939,
+          "previousThumbnailPath": "product-images/pub-crawl-02-thumb-240-31733ebb7908.avif",
+          "previousThumbnailBytes": 4868,
+          "previousThumbnailSHA256": "31733ebb79089b61ab0b73a5778648fa183ee4841b0b9f8cf47e2f7fa9569d97",
+          "previousThumbnailPSNR": 39.387841053183074,
+          "PSNR": 39.80809371289347,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         },
         {
-          "path": "product-images/pub-crawl-02-thumb-480-fc0283d336af.avif",
+          "path": "product-images/pub-crawl-02-thumb-480-753b684f2bc5.avif",
           "width": 480,
           "height": 269,
-          "bytes": 12019,
-          "sha256": "fc0283d336af833802b83ccf0538d791479d7d911476ae2bf96ca206581e5bd1",
+          "bytes": 9994,
+          "sha256": "753b684f2bc5952f57be48e6c90c9a740905bd3474cbc61882d20705ad5e9884",
           "previousCandidateWidth": 720,
-          "previousCandidateBytes": 22391
+          "previousCandidateBytes": 22391,
+          "previousThumbnailPath": "product-images/pub-crawl-02-thumb-480-fc0283d336af.avif",
+          "previousThumbnailBytes": 12019,
+          "previousThumbnailSHA256": "fc0283d336af833802b83ccf0538d791479d7d911476ae2bf96ca206581e5bd1",
+          "previousThumbnailPSNR": 41.87095519130342,
+          "PSNR": 42.0416143454883,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         }
       ]
     },
@@ -108,38 +174,71 @@
       "sourceICCSHA256": null,
       "profilePolicy": "Unprofiled original remains unprofiled",
       "encoding": {
-        "quality": 75,
-        "speed": 6,
+        "quality": 70,
+        "speed": 2,
         "subsampling": "4:4:4",
         "max_threads": 1
       },
       "variants": [
         {
-          "path": "product-images/pub-crawl-03-thumb-160-2b3a42edbaac.avif",
+          "path": "product-images/pub-crawl-03-thumb-160-597b0bf9f01e.avif",
           "width": 160,
           "height": 90,
-          "bytes": 3662,
-          "sha256": "2b3a42edbaac28e40dedfee3f6713938577f559bf6f9146726c178e1b81cef20",
+          "bytes": 3326,
+          "sha256": "597b0bf9f01eabd16b67264048c29440ffd2a6a89715264c560befff91f72f23",
           "previousCandidateWidth": 360,
-          "previousCandidateBytes": 12546
+          "previousCandidateBytes": 12546,
+          "previousThumbnailPath": "product-images/pub-crawl-03-thumb-160-2b3a42edbaac.avif",
+          "previousThumbnailBytes": 3662,
+          "previousThumbnailSHA256": "2b3a42edbaac28e40dedfee3f6713938577f559bf6f9146726c178e1b81cef20",
+          "previousThumbnailPSNR": 36.63953946380778,
+          "PSNR": 36.71843315523336,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         },
         {
-          "path": "product-images/pub-crawl-03-thumb-240-4378b80d4679.avif",
+          "path": "product-images/pub-crawl-03-thumb-240-b74957f5562e.avif",
           "width": 240,
           "height": 135,
-          "bytes": 6766,
-          "sha256": "4378b80d4679681ff6118822665181db9c5669c09651ded36b0d26b4494d54c0",
+          "bytes": 6044,
+          "sha256": "b74957f5562e0846b033f2df2ac5f2e3e00c1e0763d2a6285bae68dd5745b5a9",
           "previousCandidateWidth": 360,
-          "previousCandidateBytes": 12546
+          "previousCandidateBytes": 12546,
+          "previousThumbnailPath": "product-images/pub-crawl-03-thumb-240-4378b80d4679.avif",
+          "previousThumbnailBytes": 6766,
+          "previousThumbnailSHA256": "4378b80d4679681ff6118822665181db9c5669c09651ded36b0d26b4494d54c0",
+          "previousThumbnailPSNR": 37.36427932651512,
+          "PSNR": 37.524874352344376,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         },
         {
-          "path": "product-images/pub-crawl-03-thumb-480-c4ef9380c255.avif",
+          "path": "product-images/pub-crawl-03-thumb-480-c2e1a813a8de.avif",
           "width": 480,
           "height": 269,
-          "bytes": 20552,
-          "sha256": "c4ef9380c2551120f71e5cf82685c1f26876d3a4c8a030b2db4160b0d01673de",
+          "bytes": 17681,
+          "sha256": "c2e1a813a8de48806814497f5a46d8d2235d43c84aa20ca78bfeed0f0e51f52c",
           "previousCandidateWidth": 720,
-          "previousCandidateBytes": 41464
+          "previousCandidateBytes": 41464,
+          "previousThumbnailPath": "product-images/pub-crawl-03-thumb-480-c4ef9380c255.avif",
+          "previousThumbnailBytes": 20552,
+          "previousThumbnailSHA256": "c4ef9380c2551120f71e5cf82685c1f26876d3a4c8a030b2db4160b0d01673de",
+          "previousThumbnailPSNR": 38.6561470087186,
+          "PSNR": 38.74908206726465,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         }
       ]
     },
@@ -152,38 +251,71 @@
       "sourceICCSHA256": null,
       "profilePolicy": "Unprofiled original remains unprofiled",
       "encoding": {
-        "quality": 75,
-        "speed": 6,
+        "quality": 70,
+        "speed": 2,
         "subsampling": "4:4:4",
         "max_threads": 1
       },
       "variants": [
         {
-          "path": "product-images/pub-crawl-04-thumb-160-8d2b887b2b54.avif",
+          "path": "product-images/pub-crawl-04-thumb-160-511d19b99190.avif",
           "width": 160,
           "height": 90,
-          "bytes": 5050,
-          "sha256": "8d2b887b2b5466d50a71046f264391134354b3c505a79da2e5915b7eb48349a3",
+          "bytes": 4591,
+          "sha256": "511d19b99190bec14f831017dccaa99751181a83f268e1ff38d76a84d5d3bea9",
           "previousCandidateWidth": 360,
-          "previousCandidateBytes": 16240
+          "previousCandidateBytes": 16240,
+          "previousThumbnailPath": "product-images/pub-crawl-04-thumb-160-8d2b887b2b54.avif",
+          "previousThumbnailBytes": 5050,
+          "previousThumbnailSHA256": "8d2b887b2b5466d50a71046f264391134354b3c505a79da2e5915b7eb48349a3",
+          "previousThumbnailPSNR": 34.133513708083605,
+          "PSNR": 34.5917881601831,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         },
         {
-          "path": "product-images/pub-crawl-04-thumb-240-e734a5fa3526.avif",
+          "path": "product-images/pub-crawl-04-thumb-240-2c25516b58f6.avif",
           "width": 240,
           "height": 135,
-          "bytes": 8858,
-          "sha256": "e734a5fa3526c940ff0caff785ec13057e8987fd6eddbea4d199e9f8ea28873d",
+          "bytes": 7782,
+          "sha256": "2c25516b58f6fdf4c419f5b2ca2fcdf29bf03a6af3756012a7f7838993afb6b0",
           "previousCandidateWidth": 360,
-          "previousCandidateBytes": 16240
+          "previousCandidateBytes": 16240,
+          "previousThumbnailPath": "product-images/pub-crawl-04-thumb-240-e734a5fa3526.avif",
+          "previousThumbnailBytes": 8858,
+          "previousThumbnailSHA256": "e734a5fa3526c940ff0caff785ec13057e8987fd6eddbea4d199e9f8ea28873d",
+          "previousThumbnailPSNR": 35.099927950328166,
+          "PSNR": 35.35730819076789,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         },
         {
-          "path": "product-images/pub-crawl-04-thumb-480-87bae4656fcd.avif",
+          "path": "product-images/pub-crawl-04-thumb-480-3e6badc85600.avif",
           "width": 480,
           "height": 269,
-          "bytes": 25396,
-          "sha256": "87bae4656fcd801c6ba065927062820e3e6f91217a91375fce02f063c8225d98",
+          "bytes": 22053,
+          "sha256": "3e6badc856009875b9ab29bb3876df67010ba30ffafb650227c044ff717a7d8d",
           "previousCandidateWidth": 720,
-          "previousCandidateBytes": 47827
+          "previousCandidateBytes": 47827,
+          "previousThumbnailPath": "product-images/pub-crawl-04-thumb-480-87bae4656fcd.avif",
+          "previousThumbnailBytes": 25396,
+          "previousThumbnailSHA256": "87bae4656fcd801c6ba065927062820e3e6f91217a91375fce02f063c8225d98",
+          "previousThumbnailPSNR": 37.22960640379402,
+          "PSNR": 37.43617006000789,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         }
       ]
     },
@@ -196,38 +328,71 @@
       "sourceICCSHA256": null,
       "profilePolicy": "Unprofiled original remains unprofiled",
       "encoding": {
-        "quality": 75,
-        "speed": 6,
+        "quality": 70,
+        "speed": 2,
         "subsampling": "4:4:4",
         "max_threads": 1
       },
       "variants": [
         {
-          "path": "product-images/pub-crawl-05-thumb-160-9db874b21f7e.avif",
+          "path": "product-images/pub-crawl-05-thumb-160-2613d9dae500.avif",
           "width": 160,
           "height": 90,
-          "bytes": 3057,
-          "sha256": "9db874b21f7e58733d96065390a91191ab08c507d1484fcc8e5789e7c068d98e",
+          "bytes": 2715,
+          "sha256": "2613d9dae500c9004e0c4b0af4173d5f308599a850a16de7d0a83b39c6891e98",
           "previousCandidateWidth": 360,
-          "previousCandidateBytes": 9942
+          "previousCandidateBytes": 9942,
+          "previousThumbnailPath": "product-images/pub-crawl-05-thumb-160-9db874b21f7e.avif",
+          "previousThumbnailBytes": 3057,
+          "previousThumbnailSHA256": "9db874b21f7e58733d96065390a91191ab08c507d1484fcc8e5789e7c068d98e",
+          "previousThumbnailPSNR": 38.58341065084556,
+          "PSNR": 38.7554505618635,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         },
         {
-          "path": "product-images/pub-crawl-05-thumb-240-19fafa7abaf0.avif",
+          "path": "product-images/pub-crawl-05-thumb-240-b207cabbf141.avif",
           "width": 240,
           "height": 135,
-          "bytes": 5383,
-          "sha256": "19fafa7abaf02664abe76a71dbfe470e17dcf7967e6697a08ea192d8eb0cd5d4",
+          "bytes": 4747,
+          "sha256": "b207cabbf14196b0f9e68b56c0d4e96cdb0c6e9c8c8b05715486ab8eb7c0e928",
           "previousCandidateWidth": 360,
-          "previousCandidateBytes": 9942
+          "previousCandidateBytes": 9942,
+          "previousThumbnailPath": "product-images/pub-crawl-05-thumb-240-19fafa7abaf0.avif",
+          "previousThumbnailBytes": 5383,
+          "previousThumbnailSHA256": "19fafa7abaf02664abe76a71dbfe470e17dcf7967e6697a08ea192d8eb0cd5d4",
+          "previousThumbnailPSNR": 39.67139953412792,
+          "PSNR": 39.780569215618584,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         },
         {
-          "path": "product-images/pub-crawl-05-thumb-480-7c687d36650f.avif",
+          "path": "product-images/pub-crawl-05-thumb-480-03e4df1f56f2.avif",
           "width": 480,
           "height": 269,
-          "bytes": 15144,
-          "sha256": "7c687d36650f23f4b258f178ea65463bb579cd740275253d691e9627fb43b3d5",
+          "bytes": 12898,
+          "sha256": "03e4df1f56f2586d44e5956accac583abe08f7f3ac2ef3bff8f7f40ecf5dc5a4",
           "previousCandidateWidth": 720,
-          "previousCandidateBytes": 28872
+          "previousCandidateBytes": 28872,
+          "previousThumbnailPath": "product-images/pub-crawl-05-thumb-480-7c687d36650f.avif",
+          "previousThumbnailBytes": 15144,
+          "previousThumbnailSHA256": "7c687d36650f23f4b258f178ea65463bb579cd740275253d691e9627fb43b3d5",
+          "previousThumbnailPSNR": 40.75533976590474,
+          "PSNR": 40.84030966098538,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         }
       ]
     },
@@ -240,38 +405,71 @@
       "sourceICCSHA256": null,
       "profilePolicy": "Unprofiled original remains unprofiled",
       "encoding": {
-        "quality": 75,
-        "speed": 6,
+        "quality": 70,
+        "speed": 2,
         "subsampling": "4:4:4",
         "max_threads": 1
       },
       "variants": [
         {
-          "path": "product-images/pub-crawl-06-thumb-160-cdf55c2ea84d.avif",
+          "path": "product-images/pub-crawl-06-thumb-160-e31a0aeed007.avif",
           "width": 160,
           "height": 107,
-          "bytes": 5478,
-          "sha256": "cdf55c2ea84d4c9429a749616a34c2a6c9f65519435bff7b13bce39f135939b8",
+          "bytes": 4880,
+          "sha256": "e31a0aeed007a7b562c6693af79e1e215f684d2633c31d005f4e9cbbf92ada97",
           "previousCandidateWidth": 360,
-          "previousCandidateBytes": 18312
+          "previousCandidateBytes": 18312,
+          "previousThumbnailPath": "product-images/pub-crawl-06-thumb-160-cdf55c2ea84d.avif",
+          "previousThumbnailBytes": 5478,
+          "previousThumbnailSHA256": "cdf55c2ea84d4c9429a749616a34c2a6c9f65519435bff7b13bce39f135939b8",
+          "previousThumbnailPSNR": 35.89613129433063,
+          "PSNR": 36.265105952572995,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         },
         {
-          "path": "product-images/pub-crawl-06-thumb-240-fa88d685437c.avif",
+          "path": "product-images/pub-crawl-06-thumb-240-23a52f9213a7.avif",
           "width": 240,
           "height": 160,
-          "bytes": 9998,
-          "sha256": "fa88d685437c5c6f145cf1972f33d73e86cea265d9cbb67dca59438e18d0522f",
+          "bytes": 9102,
+          "sha256": "23a52f9213a72c0b8051a15088aa17cc9df5141c2142dc33f262107023ca18fe",
           "previousCandidateWidth": 360,
-          "previousCandidateBytes": 18312
+          "previousCandidateBytes": 18312,
+          "previousThumbnailPath": "product-images/pub-crawl-06-thumb-240-fa88d685437c.avif",
+          "previousThumbnailBytes": 9998,
+          "previousThumbnailSHA256": "fa88d685437c5c6f145cf1972f33d73e86cea265d9cbb67dca59438e18d0522f",
+          "previousThumbnailPSNR": 36.55913844792524,
+          "PSNR": 36.762761481260554,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         },
         {
-          "path": "product-images/pub-crawl-06-thumb-480-2f9bb13afbb2.avif",
+          "path": "product-images/pub-crawl-06-thumb-480-4036eedf33c7.avif",
           "width": 480,
           "height": 320,
-          "bytes": 30989,
-          "sha256": "2f9bb13afbb203210a504086de773a615756cb8bdf997b9154f8f936df11c7c1",
+          "bytes": 27357,
+          "sha256": "4036eedf33c7e4f303552b657a58cc7ab3bc4542495010e6f92014ecbb6beb19",
           "previousCandidateWidth": 720,
-          "previousCandidateBytes": 61453
+          "previousCandidateBytes": 61453,
+          "previousThumbnailPath": "product-images/pub-crawl-06-thumb-480-2f9bb13afbb2.avif",
+          "previousThumbnailBytes": 30989,
+          "previousThumbnailSHA256": "2f9bb13afbb203210a504086de773a615756cb8bdf997b9154f8f936df11c7c1",
+          "previousThumbnailPSNR": 37.7701246429418,
+          "PSNR": 37.88253289983304,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
         }
       ]
     },
@@ -316,7 +514,113 @@
           "previousCandidateWidth": 720,
           "previousCandidateBytes": 37230
         }
-      ]
+      ],
+      "avifVariants": [
+        {
+          "path": "product-images/pub-crawl-07-thumb-160-652bb7599647.avif",
+          "width": 160,
+          "height": 90,
+          "bytes": 3407,
+          "sha256": "652bb7599647bdb3ff2a8b1334deb54060cf3653a64a65d3471ac4c01cef68d5",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 13982,
+          "previousThumbnailPath": "product-images/pub-crawl-07-thumb-160-7e0f46ec4ed6.webp",
+          "previousThumbnailBytes": 5454,
+          "previousThumbnailSHA256": "7e0f46ec4ed6df961ee813d3b65f013bec66de14598e6cdb0d5a9f628b2975ef",
+          "previousThumbnailPSNR": 33.90668367588183,
+          "PSNR": 34.37208115565826,
+          "encoding": {
+            "quality": 60,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
+        },
+        {
+          "path": "product-images/pub-crawl-07-thumb-240-ad8630b12f0d.avif",
+          "width": 240,
+          "height": 135,
+          "bytes": 5580,
+          "sha256": "ad8630b12f0ddba4c00e7e64b7dfcdfc5f91c12ac764e44dc8c0334a6bbd9011",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 13982,
+          "previousThumbnailPath": "product-images/pub-crawl-07-thumb-240-4f0aae5781ba.webp",
+          "previousThumbnailBytes": 9542,
+          "previousThumbnailSHA256": "4f0aae5781ba029496fbe0c9364640b763e4feb1c603b6e19b82298da9acd25d",
+          "previousThumbnailPSNR": 35.14951082733076,
+          "PSNR": 35.359087407312074,
+          "encoding": {
+            "quality": 60,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
+        },
+        {
+          "width": 360,
+          "height": 202,
+          "bytes": 9894,
+          "sha256": "904b44ac9fca0d458c9bde8932c76e6b9c0f3bbc1619b7559efcb131696d29fd",
+          "path": "product-images/pub-crawl-07-thumb-360-904b44ac9fca.avif",
+          "previousThumbnailPath": "product-images/pub-crawl-07-360-2be54559d8ce.webp",
+          "previousThumbnailBytes": 13982,
+          "previousThumbnailSHA256": "2be54559d8ce30bc0eb96071688bf8aa25800e6db11b411b647501b095433f4f",
+          "previousThumbnailPSNR": 35.76419724879103,
+          "PSNR": 36.29190118380551,
+          "encoding": {
+            "quality": 60,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
+        },
+        {
+          "path": "product-images/pub-crawl-07-thumb-480-8db5a5456622.avif",
+          "width": 480,
+          "height": 269,
+          "bytes": 18830,
+          "sha256": "8db5a5456622afa7a60fed7786d403e780e246dff4bb66ca28d7c3019eee8794",
+          "previousCandidateWidth": 720,
+          "previousCandidateBytes": 37230,
+          "previousThumbnailPath": "product-images/pub-crawl-07-thumb-480-a978d94d79a3.webp",
+          "previousThumbnailBytes": 27180,
+          "previousThumbnailSHA256": "a978d94d79a3cb783d3a943c296fd792ba143e0b1798b4bc06a4ddfc07616012",
+          "previousThumbnailPSNR": 37.99751190793769,
+          "PSNR": 39.02030892670861,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
+        }
+      ],
+      "avifEncodingByWidth": {
+        "160": {
+          "quality": 60,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        },
+        "240": {
+          "quality": 60,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        },
+        "480": {
+          "quality": 70,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        },
+        "360": {
+          "quality": 60,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      }
     },
     "https://media.krawlthroughkrakow.com/products/28/pub-crawl-c20bbe36-4d6e-4184-9377-4b935d0c1a68.webp": {
       "width": 1800,
@@ -359,7 +663,113 @@
           "previousCandidateWidth": 720,
           "previousCandidateBytes": 82468
         }
-      ]
+      ],
+      "avifVariants": [
+        {
+          "path": "product-images/pub-crawl-08-thumb-160-3b5bedde1a8c.avif",
+          "width": 160,
+          "height": 107,
+          "bytes": 6752,
+          "sha256": "3b5bedde1a8c0e5013e5efa152b9b5ee9276113ac2455db8145dfec8698b35ff",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 26178,
+          "previousThumbnailPath": "product-images/pub-crawl-08-thumb-160-a73d31b97556.webp",
+          "previousThumbnailBytes": 8818,
+          "previousThumbnailSHA256": "a73d31b975566b8ddc8f48e42b083e7cd34c301c4eb056f98e315a78bf5c991c",
+          "previousThumbnailPSNR": 33.05716101760594,
+          "PSNR": 34.30013391560537,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
+        },
+        {
+          "path": "product-images/pub-crawl-08-thumb-240-93e77b35ba87.avif",
+          "width": 240,
+          "height": 160,
+          "bytes": 12147,
+          "sha256": "93e77b35ba87f8abc978ba9cf2dbd2b79ee653328a38a1b2383cdbe4f5c89dea",
+          "previousCandidateWidth": 360,
+          "previousCandidateBytes": 26178,
+          "previousThumbnailPath": "product-images/pub-crawl-08-thumb-240-0b2742edda91.webp",
+          "previousThumbnailBytes": 17116,
+          "previousThumbnailSHA256": "0b2742edda913d991a5c191829a05d6fac002e944febd80d2849b192a657aee7",
+          "previousThumbnailPSNR": 34.61547088700704,
+          "PSNR": 35.221534862913,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
+        },
+        {
+          "width": 360,
+          "height": 240,
+          "bytes": 22615,
+          "sha256": "22f83ba7e9cc8f8296bf175ca48d737747dd94fe041de56989cb77eeebfd9d2e",
+          "path": "product-images/pub-crawl-08-thumb-360-22f83ba7e9cc.avif",
+          "previousThumbnailPath": "product-images/pub-crawl-08-360-762f669b296f.webp",
+          "previousThumbnailBytes": 26178,
+          "previousThumbnailSHA256": "762f669b296ffbedbfd187bcbfc8bbcac701fb9d6c7c99e37ec8e0e307e4929a",
+          "previousThumbnailPSNR": 34.61767973020331,
+          "PSNR": 36.131100850402,
+          "encoding": {
+            "quality": 70,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
+        },
+        {
+          "path": "product-images/pub-crawl-08-thumb-480-2b4431c9643d.avif",
+          "width": 480,
+          "height": 320,
+          "bytes": 41076,
+          "sha256": "2b4431c9643d0304f7db05c4248624cc39159cb5d29dc5ebf7600d2d087d26a5",
+          "previousCandidateWidth": 720,
+          "previousCandidateBytes": 82468,
+          "previousThumbnailPath": "product-images/pub-crawl-08-thumb-480-551b44973f12.webp",
+          "previousThumbnailBytes": 53186,
+          "previousThumbnailSHA256": "551b44973f1268e43d09815b4c51c725348cfb57fcc5f466d5931eea39901bff",
+          "previousThumbnailPSNR": 36.88107130885441,
+          "PSNR": 37.84994120384043,
+          "encoding": {
+            "quality": 75,
+            "speed": 2,
+            "subsampling": "4:4:4",
+            "max_threads": 1
+          }
+        }
+      ],
+      "avifEncodingByWidth": {
+        "160": {
+          "quality": 70,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        },
+        "240": {
+          "quality": 70,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        },
+        "480": {
+          "quality": 75,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        },
+        "360": {
+          "quality": 70,
+          "speed": 2,
+          "subsampling": "4:4:4",
+          "max_threads": 1
+        }
+      }
     }
   }
 }

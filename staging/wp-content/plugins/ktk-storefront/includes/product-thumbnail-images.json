@@ -6,15 +6,15 @@
       "type": "image/avif",
       "variants": [
         {
-          "path": "product-images/pub-crawl-01-thumb-160-5a46436dd38e.avif",
+          "path": "product-images/pub-crawl-01-thumb-160-69640ab348ed.avif",
           "width": 160
         },
         {
-          "path": "product-images/pub-crawl-01-thumb-240-eebbe635ea00.avif",
+          "path": "product-images/pub-crawl-01-thumb-240-eebb53df10c0.avif",
           "width": 240
         },
         {
-          "path": "product-images/pub-crawl-01-thumb-480-8f6cac87830c.avif",
+          "path": "product-images/pub-crawl-01-thumb-480-c3bb87afb2d0.avif",
           "width": 480
         }
       ]
@@ -23,15 +23,15 @@
       "type": "image/avif",
       "variants": [
         {
-          "path": "product-images/pub-crawl-02-thumb-160-77014712980c.avif",
+          "path": "product-images/pub-crawl-02-thumb-160-e5c82c5dba5b.avif",
           "width": 160
         },
         {
-          "path": "product-images/pub-crawl-02-thumb-240-31733ebb7908.avif",
+          "path": "product-images/pub-crawl-02-thumb-240-ae4111168768.avif",
           "width": 240
         },
         {
-          "path": "product-images/pub-crawl-02-thumb-480-fc0283d336af.avif",
+          "path": "product-images/pub-crawl-02-thumb-480-753b684f2bc5.avif",
           "width": 480
         }
       ]
@@ -40,15 +40,15 @@
       "type": "image/avif",
       "variants": [
         {
-          "path": "product-images/pub-crawl-03-thumb-160-2b3a42edbaac.avif",
+          "path": "product-images/pub-crawl-03-thumb-160-597b0bf9f01e.avif",
           "width": 160
         },
         {
-          "path": "product-images/pub-crawl-03-thumb-240-4378b80d4679.avif",
+          "path": "product-images/pub-crawl-03-thumb-240-b74957f5562e.avif",
           "width": 240
         },
         {
-          "path": "product-images/pub-crawl-03-thumb-480-c4ef9380c255.avif",
+          "path": "product-images/pub-crawl-03-thumb-480-c2e1a813a8de.avif",
           "width": 480
         }
       ]
@@ -57,15 +57,15 @@
       "type": "image/avif",
       "variants": [
         {
-          "path": "product-images/pub-crawl-04-thumb-160-8d2b887b2b54.avif",
+          "path": "product-images/pub-crawl-04-thumb-160-511d19b99190.avif",
           "width": 160
         },
         {
-          "path": "product-images/pub-crawl-04-thumb-240-e734a5fa3526.avif",
+          "path": "product-images/pub-crawl-04-thumb-240-2c25516b58f6.avif",
           "width": 240
         },
         {
-          "path": "product-images/pub-crawl-04-thumb-480-87bae4656fcd.avif",
+          "path": "product-images/pub-crawl-04-thumb-480-3e6badc85600.avif",
           "width": 480
         }
       ]
@@ -74,15 +74,15 @@
       "type": "image/avif",
       "variants": [
         {
-          "path": "product-images/pub-crawl-05-thumb-160-9db874b21f7e.avif",
+          "path": "product-images/pub-crawl-05-thumb-160-2613d9dae500.avif",
           "width": 160
         },
         {
-          "path": "product-images/pub-crawl-05-thumb-240-19fafa7abaf0.avif",
+          "path": "product-images/pub-crawl-05-thumb-240-b207cabbf141.avif",
           "width": 240
         },
         {
-          "path": "product-images/pub-crawl-05-thumb-480-7c687d36650f.avif",
+          "path": "product-images/pub-crawl-05-thumb-480-03e4df1f56f2.avif",
           "width": 480
         }
       ]
@@ -91,15 +91,15 @@
       "type": "image/avif",
       "variants": [
         {
-          "path": "product-images/pub-crawl-06-thumb-160-cdf55c2ea84d.avif",
+          "path": "product-images/pub-crawl-06-thumb-160-e31a0aeed007.avif",
           "width": 160
         },
         {
-          "path": "product-images/pub-crawl-06-thumb-240-fa88d685437c.avif",
+          "path": "product-images/pub-crawl-06-thumb-240-23a52f9213a7.avif",
           "width": 240
         },
         {
-          "path": "product-images/pub-crawl-06-thumb-480-2f9bb13afbb2.avif",
+          "path": "product-images/pub-crawl-06-thumb-480-4036eedf33c7.avif",
           "width": 480
         }
       ]
@@ -119,6 +119,24 @@
           "path": "product-images/pub-crawl-07-thumb-480-a978d94d79a3.webp",
           "width": 480
         }
+      ],
+      "avifVariants": [
+        {
+          "path": "product-images/pub-crawl-07-thumb-160-652bb7599647.avif",
+          "width": 160
+        },
+        {
+          "path": "product-images/pub-crawl-07-thumb-240-ad8630b12f0d.avif",
+          "width": 240
+        },
+        {
+          "path": "product-images/pub-crawl-07-thumb-360-904b44ac9fca.avif",
+          "width": 360
+        },
+        {
+          "path": "product-images/pub-crawl-07-thumb-480-8db5a5456622.avif",
+          "width": 480
+        }
       ]
     },
     "https://media.krawlthroughkrakow.com/products/28/pub-crawl-c20bbe36-4d6e-4184-9377-4b935d0c1a68.webp": {
@@ -134,6 +152,24 @@
         },
         {
           "path": "product-images/pub-crawl-08-thumb-480-551b44973f12.webp",
+          "width": 480
+        }
+      ],
+      "avifVariants": [
+        {
+          "path": "product-images/pub-crawl-08-thumb-160-3b5bedde1a8c.avif",
+          "width": 160
+        },
+        {
+          "path": "product-images/pub-crawl-08-thumb-240-93e77b35ba87.avif",
+          "width": 240
+        },
+        {
+          "path": "product-images/pub-crawl-08-thumb-360-22f83ba7e9cc.avif",
+          "width": 360
+        },
+        {
+          "path": "product-images/pub-crawl-08-thumb-480-2b4431c9643d.avif",
           "width": 480
         }
       ]

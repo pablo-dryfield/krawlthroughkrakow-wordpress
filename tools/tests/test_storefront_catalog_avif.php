@@ -25,7 +25,7 @@ avif_check(str_starts_with($picture,'<picture style="display:contents"><source t
 avif_check(substr_count($picture,'<source ')===1&&!preg_match('/<source[^>]+\.jpe?g(?:\s|,|\")/i',$picture),'AVIF source contains no JPEG candidate');
 avif_check(str_contains($media,'<picture')&&str_contains($media,'<span>Synthetic type</span>')&&str_contains($media,'aria-label="Synthetic card"'),'Actual server media caller retains labels/type/anchor');
 avif_check(str_contains($inline,'"publicCatalogMedia":'.json_encode($configuration,JSON_THROW_ON_ERROR)),'Actual enqueue supplies the same validated configuration');
-avif_check(($GLOBALS['scripts'][0][3]??null)==='d91dfcc28859'&&($GLOBALS['styles'][0][3]??null)==='8ba96a4e70fe','Reviewed generated client/CSS bindings');
+avif_check(($GLOBALS['scripts'][0][3]??null)==='87a91030acba'&&($GLOBALS['styles'][0][3]??null)==='8ba96a4e70fe','Reviewed generated client/CSS bindings');
 $state=[$_SERVER,$_GET,$_COOKIE,$GLOBALS['query'],$GLOBALS['home'],$GLOBALS['site']];
 foreach($configuration['images']as$source=>$record){
  foreach([$record['productId'],(string)$record['productId']]as$id){$p=$product;$p['id']=$id;$html='<img src="'.$source.'" sizes="100vw">';$out=KTK_Storefront_Public_Content::catalog_avif_picture($html,$p,$source,$base);avif_check(str_contains($out,$html)&&str_contains($out,'image/avif'),'Both current identity forms retain original IMG');}
