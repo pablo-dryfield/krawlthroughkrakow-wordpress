@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "intermediate": {
+    "version": 1,
+    "helperBeforeSHA256": "f73a3775593bedbf53fefd24053ad169d7c9209d2bfc98f724c891c5542d26d0",
+    "helperAfterSHA256": "fb782a46a64c2759e70ec4cff3ed59b74b757708e7ee5f9d3700bd9b213cadb7",
+    "publicBeforeSHA256": "dd92b79e9ef3008546b5ad1ac057bf55d03486fdcbe7d049f92589a6b0cff2f6",
+    "publicAfterSHA256": "248fc0f6d14e05115c888277046e169f3f8a8a49325498c742c47bde7a09a644",
+    "catalogBeforeSHA256": "1e50c4ebe2d23a6aeefa3b5b0116808d5d8932b89c36f998a4c59b597f8c6ce4",
+    "catalogAfterSHA256": "da75cf0aa653da1655177537e964d7486baf3d26358f528044b68ba1143121ed",
+    "publicBindingOccurrences": 1,
+    "catalogBindingOccurrences": 2,
+    "scope": "Only one helper SHA in the whole public resolver and two resolver SHAs in the whole catalogue renderer. Exact older source hashes retained; no business/rendering logic change."
+  },
+  "helperBeforeSHA256": "f73a3775593bedbf53fefd24053ad169d7c9209d2bfc98f724c891c5542d26d0",
+  "helperAfterSHA256": "99e28377342af9f2d60e9912ce3ed941192b404b2fdb9a3841e91742bb1fe367",
+  "publicBeforeSHA256": "dd92b79e9ef3008546b5ad1ac057bf55d03486fdcbe7d049f92589a6b0cff2f6",
+  "publicAfterSHA256": "c0afbce595e9be42fe5859b845a007250a6c14c213cea76504fe6073f3304e88",
+  "catalogBeforeSHA256": "1e50c4ebe2d23a6aeefa3b5b0116808d5d8932b89c36f998a4c59b597f8c6ce4",
+  "catalogAfterSHA256": "b58b860840552252fb1bf4b0464aaab1b1422e638f907f21eac66a1faebabca7",
+  "publicBindingOccurrences": 1,
+  "catalogBindingOccurrences": 2,
+  "scope": "Only one helper SHA in the whole public resolver and two resolver SHAs in the whole catalogue renderer. Exact older source hashes retained; no business/rendering logic change."
+}
