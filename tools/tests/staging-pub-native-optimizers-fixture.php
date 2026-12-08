@@ -17,6 +17,6 @@ require $root . '/wp-content/mu-plugins/ktk-staging-pub-native-optimizers.php';
 $values = array(null, false, true, 0, 1, 'opaque', array('opaque'));
 $results = array();
 foreach ($values as $value) {
-    $results[] = array('input' => $value, 'delay' => KTK_Staging_Pub_Native_Optimizers::delay_js($value), 'concatenate' => KTK_Staging_Pub_Native_Optimizers::concatenate_js($value));
+    $results[] = array('input' => $value, 'delay' => KTK_Staging_Pub_Native_Optimizers::delay_js($value), 'concatenate' => KTK_Staging_Pub_Native_Optimizers::concatenate_js($value), 'priority' => KTK_Staging_Pub_Native_Optimizers::priority_elements($value));
 }
 echo json_encode(array('scope' => KTK_Staging_Pub_Native_Optimizers::public_request(), 'values' => $results, 'hooks' => $hooks, 'globalsExact' => $before === serialize(array($_SERVER, $_GET, $_POST, $_COOKIE, headers_list(), http_response_code()))), JSON_THROW_ON_ERROR);

@@ -1,8 +1,8 @@
 """Request-time option scope, dependency failures and input preservation, offline.
 
-Only four dependency SHA literals in the fixture copy are rebound. Their exact
+Only twelve dependency SHA literals in the fixture copy are rebound. Their exact
 inverse is required. The maintained pure query parser is extracted unchanged;
-native WP hooks/Options_Data/DelayJS injection have separate private evidence.
+native WP hooks/Options_Data/DelayJS/priority factory methods have separate evidence.
 No paid plugin payload or application test bypass is added to the repository.
 """
 import hashlib
@@ -41,7 +41,11 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
         bindings = {sha(original_context): sha(self.context_body)}
         self.dependencies = [self.context]
         self.native_pins = re.findall(rb"'(inc/[^']+)' => '([a-f0-9]{64})'", original)
-        self.assertEqual(len(self.native_pins), 3)
+        self.assertEqual(len(self.native_pins), 11)
+        priority_block = original[original.index(b'public static function priority_elements('):original.index(b'public static function delay_js(')]
+        priority_names = {name for name, digest in re.findall(rb"'(inc/[^']+)' => '([a-f0-9]{64})'", priority_block)}
+        self.assertEqual(len(priority_names), 8)
+        self.priority_dependencies = set()
         for name, digest in self.native_pins:
             path = self.root / 'wp-content/plugins/wp-rocket' / name.decode()
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -49,8 +53,9 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
             path.write_bytes(body)
             bindings[digest.decode()] = sha(body)
             self.dependencies.append(path)
+            if name in priority_names: self.priority_dependencies.add(path)
         variant = original
-        self.assertEqual(len(bindings), 4)
+        self.assertEqual(len(bindings), 12)
         for old, new in bindings.items():
             self.assertEqual(variant.count(old.encode()), 1)
             variant = variant.replace(old.encode(), new.encode())
@@ -61,20 +66,26 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
         self.source = self.mu / SOURCE.name
         self.source.write_bytes(variant)
 
-    def case(self, expected=True, **args):
+    def case(self, expected=True, prioritySuppressed=None, **args):
+        if prioritySuppressed is None: prioritySuppressed = expected
         run = subprocess.run(['php', str(CARRIER)], input=json.dumps({'root': self.root.as_posix(), **args}).encode(), capture_output=True, timeout=15)
         self.assertEqual(run.returncode, 0, run.stderr.decode(errors='replace')[:1500])
         self.assertEqual(run.stderr, b'')
         result = json.loads(run.stdout)
         self.assertIs(result['scope'], expected)
         self.assertTrue(result['globalsExact'])
-        self.assertEqual(result['hooks'], [
+        expected_hooks = [
             ['pre_get_rocket_option_delay_js', ['KTK_Staging_Pub_Native_Optimizers', 'delay_js'], 2 ** (8 * __import__('struct').calcsize('P') - 1) - 1],
             ['pre_get_rocket_option_minify_concatenate_js', ['KTK_Staging_Pub_Native_Optimizers', 'concatenate_js'], 2 ** (8 * __import__('struct').calcsize('P') - 1) - 1],
-        ])
+        ]
+        expected_hooks += [[tag, ['KTK_Staging_Pub_Native_Optimizers', 'priority_elements'], expected_hooks[0][2]] for tag in [
+            'rocket_above_the_fold_optimization', 'rocket_lrc_optimization',
+            'rocket_preconnect_external_domains_optimization', 'pre_get_rocket_option_auto_preload_fonts']]
+        self.assertEqual(result['hooks'], expected_hooks)
         for row in result['values']:
             self.assertEqual(json.dumps(row['delay']), json.dumps(0 if expected else row['input']))
             self.assertEqual(json.dumps(row['concatenate']), json.dumps(False if expected else row['input']))
+            self.assertEqual(json.dumps(row['priority']), json.dumps(False if prioritySuppressed else row['input']))
         return result
 
     def query(self, raw, expected=True, **args):
@@ -119,12 +130,25 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
     def test_each_missing_or_changed_dependency_fails_closed_after_healthy_control(self):
         self.case()
         for path in self.dependencies:
+            if path in self.priority_dependencies: continue
             original = path.read_bytes()
             for body in [None, original + b'/* changed */']:
                 try:
                     if body is None: path.unlink()
                     else: path.write_bytes(body)
                     with self.subTest(path=path.name, missing=body is None): self.case(False)
+                finally: path.write_bytes(original)
+
+    def test_priority_dependency_failures_leave_existing_delay_and_concatenation_exact(self):
+        self.case()
+        for path in self.priority_dependencies:
+            original = path.read_bytes()
+            for body in [None, original + b'/* changed */']:
+                try:
+                    if body is None: path.unlink()
+                    else: path.write_bytes(body)
+                    with self.subTest(path=path.name, missing=body is None):
+                        self.case(True, prioritySuppressed=False)
                 finally: path.write_bytes(original)
 
     def test_false_context_readiness_fails_closed_even_with_matching_hash(self):
@@ -145,7 +169,7 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
             try:
                 path.unlink(); path.symlink_to(target)
                 self.assertEqual(sha(path.read_bytes()), sha(body))
-                self.case(False)
+                self.case(path in self.priority_dependencies, prioritySuppressed=False)
             finally:
                 path.unlink(); path.write_bytes(body)
 
@@ -156,6 +180,8 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
         self.assertNotIn(b'update_option', source)
         self.assertNotIn(b'wp_remote_', source)
         self.assertNotIn(b'file_put_contents', source)
+        self.assertNotIn(b'rocket_clean_domain', source)
+        self.assertNotIn(b'register_activation_hook', source)
 
 
 if __name__ == '__main__': unittest.main()
