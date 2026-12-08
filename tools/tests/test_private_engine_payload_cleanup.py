@@ -107,8 +107,16 @@ class PrivateEnginePayloadCleanupTests(unittest.TestCase):
             source.update({'ktk-code-pages-assets/content/limits/topic-'+format(i,'03d')+'/inner/body.html':('native bounded payload '+str(i)).encode() for i in range(131)})
             return original(case,source)
         with mock.patch.object(klass,'install_source',enlarged):self.setUp()
+        # Isolate the count cap from filesystem speed. Runtime-budget stopping
+        # has separate advancing-clock integration tests; keep the real file,
+        # authority, expiry, claim and retention checks in this count fixture.
+        text=self.case.driver.read_text()
+        anchor="$observer,static function()use(&$clock){return $clock;});$result=$ctl->run"
+        self.assertEqual(text.count(anchor),1)
+        self.case.driver.write_text(text.replace(anchor,"$observer,static function()use(&$clock){return $clock;},static fn()=>1000000000);$result=$ctl->run",1))
         view,state=self.prepare();initial=state['state']['remainingPayloadFiles'];self.assertGreater(initial,256)
         value,result=self.cleanup(view,state);self.assertEqual(result['payloadDeletes'],256);self.assertEqual(result['payloadDirectoriesRemoved'],256);self.assertEqual(result['state']['remainingPayloadFiles'],initial-256)
+        self.assertFalse(result['cleanupStoppedForRuntimeBudget'])
         for _ in range(5):
             current,left=self.fixture.observe(value)
             dirs=[n for n in left['state']['directories'] if n in ('source','target') or n.startswith(('source/','target/'))]

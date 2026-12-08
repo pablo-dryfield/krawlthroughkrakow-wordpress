@@ -1,0 +1,40 @@
+# Pub Crawl cover source closure and next startup evidence
+
+PR201 merged `a5be3e511e8cadb2cfb8aeb180ad0322f00a3e4c`, exact reviewed tree `fad802a07cbed5e4ac266f5b339ef35a405c89c4`. All four normal checks pass in [PR48006182622](https://github.com/pablo-dryfield/krawlthroughkrakow-wordpress/actions/runs/48006182622) and [main48009811183](https://github.com/pablo-dryfield/krawlthroughkrakow-wordpress/actions/runs/48009811183).
+
+Each independent artifact audit binds all 1,460 discovered cases, 141 exact test/runner source hashes, disjoint and exhaustive 730+730 groups and 21 source-decorator-proven Windows-only platform cases covered by the successful Windows job. All ten new cover cases and the earlier 22 native-cache/operator cases execute on Linux without skip. The full isolated production HTTP/rollback protocol executes once per run. All start/completion identities and every platform skip are accounted for. The two raw ZIP artifacts in each run match API digests, checked CRCs and the independently downloaded member bodies. No test is rerun to repair observation.
+
+The 15-member reviewed source archive reopens with all 14 source bodies exactly equal to main. The application remains the [verified qualified staging component155](PUB-CRAWL-EARLY-COVER-DELIVERY.md), byte-exact to application source `3adc3b1e`. No hosting upload, native refresh or edge purge is replayed for source closure. Both roadmaps remain revision236, 155 staging deliveries, 12 production releases, 170 records, programme42 and fully accepted0/143. All original criteria, batches and retained recovery data remain. Source-closure bookkeeping is local and is carried into the next consolidated source batch.
+
+## Private font result: not adopted
+
+The current client differs from the earlier rejected font experiment, so a new source-invertible diagnosis checks its actual font requests before any timing repeat. A reused lossless Montserrat derivative retains the original axes, hinting and layout closure, with the original 768 outline/advance comparisons across all six used weights. Eight unique current mobile/desktop JS/no-JS views preserve text, notice, geometry, controls and all 246 country options. Three original screenshot pairs are exact; the sole missing desktop pair is completed with exact pinned original image bytes. Earlier partial image/observer records remain, rather than being relabelled. The original full font loads when explicitly probing other characters. Thirty single-character advances match exactly; six mixed-text probes differ by up to 0.25 CSS pixels at 32px because of mixed font runs. This is within the existing one-pixel geometry tolerance, but all 36 metrics are not claimed exact.
+
+The preregistered 12-visit actual-throttling comparison uses the unchanged current client, high cover hint, styles/media, full retained 628,728-byte Google SDK, 216-byte health input and 5,890-byte public metadata. Every visit passes the original compressed HTTP/2, full-SDK, navigation and worker/write guards; 112 raw/median values are independently recomputed. It is a private synthetic-origin comparison, not native Lighthouse or field data.
+
+| Private mobile median | Unchanged | Smaller font |
+| --- | ---: | ---: |
+| Score | 75 | 76 |
+| LCP | 2.424398 s | 2.205079 s |
+| First paint | 1.854203 s | 1.737762 s |
+| Blocking | 939.125 ms | 1,033.928 ms |
+| CLS | 0 | 0 |
+| Transfer | 536,048 B | 514,697 B |
+
+All three mobile LCP pairs improve, as do the three desktop pairs. Mobile blocking worsens in two of three pairs and by 94.803ms at the median. Desktop machine indices vary materially. The candidate fails the preregistered no-material-blocking-regression adoption condition and remains unshipped. All twelve rows, benchmarks and slower observations remain. No repeated unchanged comparison is justified merely to improve scores.
+
+## Google-loader diagnosis: private preparation only
+
+The retained native raw cache has no injected gateway loader; the edge document adds it at the start of the head, ahead of the origin consent bootstrap. The maintained direct fallback already exists near the footer. The three retained native mobile audits attribute approximately 455–493ms of script evaluation/parsing to the gateway library. Inclusive trace frames are not exclusive CPU and are not added across nested calls. The homepage's actual captured booking links already have canonical trailing slashes; their arbitrary slashless 301 controls do not establish an internal-link defect.
+
+Two uncredentialed public library reads retain gateway 628,728 decoded/205,629 gzip bytes and direct 598,645 decoded/196,599 gzip bytes. They are static SDK reads, not event submissions or account changes. The first retention observer expected CRLF in the LF native cache and stopped after both bodies had been saved. An independent recovery decodes and hashes those same files without another network read; absent raw header values are not invented.
+
+A private two-view comparison removes only the two exact injected gateway tags while retaining the existing gtag JS/developer initializer, so the maintained footer fallback loads the full direct SDK. Current public text/style/geometry/pixels, complete booking and 246 country options match. Actual Google default-denied consent entries, queued commands, tag IDs and empty cookie names match. All page and worker collection/writes are blocked through shutdown. The first observer compared different scroll positions in a sticky booking card; the corrected observer restores and asserts the same 0,0 position before comparing. No source or tolerance is changed.
+
+This verifies only the fresh default state. It does not certify every consent/provider state, page-exit reporting, real receipts, native timing or production deployment. The real origin cache lacks the injected JS/developer initializer too, so a deployable gateway-off implementation would need an explicit guarded origin initializer. Simply disabling the gateway is not proposed as a completed fix. [Cloudflare documents zone-wide injection and no independent subdomain control](https://developers.cloudflare.com/google-tag-gateway/#zone-level-configuration); a read-only current ruleset-schema search exposes no `disable_google_tag_gateway` request property. No guessed scoped configuration rule is applied. [Worker execution also has page-exit and cross-origin storage tradeoffs](https://partytown.qwik.dev/trade-offs/); no Partytown dependency or migration is adopted.
+
+Continue the measured Pub Crawl startup/mobile/cold/private work, then NYE and all remaining public documents. Private studies do not increment deliveries or reduce the 115-awaiting/28-partial count. Production, protected commerce/forms/functional consent/Ads attribution, D08, medical hold, discarded owner checks, original worktrees and every retained recovery archive remain protected. Store JSON and separate Omni/Smart Tiered decisions remain separate.
+
+Private evidence: `ktk-cover-high-v1/PR201-INDEPENDENT-v1.json`, `MAIN201-INDEPENDENT-v1.json`, `SOURCE-CLOSURE201-v1.json`, `PR201-SOURCE-v1.zip`; `ktk-font-core-recheck-20261208/INDEPENDENT-FUNCTIONAL-v1.json`, `INDEPENDENT-LABS-v1.json`, `DECISION-v1.json`; and `ktk-sdk-transport-study-20261208/STATIC-TRANSPORT-RECOVERED-v1.json`, `DEFAULT-TRANSPORT-INDEPENDENT-v1.json`, `SCOPED-GATEWAY-SPEC-READ-v1.json`. The original failed/partial observers remain alongside each final record.
+
+Combined private report: `ktk-site-speed-seo-20261204/report-pub-crawl-cover-155-source-closed-v3.html`, SHA-256 `5070d5137ebe45efd388fdfb8fe8db52d1c0fe36ca9d6771587212b0ac92bb4f`. All earlier bytes remain. The source-closure chapter, twelve private font rows and thirty-six prior native rows pass 390/1440px rendering checks; four screenshots are actually inspected individually. The earlier truncated multi-image tool response is not counted as inspection. Mobile tables scroll within their container, with the final column reachable and no document overflow. No website request or timing repeat occurs.

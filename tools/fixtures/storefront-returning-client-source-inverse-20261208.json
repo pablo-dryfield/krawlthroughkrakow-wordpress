@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "sourceMainSHA256": "c08657dd4ed7cc5dd8630f0343fb1153b40a807d23fd6cc50346f5b84e9ccea2",
+  "compiledMainSHA256": "db697d0f0b294ecd297166565733e9ad8b235dbcdf331e4160cf4456ff9ace29",
+  "operations": [
+    {
+      "before": "import { getCountryCallingCode } from 'libphonenumber-js/min';",
+      "after": "import { getCountryCallingCode } from './product-booking-bridge';",
+      "index": 144
+    },
+    {
+      "before": "import { getCountryOptions, getRegionName, cartDateFormatter } from './booking-formatters';",
+      "after": "import { getCountryOptions } from './product-booking-bridge';\r\nimport { getRegionName, cartDateFormatter } from './product-booking-locales';",
+      "index": 211
+    },
+    {
+      "before": "} from './ProductConfigurator';",
+      "after": "} from './product-booking-bridge';",
+      "index": 1167
+    },
+    {
+      "before": "import { normalizeContactPhone, normalizePhoneInput, phoneForApi } from './phone-contact';",
+      "after": "import { normalizeContactPhone, normalizePhoneInput, phoneForApi, loadBookingEngine, useBookingEngine, bookingEngineAvailable } from './product-booking-bridge';",
+      "index": 1203
+    },
+    {
+      "before": "  const [attempt, setAttempt] = useState(0);\r\n  const [activeImage, setActiveImage] = useState(0);",
+      "after": "  const { ready: bookingEngineReady, error: bookingEngineError } = useBookingEngine(Boolean(state.product));\r\n  const [attempt, setAttempt] = useState(0);\r\n  const [activeImage, setActiveImage] = useState(0);",
+      "index": 29069
+    },
+    {
+      "before": "    if (!state.product || state.initialPending) return undefined;\r\n    const bookingSection",
+      "after": "    if (!state.product || state.initialPending || !bookingEngineReady) return undefined;\r\n    const bookingSection",
+      "index": 31724
+    },
+    {
+      "before": "  }, [state.product, state.initialPending]);\r\n\r\n  useEffect(() => {\r\n    if (state.loading",
+      "after": "  }, [state.product, state.initialPending, bookingEngineReady]);\r\n\r\n  useEffect(() => {\r\n    if (state.loading",
+      "index": 32451
+    },
+    {
+      "before": "  const booking = content.pastCampaign ? null : state.initialPending\r\n    ? <PublicProductBooking contactUrl={new URL('contact/', config.siteUrl).href} /> : (",
+      "after": "  const booking = content.pastCampaign ? null : (state.initialPending || !bookingEngineReady)\r\n    ? <><PublicProductBooking contactUrl={new URL('contact/', config.siteUrl).href} />{bookingEngineError && <ErrorState message={bookingEngineError} retry={() => window.location.reload()} />}</> : (",
+      "index": 33881
+    },
+    {
+      "before": "bookingClassName={state.initialPending ? 'ktk-public-booking' : 'ktk-booking'}",
+      "after": "bookingClassName={state.initialPending || !bookingEngineReady ? 'ktk-public-booking' : 'ktk-booking'}",
+      "index": 36463
+    },
+    {
+      "before": "if (canHydrateCatalog() || canHydrateProduct()) {\r\n  prepareCatalogHydration(storefrontRoot);\r\n  prepareProductHydration(storefrontRoot);\r\n  const initialCart = loadCart();\r\n  const cartBadge = storefrontRoot.querySelector('.ktk-cart-link span');\r\n  const cartControl = storefrontRoot.querySelector('.ktk-cart-link');\r\n  if (cartBadge) cartBadge.textContent = String(initialCart.reduce((total, item) => total + item.quantity, 0));\r\n  cartControl?.removeAttribute('disabled');\r\n  hydrateRoot(storefrontRoot, <App initialCart={initialCart} />);\r\n} else {\r\n  // Unknown/query/hash states retain the existing public fallback and CSR path.\r\n  if (storefrontRoot?.getAttribute('data-ktk-catalog-hydration') === '1'\r\n    || storefrontRoot?.getAttribute('data-ktk-product-hydration') === '1') {\r\n    prepareProductFallback(storefrontRoot);\r\n    const fallback = document.createElement('div');\r\n    fallback.id = 'ktk-storefront-public-content';\r\n    while (storefrontRoot.firstChild) fallback.append(storefrontRoot.firstChild);\r\n    storefrontRoot.before(fallback);\r\n    storefrontRoot.hidden = true;\r\n    storefrontRoot.removeAttribute('data-ktk-catalog-hydration');\r\n    storefrontRoot.removeAttribute('data-ktk-product-hydration');\r\n  }\r\n  createRoot(storefrontRoot).render(<App />);\r\n}\r\n",
+      "after": "function bootstrapStorefront() {\r\nif (canHydrateCatalog() || canHydrateProduct()) {\r\n  prepareCatalogHydration(storefrontRoot);\r\n  prepareProductHydration(storefrontRoot);\r\n  const initialCart = loadCart();\r\n  const cartBadge = storefrontRoot.querySelector('.ktk-cart-link span');\r\n  const cartControl = storefrontRoot.querySelector('.ktk-cart-link');\r\n  if (cartBadge) cartBadge.textContent = String(initialCart.reduce((total, item) => total + item.quantity, 0));\r\n  cartControl?.removeAttribute('disabled');\r\n  hydrateRoot(storefrontRoot, <App initialCart={initialCart} />);\r\n} else {\r\n  // Unknown/query/hash states retain the existing public fallback and CSR path.\r\n  if (storefrontRoot?.getAttribute('data-ktk-catalog-hydration') === '1'\r\n    || storefrontRoot?.getAttribute('data-ktk-product-hydration') === '1') {\r\n    prepareProductFallback(storefrontRoot);\r\n    const fallback = document.createElement('div');\r\n    fallback.id = 'ktk-storefront-public-content';\r\n    while (storefrontRoot.firstChild) fallback.append(storefrontRoot.firstChild);\r\n    storefrontRoot.before(fallback);\r\n    storefrontRoot.hidden = true;\r\n    storefrontRoot.removeAttribute('data-ktk-catalog-hydration');\r\n    storefrontRoot.removeAttribute('data-ktk-product-hydration');\r\n  }\r\n  createRoot(storefrontRoot).render(<App />);\r\n}\r\n\r\n}\r\nfunction needsStoredBookingEngine() {\n  try {\n    if (window.location.search || window.location.hash || document.cookie !== '' || ['cart','checkout','checkout/success'].includes(getRoutePath())) return true;\n    return [CONTACT_STORAGE_KEY,CART_STORAGE_KEY,ONGOING_CART_STORAGE_KEY,CHECKOUT_CONFIRMATION_STORAGE_KEY,DISCOUNT_STORAGE_KEY].some(key => window.localStorage.getItem(key) !== null);\n  } catch { return false; }\n}\nfunction retainBookingFallback() {\n  if (storefrontRoot?.getAttribute('data-ktk-product-hydration') === '1' || storefrontRoot?.getAttribute('data-ktk-catalog-hydration') === '1') {\n    prepareProductFallback(storefrontRoot);\n    const fallback = document.createElement('div');fallback.id='ktk-storefront-public-content';\n    while (storefrontRoot.firstChild) fallback.append(storefrontRoot.firstChild);\n    storefrontRoot.before(fallback);storefrontRoot.hidden=true;\n    storefrontRoot.removeAttribute('data-ktk-product-hydration');storefrontRoot.removeAttribute('data-ktk-catalog-hydration');\n  }\n  const target=document.querySelector('#ktk-storefront-public-content .ktk-public-booking') || document.getElementById('ktk-storefront-public-content');\n  if(target){const status=document.createElement('div');status.className='ktk-error';const text=document.createElement('p');text.textContent='Booking tools could not load. Please try again or contact us.';const retry=document.createElement('button');retry.type='button';retry.textContent='Try again';retry.onclick=()=>window.location.reload();status.append(text,retry);target.append(status);}\n}\nif (needsStoredBookingEngine()) loadBookingEngine().then(bootstrapStorefront).catch(retainBookingFallback);\nelse bootstrapStorefront();\n",
+      "index": 98737
+    },
+    {
+      "index": 591,
+      "before": "import { readInitialProduct, prepareProductHydration, prepareProductFallback } from './initial-product';",
+      "after": "import { readInitialProduct, prepareProductHydration, prepareProductFallback, publicProductContextAllowed } from './returning-product';"
+    },
+    {
+      "index": 100140,
+      "before": "if (window.location.search || window.location.hash || document.cookie !== '' || ['cart','checkout','checkout/success'].includes(getRoutePath())) return true;",
+      "after": "if (window.location.hash || ['cart','checkout','checkout/success'].includes(getRoutePath())) return true;\n    if ((window.location.search || document.cookie !== '') && !publicProductContextAllowed(window.location, document.cookie)) return true;"
+    },
+    {
+      "index": 100389,
+      "before": "return [CONTACT_STORAGE_KEY,CART_STORAGE_KEY,ONGOING_CART_STORAGE_KEY,CHECKOUT_CONFIRMATION_STORAGE_KEY,DISCOUNT_STORAGE_KEY].some(key => window.localStorage.getItem(key) !== null);",
+      "after": "return [CONTACT_STORAGE_KEY,CART_STORAGE_KEY,ONGOING_CART_STORAGE_KEY,CHECKOUT_CONFIRMATION_STORAGE_KEY,DISCOUNT_STORAGE_KEY].some(key => window.localStorage.getItem(key) !== null) || window.sessionStorage.getItem(CHECKOUT_CONFIRMATION_STORAGE_KEY) !== null;"
+    }
+  ],
+  "parentRecipeSHA256": "38856323e7a2f539f94ee54cf7b07f8c4ef7fa4ce36c1e45b6bf075b105dc344",
+  "returningScope": "Only optional module import and recognized-context eager-engine gate. Classic main/client, stored-booking keys, every business callback and private/hash eager behavior unchanged. Public data decoder is reused through a bounded local adapter without changing any browser value.",
+  "sessionConfirmationScope": "Actual session-stored checkout confirmation also retains the complete eager booking engine; five original local-storage keys remain exact."
+}

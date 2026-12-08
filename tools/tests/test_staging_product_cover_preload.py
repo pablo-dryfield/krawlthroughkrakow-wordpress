@@ -52,7 +52,8 @@ class StagingProductCoverPreloadTests(unittest.TestCase):
         run=subprocess.run(['php',str(CARRIER)],input=b'{"mode":"document"}',capture_output=True,timeout=15)
         self.assertEqual(run.returncode,0,run.stderr.decode(errors='replace'))
         stage=json.loads(run.stdout)['stage']
-        self.document='<!DOCTYPE html><html><head><meta charset="UTF-8">'+self.viewport+'<link rel="canonical" href="https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/"></head><body><div id="ktk-storefront-root" data-ktk-product-hydration="1"><h1>Unchanged product</h1><div class="ktk-gallery__stage">'+stage+'</div></div><form><label>Existing field<input name="unchanged"></label></form><script type="module" src="https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/storefront-product-e4eae5e9aa19e86c.js"></script></body></html>'
+        entry=json.loads((ROOT/'staging/wp-content/plugins/ktk-storefront/assets/product-client.json').read_bytes())['entry']
+        self.document='<!DOCTYPE html><html><head><meta charset="UTF-8">'+self.viewport+'<link rel="canonical" href="https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/"></head><body><div id="ktk-storefront-root" data-ktk-product-hydration="1"><h1>Unchanged product</h1><div class="ktk-gallery__stage">'+stage+'</div></div><form><label>Existing field<input name="unchanged"></label></form><script type="module" src="https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/'+entry+'"></script></body></html>'
 
     def case(self,text=None,**args):
         before=self.document if text is None else text
@@ -63,6 +64,14 @@ class StagingProductCoverPreloadTests(unittest.TestCase):
         self.assertTrue(facts['globalsExact']);self.assertTrue(facts['idempotent']);self.assertTrue(facts['hookBufferOnce'])
         self.assertEqual(facts['hooks'],[['template_redirect',['KTK_Staging_Cover_Preload','begin'],-9]])
         return facts['html']
+
+    def test_recognized_returning_cookie_gets_same_hint_with_no_cache_flag_preserved(self):
+        cookies={'ktk_consent_staging_choice_v1':'1','ktk_consent_staging_v1':'owned-fixture'}
+        raw='ktk_consent_staging_choice_v1=1; ktk_consent_staging_v1=owned-fixture'
+        clean=self.case()
+        for flag in [False,True]:
+            self.assertEqual(self.case(cookies=cookies,server={'HTTP_COOKIE':raw},flags={'DONOTCACHEPAGE':flag}),clean)
+        self.assertEqual(self.case(cookies=cookies,server={'HTTP_COOKIE':raw,'HTTP_X_WP_NONCE':'owned-fixture'}),self.document)
 
     def test_inserted_hint_matches_actual_picture_and_preserves_every_other_byte(self):
         after=self.case();self.assertNotEqual(after,self.document)

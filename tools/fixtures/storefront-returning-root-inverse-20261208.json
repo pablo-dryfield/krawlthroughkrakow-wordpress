@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "originalNormalizedSHA256": "077daf1908b0651592e9c9e5a9d1f0420b06775213aea1ec067d972226df495e",
+  "candidateNormalizedSHA256": "bd696d1eadf67efd237db873186bf6832db86ed9a323caa89c6dcfb5fe1e681f",
+  "operations": [
+    {
+      "before": "if ( class_exists( 'KTK_Storefront_Catalog_View' ) && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_query_cache_bypass' ) )\n\t\t\t&& KTK_Storefront_Catalog_View::product_query_cache_bypass() )",
+      "after": "if ( class_exists( 'KTK_Storefront_Catalog_View' )\n\t\t\t&& ( ( is_callable( array( 'KTK_Storefront_Catalog_View', 'product_query_cache_bypass' ) ) && KTK_Storefront_Catalog_View::product_query_cache_bypass() )\n\t\t\t\t|| ( is_callable( array( 'KTK_Storefront_Catalog_View', 'product_saved_browser_request_eligible' ) ) && KTK_Storefront_Catalog_View::product_saved_browser_request_eligible() ) ) )"
+    },
+    {
+      "before": "/** Uncached campaign entries need the same complete, guarded head pass as Rocket. */",
+      "after": "/** Uncached campaign/returning-browser entries need the same guarded head pass as Rocket. */"
+    },
+    {
+      "before": "|| ! KTK_Storefront_Catalog_View::product_attribution_request_eligible()\n",
+      "after": "|| ! ( KTK_Storefront_Catalog_View::product_attribution_request_eligible() || ( is_callable( array( 'KTK_Storefront_Catalog_View', 'product_saved_browser_request_eligible' ) ) && KTK_Storefront_Catalog_View::product_saved_browser_request_eligible() ) )\n"
+    },
+    {
+      "before": "|| ! ( KTK_Storefront_Catalog_View::product_request_eligible() || KTK_Storefront_Catalog_View::product_attribution_request_eligible() )",
+      "after": "|| ! ( KTK_Storefront_Catalog_View::product_request_eligible() || KTK_Storefront_Catalog_View::product_attribution_request_eligible() || ( is_callable( array( 'KTK_Storefront_Catalog_View', 'product_saved_browser_request_eligible' ) ) && KTK_Storefront_Catalog_View::product_saved_browser_request_eligible() ) )"
+    }
+  ],
+  "scope": "Four explicitly reviewed returning-browser no-cache/buffer/empty-integration admission operations; only generated view/module helper hashes normalized separately. Every other original root byte and existing protected callback remains."
+}

@@ -1,3 +1,7 @@
+# Returning visitors: verified staging component156
+
+See [the returning-visitor delivery](PUB-CRAWL-RETURNING-VISITORS-DELIVERY.md). Fresh mobile94/2.332s/245ms/CLS0; returning mobile87/3.315s/322ms/CLS0; desktop100. All36 visits and slower samples remain, with changing controls/CPU and no full-route acceptance. Programme43; full0/143. Normal source closure remains pending. Earlier records below retain their dated scopes.
+
 # NYE responsive images verified on staging - revision231
 
 Delivery151 verifies42 smaller160/240/480px AVIF variants for the same14 NYE product photos on staging. Exact original-source encoding preserves dimensions, orientation-normalized framing, ICC and remaining EXIF, with no lower independently calculated RGB PSNR against the native originals. All128 native assets and larger720px/full-size variants remain. Only7 existing image metadata/dependency files change;42 physical images are added. JavaScript, CSS, fonts, visible copy, prices, booking callbacks, forms, functional consent and Ads attribution remain exact.

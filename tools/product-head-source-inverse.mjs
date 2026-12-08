@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import {inverseReturningProductRoot,inverseReturningProductCatalog,inverseReturningProductView} from './product-returning-root-inverse.mjs';
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const prefix='staging/wp-content/plugins/ktk-storefront/includes/';
 async function recipe(root){
@@ -20,9 +21,11 @@ function undo(code,entry){
  return code;
 }
 export async function inverseProductHeadCatalog(root,code){
+ code=await inverseReturningProductCatalog(root,code);
  const r=await recipe(root);return undo(code,r.changes.find(x=>x.file===prefix+'class-ktk-storefront-catalog-view.php'));
 }
 export async function inverseProductHeadRoot(root,code){
+ code=await inverseReturningProductRoot(root,code);
  const r=await recipe(root),helper=r.changes.find(x=>x.file===prefix+'class-ktk-storefront-product-view.php');
  const current=sha(await readFile(join(root,prefix+'class-ktk-storefront-product-view.php')));
  const pattern=/\$expected = '([a-f0-9]{64})'; \/\/ Generated product-(?:view|module) binding\./g;
@@ -33,6 +36,7 @@ export async function inverseProductHeadRoot(root,code){
  return restored.replace(pattern,m=>m.replace(helper.beforeSHA256,current));
 }
 export async function inverseProductHeadView(root,code){
+ code=await inverseReturningProductView(root,code);
  const r=await recipe(root),entry=r.changes.find(x=>x.file===prefix+'class-ktk-storefront-product-view.php');
  const originalManifest='e39f17a40da67a2e75376cd16c49b41b90141cc707e7f3bce1f5b616e1796414';
  const raw=await readFile(join(root,prefix+'product-view-manifest.php')),current=sha(raw);

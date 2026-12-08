@@ -3,7 +3,8 @@
 if (!defined('ABSPATH')) { exit; }
 
 final class KTK_Staging_Cover_Preload {
-    private const CONTEXT_SHA256 = '75ddcb45e6ce1561a5ad2001eea22640db76a0fd8ae29bb6c89cab78d35f1623';
+    private const PRODUCT_ENTRY = 'storefront-product-0ccfe37919b0ea63.js'; // Generated product entry.
+    private const CONTEXT_SHA256 = 'd579e6c9339ac549201e5f0bfc6ef7aadc0ae0340c66a4a1753667639e9d028e';
     private const SOURCESET_SHA256 = 'f7079636c901252138f1de660c7928fcae3af938b4b7f023ddd86debe20f69d5';
     private const SIZES_SHA256 = 'd5c694bde9f7d8f2c83322d493a232d2a9a00c22718b05a5b7697cf6f151bb8e';
     private const FALLBACK_SHA256 = '91af1b04674bd7b4daee57b7899807e3b4af22454c212d3fc1517688e5e57d80';
@@ -12,6 +13,9 @@ final class KTK_Staging_Cover_Preload {
 
     /** Same public routes only; original globals remain untouched. */
     public static function request_scope() {
+        if (class_exists('KTK_Storefront_Catalog_View')
+            && is_callable(array('KTK_Storefront_Catalog_View', 'product_saved_browser_request_eligible'))
+            && KTK_Storefront_Catalog_View::product_saved_browser_request_eligible()) { return true; }
         if (!function_exists('home_url') || !function_exists('site_url') || !function_exists('get_query_var')
             || home_url('/') !== 'https://krawlthroughkrakow.com/staging/'
             || site_url('/') !== 'https://krawlthroughkrakow.com/staging/'
@@ -45,7 +49,7 @@ final class KTK_Staging_Cover_Preload {
             || !ktk_staging_campaign_cache_context_ready()
             || !function_exists('ktk_consent_bundle_ready') || ktk_consent_bundle_ready() !== true
             || !class_exists('KTK_Storefront_Product_View') || !is_callable(array('KTK_Storefront_Product_View', 'client_asset'))
-            || KTK_Storefront_Product_View::client_asset() !== 'storefront-product-e4eae5e9aa19e86c.js'
+            || KTK_Storefront_Product_View::client_asset() !== self::PRODUCT_ENTRY
             || !class_exists('WP_HTML_Tag_Processor') || !method_exists('WP_HTML_Tag_Processor', 'is_tag_closer')) { return false; }
         foreach (array('product-images/pub-crawl-01-360-323c9da70fb0.avif'=>'323c9da70fb0835be2fa33282da8dfe36f986df2009e4d86b8e68ad2f4817497','product-images/pub-crawl-01-720-bac596a38487.avif'=>'bac596a38487dab93f7c900fb76ab3a6a468ccdf45bb156f2ed5987273776c1c','product-images/pub-crawl-01-1080-99b420e4fffa.avif'=>'99b420e4fffa0cc4797d2c81665ed7c239d703d993ab0918dbba34a5c23fa9a2','product-images/pub-crawl-01-1440-bfedec97859e.avif'=>'bfedec97859ede3a76251ef47af390845dac39cb9befd95d29fefe864788efe6') as $relative => $expected) {
             $path = dirname(__DIR__) . '/plugins/ktk-storefront/assets/' . $relative;
@@ -113,7 +117,7 @@ final class KTK_Staging_Cover_Preload {
                 }
                 if ($tag === 'SCRIPT') {
                     $src = $processor->get_attribute('src');
-                    if ($src === 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/storefront-product-e4eae5e9aa19e86c.js') {
+                    if ($src === 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/' . self::PRODUCT_ENTRY) {
                         if ($processor->get_attribute('type') !== 'module') { return $html; }
                         $seen['module']++;
                     } elseif (is_string($src) && preg_match('~/ktk-storefront/assets/storefront\.js(?:\?|$)~D', $src)) { return $html; }

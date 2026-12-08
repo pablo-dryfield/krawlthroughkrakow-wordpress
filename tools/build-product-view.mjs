@@ -29,8 +29,13 @@ for(const [name,file]of Object.entries(client.files)){
  if(raw.length!==file.bytes||sha(raw)!==file.sha256)throw Error('Changed product module');
  manifest.assets['assets/'+name]=file.sha256;
 }
-const inputs=['includes/class-ktk-storefront-public-content.php','includes/class-ktk-storefront-catalog-view.php','includes/class-ktk-storefront-product-avif.php','includes/class-ktk-storefront-product-thumbnails.php','includes/product-content-fallbacks.json','includes/product-image-sizes.json','includes/product-avif-images.json','includes/product-thumbnail-images.json'];
-for(const name of inputs)manifest.inputs[name]=sha(await readFile(join(plugin,name)));
+const browserPath=join(plugin,'includes/class-ktk-storefront-saved-browser-context.php'),browserRaw=await readFile(browserPath);
+const catalogPath=join(plugin,'includes/class-ktk-storefront-catalog-view.php'),catalogBefore=await readFile(catalogPath,'utf8');
+const browserPattern=/private const SAVED_BROWSER_SHA256 = '[a-f0-9]{64}'; \/\/ Generated saved-browser binding\./g;
+if([...catalogBefore.matchAll(browserPattern)].length!==1)throw Error('One generated saved-browser binding required');
+const catalogText=catalogBefore.replace(browserPattern,"private const SAVED_BROWSER_SHA256 = '"+sha(browserRaw)+"'; // Generated saved-browser binding.");
+const inputs=['includes/class-ktk-storefront-public-content.php','includes/class-ktk-storefront-catalog-view.php','includes/class-ktk-storefront-saved-browser-context.php','includes/class-ktk-storefront-product-avif.php','includes/class-ktk-storefront-product-thumbnails.php','includes/product-content-fallbacks.json','includes/product-image-sizes.json','includes/product-avif-images.json','includes/product-thumbnail-images.json'];
+for(const name of inputs)manifest.inputs[name]=name==='includes/class-ktk-storefront-catalog-view.php'?sha(catalogText):sha(await readFile(join(plugin,name)));
 const manifestText=php(manifest),helperPath=join(plugin,'includes/class-ktk-storefront-product-view.php');
 const helperBefore=await readFile(helperPath,'utf8'),helperPattern=/const MANIFEST_SHA256 = '[a-f0-9]{64}';/g;
 if([...helperBefore.matchAll(helperPattern)].length!==1)throw Error('One generated helper binding required');
@@ -42,7 +47,7 @@ const modulePattern=/\$expected = '[a-f0-9]{64}'; \/\/ Generated product-module 
 if([...rootBefore.matchAll(modulePattern)].length!==1)throw Error('One generated module caller binding required');
 const rootText=rootBefore.replace(rootPattern,"$expected = '"+sha(helper)+"'; // Generated product-view binding.")
  .replace(modulePattern,"$expected = '"+sha(helper)+"'; // Generated product-module binding.");
-const outputs=new Map([[join(plugin,'includes/product-view-template.php'),dataText],[join(plugin,'includes/product-view-manifest.php'),manifestText],[helperPath,helper],[rootPath,rootText]]);
+const outputs=new Map([[catalogPath,catalogText],[join(plugin,'includes/product-view-template.php'),dataText],[join(plugin,'includes/product-view-manifest.php'),manifestText],[helperPath,helper],[rootPath,rootText]]);
 for(const [file,text]of outputs){
  if(check){if(await readFile(file,'utf8')!==text)throw Error('Regenerate product view: '+file);}
  else await writeFile(file,text,'utf8');
