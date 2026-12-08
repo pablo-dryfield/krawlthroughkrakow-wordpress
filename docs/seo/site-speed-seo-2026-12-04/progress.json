@@ -11995,14 +11995,14 @@
       "postColdBrowserViews": 12,
       "providerViews": 16,
       "fullySimulatedBookingViews": 20,
-      "sourceClosurePending": true
+      "sourceClosurePending": false
     }
   },
   "currentLocalStudy": {
-    "branch": "codex/pub-crawl-native-campaign-cache-20261208",
-    "base": "bcc98c00a1e56364c6732eaf371e1347b5a90a94",
-    "scope": "Native cache component staging-verified as154. Consolidated source closure and mobile/cold/private optimization remain; no production/full-route acceptance.",
-    "evidence": "PUB-CRAWL-NATIVE-CACHE-DELIVERY.md"
+    "branch": "codex/pub-crawl-early-cover-20261208",
+    "base": "806192a229a69bb70d88434e88447c4eddff5a4c",
+    "scope": "PR200 exact-tree source workflow closed. Current application remains verified154; private post-hydration first-image hint studies and campaign/source diagnostics do not establish another staging delivery or full route acceptance.",
+    "evidence": "PUB-CRAWL-NATIVE-CACHE-SOURCE-CLOSURE.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -12019,5 +12019,26 @@
     "tree": "9f4a85550daee4ff03f96671f25acdabadafab6d",
     "verified": true,
     "evidence": "PUB-CRAWL-CAMPAIGN-SOURCE-CLOSURE.md"
+  },
+  "pubCrawlNativeCacheSourceClosure": {
+    "passed": true,
+    "at": "2026-12-08T04:46:55.099472+00:00",
+    "pr": 200,
+    "merge": "806192a229a69bb70d88434e88447c4eddff5a4c",
+    "prRun": 47983497158,
+    "mainRun": 47986064448,
+    "tree": "ec110ebe9776474c9de9c100fbc77ca71698aaea",
+    "allCases": 1450,
+    "sourceFiles": 140,
+    "linuxPlatformSkips": 21,
+    "fullOfflineProductionProtocolExecutedOncePerRun": true,
+    "reviewedArchiveMembers": 17,
+    "sourceArchiveSHA256": "45834793d5033ff19e04d3a98b0df65fb7c2f48429b19bde5272d328d06cfac8",
+    "stagingDelivery": 154,
+    "revision": 235,
+    "fullyAcceptedRoutes": 0,
+    "hostingUploadReplay": false,
+    "purgeReplay": false,
+    "scope": "Exact reviewed source workflow closure only. No new website delivery, production promotion or native mutation."
   }
 }

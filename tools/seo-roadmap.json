@@ -311,7 +311,7 @@
       }
     ]
   },
-  "current": "Staging delivery154 installs the maintained, source-bound native ad_id cache exception only for validated anonymous Pub Crawl entries. Original2772 config bytes/expiry/device keys/request globals and privacy fallbacks stay exact. Actual cold tracked-first generation/reuse and16 excluded boundaries pass; no tracking values enter cached HTML. Twelve post-cold browser views/3292 geometry/12345 style checks,16 provider views and20 fully fake booking views preserve consent/attribution/booking. Tracked header medians1,148.9887 to 222.0709ms mobile and992.1877 to 147.4704ms desktop; these are headers, not total load/API latency. All24 native clean lab visits remain: mobile85/LCP3.326068s/TBT309ms/CLS0; desktop99/LCP0.829419s/TBT11ms. Frontend unchanged and controls/benchmarks vary; no causal clean-timing gain or full route acceptance. Final2864 staging/2862 other/2850 production files/nine receipts/state/config/retained originals verify; temporary helpers removed. Production/account/rules unchanged. Report rendered/inspected390/1440; source PR/main closure pending.\n\nClose the consolidated source PR/main checks, then continue Pub Crawl mobile LCP/blocking/score and cold/private latency before NYE and the other routes. Full0/143; production/StoreJSON/SmartTiered/Omni exceptions remain separate. Preserve original criteria, D08, medical hold, discarded owner checks and retained data.",
+  "current": "Staging delivery154 installs the maintained, source-bound native ad_id cache exception only for validated anonymous Pub Crawl entries. Original2772 config bytes/expiry/device keys/request globals and privacy fallbacks stay exact. Actual cold tracked-first generation/reuse and16 excluded boundaries pass; no tracking values enter cached HTML. Twelve post-cold browser views/3292 geometry/12345 style checks,16 provider views and20 fully fake booking views preserve consent/attribution/booking. Tracked header medians1,148.9887 to 222.0709ms mobile and992.1877 to 147.4704ms desktop; these are headers, not total load/API latency. All24 native clean lab visits remain: mobile85/LCP3.326068s/TBT309ms/CLS0; desktop99/LCP0.829419s/TBT11ms. Frontend unchanged and controls/benchmarks vary; no causal clean-timing gain or full route acceptance. Final2864 staging/2862 other/2850 production files/nine receipts/state/config/retained originals verify; temporary helpers removed. Production/account/rules unchanged. Report rendered/inspected390/1440; source PR200/main CI closure verified.\n\nContinue Pub Crawl mobile LCP/blocking/score and cold/private latency before NYE and the other routes. Full0/143; production/StoreJSON/SmartTiered/Omni exceptions remain separate. Preserve original criteria, D08, medical hold, discarded owner checks and retained data.",
   "deliveries": [
     {
       "id": "pub-crawl-native-campaign-cache-20261208",
@@ -2917,7 +2917,7 @@
     }
   ],
   "view": {
-    "summary": "154 staging deliveries /169 records;12 production releases. Pub Crawl tracked-entry native cache verified; source closure pending. Programme41;full0/143. Mobile LCP/blocking/score and cold/private latency remain open.",
+    "summary": "154 staging deliveries /169 records;12 production releases. Pub Crawl tracked-entry native cache verified; source workflow closed through PR200. Programme41;full0/143. Mobile LCP/blocking/score and cold/private latency remain open.",
     "focus": [
       "T01",
       "D01",
@@ -3116,7 +3116,7 @@
       "C04": "budget-drinks-2026-11-13/README.md",
       "C05": "music-guides-2026-11-13/REVIEW.md",
       "C08": "article-triage-2026-11-13/README.md",
-      "D01": "site-speed-seo-2026-12-04/PUB-CRAWL-CAMPAIGN-HEAD-DELIVERY.md",
+      "D01": "site-speed-seo-2026-12-04/PUB-CRAWL-NATIVE-CACHE-DELIVERY.md",
       "D02": "nonproduction-completion-2026-11-21/FIELD-AND-FUNNEL.md",
       "D03": "reviewed-images-2026-11-13/README.md",
       "D04": "booking-friction-2026-11-14/README.md",

@@ -1,3 +1,11 @@
+# Pub Crawl native cache source workflow closed - PR200 - 8 December 2026
+
+PR200 merged `806192a229a69bb70d88434e88447c4eddff5a4c` with the exact reviewed tree `ec110ebe9776474c9de9c100fbc77ca71698aaea`. All four normal PR checks (47983497158) and all four main checks (47986064448) pass. Independent artifact audits account for all1450 cases,140 source files and21 supported Linux platform skips; each run executes the full isolated production HTTP/rollback protocol once. The retained17-member source archive is reopened with all CRCs and16 main-source bodies exact. The two staging MU application files remain exact to91be283a. No application upload or purge is replayed for source closure.
+
+Both roadmaps remain revision235:154 staging deliveries,12 production releases,169 records, programme41 and fully accepted0/143. Mobile LCP/blocking/score, cold/private latency and saved-cookie fallback remain open. Subsequent read-only startup diagnostics and private rejected/candidate studies are not new deliveries or native speed acceptance. Continue the existing whole-site goal on the retained worktree; preserve production, protected behavior, D08, medical hold, discarded owner checks, original worktrees and every recovery archive.
+
+Evidence: docs/seo/site-speed-seo-2026-12-04/PUB-CRAWL-NATIVE-CACHE-SOURCE-CLOSURE.md and private campaign-origin-study-v1/SOURCE-CLOSURE200-v1.json. Earlier pending observations retain their dated scope.
+
 # Pub Crawl tracked-entry native cache verified on staging - revision235
 
 Staging delivery 154 installs two maintained staging-only MU files from application source `91be283a05490f1df63894f92358dc6fc2f2b3b1`, with the guarded atomic operator at source `e0c792c6`. WP Rocket already ignores `adid` but omits OmniLodge's `ad_id`. Only a strictly validated anonymous canonical staging Pub Crawl GET/HEAD with a nonempty string `ad_id` gains that one ignored key. The original request URL/GET values, native device classifier, cache directory naming, and original expiry and invalidation settings and all original configuration bytes remain. Cookie/auth/Origin/nonce/private/malformed/unknown requests retain their original fallback. No vendor, Apache, Cloudflare rule/account or production change occurs.
