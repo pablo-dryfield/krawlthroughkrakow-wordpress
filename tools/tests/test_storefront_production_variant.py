@@ -57,6 +57,10 @@ class ProductionVariantTests(unittest.TestCase):
             snapshot = {'after': {'identity': {'home':builder.PRODUCTION,'siteurl':builder.PRODUCTION},'ownedContentFiles':{},'protectedFiles':protected}}
             manifest = builder.prepare(snapshot,live,destination)
             self.assertEqual(manifest['deletions'],[])
+            # Staging experiments are not part of a production payload.
+            for name in ['ktk-staging-product-cover-preload.php', 'ktk-staging-campaign-cache.php', 'ktk-staging-campaign-cache-context.php']:
+                self.assertFalse((destination/'mu-plugins'/name).exists())
+                self.assertNotIn('mu-plugins/'+name,json.dumps(manifest))
             script = destination/'plugins/ktk-storefront/assets/storefront.js'
             php_manifest = (destination/'plugins/ktk-storefront/includes/catalog-view-manifest.php').read_text(encoding='utf-8')
             self.assertIn(builder.sha(script.read_bytes()),php_manifest)
