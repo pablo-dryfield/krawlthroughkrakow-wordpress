@@ -7,7 +7,7 @@ const sha=value=>createHash('sha256').update(value).digest('hex');
 const prefix='staging/wp-content/plugins/ktk-storefront/includes/';
 async function recipe(root){
  const raw=await readFile(join(root,'tools/fixtures/storefront-product-head-source-inverse-20261207.json'));
- assert.equal(sha(raw),'bf41e94ab620fa7af770dc7afca4b5b1e9ebd037c71e5587b1ae3f9c9346beba');
+ assert.equal(sha(raw),'5bd75eb0f763917d89b4f1975d38c74fac7678f1fe21ebba1e12df194a42c05a');
  return JSON.parse(raw);
 }
 function undo(code,entry){

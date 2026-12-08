@@ -17,6 +17,7 @@ final class KTK_Storefront {
 	private static $missing_products = array();
 	private static $public_product_policies = array();
 	private static $empty_product_forms_dequeued = false;
+	private static $campaign_product_response_buffered = false;
 
 	public static function boot() {
 		self::register_meta_ordering();
@@ -25,6 +26,7 @@ final class KTK_Storefront {
 		add_filter( 'query_vars', array( __CLASS__, 'register_query_vars' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'remove_legacy_ecwid_output' ), 0 );
 		add_action( 'template_redirect', array( __CLASS__, 'allow_staging_storefront_zoom' ), 1 );
+		add_action( 'template_redirect', array( __CLASS__, 'begin_campaign_product_response' ), 2 );
 		add_filter( 'template_include', array( __CLASS__, 'use_storefront_template' ), 99 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'dequeue_unused_assets' ), 999 );
@@ -182,6 +184,16 @@ final class KTK_Storefront {
 		$path = self::storefront_path();
 		return ( '' === $path || preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $path ) )
 			&& ! in_array( $path, array( 'cart', 'checkout', 'orders', 'saved-carts', 'ongoing-carts', 'order-confirmation', 'account', 'payment', 'login', 'logout', 'api' ), true );
+	}
+
+	/** Uncached campaign entries need the same complete, guarded head pass as Rocket. */
+	public static function begin_campaign_product_response() {
+		if ( self::$campaign_product_response_buffered || ! class_exists( 'KTK_Storefront_Catalog_View' )
+			|| ! KTK_Storefront_Catalog_View::product_attribution_request_eligible()
+			|| ! defined( 'KTK_FIRST_PARTY_CONSENT' ) || KTK_FIRST_PARTY_CONSENT !== true
+			|| ! function_exists( 'ktk_consent_request_scope' ) || ! ktk_consent_request_scope()
+			|| ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready() ) { return; }
+		if ( ob_start( array( __CLASS__, 'performance_head_html' ) ) ) { self::$campaign_product_response_buffered = true; }
 	}
 
 	/** Remove only the reviewed unused Divi font request when our complete faces are exact. */

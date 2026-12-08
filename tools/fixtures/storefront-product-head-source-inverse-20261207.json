@@ -72,47 +72,59 @@
     {
       "file": "staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront.php",
       "beforeSHA256": "e6aa73b9381d38abb365cd5e76364ccc5603cdfa546eed88df957ed2b4436240",
-      "afterSHA256": "6f274f6d53efa0fa9e7b775216221ab5049a021de02e8ff67c901c47136b37ac",
+      "afterSHA256": "cbec42c4d22b870276a0f5ae457f89b63c5cc3952e571b0e2ec8af4ae50cd085",
       "operations": [
         {
           "start": 668,
           "afterStart": 668,
           "before": "",
-          "after": "\tprivate static $empty_product_forms_dequeued = false;\n"
+          "after": "\tprivate static $empty_product_forms_dequeued = false;\n\tprivate static $campaign_product_response_buffered = false;\n"
+        },
+        {
+          "start": 1158,
+          "afterStart": 1274,
+          "before": "",
+          "after": "\t\tadd_action( 'template_redirect', array( __CLASS__, 'begin_campaign_product_response' ), 2 );\n"
         },
         {
           "start": 1759,
-          "afterStart": 1814,
+          "afterStart": 1970,
           "before": "",
           "after": "\t\tadd_filter( 'print_scripts_array', array( __CLASS__, 'filter_empty_product_consent_scripts' ) );\n"
         },
         {
           "start": 6866,
-          "afterStart": 7020,
+          "afterStart": 7176,
           "before": "",
           "after": "\t\tif ( class_exists( 'KTK_Storefront_Catalog_View' ) && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_query_cache_bypass' ) )\n\t\t\t&& KTK_Storefront_Catalog_View::product_query_cache_bypass() ) {\n\t\t\tif ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }\n\t\t\tnocache_headers();\n\t\t\tif ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }\n\t\t}\n\n"
         },
         {
           "start": 7476,
-          "afterStart": 8017,
+          "afterStart": 8173,
           "before": "",
           "after": "\t\t\tif ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }\n"
         },
         {
+          "start": 8402,
+          "afterStart": 9173,
+          "before": "",
+          "after": "\t}\n\n\t/** Uncached campaign entries need the same complete, guarded head pass as Rocket. */\n\tpublic static function begin_campaign_product_response() {\n\t\tif ( self::$campaign_product_response_buffered || ! class_exists( 'KTK_Storefront_Catalog_View' )\n\t\t\t|| ! KTK_Storefront_Catalog_View::product_attribution_request_eligible()\n\t\t\t|| ! defined( 'KTK_FIRST_PARTY_CONSENT' ) || KTK_FIRST_PARTY_CONSENT !== true\n\t\t\t|| ! function_exists( 'ktk_consent_request_scope' ) || ! ktk_consent_request_scope()\n\t\t\t|| ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready() ) { return; }\n\t\tif ( ob_start( array( __CLASS__, 'performance_head_html' ) ) ) { self::$campaign_product_response_buffered = true; }\n"
+        },
+        {
           "start": 39342,
-          "afterStart": 39957,
+          "afterStart": 40828,
           "before": "\t\t\tif ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! KTK_Storefront_Catalog_View::product_request_eligible()\n",
           "after": "\t\t\tif ( ! class_exists( 'KTK_Storefront_Catalog_View' )\n\t\t\t\t|| ! ( KTK_Storefront_Catalog_View::product_request_eligible() || KTK_Storefront_Catalog_View::product_attribution_request_eligible() )\n"
         },
         {
           "start": 41083,
-          "afterStart": 41777,
+          "afterStart": 42648,
           "before": "",
           "after": "\t\t\tself::$empty_product_forms_dequeued = true;\n"
         },
         {
           "start": 41126,
-          "afterStart": 41867,
+          "afterStart": 42738,
           "before": "",
           "after": "\t}\n\n\t/** The empty integration's two transports are registered later, during the footer. */\n\tpublic static function filter_empty_product_consent_scripts( $handles ) {\n\t\ttry {\n\t\t\tif ( ! self::$empty_product_forms_dequeued || ! is_array( $handles ) || count( $handles ) > 256\n\t\t\t\t|| ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! KTK_Storefront_Catalog_View::product_presentation_eligible()\n\t\t\t\t|| (string) get_query_var( 'ktk_storefront_path' ) !== 'pub-crawl-28'\n\t\t\t\t|| ! defined( 'KTK_FIRST_PARTY_CONSENT' ) || KTK_FIRST_PARTY_CONSENT !== true\n\t\t\t\t|| ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready()\n\t\t\t\t|| ! function_exists( 'wp_scripts' ) || ! function_exists( 'wp_json_encode' ) ) { return $handles; }\n\t\t\tforeach ( $handles as $handle ) { if ( ! is_string( $handle ) ) { return $handles; } }\n\t\t\t$targets = array( 'iubenda-cons-cdn', 'iubenda-cons' );\n\t\t\tif ( count( array_intersect( $handles, $targets ) ) !== 2 || in_array( 'iubenda-forms', $handles, true ) ) { return $handles; }\n\t\t\t$registry = wp_scripts();\n\t\t\tif ( ! is_object( $registry ) || ! method_exists( $registry, 'get_data' ) ) { return $handles; }\n\t\t\t$forms = $registry->registered['iubenda-forms'] ?? null;\n\t\t\tif ( ! is_object( $forms ) || $forms->src !== 'https://krawlthroughkrakow.com/staging/wp-content/plugins/iubenda-cookie-law-solution/assets/js/frontend.js'\n\t\t\t\t|| $forms->ver !== '3.13.8' || $forms->deps !== array( 'jquery' )\n\t\t\t\t|| ! hash_equals( '34ecdaa23163aa9a347f8041142738946e71f21b92beb830dd246212d3e819cf', hash( 'sha256', (string) $registry->get_data( 'iubenda-forms', 'data' ) ) ) ) { return $handles; }\n\t\t\t$form_extra = (array) $forms->extra; $form_keys = array_keys( $form_extra ); sort( $form_keys, SORT_STRING );\n\t\t\tif ( $form_keys !== array( 'data', 'group' ) || ! in_array( $form_extra['group'], array( 0, 1 ), true ) ) { return $handles; }\n\t\t\tforeach ( array( 'iubenda-cons-cdn' => '//cdn.iubenda.com/cons/iubenda_cons.js',\n\t\t\t\t'iubenda-cons' => 'https://krawlthroughkrakow.com/staging/wp-content/plugins/iubenda-cookie-law-solution/assets/js/cons.js' ) as $handle => $src ) {\n\t\t\t\t$node = $registry->registered[$handle] ?? null;\n\t\t\t\tif ( ! is_object( $node ) || $node->src !== $src || $node->ver !== '3.13.8' || $node->deps !== array() ) { return $handles; }\n\t\t\t\t$extra = (array) $node->extra; $keys = array_keys( $extra ); sort( $keys, SORT_STRING );\n\t\t\t\tif ( $keys !== ( $handle === 'iubenda-cons' ? array( 'data', 'group' ) : array( 'group' ) ) || ( $extra['group'] ?? null ) !== 1 ) { return $handles; }\n\t\t\t}\n\t\t\t$data = $registry->get_data( 'iubenda-cons', 'data' ); $prefix = 'var iubConsParams = ';\n\t\t\tif ( ! is_string( $data ) || strlen( $data ) > 2048 || ! str_starts_with( $data, $prefix ) || ! str_ends_with( $data, ';' ) ) { return $handles; }\n\t\t\t$params = json_decode( substr( $data, strlen( $prefix ), -1 ), true, 16, JSON_THROW_ON_ERROR );\n\t\t\tif ( ! is_array( $params ) || array_keys( $params ) !== array( 'api_key', 'log_level', 'logger', 'send_from_local_storage_at_load' )\n\t\t\t\t|| ! is_string( $params['api_key'] ) || ! preg_match( '/^[A-Za-z0-9]{32}$/D', $params['api_key'] )\n\t\t\t\t|| $params['log_level'] !== 'error' || $params['logger'] !== 'console' || $params['send_from_local_storage_at_load'] !== 'true'\n\t\t\t\t|| $data !== $prefix . wp_json_encode( $params ) . ';' ) { return $handles; }\n\t\t\t// A queued dependency consumer keeps the entire original list. Registrations,\n\t\t\t// queues, inline data and native dependency resolution are never rewritten.\n\t\t\tforeach ( $handles as $handle ) {\n\t\t\t\tif ( ! is_string( $handle ) || ! isset( $registry->registered[$handle] ) ) { return $handles; }\n\t\t\t\tif ( ! in_array( $handle, $targets, true ) && array_intersect( (array) $registry->registered[$handle]->deps, $targets ) ) { return $handles; }\n\t\t\t}\n\t\t\treturn array_values( array_diff( $handles, $targets ) );\n\t\t} catch ( Throwable $error ) { return $handles; }\n"
         }

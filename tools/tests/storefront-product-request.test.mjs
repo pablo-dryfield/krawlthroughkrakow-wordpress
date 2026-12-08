@@ -69,6 +69,14 @@ test('changed or executable late configuration cannot be treated as the known em
   assert.deepEqual(row.footer.after,row.footer.before);assert(row.footer.stateExact);
  }
 });
+test('only validated campaign requests start one complete head pass and leave unknown bodies and globals exact',()=>{
+ const allowed=[{raw:'gclid=fixture'},{raw:'utm_source=google&ad_id=9876543210123456789'},{raw:'ad_id=fixture',server:{REQUEST_METHOD:'HEAD'}}];
+ const refused=[{},{raw:'utm_source=x&utm_source=y'},{raw:'book=1'},{raw:'gclid=fixture',cookies:{saved:'1'}},
+  {raw:'gclid=fixture',server:{HTTP_AUTHORIZATION:'0'}},{raw:'gclid=fixture',home:'https://krawlthroughkrakow.com/'},
+  {raw:'gclid=fixture',slug:'nye-pub-crawl-32'},{raw:'gclid=fixture',consentScopeMissing:true},{raw:'gclid=fixture',consentBundleMissing:true}];
+ const rows=forms([...allowed,...refused].map(c=>({...c,buffer:true})));
+ rows.forEach((row,i)=>{assert.equal(row.buffer.started,i<allowed.length?1:0);assert.equal(row.buffer.afterSecondCall,row.buffer.started);assert(row.buffer.levelRestored&&row.buffer.unknownBodyExact&&row.buffer.requestExact);});
+});
 test('all supported attribution aliases retain raw globals and share the Pub Crawl presentation/module decision',()=>{
  const cases=keys.map(key=>({raw:key+'=fixture%20value'}));
  cases.push({raw:'utm_source=google&utm_medium=cpc&utm_term=pub+crawl&ad_id=123&gclid=synthetic-fixture'},

@@ -20,6 +20,7 @@ function wp_json_encode($value){return json_encode($value,JSON_THROW_ON_ERROR);}
 $cases=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR);$rows=array();
 foreach($cases as $case){
     $flag=new ReflectionProperty(KTK_Storefront::class,'empty_product_forms_dequeued');$flag->setValue(null,false);
+    $bufferFlag=new ReflectionProperty(KTK_Storefront::class,'campaign_product_response_buffered');$bufferFlag->setValue(null,false);
     $GLOBALS['case']=$case;$raw=$case['raw']??'';$slug=$case['slug']??'pub-crawl-28';
     $_SERVER=array_merge(array('HTTP_HOST'=>'krawlthroughkrakow.com','REQUEST_METHOD'=>'GET','REQUEST_URI'=>'/staging/store2/'.$slug.'/'.($raw!==''?'?'.$raw:''),'QUERY_STRING'=>$raw),$case['server']??array());
     parse_str($raw,$_GET);$_GET=array_map('addslashes',$_GET);$_POST=$case['post']??array();$_COOKIE=$case['cookies']??array();
@@ -38,6 +39,14 @@ foreach($cases as $case){
     KTK_Storefront::dequeue_empty_product_forms();
     $row=array('removed'=>in_array('iubenda-forms',$queue,true)&&!in_array('iubenda-forms',$once,true),'queue'=>$once,
         'idempotent'=>$once===$registry->queue,'registrationsAndInputsExact'=>$before===serialize(array($_SERVER,$_GET,$_POST,$_COOKIE,$GLOBALS['query'],$registry->registered)));
+    if($case['buffer']??false){
+        $level=ob_get_level();$requestState=serialize(array($_SERVER,$_GET,$_POST,$_COOKIE,$GLOBALS['query']));
+        KTK_Storefront::begin_campaign_product_response();$started=ob_get_level()-$level;KTK_Storefront::begin_campaign_product_response();$twice=ob_get_level()-$level;
+        $body='<!doctype html><html><head></head><body>Owned routing fixture</body></html>';
+        if($started){echo $body;$result=ob_get_clean();}else{$result=$body;}
+        $row['buffer']=array('started'=>$started,'afterSecondCall'=>$twice,'levelRestored'=>ob_get_level()===$level,'unknownBodyExact'=>$result===$body,
+            'requestExact'=>$requestState===serialize(array($_SERVER,$_GET,$_POST,$_COOKIE,$GLOBALS['query'])));
+    }
     if($case['footer']??false){
         $data='var iubConsParams = '.wp_json_encode(array('api_key'=>str_repeat('x',32),'log_level'=>'error','logger'=>'console','send_from_local_storage_at_load'=>'true')).';';
         $registry->registered['iubenda-cons-cdn']=(object)array('src'=>'//cdn.iubenda.com/cons/iubenda_cons.js','ver'=>'3.13.8','deps'=>array(),'extra'=>array('group'=>1));
