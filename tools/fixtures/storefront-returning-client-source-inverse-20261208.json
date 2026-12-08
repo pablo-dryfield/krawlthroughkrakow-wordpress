@@ -1,7 +1,7 @@
 {
   "version": 1,
   "sourceMainSHA256": "c08657dd4ed7cc5dd8630f0343fb1153b40a807d23fd6cc50346f5b84e9ccea2",
-  "compiledMainSHA256": "4adc1874e237cee16b8b40380287c3b4f33825ff4d96afff37ecb5ba5587e1ed",
+  "compiledMainSHA256": "db697d0f0b294ecd297166565733e9ad8b235dbcdf331e4160cf4456ff9ace29",
   "operations": [
     {
       "before": "import { getCountryCallingCode } from 'libphonenumber-js/min';",
@@ -62,8 +62,14 @@
       "index": 100140,
       "before": "if (window.location.search || window.location.hash || document.cookie !== '' || ['cart','checkout','checkout/success'].includes(getRoutePath())) return true;",
       "after": "if (window.location.hash || ['cart','checkout','checkout/success'].includes(getRoutePath())) return true;\n    if ((window.location.search || document.cookie !== '') && !publicProductContextAllowed(window.location, document.cookie)) return true;"
+    },
+    {
+      "index": 100389,
+      "before": "return [CONTACT_STORAGE_KEY,CART_STORAGE_KEY,ONGOING_CART_STORAGE_KEY,CHECKOUT_CONFIRMATION_STORAGE_KEY,DISCOUNT_STORAGE_KEY].some(key => window.localStorage.getItem(key) !== null);",
+      "after": "return [CONTACT_STORAGE_KEY,CART_STORAGE_KEY,ONGOING_CART_STORAGE_KEY,CHECKOUT_CONFIRMATION_STORAGE_KEY,DISCOUNT_STORAGE_KEY].some(key => window.localStorage.getItem(key) !== null) || window.sessionStorage.getItem(CHECKOUT_CONFIRMATION_STORAGE_KEY) !== null;"
     }
   ],
   "parentRecipeSHA256": "38856323e7a2f539f94ee54cf7b07f8c4ef7fa4ce36c1e45b6bf075b105dc344",
-  "returningScope": "Only optional module import and recognized-context eager-engine gate. Classic main/client, stored-booking keys, every business callback and private/hash eager behavior unchanged. Public data decoder is reused through a bounded local adapter without changing any browser value."
+  "returningScope": "Only optional module import and recognized-context eager-engine gate. Classic main/client, stored-booking keys, every business callback and private/hash eager behavior unchanged. Public data decoder is reused through a bounded local adapter without changing any browser value.",
+  "sessionConfirmationScope": "Actual session-stored checkout confirmation also retains the complete eager booking engine; five original local-storage keys remain exact."
 }

@@ -23,3 +23,31 @@ export async function inverseReturningProductRoot(root,code) {
   assert.equal(sha(normalized(code)),recipe.originalNormalizedSHA256,'Every earlier renderer byte remains');
   return code;
 }
+
+/** Complete catalog/view inverses compose with the preceding request/head proof. */
+async function inverseReturningRenderer(root,code,name) {
+  const raw=await readFile(join(root,'tools/fixtures/storefront-returning-renderer-inverse-20261208.json'));
+  assert.equal(sha(raw),'8cc18d3963a1582c7a3a7250b1d7c3314ad02a95a61173d1495d0396f67af321');
+  const recipe=JSON.parse(raw).changes.find(row=>row.file.endsWith('/'+name));
+  assert(recipe);
+  const normalize=value=>recipe.normalizeOnlyOwnManifestBinding
+    ? value.replace(/const MANIFEST_SHA256 = '[a-f0-9]{64}';/,"const MANIFEST_SHA256 = '"+'0'.repeat(64)+"';") : value;
+  let binding;
+  if(recipe.normalizeOnlyOwnManifestBinding) {
+    const matches=[...code.matchAll(/const MANIFEST_SHA256 = '([a-f0-9]{64})';/g)];
+    assert.equal(matches.length,1);
+    binding=sha(await readFile(join(root,'staging/wp-content/plugins/ktk-storefront/includes/product-view-manifest.php')));
+    assert.equal(matches[0][1],binding,'Actual current manifest binding before returning inverse');
+  }
+  const original=code;code=normalize(code);
+  if(sha(code)===recipe.beforeSHA256)return original;
+  assert.equal(sha(code),recipe.afterSHA256,'Only reviewed returning catalog/view source may be reversed');
+  for(const{afterStart,before,after}of[...recipe.operations].reverse()) {
+    assert.equal(code.slice(afterStart,afterStart+after.length),after,'Exact returning renderer span');
+    code=code.slice(0,afterStart)+before+code.slice(afterStart+after.length);
+  }
+  assert.equal(sha(code),recipe.beforeSHA256,'Every preceding catalog/view byte remains');
+  return binding?code.replace("const MANIFEST_SHA256 = '"+'0'.repeat(64)+"';","const MANIFEST_SHA256 = '"+binding+"';"):code;
+}
+export const inverseReturningProductCatalog=(root,code)=>inverseReturningRenderer(root,code,'class-ktk-storefront-catalog-view.php');
+export const inverseReturningProductView=(root,code)=>inverseReturningRenderer(root,code,'class-ktk-storefront-product-view.php');

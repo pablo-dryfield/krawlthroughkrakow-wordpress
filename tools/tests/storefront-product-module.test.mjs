@@ -62,10 +62,10 @@ test('only recognized public contexts can defer an empty booking engine; every s
   const {code}=await productClientSource(root),start=code.indexOf('function needsStoredBookingEngine()'),end=code.indexOf('\nfunction retainBookingFallback()',start);
   assert(start>0&&end>start);
   const keys=['CONTACT_STORAGE_KEY','CART_STORAGE_KEY','ONGOING_CART_STORAGE_KEY','CHECKOUT_CONFIRMATION_STORAGE_KEY','DISCOUNT_STORAGE_KEY'];
-  function check({cookie='',query='',hash='',stored=null,route='pub-crawl-28'}={}) {
+  function check({cookie='',query='',hash='',stored=null,sessionStored=null,route='pub-crawl-28'}={}) {
     const location={href:'https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/'+query+hash,search:query,hash},document={cookie};
     const values=Object.fromEntries(keys.map(key=>[key,key]));
-    const environment={...values,window:{location,localStorage:{getItem:key=>key===stored?'owned-fixture':null}},document,getRoutePath:()=>route,publicProductContextAllowed};
+    const environment={...values,window:{location,localStorage:{getItem:key=>key===stored?'owned-fixture':null},sessionStorage:{getItem:key=>key===sessionStored?'owned-fixture':null}},document,getRoutePath:()=>route,publicProductContextAllowed};
     const before=JSON.stringify({location,document});
     const result=runInNewContext('('+code.slice(start,end)+')()',environment);
     assert.equal(JSON.stringify({location,document}),before);return result;
@@ -73,6 +73,7 @@ test('only recognized public contexts can defer an empty booking engine; every s
   for(const context of[{cookie:'_ga=owned'},{query:'?utm_source=google&ad_id=9876543210123456789'},{cookie:'ktk_consent_staging_v1=owned',query:'?gclid=owned'}]) {
     assert.equal(check(context),false);
     for(const stored of keys)assert.equal(check({...context,stored}),true,stored);
+    assert.equal(check({...context,sessionStored:'CHECKOUT_CONFIRMATION_STORAGE_KEY'}),true,'Actual checkout confirmation uses session storage');
   }
   for(const context of[{hash:'#book'},{cookie:'wordpress_logged_in_owned=1'},{query:'?unknown=1'},{route:'cart'},{route:'checkout'},{route:'checkout/success'}])assert.equal(check(context),true);
 });

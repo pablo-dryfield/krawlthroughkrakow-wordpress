@@ -12228,7 +12228,7 @@
   "currentLocalStudy": {
     "branch": "codex/pub-crawl-returning-visitors-20261208",
     "base": "0ab97c30ac07f5e86c0992ed8f4d5cd2843b7239",
-    "scope": "Returning-visitor PHP/browser candidate implemented locally, not installed. Recognized anonymous cookies and validated campaign/book contexts reuse full public presentation; stored-booking intent remains eager and cache privacy stays strict. 51 Node/47 Python with4 Windows symlink qualifications pass. Actual browser/provider/native WordPress/config/hosting/timing/full CI acceptance pending. Current gateway retained. Full0/143.",
+    "scope": "Returning-visitor PHP/browser candidate privately verified, not installed:74 views,62 Node,47 Python with4 Windows symlink qualifications. Actual session confirmation startup corrected; full business callbacks/classic/styles/fonts retained. Native WordPress/config/staging/latency/full CI pending. Current gateway retained. Full0/143.",
     "evidence": "PUB-CRAWL-RETURNING-VISITORS-CANDIDATE.md"
   },
   "howToJoinSourceClosure": {
@@ -12317,13 +12317,13 @@
   "pubCrawlReturningVisitorCandidate": {
     "localOnly": true,
     "installed": false,
-    "entry": "storefront-product-a03e96fd8d86e4be.js",
-    "entryBytes": 140067,
-    "entrySHA256": "17970add8422cc321128cadfde153348fda62cfdbe7a31f610c22e63401029c0",
-    "engine": "storefront-booking-25bf39525bb67090.js",
+    "entry": "storefront-product-0ccfe37919b0ea63.js",
+    "entryBytes": 140109,
+    "entrySHA256": "297b0c4402ef2f7538be5698aaa9e02d7c0b464465044e351d4dd5c3caa66c37",
+    "engine": "storefront-booking-804b0f08ab6690ef.js",
     "engineInverseAfterOnlyEntryNameSubstitution": true,
     "classicAndStylesUnchanged": true,
-    "nodeContracts": 51,
+    "nodeContracts": 62,
     "pythonCases": 47,
     "windowsSymlinkQualifications": 4,
     "nativeConfigRebindingPending": true,
@@ -12336,6 +12336,17 @@
       "trackedSavedAnalyticsUsesClassicOrigin": true,
       "scope": "Ten current public HTML GET bodies: clean cached choices distinguished from tracked origin fallback; no SDK/event execution or performance acceptance. Initial clean-cookie classic expectation refused; saved bodies recovered without inventing lost headers/times.",
       "evidence": "ktk-pub-crawl-returning-20261208/FRESH-NATIVE-BEFORE-RECOVERED-v1.json and TRACKED-NATIVE-BEFORE-v1.json"
-    }
+    },
+    "engineBytes": 147819,
+    "privateBrowserViews": 38,
+    "privateProviderViews": 16,
+    "privateProtocolViews": 20,
+    "privateVerificationViews": 74,
+    "privateBrowserProviderVerified": true,
+    "actualSessionConfirmationEagerVerified": true,
+    "approvedFreshConsentFontReuseTransitions": 2,
+    "nativeWordPressAndInstalledAcceptancePending": true,
+    "timingAcceptancePending": true,
+    "privateEvidence": "ktk-pub-crawl-returning-20261208/BROWSER-PROVIDER-PROTOCOL-INDEPENDENT-v1.json"
   }
 }

@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import assert from 'node:assert/strict';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
-export const PRODUCT_CLIENT_RECIPE_SHA256 = 'e78eb2a8d2aa8c02203fe9107c7fe8f2cd72927461c2ac70bf10e586de03b878';
+export const PRODUCT_CLIENT_RECIPE_SHA256 = '5a66652a23064e495679d41f442502c2c75014b5bb166372cf98e50dd51aaac5';
 
 export function inverseProductClient(code, recipe) {
   for (const operation of [...recipe.operations].reverse()) {
