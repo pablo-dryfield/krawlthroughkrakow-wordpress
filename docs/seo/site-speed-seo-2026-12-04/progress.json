@@ -5784,7 +5784,7 @@
         "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-cover-high-v1",
         "componentAccepted": true,
         "nativeOverallSpeedCertified": false,
-        "sourceClosurePending": true
+        "sourceClosurePending": false
       }
     },
     {
@@ -12222,14 +12222,14 @@
       "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-cover-high-v1",
       "componentAccepted": true,
       "nativeOverallSpeedCertified": false,
-      "sourceClosurePending": true
+      "sourceClosurePending": false
     }
   },
   "currentLocalStudy": {
-    "branch": "codex/pub-crawl-early-cover-20261208",
-    "base": "806192a229a69bb70d88434e88447c4eddff5a4c",
-    "scope": "Staging component155/report verified; earlier cover hint retained with explicit private tradeoffs and mixed native timings. Consolidated PR/main workflow pending. Continue SDK startup; full0/143.",
-    "evidence": "PUB-CRAWL-EARLY-COVER-DELIVERY.md"
+    "branch": "codex/pub-crawl-sdk-study-20261208",
+    "base": "a5be3e511e8cadb2cfb8aeb180ad0322f00a3e4c",
+    "scope": "PR201/main exact-tree source workflow verified. Font core remains unshipped after mobile blocking regression; private SDK transport preparation covers default-denied state only. No account or tracking change. Continue whole-site goal; full0/143.",
+    "evidence": "PUB-CRAWL-EARLY-COVER-SOURCE-CLOSURE.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -12267,5 +12267,35 @@
     "hostingUploadReplay": false,
     "purgeReplay": false,
     "scope": "Exact reviewed source workflow closure only. No new website delivery, production promotion or native mutation."
+  },
+  "pubCrawlEarlyCoverSourceClosure": {
+    "passed": true,
+    "at": "2026-12-08T07:46:03.409571+00:00",
+    "pr": 201,
+    "merge": "a5be3e511e8cadb2cfb8aeb180ad0322f00a3e4c",
+    "tree": "fad802a07cbed5e4ac266f5b339ef35a405c89c4",
+    "prRun": 48006182622,
+    "mainRun": 48009811183,
+    "allCases": 1460,
+    "sourceFiles": 141,
+    "groups": [
+      730,
+      730
+    ],
+    "linuxPlatformSkips": 21,
+    "newCoverCasesExecutedOnLinux": 10,
+    "fullOfflineProductionProtocolExecutedOncePerRun": true,
+    "sourceArchiveMembers": 15,
+    "sourceArchiveSHA256": "95204c8f67cd224f74718fe24de9c4fa01401de846f13f69957adbdebb6be8cb",
+    "stagingDelivery": 155,
+    "revision": 236,
+    "programme": 42,
+    "fullyAcceptedRoutes": 0,
+    "hostingUploadReplay": false,
+    "purgeReplay": false,
+    "reportAndDocumentationClosurePending": false,
+    "evidence": "PUB-CRAWL-EARLY-COVER-SOURCE-CLOSURE.md",
+    "combinedReportSHA256": "5070d5137ebe45efd388fdfb8fe8db52d1c0fe36ca9d6771587212b0ac92bb4f",
+    "reportVisualAcceptance": "ktk-cover-high-v1/SOURCE201-REPORT-VISUAL-ACCEPTANCE-v1.json"
   }
 }

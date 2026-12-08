@@ -1,3 +1,5 @@
+> Source workflow closed through PR201 and independently audited main checks. See [source closure and subsequent private studies](PUB-CRAWL-EARLY-COVER-SOURCE-CLOSURE.md). Earlier pending statements retain their dated scope.
+
 # Pub Crawl earlier cover-image discovery — qualified staging component
 
 Staging retains the guarded high-priority responsive cover hint from application source `3adc3b1efec908d65213e444dccbf70b1258499d`. This is a verified partial image-discovery component, not overall page-speed or full-route acceptance. Three controlled mobile slow-network pairs improve largest-image paint; actual native total timings remain mixed and the mobile targets remain unmet. Production is unchanged.
