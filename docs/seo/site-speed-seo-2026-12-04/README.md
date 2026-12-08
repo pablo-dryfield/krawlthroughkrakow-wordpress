@@ -1,3 +1,9 @@
+# 8 December 2026: private startup scheduling and compression diagnostics
+
+[Two further scheduling hypotheses](PUB-CRAWL-STARTUP-SCHEDULING-DIAGNOSTICS.md) remain unshipped. Low-priority modulepreload improves mobile median LCP309ms but increases blocking130ms; a separate hydration task worsens mobile LCP55ms and blocking118ms. All24 timing samples/224 independently recomputed values,40 new default/provider views and46 real-source startup cases remain. Neither failed gate is waived. No application or hosting change is made.
+
+Removing duplicate font preload markup offers a large Gzip-only saving but negligible or negative Brotli savings; current fonts/preloads remain. A source-invertible private Brotli-document fixture passes53 protocol checks/five invalid-codec refusals and4 actual browser comparisons with exact pixels/full246-country booking/consent. It is a measurement foundation, not a new speed or delivery result. The combined private report v11 retains every preceding report byte and passes actual390/1440 screenshot review. Both roadmaps remain237/156 staging/12 production/171 records/programme43/full0of143;115 queued individually/28 partial. Pub Crawl remains first before NYE and all public routes, with all protected/retained/discarded boundaries preserved.
+
 # Catalog startup and navigation studies remain unshipped
 
 [Two catalog code-split studies](PUB-CRAWL-CATALOG-STARTUP-DIAGNOSTICS.md) retain24 load/16 click visits,224 independently recomputed load values and all mixed/slower results. The parallel loader passes62 functional views and fixes the extra serial network round trip, but its blocking median misses the preset initial condition. The next prepared test adds a low-priority modulepreload with an exact head inverse; current modules and protected behavior remain. Report v10 preserves every prior byte and passes actual mobile/desktop review. No native delivery or count changes; Pub Crawl stays first.
