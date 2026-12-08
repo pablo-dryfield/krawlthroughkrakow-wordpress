@@ -1,3 +1,5 @@
+> Historical preparation record. The later qualified staging component and its mixed native timings are recorded in [the final delivery](PUB-CRAWL-EARLY-COVER-DELIVERY.md). Earlier local/unaccepted statements retain their dated scope.
+
 # Pub Crawl cover priority follow-up
 
 Status: high-priority source candidate, not installed. Automatic-priority source9159814f remains installed as an unaccepted staging trial. Both roadmaps remain235/154 staging deliveries/12 production releases/169 records/programme41/full0of143. No production or account change occurs.

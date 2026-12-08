@@ -1,3 +1,5 @@
+> Historical preparation record. The later qualified staging component and its mixed native timings are recorded in [the final delivery](PUB-CRAWL-EARLY-COVER-DELIVERY.md). Earlier local/unaccepted statements retain their dated scope.
+
 # Pub Crawl early responsive cover hint candidate
 
 Historical preparation at9159814f. Automatic priority was subsequently installed and tested, with mixed native timings and no overall speed acceptance. See [the current priority follow-up](PUB-CRAWL-HIGH-COVER-CANDIDATE.md). The following preparation record retains its original capture-time scope.
