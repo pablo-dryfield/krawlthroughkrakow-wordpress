@@ -7,4 +7,3 @@ Fresh native filesystem preflight verifies the PHP/config owner, parent permissi
 Both roadmaps remain revision234:153 staging website deliveries,12 production releases,168 records, programme40 and full0/143. Existing mobile LCP/blocking/score, saved-cookie fallback and ad_id origin gaps remain. Continue on `codex/pub-crawl-native-campaign-cache-20261208` in the same worktree. Production, protected behavior, D08, medical hold, discarded decisions and recovery/original worktrees remain protected. Earlier pending source notes retain their dated scope.
 
 Private SOURCE-CLOSURE199-v1.json and campaign-origin-study-v1/NATIVE-FILESYSTEM-INDEPENDENT-v1.json under product-head-followup-20261207.
-
