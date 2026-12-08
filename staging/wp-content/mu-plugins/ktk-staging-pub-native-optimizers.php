@@ -56,26 +56,40 @@ final class KTK_Staging_Pub_Native_Optimizers {
         return ktk_staging_campaign_cache_query_allowed($server, $get, array(), array());
     }
 
-    /** Public code-owned page only; leave stored settings and all other contexts exact. */
-    public static function priority_elements($value) {
-        if (!self::public_request()) { return $value; }
+    /** Remove only the pinned native detector, after its existing optimizations. */
+    public static function strip_priority_beacon($html) {
+        if (!is_string($html) || strlen($html) > 2097152 || http_response_code() !== 200 || !self::public_request()) { return $html; }
+        if (substr_count($html, 'id="ktk-storefront-root"') !== 1 || strpos($html, 'data-ktk-product-hydration="1"') === false) { return $html; }
         $root = str_replace('\\', '/', (string)realpath(dirname(__DIR__, 2)));
         foreach (array(
-            'inc/Engine/Common/PerformanceHints/ServiceProvider.php' => '5bb8d94a1e00feae38d634a6c58e1f5aedc9964187f2b1277c32a63fe0496e94',
             'inc/Engine/Common/PerformanceHints/Frontend/Processor.php' => '5f4cc431143fc4d5fd3d670e4dcff3969748424e9fec2b5acf10d47cf27b56a0',
-            'inc/Engine/Common/Context/ContextInterface.php' => 'efbbd4ea49a462443546fd5ac5dfae1d3225d01eac77006685e4b1699d45ba78',
-            'inc/Engine/Common/Context/AbstractContext.php' => 'd1f1881f649694edd4027f183f0d6c04d3ad741b0127eae58e3a3a6f3512ad79',
-            'inc/Engine/Media/AboveTheFold/Context/Context.php' => 'eb87a7a1666089ccbdecc96d852f6bbaa397348cee3246b0b3ce8b9e17aca434',
-            'inc/Engine/Optimization/LazyRenderContent/Context/Context.php' => '0e22dab1520d2217b9acdb1193591c6d12d3b09f1aba6c57db502c4a1b2e3a7e',
-            'inc/Engine/Media/PreconnectExternalDomains/Context/Context.php' => '989f9ccedf906506d5f3eb261a95922aac78b084841002a07bc89b4a2e4d011b',
-            'inc/Engine/Media/PreloadFonts/Context/Context.php' => '34bd5d00ccadc08117e9f68013727c08016a90465258f416f59c2d6cb5990592'
+            'inc/Engine/Common/PerformanceHints/Frontend/Subscriber.php' => '366c599fcb66d2089c5005cd7abb371fe2408519c435e69eb337c8e3657336e0',
+            'assets/js/wpr-beacon.js' => 'd7a45c08c3440205e3e32bd3f56fb65b5f67af077ce798630e0c8620af496d62'
         ) as $relative => $expected) {
             $path = $root . '/wp-content/plugins/wp-rocket/' . $relative;
-            if (!is_file($path) || is_link($path) || str_replace('\\', '/', (string)realpath($path)) !== $path || hash_file('sha256', $path) !== $expected) { return $value; }
+            if (!is_file($path) || is_link($path) || str_replace('\\', '/', (string)realpath($path)) !== $path || hash_file('sha256', $path) !== $expected) { return $html; }
         }
-        // These code-owned pages already supply their reviewed image/font hints.
-        // Suppress only their automatic detection; no plugin activation/settings write.
-        return false;
+        $prefix = '<script>var rocket_beacon_data = ';
+        if (substr_count($html, $prefix) !== 1) { return $html; }
+        $start = strpos($html, $prefix); $json_start = $start + strlen($prefix);
+        $json_end = strpos($html, '</script>', $json_start);
+        if ($json_end === false || $json_end - $json_start > 16384) { return $html; }
+        try { $data = json_decode(substr($html, $json_start, $json_end - $json_start), true, 32, JSON_THROW_ON_ERROR); }
+        catch (Throwable $error) { return $html; }
+        if (!is_array($data) || ($data['url'] ?? null) !== 'https://krawlthroughkrakow.com/staging/store2/pub-crawl-28'
+            || ($data['ajax_url'] ?? null) !== 'https://krawlthroughkrakow.com/staging/wp-admin/admin-ajax.php'
+            || !is_bool($data['is_mobile'] ?? null) || !is_string($data['nonce'] ?? null)
+            || !preg_match('/^[A-Za-z0-9]{10}$/D', $data['nonce']) || !is_array($data['status'] ?? null) || !$data['status']) { return $html; }
+        foreach ($data['status'] as $name => $enabled) {
+            if (!in_array($name, array('atf', 'lrc', 'preload_fonts', 'preconnect_external_domain'), true) || !is_bool($enabled)) { return $html; }
+        }
+        $tag_start = $json_end + strlen('</script>'); $end = null;
+        foreach (array('wpr-beacon.js', 'wpr-beacon.min.js') as $file) {
+            $tag = '<script data-name="wpr-wpr-beacon" src=\'https://krawlthroughkrakow.com/staging/wp-content/plugins/wp-rocket/assets/js/' . $file . '\' async></script>';
+            if (substr_compare($html, $tag, $tag_start, strlen($tag)) === 0) { $end = $tag_start + strlen($tag); break; }
+        }
+        if ($end === null || substr($html, $end, 7) !== '</body>' || $end !== strrpos($html, '</body>')) { return $html; }
+        return substr($html, 0, $start) . substr($html, $end);
     }
 
     public static function delay_js($value) {
@@ -92,7 +106,4 @@ final class KTK_Staging_Pub_Native_Optimizers {
 add_filter('pre_get_rocket_option_delay_js', array('KTK_Staging_Pub_Native_Optimizers', 'delay_js'), PHP_INT_MAX);
 add_filter('pre_get_rocket_option_minify_concatenate_js', array('KTK_Staging_Pub_Native_Optimizers', 'concatenate_js'), PHP_INT_MAX);
 
-add_filter('rocket_above_the_fold_optimization', array('KTK_Staging_Pub_Native_Optimizers', 'priority_elements'), PHP_INT_MAX);
-add_filter('rocket_lrc_optimization', array('KTK_Staging_Pub_Native_Optimizers', 'priority_elements'), PHP_INT_MAX);
-add_filter('rocket_preconnect_external_domains_optimization', array('KTK_Staging_Pub_Native_Optimizers', 'priority_elements'), PHP_INT_MAX);
-add_filter('pre_get_rocket_option_auto_preload_fonts', array('KTK_Staging_Pub_Native_Optimizers', 'priority_elements'), PHP_INT_MAX);
+add_filter('rocket_buffer', array('KTK_Staging_Pub_Native_Optimizers', 'strip_priority_beacon'), 18);

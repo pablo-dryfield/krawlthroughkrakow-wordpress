@@ -1,8 +1,8 @@
 """Request-time option scope, dependency failures and input preservation, offline.
 
-Only twelve dependency SHA literals in the fixture copy are rebound. Their exact
+Only seven dependency SHA literals in the fixture copy are rebound. Their exact
 inverse is required. The maintained pure query parser is extracted unchanged;
-native WP hooks/Options_Data/DelayJS/priority factory methods have separate evidence.
+native WP hooks/Options_Data/DelayJS and detector pipeline have separate evidence.
 No paid plugin payload or application test bypass is added to the repository.
 """
 import hashlib
@@ -40,11 +40,11 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
         original = SOURCE.read_bytes()
         bindings = {sha(original_context): sha(self.context_body)}
         self.dependencies = [self.context]
-        self.native_pins = re.findall(rb"'(inc/[^']+)' => '([a-f0-9]{64})'", original)
-        self.assertEqual(len(self.native_pins), 11)
-        priority_block = original[original.index(b'public static function priority_elements('):original.index(b'public static function delay_js(')]
-        priority_names = {name for name, digest in re.findall(rb"'(inc/[^']+)' => '([a-f0-9]{64})'", priority_block)}
-        self.assertEqual(len(priority_names), 8)
+        self.native_pins = re.findall(rb"'((?:inc|assets)/[^']+)' => '([a-f0-9]{64})'", original)
+        self.assertEqual(len(self.native_pins), 6)
+        priority_block = original[original.index(b'public static function strip_priority_beacon('):original.index(b'public static function delay_js(')]
+        priority_names = {name for name, digest in re.findall(rb"'((?:inc|assets)/[^']+)' => '([a-f0-9]{64})'", priority_block)}
+        self.assertEqual(len(priority_names), 3)
         self.priority_dependencies = set()
         for name, digest in self.native_pins:
             path = self.root / 'wp-content/plugins/wp-rocket' / name.decode()
@@ -55,7 +55,7 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
             self.dependencies.append(path)
             if name in priority_names: self.priority_dependencies.add(path)
         variant = original
-        self.assertEqual(len(bindings), 12)
+        self.assertEqual(len(bindings), 7)
         for old, new in bindings.items():
             self.assertEqual(variant.count(old.encode()), 1)
             variant = variant.replace(old.encode(), new.encode())
@@ -66,8 +66,8 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
         self.source = self.mu / SOURCE.name
         self.source.write_bytes(variant)
 
-    def case(self, expected=True, prioritySuppressed=None, **args):
-        if prioritySuppressed is None: prioritySuppressed = expected
+    def case(self, expected=True, stripExpected=None, **args):
+        if stripExpected is None: stripExpected = expected
         run = subprocess.run(['php', str(CARRIER)], input=json.dumps({'root': self.root.as_posix(), **args}).encode(), capture_output=True, timeout=15)
         self.assertEqual(run.returncode, 0, run.stderr.decode(errors='replace')[:1500])
         self.assertEqual(run.stderr, b'')
@@ -78,14 +78,17 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
             ['pre_get_rocket_option_delay_js', ['KTK_Staging_Pub_Native_Optimizers', 'delay_js'], 2 ** (8 * __import__('struct').calcsize('P') - 1) - 1],
             ['pre_get_rocket_option_minify_concatenate_js', ['KTK_Staging_Pub_Native_Optimizers', 'concatenate_js'], 2 ** (8 * __import__('struct').calcsize('P') - 1) - 1],
         ]
-        expected_hooks += [[tag, ['KTK_Staging_Pub_Native_Optimizers', 'priority_elements'], expected_hooks[0][2]] for tag in [
-            'rocket_above_the_fold_optimization', 'rocket_lrc_optimization',
-            'rocket_preconnect_external_domains_optimization', 'pre_get_rocket_option_auto_preload_fonts']]
+        expected_hooks += [['rocket_buffer', ['KTK_Staging_Pub_Native_Optimizers', 'strip_priority_beacon'], 18]]
         self.assertEqual(result['hooks'], expected_hooks)
         for row in result['values']:
             self.assertEqual(json.dumps(row['delay']), json.dumps(0 if expected else row['input']))
             self.assertEqual(json.dumps(row['concatenate']), json.dumps(False if expected else row['input']))
-            self.assertEqual(json.dumps(row['priority']), json.dumps(False if prioritySuppressed else row['input']))
+            self.assertEqual(json.dumps(row['unrecognisedBuffer']), json.dumps(row['input']))
+        self.assertTrue(result['idempotent'])
+        if stripExpected:
+            self.assertEqual(result['html'].count(result['pair']), 1)
+            self.assertEqual(result['afterHTML'], result['html'].replace(result['pair'], ''))
+        else: self.assertEqual(result['afterHTML'], result['html'])
         return result
 
     def query(self, raw, expected=True, **args):
@@ -148,7 +151,7 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
                     if body is None: path.unlink()
                     else: path.write_bytes(body)
                     with self.subTest(path=path.name, missing=body is None):
-                        self.case(True, prioritySuppressed=False)
+                        self.case(True, stripExpected=False)
                 finally: path.write_bytes(original)
 
     def test_false_context_readiness_fails_closed_even_with_matching_hash(self):
@@ -169,7 +172,7 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
             try:
                 path.unlink(); path.symlink_to(target)
                 self.assertEqual(sha(path.read_bytes()), sha(body))
-                self.case(path in self.priority_dependencies, prioritySuppressed=False)
+                self.case(path in self.priority_dependencies, stripExpected=False)
             finally:
                 path.unlink(); path.write_bytes(body)
 
@@ -182,6 +185,42 @@ class StagingPubNativeOptimizersTests(unittest.TestCase):
         self.assertNotIn(b'file_put_contents', source)
         self.assertNotIn(b'rocket_clean_domain', source)
         self.assertNotIn(b'register_activation_hook', source)
+
+    def test_completed_native_styles_and_owned_resources_remain_byte_exact(self):
+        result = self.case()
+        self.assertEqual(result['afterHTML'], result['originalWithoutPair'])
+        self.case(html=result['originalWithoutPair'], stripExpected=False)
+        self.assertIn('wpr-lazy-render-inline-css', result['afterHTML'])
+        self.assertIn('ktk-consent-bootstrap', result['afterHTML'])
+        self.assertNotIn(b'rocket_lrc_optimization', SOURCE.read_bytes())
+        self.assertNotIn(b'pre_get_rocket_option_auto_preload_fonts', SOURCE.read_bytes())
+
+    def test_unrecognised_detector_pairs_are_retained_without_partial_edits(self):
+        result = self.case(); before = result['html']
+        variants = [
+            before.replace('pub-crawl-28', 'another-product'),
+            before.replace('abc123def4', 'unrecognised'),
+            before.replace('admin-ajax.php', 'other.php'),
+            before.replace('"atf":true', '"atf":1'),
+            before.replace('"is_mobile":true', '"is_mobile":1'),
+            before.replace('"lrc":true', '"unknown":true'),
+            before.replace('var rocket_beacon_data = ', 'var rocket_beacon_data = not-json '),
+            before.replace('/assets/js/wpr-beacon.js', '/assets/js/other.js'),
+            before.replace("wpr-beacon.js' async>", "wpr-beacon.js' async defer>"),
+            before.replace('</body>', '<p>Unchanged content</p></body>'),
+            before.replace('</body>', result['pair'] + '</body>'),
+            before + '</body>',
+        ]
+        for i, html in enumerate(variants):
+            with self.subTest(i=i):
+                self.assertNotEqual(html, before)
+                self.case(html=html, stripExpected=False)
+
+    def test_nonowned_failed_status_and_oversized_buffers_stay_exact(self):
+        before = self.case()['html']
+        for status in [302, 404, 500]: self.case(status=status, stripExpected=False)
+        for html in [before.replace('id="ktk-storefront-root"', 'id="another-root"'), before.replace('data-ktk-product-hydration="1"', 'data-ktk-product-hydration="0"'), before.replace('</body>', ('x' * 2097153) + '</body>')]:
+            self.case(html=html, stripExpected=False)
 
 
 if __name__ == '__main__': unittest.main()
