@@ -114,6 +114,43 @@ class StagingCampaignCacheTests(unittest.TestCase):
             data = self.request(); data['server'][key] = value
             self.assertFalse(self.php(**data)['pure'])
 
+    def test_private_response_requires_filter_api_and_respects_explicit_false_flag(self):
+        for api, flags, ready in [(False, {}, False), (True, {}, True), (True, {'DONOTCACHEPAGE': False}, False)]:
+            with self.subTest(api=api, flags=flags):
+                result = self.php(mode='privacy', source=str(CONTEXT), nativeFilterApi=api, flags=flags)
+                self.assertEqual(result['ready'], ready)
+                self.assertEqual(result['noCacheFlag'], ready)
+                self.assertTrue(result['generationDenied'])
+                expected = [['do_rocket_generate_caching_files', 'ktk_staging_saved_campaign_disable_generation', result['maximumPriority']]] if ready else []
+                self.assertEqual(result['hooks'], expected)
+
+    def test_generated_fragment_requires_private_response_readiness_before_ignoring_ad_id(self):
+        # Exercise the actual generated branch with source-bound helper doubles.
+        # Real cookie syntax, native serving/filter API and HTTP headers are
+        # covered separately by the retained native/browser acceptance evidence.
+        helper = b'''<?php
+function ktk_staging_campaign_cache_context_ready(){return true;}
+function ktk_staging_campaign_cache_request_allowed(...$args){return $GLOBALS['fixture_input']['publicAllowed'];}
+function ktk_staging_saved_campaign_cache_request_allowed(...$args){return $GLOBALS['fixture_input']['savedAllowed'];}
+function ktk_staging_saved_campaign_private_response(){$GLOBALS['fixture_private_calls']=($GLOBALS['fixture_private_calls']??0)+1;return $GLOBALS['fixture_input']['privateReady'];}
+'''
+        self.helper.write_bytes(helper)
+        producer = PRODUCER.read_bytes()
+        expected = sha(CONTEXT.read_bytes()).encode()
+        self.assertEqual(producer.count(expected), 2)
+        self.producer.write_bytes(producer.replace(expected, sha(helper).encode()))
+        path = self.include_fragment()
+        for public, saved, ready, ignored, calls in [
+            (True, True, False, True, 0),
+            (False, False, True, False, 0),
+            (False, True, False, False, 1),
+            (False, True, True, True, 1),
+        ]:
+            with self.subTest(public=public, saved=saved, ready=ready):
+                result = self.php(mode='include', source=str(path), publicAllowed=public, savedAllowed=saved, privateReady=ready)
+                self.assertEqual(result['keys'], ['utm_source', 'ad_id'] if ignored else ['utm_source'])
+                self.assertEqual(result['privateCalls'], calls)
+
     def test_only_exact_subsite_target_and_known_buffer_format_change(self):
         correct = self.root.as_posix() + '/wp-content/wp-rocket-config/krawlthroughkrakow.com.staging.php'
         targets = [[], [correct, correct], [correct + '.unknown'], [correct, correct + '.unknown'], correct, [correct.replace('.staging.php', '.php')]]

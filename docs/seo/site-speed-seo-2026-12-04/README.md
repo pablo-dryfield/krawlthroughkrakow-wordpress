@@ -1,3 +1,9 @@
+# 8 December 2026: returning-cache candidate integrated locally
+
+[The local returning-cache candidate](PUB-CRAWL-RETURNING-CACHE-CANDIDATE.md) passes38 actual browser views,34 final native-protocol cases and36 focused repository tests (3 explicit Windows symlink skips). It reuses the existing public Pub Crawl index for recognised anonymous-cookie/ad_id requests while retaining private/no-store responses and explicitly blocking generation after a miss, including the native override hook. All client/source body inputs, booking/consent/attribution, original request globals and production stay protected. Earlier incomplete miss/fixture/auditor observations remain; no unsafe prototype was installed.
+
+Only three maintained MU files change locally, plus the test fixture/contracts. Native fragment replacement, full offline/source checks, fresh staging/production/retention preflight, before/after native timing, missing-index/regeneration/invalidation and guarded staging acceptance remain. The existing v12 combined report remains dated prior evidence until its next update is verified. Both roadmaps stay237/156 staging/12 production/171 records/programme43/full0of143,115 queued/28 partial. Continue Pub Crawl before NYE and all routes; all original protected/retained/discarded boundaries remain.
+
 # 8 December 2026: CSS rejected; returning-cache prototype passes local protocol
 
 [The style/calibration and returning-cache study](PUB-CRAWL-STYLE-AND-RETURNING-CACHE-DIAGNOSTICS.md) retains24 speed samples,24 accepted JS/no-JS views,eight trusted first-focus visits and every failure. CSS deferral delays mobile LCP160ms and saves only17ms blocking; its unchanged gate fails and it remains unadopted. The codec comparison calibrates private measurements, not live speed.

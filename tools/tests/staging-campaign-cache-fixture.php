@@ -19,6 +19,14 @@ $GLOBALS['fixture_hooks'] = array();
 function home_url($path = '/') { return $GLOBALS['fixture_input']['home'] ?? 'https://krawlthroughkrakow.com/staging/'; }
 function site_url($path = '/') { return $GLOBALS['fixture_input']['site'] ?? 'https://krawlthroughkrakow.com/staging/'; }
 function add_filter(...$args) { $GLOBALS['fixture_hooks'][] = $args; }
+if (!empty($input['nativeFilterApi'])) {
+    function has_filter($tag, $callback) {
+        foreach ($GLOBALS['fixture_hooks'] as $hook) {
+            if (($hook[0] ?? null) === $tag && ($hook[1] ?? null) === $callback) return $hook[2] ?? 10;
+        }
+        return false;
+    }
+}
 $GLOBALS['fixture_input'] = $input;
 $mode = $input['mode'];
 if ($mode === 'query') {
@@ -37,7 +45,16 @@ if ($mode === 'query') {
 } elseif ($mode === 'include') {
     $rocket_cache_ignored_parameters = array('utm_source' => 0);
     require $input['source'];
-    $result = array('keys' => array_keys($rocket_cache_ignored_parameters));
+    $result = array('keys' => array_keys($rocket_cache_ignored_parameters), 'privateCalls' => $GLOBALS['fixture_private_calls'] ?? 0);
+} elseif ($mode === 'privacy') {
+    require $input['source'];
+    $result = array(
+        'ready' => ktk_staging_saved_campaign_private_response(),
+        'noCacheFlag' => defined('DONOTCACHEPAGE') && DONOTCACHEPAGE === true,
+        'generationDenied' => ktk_staging_saved_campaign_disable_generation(true) === false,
+        'hooks' => $GLOBALS['fixture_hooks'],
+        'maximumPriority' => PHP_INT_MAX,
+    );
 } else {
     throw new RuntimeException('Unknown fixture mode');
 }
