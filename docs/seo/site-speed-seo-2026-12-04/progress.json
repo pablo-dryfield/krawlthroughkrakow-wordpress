@@ -12330,6 +12330,12 @@
     "browserProviderTimingAcceptancePending": true,
     "sourceWorkflowPending": true,
     "routeAccepted": false,
-    "evidence": "PUB-CRAWL-RETURNING-VISITORS-CANDIDATE.md"
+    "evidence": "PUB-CRAWL-RETURNING-VISITORS-CANDIDATE.md",
+    "nativeReadback": {
+      "cleanConsentCookieCanReceiveCachedPublicHTML": true,
+      "trackedSavedAnalyticsUsesClassicOrigin": true,
+      "scope": "Ten current public HTML GET bodies: clean cached choices distinguished from tracked origin fallback; no SDK/event execution or performance acceptance. Initial clean-cookie classic expectation refused; saved bodies recovered without inventing lost headers/times.",
+      "evidence": "ktk-pub-crawl-returning-20261208/FRESH-NATIVE-BEFORE-RECOVERED-v1.json and TRACKED-NATIVE-BEFORE-v1.json"
+    }
   }
 }
