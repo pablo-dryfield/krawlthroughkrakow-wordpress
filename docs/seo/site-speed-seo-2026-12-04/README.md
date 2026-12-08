@@ -1,3 +1,7 @@
+# Catalog startup and navigation studies remain unshipped
+
+[Two catalog code-split studies](PUB-CRAWL-CATALOG-STARTUP-DIAGNOSTICS.md) retain24 load/16 click visits,224 independently recomputed load values and all mixed/slower results. The parallel loader passes62 functional views and fixes the extra serial network round trip, but its blocking median misses the preset initial condition. The next prepared test adds a low-priority modulepreload with an exact head inverse; current modules and protected behavior remain. Report v10 preserves every prior byte and passes actual mobile/desktop review. No native delivery or count changes; Pub Crawl stays first.
+
 # Pub Crawl SDK diagnostics closed without adoption
 
 See [the three SDK studies](PUB-CRAWL-SDK-DIAGNOSTICS.md):36 raw visits,336 independently recomputed metric/median values,12 default functional views and20 codec boundary cases. All alternatives miss their preset timing conditions and remain unshipped. Non-persisting Cloudflare validation changes no rules; the combined report v9 preserves the preceding report and passes actual mobile/desktop visual review. Next investigate catalog-only code present in the exact deployed product entry. All delivery/route counts and protected behavior remain unchanged; Pub Crawl stays first.
