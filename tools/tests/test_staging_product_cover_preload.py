@@ -69,7 +69,7 @@ class StagingProductCoverPreloadTests(unittest.TestCase):
         link=next((a,raw)for t,a,raw in Tags(after).tags if t=='link'and a.get('id')=='ktk-pub-crawl-cover-preload')
         source=next(a for t,a,_ in Tags(after).tags if t=='source')
         attrs,raw=link
-        self.assertEqual(attrs,{'id':'ktk-pub-crawl-cover-preload','rel':'preload','as':'image','type':'image/avif','imagesrcset':source['srcset'],'imagesizes':source['sizes'],'fetchpriority':'auto'})
+        self.assertEqual(attrs,{'id':'ktk-pub-crawl-cover-preload','rel':'preload','as':'image','type':'image/avif','imagesrcset':source['srcset'],'imagesizes':source['sizes'],'fetchpriority':'high'})
         self.assertEqual(after.replace(raw,''),self.document)
         self.assertEqual(after.index(raw),after.index(self.viewport)+len(self.viewport))
         self.assertEqual(self.case(after),after)

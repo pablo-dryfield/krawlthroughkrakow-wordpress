@@ -1,5 +1,7 @@
 # Pub Crawl early responsive cover hint candidate
 
+Historical preparation at9159814f. Automatic priority was subsequently installed and tested, with mixed native timings and no overall speed acceptance. See [the current priority follow-up](PUB-CRAWL-HIGH-COVER-CANDIDATE.md). The following preparation record retains its original capture-time scope.
+
 Status: source and private native/browser preparation only. The new MU file is not installed. Staging remains delivery154; both roadmap counters remain235, programme41, fully accepted0/143. Normal cached delivery, repeated native before/after labs and consolidated source closure remain required.
 
 The candidate adds one staging-only MU file. It inserts an842-byte responsive AVIF hint immediately after the existing viewport. It uses automatic priority, the actual first gallery picture's exact source set and size expression, and no fallback `href`. No existing renderer, client, CSS, font, image, copy, price, booking/form, consent, attribution, native configuration or Cloudflare rule changes. All eleven accepted native-cache context pins remain unchanged. Production preparation explicitly excludes this file and both existing staging campaign-cache files.

@@ -144,7 +144,7 @@ final class KTK_Staging_Cover_Preload {
             if (array_values($seen) !== array_fill(0, count($seen), 1) || $source === null || $depth !== 0 || $root !== null || $stage !== null) { return $html; }
             $preload = '<link id="' . self::PRELOAD_ID . '" rel="preload" as="image" type="image/avif" imagesrcset="'
                 . htmlspecialchars($source[0], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '" imagesizes="'
-                . htmlspecialchars($source[1], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '" fetchpriority="auto">';
+                . htmlspecialchars($source[1], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '" fetchpriority="high">';
             return str_replace($viewport, $viewport . $preload, $html);
         } catch (Throwable $error) { return $html; }
     }
