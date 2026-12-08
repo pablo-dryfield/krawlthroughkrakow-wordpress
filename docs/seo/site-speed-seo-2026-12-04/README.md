@@ -1,3 +1,7 @@
+# Pub Crawl SDK diagnostics closed without adoption
+
+See [the three SDK studies](PUB-CRAWL-SDK-DIAGNOSTICS.md):36 raw visits,336 independently recomputed metric/median values,12 default functional views and20 codec boundary cases. All alternatives miss their preset timing conditions and remain unshipped. Non-persisting Cloudflare validation changes no rules; the combined report v9 preserves the preceding report and passes actual mobile/desktop visual review. Next investigate catalog-only code present in the exact deployed product entry. All delivery/route counts and protected behavior remain unchanged; Pub Crawl stays first.
+
 # Returning Pub Crawl source closure verified
 
 PR202 and main checks are independently accepted; see [source closure](PUB-CRAWL-RETURNING-VISITORS-SOURCE-CLOSURE.md). Roadmap counts and the qualified native timing results remain unchanged. The new private initial-CSS study is unadopted.
