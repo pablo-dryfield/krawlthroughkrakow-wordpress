@@ -1,3 +1,5 @@
+> This candidate is now installed and independently verified as partial staging component156. See [the delivered behavior, actual measurements and limitations](PUB-CRAWL-RETURNING-VISITORS-DELIVERY.md). The earlier candidate-only statements below retain their preparation-time scope. Full route acceptance and consolidated source closure remain open.
+
 # Returning-visitor Pub Crawl candidate — local only
 
 This candidate removes the unnecessary classic-client fallback for recognized anonymous consent/tracking cookies on Pub Crawl. It is not installed on hosting. Staging and production have no deployment, cache refresh, native configuration, provider or account operation from this preparation.

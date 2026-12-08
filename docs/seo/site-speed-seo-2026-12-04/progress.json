@@ -682,29 +682,29 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 80,
-        "LCP": 3304.44,
-        "FCP": 1523.461,
-        "TBT": 478.50800000000004,
+        "score": 94,
+        "LCP": 2331.563,
+        "FCP": 1600.563,
+        "TBT": 244.99999999999977,
         "CLS": 0,
-        "bytes": 493969,
-        "benchmark": 1887.5
+        "bytes": 494220,
+        "benchmark": 1996.5
       },
       "desktop": {
         "score": 100,
-        "LCP": 767.412,
-        "FCP": 423.148,
-        "TBT": 14.499999999999943,
+        "LCP": 779.6580000000001,
+        "FCP": 440.379,
+        "TBT": 6.499999999999943,
         "CLS": 0,
-        "bytes": 623723,
-        "benchmark": 1886
+        "bytes": 600376,
+        "benchmark": 2080.5
       },
       "seoAcceptance": {
         "passed": true,
         "scope": "Fresh25public documents and19native responses preserve original status, intended staging noindex, canonical/title/description/headings/structured data/forms and decoded product JSON. No production/account/ranking certification.",
         "evidence": "MODAL-NATIVE-HTTP.json / MODAL-PUBLIC-DOCUMENTS-AFTER.json"
       },
-      "verifiedDelivery": 155,
+      "verifiedDelivery": 156,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -713,10 +713,9 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Native mobile LCP3.304440s exceeds2.5s, TBT478.508ms exceeds200ms, score80 misses95; CLS0 passes. Six/eight Home-relative checks pass.",
-        "Three high private mobile slow-network pairs improve LCP, with148ms later median first paint and mixed desktop results. Native timings/controls vary; no causal overall CPU/download claim.",
-        "Cold/private requests and saved-cookie classic fallback remain. No production/account/backend change; all slower/failed observations retained.",
-        "Consolidated current source PR/main checks remain pending; full route acceptance false."
+        "Fresh mobile score94 and TBT245ms still miss95/200ms aims; LCP2.332s and CLS0 pass.",
+        "Returning necessary-only mobile LCP3.315s/TBT322ms/score87 still miss aims; matched controls and CPU indices vary.",
+        "All slower/native samples remain. Source PR/main closure, supported-platform cases and the full Linux production protocol remain pending. No field/ranking/conversion or universal-speed certification."
       ],
       "latestMeasuredAttempt": {
         "localRun": "pubcrawl-high-cover-native-labs",
@@ -5785,7 +5784,168 @@
         "componentAccepted": true,
         "nativeOverallSpeedCertified": false,
         "sourceClosurePending": false
-      }
+      },
+      "returningVisitorPreviousFresh": {
+        "mobile": {
+          "score": 80,
+          "LCP": 3304.44,
+          "FCP": 1523.461,
+          "TBT": 478.50800000000004,
+          "CLS": 0,
+          "bytes": 493969,
+          "benchmark": 1887.5
+        },
+        "desktop": {
+          "score": 100,
+          "LCP": 767.412,
+          "FCP": 423.148,
+          "TBT": 14.499999999999943,
+          "CLS": 0,
+          "bytes": 623723,
+          "benchmark": 1886
+        },
+        "verifiedDelivery": 155,
+        "performanceGaps": [
+          "Native mobile LCP3.304440s exceeds2.5s, TBT478.508ms exceeds200ms, score80 misses95; CLS0 passes. Six/eight Home-relative checks pass.",
+          "Three high private mobile slow-network pairs improve LCP, with148ms later median first paint and mixed desktop results. Native timings/controls vary; no causal overall CPU/download claim.",
+          "Cold/private requests and saved-cookie classic fallback remain. No production/account/backend change; all slower/failed observations retained.",
+          "Consolidated current source PR/main checks remain pending; full route acceptance false."
+        ]
+      },
+      "returningVisitorDelivery": {
+        "delivery": 156,
+        "applicationCommit": "ded21b424b773fe9a59d409d0617331de5bd5049",
+        "runnerCommit": "1b94ab1b6048b509c6c073201fba596d889caa11",
+        "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-RETURNING-VISITORS-DELIVERY.md",
+        "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-pub-crawl-returning-20261208",
+        "componentAccepted": true,
+        "routeAccepted": false,
+        "sourceClosurePending": true,
+        "nativeConfigSHA256": "6a682624dcbb265c0ce35dfc3910f18ab9e848c7b60b8847219640e697b7c99d",
+        "returningBefore": {
+          "mobile-home": {
+            "score": 82,
+            "LCP": 1730.623,
+            "FCP": 1327.2779999999998,
+            "TBT": 745,
+            "CLS": 0,
+            "bytes": 494107,
+            "benchmark": 1971
+          },
+          "mobile-page": {
+            "score": 74,
+            "LCP": 3481.7525000000005,
+            "FCP": 1592.174,
+            "TBT": 593,
+            "CLS": 0,
+            "bytes": 531929,
+            "benchmark": 1867.5
+          },
+          "desktop-home": {
+            "score": 99,
+            "LCP": 843.013,
+            "FCP": 404.01300000000003,
+            "TBT": 38.00000000000006,
+            "CLS": 0.008148911179698216,
+            "bytes": 721520,
+            "benchmark": 1906
+          },
+          "desktop-page": {
+            "score": 98,
+            "LCP": 1136.0455,
+            "FCP": 439.9575,
+            "TBT": 0,
+            "CLS": 0,
+            "bytes": 614255,
+            "benchmark": 1663.5
+          }
+        },
+        "returningAfter": {
+          "mobile-home": {
+            "score": 83,
+            "LCP": 1873.145,
+            "FCP": 1495.631,
+            "TBT": 455.49999999999955,
+            "CLS": 0,
+            "bytes": 494241,
+            "benchmark": 1856.5
+          },
+          "mobile-page": {
+            "score": 87,
+            "LCP": 3315.32,
+            "FCP": 1654.799,
+            "TBT": 322.1170000000002,
+            "CLS": 0,
+            "bytes": 494486,
+            "benchmark": 2014.5
+          },
+          "desktop-home": {
+            "score": 99,
+            "LCP": 831.0889999999999,
+            "FCP": 358.779,
+            "TBT": 31.5,
+            "CLS": 0.008148911179698216,
+            "bytes": 721373,
+            "benchmark": 2103
+          },
+          "desktop-page": {
+            "score": 100,
+            "LCP": 776.313,
+            "FCP": 425.42600000000004,
+            "TBT": 10.499999999999943,
+            "CLS": 0,
+            "bytes": 600510,
+            "benchmark": 2075.5
+          }
+        },
+        "freshAfter": {
+          "mobile-home": {
+            "score": 89,
+            "LCP": 1859.2844999999998,
+            "FCP": 1476.4370000000001,
+            "TBT": 399.93799999999965,
+            "CLS": 0,
+            "bytes": 494136,
+            "benchmark": 2062.5
+          },
+          "mobile-page": {
+            "score": 94,
+            "LCP": 2331.563,
+            "FCP": 1600.563,
+            "TBT": 244.99999999999977,
+            "CLS": 0,
+            "bytes": 494220,
+            "benchmark": 1996.5
+          },
+          "desktop-home": {
+            "score": 100,
+            "LCP": 820.9090000000001,
+            "FCP": 395.00800000000004,
+            "TBT": 30.000000000000057,
+            "CLS": 0.008148911179698216,
+            "bytes": 721498,
+            "benchmark": 2049.5
+          },
+          "desktop-page": {
+            "score": 100,
+            "LCP": 779.6580000000001,
+            "FCP": 440.379,
+            "TBT": 6.499999999999943,
+            "CLS": 0,
+            "bytes": 600376,
+            "benchmark": 2080.5
+          }
+        },
+        "nativeVisits": 36,
+        "independentMetricChecks": 336,
+        "compiledBrowserViews": 24,
+        "noJSViews": 4,
+        "providerViews": 16,
+        "httpAndJSONPairs": 19,
+        "earlierFakeBookingViewsRemainSourceBound": 20,
+        "combinedReportSHA256": "8133ec6e1023af4ed2e5bab8e2000fcfa42c4a1898fb7174bfe2aa734af76aca"
+      },
+      "currentFreshCohort": "Twelve native no-saved-choice staging visits, unchanged maintained runner; separate from necessary-only returning before/after."
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
@@ -12166,12 +12326,12 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 42,
+  "stagingDeliveriesInProgramme": 43,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
-    "sourceCommit": "341f00d6f5571a518cbd08e0fa1ef6ba9e8c40d6",
-    "catalogueRendererSHA256": "3727b7785271639cdd17d0c8a8063fd8a5386c214d105ba67aad9a6b9d77a6b9",
-    "mainSHA256": "e2eef3056b113e384e6b764fdb39d2b5719cc9cfd42bd7561f54f04258bc08bd",
+    "sourceCommit": "ded21b424b773fe9a59d409d0617331de5bd5049",
+    "catalogueRendererSHA256": "150008af4410a3d0e8fbcb6b39b79ace9fec057c5be6bb1caef81ae874edde45",
+    "mainSHA256": "9f3d0875016f568310165504e66df7e52328190d26057b21e452e4b6bb83625e",
     "compiledClientSHA256": "87a91030acbabd3e5e92f65b14735af6ae127816e9b3fe75574cd419dd24496d",
     "policyConsistencyVerified": true,
     "exactPriorFontDeliveryRestored": true,
@@ -12182,7 +12342,7 @@
     "catalogueJSONCacheEnabled": false,
     "productAPICacheRules": 9,
     "originalSevenRulesPreserved": true,
-    "lastVerifiedDelivery": 155,
+    "lastVerifiedDelivery": 156,
     "originalAirportCoverHeadVerified": true,
     "storeOptionalConsentFontReuseVerified": true,
     "storeCatalogueOptionalAVIFVerified": true,
@@ -12223,7 +12383,8 @@
       "componentAccepted": true,
       "nativeOverallSpeedCertified": false,
       "sourceClosurePending": false
-    }
+    },
+    "returningVisitorPresentationVerified": true
   },
   "currentLocalStudy": {
     "branch": "codex/pub-crawl-returning-visitors-20261208",
@@ -12315,8 +12476,8 @@
     "evidence": "PUB-CRAWL-SDK-TRANSPORT-STUDY.md"
   },
   "pubCrawlReturningVisitorCandidate": {
-    "localOnly": true,
-    "installed": false,
+    "localOnly": false,
+    "installed": true,
     "entry": "storefront-product-0ccfe37919b0ea63.js",
     "entryBytes": 140109,
     "entrySHA256": "297b0c4402ef2f7538be5698aaa9e02d7c0b464465044e351d4dd5c3caa66c37",
@@ -12326,8 +12487,8 @@
     "nodeContracts": 62,
     "pythonCases": 47,
     "windowsSymlinkQualifications": 4,
-    "nativeConfigRebindingPending": true,
-    "browserProviderTimingAcceptancePending": true,
+    "nativeConfigRebindingPending": false,
+    "browserProviderTimingAcceptancePending": false,
     "sourceWorkflowPending": true,
     "routeAccepted": false,
     "evidence": "PUB-CRAWL-RETURNING-VISITORS-CANDIDATE.md",
@@ -12345,8 +12506,143 @@
     "privateBrowserProviderVerified": true,
     "actualSessionConfirmationEagerVerified": true,
     "approvedFreshConsentFontReuseTransitions": 2,
-    "nativeWordPressAndInstalledAcceptancePending": true,
-    "timingAcceptancePending": true,
-    "privateEvidence": "ktk-pub-crawl-returning-20261208/BROWSER-PROVIDER-PROTOCOL-INDEPENDENT-v1.json"
+    "nativeWordPressAndInstalledAcceptancePending": false,
+    "timingAcceptancePending": false,
+    "privateEvidence": "ktk-pub-crawl-returning-20261208/BROWSER-PROVIDER-PROTOCOL-INDEPENDENT-v1.json",
+    "stagingDelivery": 156,
+    "installedEvidence": "site-speed-seo-2026-12-04/PUB-CRAWL-RETURNING-VISITORS-DELIVERY.md"
+  },
+  "pubCrawlReturningVisitorDelivery": {
+    "delivery": 156,
+    "applicationCommit": "ded21b424b773fe9a59d409d0617331de5bd5049",
+    "runnerCommit": "1b94ab1b6048b509c6c073201fba596d889caa11",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-RETURNING-VISITORS-DELIVERY.md",
+    "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-pub-crawl-returning-20261208",
+    "componentAccepted": true,
+    "routeAccepted": false,
+    "sourceClosurePending": true,
+    "nativeConfigSHA256": "6a682624dcbb265c0ce35dfc3910f18ab9e848c7b60b8847219640e697b7c99d",
+    "returningBefore": {
+      "mobile-home": {
+        "score": 82,
+        "LCP": 1730.623,
+        "FCP": 1327.2779999999998,
+        "TBT": 745,
+        "CLS": 0,
+        "bytes": 494107,
+        "benchmark": 1971
+      },
+      "mobile-page": {
+        "score": 74,
+        "LCP": 3481.7525000000005,
+        "FCP": 1592.174,
+        "TBT": 593,
+        "CLS": 0,
+        "bytes": 531929,
+        "benchmark": 1867.5
+      },
+      "desktop-home": {
+        "score": 99,
+        "LCP": 843.013,
+        "FCP": 404.01300000000003,
+        "TBT": 38.00000000000006,
+        "CLS": 0.008148911179698216,
+        "bytes": 721520,
+        "benchmark": 1906
+      },
+      "desktop-page": {
+        "score": 98,
+        "LCP": 1136.0455,
+        "FCP": 439.9575,
+        "TBT": 0,
+        "CLS": 0,
+        "bytes": 614255,
+        "benchmark": 1663.5
+      }
+    },
+    "returningAfter": {
+      "mobile-home": {
+        "score": 83,
+        "LCP": 1873.145,
+        "FCP": 1495.631,
+        "TBT": 455.49999999999955,
+        "CLS": 0,
+        "bytes": 494241,
+        "benchmark": 1856.5
+      },
+      "mobile-page": {
+        "score": 87,
+        "LCP": 3315.32,
+        "FCP": 1654.799,
+        "TBT": 322.1170000000002,
+        "CLS": 0,
+        "bytes": 494486,
+        "benchmark": 2014.5
+      },
+      "desktop-home": {
+        "score": 99,
+        "LCP": 831.0889999999999,
+        "FCP": 358.779,
+        "TBT": 31.5,
+        "CLS": 0.008148911179698216,
+        "bytes": 721373,
+        "benchmark": 2103
+      },
+      "desktop-page": {
+        "score": 100,
+        "LCP": 776.313,
+        "FCP": 425.42600000000004,
+        "TBT": 10.499999999999943,
+        "CLS": 0,
+        "bytes": 600510,
+        "benchmark": 2075.5
+      }
+    },
+    "freshAfter": {
+      "mobile-home": {
+        "score": 89,
+        "LCP": 1859.2844999999998,
+        "FCP": 1476.4370000000001,
+        "TBT": 399.93799999999965,
+        "CLS": 0,
+        "bytes": 494136,
+        "benchmark": 2062.5
+      },
+      "mobile-page": {
+        "score": 94,
+        "LCP": 2331.563,
+        "FCP": 1600.563,
+        "TBT": 244.99999999999977,
+        "CLS": 0,
+        "bytes": 494220,
+        "benchmark": 1996.5
+      },
+      "desktop-home": {
+        "score": 100,
+        "LCP": 820.9090000000001,
+        "FCP": 395.00800000000004,
+        "TBT": 30.000000000000057,
+        "CLS": 0.008148911179698216,
+        "bytes": 721498,
+        "benchmark": 2049.5
+      },
+      "desktop-page": {
+        "score": 100,
+        "LCP": 779.6580000000001,
+        "FCP": 440.379,
+        "TBT": 6.499999999999943,
+        "CLS": 0,
+        "bytes": 600376,
+        "benchmark": 2080.5
+      }
+    },
+    "nativeVisits": 36,
+    "independentMetricChecks": 336,
+    "compiledBrowserViews": 24,
+    "noJSViews": 4,
+    "providerViews": 16,
+    "httpAndJSONPairs": 19,
+    "earlierFakeBookingViewsRemainSourceBound": 20,
+    "combinedReportSHA256": "8133ec6e1023af4ed2e5bab8e2000fcfa42c4a1898fb7174bfe2aa734af76aca"
   }
 }
