@@ -11938,5 +11938,14 @@
     "prRun": 47927677748,
     "mainRun": 47931639983,
     "verified": true
+  },
+  "pubCrawlCampaignHeadSourceClosure": {
+    "pr": 199,
+    "merge": "bcc98c00a1e56364c6732eaf371e1347b5a90a94",
+    "prRun": 47961125120,
+    "mainRun": 47964133034,
+    "tree": "9f4a85550daee4ff03f96671f25acdabadafab6d",
+    "verified": true,
+    "evidence": "PUB-CRAWL-CAMPAIGN-SOURCE-CLOSURE.md"
   }
 }
