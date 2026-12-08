@@ -8,6 +8,8 @@ import {fileURLToPath} from 'node:url';
 import {tmpdir} from 'node:os';
 import {productClientSource, inverseProductClient} from '../product-client-source.mjs';
 import {inverseProductModuleRoot} from '../product-module-root-inverse.mjs';
+import {runInNewContext} from 'node:vm';
+import {publicProductContextAllowed} from '../../staging/wp-content/plugins/ktk-storefront/frontend/src/returning-browser-context.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const prefix = 'staging/wp-content/plugins/ktk-storefront/';
@@ -54,6 +56,25 @@ test('both complete source inverses retain the classic main, business callbacks 
     await readFile(join(plugin, 'includes/class-ktk-storefront.php'), 'utf8'), helper);
   assert(!restored.includes('product_module_asset'));
   assert(!restored.includes('product_module_script_tag'));
+});
+
+test('only recognized public contexts can defer an empty booking engine; every stored booking key and direct booking link stays eager', async () => {
+  const {code}=await productClientSource(root),start=code.indexOf('function needsStoredBookingEngine()'),end=code.indexOf('\nfunction retainBookingFallback()',start);
+  assert(start>0&&end>start);
+  const keys=['CONTACT_STORAGE_KEY','CART_STORAGE_KEY','ONGOING_CART_STORAGE_KEY','CHECKOUT_CONFIRMATION_STORAGE_KEY','DISCOUNT_STORAGE_KEY'];
+  function check({cookie='',query='',hash='',stored=null,route='pub-crawl-28'}={}) {
+    const location={href:'https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/'+query+hash,search:query,hash},document={cookie};
+    const values=Object.fromEntries(keys.map(key=>[key,key]));
+    const environment={...values,window:{location,localStorage:{getItem:key=>key===stored?'owned-fixture':null}},document,getRoutePath:()=>route,publicProductContextAllowed};
+    const before=JSON.stringify({location,document});
+    const result=runInNewContext('('+code.slice(start,end)+')()',environment);
+    assert.equal(JSON.stringify({location,document}),before);return result;
+  }
+  for(const context of[{cookie:'_ga=owned'},{query:'?utm_source=google&ad_id=9876543210123456789'},{cookie:'ktk_consent_staging_v1=owned',query:'?gclid=owned'}]) {
+    assert.equal(check(context),false);
+    for(const stored of keys)assert.equal(check({...context,stored}),true,stored);
+  }
+  for(const context of[{hash:'#book'},{cookie:'wordpress_logged_in_owned=1'},{query:'?unknown=1'},{route:'cart'},{route:'checkout'},{route:'checkout/success'}])assert.equal(check(context),true);
 });
 
 test('the thumbnail binding inverse rejects an unknown binding or any other method change', async () => {

@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import assert from 'node:assert/strict';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
-export const PRODUCT_CLIENT_RECIPE_SHA256 = '38856323e7a2f539f94ee54cf7b07f8c4ef7fa4ce36c1e45b6bf075b105dc344';
+export const PRODUCT_CLIENT_RECIPE_SHA256 = 'e78eb2a8d2aa8c02203fe9107c7fe8f2cd72927461c2ac70bf10e586de03b878';
 
 export function inverseProductClient(code, recipe) {
   for (const operation of [...recipe.operations].reverse()) {
@@ -19,7 +19,7 @@ export function inverseProductClient(code, recipe) {
 
 export async function productClientSource(root) {
   const frontend = join(root, 'staging/wp-content/plugins/ktk-storefront/frontend');
-  const raw = await readFile(join(root, 'tools/fixtures/storefront-product-client-source-inverse-20261207.json'));
+  const raw = await readFile(join(root, 'tools/fixtures/storefront-returning-client-source-inverse-20261208.json'));
   assert.equal(sha(raw), PRODUCT_CLIENT_RECIPE_SHA256, 'Reviewed complete source recipe');
   const recipe = JSON.parse(raw);
   const original = await readFile(join(frontend, 'src/main.jsx'), 'utf8');

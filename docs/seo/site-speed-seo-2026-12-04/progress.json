@@ -12226,10 +12226,10 @@
     }
   },
   "currentLocalStudy": {
-    "branch": "codex/pub-crawl-sdk-study-20261208",
-    "base": "602e3e5eb7bb9e126a5be345e530d96ae81258bf",
-    "scope": "Private SDK transport comparison complete, not adopted: preliminary timing threshold met but attempted tracking payload/configuration differs. Current gateway retained; no application/account/hosting change. Next: returning-visitor presentation fallback, preserving functional consent and cache privacy. Full0/143.",
-    "evidence": "PUB-CRAWL-SDK-TRANSPORT-STUDY.md"
+    "branch": "codex/pub-crawl-returning-visitors-20261208",
+    "base": "0ab97c30ac07f5e86c0992ed8f4d5cd2843b7239",
+    "scope": "Returning-visitor PHP/browser candidate implemented locally, not installed. Recognized anonymous cookies and validated campaign/book contexts reuse full public presentation; stored-booking intent remains eager and cache privacy stays strict. 51 Node/47 Python with4 Windows symlink qualifications pass. Actual browser/provider/native WordPress/config/hosting/timing/full CI acceptance pending. Current gateway retained. Full0/143.",
+    "evidence": "PUB-CRAWL-RETURNING-VISITORS-CANDIDATE.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -12313,5 +12313,23 @@
     "accountChange": false,
     "reportSHA256": "efafe03836480ec62f987b8889096420e67b2430411ec7f8304de542a713bc78",
     "evidence": "PUB-CRAWL-SDK-TRANSPORT-STUDY.md"
+  },
+  "pubCrawlReturningVisitorCandidate": {
+    "localOnly": true,
+    "installed": false,
+    "entry": "storefront-product-a03e96fd8d86e4be.js",
+    "entryBytes": 140067,
+    "entrySHA256": "17970add8422cc321128cadfde153348fda62cfdbe7a31f610c22e63401029c0",
+    "engine": "storefront-booking-25bf39525bb67090.js",
+    "engineInverseAfterOnlyEntryNameSubstitution": true,
+    "classicAndStylesUnchanged": true,
+    "nodeContracts": 51,
+    "pythonCases": 47,
+    "windowsSymlinkQualifications": 4,
+    "nativeConfigRebindingPending": true,
+    "browserProviderTimingAcceptancePending": true,
+    "sourceWorkflowPending": true,
+    "routeAccepted": false,
+    "evidence": "PUB-CRAWL-RETURNING-VISITORS-CANDIDATE.md"
   }
 }

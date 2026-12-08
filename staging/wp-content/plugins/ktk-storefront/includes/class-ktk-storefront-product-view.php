@@ -3,9 +3,11 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** Source-bound initial public presentation. Fresh API data still authorises booking. */
 final class KTK_Storefront_Product_View {
-    const MANIFEST_SHA256 = 'd1a112b8403996d6596dfc92043032df1c88386b22b531a9dad0eef65417e10d';
+    const MANIFEST_SHA256 = '259ccc6e149c97dc203715b8c02d5d19da87f3a154fa92059d39342229324eeb';
 
     private static function eligible() {
+        if (class_exists('KTK_Storefront_Catalog_View') && is_callable(array('KTK_Storefront_Catalog_View','product_saved_browser_request_eligible'))
+            && KTK_Storefront_Catalog_View::product_saved_browser_request_eligible()) { return true; }
         if (class_exists('KTK_Storefront_Catalog_View') && is_callable(array('KTK_Storefront_Catalog_View','product_attribution_request_eligible'))
             && KTK_Storefront_Catalog_View::product_attribution_request_eligible()) { return true; }
         return home_url( '/' ) === 'https://krawlthroughkrakow.com/staging/'

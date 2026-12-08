@@ -151,8 +151,9 @@ final class KTK_Storefront {
 			return $template;
 		}
 
-		if ( class_exists( 'KTK_Storefront_Catalog_View' ) && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_query_cache_bypass' ) )
-			&& KTK_Storefront_Catalog_View::product_query_cache_bypass() ) {
+		if ( class_exists( 'KTK_Storefront_Catalog_View' )
+			&& ( ( is_callable( array( 'KTK_Storefront_Catalog_View', 'product_query_cache_bypass' ) ) && KTK_Storefront_Catalog_View::product_query_cache_bypass() )
+				|| ( is_callable( array( 'KTK_Storefront_Catalog_View', 'product_saved_browser_request_eligible' ) ) && KTK_Storefront_Catalog_View::product_saved_browser_request_eligible() ) ) ) {
 			if ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }
 			nocache_headers();
 			if ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }
@@ -186,10 +187,10 @@ final class KTK_Storefront {
 			&& ! in_array( $path, array( 'cart', 'checkout', 'orders', 'saved-carts', 'ongoing-carts', 'order-confirmation', 'account', 'payment', 'login', 'logout', 'api' ), true );
 	}
 
-	/** Uncached campaign entries need the same complete, guarded head pass as Rocket. */
+	/** Uncached campaign/returning-browser entries need the same guarded head pass as Rocket. */
 	public static function begin_campaign_product_response() {
 		if ( self::$campaign_product_response_buffered || ! class_exists( 'KTK_Storefront_Catalog_View' )
-			|| ! KTK_Storefront_Catalog_View::product_attribution_request_eligible()
+			|| ! ( KTK_Storefront_Catalog_View::product_attribution_request_eligible() || ( is_callable( array( 'KTK_Storefront_Catalog_View', 'product_saved_browser_request_eligible' ) ) && KTK_Storefront_Catalog_View::product_saved_browser_request_eligible() ) )
 			|| ! defined( 'KTK_FIRST_PARTY_CONSENT' ) || KTK_FIRST_PARTY_CONSENT !== true
 			|| ! function_exists( 'ktk_consent_request_scope' ) || ! ktk_consent_request_scope()
 			|| ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready() ) { return; }
@@ -440,7 +441,7 @@ final class KTK_Storefront {
 			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
 			|| ! class_exists( 'WP_HTML_Tag_Processor' ) || ! method_exists( 'WP_HTML_Tag_Processor', 'get_token_type' ) ) { return null; }
 		$file = __DIR__ . '/class-ktk-storefront-product-view.php';
-		$expected = 'e131a29a935819045923a1f2bbbe7a22da009e0580ac509c9e99acdddbbc0227'; // Generated product-module binding.
+		$expected = '019e009440fed57c53761513279342d4e94ea4d6ee1ccea4ce4396b89c11b1cf'; // Generated product-module binding.
 		if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536
 			|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }
 		try {
@@ -480,7 +481,7 @@ final class KTK_Storefront {
 		if ( home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
 			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/' ) { return null; }
 		$file = __DIR__ . '/class-ktk-storefront-product-view.php';
-		$expected = 'e131a29a935819045923a1f2bbbe7a22da009e0580ac509c9e99acdddbbc0227'; // Generated product-view binding.
+		$expected = '019e009440fed57c53761513279342d4e94ea4d6ee1ccea4ce4396b89c11b1cf'; // Generated product-view binding.
 		if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536
 			|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }
 		try {
@@ -731,7 +732,7 @@ final class KTK_Storefront {
 	public static function dequeue_empty_product_forms() {
 		try {
 			if ( ! class_exists( 'KTK_Storefront_Catalog_View' )
-				|| ! ( KTK_Storefront_Catalog_View::product_request_eligible() || KTK_Storefront_Catalog_View::product_attribution_request_eligible() )
+				|| ! ( KTK_Storefront_Catalog_View::product_request_eligible() || KTK_Storefront_Catalog_View::product_attribution_request_eligible() || ( is_callable( array( 'KTK_Storefront_Catalog_View', 'product_saved_browser_request_eligible' ) ) && KTK_Storefront_Catalog_View::product_saved_browser_request_eligible() ) )
 				|| ! defined( 'KTK_FIRST_PARTY_CONSENT' ) || KTK_FIRST_PARTY_CONSENT !== true
 				|| ! function_exists( 'ktk_consent_request_scope' ) || ! ktk_consent_request_scope()
 				|| ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready()
