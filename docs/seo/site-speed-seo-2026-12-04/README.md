@@ -1,3 +1,7 @@
+# Render barrier rejected; current site unchanged
+
+See [the complete12-visit decision](PUB-CRAWL-RENDER-BARRIER-DIAGNOSTICS.md) and [Current combined HTML report](C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204/report-pub-crawl-render-barrier-v15.html). Mobile LCP regresses685.010ms; the lower reported TBT mostly moves work before a later FCP. Static-font source screening is not selected. Counts stay238/157/12/172/programme44/full0of143; all samples and original scopes remain.
+
 [Current combined HTML report](C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204/report-pub-crawl-source-closure-v14b.html). It retains every previous accepted report byte; the new chapter includes12 startup rows,8 click rows,4 render-diagnostic medians and four recovery screenshots. Actual390/1440 review passes.
 
 # Pub Crawl native-cache source closure verified

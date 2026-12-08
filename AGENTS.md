@@ -1,3 +1,9 @@
+# Pub Crawl render barrier rejected - 9 December 2026 Warsaw
+
+The complete12-visit actual-throttle experiment fails mobile LCP: +685.010ms against50ms allowed. All112 metrics, slower pairs, current runtime and full SDK witnesses remain. Reported TBT falls508.818ms, but FCP moves1001.450ms later and fixed0..5s task excess is virtually unchanged1448.554to1447.157ms. The head-module barrier stays unshipped; a separate larger/nonidentical static-font probe is not selected. No app/hosting/cache/account/production change or delivery count.
+
+Both roadmaps remain238/157staging/12production/172records/programme44/full0of143,115queued/28partial. Four full-product pixel/queue views and14 actual normal/error/CDP-disabled protocol views pass; broader provider/native release checks remain. Combined reportv15 retains every previous accepted byte and passes actual390/1440 review. Continue actual work/delivery-delay reduction for Pub Crawl beforeNYE/all routes; keep every original protected/retained/discarded boundary. See docs/seo/site-speed-seo-2026-12-04/PUB-CRAWL-RENDER-BARRIER-DIAGNOSTICS.md. Earlier notes retain dated scopes.
+
 # Pub Crawl native-cache source workflow closed - PR203 - 8 December 2026
 
 PR203 merged 92187a8526fc984bd49ce5c8ece8a5b4fe56463e at exact reviewed tree edec1a21c1fe5cb036a2a7c98408c1d3fb633481. All four normal PR checks48169688160 and main checks48174504350 pass. Each independent genuine-artifact audit accounts for all1489 source-discovered cases,143 exact source/runner hashes,745+744 disjoint/exhaustive groups and21 precisely qualified Windows cases; the full isolated production HTTP/rollback protocol executes once per run. All27 retained source bodies and the separate REVIEW.json metadata reopen; source bodies equal main; all staging application source remains exact to86c0fa3d. No hosting upload, native refresh, edge purge or production release is replayed.
