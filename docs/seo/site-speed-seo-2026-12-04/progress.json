@@ -12227,9 +12227,9 @@
   },
   "currentLocalStudy": {
     "branch": "codex/pub-crawl-sdk-study-20261208",
-    "base": "a5be3e511e8cadb2cfb8aeb180ad0322f00a3e4c",
-    "scope": "PR201/main exact-tree source workflow verified. Font core remains unshipped after mobile blocking regression; private SDK transport preparation covers default-denied state only. No account or tracking change. Continue whole-site goal; full0/143.",
-    "evidence": "PUB-CRAWL-EARLY-COVER-SOURCE-CLOSURE.md"
+    "base": "602e3e5eb7bb9e126a5be345e530d96ae81258bf",
+    "scope": "Private SDK transport comparison complete, not adopted: preliminary timing threshold met but attempted tracking payload/configuration differs. Current gateway retained; no application/account/hosting change. Next: returning-visitor presentation fallback, preserving functional consent and cache privacy. Full0/143.",
+    "evidence": "PUB-CRAWL-SDK-TRANSPORT-STUDY.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -12297,5 +12297,21 @@
     "evidence": "PUB-CRAWL-EARLY-COVER-SOURCE-CLOSURE.md",
     "combinedReportSHA256": "5070d5137ebe45efd388fdfb8fe8db52d1c0fe36ca9d6771587212b0ac92bb4f",
     "reportVisualAcceptance": "ktk-cover-high-v1/SOURCE201-REPORT-VISUAL-ACCEPTANCE-v1.json"
+  },
+  "pubCrawlSDKTransportStudy": {
+    "privateOnly": true,
+    "measurementVisits": 12,
+    "stoppedEarlierObserverVisits": 1,
+    "independentlyRecomputedValues": 112,
+    "observerTerminalExitCode": 1,
+    "aggregateRecoveredWithoutTimingRerun": true,
+    "decision": "not-adopted-tracking-transport-and-payload-differences",
+    "diagnosticThresholdMet": true,
+    "trackingParityCertified": false,
+    "routeAccepted": false,
+    "sourceOrHostingChange": false,
+    "accountChange": false,
+    "reportSHA256": "efafe03836480ec62f987b8889096420e67b2430411ec7f8304de542a713bc78",
+    "evidence": "PUB-CRAWL-SDK-TRANSPORT-STUDY.md"
   }
 }
