@@ -12520,7 +12520,8 @@
     "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-pub-crawl-returning-20261208",
     "componentAccepted": true,
     "routeAccepted": false,
-    "sourceClosurePending": true,
+    "sourceClosurePending": false,
+    "sourceClosureEvidence": "PUB-CRAWL-RETURNING-VISITORS-SOURCE-CLOSURE.md",
     "nativeConfigSHA256": "6a682624dcbb265c0ce35dfc3910f18ab9e848c7b60b8847219640e697b7c99d",
     "returningBefore": {
       "mobile-home": {

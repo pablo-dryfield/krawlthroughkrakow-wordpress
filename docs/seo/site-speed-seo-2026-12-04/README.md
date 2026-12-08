@@ -1,3 +1,7 @@
+# Returning Pub Crawl source closure verified
+
+PR202 and main checks are independently accepted; see [source closure](PUB-CRAWL-RETURNING-VISITORS-SOURCE-CLOSURE.md). Roadmap counts and the qualified native timing results remain unchanged. The new private initial-CSS study is unadopted.
+
 # Returning visitors: verified staging component156
 
 See [the returning-visitor delivery](PUB-CRAWL-RETURNING-VISITORS-DELIVERY.md). Fresh mobile94/2.332s/245ms/CLS0; returning mobile87/3.315s/322ms/CLS0; desktop100. All36 visits and slower samples remain, with changing controls/CPU and no full-route acceptance. Programme43; full0/143. Normal source closure remains pending. Earlier records below retain their dated scopes.
