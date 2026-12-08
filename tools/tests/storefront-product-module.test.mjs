@@ -29,6 +29,20 @@ function classic(result) {
   assert.equal(result.tag, result.originalTag); assert(!result.tag.includes('type="module"'));
 }
 
+test('campaign entry keeps the exact clean module/configuration and all original attribution inputs', () => {
+  const clean=execute({core:true,combined:true}); safe(clean);
+  for(const raw of ['utm_source=google&utm_medium=cpc&gclid=synthetic-fixture',
+    'utm_term=pub+crawl&ad_id=123&utm_content=fixture', 'fbclid=synthetic-fixture']) {
+    const get=Object.fromEntries(new URLSearchParams(raw));
+    for(const method of ['GET','HEAD']) {
+      const tracked=execute({core:true,combined:true,get,server:{REQUEST_METHOD:method,QUERY_STRING:raw,REQUEST_URI:'/staging/store2/pub-crawl-28/?'+raw}});
+      safe(tracked);
+      assert.deepEqual(tracked.scripts,clean.scripts);assert.deepEqual(tracked.styles,clean.styles);
+      assert.deepEqual(tracked.inline,clean.inline);assert.equal(tracked.tag,clean.tag);
+    }
+  }
+});
+
 test('both complete source inverses retain the classic main, business callbacks and earlier PHP renderer', async () => {
   const source = await productClientSource(root);
   assert.equal(inverseProductClient(source.code, source.recipe), source.original);

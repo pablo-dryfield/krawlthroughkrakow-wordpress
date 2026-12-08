@@ -1,0 +1,135 @@
+{
+  "baseCommit": "4a51c5305f839f4ca60cb6708fab11638a7d8ec6",
+  "changes": [
+    {
+      "file": "staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront-catalog-view.php",
+      "beforeSHA256": "b58b860840552252fb1bf4b0464aaab1b1422e638f907f21eac66a1faebabca7",
+      "afterSHA256": "3727b7785271639cdd17d0c8a8063fd8a5386c214d105ba67aad9a6b9d77a6b9",
+      "operations": [
+        {
+          "start": 5611,
+          "afterStart": 5611,
+          "before": "            if ( ! self::product_request_eligible() || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'\n                || ! in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/store2/pub-crawl-28', '/staging/store2/pub-crawl-28/' ), true )\n                || ! empty( $_GET ) || ! empty( $_COOKIE ) || ! function_exists( 'ktk_consent_bundle_ready' )\n",
+          "after": "            $tracked = self::product_attribution_request_eligible();\n            if ( ! ( self::product_request_eligible() || $tracked ) || ( $_SERVER['HTTP_HOST'] ?? '' ) !== 'krawlthroughkrakow.com'\n                || ! in_array( ( $tracked ? parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) : ( $_SERVER['REQUEST_URI'] ?? '' ) ), array( '/staging/store2/pub-crawl-28', '/staging/store2/pub-crawl-28/' ), true )\n                || ( ! $tracked && ! empty( $_GET ) ) || ! empty( $_COOKIE ) || ! function_exists( 'ktk_consent_bundle_ready' )\n"
+        },
+        {
+          "start": 6251,
+          "afterStart": 6432,
+          "before": "                if ( ( $_SERVER[$header] ?? '' ) !== '' ) { return $enabled; }\n",
+          "after": "                if ( ( $_SERVER[$header] ?? '' ) !== '' && ! ( $tracked && $header === 'QUERY_STRING' ) ) { return $enabled; }\n"
+        },
+        {
+          "start": 10239,
+          "afterStart": 10468,
+          "before": "",
+          "after": "    private static function stylesheet_link_span($html, $expected_tag) {\n        if (!is_string($html) || strlen($html)>2097152 || !is_string($expected_tag) || strlen($expected_tag)>4096\n            || !class_exists('WP_HTML_Tag_Processor') || str_contains($html,'data-ktk-style-witness')) { return null; }\n        foreach (array('get_attribute_names_with_prefix','set_attribute','get_updated_html') as $method) {\n            if (!method_exists('WP_HTML_Tag_Processor',$method)) { return null; }\n        }\n        $expected=new WP_HTML_Tag_Processor($expected_tag);\n        if (!$expected->next_tag('LINK') || $expected->get_attribute('id')!=='ktk-storefront-css') { return null; }\n        $names=$expected->get_attribute_names_with_prefix(''); if (!is_array($names)) { return null; }\n        sort($names,SORT_STRING);\n        if ($names!==array('data-no-minify','href','id','media','rel')) { return null; }\n        $attributes=array(); foreach ($names as $name) {\n            $value=$expected->get_attribute($name); if (!is_string($value)) { return null; }\n            $attributes[$name]=$value;\n        }\n        if ($attributes['data-no-minify']!=='1' || $attributes['rel']!=='stylesheet' || $attributes['media']!=='all'\n            || $expected->next_tag()) { return null; }\n        $tags=new WP_HTML_Tag_Processor($html);$count=0;\n        while ($tags->next_tag()) {\n            if ($tags->get_attribute('id')!=='ktk-storefront-css') { continue; }\n            if (++$count!==1 || $tags->get_tag()!=='LINK') { return null; }\n            $actual_names=$tags->get_attribute_names_with_prefix('');\n            if (!is_array($actual_names)) { return null; }sort($actual_names,SORT_STRING);\n            if ($actual_names!==$names) { return null; }\n            foreach ($attributes as $name=>$value) { if ($tags->get_attribute($name)!==$value) { return null; } }\n            if (!$tags->set_attribute('data-ktk-style-witness','1')) { return null; }\n        }\n        if ($count!==1) { return null; }\n        $marked=$tags->get_updated_html();$addition=' data-ktk-style-witness=\"1\"';\n        if (substr_count($marked,$addition)!==1 || str_replace($addition,'',$marked)!==$html) { return null; }\n        if (preg_match_all('~<link\\b[^>]*\\bdata-ktk-style-witness=\"1\"[^>]*>~i',$marked,$matches,PREG_OFFSET_CAPTURE)!==1) { return null; }\n        list($tag,$start)=$matches[0][0];$offset=5;$lexed=array();\n        $pattern=<<<'REGEX'\n~\\G\\s+([A-Za-z_:][A-Za-z0-9_:.-]*)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'=<>\\x60]+))~\nREGEX;\n        while (preg_match($pattern,$tag,$match,PREG_UNMATCHED_AS_NULL,$offset)===1) {\n            $name=strtolower($match[1]);if (array_key_exists($name,$lexed)) { return null; }\n            $value=$match[2]??$match[3]??$match[4];$lexed[$name]=html_entity_decode($value,ENT_QUOTES|ENT_HTML5,'UTF-8');\n            $offset+=strlen($match[0]);\n        }\n        if (!preg_match('~^\\s*/?>$~D',substr($tag,$offset))) { return null; }\n        $lexical_expected=$attributes;$lexical_expected['data-ktk-style-witness']='1';ksort($lexical_expected);ksort($lexed);\n        if ($lexed!==$lexical_expected) { return null; }\n        $original_tag=str_replace($addition,'',$tag);\n        if (substr($html,$start,strlen($original_tag))!==$original_tag) { return null; }\n        return array('start'=>$start,'length'=>strlen($original_tag),'tag'=>$original_tag);\n    }\n\n"
+        },
+        {
+          "start": 12835,
+          "afterStart": 16435,
+          "before": "            || substr_count( $html, $data['stylesheetLink'] ) !== 1 ) { return $html; }\n",
+          "after": "            ) { return $html; }\n        $link = self::stylesheet_link_span( $html, $data['stylesheetLink'] );\n        if ( null === $link ) { return $html; }\n"
+        },
+        {
+          "start": 14735,
+          "afterStart": 18405,
+          "before": "        $replacements[$data['stylesheetLink']] = '<style id=\"' . $inline_id . '\" data-no-minify=\"1\" data-no-optimize=\"1\" nowprocket>' . $data['inlineCSS'] . '</style>' . $after_css;\n        return strtr( $html, $replacements );\n",
+          "after": "        $replacement = '<style id=\"' . $inline_id . '\" data-no-minify=\"1\" data-no-optimize=\"1\" nowprocket>' . $data['inlineCSS'] . '</style>' . $after_css;\n        // Replace the parser-identified real link, then the independently validated style blocks.\n        return strtr( substr_replace( $html, $replacement, $link['start'], $link['length'] ), $replacements );\n"
+        },
+        {
+          "start": 15208,
+          "afterStart": 19016,
+          "before": "",
+          "after": "        if (self::product_attribution_request_eligible()) { return true; }\n"
+        },
+        {
+          "start": 16819,
+          "afterStart": 20702,
+          "before": "",
+          "after": "    }\n\n\n    /** Public campaign aliases: validate the original request without changing attribution globals. */\n    public static function product_attribution_request_eligible() {\n        if (home_url('/')!=='https://krawlthroughkrakow.com/staging/' || site_url('/')!=='https://krawlthroughkrakow.com/staging/'\n            || !defined('KTK_STOREFRONT_URL') || KTK_STOREFRONT_URL!=='https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/'\n            || ($_SERVER['HTTP_HOST']??'')!=='krawlthroughkrakow.com' || (string)get_query_var('ktk_storefront')!=='1'\n            || (string)get_query_var('ktk_storefront_path')!=='pub-crawl-28'\n            || !in_array($_SERVER['REQUEST_METHOD']??'',array('GET','HEAD'),true)\n            || !empty($_POST) || !empty($_COOKIE) || (function_exists('is_admin')&&is_admin())\n            || (function_exists('is_user_logged_in')&&is_user_logged_in())) { return false; }\n        foreach(array('HTTP_COOKIE','HTTP_AUTHORIZATION','REDIRECT_HTTP_AUTHORIZATION','HTTP_X_WP_NONCE','PHP_AUTH_USER','PHP_AUTH_PW','REMOTE_USER','HTTP_ORIGIN') as $key) {\n            if (($_SERVER[$key]??'')!=='') { return false; }\n        }\n        $raw=$_SERVER['QUERY_STRING']??''; $uri=$_SERVER['REQUEST_URI']??'';\n        if (!is_string($raw) || $raw==='' || strlen($raw)>4096 || !is_string($uri)\n            || preg_match('/[\\x00-\\x20\\x7f#;]/',$raw) || preg_match('/%(?![0-9a-f]{2})/i',$raw)) { return false; }\n        $parts=explode('?',$uri,2);\n        if (count($parts)!==2 || $parts[1]!==$raw\n            || !in_array($parts[0],array('/staging/store2/pub-crawl-28','/staging/store2/pub-crawl-28/'),true)) { return false; }\n        $keys=array('utm_source','utm_medium','utm_campaign','utm_id','utm_term','utm_content','ad_id','gclid','gbraid','wbraid','fbclid');\n        $decoded=array();\n        foreach(explode('&',$raw) as $pair) {\n            $item=explode('=',$pair,2);$key=$item[0];\n            if (count($item)!==2 || !in_array($key,$keys,true) || array_key_exists($key,$decoded)) { return false; }\n            $value=urldecode($item[1]);\n            if (strlen($value)>1024 || preg_match('/[\\x00-\\x1f\\x7f]/',$value) || preg_match('//u',$value)!==1) { return false; }\n            $decoded[$key]=$value;\n        }\n        $get=function_exists('wp_unslash')?wp_unslash($_GET):$_GET;\n        if (!is_array($get)) { return false; }\n        ksort($get,SORT_STRING);ksort($decoded,SORT_STRING);\n        return $get===$decoded;\n    }\n\n    /** Never let an unsupported query populate the clean product's shared cache bucket. */\n    public static function product_query_cache_bypass() {\n        return home_url('/')==='https://krawlthroughkrakow.com/staging/' && site_url('/')==='https://krawlthroughkrakow.com/staging/'\n            && ($_SERVER['HTTP_HOST']??'')==='krawlthroughkrakow.com' && (string)get_query_var('ktk_storefront')==='1'\n            && (string)get_query_var('ktk_storefront_path')==='pub-crawl-28'\n            && in_array($_SERVER['REQUEST_METHOD']??'',array('GET','HEAD'),true)\n            && in_array(parse_url($_SERVER['REQUEST_URI']??'',PHP_URL_PATH),array('/staging/store2/pub-crawl-28','/staging/store2/pub-crawl-28/'),true)\n            && (($_SERVER['QUERY_STRING']??'')!=='' || !empty($_GET) || str_contains($_SERVER['REQUEST_URI']??'','?')) && !self::product_attribution_request_eligible();\n"
+        },
+        {
+          "start": 18199,
+          "afterStart": 25437,
+          "before": "                || ! in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/store2/' . trim( (string) get_query_var( 'ktk_storefront_path' ), '/' ), '/staging/store2/' . trim( (string) get_query_var( 'ktk_storefront_path' ), '/' ) . '/' ), true )\n",
+          "after": "                || ! in_array( ( self::product_attribution_request_eligible() ? parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) : ( $_SERVER['REQUEST_URI'] ?? '' ) ), array( '/staging/store2/' . trim( (string) get_query_var( 'ktk_storefront_path' ), '/' ), '/staging/store2/' . trim( (string) get_query_var( 'ktk_storefront_path' ), '/' ) . '/' ), true )\n"
+        }
+      ]
+    },
+    {
+      "file": "staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront-product-view.php",
+      "beforeSHA256": "f0f5ec8039d96d18b9ab8c79571d864ba3156bd45e598dddad64efe7edeb271f",
+      "afterSHA256": "55c73014f89c991176c9c4ad4d4ca2973a5d24b4b54febeae455a034836ff708",
+      "operations": [
+        {
+          "start": 316,
+          "before": "",
+          "after": "\n        if (class_exists('KTK_Storefront_Catalog_View') && is_callable(array('KTK_Storefront_Catalog_View','product_attribution_request_eligible'))\n            && KTK_Storefront_Catalog_View::product_attribution_request_eligible()) { return true; }",
+          "afterStart": 316
+        }
+      ]
+    },
+    {
+      "file": "staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront.php",
+      "beforeSHA256": "e6aa73b9381d38abb365cd5e76364ccc5603cdfa546eed88df957ed2b4436240",
+      "afterSHA256": "cbec42c4d22b870276a0f5ae457f89b63c5cc3952e571b0e2ec8af4ae50cd085",
+      "operations": [
+        {
+          "start": 668,
+          "afterStart": 668,
+          "before": "",
+          "after": "\tprivate static $empty_product_forms_dequeued = false;\n\tprivate static $campaign_product_response_buffered = false;\n"
+        },
+        {
+          "start": 1158,
+          "afterStart": 1274,
+          "before": "",
+          "after": "\t\tadd_action( 'template_redirect', array( __CLASS__, 'begin_campaign_product_response' ), 2 );\n"
+        },
+        {
+          "start": 1759,
+          "afterStart": 1970,
+          "before": "",
+          "after": "\t\tadd_filter( 'print_scripts_array', array( __CLASS__, 'filter_empty_product_consent_scripts' ) );\n"
+        },
+        {
+          "start": 6866,
+          "afterStart": 7176,
+          "before": "",
+          "after": "\t\tif ( class_exists( 'KTK_Storefront_Catalog_View' ) && is_callable( array( 'KTK_Storefront_Catalog_View', 'product_query_cache_bypass' ) )\n\t\t\t&& KTK_Storefront_Catalog_View::product_query_cache_bypass() ) {\n\t\t\tif ( ! defined( 'DONOTCACHEPAGE' ) ) { define( 'DONOTCACHEPAGE', true ); }\n\t\t\tnocache_headers();\n\t\t\tif ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }\n\t\t}\n\n"
+        },
+        {
+          "start": 7476,
+          "afterStart": 8173,
+          "before": "",
+          "after": "\t\t\tif ( ! headers_sent() ) { header( 'cf-edge-cache: no-cache', true ); }\n"
+        },
+        {
+          "start": 8402,
+          "afterStart": 9173,
+          "before": "",
+          "after": "\t}\n\n\t/** Uncached campaign entries need the same complete, guarded head pass as Rocket. */\n\tpublic static function begin_campaign_product_response() {\n\t\tif ( self::$campaign_product_response_buffered || ! class_exists( 'KTK_Storefront_Catalog_View' )\n\t\t\t|| ! KTK_Storefront_Catalog_View::product_attribution_request_eligible()\n\t\t\t|| ! defined( 'KTK_FIRST_PARTY_CONSENT' ) || KTK_FIRST_PARTY_CONSENT !== true\n\t\t\t|| ! function_exists( 'ktk_consent_request_scope' ) || ! ktk_consent_request_scope()\n\t\t\t|| ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready() ) { return; }\n\t\tif ( ob_start( array( __CLASS__, 'performance_head_html' ) ) ) { self::$campaign_product_response_buffered = true; }\n"
+        },
+        {
+          "start": 39342,
+          "afterStart": 40828,
+          "before": "\t\t\tif ( ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! KTK_Storefront_Catalog_View::product_request_eligible()\n",
+          "after": "\t\t\tif ( ! class_exists( 'KTK_Storefront_Catalog_View' )\n\t\t\t\t|| ! ( KTK_Storefront_Catalog_View::product_request_eligible() || KTK_Storefront_Catalog_View::product_attribution_request_eligible() )\n"
+        },
+        {
+          "start": 41083,
+          "afterStart": 42648,
+          "before": "",
+          "after": "\t\t\tself::$empty_product_forms_dequeued = true;\n"
+        },
+        {
+          "start": 41126,
+          "afterStart": 42738,
+          "before": "",
+          "after": "\t}\n\n\t/** The empty integration's two transports are registered later, during the footer. */\n\tpublic static function filter_empty_product_consent_scripts( $handles ) {\n\t\ttry {\n\t\t\tif ( ! self::$empty_product_forms_dequeued || ! is_array( $handles ) || count( $handles ) > 256\n\t\t\t\t|| ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! KTK_Storefront_Catalog_View::product_presentation_eligible()\n\t\t\t\t|| (string) get_query_var( 'ktk_storefront_path' ) !== 'pub-crawl-28'\n\t\t\t\t|| ! defined( 'KTK_FIRST_PARTY_CONSENT' ) || KTK_FIRST_PARTY_CONSENT !== true\n\t\t\t\t|| ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready()\n\t\t\t\t|| ! function_exists( 'wp_scripts' ) || ! function_exists( 'wp_json_encode' ) ) { return $handles; }\n\t\t\tforeach ( $handles as $handle ) { if ( ! is_string( $handle ) ) { return $handles; } }\n\t\t\t$targets = array( 'iubenda-cons-cdn', 'iubenda-cons' );\n\t\t\tif ( count( array_intersect( $handles, $targets ) ) !== 2 || in_array( 'iubenda-forms', $handles, true ) ) { return $handles; }\n\t\t\t$registry = wp_scripts();\n\t\t\tif ( ! is_object( $registry ) || ! method_exists( $registry, 'get_data' ) ) { return $handles; }\n\t\t\t$forms = $registry->registered['iubenda-forms'] ?? null;\n\t\t\tif ( ! is_object( $forms ) || $forms->src !== 'https://krawlthroughkrakow.com/staging/wp-content/plugins/iubenda-cookie-law-solution/assets/js/frontend.js'\n\t\t\t\t|| $forms->ver !== '3.13.8' || $forms->deps !== array( 'jquery' )\n\t\t\t\t|| ! hash_equals( '34ecdaa23163aa9a347f8041142738946e71f21b92beb830dd246212d3e819cf', hash( 'sha256', (string) $registry->get_data( 'iubenda-forms', 'data' ) ) ) ) { return $handles; }\n\t\t\t$form_extra = (array) $forms->extra; $form_keys = array_keys( $form_extra ); sort( $form_keys, SORT_STRING );\n\t\t\tif ( $form_keys !== array( 'data', 'group' ) || ! in_array( $form_extra['group'], array( 0, 1 ), true ) ) { return $handles; }\n\t\t\tforeach ( array( 'iubenda-cons-cdn' => '//cdn.iubenda.com/cons/iubenda_cons.js',\n\t\t\t\t'iubenda-cons' => 'https://krawlthroughkrakow.com/staging/wp-content/plugins/iubenda-cookie-law-solution/assets/js/cons.js' ) as $handle => $src ) {\n\t\t\t\t$node = $registry->registered[$handle] ?? null;\n\t\t\t\tif ( ! is_object( $node ) || $node->src !== $src || $node->ver !== '3.13.8' || $node->deps !== array() ) { return $handles; }\n\t\t\t\t$extra = (array) $node->extra; $keys = array_keys( $extra ); sort( $keys, SORT_STRING );\n\t\t\t\tif ( $keys !== ( $handle === 'iubenda-cons' ? array( 'data', 'group' ) : array( 'group' ) ) || ( $extra['group'] ?? null ) !== 1 ) { return $handles; }\n\t\t\t}\n\t\t\t$data = $registry->get_data( 'iubenda-cons', 'data' ); $prefix = 'var iubConsParams = ';\n\t\t\tif ( ! is_string( $data ) || strlen( $data ) > 2048 || ! str_starts_with( $data, $prefix ) || ! str_ends_with( $data, ';' ) ) { return $handles; }\n\t\t\t$params = json_decode( substr( $data, strlen( $prefix ), -1 ), true, 16, JSON_THROW_ON_ERROR );\n\t\t\tif ( ! is_array( $params ) || array_keys( $params ) !== array( 'api_key', 'log_level', 'logger', 'send_from_local_storage_at_load' )\n\t\t\t\t|| ! is_string( $params['api_key'] ) || ! preg_match( '/^[A-Za-z0-9]{32}$/D', $params['api_key'] )\n\t\t\t\t|| $params['log_level'] !== 'error' || $params['logger'] !== 'console' || $params['send_from_local_storage_at_load'] !== 'true'\n\t\t\t\t|| $data !== $prefix . wp_json_encode( $params ) . ';' ) { return $handles; }\n\t\t\t// A queued dependency consumer keeps the entire original list. Registrations,\n\t\t\t// queues, inline data and native dependency resolution are never rewritten.\n\t\t\tforeach ( $handles as $handle ) {\n\t\t\t\tif ( ! is_string( $handle ) || ! isset( $registry->registered[$handle] ) ) { return $handles; }\n\t\t\t\tif ( ! in_array( $handle, $targets, true ) && array_intersect( (array) $registry->registered[$handle]->deps, $targets ) ) { return $handles; }\n\t\t\t}\n\t\t\treturn array_values( array_diff( $handles, $targets ) );\n\t\t} catch ( Throwable $error ) { return $handles; }\n"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact local request/stylesheet delta only; generated manifest and caller bindings are normalized separately, every historical whole-source hash remains required."
+}

@@ -682,29 +682,29 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 93,
-        "LCP": 2287.2160000000003,
-        "FCP": 1596.627,
-        "TBT": 257.66899999999987,
+        "score": 86,
+        "LCP": 3321.3239999999996,
+        "FCP": 1608.0069999999998,
+        "TBT": 269,
         "CLS": 0,
-        "bytes": 492889,
-        "benchmark": 2194
+        "bytes": 504193,
+        "benchmark": 1887.5
       },
       "desktop": {
-        "score": 99,
-        "LCP": 1023.8035,
-        "FCP": 400,
-        "TBT": 2.9999999999998863,
+        "score": 100,
+        "LCP": 800.6139999999999,
+        "FCP": 415.831,
+        "TBT": 13.999999999999943,
         "CLS": 0,
-        "bytes": 613755,
-        "benchmark": 2175
+        "bytes": 614209,
+        "benchmark": 1895.5
       },
       "seoAcceptance": {
         "passed": true,
         "scope": "Fresh25public documents and19native responses preserve original status, intended staging noindex, canonical/title/description/headings/structured data/forms and decoded product JSON. No production/account/ranking certification.",
         "evidence": "MODAL-NATIVE-HTTP.json / MODAL-PUBLIC-DOCUMENTS-AFTER.json"
       },
-      "verifiedDelivery": 150,
+      "verifiedDelivery": 153,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -713,9 +713,10 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Full-route acceptance stays0/143. Pub Crawl meets2of4 absolute mobile aims: median LCP and CLS pass, but TBT257.669ms exceeds200ms and score93 misses95. Sevenof8 Home-relative checks pass; desktop LCP misses the Home-plus200ms allowance. Continue the critical hero delivery and remaining script-cost work before wider product rollout or production promotion. Field INP, rankings, conversions and universal100 scores are not certified. Store JSON remains disabled/no-store pending the separate shared OmniLodge backend decision and verified invalidation path; no cache-rule, account or production exception is inferred.",
-        "Other Store/products share1420 decoded bytes of cumulative classic-client overhead without the Pub Crawl image saving. All historical/rejected/worse cohorts and observer failures remain dated evidence.",
-        "Current consolidated thumbnail PR/main source closure remains pending."
+        "Native mobile median LCP3.321324s exceeds2.5s aim; TBT269ms exceeds200ms and score86 misses95. CLS0 passes.",
+        "Sevenof8 Home-relative checks pass; mobile LCP misses the homepage allowance. All raw samples, chronological/provider/cache/machine differences remain.",
+        "ad_id origin headers approximately1.157s; saved cookies retain original classic/jQuery fallback.",
+        "Consolidated current source PR/main closure and combined-report delivery presentation remain."
       ],
       "latestMeasuredAttempt": {
         "ciRun": 47616071447,
@@ -2696,9 +2697,9 @@
         "newIndividualTimingAccepted": false,
         "evidence": "SHARED-PUBLIC-API-DELIVERY.md"
       },
-      "stagingTrialCommit": "ee4512392f6bd24599e602f61514d575b56cfd4b",
+      "stagingTrialCommit": "341f00d6f5571a518cbd08e0fa1ef6ba9e8c40d6",
       "performanceRun": null,
-      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-THUMBNAIL-RECOVERY-DELIVERY.md",
+      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-CAMPAIGN-HEAD-DELIVERY.md",
       "guardedStartupDelivery": {
         "delivery": 149,
         "sourceCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
@@ -2920,7 +2921,7 @@
           "scope": null
         }
       },
-      "scope": "Verified staging Pub Crawl thumbnail and pre-hydration recovery component; mobile blocking/score and desktop-relative LCP gaps remain, with source closure and full-route acceptance separate.",
+      "scope": "Verified component delivery; full route acceptance remains false. Native cache/query/head/dependency consistency and consent/booking compatibility proven; native mobile gaps retained.",
       "thumbnailRecoveryDelivery": {
         "delivery": 150,
         "sourceCommit": "ee4512392f6bd24599e602f61514d575b56cfd4b",
@@ -5477,6 +5478,46 @@
         "originalStrictPublishPassed": false,
         "automaticClockReconciliationVerified": true,
         "evidence": "PUB-CRAWL-THUMBNAIL-RECOVERY-DELIVERY.md"
+      },
+      "campaignHeadPrevious": {
+        "mobile": {
+          "score": 93,
+          "LCP": 2287.2160000000003,
+          "FCP": 1596.627,
+          "TBT": 257.66899999999987,
+          "CLS": 0,
+          "bytes": 492889,
+          "benchmark": 2194
+        },
+        "desktop": {
+          "score": 99,
+          "LCP": 1023.8035,
+          "FCP": 400,
+          "TBT": 2.9999999999998863,
+          "CLS": 0,
+          "bytes": 613755,
+          "benchmark": 2175
+        },
+        "verifiedDelivery": 150,
+        "stagingTrialCommit": "ee4512392f6bd24599e602f61514d575b56cfd4b",
+        "performanceGaps": [
+          "Full-route acceptance stays0/143. Pub Crawl meets2of4 absolute mobile aims: median LCP and CLS pass, but TBT257.669ms exceeds200ms and score93 misses95. Sevenof8 Home-relative checks pass; desktop LCP misses the Home-plus200ms allowance. Continue the critical hero delivery and remaining script-cost work before wider product rollout or production promotion. Field INP, rankings, conversions and universal100 scores are not certified. Store JSON remains disabled/no-store pending the separate shared OmniLodge backend decision and verified invalidation path; no cache-rule, account or production exception is inferred.",
+          "Other Store/products share1420 decoded bytes of cumulative classic-client overhead without the Pub Crawl image saving. All historical/rejected/worse cohorts and observer failures remain dated evidence.",
+          "Current consolidated thumbnail PR/main source closure remains pending."
+        ],
+        "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-THUMBNAIL-RECOVERY-DELIVERY.md",
+        "scope": "Verified staging Pub Crawl thumbnail and pre-hydration recovery component; mobile blocking/score and desktop-relative LCP gaps remain, with source closure and full-route acceptance separate."
+      },
+      "campaignHeadDelivery": {
+        "delivery": 153,
+        "sourceCommit": "341f00d6f5571a518cbd08e0fa1ef6ba9e8c40d6",
+        "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-CAMPAIGN-HEAD-DELIVERY.md",
+        "nativeBrowserViews": 12,
+        "nativeProviderCases": 16,
+        "nativeHTTPBoundaryCases": 11,
+        "nativeColdResponses": 8,
+        "labRows": 12,
+        "fullRouteAccepted": false
       }
     },
     {
@@ -11858,23 +11899,23 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 39,
+  "stagingDeliveriesInProgramme": 40,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
-    "sourceCommit": "7e44f067a15a137030db985a61196388ba91409e",
-    "catalogueRendererSHA256": "b58b860840552252fb1bf4b0464aaab1b1422e638f907f21eac66a1faebabca7",
-    "mainSHA256": "e6aa73b9381d38abb365cd5e76364ccc5603cdfa546eed88df957ed2b4436240",
+    "sourceCommit": "341f00d6f5571a518cbd08e0fa1ef6ba9e8c40d6",
+    "catalogueRendererSHA256": "3727b7785271639cdd17d0c8a8063fd8a5386c214d105ba67aad9a6b9d77a6b9",
+    "mainSHA256": "e2eef3056b113e384e6b764fdb39d2b5719cc9cfd42bd7561f54f04258bc08bd",
     "compiledClientSHA256": "87a91030acbabd3e5e92f65b14735af6ae127816e9b3fe75574cd419dd24496d",
     "policyConsistencyVerified": true,
     "exactPriorFontDeliveryRestored": true,
     "newTimingCohort": "Two fresh native Home/NYE cohorts/24visits/112values each; chronological controls, provider/benchmark variation and all worse samples retained.",
     "performanceAccepted": false,
-    "evidence": "NYE-RESPONSIVE-IMAGES-DELIVERY.md",
+    "evidence": "PUB-CRAWL-CAMPAIGN-HEAD-DELIVERY.md",
     "scope": "Guarded staging Store/24-product aliases with exact current-SPA route. Original REST/security pipeline, residual expiry and private/production boundaries retained. Store no-store pending separate backend invalidation.22-product cache protocol verified; individual route acceptance remains separate.",
     "catalogueJSONCacheEnabled": false,
     "productAPICacheRules": 9,
     "originalSevenRulesPreserved": true,
-    "lastVerifiedDelivery": 151,
+    "lastVerifiedDelivery": 153,
     "originalAirportCoverHeadVerified": true,
     "storeOptionalConsentFontReuseVerified": true,
     "storeCatalogueOptionalAVIFVerified": true,
@@ -11882,6 +11923,20 @@
     "pubCrawlThumbnailRecoveryVerified": true,
     "pubCrawlAVIFThumbnailDerivatives": 26,
     "nyeResponsiveEffortVariants": 42,
-    "nyeNativeOriginalAssetsRetained": 128
+    "nyeNativeOriginalAssetsRetained": 128,
+    "pubCrawlCampaignHeadVerified": true
+  },
+  "currentLocalStudy": {
+    "branch": "codex/product-tracking-presentation-20261207",
+    "base": "4a51c5305f839f4ca60cb6708fab11638a7d8ec6",
+    "scope": "Current cumulative campaign/head candidate is staging-verified as153. Source PR/main closure and further mobile/origin optimization remain; no production/full-route acceptance.",
+    "evidence": "PRODUCT-CAMPAIGN-HEAD-LOCAL.md"
+  },
+  "howToJoinSourceClosure": {
+    "pr": 198,
+    "merge": "4a51c5305f839f4ca60cb6708fab11638a7d8ec6",
+    "prRun": 47927677748,
+    "mainRun": 47931639983,
+    "verified": true
   }
 }

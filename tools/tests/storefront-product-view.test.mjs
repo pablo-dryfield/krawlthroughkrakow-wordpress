@@ -51,6 +51,15 @@ const base={kind:'product',product:{id:28,slug:'pub-crawl-28',name:'Pub Crawl',p
 function execute(data,context={}){
  return JSON.parse(execFileSync(process.env.PHP_BINARY||'php',[join(root,'tools/tests/storefront-product-view-fixture.php')],{input:JSON.stringify({data,...context}),encoding:'utf8'}));
 }
+
+test('campaign URLs generate the exact clean public hydration HTML and data without server-side attribution injection',()=>{
+ const clean=execute(base);assert(clean.rendered);
+ for(const raw of ['utm_source=google&utm_medium=cpc&gclid=synthetic-fixture','utm_term=pub+crawl&ad_id=123','fbclid=synthetic-fixture']){
+  const tracked=execute(base,{get:Object.fromEntries(new URLSearchParams(raw)),server:{QUERY_STRING:raw,REQUEST_URI:'/staging/store2/pub-crawl-28/?'+raw}});
+  assert(tracked.rendered);assert.deepEqual(tracked.result,clean.result);
+  assert.deepEqual(tracked.requests,[]);assert.deepEqual(tracked.transients,[]);
+ }
+});
 function render(data){
  const product=data.product,content=bound.getProductContent(product),noop=()=>{};
  function Link({path='',navigate,children,...props}){return React.createElement('a',{...props,href:config.baseUrl+'/'+(path?encodeURIComponent(path)+'/':'')},children);}

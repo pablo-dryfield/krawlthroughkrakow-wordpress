@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import {inverseProductHeadCatalog} from './product-head-source-inverse.mjs';
 const sha = value => createHash('sha256').update(value).digest('hex');
 const prefix = 'staging/wp-content/plugins/ktk-storefront/includes/';
 async function recipe(root) {
@@ -27,6 +28,7 @@ export async function inverseNYEResolverBinding(root, code) {
   return restored;
 }
 export async function inverseNYECatalogBinding(root, code) {
+  code = await inverseProductHeadCatalog(root, code);
   const value = await recipe(root);
   await inverseNYEResolverBinding(root, await readFile(join(root, prefix, 'class-ktk-storefront-public-content.php'), 'utf8'));
   assert.equal(sha(code), value.catalogAfterSHA256, 'Complete current catalogue source');
