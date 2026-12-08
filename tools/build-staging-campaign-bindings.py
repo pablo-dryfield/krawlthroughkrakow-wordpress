@@ -54,7 +54,14 @@ def build(check=False):
     if len(re.findall(pattern, cover_after)) != 1:
         raise RuntimeError('One exact cover product entry binding required')
     cover_after = re.sub(pattern, lambda m: m[1] + entry.encode(), cover_after)
-    outputs = {context: after, producer: producer_after, cover: cover_after}
+    optimizer = CONTENT / 'mu-plugins/ktk-staging-pub-native-optimizers.php'
+    optimizer_before = optimizer.read_bytes()
+    pattern = rb"(private const CONTEXT_SHA256 = ')[a-f0-9]{64}"
+    if len(re.findall(pattern, optimizer_before)) != 1:
+        raise RuntimeError('One exact Pub Crawl optimizer context binding required')
+    optimizer_after = re.sub(pattern, lambda m: m[1] + digest, optimizer_before)
+    outputs = {context: after, producer: producer_after, cover: cover_after,
+               optimizer: optimizer_after}
     changed = [p.relative_to(ROOT).as_posix() for p, body in outputs.items() if p.read_bytes() != body]
     if check and changed:
         raise RuntimeError('Regenerate staging source bindings: ' + ', '.join(changed))

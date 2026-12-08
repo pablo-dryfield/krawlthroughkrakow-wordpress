@@ -682,29 +682,29 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 94,
-        "LCP": 2331.563,
-        "FCP": 1600.563,
-        "TBT": 244.99999999999977,
+        "score": 91,
+        "LCP": 2047.426,
+        "FCP": 1569.5445,
+        "TBT": 310,
         "CLS": 0,
-        "bytes": 494220,
-        "benchmark": 1996.5
+        "bytes": 475539,
+        "benchmark": 2091.5
       },
       "desktop": {
         "score": 100,
-        "LCP": 779.6580000000001,
-        "FCP": 440.379,
-        "TBT": 6.499999999999943,
+        "LCP": 658.452,
+        "FCP": 563.1085,
+        "TBT": 12.5,
         "CLS": 0,
-        "bytes": 600376,
-        "benchmark": 2080.5
+        "bytes": 605438,
+        "benchmark": 2000
       },
       "seoAcceptance": {
         "passed": true,
         "scope": "Fresh25public documents and19native responses preserve original status, intended staging noindex, canonical/title/description/headings/structured data/forms and decoded product JSON. No production/account/ranking certification.",
         "evidence": "MODAL-NATIVE-HTTP.json / MODAL-PUBLIC-DOCUMENTS-AFTER.json"
       },
-      "verifiedDelivery": 156,
+      "verifiedDelivery": 157,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -713,9 +713,9 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Fresh mobile score94 and TBT245ms still miss95/200ms aims; LCP2.332s and CLS0 pass.",
-        "Returning necessary-only mobile LCP3.315s/TBT322ms/score87 still miss aims; matched controls and CPU indices vary.",
-        "All slower/native samples remain. Source PR/main closure, supported-platform cases and the full Linux production protocol remain pending. No field/ranking/conversion or universal-speed certification."
+        "Mobile medianTBT310ms exceeds200ms and score91 is below95; LCP2.047426s/CLS0 meet absolute aims.",
+        "Sevenof8 Home-relative checks pass; mobile LCP exceeds Home+200ms by218.159ms. Original before LCP1.684504s is faster than final; preceding85 median2.459969s is slower. All48 visits/CPU/provider/control variation remain.",
+        "Final-source Linux PR/main checks and complete offline production protocol remain pending. No field/ranking/conversion or universal-speed certification."
       ],
       "latestMeasuredAttempt": {
         "localRun": "pubcrawl-high-cover-native-labs",
@@ -5945,7 +5945,493 @@
         "earlierFakeBookingViewsRemainSourceBound": 20,
         "combinedReportSHA256": "8133ec6e1023af4ed2e5bab8e2000fcfa42c4a1898fb7174bfe2aa734af76aca"
       },
-      "currentFreshCohort": "Twelve native no-saved-choice staging visits, unchanged maintained runner; separate from necessary-only returning before/after."
+      "currentFreshCohort": "Twelve native no-saved-choice staging visits, unchanged maintained runner; separate from necessary-only returning before/after.",
+      "retainedMeasurementContexts": [
+        {
+          "delivery": 156,
+          "mobile": {
+            "score": 94,
+            "LCP": 2331.563,
+            "FCP": 1600.563,
+            "TBT": 244.99999999999977,
+            "CLS": 0,
+            "bytes": 494220,
+            "benchmark": 1996.5
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 779.6580000000001,
+            "FCP": 440.379,
+            "TBT": 6.499999999999943,
+            "CLS": 0,
+            "bytes": 600376,
+            "benchmark": 2080.5
+          },
+          "context": "Prior delivery156 fresh no-choice metrics, preserved separately from current necessary-only returning campaign cohort."
+        }
+      ],
+      "measurementContext": "Necessary-only returning choice plus exact synthetic tracked query; three interleaved Home/Pub pairs per device, empty asset cache, all SDK bodies and slower samples retained. Staging only. Fresh delivery156 metrics retained separately.",
+      "latestNativeReturningMeasuredAttempt": {
+        "applicationCommit": "86c0fa3d8f63aebdf9ece8f8db60a397e6fffedc",
+        "medians": {
+          "mobile-home": {
+            "score": 83,
+            "LCP": 1629.267,
+            "FCP": 1459.267,
+            "TBT": 606.3510000000001,
+            "CLS": 0,
+            "bytes": 492581,
+            "benchmark": 1807.5
+          },
+          "mobile-page": {
+            "score": 91,
+            "LCP": 2047.426,
+            "FCP": 1569.5445,
+            "TBT": 310,
+            "CLS": 0,
+            "bytes": 475539,
+            "benchmark": 2091.5
+          },
+          "desktop-home": {
+            "score": 100,
+            "LCP": 805.413,
+            "FCP": 403.413,
+            "TBT": 34.5,
+            "CLS": 0.008148911179698216,
+            "bytes": 721829,
+            "benchmark": 2048.5
+          },
+          "desktop-page": {
+            "score": 100,
+            "LCP": 658.452,
+            "FCP": 563.1085,
+            "TBT": 12.5,
+            "CLS": 0,
+            "bytes": 605438,
+            "benchmark": 2000
+          }
+        },
+        "allNativeVisits": 48,
+        "relativeChecks": [
+          {
+            "device": "mobile",
+            "metric": "LCP",
+            "pass": false
+          },
+          {
+            "device": "mobile",
+            "metric": "TBT",
+            "pass": true
+          },
+          {
+            "device": "mobile",
+            "metric": "CLS",
+            "pass": true
+          },
+          {
+            "device": "mobile",
+            "metric": "score",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "LCP",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "TBT",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "CLS",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "score",
+            "pass": true
+          }
+        ],
+        "absoluteMobileAims": {
+          "LCP": true,
+          "TBT": false,
+          "CLS": true,
+          "score": false
+        },
+        "cohorts": [
+          {
+            "folder": "returning-cache-native-before-v1",
+            "reportSHA256": "8617a831b8eb4060c3e25b18da01851a7474605307d83859dad45d69f52b6481",
+            "rawRows": 12,
+            "rawMetricAndMedianChecks": 112,
+            "medians": {
+              "mobile-home": {
+                "score": 89,
+                "LCP": 1697.204,
+                "FCP": 1579.55,
+                "TBT": 407.7439999999999,
+                "CLS": 0,
+                "bytes": 494313,
+                "benchmark": 1737.5
+              },
+              "mobile-page": {
+                "score": 90,
+                "LCP": 1684.504,
+                "FCP": 1636.659,
+                "TBT": 331,
+                "CLS": 0,
+                "bytes": 485032,
+                "benchmark": 1822
+              },
+              "desktop-home": {
+                "score": 99,
+                "LCP": 936.5150000000002,
+                "FCP": 592.008,
+                "TBT": 57,
+                "CLS": 0.008148911179698216,
+                "bytes": 721976,
+                "benchmark": 1754
+              },
+              "desktop-page": {
+                "score": 98,
+                "LCP": 598.286,
+                "FCP": 483.4115,
+                "TBT": 15.5,
+                "CLS": 0,
+                "bytes": 602079,
+                "benchmark": 1905
+              }
+            },
+            "relativeChecks": [
+              {
+                "device": "mobile",
+                "metric": "LCP",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "score",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "LCP",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "score",
+                "pass": true
+              }
+            ],
+            "absoluteMobileAims": {
+              "LCP": true,
+              "TBT": false,
+              "CLS": true,
+              "score": false
+            }
+          },
+          {
+            "folder": "returning-cache-native-after-v1",
+            "reportSHA256": "5a297747fa39e570b0cdfe85a2c5fe473b5b2f02ca1ff769205dc687a3877bf9",
+            "rawRows": 12,
+            "rawMetricAndMedianChecks": 112,
+            "medians": {
+              "mobile-home": {
+                "score": 89,
+                "LCP": 2101.434,
+                "FCP": 1912.3100000000002,
+                "TBT": 405.4690000000003,
+                "CLS": 0,
+                "bytes": 494380,
+                "benchmark": 2071
+              },
+              "mobile-page": {
+                "score": 91,
+                "LCP": 2912.796,
+                "FCP": 1739.333,
+                "TBT": 255.33649999999943,
+                "CLS": 0,
+                "bytes": 494509,
+                "benchmark": 2089
+              },
+              "desktop-home": {
+                "score": 99,
+                "LCP": 916.07,
+                "FCP": 487.14900000000006,
+                "TBT": 7,
+                "CLS": 0.003619989447436009,
+                "bytes": 721809,
+                "benchmark": 2059
+              },
+              "desktop-page": {
+                "score": 99,
+                "LCP": 847.8495,
+                "FCP": 459.3455,
+                "TBT": 10,
+                "CLS": 0,
+                "bytes": 610269,
+                "benchmark": 2044.5
+              }
+            },
+            "relativeChecks": [
+              {
+                "device": "mobile",
+                "metric": "LCP",
+                "pass": false
+              },
+              {
+                "device": "mobile",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "score",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "LCP",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "score",
+                "pass": true
+              }
+            ],
+            "absoluteMobileAims": {
+              "LCP": false,
+              "TBT": false,
+              "CLS": true,
+              "score": false
+            }
+          },
+          {
+            "folder": "pub-optimizer-native-after-v1",
+            "reportSHA256": "9931118a802a7eb5292a289cefae91e576ea27897dcd513dfb7ae42e621edbfa",
+            "rawRows": 12,
+            "rawMetricAndMedianChecks": 112,
+            "medians": {
+              "mobile-home": {
+                "score": 92,
+                "LCP": 2142.4039999999995,
+                "FCP": 1519.8519999999999,
+                "TBT": 236.3800000000001,
+                "CLS": 0,
+                "bytes": 494339,
+                "benchmark": 2076.5
+              },
+              "mobile-page": {
+                "score": 88,
+                "LCP": 2459.969,
+                "FCP": 1562.846,
+                "TBT": 191.03999999999974,
+                "CLS": 0,
+                "bytes": 500531,
+                "benchmark": 2074
+              },
+              "desktop-home": {
+                "score": 96,
+                "LCP": 1281.293,
+                "FCP": 795.664,
+                "TBT": 28,
+                "CLS": 0.008148911179698216,
+                "bytes": 721910,
+                "benchmark": 2058
+              },
+              "desktop-page": {
+                "score": 99,
+                "LCP": 788.3355,
+                "FCP": 464.506,
+                "TBT": 1,
+                "CLS": 0,
+                "bytes": 605684,
+                "benchmark": 2035.5
+              }
+            },
+            "relativeChecks": [
+              {
+                "device": "mobile",
+                "metric": "LCP",
+                "pass": false
+              },
+              {
+                "device": "mobile",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "score",
+                "pass": false
+              },
+              {
+                "device": "desktop",
+                "metric": "LCP",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "score",
+                "pass": true
+              }
+            ],
+            "absoluteMobileAims": {
+              "LCP": true,
+              "TBT": true,
+              "CLS": true,
+              "score": false
+            }
+          },
+          {
+            "folder": "pub-beacon-only-native-after-v1",
+            "reportSHA256": "9262a8d6709a4e8863ddbcc8d4d4e8b5c05d68e660fa26cbb6d8a7384315fc03",
+            "rawRows": 12,
+            "rawMetricAndMedianChecks": 112,
+            "medians": {
+              "mobile-home": {
+                "score": 83,
+                "LCP": 1629.267,
+                "FCP": 1459.267,
+                "TBT": 606.3510000000001,
+                "CLS": 0,
+                "bytes": 492581,
+                "benchmark": 1807.5
+              },
+              "mobile-page": {
+                "score": 91,
+                "LCP": 2047.426,
+                "FCP": 1569.5445,
+                "TBT": 310,
+                "CLS": 0,
+                "bytes": 475539,
+                "benchmark": 2091.5
+              },
+              "desktop-home": {
+                "score": 100,
+                "LCP": 805.413,
+                "FCP": 403.413,
+                "TBT": 34.5,
+                "CLS": 0.008148911179698216,
+                "bytes": 721829,
+                "benchmark": 2048.5
+              },
+              "desktop-page": {
+                "score": 100,
+                "LCP": 658.452,
+                "FCP": 563.1085,
+                "TBT": 12.5,
+                "CLS": 0,
+                "bytes": 605438,
+                "benchmark": 2000
+              }
+            },
+            "relativeChecks": [
+              {
+                "device": "mobile",
+                "metric": "LCP",
+                "pass": false
+              },
+              {
+                "device": "mobile",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "mobile",
+                "metric": "score",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "LCP",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "TBT",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "CLS",
+                "pass": true
+              },
+              {
+                "device": "desktop",
+                "metric": "score",
+                "pass": true
+              }
+            ],
+            "absoluteMobileAims": {
+              "LCP": true,
+              "TBT": false,
+              "CLS": true,
+              "score": false
+            }
+          }
+        ],
+        "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-RETURNING-NATIVE-DELIVERY.md"
+      }
     },
     {
       "url": "https://krawlthroughkrakow.com/store2/nye-pub-crawl-32/",
@@ -12326,7 +12812,7 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 43,
+  "stagingDeliveriesInProgramme": 44,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
     "sourceCommit": "ded21b424b773fe9a59d409d0617331de5bd5049",
@@ -12387,10 +12873,10 @@
     "returningVisitorPresentationVerified": true
   },
   "currentLocalStudy": {
-    "branch": "codex/pub-crawl-returning-visitors-20261208",
-    "base": "0ab97c30ac07f5e86c0992ed8f4d5cd2843b7239",
-    "scope": "Returning-visitor PHP/browser candidate privately verified, not installed:74 views,62 Node,47 Python with4 Windows symlink qualifications. Actual session confirmation startup corrected; full business callbacks/classic/styles/fonts retained. Native WordPress/config/staging/latency/full CI pending. Current gateway retained. Full0/143.",
-    "evidence": "PUB-CRAWL-RETURNING-VISITORS-CANDIDATE.md"
+    "branch": "codex/pub-crawl-mobile-startup-20261208",
+    "applicationCommit": "86c0fa3d8f63aebdf9ece8f8db60a397e6fffedc",
+    "scope": "Verified staging returning native-cache component157; full-route remains false. Final-source normal PR/main CI pending. Continue measured Pub Crawl blocking/relative LCP, thenNYE/all remaining routes.",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-RETURNING-NATIVE-DELIVERY.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -12520,7 +13006,8 @@
     "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-pub-crawl-returning-20261208",
     "componentAccepted": true,
     "routeAccepted": false,
-    "sourceClosurePending": true,
+    "sourceClosurePending": false,
+    "sourceClosureEvidence": "PUB-CRAWL-RETURNING-VISITORS-SOURCE-CLOSURE.md",
     "nativeConfigSHA256": "6a682624dcbb265c0ce35dfc3910f18ab9e848c7b60b8847219640e697b7c99d",
     "returningBefore": {
       "mobile-home": {
@@ -12644,5 +13131,489 @@
     "httpAndJSONPairs": 19,
     "earlierFakeBookingViewsRemainSourceBound": 20,
     "combinedReportSHA256": "8133ec6e1023af4ed2e5bab8e2000fcfa42c4a1898fb7174bfe2aa734af76aca"
+  },
+  "pubCrawlNativeReturningDelivery": {
+    "delivery": 157,
+    "applicationCommit": "86c0fa3d8f63aebdf9ece8f8db60a397e6fffedc",
+    "componentAccepted": true,
+    "routeAccepted": false,
+    "sourceClosurePending": true,
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-RETURNING-NATIVE-DELIVERY.md",
+    "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-pub-crawl-returning-20261208",
+    "nativeConfigSHA256": "ee1bd89d3ff56588b28d1331e1a81186d6d445649527c014bd4c15eb79a27b94",
+    "targets": {
+      "ktk-staging-campaign-cache-context.php": "2d43b96505d9660a6ba50e4ca98ef400f20adeda9ef377940e0dc9ebc1ece257",
+      "ktk-staging-campaign-cache.php": "e9eabb5f447adcffc1603ff56631a144874a511d61d74b1f16858d01e9e8e342",
+      "ktk-staging-product-cover-preload.php": "764315142c6718c04624275ece56a29ab32d9be805bff2d7c526d024b6b06807",
+      "ktk-staging-pub-native-optimizers.php": "a526cfdbfb3f5cef7cb8e68e92dd909766a66b111d10be39ec643377239c2e08"
+    },
+    "currentCohort": {
+      "folder": "pub-beacon-only-native-after-v1",
+      "reportSHA256": "9262a8d6709a4e8863ddbcc8d4d4e8b5c05d68e660fa26cbb6d8a7384315fc03",
+      "rawRows": 12,
+      "rawMetricAndMedianChecks": 112,
+      "medians": {
+        "mobile-home": {
+          "score": 83,
+          "LCP": 1629.267,
+          "FCP": 1459.267,
+          "TBT": 606.3510000000001,
+          "CLS": 0,
+          "bytes": 492581,
+          "benchmark": 1807.5
+        },
+        "mobile-page": {
+          "score": 91,
+          "LCP": 2047.426,
+          "FCP": 1569.5445,
+          "TBT": 310,
+          "CLS": 0,
+          "bytes": 475539,
+          "benchmark": 2091.5
+        },
+        "desktop-home": {
+          "score": 100,
+          "LCP": 805.413,
+          "FCP": 403.413,
+          "TBT": 34.5,
+          "CLS": 0.008148911179698216,
+          "bytes": 721829,
+          "benchmark": 2048.5
+        },
+        "desktop-page": {
+          "score": 100,
+          "LCP": 658.452,
+          "FCP": 563.1085,
+          "TBT": 12.5,
+          "CLS": 0,
+          "bytes": 605438,
+          "benchmark": 2000
+        }
+      },
+      "relativeChecks": [
+        {
+          "device": "mobile",
+          "metric": "LCP",
+          "pass": false
+        },
+        {
+          "device": "mobile",
+          "metric": "TBT",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "CLS",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "score",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "LCP",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "TBT",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "CLS",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "score",
+          "pass": true
+        }
+      ],
+      "absoluteMobileAims": {
+        "LCP": true,
+        "TBT": false,
+        "CLS": true,
+        "score": false
+      }
+    },
+    "allCohorts": [
+      {
+        "folder": "returning-cache-native-before-v1",
+        "reportSHA256": "8617a831b8eb4060c3e25b18da01851a7474605307d83859dad45d69f52b6481",
+        "rawRows": 12,
+        "rawMetricAndMedianChecks": 112,
+        "medians": {
+          "mobile-home": {
+            "score": 89,
+            "LCP": 1697.204,
+            "FCP": 1579.55,
+            "TBT": 407.7439999999999,
+            "CLS": 0,
+            "bytes": 494313,
+            "benchmark": 1737.5
+          },
+          "mobile-page": {
+            "score": 90,
+            "LCP": 1684.504,
+            "FCP": 1636.659,
+            "TBT": 331,
+            "CLS": 0,
+            "bytes": 485032,
+            "benchmark": 1822
+          },
+          "desktop-home": {
+            "score": 99,
+            "LCP": 936.5150000000002,
+            "FCP": 592.008,
+            "TBT": 57,
+            "CLS": 0.008148911179698216,
+            "bytes": 721976,
+            "benchmark": 1754
+          },
+          "desktop-page": {
+            "score": 98,
+            "LCP": 598.286,
+            "FCP": 483.4115,
+            "TBT": 15.5,
+            "CLS": 0,
+            "bytes": 602079,
+            "benchmark": 1905
+          }
+        },
+        "relativeChecks": [
+          {
+            "device": "mobile",
+            "metric": "LCP",
+            "pass": true
+          },
+          {
+            "device": "mobile",
+            "metric": "TBT",
+            "pass": true
+          },
+          {
+            "device": "mobile",
+            "metric": "CLS",
+            "pass": true
+          },
+          {
+            "device": "mobile",
+            "metric": "score",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "LCP",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "TBT",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "CLS",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "score",
+            "pass": true
+          }
+        ],
+        "absoluteMobileAims": {
+          "LCP": true,
+          "TBT": false,
+          "CLS": true,
+          "score": false
+        }
+      },
+      {
+        "folder": "returning-cache-native-after-v1",
+        "reportSHA256": "5a297747fa39e570b0cdfe85a2c5fe473b5b2f02ca1ff769205dc687a3877bf9",
+        "rawRows": 12,
+        "rawMetricAndMedianChecks": 112,
+        "medians": {
+          "mobile-home": {
+            "score": 89,
+            "LCP": 2101.434,
+            "FCP": 1912.3100000000002,
+            "TBT": 405.4690000000003,
+            "CLS": 0,
+            "bytes": 494380,
+            "benchmark": 2071
+          },
+          "mobile-page": {
+            "score": 91,
+            "LCP": 2912.796,
+            "FCP": 1739.333,
+            "TBT": 255.33649999999943,
+            "CLS": 0,
+            "bytes": 494509,
+            "benchmark": 2089
+          },
+          "desktop-home": {
+            "score": 99,
+            "LCP": 916.07,
+            "FCP": 487.14900000000006,
+            "TBT": 7,
+            "CLS": 0.003619989447436009,
+            "bytes": 721809,
+            "benchmark": 2059
+          },
+          "desktop-page": {
+            "score": 99,
+            "LCP": 847.8495,
+            "FCP": 459.3455,
+            "TBT": 10,
+            "CLS": 0,
+            "bytes": 610269,
+            "benchmark": 2044.5
+          }
+        },
+        "relativeChecks": [
+          {
+            "device": "mobile",
+            "metric": "LCP",
+            "pass": false
+          },
+          {
+            "device": "mobile",
+            "metric": "TBT",
+            "pass": true
+          },
+          {
+            "device": "mobile",
+            "metric": "CLS",
+            "pass": true
+          },
+          {
+            "device": "mobile",
+            "metric": "score",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "LCP",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "TBT",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "CLS",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "score",
+            "pass": true
+          }
+        ],
+        "absoluteMobileAims": {
+          "LCP": false,
+          "TBT": false,
+          "CLS": true,
+          "score": false
+        }
+      },
+      {
+        "folder": "pub-optimizer-native-after-v1",
+        "reportSHA256": "9931118a802a7eb5292a289cefae91e576ea27897dcd513dfb7ae42e621edbfa",
+        "rawRows": 12,
+        "rawMetricAndMedianChecks": 112,
+        "medians": {
+          "mobile-home": {
+            "score": 92,
+            "LCP": 2142.4039999999995,
+            "FCP": 1519.8519999999999,
+            "TBT": 236.3800000000001,
+            "CLS": 0,
+            "bytes": 494339,
+            "benchmark": 2076.5
+          },
+          "mobile-page": {
+            "score": 88,
+            "LCP": 2459.969,
+            "FCP": 1562.846,
+            "TBT": 191.03999999999974,
+            "CLS": 0,
+            "bytes": 500531,
+            "benchmark": 2074
+          },
+          "desktop-home": {
+            "score": 96,
+            "LCP": 1281.293,
+            "FCP": 795.664,
+            "TBT": 28,
+            "CLS": 0.008148911179698216,
+            "bytes": 721910,
+            "benchmark": 2058
+          },
+          "desktop-page": {
+            "score": 99,
+            "LCP": 788.3355,
+            "FCP": 464.506,
+            "TBT": 1,
+            "CLS": 0,
+            "bytes": 605684,
+            "benchmark": 2035.5
+          }
+        },
+        "relativeChecks": [
+          {
+            "device": "mobile",
+            "metric": "LCP",
+            "pass": false
+          },
+          {
+            "device": "mobile",
+            "metric": "TBT",
+            "pass": true
+          },
+          {
+            "device": "mobile",
+            "metric": "CLS",
+            "pass": true
+          },
+          {
+            "device": "mobile",
+            "metric": "score",
+            "pass": false
+          },
+          {
+            "device": "desktop",
+            "metric": "LCP",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "TBT",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "CLS",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "score",
+            "pass": true
+          }
+        ],
+        "absoluteMobileAims": {
+          "LCP": true,
+          "TBT": true,
+          "CLS": true,
+          "score": false
+        }
+      },
+      {
+        "folder": "pub-beacon-only-native-after-v1",
+        "reportSHA256": "9262a8d6709a4e8863ddbcc8d4d4e8b5c05d68e660fa26cbb6d8a7384315fc03",
+        "rawRows": 12,
+        "rawMetricAndMedianChecks": 112,
+        "medians": {
+          "mobile-home": {
+            "score": 83,
+            "LCP": 1629.267,
+            "FCP": 1459.267,
+            "TBT": 606.3510000000001,
+            "CLS": 0,
+            "bytes": 492581,
+            "benchmark": 1807.5
+          },
+          "mobile-page": {
+            "score": 91,
+            "LCP": 2047.426,
+            "FCP": 1569.5445,
+            "TBT": 310,
+            "CLS": 0,
+            "bytes": 475539,
+            "benchmark": 2091.5
+          },
+          "desktop-home": {
+            "score": 100,
+            "LCP": 805.413,
+            "FCP": 403.413,
+            "TBT": 34.5,
+            "CLS": 0.008148911179698216,
+            "bytes": 721829,
+            "benchmark": 2048.5
+          },
+          "desktop-page": {
+            "score": 100,
+            "LCP": 658.452,
+            "FCP": 563.1085,
+            "TBT": 12.5,
+            "CLS": 0,
+            "bytes": 605438,
+            "benchmark": 2000
+          }
+        },
+        "relativeChecks": [
+          {
+            "device": "mobile",
+            "metric": "LCP",
+            "pass": false
+          },
+          {
+            "device": "mobile",
+            "metric": "TBT",
+            "pass": true
+          },
+          {
+            "device": "mobile",
+            "metric": "CLS",
+            "pass": true
+          },
+          {
+            "device": "mobile",
+            "metric": "score",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "LCP",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "TBT",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "CLS",
+            "pass": true
+          },
+          {
+            "device": "desktop",
+            "metric": "score",
+            "pass": true
+          }
+        ],
+        "absoluteMobileAims": {
+          "LCP": true,
+          "TBT": false,
+          "CLS": true,
+          "score": false
+        }
+      }
+    ],
+    "actualBrowserViews": 28,
+    "cleanGETs": 16,
+    "warmedHits": 8,
+    "productionChanged": false,
+    "report": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\report-pub-crawl-native-returning-v13b.html",
+    "reportSHA256": "4419de33f5f421726ce438ddb99ef63b229683c4166bb88e7af5a266471dfd42"
   }
 }

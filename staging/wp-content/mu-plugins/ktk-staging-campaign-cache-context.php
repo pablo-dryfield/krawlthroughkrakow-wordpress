@@ -40,3 +40,34 @@ function ktk_staging_campaign_cache_query_allowed($server,$get,$cookies,$post) {
  foreach(explode('&',$raw)as$pair){$item=explode('=',$pair,2);$key=$item[0];if(count($item)!==2||!in_array($key,$keys,true)||array_key_exists($key,$decoded))return false;$value=urldecode($item[1]);if(strlen($value)>1024||preg_match('/[\x00-\x1f\x7f]/',$value)||preg_match('//u',$value)!==1)return false;$decoded[$key]=$value;}
  ksort($get,SORT_STRING);ksort($decoded,SORT_STRING);return $get===$decoded;
 }
+
+/** Private response reuse only: never generate a cache file for these requests. */
+function ktk_staging_saved_campaign_cache_request_allowed($server,$get,$cookies,$post) {
+ if(!ktk_staging_campaign_cache_context_ready()||!is_array($server)||!is_array($cookies)||!$cookies||headers_sent())return false;
+ foreach(array('DONOTCACHEPAGE','DOING_AJAX','REST_REQUEST','WP_ADMIN')as$flag){if(defined($flag)&&constant($flag))return false;}
+ foreach(array('HTTP_IF_MODIFIED_SINCE','HTTP_IF_NONE_MATCH','HTTP_IF_MATCH','HTTP_IF_UNMODIFIED_SINCE','HTTP_RANGE','HTTP_IF_RANGE')as$key){if(($server[$key]??'')!=='')return false;}
+ $native=dirname(__DIR__).'/plugins/wp-rocket/inc/classes/Buffer/class-cache.php';
+ if(!is_file($native)||is_link($native)||hash_file('sha256',$native)!=='d9ce4b99b0843c10536fd04e049bf3c98b99013f819e96f9ea69fc04fc5a1ca4')return false;
+ $file=dirname(__DIR__).'/plugins/ktk-storefront/includes/class-ktk-storefront-saved-browser-context.php';
+ if(!is_file($file)||is_link($file)||hash_file('sha256',$file)!=='d1c88be8a6f5e66156b3ed44e4397f349755fd3327ddf67c0cf769af670c4f43')return false;
+ if(!class_exists('KTK_Storefront_Saved_Browser_Context',false))require_once $file;
+ if(!class_exists('KTK_Storefront_Saved_Browser_Context',false)||(new ReflectionClass('KTK_Storefront_Saved_Browser_Context'))->getFileName()!==realpath($file))return false;
+ if(!KTK_Storefront_Saved_Browser_Context::allows($server,$get,$cookies,$post))return false;
+ // Validate the same public attribution syntax on a copy; no request global changes.
+ $public=$server;unset($public['HTTP_COOKIE']);
+ return ktk_staging_campaign_cache_query_allowed($public,$get,array(),$post);
+}
+function ktk_staging_saved_campaign_disable_generation($allowed) { return false; }
+function ktk_staging_saved_campaign_private_response() {
+ if(headers_sent()||(defined('DONOTCACHEPAGE')&&DONOTCACHEPAGE!==true)||!function_exists('add_filter')||!function_exists('has_filter'))return false;
+ add_filter('do_rocket_generate_caching_files','ktk_staging_saved_campaign_disable_generation',PHP_INT_MAX);
+ if(has_filter('do_rocket_generate_caching_files','ktk_staging_saved_campaign_disable_generation')!==PHP_INT_MAX)return false;
+ if(!defined('DONOTCACHEPAGE'))define('DONOTCACHEPAGE',true);
+ if(DONOTCACHEPAGE!==true)return false;
+ header('Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private');
+ header('CDN-Cache-Control: no-store');
+ header('Cloudflare-CDN-Cache-Control: no-store');
+ header('Expires: Wed, 11 Jan 1984 05:00:00 GMT');
+ header('Vary: Cookie',false);
+ return true;
+}

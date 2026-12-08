@@ -1,6 +1,6 @@
 # Returning visitors retain the optimized Pub Crawl presentation
 
-Verified staging component, 8 December 2026. **Pub Crawl remains unfinished.** This delivery improves recognized anonymous returning/campaign visits while preserving the original private/unknown fallback, booking intent, pricing, forms, functional consent and Ads attribution. Production is unchanged. Consolidated source PR/main closure remains pending.
+Verified staging component, 8 December 2026. **Pub Crawl remains unfinished.** This delivery improves recognized anonymous returning/campaign visits while preserving the original private/unknown fallback, booking intent, pricing, forms, functional consent and Ads attribution. Production is unchanged. Consolidated PR/main source closure is [verified](PUB-CRAWL-RETURNING-VISITORS-SOURCE-CLOSURE.md).
 
 ## Behavior and exact application
 

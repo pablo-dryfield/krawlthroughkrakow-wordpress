@@ -1,3 +1,37 @@
+# 8 December 2026: native returning-cache component verified; Pub Crawl stays open
+
+[Staging delivery157](PUB-CRAWL-RETURNING-NATIVE-DELIVERY.md) verifies private/no-store native-index reuse, public request-time optimizer scope and precise optional-detector removal while preserving native styles/hints, frontend/booking/consent/attribution and production. All48 native visits remain: latest mobile91/LCP2.047426s/TBT310ms/CLS0,desktop100. Mobile blocking/score and Home-relative LCP still fail; original before LCP1.684504s is faster than final. The four screenshot pairs are exact; installed/normal-clean/cold/SEO/provider witnesses pass. Broader99 style regression and every failed/slower observation remain. Both roadmaps238/157staging/12production/172records/programme44/full0of143,115queued/28partial. Current combined reportv13b retains every previous byte and passes actual390/1440 visual review. Finish consolidated final-source normal PR/main CI, then continue Pub Crawl beforeNYE and all routes. All original protected/retained/discarded boundaries remain.
+
+# 8 December 2026: returning-cache candidate integrated locally
+
+[The local returning-cache candidate](PUB-CRAWL-RETURNING-CACHE-CANDIDATE.md) passes38 actual browser views,34 final native-protocol cases and36 focused repository tests (3 explicit Windows symlink skips). It reuses the existing public Pub Crawl index for recognised anonymous-cookie/ad_id requests while retaining private/no-store responses and explicitly blocking generation after a miss, including the native override hook. All client/source body inputs, booking/consent/attribution, original request globals and production stay protected. Earlier incomplete miss/fixture/auditor observations remain; no unsafe prototype was installed.
+
+Only three maintained MU files change locally, plus the test fixture/contracts. Native fragment replacement, full offline/source checks, fresh staging/production/retention preflight, before/after native timing, missing-index/regeneration/invalidation and guarded staging acceptance remain. The existing v12 combined report remains dated prior evidence until its next update is verified. Both roadmaps stay237/156 staging/12 production/171 records/programme43/full0of143,115 queued/28 partial. Continue Pub Crawl before NYE and all routes; all original protected/retained/discarded boundaries remain.
+
+# 8 December 2026: CSS rejected; returning-cache prototype passes local protocol
+
+[The style/calibration and returning-cache study](PUB-CRAWL-STYLE-AND-RETURNING-CACHE-DIAGNOSTICS.md) retains24 speed samples,24 accepted JS/no-JS views,eight trusted first-focus visits and every failure. CSS deferral delays mobile LCP160ms and saves only17ms blocking; its unchanged gate fails and it remains unadopted. The codec comparison calibrates private measurements, not live speed.
+
+Fresh selected native reads identify the recognised-cookie/ad_id origin gap. A private extension passes27 actual loopback native-protocol cases, reusing exact public indexes with private/no-store responses and cache generation disabled. Full browser/consent/WordPress/business, canonical and native staging/timing acceptance remain pending. Report v12 preserves every v11 byte and passes actual390/1440 screenshot review. Both roadmap counts remain237/156 staging/12 production/171 records/programme43/full0of143;115 queued/28 partial. No application/hosting/account/production change. Continue Pub Crawl before NYE and all public pages; all original protected/retained/discarded boundaries remain.
+
+# 8 December 2026: private startup scheduling and compression diagnostics
+
+[Two further scheduling hypotheses](PUB-CRAWL-STARTUP-SCHEDULING-DIAGNOSTICS.md) remain unshipped. Low-priority modulepreload improves mobile median LCP309ms but increases blocking130ms; a separate hydration task worsens mobile LCP55ms and blocking118ms. All24 timing samples/224 independently recomputed values,40 new default/provider views and46 real-source startup cases remain. Neither failed gate is waived. No application or hosting change is made.
+
+Removing duplicate font preload markup offers a large Gzip-only saving but negligible or negative Brotli savings; current fonts/preloads remain. A source-invertible private Brotli-document fixture passes53 protocol checks/five invalid-codec refusals and4 actual browser comparisons with exact pixels/full246-country booking/consent. It is a measurement foundation, not a new speed or delivery result. The combined private report v11 retains every preceding report byte and passes actual390/1440 screenshot review. Both roadmaps remain237/156 staging/12 production/171 records/programme43/full0of143;115 queued individually/28 partial. Pub Crawl remains first before NYE and all public routes, with all protected/retained/discarded boundaries preserved.
+
+# Catalog startup and navigation studies remain unshipped
+
+[Two catalog code-split studies](PUB-CRAWL-CATALOG-STARTUP-DIAGNOSTICS.md) retain24 load/16 click visits,224 independently recomputed load values and all mixed/slower results. The parallel loader passes62 functional views and fixes the extra serial network round trip, but its blocking median misses the preset initial condition. The next prepared test adds a low-priority modulepreload with an exact head inverse; current modules and protected behavior remain. Report v10 preserves every prior byte and passes actual mobile/desktop review. No native delivery or count changes; Pub Crawl stays first.
+
+# Pub Crawl SDK diagnostics closed without adoption
+
+See [the three SDK studies](PUB-CRAWL-SDK-DIAGNOSTICS.md):36 raw visits,336 independently recomputed metric/median values,12 default functional views and20 codec boundary cases. All alternatives miss their preset timing conditions and remain unshipped. Non-persisting Cloudflare validation changes no rules; the combined report v9 preserves the preceding report and passes actual mobile/desktop visual review. Next investigate catalog-only code present in the exact deployed product entry. All delivery/route counts and protected behavior remain unchanged; Pub Crawl stays first.
+
+# Returning Pub Crawl source closure verified
+
+PR202 and main checks are independently accepted; see [source closure](PUB-CRAWL-RETURNING-VISITORS-SOURCE-CLOSURE.md). Roadmap counts and the qualified native timing results remain unchanged. The new private initial-CSS study is unadopted.
+
 # Returning visitors: verified staging component156
 
 See [the returning-visitor delivery](PUB-CRAWL-RETURNING-VISITORS-DELIVERY.md). Fresh mobile94/2.332s/245ms/CLS0; returning mobile87/3.315s/322ms/CLS0; desktop100. All36 visits and slower samples remain, with changing controls/CPU and no full-route acceptance. Programme43; full0/143. Normal source closure remains pending. Earlier records below retain their dated scopes.
