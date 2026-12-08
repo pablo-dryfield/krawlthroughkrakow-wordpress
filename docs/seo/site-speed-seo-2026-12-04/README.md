@@ -1,3 +1,9 @@
+[Current combined HTML report](C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204/report-pub-crawl-source-closure-v14b.html). It retains every previous accepted report byte; the new chapter includes12 startup rows,8 click rows,4 render-diagnostic medians and four recovery screenshots. Actual390/1440 review passes.
+
+# Pub Crawl native-cache source closure verified
+
+PR203/main checks and genuine full-case artifacts are accepted; see [source closure](PUB-CRAWL-NATIVE-SOURCE-CLOSURE.md). Both roadmap counts and native performance gaps remain. Subsequent catalogue/preload experiments are rejected and unshipped.
+
 # 8 December 2026: native returning-cache component verified; Pub Crawl stays open
 
 [Staging delivery157](PUB-CRAWL-RETURNING-NATIVE-DELIVERY.md) verifies private/no-store native-index reuse, public request-time optimizer scope and precise optional-detector removal while preserving native styles/hints, frontend/booking/consent/attribution and production. All48 native visits remain: latest mobile91/LCP2.047426s/TBT310ms/CLS0,desktop100. Mobile blocking/score and Home-relative LCP still fail; original before LCP1.684504s is faster than final. The four screenshot pairs are exact; installed/normal-clean/cold/SEO/provider witnesses pass. Broader99 style regression and every failed/slower observation remain. Both roadmaps238/157staging/12production/172records/programme44/full0of143,115queued/28partial. Current combined reportv13b retains every previous byte and passes actual390/1440 visual review. Finish consolidated final-source normal PR/main CI, then continue Pub Crawl beforeNYE and all routes. All original protected/retained/discarded boundaries remain.
