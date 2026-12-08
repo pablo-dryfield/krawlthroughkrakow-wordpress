@@ -16,8 +16,10 @@ class FormsFixtureRegistry {
 function wp_scripts(){return $GLOBALS['registry'];}
 function wp_script_is($handle,$state){return in_array($handle,$GLOBALS['registry']->queue,true);}
 function wp_dequeue_script($handle){$GLOBALS['registry']->queue=array_values(array_diff($GLOBALS['registry']->queue,array($handle)));}
+function wp_json_encode($value){return json_encode($value,JSON_THROW_ON_ERROR);}
 $cases=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR);$rows=array();
 foreach($cases as $case){
+    $flag=new ReflectionProperty(KTK_Storefront::class,'empty_product_forms_dequeued');$flag->setValue(null,false);
     $GLOBALS['case']=$case;$raw=$case['raw']??'';$slug=$case['slug']??'pub-crawl-28';
     $_SERVER=array_merge(array('HTTP_HOST'=>'krawlthroughkrakow.com','REQUEST_METHOD'=>'GET','REQUEST_URI'=>'/staging/store2/'.$slug.'/'.($raw!==''?'?'.$raw:''),'QUERY_STRING'=>$raw),$case['server']??array());
     parse_str($raw,$_GET);$_GET=array_map('addslashes',$_GET);$_POST=$case['post']??array();$_COOKIE=$case['cookies']??array();
@@ -34,7 +36,22 @@ foreach($cases as $case){
     $before=serialize(array($_SERVER,$_GET,$_POST,$_COOKIE,$GLOBALS['query'],$registry->registered));
     $queue=$registry->queue;KTK_Storefront::dequeue_empty_product_forms();$once=$registry->queue;
     KTK_Storefront::dequeue_empty_product_forms();
-    $rows[]=array('removed'=>in_array('iubenda-forms',$queue,true)&&!in_array('iubenda-forms',$once,true),'queue'=>$once,
+    $row=array('removed'=>in_array('iubenda-forms',$queue,true)&&!in_array('iubenda-forms',$once,true),'queue'=>$once,
         'idempotent'=>$once===$registry->queue,'registrationsAndInputsExact'=>$before===serialize(array($_SERVER,$_GET,$_POST,$_COOKIE,$GLOBALS['query'],$registry->registered)));
+    if($case['footer']??false){
+        $data='var iubConsParams = '.wp_json_encode(array('api_key'=>str_repeat('x',32),'log_level'=>'error','logger'=>'console','send_from_local_storage_at_load'=>'true')).';';
+        $registry->registered['iubenda-cons-cdn']=(object)array('src'=>'//cdn.iubenda.com/cons/iubenda_cons.js','ver'=>'3.13.8','deps'=>array(),'extra'=>array('group'=>1));
+        $registry->registered['iubenda-cons']=(object)array('src'=>'https://krawlthroughkrakow.com/staging/wp-content/plugins/iubenda-cookie-law-solution/assets/js/cons.js','ver'=>'3.13.8','deps'=>array(),'extra'=>array('data'=>$data,'group'=>1));
+        foreach($case['footerAsset']??array()as$handle=>$changes)foreach($changes as$key=>$value)$registry->registered[$handle]->$key=$value;
+        if($case['lateNonempty']??false)$registry->registered['iubenda-forms']->extra['data']='var iubFormParams = ["real-form"];';
+        if($case['lateConsumer']??false)$registry->registered['another-consumer']->deps=array('iubenda-cons');
+        $handles=$case['handles']??array('ktk-storefront','iubenda-cons-cdn','iubenda-cons');
+        $registry->registered['ktk-storefront']=(object)array('deps'=>array());
+        $state=serialize(array($registry->registered,$registry->queue,$_SERVER,$_GET,$_POST,$_COOKIE));
+        $filtered=KTK_Storefront::filter_empty_product_consent_scripts($handles);
+        $row['footer']=array('before'=>$handles,'after'=>$filtered,'idempotent'=>KTK_Storefront::filter_empty_product_consent_scripts($filtered)===$filtered,
+            'stateExact'=>$state===serialize(array($registry->registered,$registry->queue,$_SERVER,$_GET,$_POST,$_COOKIE)));
+    }
+    $rows[]=$row;
 }
 echo json_encode(array('rows'=>$rows,'requests'=>$GLOBALS['requests'],'transients'=>$GLOBALS['transients']),JSON_THROW_ON_ERROR);

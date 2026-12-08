@@ -39,6 +39,36 @@ test('nonempty or changed integration and unavailable consent retain all origina
   {queue:['ktk-storefront','iubenda-forms','iubenda-cons-cdn']},{queue:['ktk-storefront','iubenda-forms','iubenda-cons']}];
  for(const raw of ['','gclid=fixture'])for(const row of forms(cases.map(c=>({...c,raw}))))assert(!row.removed);
 });
+test('known empty integration also omits its two late footer transports without rewriting registries or queues',()=>{
+ for(const raw of ['','gclid=fixture','utm_source=google&ad_id=9876543210123456789']){
+  const [row]=forms([{raw,footer:true}]);assert(row.removed);assert.deepEqual(row.footer.after,['ktk-storefront']);assert(row.footer.stateExact&&row.footer.idempotent);
+ }
+});
+test('late real forms, dependency consumers, unknown metadata and protected contexts retain every footer handle',()=>{
+ const cases=[{lateNonempty:true},{lateConsumer:true,handles:['ktk-storefront','iubenda-cons-cdn','another-consumer','iubenda-cons']},
+  {handles:['ktk-storefront','iubenda-forms','iubenda-cons-cdn','iubenda-cons']},{handles:['ktk-storefront','iubenda-cons']},
+  {handles:['ktk-storefront','iubenda-cons-cdn','iubenda-cons','iubenda-cons']},{handles:[{},'iubenda-cons-cdn','iubenda-cons']},
+  {footerAsset:{'iubenda-cons-cdn':{ver:'unknown'}}},{footerAsset:{'iubenda-cons':{deps:['another-consumer']}}},
+  {footerAsset:{'iubenda-cons':{extra:{group:1,data:'window.unreviewed=true;'}}}},
+  {footerAsset:{'iubenda-cons-cdn':{extra:{group:1,after:['unreviewed();']}}}},
+  {cookies:{saved:'1'}},{server:{HTTP_AUTHORIZATION:'0'}},{slug:'nye-pub-crawl-32'},{home:'https://krawlthroughkrakow.com/'}];
+ for(const row of forms(cases.map(c=>({raw:'gclid=fixture',footer:true,...c})))){
+  assert.deepEqual(row.footer.after,row.footer.before);assert(row.footer.stateExact&&row.footer.idempotent);
+ }
+});
+test('changed or executable late configuration cannot be treated as the known empty transport',()=>{
+ const defaults={api_key:'x'.repeat(32),log_level:'error',logger:'console',send_from_local_storage_at_load:'true'};
+ const params=[{...defaults,api_key:'x'.repeat(31)},{...defaults,api_key:'<'.repeat(32)},
+  {...defaults,log_level:'debug'},{...defaults,logger:'remote'},{...defaults,send_from_local_storage_at_load:true},
+  {...defaults,another_form:true},null,[]];
+ const data=params.map(value=>'var iubConsParams = '+JSON.stringify(value)+';');
+ data.push('var iubConsParams = '+JSON.stringify(defaults)+'; unreviewed();',
+  'var iubConsParams = '+JSON.stringify(defaults).replace('{','{"api_key":"duplicate",')+';',
+  'var iubConsParams = '+JSON.stringify(defaults,null,2)+';');
+ for(const row of forms(data.map(data=>({raw:'ad_id=fixture',footer:true,footerAsset:{'iubenda-cons':{extra:{group:1,data}}}})))){
+  assert.deepEqual(row.footer.after,row.footer.before);assert(row.footer.stateExact);
+ }
+});
 test('all supported attribution aliases retain raw globals and share the Pub Crawl presentation/module decision',()=>{
  const cases=keys.map(key=>({raw:key+'=fixture%20value'}));
  cases.push({raw:'utm_source=google&utm_medium=cpc&utm_term=pub+crawl&ad_id=123&gclid=synthetic-fixture'},

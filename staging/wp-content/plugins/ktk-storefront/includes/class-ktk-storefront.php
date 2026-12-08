@@ -16,6 +16,7 @@ final class KTK_Storefront {
 	const STAGING_GA4_MEASUREMENT_ID = 'G-83YXQK49KB';
 	private static $missing_products = array();
 	private static $public_product_policies = array();
+	private static $empty_product_forms_dequeued = false;
 
 	public static function boot() {
 		self::register_meta_ordering();
@@ -31,6 +32,7 @@ final class KTK_Storefront {
 		add_filter( 'do_rocket_lazyload', array( __CLASS__, 'product_native_lazyload' ) );
 		add_filter( 'do_rocket_lazyload_iframes', array( __CLASS__, 'product_native_lazyload' ) );
 		add_filter( 'script_loader_src', array( __CLASS__, 'catalog_jquery_src' ), 10, 2 );
+		add_filter( 'print_scripts_array', array( __CLASS__, 'filter_empty_product_consent_scripts' ) );
 		add_filter( 'script_loader_tag', array( __CLASS__, 'product_module_script_tag' ), 10, 3 );
 		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
 		add_action( 'wp_head', array( __CLASS__, 'output_clarity_consent_bridge' ), 0 );
@@ -738,7 +740,52 @@ final class KTK_Storefront {
 			// Keep every registration and dependency intact. WordPress still resolves
 			// jQuery, or this integration, if another queued script depends on it.
 			wp_dequeue_script( 'iubenda-forms' );
+			self::$empty_product_forms_dequeued = true;
 		} catch ( Throwable $error ) { return; }
+	}
+
+	/** The empty integration's two transports are registered later, during the footer. */
+	public static function filter_empty_product_consent_scripts( $handles ) {
+		try {
+			if ( ! self::$empty_product_forms_dequeued || ! is_array( $handles ) || count( $handles ) > 256
+				|| ! class_exists( 'KTK_Storefront_Catalog_View' ) || ! KTK_Storefront_Catalog_View::product_presentation_eligible()
+				|| (string) get_query_var( 'ktk_storefront_path' ) !== 'pub-crawl-28'
+				|| ! defined( 'KTK_FIRST_PARTY_CONSENT' ) || KTK_FIRST_PARTY_CONSENT !== true
+				|| ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready()
+				|| ! function_exists( 'wp_scripts' ) || ! function_exists( 'wp_json_encode' ) ) { return $handles; }
+			foreach ( $handles as $handle ) { if ( ! is_string( $handle ) ) { return $handles; } }
+			$targets = array( 'iubenda-cons-cdn', 'iubenda-cons' );
+			if ( count( array_intersect( $handles, $targets ) ) !== 2 || in_array( 'iubenda-forms', $handles, true ) ) { return $handles; }
+			$registry = wp_scripts();
+			if ( ! is_object( $registry ) || ! method_exists( $registry, 'get_data' ) ) { return $handles; }
+			$forms = $registry->registered['iubenda-forms'] ?? null;
+			if ( ! is_object( $forms ) || $forms->src !== 'https://krawlthroughkrakow.com/staging/wp-content/plugins/iubenda-cookie-law-solution/assets/js/frontend.js'
+				|| $forms->ver !== '3.13.8' || $forms->deps !== array( 'jquery' )
+				|| ! hash_equals( '34ecdaa23163aa9a347f8041142738946e71f21b92beb830dd246212d3e819cf', hash( 'sha256', (string) $registry->get_data( 'iubenda-forms', 'data' ) ) ) ) { return $handles; }
+			$form_extra = (array) $forms->extra; $form_keys = array_keys( $form_extra ); sort( $form_keys, SORT_STRING );
+			if ( $form_keys !== array( 'data', 'group' ) || ! in_array( $form_extra['group'], array( 0, 1 ), true ) ) { return $handles; }
+			foreach ( array( 'iubenda-cons-cdn' => '//cdn.iubenda.com/cons/iubenda_cons.js',
+				'iubenda-cons' => 'https://krawlthroughkrakow.com/staging/wp-content/plugins/iubenda-cookie-law-solution/assets/js/cons.js' ) as $handle => $src ) {
+				$node = $registry->registered[$handle] ?? null;
+				if ( ! is_object( $node ) || $node->src !== $src || $node->ver !== '3.13.8' || $node->deps !== array() ) { return $handles; }
+				$extra = (array) $node->extra; $keys = array_keys( $extra ); sort( $keys, SORT_STRING );
+				if ( $keys !== ( $handle === 'iubenda-cons' ? array( 'data', 'group' ) : array( 'group' ) ) || ( $extra['group'] ?? null ) !== 1 ) { return $handles; }
+			}
+			$data = $registry->get_data( 'iubenda-cons', 'data' ); $prefix = 'var iubConsParams = ';
+			if ( ! is_string( $data ) || strlen( $data ) > 2048 || ! str_starts_with( $data, $prefix ) || ! str_ends_with( $data, ';' ) ) { return $handles; }
+			$params = json_decode( substr( $data, strlen( $prefix ), -1 ), true, 16, JSON_THROW_ON_ERROR );
+			if ( ! is_array( $params ) || array_keys( $params ) !== array( 'api_key', 'log_level', 'logger', 'send_from_local_storage_at_load' )
+				|| ! is_string( $params['api_key'] ) || ! preg_match( '/^[A-Za-z0-9]{32}$/D', $params['api_key'] )
+				|| $params['log_level'] !== 'error' || $params['logger'] !== 'console' || $params['send_from_local_storage_at_load'] !== 'true'
+				|| $data !== $prefix . wp_json_encode( $params ) . ';' ) { return $handles; }
+			// A queued dependency consumer keeps the entire original list. Registrations,
+			// queues, inline data and native dependency resolution are never rewritten.
+			foreach ( $handles as $handle ) {
+				if ( ! is_string( $handle ) || ! isset( $registry->registered[$handle] ) ) { return $handles; }
+				if ( ! in_array( $handle, $targets, true ) && array_intersect( (array) $registry->registered[$handle]->deps, $targets ) ) { return $handles; }
+			}
+			return array_values( array_diff( $handles, $targets ) );
+		} catch ( Throwable $error ) { return $handles; }
 	}
 
 	private static function dequeue_unused_asset_group( $registry, $type ) {
