@@ -682,29 +682,29 @@
         "schemaJSONValid": true
       },
       "mobile": {
-        "score": 86,
-        "LCP": 3321.3239999999996,
-        "FCP": 1608.0069999999998,
-        "TBT": 269,
+        "score": 85,
+        "LCP": 3326.068,
+        "FCP": 1586.068,
+        "TBT": 309,
         "CLS": 0,
-        "bytes": 504193,
-        "benchmark": 1887.5
+        "bytes": 493706,
+        "benchmark": 1812
       },
       "desktop": {
-        "score": 100,
-        "LCP": 800.6139999999999,
-        "FCP": 415.831,
-        "TBT": 13.999999999999943,
+        "score": 99,
+        "LCP": 829.4190000000001,
+        "FCP": 394.379,
+        "TBT": 11.000000000000057,
         "CLS": 0,
-        "bytes": 614209,
-        "benchmark": 1895.5
+        "bytes": 623507,
+        "benchmark": 1908.5
       },
       "seoAcceptance": {
         "passed": true,
         "scope": "Fresh25public documents and19native responses preserve original status, intended staging noindex, canonical/title/description/headings/structured data/forms and decoded product JSON. No production/account/ranking certification.",
         "evidence": "MODAL-NATIVE-HTTP.json / MODAL-PUBLIC-DOCUMENTS-AFTER.json"
       },
-      "verifiedDelivery": 153,
+      "verifiedDelivery": 154,
       "baselineCohort": {
         "run": 47450891604,
         "sourceCommit": "4e32e8f0e3f4022ddc4feb14f0c3f3c97af31ae9",
@@ -713,10 +713,10 @@
       },
       "performanceAccepted": false,
       "performanceGaps": [
-        "Native mobile median LCP3.321324s exceeds2.5s aim; TBT269ms exceeds200ms and score86 misses95. CLS0 passes.",
-        "Sevenof8 Home-relative checks pass; mobile LCP misses the homepage allowance. All raw samples, chronological/provider/cache/machine differences remain.",
-        "ad_id origin headers approximately1.157s; saved cookies retain original classic/jQuery fallback.",
-        "Consolidated current source PR/main closure and combined-report delivery presentation remain."
+        "Native clean mobile LCP3.326068s exceeds2.5s, TBT309ms exceeds200ms, score85 misses95; CLS0 passes. Seven/eight Home-relative checks pass.",
+        "Cold first-generation headers1.262s mobile/1.232s desktop; private/saved-cookie classic fallback remains. Eligible tracked native warm headers improve in matched samples without caching any tracking values.",
+        "Clean timings/downloads vary with machine/provider/network controls; frontend unchanged, no source-only causal claim. All24 native clean lab visits retained.",
+        "Consolidated current source PR/main checks remain pending; full route acceptance false."
       ],
       "latestMeasuredAttempt": {
         "ciRun": 47616071447,
@@ -2699,7 +2699,7 @@
       },
       "stagingTrialCommit": "341f00d6f5571a518cbd08e0fa1ef6ba9e8c40d6",
       "performanceRun": null,
-      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-CAMPAIGN-HEAD-DELIVERY.md",
+      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-NATIVE-CACHE-DELIVERY.md",
       "guardedStartupDelivery": {
         "delivery": 149,
         "sourceCommit": "88b15dffd79787e1a7c5883fbbcf33e3e57aa9a6",
@@ -2921,7 +2921,7 @@
           "scope": null
         }
       },
-      "scope": "Verified component delivery; full route acceptance remains false. Native cache/query/head/dependency consistency and consent/booking compatibility proven; native mobile gaps retained.",
+      "scope": "Verified native-cache component delivery; mobile LCP/blocking/score and cold/private gaps retain full-route rejection. No production/account write or field/ranking/conversion claim.",
       "thumbnailRecoveryDelivery": {
         "delivery": 150,
         "sourceCommit": "ee4512392f6bd24599e602f61514d575b56cfd4b",
@@ -5518,6 +5518,56 @@
         "nativeColdResponses": 8,
         "labRows": 12,
         "fullRouteAccepted": false
+      },
+      "nativeCachePrevious": {
+        "mobile": {
+          "score": 86,
+          "LCP": 3321.3239999999996,
+          "FCP": 1608.0069999999998,
+          "TBT": 269,
+          "CLS": 0,
+          "bytes": 504193,
+          "benchmark": 1887.5
+        },
+        "desktop": {
+          "score": 100,
+          "LCP": 800.6139999999999,
+          "FCP": 415.831,
+          "TBT": 13.999999999999943,
+          "CLS": 0,
+          "bytes": 614209,
+          "benchmark": 1895.5
+        },
+        "verifiedDelivery": 153,
+        "performanceGaps": [
+          "Native mobile median LCP3.321324s exceeds2.5s aim; TBT269ms exceeds200ms and score86 misses95. CLS0 passes.",
+          "Sevenof8 Home-relative checks pass; mobile LCP misses the homepage allowance. All raw samples, chronological/provider/cache/machine differences remain.",
+          "ad_id origin headers approximately1.157s; saved cookies retain original classic/jQuery fallback.",
+          "Consolidated current source PR/main closure and combined-report delivery presentation remain."
+        ],
+        "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-CAMPAIGN-HEAD-DELIVERY.md"
+      },
+      "nativeCacheDelivery": {
+        "delivery": 154,
+        "sourceApplication": "91be283a05490f1df63894f92358dc6fc2f2b3b1",
+        "sourceOperator": "e0c792c6c65e2ac4598c2a4d10af8a6d3cc4626a",
+        "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-NATIVE-CACHE-DELIVERY.md",
+        "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\resume-20261205\\product-head-followup-20261207\\campaign-origin-study-v1",
+        "trackedHeaderBeforeAfterMs": {
+          "mobile": [
+            1148.9886999988812,
+            222.07090000301832
+          ],
+          "desktop": [
+            992.1877000015229,
+            147.47039999929257
+          ]
+        },
+        "coldHTTPResponses": 22,
+        "postColdBrowserViews": 12,
+        "providerViews": 16,
+        "fullySimulatedBookingViews": 20,
+        "sourceClosurePending": true
       }
     },
     {
@@ -11899,7 +11949,7 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 40,
+  "stagingDeliveriesInProgramme": 41,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
     "sourceCommit": "341f00d6f5571a518cbd08e0fa1ef6ba9e8c40d6",
@@ -11915,7 +11965,7 @@
     "catalogueJSONCacheEnabled": false,
     "productAPICacheRules": 9,
     "originalSevenRulesPreserved": true,
-    "lastVerifiedDelivery": 153,
+    "lastVerifiedDelivery": 154,
     "originalAirportCoverHeadVerified": true,
     "storeOptionalConsentFontReuseVerified": true,
     "storeCatalogueOptionalAVIFVerified": true,
@@ -11924,13 +11974,35 @@
     "pubCrawlAVIFThumbnailDerivatives": 26,
     "nyeResponsiveEffortVariants": 42,
     "nyeNativeOriginalAssetsRetained": 128,
-    "pubCrawlCampaignHeadVerified": true
+    "pubCrawlCampaignHeadVerified": true,
+    "pubCrawlNativeCampaignCacheVerified": {
+      "delivery": 154,
+      "sourceApplication": "91be283a05490f1df63894f92358dc6fc2f2b3b1",
+      "sourceOperator": "e0c792c6c65e2ac4598c2a4d10af8a6d3cc4626a",
+      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-NATIVE-CACHE-DELIVERY.md",
+      "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\resume-20261205\\product-head-followup-20261207\\campaign-origin-study-v1",
+      "trackedHeaderBeforeAfterMs": {
+        "mobile": [
+          1148.9886999988812,
+          222.07090000301832
+        ],
+        "desktop": [
+          992.1877000015229,
+          147.47039999929257
+        ]
+      },
+      "coldHTTPResponses": 22,
+      "postColdBrowserViews": 12,
+      "providerViews": 16,
+      "fullySimulatedBookingViews": 20,
+      "sourceClosurePending": true
+    }
   },
   "currentLocalStudy": {
-    "branch": "codex/product-tracking-presentation-20261207",
-    "base": "4a51c5305f839f4ca60cb6708fab11638a7d8ec6",
-    "scope": "Current cumulative campaign/head candidate is staging-verified as153. Source PR/main closure and further mobile/origin optimization remain; no production/full-route acceptance.",
-    "evidence": "PRODUCT-CAMPAIGN-HEAD-LOCAL.md"
+    "branch": "codex/pub-crawl-native-campaign-cache-20261208",
+    "base": "bcc98c00a1e56364c6732eaf371e1347b5a90a94",
+    "scope": "Native cache component staging-verified as154. Consolidated source closure and mobile/cold/private optimization remain; no production/full-route acceptance.",
+    "evidence": "PUB-CRAWL-NATIVE-CACHE-DELIVERY.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -11938,5 +12010,14 @@
     "prRun": 47927677748,
     "mainRun": 47931639983,
     "verified": true
+  },
+  "pubCrawlCampaignHeadSourceClosure": {
+    "pr": 199,
+    "merge": "bcc98c00a1e56364c6732eaf371e1347b5a90a94",
+    "prRun": 47961125120,
+    "mainRun": 47964133034,
+    "tree": "9f4a85550daee4ff03f96671f25acdabadafab6d",
+    "verified": true,
+    "evidence": "PUB-CRAWL-CAMPAIGN-SOURCE-CLOSURE.md"
   }
 }
