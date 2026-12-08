@@ -1,3 +1,9 @@
+# 8 December 2026: CSS rejected; returning-cache prototype passes local protocol
+
+[The style/calibration and returning-cache study](PUB-CRAWL-STYLE-AND-RETURNING-CACHE-DIAGNOSTICS.md) retains24 speed samples,24 accepted JS/no-JS views,eight trusted first-focus visits and every failure. CSS deferral delays mobile LCP160ms and saves only17ms blocking; its unchanged gate fails and it remains unadopted. The codec comparison calibrates private measurements, not live speed.
+
+Fresh selected native reads identify the recognised-cookie/ad_id origin gap. A private extension passes27 actual loopback native-protocol cases, reusing exact public indexes with private/no-store responses and cache generation disabled. Full browser/consent/WordPress/business, canonical and native staging/timing acceptance remain pending. Report v12 preserves every v11 byte and passes actual390/1440 screenshot review. Both roadmap counts remain237/156 staging/12 production/171 records/programme43/full0of143;115 queued/28 partial. No application/hosting/account/production change. Continue Pub Crawl before NYE and all public pages; all original protected/retained/discarded boundaries remain.
+
 # 8 December 2026: private startup scheduling and compression diagnostics
 
 [Two further scheduling hypotheses](PUB-CRAWL-STARTUP-SCHEDULING-DIAGNOSTICS.md) remain unshipped. Low-priority modulepreload improves mobile median LCP309ms but increases blocking130ms; a separate hydration task worsens mobile LCP55ms and blocking118ms. All24 timing samples/224 independently recomputed values,40 new default/provider views and46 real-source startup cases remain. Neither failed gate is waived. No application or hosting change is made.
