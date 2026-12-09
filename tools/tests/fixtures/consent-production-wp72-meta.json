@@ -1,0 +1,6 @@
+{
+  "body": "FacebookSignal.init({\"held\":false,\"ajaxUrl\":\"https:\\/\\/krawlthroughkrakow.com\\/wp-admin\\/admin-ajax.php\",\"releaseAction\":\"fbpix_release_signals\",\"pixelId\":\"1018986598176189\",\"attribution\":{},\"capig\":\"1\"});FacebookSignal.initPixel(\"1018986598176189\",{},{\"agent\":\"wordpress_0-7.2-5.2.2\",\"includeCapiIntegration\":true});",
+  "productionSHA256": "494a1d354374260fc1bbd6597188ff9eaede92d4bf9224101357f948ec41fbc7",
+  "stagingSHA256": "84afe61b99dd3817add137c24a30c88d25aef62514410a4e559b52da57f986d6",
+  "scope": "Observed public WordPress7.2 / Meta5.2.2 initializer; only the AJAX environment URL differs from the accepted staging body."
+}

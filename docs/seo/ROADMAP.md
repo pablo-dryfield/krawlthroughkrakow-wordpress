@@ -6,7 +6,7 @@ Updated: 2026-12-09 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 ## Where We Are
 
-**Current work:** Complete consolidated PR/main source checks, then the explicitly authorised narrow How to Join production promotion. Production forms/runtime must remain exact. NYE information baseline98/100 is retained; the latest unchanged production NYE product is94/100 and still misses the mobile target. Continue only the three owner-scoped pages. Original40 criteria/eight historical batches, other-route inventory, D08, medical hold, discarded checks and retained data keep their scopes..
+**Current work:** Keep working on the three owner-scoped pages. Close the production WordPress7.2 compatibility source checks, then restore normal cold-response consent and retry only the verified How to Join promotion. NYE information retains its98/100 baseline; NYE product retains its latest unchanged production94/100 gap. All three new NYE head-loading trials are rejected, restored and excluded from production; all slower samples and recovery data remain. Production release12 /staging delivery159 /174 records remain unchanged; no new successful release,96-100 target or field/ranking/conversion acceptance is claimed. Other pages, original40 criteria/eight batches, D08, medical hold and owner-discarded checks retain their scopes..
 
 **Verified foundation milestones:** 7. **Website production releases in this plan:** 12. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
@@ -16,7 +16,7 @@ Updated: 2026-12-09 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision240 adds verified staging How to Join component159. Its99/100 lab result, exact three-file cohort and original NYE rollback are verified; source closure and production promotion remain pending. Historical whole-site full acceptance stays0/143; current owner scope is only three pages and NYE product retains a mobile score gap.
+Revision240 counters remain: sourcePR205/main are closed, NYE trials rejected/restored, and the attempted How to Join promotion is restored after a latent WordPress7.2 consent compatibility gap. The exact production counterpart fix is locally verified; normal source CI and live retry remain. No new delivery is counted.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |

@@ -46,6 +46,35 @@ test('Production HTML keeps form roots and refuses protected requests',async()=>
  const gtm=execFileSync('php',['-r','define("ABSPATH",__DIR__);function home_url($p){return "https://krawlthroughkrakow.com/";}function is_admin(){return false;}function add_filter(...$a){}function add_action(...$a){}function esc_js($v){return $v;}$_SERVER["HTTP_HOST"]="krawlthroughkrakow.com";require $argv[1];ktk_site_gtm_head();',mu+'ktk-site-integrations.php'],{encoding:'utf8'});
  await writeFile(temp+'/fixture.html',fixture.replace('</head>',loader+gtm+'</head>'));const out=JSON.parse(execFileSync('php',[root+'/tools/tests/test_production_performance_variants.php',bundle,temp+'/fixture.html'],{encoding:'utf8'}));assert(out.passed);assert(out.checks>=25);
 });
+
+test('Current production WP7.2 Meta body retains the complete consent panel and exact agent',async()=>{
+ const native=JSON.parse(await readFile(root+'/tools/tests/fixtures/consent-production-wp72-meta.json','utf8'));
+ assert.equal(sha(native.body),native.productionSHA256);
+ assert.equal(sha(native.body.replace('com\\/wp-admin','com\\/staging\\/wp-admin')),native.stagingSHA256);
+ let fixture=(await readFile(root+'/tools/tests/fixtures/consent-current.html','utf8')).replaceAll('krawlthroughkrakow.com/staging/','krawlthroughkrakow.com/').replaceAll('cache/min/1/staging/wp-content/','cache/min/1/wp-content/').replaceAll('com\\/staging\\/','com\\/');
+ const initializers=[...fixture.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map(m=>m[1]).filter(b=>b.includes('FacebookSignal.initPixel('));assert.equal(initializers.length,1);
+ fixture=exact(fixture,initializers[0],native.body);
+ const loader='<script id="ktk-clarity-loader" class="_iub_cs_skip">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z9d5iuilvn");</script>';
+ const gtm=execFileSync('php',['-r','define("ABSPATH",__DIR__);function home_url($p){return "https://krawlthroughkrakow.com/";}function is_admin(){return false;}function add_filter(...$a){}function add_action(...$a){}function esc_js($v){return $v;}$_SERVER["HTTP_HOST"]="krawlthroughkrakow.com";require $argv[1];ktk_site_gtm_head();',mu+'ktk-site-integrations.php'],{encoding:'utf8'});
+ fixture=fixture.replace('</head>',loader+gtm+'</head>');const input=temp+'/wp72-production.html',output=temp+'/wp72-production-output.html';await writeFile(input,fixture);
+ const result=JSON.parse(execFileSync('php',[root+'/tools/tests/test_production_performance_variants.php',bundle,input,output],{encoding:'utf8'}));assert(result.passed);
+ const transformed=await readFile(output,'utf8');assert(transformed.includes(native.body));assert(!transformed.includes('id="ktk-consent-recovery"'));
+ const php=(await readFile(bundle+'/ktk-consent.php','utf8'));assert(php.includes(native.productionSHA256));assert(!php.includes(native.stagingSHA256));
+ for(const [index,body]of [native.body.replace('wordpress_0-7.2-5.2.2','wordpress_0-7.2.1-5.2.2'),native.body.replace('"held":false','"held":true'),native.body.replace('1018986598176189','1018986598176188')].entries()){
+  assert.notEqual(body,native.body);const file=temp+'/wp72-unknown-'+index+'.html',out=temp+'/wp72-unknown-'+index+'-output.html';await writeFile(file,exact(fixture,native.body,body));
+  assert.throws(()=>execFileSync('php',[root+'/tools/tests/test_production_performance_variants.php',bundle,file,out],{encoding:'utf8',stdio:['pipe','pipe','pipe']}));
+  const denied=await readFile(out,'utf8');assert(denied.includes('id="ktk-consent-recovery"'));assert(!denied.includes('id="ktk-consent-bootstrap"'));
+ }
+ const group=JSON.parse(await readFile(root+'/tools/tests/fixtures/consent-production-wp72-group.json','utf8'));
+ assert.equal(sha(group.body),group.productionSHA256);assert.equal(sha(group.body.replace('com\\/wp-admin','com\\/staging\\/wp-admin')),group.stagingSHA256);
+ const known=new Set(['31bd4b0882dd13a90dab3b1fb9795f645979fa959e17f5873865fe1a5f9f912c',native.productionSHA256,'b74c94c8bb401c0ae9c115b6e730ab422d27476cb0f4a5ebe7ce51b39f75f41d']);let replaced=0;
+ const calls=[...fixture.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map(m=>m[1]).filter(body=>known.has(sha(body)));
+ assert.deepEqual(calls.map(sha),[...known]);assert.equal(calls.join(''),group.body,'Grouped body preserves the three exact calls and their order');
+ const grouped=fixture.replace(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi,(tag,body)=>{if(!known.has(sha(body)))return tag;return replaced++===0?'<script type="text/plain" data-iub-purposes="5" data-ktk-meta-ordering="v1">'+group.body+'</script>':'';});assert.equal(replaced,3);
+ const groupInput=temp+'/wp72-production-group.html',groupOutput=temp+'/wp72-production-group-output.html';await writeFile(groupInput,grouped);
+ assert(JSON.parse(execFileSync('php',[root+'/tools/tests/test_production_performance_variants.php',bundle,groupInput,groupOutput],{encoding:'utf8'})).passed);
+ const groupHTML=await readFile(groupOutput,'utf8');assert(groupHTML.includes(group.body));assert(!groupHTML.includes('id="ktk-consent-recovery"'));assert(php.includes(group.productionSHA256));assert(!php.includes(group.stagingSHA256));
+});
 test('Only legacy redirect environment changes; test GA4 and SSR pilot guards remain exact',async()=>{
  const source=await readFile(root+'/staging/wp-content/plugins/ktk-storefront/includes/class-ktk-storefront.php','utf8'),candidate=productionStorefront(source);
  const a=source.indexOf('\tpublic static function retired_staging_store_destination('),b=source.indexOf('\n\tpublic static function redirect_retired_staging_store()',a);

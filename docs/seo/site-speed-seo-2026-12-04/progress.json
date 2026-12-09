@@ -13106,14 +13106,10 @@
     "preparedPresentationInstalledDefinition": "Both the superseded inline-consent/font-preload experiment and the failed three-style-removal component are absent. Six accepted WordPress 7.2 compatibility sources and native configuration stay exact."
   },
   "currentLocalStudy": {
-    "branch": "codex/pub-crawl-returning-labs-20261209",
-    "applicationCommit": "143ab6e099d119b749879dfe5dfdbc46d61e9f3f",
-    "scope": "PR204/main source closure verified without a hosting replay. New current first-visit and true warm analytics-repeat baselines retain explicit mobile gaps. Critical font split and earlier commerce design rejected; distinct separate lazy commerce route rejected and unshipped. No new installed application or full-route acceptance. Continue Pub Crawl first; preserve all original evidence and boundaries.",
-    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-TRUE-RETURNING-BASELINE.md",
-    "baseCommit": "18e4bd02f0c97a16fb0c5ba8ef58bb1be5f590aa",
-    "report": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\report-pub-crawl-true-returning-v27.html",
-    "reportSHA256": "6cd97fcf7507f4773dc8b6609a5a3591433b28b41880ec6b08c8d7527835f7ba",
-    "reportVisualVerified": true
+    "kind": "production-wp72-consent-compatibility",
+    "status": "local_verified_source_ci_pending",
+    "scope": "Exact production counterparts of already verified staging initializer/group; no new staging application or production delivery accepted",
+    "proof": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-wp72-php-candidate-v1\\PROOF.json"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -15157,7 +15153,7 @@
     "otherRoutesExcludedFromCurrentGoal": true,
     "historicalInventoryPreserved": true,
     "pubCrawlPrototypeParkedAndExcluded": true,
-    "status": "how_to_join_staging_verified_nye_product_mobile_gap",
+    "status": "production_compatibility_fix_pending",
     "stagingAccepted": [
       "/about-us/how-to-join/"
     ],
@@ -15209,8 +15205,19 @@
     "warmHITs": 9,
     "labCI": 48305190318,
     "privateAcceptance": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\STAGING-ACCEPTANCE-v1.json",
-    "production": "authorised after source closure; pending",
-    "sourceClosure": "pending",
+    "production": "attempt fully restored to original2850-file cohort; current-version consent compatibility required before retry",
+    "sourceClosure": {
+      "status": "closed",
+      "pr": 205,
+      "prCI": 48310197335,
+      "mainCI": 48315113705,
+      "mainCommit": "03f2509ac029fab19f1d7268970a6f69f55bab73",
+      "tree": "2422e3384286b8e9e004b1193f1510196b2319b9",
+      "offlineCases": 1491,
+      "qualifiedLinuxSkips": 21,
+      "separateWindowsCases": 45,
+      "actualFullProductionHTTPRollbackProtocolPerRun": 1
+    },
     "fullHistoricalRouteAcceptanceUnchanged": true
   },
   "nyeModuleWithdrawal20261209": {
@@ -15225,5 +15232,58 @@
     "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\nye-withdrawal-v1",
     "productionWrites": 0,
     "timingResult": "Final candidate94/100 in CI,84/99 on the local Windows cohort; all slower samples retained. No accepted speed delivery."
+  },
+  "currentLocalStudyHistory": [
+    {
+      "branch": "codex/pub-crawl-returning-labs-20261209",
+      "applicationCommit": "143ab6e099d119b749879dfe5dfdbc46d61e9f3f",
+      "scope": "PR204/main source closure verified without a hosting replay. New current first-visit and true warm analytics-repeat baselines retain explicit mobile gaps. Critical font split and earlier commerce design rejected; distinct separate lazy commerce route rejected and unshipped. No new installed application or full-route acceptance. Continue Pub Crawl first; preserve all original evidence and boundaries.",
+      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-TRUE-RETURNING-BASELINE.md",
+      "baseCommit": "18e4bd02f0c97a16fb0c5ba8ef58bb1be5f590aa",
+      "report": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\report-pub-crawl-true-returning-v27.html",
+      "reportSHA256": "6cd97fcf7507f4773dc8b6609a5a3591433b28b41880ec6b08c8d7527835f7ba",
+      "reportVisualVerified": true
+    }
+  ],
+  "productionColdConsentWP72Gap20261209": {
+    "status": "local_verified_normal_source_ci_pending",
+    "originalProductionFilesRestored": 2850,
+    "newDeliveryAccepted": false,
+    "originalRendererAlsoReproducesRecovery": true,
+    "nativeInitializer": "494a1d354374260fc1bbd6597188ff9eaede92d4bf9224101357f948ec41fbc7",
+    "nativeGroup": "882e19fdcc3057bab19b7c01ac8564ef3646b8b1148ec8b80b2091ae998601dc",
+    "nativePHPSHA256Before": "d96b696b2db78dd3480886d75804385eed733b9d6add3b1512bd550b96bafffa",
+    "nativePHPSHA256Candidate": "6c05209eba92c9cef4b23eab14b7a6f9ff071abe25f2c441bb43cf4b89d122b7",
+    "completeOtherByteInverse": true,
+    "recoveryEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\PRODUCTION-RECOVERY-ACCEPTANCE.json",
+    "formsControllerConsentAssetsAndAccountsUnchanged": true
+  },
+  "nyeHeadTrials20261209": {
+    "status": "all_rejected_and_restored",
+    "independentHint": {
+      "ci": 48319941338,
+      "mobile": 94,
+      "desktop": 100
+    },
+    "exactConsentStyles": {
+      "ci": 48326723017,
+      "mobile": 94,
+      "desktop": 93
+    },
+    "earlyViewportHint": {
+      "ci": 48329639350,
+      "mobile": 80,
+      "desktop": 100,
+      "mobileLCPMilliseconds": 3673.9575,
+      "mobileTBTMilliseconds": 395.5895,
+      "mobileCLS": 0,
+      "cpuBenchmark": 2519.5,
+      "unchangedHomeMobileScore": 94
+    },
+    "all12VisitsAnd112ValuesPerCohortRetained": true,
+    "unchangedTimingRetries": 0,
+    "stagingOriginalAbsencesRestored": true,
+    "productionPromotions": 0,
+    "evidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\NYE-RECOVERY-ACCEPTANCE.json"
   }
 }
