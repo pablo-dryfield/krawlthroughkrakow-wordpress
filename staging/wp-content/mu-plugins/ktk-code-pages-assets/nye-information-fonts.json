@@ -1,0 +1,21 @@
+{
+  "home": "https://krawlthroughkrakow.com/staging/",
+  "key": "new-years-eve",
+  "route": "/new-years-eve/",
+  "sources": {
+    "pages/new-years-eve.php": "c127b87ac5b1a5220a61b2469769571eac3edcc8d5d93af8796e1a8168c2c94d",
+    "content/new-years-eve.html": "3132debfb3181e5c554caaf093051a938f9b774b8bceed5dac639835945c3da6",
+    "shells/f87ff4d309c3432c9df8.html": "f87ff4d309c3432c9df890cb2a4ab8900b1ecb56728768e49d0b1d73393bbc0d",
+    "styles/d1aa0e502d5f595b87ca.css": "d1aa0e502d5f595b87ca9ad068730b4df6de0c2114081473a8eda2e041623770",
+    "runtime.css": "2da2ee8bd66cf9af479777fef6dcd7306b02b881b0431d1a81a03b2a4148f7a3",
+    "runtime.js": "55fb53639bccccb926795164c2db72d6be04390dbf5c0d5a45633f776bc309ae",
+    "variable-fonts.php": "a652d16a1c9aeba8401dd5751e05e986df1231a4a0be8f35417dd51e6de540b3",
+    "font-resilience.css": "f201564800c2ef0f7d1ef85ac353573e36a29f43971b76a84b4c5fcaa30af662",
+    "nye-inline-styles.php": "4d83355b867b7048c1ff49b1703ee1aca192b5ba74a5b286a0b130e2a3faf583",
+    "styles/nye-deferred-8729caa37ab5ddd21bde.css": "8729caa37ab5ddd21bde535feedfac7e545f7a61cdab463c1bb54719b5ff358d"
+  },
+  "stylesheet": {
+    "file": "styles/how-to-join-passion-400-bb49e67cc03b.css",
+    "sha256": "bb49e67cc03b83995f74fa6a9393adaa00e12733721d92e46ae5522167588439"
+  }
+}
