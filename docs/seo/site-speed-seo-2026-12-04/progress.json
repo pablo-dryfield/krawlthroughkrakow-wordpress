@@ -12812,12 +12812,12 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 44,
+  "stagingDeliveriesInProgramme": 45,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
-    "sourceCommit": "ded21b424b773fe9a59d409d0617331de5bd5049",
+    "sourceCommit": "fd3d957f48a32978d3881c36cd5de23dbc9366ff",
     "catalogueRendererSHA256": "150008af4410a3d0e8fbcb6b39b79ace9fec057c5be6bb1caef81ae874edde45",
-    "mainSHA256": "9f3d0875016f568310165504e66df7e52328190d26057b21e452e4b6bb83625e",
+    "mainSHA256": "f2d404be5105f620d56cd1b3cb2c972fc0e123b3fa3a2733e6bcb5b8ad6e486d",
     "compiledClientSHA256": "87a91030acbabd3e5e92f65b14735af6ae127816e9b3fe75574cd419dd24496d",
     "policyConsistencyVerified": true,
     "exactPriorFontDeliveryRestored": true,
@@ -12828,7 +12828,7 @@
     "catalogueJSONCacheEnabled": false,
     "productAPICacheRules": 9,
     "originalSevenRulesPreserved": true,
-    "lastVerifiedDelivery": 156,
+    "lastVerifiedDelivery": 158,
     "originalAirportCoverHeadVerified": true,
     "storeOptionalConsentFontReuseVerified": true,
     "storeCatalogueOptionalAVIFVerified": true,
@@ -12870,13 +12870,27 @@
       "nativeOverallSpeedCertified": false,
       "sourceClosurePending": false
     },
-    "returningVisitorPresentationVerified": true
+    "returningVisitorPresentationVerified": true,
+    "preparedPresentationInstalled": false,
+    "unacceptedStagingPresentationTrial": {
+      "sourceCommit": "44860059e860aed0c21ecfb5313f675f166a1ca4",
+      "sourceSHA256": "9e92c1bf975e8b4ba068ff4836083cc80f1ec09fea47a78301ce439fd27a8f1a",
+      "installed": false,
+      "accepted": false,
+      "normalSourcePRChecksPassed": true,
+      "lastVerifiedDeliveryUnchanged": 158,
+      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-REDUNDANT-STYLES-CANDIDATE.md",
+      "rollbackVerified": true,
+      "rollbackSourceCommit": "143ab6e099d119b749879dfe5dfdbc46d61e9f3f",
+      "rollbackEvidence": "site-speed-seo-2026-12-04/PUB-CRAWL-CSS-ROLLBACK.md"
+    },
+    "preparedPresentationInstalledDefinition": "Both the superseded inline-consent/font-preload experiment and the failed three-style-removal component are absent. Six accepted WordPress 7.2 compatibility sources and native configuration stay exact."
   },
   "currentLocalStudy": {
-    "branch": "codex/pub-crawl-mobile-startup-20261208",
-    "applicationCommit": "86c0fa3d8f63aebdf9ece8f8db60a397e6fffedc",
-    "scope": "Verified staging returning native-cache component157; full-route remains false. Final-source normal PR/main CI pending. Continue measured Pub Crawl blocking/relative LCP, thenNYE/all remaining routes.",
-    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-RETURNING-NATIVE-DELIVERY.md"
+    "branch": "codex/pub-crawl-render-path-20261208",
+    "applicationCommit": "143ab6e099d119b749879dfe5dfdbc46d61e9f3f",
+    "scope": "Failed three-style-removal trial rolled back on staging; exact six compatibility sources, 2871 native staging files/2850 production files/state/nine receipts,4 functional views/2 pixel pairs,12 normal HTTP reads/3 warm HITs and all9 cache rules/version31 verify. No new speed delivery or full-route acceptance. Updated PR204/main CI required; continue Pub Crawl before NYE/all routes. Rejected private codec/preload/merged-font studies and read-only About Us baseline retain all gaps.",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-CSS-ROLLBACK.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -13137,7 +13151,8 @@
     "applicationCommit": "86c0fa3d8f63aebdf9ece8f8db60a397e6fffedc",
     "componentAccepted": true,
     "routeAccepted": false,
-    "sourceClosurePending": true,
+    "sourceClosurePending": false,
+    "sourceClosureEvidence": "PUB-CRAWL-NATIVE-SOURCE-CLOSURE.md",
     "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-RETURNING-NATIVE-DELIVERY.md",
     "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-pub-crawl-returning-20261208",
     "nativeConfigSHA256": "ee1bd89d3ff56588b28d1331e1a81186d6d445649527c014bd4c15eb79a27b94",
@@ -13615,5 +13630,908 @@
     "productionChanged": false,
     "report": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\report-pub-crawl-native-returning-v13b.html",
     "reportSHA256": "4419de33f5f421726ce438ddb99ef63b229683c4166bb88e7af5a266471dfd42"
+  },
+  "pubCrawlWP72CompatibilityDelivery": {
+    "delivery": 158,
+    "programme": 45,
+    "applicationCommit": "fd3d957f48a32978d3881c36cd5de23dbc9366ff",
+    "componentAccepted": true,
+    "routeAccepted": false,
+    "sourceClosurePending": true,
+    "sourceFiles": 6,
+    "nativeConfigSHA256": "35b5a5b2f2af500bfe16f83a6d846bc35ae58752933eb8b8f37eabed41701e5c",
+    "stagingFiles": 2871,
+    "productionFilesExact": 2850,
+    "receiptsExact": 9,
+    "uncachedControlRoutes": 4,
+    "coldGETs": 6,
+    "cacheCensuses": 7,
+    "browserViews": 28,
+    "geometryChecks": 3284,
+    "styleChecks": 11807,
+    "normalDocuments": 16,
+    "warmedHits": 8,
+    "pixelExactPairs": 5,
+    "screenshotPairs": 6,
+    "photoRegionDifferenceUnresolved": true,
+    "noNewSpeedClaim": true,
+    "deferredPresentationAbsent": true,
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-WP72-CONSENT-COMPATIBILITY.md",
+    "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-google-loader-isolation-20261209\\initial-presentation-native-v17",
+    "performanceBaselineRun": 48221266220,
+    "currentFirstVisitBaseline": {
+      "run": 48221266220,
+      "runnerCommit": "92187a8526fc984bd49ce5c8ece8a5b4fe56463e",
+      "installedApplicationCommit": "fd3d957f48a32978d3881c36cd5de23dbc9366ff",
+      "rawRows": 12,
+      "independentMetricChecks": 112,
+      "medians": {
+        "mobile-home": {
+          "score": 99,
+          "LCP": 1594.3884999999996,
+          "FCP": 1198.409,
+          "TBT": 106,
+          "CLS": 0.003271313048299641,
+          "bytes": 494278,
+          "benchmark": 3412.5
+        },
+        "mobile-page": {
+          "score": 98,
+          "LCP": 2127.413,
+          "FCP": 1411.892,
+          "TBT": 125.03099999999972,
+          "CLS": 0,
+          "bytes": 494853,
+          "benchmark": 3422
+        },
+        "desktop-home": {
+          "score": 100,
+          "LCP": 498.227,
+          "FCP": 303.879,
+          "TBT": 0,
+          "CLS": 0.007899125806263316,
+          "bytes": 721640,
+          "benchmark": 3356
+        },
+        "desktop-page": {
+          "score": 100,
+          "LCP": 550.585,
+          "FCP": 365.605,
+          "TBT": 0,
+          "CLS": 0,
+          "bytes": 614049,
+          "benchmark": 3489.5
+        }
+      },
+      "relativeChecks": [
+        {
+          "device": "mobile",
+          "metric": "LCP",
+          "pass": false
+        },
+        {
+          "device": "mobile",
+          "metric": "TBT",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "CLS",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "score",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "LCP",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "TBT",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "CLS",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "score",
+          "pass": true
+        }
+      ],
+      "absoluteMobileAims": {
+        "LCP": true,
+        "TBT": true,
+        "CLS": true,
+        "score": true
+      },
+      "returningVisitorAccepted": false,
+      "causalSpeedGainClaimed": false
+    },
+    "report": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\report-wp72-compatibility-v16.html",
+    "reportSHA256": "99251109eb28693b844d519d0ae120b547c75b4944ff8bc9da0fd0ad20c54756",
+    "sourceWorkflow": {
+      "draftPR": 204,
+      "firstRun": 48223112747,
+      "firstHead": "15d245a4609934a38f9b144edac2891a96282712",
+      "firstConclusion": "failure",
+      "firstQualityErrors": 2,
+      "inverseCorrectionLocallyVerified": true,
+      "pythonCases": 3,
+      "nodeChecks": 36,
+      "correctedSourceCIPending": false,
+      "sourceClosureAccepted": false,
+      "correctedRun": 48226356083,
+      "correctedHead": "44860059e860aed0c21ecfb5313f675f166a1ca4",
+      "correctedTree": "17b304244a86b04daaf2b842ae2153ed02acc6c0",
+      "allFourNormalJobsPassed": true,
+      "linuxAccountedCases": 1495,
+      "linuxWindowsSpecificSkips": 21,
+      "mainSourceClosurePending": true
+    }
+  },
+  "pubCrawlRedundantStylesCandidate": {
+    "implementedLocally": true,
+    "sourceSHA256": "9e92c1bf975e8b4ba068ff4836083cc80f1ec09fea47a78301ce439fd27a8f1a",
+    "hosted": true,
+    "adopted": false,
+    "fullRouteAccepted": false,
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-REDUNDANT-STYLES-CANDIDATE.md",
+    "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-google-loader-isolation-20261209\\initial-presentation-native-v17",
+    "browserViews": 28,
+    "computedStyleChecks": 359370,
+    "pixelExactPairs": 4,
+    "rawTimingVisits": 12,
+    "rawMetricChecks": 112,
+    "preliminaryConditionsMet": true,
+    "nativeReleasePending": false,
+    "currentReturningAcceptancePending": true,
+    "nativeApplicationCommit": "44860059e860aed0c21ecfb5313f675f166a1ca4",
+    "nativeRawTimingVisits": 24,
+    "nativeMetricChecks": 224,
+    "nativeBeforeRun": 48227455840,
+    "nativeAfterRun": 48230470857,
+    "nativeBeforeMedians": {
+      "mobile-home": {
+        "score": 99,
+        "LCP": 1814.2230000000004,
+        "FCP": 1222.5880000000002,
+        "TBT": 96.5,
+        "CLS": 0.003271313048299641,
+        "bytes": 494182,
+        "benchmark": 3476.5
+      },
+      "mobile-page": {
+        "score": 98,
+        "LCP": 2125.209,
+        "FCP": 1470.284,
+        "TBT": 84,
+        "CLS": 0,
+        "bytes": 494774,
+        "benchmark": 3408
+      },
+      "desktop-home": {
+        "score": 100,
+        "LCP": 619.0509999999999,
+        "FCP": 302.187,
+        "TBT": 0,
+        "CLS": 0.007899125806263316,
+        "bytes": 721634,
+        "benchmark": 3563
+      },
+      "desktop-page": {
+        "score": 100,
+        "LCP": 561.0754999999999,
+        "FCP": 369.615,
+        "TBT": 0,
+        "CLS": 0,
+        "bytes": 614090,
+        "benchmark": 3488
+      }
+    },
+    "nativeAfterMedians": {
+      "mobile-home": {
+        "score": 95,
+        "LCP": 1589.0700000000002,
+        "FCP": 1154.667,
+        "TBT": 263,
+        "CLS": 0.0036656122920940147,
+        "bytes": 494338,
+        "benchmark": 2529.5
+      },
+      "mobile-page": {
+        "score": 94,
+        "LCP": 2092.099,
+        "FCP": 1402.9650000000001,
+        "TBT": 250.5,
+        "CLS": 0,
+        "bytes": 486083,
+        "benchmark": 2565.5
+      },
+      "desktop-home": {
+        "score": 100,
+        "LCP": 653.36,
+        "FCP": 411.898,
+        "TBT": 4.5,
+        "CLS": 0.007899125806263316,
+        "bytes": 721676,
+        "benchmark": 2545.5
+      },
+      "desktop-page": {
+        "score": 100,
+        "LCP": 593.7745,
+        "FCP": 365.2445,
+        "TBT": 4,
+        "CLS": 0,
+        "bytes": 605399,
+        "benchmark": 2538
+      }
+    },
+    "nativeComponentGates": {
+      "mobileLCP": true,
+      "mobileTBT": false,
+      "desktopLCP": true,
+      "transfer": true,
+      "absoluteMobile": false
+    },
+    "nativeComponentGatesPassed": false,
+    "nativeBrowserViews": 28,
+    "nativeComputedStyleChecks": 360767,
+    "nativePixelExactPairs": 6,
+    "unchangedTimingRerunPermitted": false
+  },
+  "pubCrawlExternalFontStudy": {
+    "verified": true,
+    "adopted": false,
+    "candidateHosted": false,
+    "fullRouteAccepted": false,
+    "measurementVisits": 12,
+    "rawMetricAndMedianChecks": 112,
+    "functionalViews": 28,
+    "repeatCacheViews": 8,
+    "functionalPixelExactPairs": 6,
+    "repeatPixelExactPairs": 4,
+    "medians": {
+      "mobile-baseline": {
+        "score": 83,
+        "LCP": 1900.157,
+        "FCP": 1500.421,
+        "TBT": 643.0309999999995,
+        "CLS": 0,
+        "bytes": 460492,
+        "benchmark": 2037.5
+      },
+      "mobile-controlled": {
+        "score": 85,
+        "LCP": 1992.86,
+        "FCP": 1878.972,
+        "TBT": 511.09700000000066,
+        "CLS": 0,
+        "bytes": 459838,
+        "benchmark": 1945
+      },
+      "desktop-baseline": {
+        "score": 100,
+        "LCP": 471.748,
+        "FCP": 471.748,
+        "TBT": 0.4539999999999509,
+        "CLS": 0,
+        "bytes": 571818,
+        "benchmark": 2043
+      },
+      "desktop-controlled": {
+        "score": 100,
+        "LCP": 505.006,
+        "FCP": 505.006,
+        "TBT": 6.470000000000027,
+        "CLS": 0,
+        "bytes": 571173,
+        "benchmark": 2050
+      }
+    },
+    "fixedWindowMedians": {
+      "mobile-baseline": {
+        "fixed0to5sBusyMs": 1905.938,
+        "fixed0to5sTaskExcessMs": 702.407
+      },
+      "mobile-controlled": {
+        "fixed0to5sBusyMs": 1944.1490000000001,
+        "fixed0to5sTaskExcessMs": 833.481
+      },
+      "desktop-baseline": {
+        "fixed0to5sBusyMs": 413.749,
+        "fixed0to5sTaskExcessMs": 24.724000000000004
+      },
+      "desktop-controlled": {
+        "fixed0to5sBusyMs": 424.94100000000003,
+        "fixed0to5sTaskExcessMs": 39.041000000000004
+      }
+    },
+    "gates": {
+      "mobileLCPWithin50ms": false,
+      "mobileTBTWithin25ms": true,
+      "mobileScoreWithinOne": true,
+      "mobileCLSWithinLimit": true,
+      "mobileTransferSaves1KiB": false,
+      "compressedDocumentsSave1KiB": true,
+      "desktopLCPWithin50ms": true,
+      "firstVisitNonDataTransferWithin1KiB": true
+    },
+    "repeatCacheVerified": true,
+    "fontEncodedFirstVisitBytes": 52448,
+    "fontEncodedRepeatVisitBytes": 0,
+    "returnDocumentSavingBytes": {
+      "mobile": 53182,
+      "desktop": 53173
+    },
+    "firstPairObserverRepairGapSeconds": 121.927,
+    "rawFirstBaselineNeverRepeated": true,
+    "oldMetadataQualification": "The v104 scope mentioned virtual font accounting. In these actual twelve LHRs the total-byte-weight audit equals the independent non-data encoded sum and excludes data URI virtual font rows. The original observation and all artifacts remain. v97b separately corrects the earlier no-projection label: before is native, candidate is explicitly projected.",
+    "reason": "Mobile LCP +92.703ms exceeds the50ms gate; first-visit transfer saves only654B versus1KiB required. Reported TBT improves131.934ms but FCP moves378.551ms later and fixed0to5s task excess worsens131.074ms. Correct repeat HTTP cache reuse and exact appearance do not waive first-visit failures.",
+    "sourceHostingProductionAccountWrites": 0,
+    "next": "Keep this candidate unshipped; use actual LCP image/render-delay and stylesheet/parser evidence for the next new optimization. Do not repeat unchanged timing for a nicer score.",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-EXTERNAL-FONT-DECISION.md"
+  },
+  "pubCrawlGPPProfileDecision": {
+    "verified": true,
+    "adopted": false,
+    "candidateHosted": false,
+    "newVerifiedDelivery": false,
+    "fullRouteAccepted": false,
+    "GPPMedians": {
+      "mobile-baseline": {
+        "score": 83,
+        "LCP": 1894.637,
+        "FCP": 1537.967,
+        "TBT": 614.2159999999999,
+        "CLS": 0,
+        "bytes": 460216,
+        "benchmark": 2133.5
+      },
+      "mobile-controlled": {
+        "score": 82,
+        "LCP": 1984.386,
+        "FCP": 1560.428,
+        "TBT": 669.7450000000001,
+        "CLS": 0,
+        "bytes": 455684,
+        "benchmark": 1828
+      },
+      "desktop-baseline": {
+        "score": 100,
+        "LCP": 474.735,
+        "FCP": 474.735,
+        "TBT": 5.4500000000000455,
+        "CLS": 0,
+        "bytes": 571519,
+        "benchmark": 2092.5
+      },
+      "desktop-controlled": {
+        "score": 100,
+        "LCP": 467.232,
+        "FCP": 467.232,
+        "TBT": 1.56899999999996,
+        "CLS": 0,
+        "bytes": 567033,
+        "benchmark": 2141
+      }
+    },
+    "GPPGates": {
+      "mobileTBTImproves25ms": false,
+      "mobileLCPWithin50ms": false,
+      "mobileFCPWithin50ms": true,
+      "mobileScoreDoesNotRegress": false,
+      "mobileCLSWithinLimit": true,
+      "transferReductionAtLeast4KiB": true,
+      "desktopLCPWithin50ms": true,
+      "desktopFCPWithin50ms": true,
+      "fixed0to5sTaskExcessImproves": false,
+      "atLeastTwoMobileTBTPairsImprove": false
+    },
+    "GPPFixedWindowMedians": {
+      "mobile-baseline": {
+        "fixed0to5sBusyMs": 1967.3600000000001,
+        "fixed0to5sTaskExcessMs": 679.076
+      },
+      "mobile-controlled": {
+        "fixed0to5sBusyMs": 2056.112,
+        "fixed0to5sTaskExcessMs": 758.135
+      },
+      "desktop-baseline": {
+        "fixed0to5sBusyMs": 423.483,
+        "fixed0to5sTaskExcessMs": 27.561999999999998
+      },
+      "desktop-controlled": {
+        "fixed0to5sBusyMs": 383.359,
+        "fixed0to5sTaskExcessMs": 22.717999999999996
+      }
+    },
+    "GPPWireMedians": {
+      "mobile-baseline": {
+        "nonDataTransferBytes": 460216,
+        "documentWireBytes": 97398,
+        "polishFontStartMs": 1700.6990000009537,
+        "polishFontEndMs": 1802.4950000047684,
+        "gppTransferBytes": 16298,
+        "gppDecodedBytes": 143965
+      },
+      "mobile-controlled": {
+        "nonDataTransferBytes": 455684,
+        "documentWireBytes": 97398,
+        "polishFontStartMs": 1771.8660000264645,
+        "polishFontEndMs": 1895.7479999959469,
+        "gppTransferBytes": 11766,
+        "gppDecodedBytes": 51232
+      },
+      "desktop-baseline": {
+        "nonDataTransferBytes": 571519,
+        "documentWireBytes": 97378,
+        "polishFontStartMs": 284.1459999680519,
+        "polishFontEndMs": 312.36799997091293,
+        "gppTransferBytes": 16275,
+        "gppDecodedBytes": 143965
+      },
+      "desktop-controlled": {
+        "nonDataTransferBytes": 567033,
+        "documentWireBytes": 97378,
+        "polishFontStartMs": 276.6110000014305,
+        "polishFontEndMs": 306.85299998521805,
+        "gppTransferBytes": 11766,
+        "gppDecodedBytes": 51232
+      }
+    },
+    "GPPBuildSizes": {
+      "baselineBytes": {
+        "decoded": 143965,
+        "gzip": 19201,
+        "br": 16234
+      },
+      "candidateBytes": {
+        "decoded": 51232,
+        "gzip": 12385,
+        "br": 11725
+      }
+    },
+    "APIContexts": 64,
+    "publicCallsCompared": 3840,
+    "statefulTransitionsCompared": 96,
+    "functionalViews": 28,
+    "geometryChecks": 3412,
+    "styleChecks": 360767,
+    "pixelExactPairs": 5,
+    "originalAsyncGooglePacketDifferenceRetained": true,
+    "originalNoJSPhotoDifferenceRetained": true,
+    "focusedOrderingCases": 4,
+    "transportCases": 28,
+    "GPPNewTimingVisits": 12,
+    "earlyFontNewTimingVisits": 12,
+    "independentMetricAndMedianChecks": 224,
+    "allTimingSamplesFresh": true,
+    "noUnchangedTimingRerun": true,
+    "earlyFontRejected": true,
+    "AVIFEncodingsScreened": 4,
+    "AVIFCandidatesEligible": 0,
+    "themeCSSCompressionSavingBelow1KiB": true,
+    "sourceHostingProductionAccountWrites": 0,
+    "reason": "GPP profile saves4532B mobile/4486B desktop but mobile LCP+89.749ms exceeds50ms, TBT+55.529ms fails25ms improvement, score83to82 and fixed0to5s task excess+79.059ms worsen. Mobile CPU benchmark2133.5to1828 changes, so no source-only causal timing attribution. Original asynchronous Google signal and noJS photo limitations remain unresolved; four focused loading-order cases do not prove every interleaving. The candidate stays unshipped.",
+    "next": "Investigate delivery of the exact current mobile LCP cover, preserving responsive selection, React hydration, fallback, returning cache behavior and original fonts/consent/attribution. Do not retry unchanged rejected GPP/font candidates.",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-GPP-PROFILE-DECISION.md"
+  },
+  "pubCrawlCoverFirstGoogleDecision": {
+    "verified": true,
+    "adopted": false,
+    "candidateHosted": false,
+    "newVerifiedDelivery": false,
+    "fullRouteAccepted": false,
+    "medians": {
+      "mobile-baseline": {
+        "score": 83,
+        "LCP": 1888.947,
+        "FCP": 1521.042,
+        "TBT": 631.4939999999995,
+        "CLS": 0,
+        "bytes": 460492,
+        "benchmark": 2090.5
+      },
+      "mobile-controlled": {
+        "score": 82,
+        "LCP": 1908.132,
+        "FCP": 1532.779,
+        "TBT": 671.7560000000001,
+        "CLS": 0,
+        "bytes": 451272,
+        "benchmark": 2139.5
+      },
+      "desktop-baseline": {
+        "score": 100,
+        "LCP": 478.64,
+        "FCP": 478.64,
+        "TBT": 8.148000000000025,
+        "CLS": 0,
+        "bytes": 571841,
+        "benchmark": 2039
+      },
+      "desktop-controlled": {
+        "score": 100,
+        "LCP": 426.594,
+        "FCP": 409.843,
+        "TBT": 4.1340000000000146,
+        "CLS": 0,
+        "bytes": 581697,
+        "benchmark": 2050.5
+      }
+    },
+    "gates": {
+      "mobileLCPImproves100ms": false,
+      "mobileTBTDoesNotRegress": false,
+      "mobileScoreDoesNotRegress": false,
+      "mobileCLSWithinLimit": true,
+      "maximumTransferIncreaseWithin2KiB": false,
+      "desktopLCPWithin50ms": true,
+      "mobileFCPWithin50ms": true,
+      "desktopFCPWithin50ms": true,
+      "fixed0to5sTaskExcessDoesNotIncrease": false,
+      "allCompleteInitialSDKLoadsWithin5s": null,
+      "atLeastTwoMobileLCPPairsImprove": false
+    },
+    "fixedWindowMedians": {
+      "mobile-baseline": {
+        "fixed0to5sBusyMs": 1896.63,
+        "fixed0to5sTaskExcessMs": 696.5
+      },
+      "mobile-controlled": {
+        "fixed0to5sBusyMs": 1965.277,
+        "fixed0to5sTaskExcessMs": 740.4069999999999
+      },
+      "desktop-baseline": {
+        "fixed0to5sBusyMs": 415.95,
+        "fixed0to5sTaskExcessMs": 27.45000000000001
+      },
+      "desktop-controlled": {
+        "fixed0to5sBusyMs": 423.413,
+        "fixed0to5sTaskExcessMs": 34.177
+      }
+    },
+    "timedSDKLoadGateProven": false,
+    "postAuditClockScopeCorrectionRetained": true,
+    "timedEvaluationAndParentTasksWithin5s": true,
+    "freshTimingVisits": 12,
+    "rawMetricAndMedianChecks": 112,
+    "controllerRecoveryViews": 40,
+    "fullProductViews": 28,
+    "geometryChecks": 3412,
+    "styleChecks": 360767,
+    "pixelExactPairs": 5,
+    "inlineResponsiveScreenViews": 8,
+    "largeImageEncodes": 4,
+    "maximumLargeImageSavingBytes": 210,
+    "compressionAccountReadOnly": true,
+    "originalNineCacheRulesVersion31Read": true,
+    "GoogleSDKFreshReadExactToFrozenBody": true,
+    "sourceHostingProductionAccountWrites": 0,
+    "reason": "Mobile LCP+19.185ms misses the100ms improvement;TBT+40.262ms,score83to82 and fixed0to5s task excess+43.907ms worsen. DesktopLCP improves52.046ms but transfer grows9856B above2KiB allowance. InitialSDK load-event clock from restored page is unproven for timed navigation; original false window pass is corrected without rerunning visits. Timed trace evaluation/task diagnostics do not replace that gate.",
+    "next": "Investigate transport compression for the unchanged complete Google SDK. Fresh read still returns205917B Gzip with br accepted, no no-transform and same629579B body. Cloudflare zone isFree, compression entrypoint absent, nine cache rules/version31 preserved. Private codec/protocol/browser/speed and exact staging/production exclusion/entitlement must be established before any proposed native/account pilot. Do not retry rejected unchanged candidates.",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-COVER-FIRST-GOOGLE-DECISION.md"
+  },
+  "pubCrawlNativeSDKCodecDecision": {
+    "status": "rejected_unshipped",
+    "evidence": "site-speed-seo-2026-12-04/SDK-CODEC-FONT-PRELOAD-AND-SEO-REFRESH.md",
+    "rawEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-google-loader-isolation-20261209\\initial-presentation-native-v17\\NATIVE-SDK-CODEC-LABS-INDEPENDENT-v177.json",
+    "nativeGzipBytes": 205917,
+    "nativeBrotliBytes": 203108,
+    "encodedBodySavingBytes": 2809,
+    "freshTimingVisits": 12,
+    "rawMetricAndMedianChecks": 112,
+    "medians": {
+      "mobile-baseline": {
+        "score": 83,
+        "LCP": 1885.628,
+        "FCP": 1533.734,
+        "TBT": 620.403,
+        "CLS": 0,
+        "bytes": 460492,
+        "benchmark": 2140
+      },
+      "mobile-controlled": {
+        "score": 83,
+        "LCP": 1929.631,
+        "FCP": 1513.236,
+        "TBT": 629.0949999694824,
+        "CLS": 0,
+        "bytes": 457682,
+        "benchmark": 2135.5
+      },
+      "desktop-baseline": {
+        "score": 100,
+        "LCP": 480.076,
+        "FCP": 480.076,
+        "TBT": 4.484999969482374,
+        "CLS": 0,
+        "bytes": 571818,
+        "benchmark": 1969
+      },
+      "desktop-controlled": {
+        "score": 100,
+        "LCP": 469.237,
+        "FCP": 469.237,
+        "TBT": 0.9010000000000105,
+        "CLS": 0,
+        "bytes": 569008,
+        "benchmark": 2010
+      }
+    },
+    "failedGates": [
+      "mobileTBTDoesNotRegress",
+      "fixed0to5sTaskExcessDoesNotIncrease"
+    ],
+    "websiteOrAccountChanges": 0
+  },
+  "pubCrawlDuplicateFontPreloadDecision": {
+    "status": "rejected_unshipped",
+    "evidence": "site-speed-seo-2026-12-04/SDK-CODEC-FONT-PRELOAD-AND-SEO-REFRESH.md",
+    "rawEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-google-loader-isolation-20261209\\initial-presentation-native-v17\\FONT-PRELOAD-REMOVAL-LABS-INDEPENDENT-v185.json",
+    "removedDecodedMarkupBytes": 70182,
+    "functionalViews": 4,
+    "freshTimingVisits": 12,
+    "rawMetricAndMedianChecks": 112,
+    "medians": {
+      "mobile-baseline": {
+        "score": 83,
+        "LCP": 1875.208,
+        "FCP": 1508.811,
+        "TBT": 637.6700000000001,
+        "CLS": 0,
+        "bytes": 460492,
+        "benchmark": 2082.5
+      },
+      "mobile-controlled": {
+        "score": 82,
+        "LCP": 1780.115,
+        "FCP": 1442.822,
+        "TBT": 723.0239999999999,
+        "CLS": 0,
+        "bytes": 460498,
+        "benchmark": 2073.5
+      },
+      "desktop-baseline": {
+        "score": 100,
+        "LCP": 469.78,
+        "FCP": 469.78,
+        "TBT": 2.8110000000000355,
+        "CLS": 0,
+        "bytes": 571818,
+        "benchmark": 2073.5
+      },
+      "desktop-controlled": {
+        "score": 100,
+        "LCP": 450.9,
+        "FCP": 450.9,
+        "TBT": 3.9060000000000628,
+        "CLS": 0.05035217391938827,
+        "bytes": 571796,
+        "benchmark": 2085.5
+      }
+    },
+    "failedGates": [
+      "meaningfulMobilePaintOrBlockingImprovement",
+      "mobileTBTDoesNotRegress",
+      "mobileScoreDoesNotRegress",
+      "fixed0to5sTaskExcessDoesNotIncrease"
+    ],
+    "desktopStartupH1CLS": 0.05035217391938827,
+    "websiteOrAccountChanges": 0
+  },
+  "sitewideStaticSEORefresh20261209": {
+    "status": "static_readback_completed_with_explicit_existing_exceptions",
+    "evidence": "site-speed-seo-2026-12-04/SDK-CODEC-FONT-PRELOAD-AND-SEO-REFRESH.md",
+    "rawEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-google-loader-isolation-20261209\\sitewide-seo-classification-v182\\REPORT.json",
+    "productionRoutes": 155,
+    "uniqueFinalPages": 143,
+    "publicProducts": 24,
+    "inventoryMembershipExact": true,
+    "productionReadOnlyChecks": 1550,
+    "stagingDocumentGETs": 167,
+    "stagingRawChecks": 2635,
+    "stagingRawPassed": 2631,
+    "stagingRawFailed": 4,
+    "stagingRawAggregatePassed": false,
+    "stagingUnexpectedFailures": 0,
+    "sitemapURLs": 3,
+    "reviewedOffersInStorefrontSitemap": 6,
+    "heldOffers": 18,
+    "performanceOrFullRouteAcceptance": false,
+    "websiteOrAccountChanges": 0
+  },
+  "pubCrawlMergedFontDecision": {
+    "status": "rejected_unshipped",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-MERGED-FONT-AND-TEMPLATE-BASELINE.md",
+    "rawEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-google-loader-isolation-20261209\\initial-presentation-native-v17\\MERGED-MONTSERRAT-LABS-INDEPENDENT-v206.json",
+    "fontCodepoints": 234,
+    "fontBytes": 35816,
+    "decodedFontBodySavingBytes": 5860,
+    "outlineAndAdvanceChecks": 2106,
+    "shapingChecks": 6048,
+    "functionalViews": 4,
+    "uniqueTimingVisits": 12,
+    "retainedOriginalBaselineVisits": 1,
+    "newRemainingVisits": 11,
+    "firstPairFetchTimeGapSeconds": 294.945,
+    "rawMetricAndMedianChecks": 112,
+    "medians": {
+      "mobile-baseline": {
+        "score": 83,
+        "LCP": 1873.195,
+        "FCP": 1518.126,
+        "TBT": 630.1519999694822,
+        "CLS": 0,
+        "bytes": 460492,
+        "benchmark": 2079
+      },
+      "mobile-controlled": {
+        "score": 83,
+        "LCP": 1894.79,
+        "FCP": 1528.356,
+        "TBT": 636.9069999999999,
+        "CLS": 0,
+        "bytes": 458210,
+        "benchmark": 2145.5
+      },
+      "desktop-baseline": {
+        "score": 100,
+        "LCP": 442.454,
+        "FCP": 442.454,
+        "TBT": 4.678999999999974,
+        "CLS": 0,
+        "bytes": 571818,
+        "benchmark": 2092
+      },
+      "desktop-controlled": {
+        "score": 100,
+        "LCP": 471.634,
+        "FCP": 471.634,
+        "TBT": 0,
+        "CLS": 0,
+        "bytes": 569569,
+        "benchmark": 2079
+      }
+    },
+    "failedGates": [
+      "mobileTBTDoesNotRegress",
+      "fixed0to5sTaskExcessDoesNotIncrease"
+    ],
+    "allOriginalFallbackFacesRetained": true,
+    "websiteOrAccountChanges": 0
+  },
+  "nativeTemplateBaseline20261209": {
+    "/about-us/": {
+      "status": "native_readonly_baseline_with_performance_gaps",
+      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-MERGED-FONT-AND-TEMPLATE-BASELINE.md",
+      "rawEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-google-loader-isolation-20261209\\ABOUT-US-NATIVE-BASELINE-INDEPENDENT-v209.json",
+      "sourceCommit": "f423da7c4e132ec841840e022acb5d8c0f82640a",
+      "throttlingMethod": "simulate",
+      "nativeVisitsWithHomeControls": 12,
+      "rawMetricAndMedianChecks": 112,
+      "medians": {
+        "mobile-home": {
+          "score": 91,
+          "LCP": 2326.254,
+          "FCP": 1470.302,
+          "TBT": 300,
+          "CLS": 0,
+          "bytes": 494409,
+          "benchmark": 2134
+        },
+        "mobile-page": {
+          "score": 96,
+          "LCP": 1259.0700000000002,
+          "FCP": 1259.0700000000002,
+          "TBT": 214.5,
+          "CLS": 0.01723657740605241,
+          "bytes": 1385231,
+          "benchmark": 2103
+        },
+        "desktop-home": {
+          "score": 99,
+          "LCP": 823.1325,
+          "FCP": 376.68600000000004,
+          "TBT": 21.5,
+          "CLS": 0.008148911179698216,
+          "bytes": 721741,
+          "benchmark": 2083
+        },
+        "desktop-page": {
+          "score": 92,
+          "LCP": 860.2120000000001,
+          "FCP": 373.34400000000005,
+          "TBT": 7.5,
+          "CLS": 0.1656800450923737,
+          "bytes": 2668131,
+          "benchmark": 2073.5
+        }
+      },
+      "relativeChecks": [
+        {
+          "device": "mobile",
+          "metric": "LCP",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "TBT",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "CLS",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "score",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "LCP",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "TBT",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "CLS",
+          "pass": false
+        },
+        {
+          "device": "desktop",
+          "metric": "score",
+          "pass": false
+        }
+      ],
+      "absoluteMobileAims": {
+        "LCP": true,
+        "TBT": false,
+        "CLS": true,
+        "score": true
+      },
+      "allDocumentsHIT": true,
+      "executionPassed": true,
+      "fullRouteAccepted": false,
+      "implementationStarted": false,
+      "websiteOrAccountChanges": 0
+    }
+  },
+  "pubCrawlCSSRollback": {
+    "verified": true,
+    "sourceCommit": "143ab6e099d119b749879dfe5dfdbc46d61e9f3f",
+    "componentAbsent": true,
+    "newSpeedDelivery": false,
+    "routeAccepted": false,
+    "stagingFiles": 2871,
+    "trackedSourceMatchedFiles": 2870,
+    "productionFilesExact": 2850,
+    "receiptsExact": 9,
+    "normalHTTPReads": 12,
+    "warmedCanonicalHITs": 3,
+    "functionalViews": 4,
+    "geometryChecks": 1356,
+    "computedStyleChecks": 162720,
+    "pixelExactPairs": 2,
+    "retainedArchives": 5,
+    "retainedMembers": 24,
+    "cacheRulesExact": 9,
+    "cacheRulesVersion": "31",
+    "nativeConfigurationUnchanged": true,
+    "sourceClosurePending": true,
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-CSS-ROLLBACK.md"
   }
 }

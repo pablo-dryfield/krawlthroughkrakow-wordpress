@@ -272,7 +272,7 @@ final class KTK_Storefront {
 			$fragment = ! preg_match( '~</?(?:html|head|body)\b~i', $html );
 			if ( ! $fragment && substr_count( $html, '</head>' ) !== 1 ) { return $html; }
 			$files = array(
-				'ktk-consent.php' => 'febb986dc00baca44ca571dfc4c93536b378807b84a2e2f42fe5cf216728737c',
+				'ktk-consent.php' => '4c6554e4d6aaa49c9119262608d704c1064a1d1acf210b036ae3b35c79e14c32',
 				'ktk-consent-assets/notice.html' => '48fb447b3fa5519be972f34921eb13d8f728c57e8944103281ddaeda4aac707d',
 				'ktk-consent-assets/consent.css' => 'f4d8445ebc135d17f2d387b6ceb2719927fa3107e04627e538c79dbcb9dd4191',
 				'ktk-homepage-assets/montserrat-variable-latin.woff2' => 'b8d2045405eac276464149f823f9cd02d7d41518832b113041b4d37b730bdbb5',
@@ -320,7 +320,7 @@ final class KTK_Storefront {
 			if ( 1 !== preg_match_all( '~<style\b[^>]*\bid="ktk-catalog-initial-css"[^>]*>(.*?)</style>~is', $html, $styles )
 				|| ! hash_equals( '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef', hash( 'sha256', str_replace( $base, './', $styles[1][0] ) ) ) ) { return $html; }
 			$files = array(
-				'ktk-consent.php' => 'febb986dc00baca44ca571dfc4c93536b378807b84a2e2f42fe5cf216728737c',
+				'ktk-consent.php' => '4c6554e4d6aaa49c9119262608d704c1064a1d1acf210b036ae3b35c79e14c32',
 				'ktk-consent-assets/notice.html' => '48fb447b3fa5519be972f34921eb13d8f728c57e8944103281ddaeda4aac707d',
 				'ktk-consent-assets/consent.css' => 'f4d8445ebc135d17f2d387b6ceb2719927fa3107e04627e538c79dbcb9dd4191',
 				'ktk-homepage-assets/montserrat-variable-latin.woff2' => 'b8d2045405eac276464149f823f9cd02d7d41518832b113041b4d37b730bdbb5',
@@ -1593,6 +1593,9 @@ final class KTK_Storefront {
 				$helper = $match[1];
 			}
 			$part = array_search( hash( 'sha256', $body ), self::META_ORDERING_BODIES, true );
+			// Observed WP7.2/Meta5.2.2 differs only in its reported WordPress agent.
+			// Keep the actual bytes and the same initializer slot; other versions fail closed.
+			if ( false === $part && hash( 'sha256', $body ) === '84afe61b99dd3817add137c24a30c88d25aef62514410a4e559b52da57f986d6' ) { $part = 1; }
 			if ( false === $part ) {
 				// Never move a changed initializer, purchase, extra tracker or ambiguous fragment.
 				if ( preg_match( '/\b(?:fbq|FacebookSignal)\b/', $body ) ) { return $output; }

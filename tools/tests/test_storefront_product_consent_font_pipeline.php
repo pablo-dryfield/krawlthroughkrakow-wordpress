@@ -38,5 +38,14 @@ foreach(array('92c90d2a-9d50-4f09-9c21-bcb72ccc2897.js','facebook_signal.js?ver=
     pipeline_check(str_replace($style,'',$b)===$a,'Existing unknown-integration recovery is exact apart from unused font rule');
     pipeline_check(str_contains($b,'id="ktk-consent-recovery"')&&!str_contains($b,'<section id="ktk-consent"'),'Unknown integration keeps optional-off recovery without an active font target');
 }
+foreach(array('7.1.5','7.2')as$version){
+    $current=str_replace('wordpress_0-7.1.5-5.2.2','wordpress_0-'.$version.'-5.2.2',str_replace($match[1],$candidate,$fixture));
+    $grouped=KTK_Storefront::group_meta_ordering($current);
+    pipeline_check(substr_count($grouped,'data-ktk-meta-ordering="v1"')===1,'Real current/legacy integration is grouped before consent classification');
+    $classified=ktk_consent_transform($grouped);
+    pipeline_check(substr_count($classified,'id="ktk-consent-bootstrap"')===1&&!str_contains($classified,'id="ktk-consent-recovery"'),'Real grouped current/legacy initializer retains the complete consent runtime');
+    pipeline_check(str_contains($classified,'wordpress_0-'.$version.'-5.2.2')&&str_contains($classified,$style),'Actual agent, ordered provider calls and the reviewed consent-font reuse survive the entire pipeline');
+    pipeline_check(ktk_consent_transform($classified)===$classified,'Classified current/legacy pipeline stays idempotent');
+}
 pipeline_check($GLOBALS['requests']===array()&&$GLOBALS['transients']===array(),'No HTTP, storage or real-event write');
 echo 'Product real consent font pipeline: '.$checks.'/'.$checks." passed\n";

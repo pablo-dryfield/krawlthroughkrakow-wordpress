@@ -120,5 +120,17 @@ foreach ( $negatives as $label => $changed ) {
 	check_meta( KTK_Storefront::group_meta_ordering( $changed ) === $changed, 'Unknown/drifted shape stays exact; acceptance guard must keep failing: ' . $label );
 }
 foreach ( array( null, false, array(), '' ) as $value ) { check_meta( KTK_Storefront::group_meta_ordering( $value ) === $value, 'Non-document filter input is preserved' ); }
+$wp72_input = str_replace( 'wordpress_0-7.1.5-5.2.2', 'wordpress_0-7.2-5.2.2', $input );
+$wp72_expected = str_replace( 'wordpress_0-7.1.5-5.2.2', 'wordpress_0-7.2-5.2.2', $expected );
+check_meta( $wp72_input !== $input && KTK_Storefront::group_meta_ordering( $wp72_input ) === $wp72_expected, 'Observed WP7.2 initializer retains its actual agent and all three calls in the same purpose5 unit' );
+check_meta( KTK_Storefront::group_meta_ordering( $wp72_expected ) === $wp72_expected, 'Current-version grouping remains idempotent' );
+foreach ( array(
+	str_replace( 'wordpress_0-7.2-5.2.2', 'wordpress_0-7.2.1-5.2.2', $wp72_input ),
+	str_replace( 'wordpress_0-7.2-5.2.2', 'wordpress_0-7.2-5.2.3', $wp72_input ),
+	$wp72_input . $tags[1],
+	str_replace( "'PageView'", "'Purchase'", $wp72_input ),
+) as $changed ) {
+	check_meta( $changed !== $wp72_input && KTK_Storefront::group_meta_ordering( $changed ) === $changed, 'Current-version support still refuses unreviewed versions, mixed duplicates and conversion drift' );
+}
 check_meta( !$GLOBALS['requests'] && !$GLOBALS['transients'], 'No API requests, cache writes or catalog lookup required to order the three public fragments' );
 echo json_encode( array( 'checks' => $checks, 'passed' => true, 'scope' => 'Offline exact source/route/markup contracts; not real CMP/provider verification' ) ) . "\n";

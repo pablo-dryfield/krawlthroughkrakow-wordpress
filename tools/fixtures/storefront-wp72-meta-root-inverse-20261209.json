@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "scope": "Test-only exact current WordPress Meta compatibility inverse. Preserve all earlier historical hashes and every other source byte. No application behavior change.",
+  "beforeNormalizedSHA256": "bd696d1eadf67efd237db873186bf6832db86ed9a323caa89c6dcfb5fe1e681f",
+  "afterNormalizedSHA256": "7785e829ae2b1dcb32c8890b66c0a4c2ddc6db749f7d6b60ca59e5f16867fca9",
+  "operations": [
+    {
+      "afterStart": 16362,
+      "before": "\t\t\t\t'ktk-consent.php' => 'febb986dc00baca44ca571dfc4c93536b378807b84a2e2f42fe5cf216728737c',\n",
+      "after": "\t\t\t\t'ktk-consent.php' => '4c6554e4d6aaa49c9119262608d704c1064a1d1acf210b036ae3b35c79e14c32',\n"
+    },
+    {
+      "afterStart": 20320,
+      "before": "\t\t\t\t'ktk-consent.php' => 'febb986dc00baca44ca571dfc4c93536b378807b84a2e2f42fe5cf216728737c',\n",
+      "after": "\t\t\t\t'ktk-consent.php' => '4c6554e4d6aaa49c9119262608d704c1064a1d1acf210b036ae3b35c79e14c32',\n"
+    },
+    {
+      "afterStart": 76524,
+      "before": "",
+      "after": "\t\t\t// Observed WP7.2/Meta5.2.2 differs only in its reported WordPress agent.\n\t\t\t// Keep the actual bytes and the same initializer slot; other versions fail closed.\n\t\t\tif ( false === $part && hash( 'sha256', $body ) === '84afe61b99dd3817add137c24a30c88d25aef62514410a4e559b52da57f986d6' ) { $part = 1; }\n"
+    }
+  ]
+}

@@ -103,6 +103,8 @@ function ktk_consent_transform($html) {
     $found = array(); $unknown = false;
     $candidate = preg_replace_callback('~<script\b([^>]*)>(.*?)</script\s*>~is', static function ($match) use (&$found, &$unknown, $bodies) {
         $index = array_search(hash('sha256', $match[2]), $bodies, true);
+        // Exact observed WP7.2/Meta5.2.2 initializer; preserve its real agent and calls.
+        if ($index === false && hash('sha256', $match[2]) === '84afe61b99dd3817add137c24a30c88d25aef62514410a4e559b52da57f986d6') { $index = 1; }
         if ($index !== false) {
             if (preg_match('~\b(?:src|data-src|data-rocket-src|data-suppressedsrc|on[a-z]+)\s*=~i', $match[1])) { $unknown = true; return $match[0]; }
             if (isset($found[$index])) { $unknown = true; return $match[0]; }
@@ -111,7 +113,7 @@ function ktk_consent_transform($html) {
             return '<script type="text/plain" data-ktk-purpose="5" data-ktk-requires="meta-helper"'.($index===0?' data-ktk-meta-bootstrap="1"':'') . $attrs . '>' . $match[2] . '</script>';
         }
         // Existing grouped storefront block has already been checked by its source-bound guard.
-        if (str_contains($match[1], 'data-ktk-meta-ordering="v1"') && str_contains($match[1], 'data-iub-purposes="5"') && str_contains($match[1], 'type="text/plain"')) { if(hash('sha256',$match[2])!=='40a5e193520f7f22383cf289009cd9d938118e792b07423db75d6d31ce868114') { $unknown=true; } else { $found['group'] = true; } return '<script data-ktk-requires="meta-helper" data-ktk-meta-bootstrap="1"'.$match[1].'>'.$match[2].'</script>'; }
+        if (str_contains($match[1], 'data-ktk-meta-ordering="v1"') && str_contains($match[1], 'data-iub-purposes="5"') && str_contains($match[1], 'type="text/plain"')) { if(!in_array(hash('sha256',$match[2]),array('40a5e193520f7f22383cf289009cd9d938118e792b07423db75d6d31ce868114','ddfa62be6283f197674657fbf14fb9c44deef063041c9898fc3f2eb1c9886953'),true)) { $unknown=true; } else { $found['group'] = true; } return '<script data-ktk-requires="meta-helper" data-ktk-meta-bootstrap="1"'.$match[1].'>'.$match[2].'</script>'; }
         if (preg_match('~\b(?:FacebookSignal\.initPixel|fbq\(["\'](?:init|track)["\'])~', $match[2])) { $unknown = true; }
         return $match[0];
     }, $candidate);

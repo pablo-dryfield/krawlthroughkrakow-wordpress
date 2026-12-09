@@ -12,7 +12,7 @@ function ktk_staging_campaign_cache_context_ready() {
   'plugins/wp-rocket/inc/classes/Buffer/class-tests.php'=>'90f47f2a4fb6e6132851177c7402cf17169ab8b8e12c1eca52fdae6184ebecae',
   'plugins/wp-rocket/inc/classes/traits/trait-memoize.php'=>'ab5fce78a3c55244974bf007afad027a611fdb470f0c3ff27900575f63361315',
   'plugins/wp-rocket/inc/functions/files.php'=>'3ebbe99ff5b30a4085cef7aa6824a647c5560d7283ba2bd3d2128dc9ea971e58',
-  'plugins/ktk-storefront/includes/class-ktk-storefront.php'=>'9f3d0875016f568310165504e66df7e52328190d26057b21e452e4b6bb83625e',
+  'plugins/ktk-storefront/includes/class-ktk-storefront.php'=>'f2d404be5105f620d56cd1b3cb2c972fc0e123b3fa3a2733e6bcb5b8ad6e486d',
   'plugins/ktk-storefront/includes/class-ktk-storefront-catalog-view.php'=>'150008af4410a3d0e8fbcb6b39b79ace9fec057c5be6bb1caef81ae874edde45',
   'plugins/ktk-storefront/includes/class-ktk-storefront-product-view.php'=>'09d3d4c2d7a1f5f6dbcd5be798e8a4a1d580357fa966f4380c19e3f6d86544e3',
   'plugins/ktk-storefront/includes/product-view-manifest.php'=>'518fc1db17dbbf81b020e60a83191e4ab5c24cd53bd80a9423e367aaae7df591',
