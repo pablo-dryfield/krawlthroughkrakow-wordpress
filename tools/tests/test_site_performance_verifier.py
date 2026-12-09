@@ -113,20 +113,14 @@ class VerifierTests(unittest.TestCase):
         with self.assertRaises(AssertionError): v.verify(self.folder)
 
     def test_current_product_module_identity_is_required_when_initial_markup_is_present(self):
-        self.assert_module_identity('pub-crawl-28', 'product-client.json')
-
-    def test_nye_requires_its_own_complete_module_identity(self):
-        self.assert_module_identity('nye-pub-crawl-32', 'nye-product-client.json')
-
-    def assert_module_identity(self, slug, manifest):
-        client = json.loads((ROOT / 'staging/wp-content/plugins/ktk-storefront/assets' / manifest).read_bytes())
+        client = json.loads((ROOT / 'staging/wp-content/plugins/ktk-storefront/assets/product-client.json').read_bytes())
         entry = client['entry']; meta = client['files'][entry]
         module = 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/' + entry
         body = self.body + ('<script id="ktk-storefront-product-bootstrap"></script><script type="module" src="' + module + '"></script>').encode()
-        self.data['path'] = '/store2/' + slug + '/'
+        self.data['path'] = '/store2/pub-crawl-28/'
         for row in self.data['rows']:
             if row['route'] != 'page': continue
-            row['target'] = 'https://krawlthroughkrakow.com/staging/store2/' + slug + '/'
+            row['target'] = 'https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/'
             row['documentSHA256'] = hashlib.sha256(body).hexdigest()
             row['entryBodyProofs'] = [{'file': entry, 'status': 200, 'sha256': meta['sha256'], 'bytes': meta['bytes']}]
             key = row['key']; raw = json.loads((self.folder / 'labs' / (key + '.json')).read_bytes()); raw['finalUrl'] = row['target']

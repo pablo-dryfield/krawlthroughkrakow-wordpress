@@ -48,8 +48,7 @@ def verify(folder):
             assert not request['continued'] or (request['method'] in ['GET', 'HEAD'] and request['outcome'].startswith('allowed'))
             assert request['method'] != 'GET' or request['outcome'] != 'blocked-unknown'
         if data['environment'] == 'staging' and row['route'] == 'page' and b'id="ktk-storefront-product-bootstrap"' in doc:
-            manifest_name = 'nye-product-client.json' if data['path'] == '/store2/nye-pub-crawl-32/' else 'product-client.json'
-            client = load(ROOT / 'staging/wp-content/plugins/ktk-storefront/assets' / manifest_name)
+            client = load(ROOT / 'staging/wp-content/plugins/ktk-storefront/assets/product-client.json')
             assert client['version'] == 1 and ('/' + client['entry'] + '"').encode() in doc
             proofs = row['entryBodyProofs']
             def name(proof):

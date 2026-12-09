@@ -1,5 +1,9 @@
 # NYE product presentation and booking module candidate
 
+## Withdrawn after measured trials
+
+The final CI cohort48304588546 is94 mobile/100 desktop, mobile LCP2.8544915s/TBT127.5ms/CLS0. All12 visits/112 independently verified values remain, including first mobile Home48/page73 and first desktop Home91/page89. The original production NYE product had already measured96/99 in baseline48294313386. The optional NYE presentation rewrite is withdrawn from this release instead of being promoted despite its failed mobile target. Source returns to the preceding implementation; guarded staging application/native-config restoration and cleanup are tracked separately and remain pending at this source checkpoint. Every trial, archive and historical commit remains retained. Production has received none of this experiment.
+
 The fourth staging correction restores exactly one responsive cover hint on all three devices and retains15 native no-lazy images. Six saved normal/warm responses pass; all three warm responses are HITs. One native four-index refresh and one acknowledged16-object edge refresh are recorded, with all nine rules exact/version31. Its native12-visit cohort remains below the speed target: mobile median84/LCP3.8483615s/TBT231ms/CLS0; desktop99/LCP0.920204s/TBT12ms/CLS0. The independent112-value audit passes. The matched homepage is93/100 and mobile CPU index2059; all slower samples remain. This is not accepted as a speed delivery or production candidate yet.
 
 ## First native trial and loading correction

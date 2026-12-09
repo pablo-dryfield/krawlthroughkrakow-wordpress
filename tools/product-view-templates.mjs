@@ -21,8 +21,7 @@ function element(value,tag,className){
 }
 function inner(value){return value.slice(value.indexOf('>')+1,value.lastIndexOf('</'));}
 
-export async function buildProductViewTemplates({root,productId=28}){
- if(![28,32].includes(productId))throw Error('Only reviewed public products are supported');
+export async function buildProductViewTemplates({root}){
  const plugin=join(root,'staging/wp-content/plugins/ktk-storefront'),frontend=join(plugin,'frontend');
  const require=createRequire(join(frontend,'package.json'));
  process.env.NODE_ENV='production';
@@ -42,12 +41,10 @@ export async function buildProductViewTemplates({root,productId=28}){
  }
  const originals=JSON.parse(await readFile(join(plugin,'includes/product-image-sizes.json'),'utf8'));
  const thumbnails=JSON.parse(await readFile(join(plugin,'includes/product-thumbnail-images.json'),'utf8'));
- const nativeMedia=productId===32?JSON.parse(await readFile(join(plugin,'includes/product-responsive-32.json'),'utf8')):null;
- if(nativeMedia){delete nativeMedia.files;if(nativeMedia.productId!==32||Object.keys(nativeMedia.images).length!==14)throw Error('Reviewed NYE media required');}
- const urls=Object.keys((nativeMedia||originals).images);
- if(originals.productId!==28||urls.length!==(productId===32?14:8)||thumbnails.productId!==28)throw Error('Review changed product media registry');
- const config={assetBaseUrl:'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/',publicGalleryAvif:true,publicGalleryThumbnails:thumbnails,publicProductMedia:nativeMedia};
- const noop=()=>{},product={id:productId,name:'__KTK_PRODUCT_NAME__',slug:productId===32?'nye-pub-crawl-32':'pub-crawl-28'};
+ const urls=Object.keys(originals.images);
+ if(originals.productId!==28||urls.length!==8||thumbnails.productId!==28)throw Error('Review changed product media registry');
+ const config={assetBaseUrl:'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/',publicGalleryAvif:true,publicGalleryThumbnails:thumbnails,publicProductMedia:null};
+ const noop=()=>{},product={id:28,name:'__KTK_PRODUCT_NAME__',slug:'pub-crawl-28'};
  const probeContent={gallery:urls.slice(0,2),summary:'__KTK_SUMMARY__',description:'__KTK_DESCRIPTION__',highlights:['__KTK_HIGHLIGHT__'],meetingPoint:{name:'__KTK_MEETING_NAME__',address:'__KTK_MEETING_ADDRESS__',instructions:'__KTK_MEETING_INSTRUCTIONS__',mapUrl:'__KTK_MAP_URL__'},importantInformation:['__KTK_IMPORTANT_ITEM__'],pastCampaign:null};
  const policy={title:'__KTK_POLICY_TITLE__',summary:'__KTK_POLICY_SUMMARY__',items:[{title:'__KTK_POLICY_ITEM_TITLE__',description:'__KTK_POLICY_ITEM_DESCRIPTION__'}]};
  function Link({path='',navigate,children,...props}){if(path)throw Error('Unexpected public view link');return React.createElement('a',{...props,href:'__KTK_STORE_URL__'},children);}
@@ -99,12 +96,8 @@ export async function buildProductViewTemplates({root,productId=28}){
  templates.gallery=once(templates.gallery,thumbs,'__KTK_THUMBNAILS__');
  body=once(body,gallery,'__KTK_GALLERY__');templates.view=body;
  function image(url,role){
-  const props={productId,imageUrl:url,role,assetBaseUrl:config.assetBaseUrl,modernEnabled:true,nativeMedia,thumbnailImages:thumbnails,alt:role==='stage'?'__KTK_IMAGE_ALT__':''};
+  const props={productId:28,imageUrl:url,role,assetBaseUrl:config.assetBaseUrl,modernEnabled:true,nativeMedia:null,thumbnailImages:thumbnails,alt:role==='stage'?'__KTK_IMAGE_ALT__':''};
   if(role==='thumbnail')props.loading='lazy';
-  // The original NYE public cover bypasses Rocket's JavaScript lazy loader.
-  // Retain that delivery hint when the same images become hydrated markup;
-  // thumbnails still use their original native loading="lazy" behavior.
-  if(productId===32)props['data-no-lazy']='1';
   props.decoding='async';props.fetchPriority=role==='stage'?'high':'low';
   // React's optional resource hints are hoisted outside the element tree.
   // The existing source-owned head hint retains discovery/format ownership.
@@ -113,10 +106,9 @@ export async function buildProductViewTemplates({root,productId=28}){
  const media=Object.fromEntries(urls.map(url=>[url,{stage:image(url,'stage'),thumbnail:image(url,'thumbnail')}]));
  const fallback={stage:image('__KTK_IMAGE_URL__','stage'),thumbnail:image('__KTK_IMAGE_URL__','thumbnail')};
  const sources=['frontend/src/ProductView.jsx','frontend/src/ProductImage.jsx','frontend/src/responsive-product-images.js','frontend/src/responsive-product-avif.js','frontend/src/responsive-product-thumbnails.js','frontend/src/responsive-product-media.js','includes/product-image-sizes.json','includes/product-avif-images.json','includes/product-thumbnail-images.json'];
- if(productId===32)sources.push('includes/product-responsive-32.json');
  const sourceHashes=Object.fromEntries(await Promise.all(sources.map(async file=>[file,sha(await readFile(join(plugin,file)))])));
  for(const text of [...Object.values(templates),...Object.values(media).flatMap(Object.values),...Object.values(fallback)]){
   if(typeof text!=='string'||/<script\b|\bon[a-z]+\s*=/i.test(text))throw Error('Generated product fragments must contain no executable code');
  }
- return{version:1,productId,reactVersion:require('react/package.json').version,assetBaseUrl:config.assetBaseUrl,sourceHashes,templates,media,fallback};
+ return{version:1,productId:28,reactVersion:require('react/package.json').version,assetBaseUrl:config.assetBaseUrl,sourceHashes,templates,media,fallback};
 }

@@ -4,7 +4,6 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 /** Source-bound initial public presentation. Fresh API data still authorises booking. */
 final class KTK_Storefront_Product_View {
     const MANIFEST_SHA256 = '518fc1db17dbbf81b020e60a83191e4ab5c24cd53bd80a9423e367aaae7df591';
-    const NYE_MANIFEST_SHA256 = '83a27177d0093d89f54774ab79a2285af4b8168c0bd577bd3e4ed90a0d7809b8';
 
     private static function eligible() {
         if (class_exists('KTK_Storefront_Catalog_View') && is_callable(array('KTK_Storefront_Catalog_View','product_saved_browser_request_eligible'))
@@ -17,9 +16,9 @@ final class KTK_Storefront_Product_View {
             && KTK_STOREFRONT_URL === 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/'
             && ( $_SERVER['HTTP_HOST'] ?? '' ) === 'krawlthroughkrakow.com'
             && '1' === (string) get_query_var( 'ktk_storefront' )
-            && in_array( (string) get_query_var( 'ktk_storefront_path' ), array( 'pub-crawl-28', 'nye-pub-crawl-32' ), true )
+            && 'pub-crawl-28' === (string) get_query_var( 'ktk_storefront_path' )
             && in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'HEAD' ), true )
-            && in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/store2/' . get_query_var( 'ktk_storefront_path' ), '/staging/store2/' . get_query_var( 'ktk_storefront_path' ) . '/' ), true )
+            && in_array( $_SERVER['REQUEST_URI'] ?? '', array( '/staging/store2/pub-crawl-28', '/staging/store2/pub-crawl-28/' ), true )
             && '' === ( $_SERVER['QUERY_STRING'] ?? '' )
             && empty( $_GET ) && empty( $_POST ) && empty( $_COOKIE )
             && '' === ( $_SERVER['HTTP_COOKIE'] ?? '' ) && '' === ( $_SERVER['HTTP_AUTHORIZATION'] ?? '' )
@@ -41,11 +40,8 @@ final class KTK_Storefront_Product_View {
         static $checked = false, $cached = null;
         if ( $checked ) { return $cached; }
         $checked = true;
-        $nye = (string) get_query_var( 'ktk_storefront_path' ) === 'nye-pub-crawl-32';
-        $prefix = $nye ? 'nye-' : '';
-        $product_id = $nye ? 32 : 28;
-        $root = dirname( __DIR__ ); $file = __DIR__ . '/' . $prefix . 'product-view-manifest.php';
-        if ( ! self::file_matches( $file, $nye ? self::NYE_MANIFEST_SHA256 : self::MANIFEST_SHA256, null, 65536 ) ) { return null; }
+        $root = dirname( __DIR__ ); $file = __DIR__ . '/product-view-manifest.php';
+        if ( ! self::file_matches( $file, self::MANIFEST_SHA256, null, 65536 ) ) { return null; }
         $manifest = require $file;
         $client = $manifest['client'] ?? null;
         if ( ! is_array( $manifest ) || ( $manifest['version'] ?? null ) !== 2
@@ -53,10 +49,10 @@ final class KTK_Storefront_Product_View {
             || ! is_string( $client['entry'] ?? null ) || ! preg_match( '/^storefront-product-[a-f0-9]{16}\.js$/D', $client['entry'] )
             || ! is_array( $client['files'] ?? null ) || count( $client['files'] ) !== 2
             || ! isset( $client['files'][$client['entry']] ) || ( $client['initialPhoneOrConfiguratorModules'] ?? null ) !== false
-            || array_keys( $manifest['assets'] ?? array() ) !== array_merge( array( 'assets/storefront.js', 'assets/storefront.css', 'assets/' . $prefix . 'product-client.json' ), array_map( static function ( $name ) { return 'assets/' . $name; }, array_keys( $client['files'] ) ) )
+            || array_keys( $manifest['assets'] ?? array() ) !== array_merge( array( 'assets/storefront.js', 'assets/storefront.css', 'assets/product-client.json' ), array_map( static function ( $name ) { return 'assets/' . $name; }, array_keys( $client['files'] ) ) )
             || ( $client['classicSHA256'] ?? '' ) !== ( $manifest['assets']['assets/storefront.js'] ?? null )
             || ( $client['cssSHA256'] ?? '' ) !== ( $manifest['assets']['assets/storefront.css'] ?? null )
-            || ( $manifest['data']['file'] ?? '' ) !== $prefix . 'product-view-template.php'
+            || ( $manifest['data']['file'] ?? '' ) !== 'product-view-template.php'
             || ! is_array( $manifest['inputs'] ?? null ) ) { return null; }
         foreach ( array_merge( $manifest['assets'], $manifest['inputs'] ) as $name => $hash ) {
             if ( ! is_string( $name ) || ! preg_match( '~^(?:assets/[a-z0-9.-]+|includes/[a-z0-9.-]+)$~D', $name )
@@ -67,19 +63,19 @@ final class KTK_Storefront_Product_View {
                 || ! is_array( $entry ) || ! is_int( $entry['bytes'] ?? null ) || $entry['bytes'] <= 0
                 || ! self::file_matches( $root . '/assets/' . $name, $entry['sha256'] ?? null, $entry['bytes'] ) ) { return null; }
         }
-        $client_path = $root . '/assets/' . $prefix . 'product-client.json';
+        $client_path = $root . '/assets/product-client.json';
         if ( $client !== json_decode( file_get_contents( $client_path ), true )
-            || ! self::file_matches( $client_path, $manifest['assets']['assets/' . $prefix . 'product-client.json'] ) ) { return null; }
-        $entry = $manifest['data']; $path = __DIR__ . '/' . $prefix . 'product-view-template.php';
+            || ! self::file_matches( $client_path, $manifest['assets']['assets/product-client.json'] ) ) { return null; }
+        $entry = $manifest['data']; $path = __DIR__ . '/product-view-template.php';
         if ( ! self::file_matches( $path, $entry['sha256'] ?? null, $entry['bytes'] ?? null, 524288 ) ) { return null; }
         $data = require $path;
         $json = json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
         if ( ! is_string( $json ) || ! self::file_matches( $path, $entry['sha256'], $entry['bytes'], 524288 )
             || ! is_string( $entry['dataSHA256'] ?? null ) || ! hash_equals( $entry['dataSHA256'], hash( 'sha256', $json ) )
-            || ! is_array( $data ) || ( $data['version'] ?? null ) !== 1 || ( $data['productId'] ?? null ) !== $product_id
+            || ! is_array( $data ) || ( $data['version'] ?? null ) !== 1 || ( $data['productId'] ?? null ) !== 28
             || ( $data['assetBaseUrl'] ?? '' ) !== KTK_STOREFRONT_URL . 'assets/'
             || array_keys( $data['templates'] ?? array() ) !== array( 'description', 'highlight', 'inclusions', 'meetingHeading', 'meetingAddress', 'meetingInstructions', 'meetingMap', 'meeting', 'importantItem', 'important', 'practical', 'policyItem', 'policyItems', 'policySummary', 'policy', 'gallery', 'thumbnailButton', 'thumbnails', 'view' )
-            || ! is_array( $data['media'] ?? null ) || count( $data['media'] ) !== ( $nye ? 14 : 8 )
+            || ! is_array( $data['media'] ?? null ) || count( $data['media'] ) !== 8
             || array_keys( $data['fallback'] ?? array() ) !== array( 'stage', 'thumbnail' ) ) { return null; }
         $fragments = array_values( $data['templates'] );
         foreach ( $data['media'] as $url => $images ) {
@@ -89,10 +85,7 @@ final class KTK_Storefront_Product_View {
         foreach ( array_merge( $fragments, array_values( $data['fallback'] ) ) as $html ) {
             if ( ! is_string( $html ) || strlen( $html ) > 131072 || preg_match( '/<script\b|\bon[a-z]+\s*=/i', $html ) ) { return null; }
         }
-        if ( $nye ) {
-            if ( ! is_callable( array( 'KTK_Storefront_Public_Content', 'responsive_gallery_configuration' ) )
-                || null === KTK_Storefront_Public_Content::responsive_gallery_configuration() ) { return null; }
-        } elseif ( ! is_callable( array( 'KTK_Storefront_Public_Content', 'avif_gallery_ready' ) )
+        if ( ! is_callable( array( 'KTK_Storefront_Public_Content', 'avif_gallery_ready' ) )
             || ! KTK_Storefront_Public_Content::avif_gallery_ready()
             || ! is_callable( array( 'KTK_Storefront', 'product_thumbnail_images' ) )
             || null === KTK_Storefront::product_thumbnail_images() ) { return null; }
@@ -142,8 +135,7 @@ final class KTK_Storefront_Product_View {
     private static function product_valid( $data ) {
         if ( ! is_array( $data ) || ( $data['kind'] ?? '' ) !== 'product' || ! is_array( $data['product'] ?? null ) ) { return false; }
         $product = $data['product']; $amount = $product['price']['amount'] ?? null;
-        $nye = (string) get_query_var( 'ktk_storefront_path' ) === 'nye-pub-crawl-32';
-        return ( $product['id'] ?? null ) === ( $nye ? 32 : 28 ) && ( $product['slug'] ?? '' ) === ( $nye ? 'nye-pub-crawl-32' : 'pub-crawl-28' )
+        return ( $product['id'] ?? null ) === 28 && ( $product['slug'] ?? '' ) === 'pub-crawl-28'
             && self::text( $product['name'] ?? null, 500 ) && '' !== trim( $product['name'] )
             && ( is_int( $amount ) || is_float( $amount ) ) && is_finite( (float) $amount ) && $amount >= 0 && $amount <= 1000000000
             && ( $product['price']['currency'] ?? '' ) === 'PLN'
@@ -252,7 +244,7 @@ final class KTK_Storefront_Product_View {
         // the known object-typed config field needs an empty-object restoration.
         $bootstrap_product = $product;
         if ( array() === $bootstrap_product['config'] ) { $bootstrap_product['config'] = new stdClass(); }
-        $bootstrap = json_encode( array( 'version' => 1, 'baseUrl' => home_url( '/store2' ), 'path' => $product['slug'], 'product' => $bootstrap_product, 'cancellationPolicy' => $data['cancellationPolicy'] ?? null ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+        $bootstrap = json_encode( array( 'version' => 1, 'baseUrl' => home_url( '/store2' ), 'path' => 'pub-crawl-28', 'product' => $bootstrap_product, 'cancellationPolicy' => $data['cancellationPolicy'] ?? null ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
         if ( ! is_string( $bootstrap ) || strlen( $bootstrap ) > 1048576 ) { return null; }
         return array( 'html' => $html, 'bootstrap' => '<script id="ktk-storefront-product-bootstrap" type="application/json">' . $bootstrap . '</script>' );
     }

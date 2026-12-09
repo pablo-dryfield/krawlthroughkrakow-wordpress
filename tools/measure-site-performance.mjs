@@ -26,7 +26,7 @@ const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'u
 const sourceDirty=!!execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim();
 const plan=[];for(const device of['mobile','desktop'])for(const run of[1,2,3])for(const route of(run===2?['page','home']:['home','page']))plan.push({device,run,route});
 const rows=[],errors=[],sha=b=>createHash('sha256').update(b).digest('hex');
-const productClient=JSON.parse(await readFile(join(root,'staging/wp-content/plugins/ktk-storefront/assets/'+(policy.path==='/store2/nye-pub-crawl-32/'?'nye-product-client.json':'product-client.json'))));
+const productClient=JSON.parse(await readFile(join(root,'staging/wp-content/plugins/ktk-storefront/assets/product-client.json')));
 if(productClient.version!==1||!productClient.files[productClient.entry])throw Error('Current product client manifest required');
 const scope='Owned browser page and worker traffic filtered; actual full Google library and optional installed product module bodies observed. Native first visits to one inventory-selected public page and homepage control. Three interleaved fresh-browser pairs per device, exact Lighthouse simulated throttling. Public static/config/product and seven existing token GETs only; no consent acceptance, collection, real message, cart mutation, order or account write. Every raw sample/failure retained. Lab timing only.';
 await writeFile(join(E,'STARTED.json'),JSON.stringify({scope,sourceCommit,sourceDirty,versions,environment:policy.environment,path:policy.path,plan,at:new Date().toISOString()},null,2));

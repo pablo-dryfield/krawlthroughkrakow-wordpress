@@ -10,22 +10,15 @@ import {productClientSource} from './product-client-source.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const plugin = join(root, 'staging/wp-content/plugins/ktk-storefront');
 const frontend = join(plugin, 'frontend');
-let assets = join(plugin, 'assets'), check = false, nye = false;
+let assets = join(plugin, 'assets'), check = false;
 const args = process.argv.slice(2);
 for (let index = 0; index < args.length; index++) {
   if (args[index] === '--check') check = true;
-  else if (args[index] === '--nye') nye = true;
   else if (args[index] === '--assets-dir' && args[index + 1]) assets = resolve(args[++index]);
   else throw Error('Only --check and an explicit --assets-dir are supported');
 }
 const sha = value => createHash('sha256').update(value).digest('hex');
 const source = await productClientSource(root);
-let clientCode = source.code;
-if (nye) {
-  const before = "from './returning-product'";
-  assert.equal(clientCode.split(before).length, 2);
-  clientCode = clientCode.replace(before, "from './initial-nye-product'");
-}
 const classic = await readFile(join(assets, 'storefront.js'));
 const css = await readFile(join(assets, 'storefront.css'));
 const fonts = ['montserrat-latin', 'montserrat-latin-ext', 'oswald-latin', 'oswald-latin-ext'];
@@ -53,7 +46,7 @@ try {
       const file = resolve(id.split('?')[0]);
       if (file === resolve(frontend, 'src/main.jsx')) {
         assert(code === source.original, 'Exact original main build input');
-        mainChanges++; return clientCode;
+        mainChanges++; return source.code;
       }
       if (file === resolve(frontend, 'src/ProductConfigurator.jsx')) {
         const before = "from './booking-formatters'";
@@ -103,12 +96,12 @@ try {
     if (row.isEntry) assert(raw.toString('utf8').startsWith(banner));
   }
   const manifest = {version: 1, entry: entry.name, files,
-    sourceMainSHA256: sha(source.original), compiledMainSHA256: sha(clientCode),
+    sourceMainSHA256: sha(source.original), compiledMainSHA256: sha(source.code),
     classicSHA256: sha(classic), cssSHA256: sha(css),
     initialJSBytes: files[entry.name].bytes,
     allJSBytes: Object.values(files).reduce((sum, file) => sum + file.bytes, 0),
     initialPhoneOrConfiguratorModules: false};
-  outputs.set(nye ? 'nye-product-client.json' : 'product-client.json', Buffer.from(JSON.stringify(manifest, null, 2) + '\n'));
+  outputs.set('product-client.json', Buffer.from(JSON.stringify(manifest, null, 2) + '\n'));
   for (const [name, raw] of outputs) {
     const target = join(assets, name);
     if (check) assert.equal(sha(await readFile(target)), sha(raw), 'Regenerate product module: ' + name);
