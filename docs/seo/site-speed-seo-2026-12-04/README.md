@@ -1,3 +1,7 @@
+# Controlled Google-loader feasibility; no installed optimization
+
+See [the private response/worker/main-thread study](PUB-CRAWL-CONTROLLED-GOOGLE-CANDIDATE.md). Ten bounded synthetic staging responses and eight inert CSP views establish a route-level experiment path without a zone change; both temporary helpers are removed. A worker alternative remains unshipped with a preliminary page-exit mismatch and failed dedicated-worker interception retained. The private main-thread candidate passes eight complete-SDK consent views and four exact-pixel product views (1,316 geometry/3,290 style/984 country-option observations). Full recovery/provider/booking/attribution, compatibility and repeated timing/native release acceptance remain. No speed gain, application delivery, account/production change or source release is claimed. Both roadmaps remain238/157/12/172/programme44/full0of143;115queued/28partial. Existing combined reportv15 remains dated prior evidence.
+
 # Render barrier rejected; current site unchanged
 
 See [the complete12-visit decision](PUB-CRAWL-RENDER-BARRIER-DIAGNOSTICS.md) and [Current combined HTML report](C:/Users/pjcam/.codex/tmp/ktk-site-speed-seo-20261204/report-pub-crawl-render-barrier-v15.html). Mobile LCP regresses685.010ms; the lower reported TBT mostly moves work before a later FCP. Static-font source screening is not selected. Counts stay238/157/12/172/programme44/full0of143; all samples and original scopes remain.
