@@ -90,6 +90,15 @@ function ktk_pages_nye_information_font_stylesheet($page) {
     if (!in_array($_SERVER['REQUEST_URI'] ?? '', array($path, $path . '/'), true)) { return $original; }
     return $bundle['stylesheet']['file'];
 }
+function ktk_pages_nye_information_inline_font_css($page, $original) {
+    $name = ktk_pages_nye_information_font_stylesheet($page);
+    if ($name === 'font-resilience.css' || !is_string($original) ||
+        !hash_equals('f201564800c2ef0f7d1ef85ac353573e36a29f43971b76a84b4c5fcaa30af662', hash('sha256', $original))) { return $original; }
+    $css = file_get_contents(__DIR__ . '/ktk-code-pages-assets/' . $name);
+    if (!is_string($css) || stripos($css, '</style') !== false ||
+        !hash_equals('bb49e67cc03b83995f74fa6a9393adaa00e12733721d92e46ae5522167588439', hash('sha256', $css))) { return $original; }
+    return $css;
+}
 const KTK_HOW_TO_JOIN_FONT_MANIFEST_SHA256 = '4b6df6d1e9a9a79a706ae761c859985582609c2d17330e30fcf04e42943c531d';
 /** Complete original400 faces only for the reviewed page; every unknown source keeps the full CSS. */
 function ktk_pages_how_to_join_font_bundle($root) {
@@ -223,7 +232,7 @@ function ktk_pages_nye_inline_style_html($page, $asset_base) {
     $html .= '<noscript>';
     foreach ($bundle['sources'] as $name => $hash) { $html .= '<link rel="stylesheet" href="' . esc_url($asset_base . $name . '?v=' . substr($hash, 0, 12)) . '">'; }
     $html .= '</noscript><style id="ktk-nye-captured-fonts">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['captured_fonts_css']) . '</style>';
-    $html .= '<style id="ktk-nye-display-fonts">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['font_css']) . '</style>';
+    $html .= '<style id="ktk-nye-display-fonts">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), ktk_pages_nye_information_inline_font_css($page, $bundle['font_css'])) . '</style>';
     $html .= '<script id="ktk-nye-prime-font" nowprocket data-cfasync="false">(function(){try{var f=document.fonts;if(f&&typeof f.load==="function"){var p=f.load(\'400 48px "Passion One"\',"Krakow New Years Eve Party 2026 / 2027");if(p&&typeof p.catch==="function")p.catch(function(){});}}catch(e){}})();</script>';
     return $html . '<style id="ktk-nye-inline-styles">' . str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['css']) . '</style>';
 }

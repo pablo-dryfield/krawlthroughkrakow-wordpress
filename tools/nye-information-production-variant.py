@@ -6,6 +6,8 @@ sha=lambda b:hashlib.sha256(b).hexdigest()
 BEGIN='const KTK_NYE_INFORMATION_FONT_MANIFEST_SHA256 = '
 END='const KTK_HOW_TO_JOIN_FONT_MANIFEST_SHA256 = '
 DISPATCH="    if (is_array($page) && ($page['key'] ?? '') === 'new-years-eve' && function_exists('ktk_pages_nye_information_font_stylesheet')) { return ktk_pages_nye_information_font_stylesheet($page); }"
+INLINE_BEFORE="str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), $bundle['font_css'])"
+INLINE_AFTER="str_replace('__KTK_PAGE_ASSETS__', esc_url($asset_base), ktk_pages_nye_information_inline_font_css($page, $bundle['font_css']))"
 
 def once(value,before,after):
     if value.count(before)!=1:raise ValueError('One exact NYE font specialization anchor required')
@@ -28,7 +30,7 @@ def variant(live_root,live_runtime_sha256):
         raise ValueError('Complete reviewed NYE font helpers required')
     block=stage_root[stage_root.index(BEGIN):stage_root.index(END)]
     block=once(block,sha((assets/'nye-information-fonts.json').read_bytes()),sha(raw_manifest))
-    edits=[(END,block+END),('function ktk_pages_font_resilience_stylesheet($page) {','function ktk_pages_font_resilience_stylesheet($page) {\n'+DISPATCH)]
+    edits=[(END,block+END),('function ktk_pages_font_resilience_stylesheet($page) {','function ktk_pages_font_resilience_stylesheet($page) {\n'+DISPATCH),(INLINE_BEFORE,INLINE_AFTER)]
     for before,after in edits:root=once(root,before,after)
     inverse=root
     for before,after in reversed(edits):inverse=once(inverse,after,before)
