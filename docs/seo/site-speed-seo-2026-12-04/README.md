@@ -1,3 +1,7 @@
+# Current owner scope: NYE information, NYE product and How to Join
+
+9 December 2026: the owner explicitly narrows the active speed goal to these three pages, targeting 96–100 mobile and desktop, then authorises their verified production promotion. Other routes no longer require further work for this goal. Their earlier inventory, measurements and criteria remain dated history. Pub Crawl experiments are parked; no unpublished Pub Crawl change is included in this release. See [the three-page scope and release requirements](THREE-PAGE-PRODUCTION-SCOPE.md). No delivery counter or acceptance is advanced by this scope change.
+
 # Pub Crawl source closure and current native/returning measurements - 9 December 2026
 
 PR204 is merged as `18e4bd02f0c97a16fb0c5ba8ef58bb1be5f590aa`. PR run48270081446 and main run48274986509 are terminal success and independently audited at exact tree `d646a41b3afce597b0d1979172d5b6c099d62b68`. Each accounts for all1,489 offline cases in disjoint745/744 parts,143 exact source inputs,21 qualified Linux skips and45 separate Windows executions. The full isolated production HTTP/rollback protocol executes once per run. Source closure performs no hosting upload or purge replay.

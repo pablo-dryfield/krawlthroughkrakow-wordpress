@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "beforeSHA256": "9d633dc1fd961afb0668205e7155316800b30072485b9d3c0570fa672a4923d4",
+  "afterSHA256": "9ed01beefa039f5ffd5123893aa98393e325b6d219eed2f7f09f9091076ebc5f",
+  "operations": [
+    {
+      "afterStart": 189,
+      "before": "",
+      "after": "MANIFEST_SHA256 = '0000000000000000000000000000000000000000000000000000000000000000';\n    const NYE_"
+    },
+    {
+      "afterStart": 1391,
+      "before": "'pub-c",
+      "after": "in_ar"
+    },
+    {
+      "afterStart": 1398,
+      "before": "wl-28' ===",
+      "after": "y("
+    },
+    {
+      "afterStart": 1446,
+      "before": "",
+      "after": " ), array( 'pub-crawl-28', 'nye-pub-crawl-32' ), true"
+    },
+    {
+      "afterStart": 1672,
+      "before": "",
+      "after": "' . get_query_var( 'ktk_storefront_"
+    },
+    {
+      "afterStart": 1708,
+      "before": "ub-cr",
+      "after": ""
+    },
+    {
+      "afterStart": 1709,
+      "before": "wl-28",
+      "after": "th"
+    },
+    {
+      "afterStart": 1712,
+      "before": "",
+      "after": " )"
+    },
+    {
+      "afterStart": 1733,
+      "before": "",
+      "after": "' . get_query_var( 'ktk_storefront_"
+    },
+    {
+      "afterStart": 1769,
+      "before": "ub-cr",
+      "after": ""
+    },
+    {
+      "afterStart": 1770,
+      "before": "wl-28",
+      "after": "th' ) . '"
+    },
+    {
+      "afterStart": 3070,
+      "before": "",
+      "after": "nye = (string) get_query_var( 'ktk_storefront_path' ) === 'nye-pub-crawl-32';\n        $prefix = $nye ? 'nye-' : '';\n        $product_id = $nye ? 32 : 28;\n        $"
+    },
+    {
+      "afterStart": 3280,
+      "before": "",
+      "after": "' . $prefix . '"
+    },
+    {
+      "afterStart": 3364,
+      "before": "",
+      "after": " $nye ? self::NYE_MANIFEST_SHA256 :"
+    },
+    {
+      "afterStart": 4190,
+      "before": "",
+      "after": "' . $prefix . '"
+    },
+    {
+      "afterStart": 4603,
+      "before": "",
+      "after": " $prefix ."
+    },
+    {
+      "afterStart": 5490,
+      "before": "",
+      "after": "' . $prefix . '"
+    },
+    {
+      "afterStart": 5686,
+      "before": "",
+      "after": "' . $prefix . '"
+    },
+    {
+      "afterStart": 5800,
+      "before": "",
+      "after": "' . $prefix . '"
+    },
+    {
+      "afterStart": 6428,
+      "before": "28",
+      "after": "$product_id"
+    },
+    {
+      "afterStart": 6953,
+      "before": "",
+      "after": "( $nye ? 14 : "
+    },
+    {
+      "afterStart": 6968,
+      "before": "",
+      "after": " )"
+    },
+    {
+      "afterStart": 7676,
+      "before": "",
+      "after": "if ( $nye ) {\n            if ( ! is_callable( array( 'KTK_Storefront_Public_Content', 'responsive_gallery_configuration' ) )\n                || null === KTK_Storefront_Public_Content::responsive_gallery_configuration() ) { return null; }\n        } else"
+    },
+    {
+      "afterStart": 10412,
+      "before": "",
+      "after": "$nye = (string) get_query_var( 'ktk_storefront_path' ) === 'nye-pub-crawl-32';\n        "
+    },
+    {
+      "afterStart": 10537,
+      "before": "",
+      "after": "( $nye ? 32 : "
+    },
+    {
+      "afterStart": 10553,
+      "before": "",
+      "after": " )"
+    },
+    {
+      "afterStart": 10590,
+      "before": "",
+      "after": "( $nye ? 'nye-pub-crawl-32' : "
+    },
+    {
+      "afterStart": 10634,
+      "before": "",
+      "after": " )"
+    },
+    {
+      "afterStart": 18597,
+      "before": "",
+      "after": "$product["
+    },
+    {
+      "afterStart": 18607,
+      "before": "p",
+      "after": "sl"
+    },
+    {
+      "afterStart": 18610,
+      "before": "b-crawl-28",
+      "after": "g"
+    },
+    {
+      "afterStart": 18612,
+      "before": "",
+      "after": "]"
+    }
+  ]
+}

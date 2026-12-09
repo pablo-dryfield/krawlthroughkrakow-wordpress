@@ -311,7 +311,7 @@
       }
     ]
   },
-  "current": "PR204 and main are independently verified at 18e4bd02 (tree d646a41b): 1,489 cases, 143 source digests, 45 separate Windows checks and the full isolated rollback protocol once per run. No hosting or purge replay. Pub Crawl first visits: 97 mobile/100 desktop, LCP 2.163 s, TBT 132.526 ms and CLS 0; all four absolute aims pass, while relative mobile TBT misses by 12.526 ms. True warm analytics-only returns: 94/100, LCP 1.678 s, TBT 272 ms and CLS 0, with mobile blocking/score and relative LCP gaps. Both tested commerce-loading designs were rejected and remain unshipped. Continue Pub Crawl, then NYE and all remaining routes. No new delivery or accepted route; all protected boundaries, recovery data and discarded decisions remain.",
+  "current": "Owner scope changed on9 December: finish only NYE information, NYE product and How to Join, targeting repeated96-100 mobile/desktop scores; verify on staging, then publish the verified changes to production as explicitly authorised. Fresh native baselines are in progress. Other routes are excluded from this goal; their143-page/155-URL inventory and all dated evidence remain historical, without manufactured acceptance. Pub Crawl experiments are parked and unshipped. Preserve design/copy, booking/forms/consent/Ads attribution, accounts, D08, medical hold, discarded checks and retained recovery data. No new delivery or production write is claimed.",
   "deliveries": [
     {
       "id": "pub-crawl-wp72-consent-20261209",
@@ -2978,7 +2978,7 @@
     }
   ],
   "view": {
-    "summary": "158 staging deliveries /173 records;12 production releases;programme45. PR204/main source closure verified. Pub Crawl current first-visit97/100; true returning94/100 with explicit mobile gaps. Fully accepted0/143;115 queued/28 partial. No new hosting release.",
+    "summary": "Current owner goal:3 pages - NYE information, NYE product, How to Join - then verified production release. Target96-100 mobile/desktop. Fresh baselines pending. Historical counters remain158 staging deliveries /173 records /12 production releases;programme45. Other routes excluded from current goal.",
     "focus": [
       "T01",
       "D01",

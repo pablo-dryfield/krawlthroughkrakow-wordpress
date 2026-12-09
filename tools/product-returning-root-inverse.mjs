@@ -63,4 +63,4 @@ async function inverseReturningRenderer(root,code,name) {
   return binding?code.replace("const MANIFEST_SHA256 = '"+'0'.repeat(64)+"';","const MANIFEST_SHA256 = '"+binding+"';"):code;
 }
 export const inverseReturningProductCatalog=(root,code)=>inverseReturningRenderer(root,code,'class-ktk-storefront-catalog-view.php');
-export const inverseReturningProductView=(root,code)=>inverseReturningRenderer(root,code,'class-ktk-storefront-product-view.php');
+export const inverseReturningProductView=async(root,code)=>inverseReturningRenderer(root,await (await import('./nye-product-view-source-inverse.mjs')).inverseNYEProductView(root,code),'class-ktk-storefront-product-view.php');

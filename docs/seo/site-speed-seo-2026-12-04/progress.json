@@ -15139,5 +15139,26 @@
     "installed": false,
     "routeAccepted": false,
     "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-TRUE-RETURNING-BASELINE.md"
+  },
+  "ownerThreePageScope20261209": {
+    "ownerInstructionDate": "2026-12-09",
+    "evidence": "docs/seo/site-speed-seo-2026-12-04/THREE-PAGE-PRODUCTION-SCOPE.md",
+    "routes": [
+      "/new-years-eve/",
+      "/store2/nye-pub-crawl-32/",
+      "/about-us/how-to-join/"
+    ],
+    "mobileAndDesktopScoreTarget": [
+      96,
+      100
+    ],
+    "acceptance": "Repeated native mobile and desktop measurements, all samples retained, plus SEO/design/functionality and guarded installed-state verification. Median target does not guarantee every visit or field outcome.",
+    "productionAuthorizedAfterStagingVerification": true,
+    "otherRoutesExcludedFromCurrentGoal": true,
+    "historicalInventoryPreserved": true,
+    "pubCrawlPrototypeParkedAndExcluded": true,
+    "status": "fresh_baselines_in_progress",
+    "stagingAccepted": [],
+    "productionAccepted": []
   }
 }
