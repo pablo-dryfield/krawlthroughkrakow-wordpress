@@ -12886,8 +12886,8 @@
   "currentLocalStudy": {
     "branch": "codex/pub-crawl-render-path-20261208",
     "applicationCommit": "44860059e860aed0c21ecfb5313f675f166a1ca4",
-    "scope": "Exact external-font private candidate rejected after28 functional/8 cache/12 timing views:mobile LCP regresses92.703ms and fixed-window work worsens. Nothing new hosted. Prior CSS staging trial stays unaccepted;PR204 corrected normal checks pass,main/source closure remains. Continue actual Pub Crawl image/render-delay and critical-style evidence beforeNYE/all routes.",
-    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-EXTERNAL-FONT-DECISION.md"
+    "scope": "Private GPP profile rejected after12 fresh timing visits:mobile LCP+89.749ms,TBT+55.529ms and fixed-window work worsen despite4.5KB transfer reduction. API3840 calls and28 product views are scoped; original async-Google/photo qualifications remain. Four AVIF recipes, small theme CSS and early-font preload also stay unshipped. No new hosting/delivery. Continue exact current mobile LCP image delivery/hydration/fallback/returning cache,thenNYE/all routes.",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-GPP-PROFILE-DECISION.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -13974,5 +13974,150 @@
     "sourceHostingProductionAccountWrites": 0,
     "next": "Keep this candidate unshipped; use actual LCP image/render-delay and stylesheet/parser evidence for the next new optimization. Do not repeat unchanged timing for a nicer score.",
     "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-EXTERNAL-FONT-DECISION.md"
+  },
+  "pubCrawlGPPProfileDecision": {
+    "verified": true,
+    "adopted": false,
+    "candidateHosted": false,
+    "newVerifiedDelivery": false,
+    "fullRouteAccepted": false,
+    "GPPMedians": {
+      "mobile-baseline": {
+        "score": 83,
+        "LCP": 1894.637,
+        "FCP": 1537.967,
+        "TBT": 614.2159999999999,
+        "CLS": 0,
+        "bytes": 460216,
+        "benchmark": 2133.5
+      },
+      "mobile-controlled": {
+        "score": 82,
+        "LCP": 1984.386,
+        "FCP": 1560.428,
+        "TBT": 669.7450000000001,
+        "CLS": 0,
+        "bytes": 455684,
+        "benchmark": 1828
+      },
+      "desktop-baseline": {
+        "score": 100,
+        "LCP": 474.735,
+        "FCP": 474.735,
+        "TBT": 5.4500000000000455,
+        "CLS": 0,
+        "bytes": 571519,
+        "benchmark": 2092.5
+      },
+      "desktop-controlled": {
+        "score": 100,
+        "LCP": 467.232,
+        "FCP": 467.232,
+        "TBT": 1.56899999999996,
+        "CLS": 0,
+        "bytes": 567033,
+        "benchmark": 2141
+      }
+    },
+    "GPPGates": {
+      "mobileTBTImproves25ms": false,
+      "mobileLCPWithin50ms": false,
+      "mobileFCPWithin50ms": true,
+      "mobileScoreDoesNotRegress": false,
+      "mobileCLSWithinLimit": true,
+      "transferReductionAtLeast4KiB": true,
+      "desktopLCPWithin50ms": true,
+      "desktopFCPWithin50ms": true,
+      "fixed0to5sTaskExcessImproves": false,
+      "atLeastTwoMobileTBTPairsImprove": false
+    },
+    "GPPFixedWindowMedians": {
+      "mobile-baseline": {
+        "fixed0to5sBusyMs": 1967.3600000000001,
+        "fixed0to5sTaskExcessMs": 679.076
+      },
+      "mobile-controlled": {
+        "fixed0to5sBusyMs": 2056.112,
+        "fixed0to5sTaskExcessMs": 758.135
+      },
+      "desktop-baseline": {
+        "fixed0to5sBusyMs": 423.483,
+        "fixed0to5sTaskExcessMs": 27.561999999999998
+      },
+      "desktop-controlled": {
+        "fixed0to5sBusyMs": 383.359,
+        "fixed0to5sTaskExcessMs": 22.717999999999996
+      }
+    },
+    "GPPWireMedians": {
+      "mobile-baseline": {
+        "nonDataTransferBytes": 460216,
+        "documentWireBytes": 97398,
+        "polishFontStartMs": 1700.6990000009537,
+        "polishFontEndMs": 1802.4950000047684,
+        "gppTransferBytes": 16298,
+        "gppDecodedBytes": 143965
+      },
+      "mobile-controlled": {
+        "nonDataTransferBytes": 455684,
+        "documentWireBytes": 97398,
+        "polishFontStartMs": 1771.8660000264645,
+        "polishFontEndMs": 1895.7479999959469,
+        "gppTransferBytes": 11766,
+        "gppDecodedBytes": 51232
+      },
+      "desktop-baseline": {
+        "nonDataTransferBytes": 571519,
+        "documentWireBytes": 97378,
+        "polishFontStartMs": 284.1459999680519,
+        "polishFontEndMs": 312.36799997091293,
+        "gppTransferBytes": 16275,
+        "gppDecodedBytes": 143965
+      },
+      "desktop-controlled": {
+        "nonDataTransferBytes": 567033,
+        "documentWireBytes": 97378,
+        "polishFontStartMs": 276.6110000014305,
+        "polishFontEndMs": 306.85299998521805,
+        "gppTransferBytes": 11766,
+        "gppDecodedBytes": 51232
+      }
+    },
+    "GPPBuildSizes": {
+      "baselineBytes": {
+        "decoded": 143965,
+        "gzip": 19201,
+        "br": 16234
+      },
+      "candidateBytes": {
+        "decoded": 51232,
+        "gzip": 12385,
+        "br": 11725
+      }
+    },
+    "APIContexts": 64,
+    "publicCallsCompared": 3840,
+    "statefulTransitionsCompared": 96,
+    "functionalViews": 28,
+    "geometryChecks": 3412,
+    "styleChecks": 360767,
+    "pixelExactPairs": 5,
+    "originalAsyncGooglePacketDifferenceRetained": true,
+    "originalNoJSPhotoDifferenceRetained": true,
+    "focusedOrderingCases": 4,
+    "transportCases": 28,
+    "GPPNewTimingVisits": 12,
+    "earlyFontNewTimingVisits": 12,
+    "independentMetricAndMedianChecks": 224,
+    "allTimingSamplesFresh": true,
+    "noUnchangedTimingRerun": true,
+    "earlyFontRejected": true,
+    "AVIFEncodingsScreened": 4,
+    "AVIFCandidatesEligible": 0,
+    "themeCSSCompressionSavingBelow1KiB": true,
+    "sourceHostingProductionAccountWrites": 0,
+    "reason": "GPP profile saves4532B mobile/4486B desktop but mobile LCP+89.749ms exceeds50ms, TBT+55.529ms fails25ms improvement, score83to82 and fixed0to5s task excess+79.059ms worsen. Mobile CPU benchmark2133.5to1828 changes, so no source-only causal timing attribution. Original asynchronous Google signal and noJS photo limitations remain unresolved; four focused loading-order cases do not prove every interleaving. The candidate stays unshipped.",
+    "next": "Investigate delivery of the exact current mobile LCP cover, preserving responsive selection, React hydration, fallback, returning cache behavior and original fonts/consent/attribution. Do not retry unchanged rejected GPP/font candidates.",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-GPP-PROFILE-DECISION.md"
   }
 }
