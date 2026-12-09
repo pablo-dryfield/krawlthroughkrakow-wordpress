@@ -1,5 +1,7 @@
 # NYE product presentation and booking module candidate
 
+The fourth staging correction restores exactly one responsive cover hint on all three devices and retains15 native no-lazy images. Six saved normal/warm responses pass; all three warm responses are HITs. One native four-index refresh and one acknowledged16-object edge refresh are recorded, with all nine rules exact/version31. Its native12-visit cohort remains below the speed target: mobile median84/LCP3.8483615s/TBT231ms/CLS0; desktop99/LCP0.920204s/TBT12ms/CLS0. The independent112-value audit passes. The matched homepage is93/100 and mobile CPU index2059; all slower samples remain. This is not accepted as a speed delivery or production candidate yet.
+
 ## First native trial and loading correction
 
 The loading correction's native cohort also fails the speed target and remains unaccepted: mobile81/LCP4.0493595s/TBT282.567ms/CLS0; desktop98/LCP1.185915s/TBT7ms/CLS0. All12 visits/112 independent values, slower homepage samples and CPU indices remain. The loading marker restores early real image discovery (the second mobile sample requests the cover about108ms after navigation), but the earlier responsive preload is missing. The existing preload resolver only accepts the legacy public-content root and counts its sole cover image; hydrated markup has the new root and a legitimate repeated first-cover thumbnail. The captured report confirms the same image was a link preload before and not in either trial. No rejected timing is repeated unchanged.

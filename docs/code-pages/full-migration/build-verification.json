@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T21:13:39.086Z",
+  "checkedAt": "2026-12-09T12:41:55.285Z",
   "routes": 116,
   "passed": 2320,
   "total": 2320,
@@ -127,6 +127,7 @@
     "ktk-code-pages-assets/forms-code-owned.php": "21b67236af121cf4090ee9f1b3a17c0354f1d45746e69d88ec630e5f39273a54",
     "ktk-code-pages-assets/forms-legacy.php": "08d7261cd07306b0245b680425e04117150a487d8ae5aafff754d1736af115da",
     "ktk-code-pages-assets/forms.php": "2d17548f2830d2493b93c5609f26baf3e26018ea823cd9c2deb5320523f9e70a",
+    "ktk-code-pages-assets/how-to-join-fonts.json": "4b6df6d1e9a9a79a706ae761c859985582609c2d17330e30fcf04e42943c531d",
     "ktk-code-pages-assets/how-to-join.css": "8cc9edc272b7febb4f8af52aaf3368d917c23dfa73cc3af0a62be348f342c0f1",
     "ktk-code-pages-assets/how-to-join.php": "aa0846de32a9dea837c2e69b51cf73ebc14e9242dc18debe21d7c969edd3d37f",
     "ktk-code-pages-assets/icon-fonts.php": "026e60511bcede296ebb0d44080e176eff50455c2884402e59fa82c53dbae883",
@@ -2186,9 +2187,10 @@
     "ktk-code-pages-assets/styles/fbcd91d5a9681c5662ef.css": "fbcd91d5a9681c5662ef0e13d24206e06dfc52c7260e6830aa63a319f8916665",
     "ktk-code-pages-assets/styles/fe46668d0d0a835deeba.css": "fe46668d0d0a835deebada2dcd185c2c8923e85390aac55c40570b5072350d0b",
     "ktk-code-pages-assets/styles/fef95b1452e6c9552295.css": "fef95b1452e6c9552295dff729f0173940dee84afb2ecc1a65d03996905510d5",
+    "ktk-code-pages-assets/styles/how-to-join-passion-400-bb49e67cc03b.css": "bb49e67cc03b83995f74fa6a9393adaa00e12733721d92e46ae5522167588439",
     "ktk-code-pages-assets/styles/nye-deferred-8729caa37ab5ddd21bde.css": "8729caa37ab5ddd21bde535feedfac7e545f7a61cdab463c1bb54719b5ff358d",
     "ktk-code-pages-assets/variable-fonts.php": "a652d16a1c9aeba8401dd5751e05e986df1231a4a0be8f35417dd51e6de540b3",
-    "ktk-code-pages.php": "1e1f42cbaf56f9fb49ad724644b7218c8b88f8480b18784cdf9fd4adb574099d"
+    "ktk-code-pages.php": "8611e9015eda4aeaa6edcb9e6fbab5d7ab85c70422b742f1692db5a883e7def9"
   },
   "checks": [
     {

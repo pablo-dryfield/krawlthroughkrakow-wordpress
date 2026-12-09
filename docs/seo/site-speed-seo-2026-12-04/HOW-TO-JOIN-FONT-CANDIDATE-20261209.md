@@ -1,0 +1,7 @@
+# How to Join complete font-face delivery candidate
+
+Only the exact reviewed public How to Join page selects the two complete original Passion One400 Latin and Latin-ext faces. Its four displayed Passion One headings actually use400; the unused700/900 faces remain in the full stylesheet used by all other pages and every unknown/private/query/cookie context. No glyph, font binary, weight, text, layout or form changes. The canonical builder refuses changed input hashes instead of inferring new coverage.
+
+Decoded stylesheet size is39,923 to13,428 bytes. The private eight-view browser comparison passes8,010 geometry/style/text checks at320/390/980/1440, with identical actual loaded fonts and the original full Google SDK. This is a byte reduction and layout proof, not native speed acceptance. The actual renderer integration tests validate all115 other page choices, private/production fallbacks and changed/missing source inputs. Linux additionally checks symlink fallback. Production's different form runtime must remain exact during any later environment specialisation.
+
+The canonical116-page build and all2,320 verification checks pass. Actual renderer integration passes2,107 checks on Windows. Evidence: private `how-to-join-font-usage-v368`, `howjoin-font-carrier-v370` and `howjoin-font-browser-v371` under `C:/Users/pjcam/.codex/tmp/ktk-google-loader-isolation-20261209/`. Staging installation, native after timings, consolidated CI/source closure and production verification remain pending. No new delivery is claimed.

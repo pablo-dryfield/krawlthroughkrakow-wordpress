@@ -191,6 +191,33 @@ foreach ($font_registry['routes'] as $entry) {
     $untouched_navigation_routes++;
 }
 check($untouched_navigation_routes === 115, 'Complete other-route navigation census remains unchanged');
+// Select complete original400 faces only when every reviewed source and public request matches.
+$font_name = 'styles/how-to-join-passion-400-bb49e67cc03b.css';
+check(ktk_pages_font_resilience_stylesheet($nav_page) === $font_name, 'Current How to Join sources select the two complete original400 faces');
+foreach ($font_registry['routes'] as $entry) {
+    $other = require $asset . $entry['file'];
+    if ($other['key'] !== 'how-to-join') { check(ktk_pages_font_resilience_stylesheet($other) === 'font-resilience.css', 'All other font stylesheet choices remain: ' . $other['key']); }
+}
+$font_server = $_SERVER;
+foreach (array('REQUEST_METHOD'=>'POST','REQUEST_URI'=>'/staging/about-us/how-to-join/?x=1','HTTP_HOST'=>'other.example','QUERY_STRING'=>'x=1','HTTP_AUTHORIZATION'=>'Bearer test','HTTP_X_WP_NONCE'=>'test') as $field=>$value) {
+    $_SERVER[$field]=$value; check(ktk_pages_font_resilience_stylesheet($nav_page)==='font-resilience.css','Private or unreviewed font request keeps original: '.$field); $_SERVER=$font_server;
+}
+$_COOKIE=array('test'=>'1'); check(ktk_pages_font_resilience_stylesheet($nav_page)==='font-resilience.css','Cookie context retains full stylesheet'); $_COOKIE=array();
+$home='https://krawlthroughkrakow.com'; $GLOBALS['site']=$home;
+check(ktk_pages_font_resilience_stylesheet($nav_page)==='font-resilience.css','Staging font manifest never activates in production');
+$home='https://krawlthroughkrakow.com/staging'; $GLOBALS['site']=$home;
+$font_temp=sys_get_temp_dir().'/ktk-font-'.bin2hex(random_bytes(6)).'/'; mkdir($font_temp,0700,true);
+$font_manifest=json_decode(file_get_contents($asset.'how-to-join-fonts.json'),true);
+$font_inputs=array_merge(array('how-to-join-fonts.json'),array_keys($font_manifest['sources']),array($font_name));
+try {
+    foreach($font_inputs as $name){if(!is_dir(dirname($font_temp.$name)))mkdir(dirname($font_temp.$name),0700,true);copy($asset.$name,$font_temp.$name);}
+    check(is_array(ktk_pages_how_to_join_font_bundle($font_temp)),'Exact copied bundle validates through actual renderer');
+    foreach($font_inputs as $name){$bytes=file_get_contents($font_temp.$name);file_put_contents($font_temp.$name,$bytes.' ');check(null===ktk_pages_how_to_join_font_bundle($font_temp),'Changed source fails closed: '.$name);file_put_contents($font_temp.$name,$bytes);unlink($font_temp.$name);check(null===ktk_pages_how_to_join_font_bundle($font_temp),'Missing source fails closed: '.$name);file_put_contents($font_temp.$name,$bytes);}
+    if(PHP_OS_FAMILY!=='Windows'){unlink($font_temp.$font_name);symlink($asset.$font_name,$font_temp.$font_name);check(null===ktk_pages_how_to_join_font_bundle($font_temp),'Linked source fails closed');}
+} finally {
+    foreach(array_reverse($font_inputs)as$name){if(is_file($font_temp.$name)||is_link($font_temp.$name))unlink($font_temp.$name);}
+    foreach(array('pages','content','shells','styles')as$directory){rmdir($font_temp.$directory);}rmdir($font_temp);
+}
 list($home, $nav_site, $_SERVER, $_GET) = $nav_context;
 if ($nav_site === null) { unset($GLOBALS['site']); } else { $GLOBALS['site'] = $nav_site; }
 

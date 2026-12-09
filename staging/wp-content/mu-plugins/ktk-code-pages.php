@@ -58,6 +58,34 @@ function ktk_pages_asset($file) {
     return content_url('/mu-plugins/ktk-code-pages-assets/' . $file)
         . '?v=' . (is_file($path) ? substr(hash_file('sha256', $path), 0, 12) : '1');
 }
+const KTK_HOW_TO_JOIN_FONT_MANIFEST_SHA256 = '4b6df6d1e9a9a79a706ae761c859985582609c2d17330e30fcf04e42943c531d';
+/** Complete original400 faces only for the reviewed page; every unknown source keeps the full CSS. */
+function ktk_pages_how_to_join_font_bundle($root) {
+    $file = $root . 'how-to-join-fonts.json';
+    if (!is_file($file) || is_link($file) || !hash_equals(KTK_HOW_TO_JOIN_FONT_MANIFEST_SHA256, hash_file('sha256', $file))) { return null; }
+    $bundle = json_decode(file_get_contents($file), true);
+    if (!is_array($bundle) || !is_array($bundle['sources'] ?? null) || count($bundle['sources']) !== 8 ||
+        !preg_match('~^styles/how-to-join-passion-400-[a-f0-9]{12}\.css$~D', $bundle['stylesheet']['file'] ?? '')) { return null; }
+    $inputs = $bundle['sources']; $inputs[$bundle['stylesheet']['file']] = $bundle['stylesheet']['sha256'];
+    foreach ($inputs as $name => $hash) {
+        if (!is_string($hash) || !preg_match('/^[a-f0-9]{64}$/D', $hash) || !is_file($root . $name) ||
+            is_link($root . $name) || !hash_equals($hash, hash_file('sha256', $root . $name))) { return null; }
+    }
+    return $bundle;
+}
+function ktk_pages_font_resilience_stylesheet($page) {
+    $original = 'font-resilience.css';
+    if (!is_array($page) || ($page['key'] ?? '') !== 'how-to-join' || ($page['route'] ?? '') !== '/about-us/how-to-join/' ||
+        !in_array($_SERVER['REQUEST_METHOD'] ?? '', array('GET', 'HEAD'), true) || !empty($_GET) || !empty($_COOKIE) ||
+        !empty($_SERVER['QUERY_STRING']) || !empty($_SERVER['HTTP_AUTHORIZATION']) || !empty($_SERVER['HTTP_X_WP_NONCE']) ||
+        (function_exists('is_admin') && is_admin()) || (function_exists('is_user_logged_in') && is_user_logged_in())) { return $original; }
+    $bundle = ktk_pages_how_to_join_font_bundle(__DIR__ . '/ktk-code-pages-assets/');
+    if (!is_array($bundle) || home_url('/') !== $bundle['home'] || site_url('/') !== $bundle['home'] ||
+        strtolower($_SERVER['HTTP_HOST'] ?? '') !== 'krawlthroughkrakow.com') { return $original; }
+    $path = rtrim((string) parse_url($bundle['home'], PHP_URL_PATH), '/') . '/about-us/how-to-join';
+    if (!in_array($_SERVER['REQUEST_URI'] ?? '', array($path, $path . '/'), true)) { return $original; }
+    return $bundle['stylesheet']['file'];
+}
 function ktk_pages_font_preload_html($page, $asset_base) {
     if (!isset($page['css']) || !ktk_pages_variable_fonts_enabled($page['css'])) { return ''; }
     $html = '';
@@ -330,7 +358,7 @@ add_action('template_redirect', function () {
     <?php echo ktk_pages_font_preload_html($page, content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
     <?php $nye_styles = ktk_pages_nye_inline_style_html($page, content_url('/mu-plugins/ktk-code-pages-assets/')); if ($nye_styles) { echo $nye_styles; } else { ?>
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset($css)); ?>">
-    <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('font-resilience.css')); ?>">
+    <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset(ktk_pages_font_resilience_stylesheet($page))); ?>">
     <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('runtime.css')); ?>">
     <?php } ?>
     <?php echo ktk_pages_nye_stable_variable_font_html(ktk_pages_variable_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/')), $page, '' !== $nye_styles); ?>
