@@ -274,6 +274,7 @@ jobs:
           node --test tools/tests/test_catalog_initial_styles.mjs
           node --test tools/tests/storefront-catalog-view.test.mjs tools/tests/test_storefront_product_presentation.mjs tools/tests/storefront-product-view.test.mjs tools/tests/storefront-product-module.test.mjs tools/tests/storefront-product-request.test.mjs
           node --test tools/tests/storefront-nye-product-view.test.mjs
+          node --test tools/tests/nye-hydration-cover-hint.test.mjs
           php tools/tests/test_storefront_meta_ordering.php
       - name: Build storefront (never uploads or deploys)
         run: |
