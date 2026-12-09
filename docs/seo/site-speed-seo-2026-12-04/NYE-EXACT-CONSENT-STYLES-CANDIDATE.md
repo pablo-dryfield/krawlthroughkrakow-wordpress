@@ -1,3 +1,5 @@
+> Rejected: native CI48326723017 retains12 visits/112 independent values. Mobile94/LCP2.754799s/TBT155.6575ms/CLS0; desktop93/LCP1.5268255s/TBT0/CLS0. All documents HIT; complete original Google SDK remains. No unchanged timing retry or production promotion. The stylesheet component is being removed; historical proposal, first read failure and all backups remain below.
+
 # NYE exact consent-style delivery candidate
 
 The current native NYE product mobile cohort48319941338 remains94 (LCP3.081860s, TBT172.5ms, CLS0); desktop is100. Every sample, including the first mobile60 and desktop67 MISS visits, remains retained. The independent responsive cover hint now passes Lighthouse discovery checks but does not establish a mobile score improvement. The full unchanged Google SDK is loaded and initialized; no real collection, messages or orders are forwarded.

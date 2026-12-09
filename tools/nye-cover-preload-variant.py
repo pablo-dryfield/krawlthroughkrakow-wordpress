@@ -1,6 +1,6 @@
 """Offline environment variant for the reviewed NYE-only preload hook."""
 import hashlib
-SOURCE_SHA256='44026c66d9d72b226b62045430c358e3c87cd4fd21d48345762fb5c134e237be'
+SOURCE_SHA256='c6a4fb22b78263087b3f90ad52b4b5dbcc325ed5ff2cd494eb457cbf51f1cd62'
 STAGING_CLASS_SHA256='150008af4410a3d0e8fbcb6b39b79ace9fec057c5be6bb1caef81ae874edde45'
 PRODUCTION_CLASS_SHA256='7c4662a7b4e382106a65be380bc9a4f9dd4bec470388546ce60b5bce899dd73c'
 STAGING='https://krawlthroughkrakow.com/staging/'

@@ -31,15 +31,18 @@ $html='<!doctype html><html><head>'.$head.$original.'</head>'.$body.'</html>';
 $bridge=$argv[1]??($root.'/staging/wp-content/mu-plugins/ktk-nye-cover-preload.php'); require $bridge;
 $checks=0;function check($condition,$message){$GLOBALS['checks']++;if(!$condition)throw new RuntimeException($message);}
 $positive=($argv[2]??'normal')==='normal';
-check(count($GLOBALS['actions']['wp_head'])===1 && $GLOBALS['actions']['wp_head'][0][1]===PHP_INT_MAX,'One late native head registration');
-$callback=$GLOBALS['actions']['wp_head'][0][0];$callback();check($GLOBALS['filters']['rocket_buffer']===array(array('ktk_nye_independent_cover_preload',PHP_INT_MAX)),'Late complete-response hook');
-$GLOBALS['filters']=array();$GLOBALS['query']['ktk_storefront_path']='pub-crawl-28';$callback();check(empty($GLOBALS['filters']),'Other product registers no extra response hook');$GLOBALS['query']['ktk_storefront_path']='nye-pub-crawl-32';
+check(count($GLOBALS['actions']['muplugins_loaded'])===1 && $GLOBALS['actions']['muplugins_loaded'][0][1]===-10001,'One complete-response registration outside consent buffer');
+$callback=$GLOBALS['actions']['muplugins_loaded'][0][0];
+$level=ob_get_level();$_SERVER['REQUEST_URI']='/staging/store2/pub-crawl-28/';$callback();check(ob_get_level()===$level,'Other product starts no response buffer');$_SERVER=$server;
 $after=ktk_nye_independent_cover_preload($html);
 if($positive){
  check($after!==$html && substr_count($after,'id="ktk-nye-cover-preload"')===1,'Existing real resolver emits one responsive hint');
- check(str_replace($original,'',$html)===preg_replace('~<link id="ktk-nye-cover-preload"[^>]*>~','',$after),'Complete inverse: only original hint replacement');
+ $viewport='<meta name="viewport" content="width=device-width, initial-scale=1">';
+ check(str_replace(array($original,$viewport),'',$html)===str_replace($viewport,'',preg_replace('~<link id="ktk-nye-cover-preload"[^>]*>~','',$after)),'Complete inverse: only original hint replacement and exact viewport movement');
+ check(strpos($after,$viewport)===strpos($after,'<meta charset="UTF-8">')+strlen('<meta charset="UTF-8">'),'Viewport and cover hint precede large head content');
  check(substr($html,strpos($html,'</head>'))===substr($after,strpos($after,'</head>')),'Body remains byte exact');
  check(ktk_nye_independent_cover_preload($after)===$after,'Idempotent');
+ ob_start();$callback();echo $html;ob_end_flush();$buffered=ob_get_clean();check($buffered===$after,'Actual outer response callback');
 }else{check($after===$html,'Unknown compiled source pin retains the whole document');}
 foreach(array('REQUEST_METHOD'=>'POST','REQUEST_URI'=>'/staging/store2/pub-crawl-28/','QUERY_STRING'=>'test=1','HTTP_HOST'=>'other.test','HTTP_COOKIE'=>'test=1','HTTP_AUTHORIZATION'=>'test','HTTP_ORIGIN'=>'https://other.test','HTTP_X_WP_NONCE'=>'test')as$key=>$value){$_SERVER=$server;$_SERVER[$key]=$value;check(ktk_nye_independent_cover_preload($html)===$html,'Private/unreviewed context: '.$key);}
 $_SERVER=$server;$_COOKIE=array('test'=>'1');check(ktk_nye_independent_cover_preload($html)===$html,'Cookie array fallback');$_COOKIE=array();

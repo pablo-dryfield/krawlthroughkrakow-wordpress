@@ -1,3 +1,5 @@
+> Original independent hint is verified as exercised but misses the mobile target: CI48319941338 records94 mobile/100 desktop. The later exact stylesheet trial is rejected at94/93. Continue with the [early-head candidate](NYE-EARLY-HEAD-CANDIDATE.md); no universal speed or production acceptance is inferred. Historical proposal remains below.
+
 # NYE independent cover-preload candidate
 
 Current cached staging and production NYE product documents have no responsive cover hint. The existing resolver is called only after three optional theme-style witnesses match; the live witnesses differ, so that path returns first. The candidate late hook calls the exact existing resolver independently. Its original request/privacy/consent/parser/asset/markup checks remain, with an additional source-file/class identity pin. It registers after native head setup and only for NYE; no styles, scripts, images, copy, prices, booking or provider settings change.

@@ -18,13 +18,23 @@ function ktk_nye_independent_cover_preload($html) {
         if (realpath($class->getFileName()) !== realpath($file)) { return $html; }
         // The unchanged resolver retains its complete request, consent, parser,
         // asset, real-element and exact-markup guards, including private fallbacks.
-        return KTK_Storefront_Catalog_View::product_cover_preload_head($html);
+        $result = KTK_Storefront_Catalog_View::product_cover_preload_head($html);
+        if ($result === $html) { return $result; }
+        $charset = '<meta charset="UTF-8">';
+        if (preg_match_all('~<meta\b[^>]*\bname="viewport"[^>]*>~i', $result, $viewports) !== 1 ||
+            preg_match_all('~<link id="ktk-nye-cover-preload"[^>]*>~', $result, $hints) !== 1) { return $html; }
+        $pair = $viewports[0][0] . $hints[0][0];
+        if (substr_count($result, $pair) !== 1 || substr_count($result, $charset) !== 1) { return $html; }
+        // Same viewport and responsive hint, before the existing large inline head.
+        // The delegated resolver already validated these real elements and the charset.
+        return str_replace($charset, $charset . $pair, str_replace($pair, '', $result));
     } catch (Throwable $error) { return $html; }
 }
-// Register after the normal theme/plugin head setup so the complete native
-// response, including Rocket's original preload, reaches the existing resolver.
-add_action('wp_head', static function () {
-    if ((string) get_query_var('ktk_storefront_path') === 'nye-pub-crawl-32') {
-        add_filter('rocket_buffer', 'ktk_nye_independent_cover_preload', PHP_INT_MAX);
+// Run outside the original -10000 consent buffer, after its complete transform.
+// First-party image discovery precedes the unchanged optional provider startup.
+add_action('muplugins_loaded', static function () {
+    $path = parse_url(home_url('/store2/nye-pub-crawl-32/'), PHP_URL_PATH);
+    if (is_string($path) && in_array($_SERVER['REQUEST_URI'] ?? '', array($path, rtrim($path, '/')), true)) {
+        ob_start('ktk_nye_independent_cover_preload');
     }
-}, PHP_INT_MAX);
+}, -10001);
