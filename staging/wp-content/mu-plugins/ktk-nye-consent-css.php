@@ -30,7 +30,7 @@ function ktk_nye_consent_styles_head($html) {
         $link = '<link rel="stylesheet" href="' . $url . '">';
         if (substr_count($html, '<head>') !== 1 || substr_count($html, '</head>') !== 1 ||
             substr_count($html, '</body>') !== 1 || substr_count($html, $link) !== 1 ||
-            str_contains($html, 'ktk-nye-consent-styles')) { return $html; }
+            str_contains($html, 'ktk-nye-product-consent-styles')) { return $html; }
         $start = strpos($html, $link);
         if ($start < strpos($html, '<head>') || $start + strlen($link) > strpos($html, '</head>')) { return $html; }
         $seen = 0; $tags = new WP_HTML_Tag_Processor($html);
@@ -45,12 +45,15 @@ function ktk_nye_consent_styles_head($html) {
         $relative = 'url("../ktk-homepage-assets/montserrat-variable-latin.woff2")';
         if (substr_count($css, $relative) !== 1) { return $html; }
         $css = str_replace($relative, 'url("' . home_url('/') . 'wp-content/mu-plugins/ktk-homepage-assets/montserrat-variable-latin.woff2")', $css);
-        $style = '<style id="ktk-nye-consent-styles" data-no-minify="1" data-no-optimize="1" nowprocket>' . $css . '</style>';
+        $style = '<style id="ktk-nye-product-consent-styles" data-no-minify="1" data-no-optimize="1" nowprocket>' . $css . '</style>';
         return str_replace($link, $style, $html);
     } catch (Throwable $error) { return $html; }
 }
-add_action('wp_head', static function () {
-    if ((string) get_query_var('ktk_storefront_path') === 'nye-pub-crawl-32') {
-        add_filter('rocket_buffer', 'ktk_nye_consent_styles_head', PHP_INT_MAX);
+// Start outside the original -10000 consent buffer. Its complete unchanged
+// transformation must finish before this presentation-only response pass.
+add_action('muplugins_loaded', static function () {
+    $path = parse_url(home_url('/store2/nye-pub-crawl-32/'), PHP_URL_PATH);
+    if (is_string($path) && in_array($_SERVER['REQUEST_URI'] ?? '', array($path, rtrim($path, '/')), true)) {
+        ob_start('ktk_nye_consent_styles_head');
     }
-}, PHP_INT_MAX);
+}, -10001);
