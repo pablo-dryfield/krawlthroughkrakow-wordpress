@@ -1,0 +1,5 @@
+{
+  "body": "\n!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;\nn.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,\ndocument,'script','https://connect.facebook.net/en_US/fbevents.js');\nFacebookSignal.init({\"held\":false,\"ajaxUrl\":\"https:\\/\\/krawlthroughkrakow.com\\/wp-admin\\/admin-ajax.php\",\"releaseAction\":\"fbpix_release_signals\",\"pixelId\":\"1018986598176189\",\"attribution\":{},\"capig\":\"1\"});FacebookSignal.initPixel(\"1018986598176189\",{},{\"agent\":\"wordpress_0-7.2-5.2.2\",\"includeCapiIntegration\":true});\n    fbq('track', 'PageView', []);\n  ",
+  "productionSHA256": "882e19fdcc3057bab19b7c01ac8564ef3646b8b1148ec8b80b2091ae998601dc",
+  "stagingSHA256": "ddfa62be6283f197674657fbf14fb9c44deef063041c9898fc3f2eb1c9886953"
+}

@@ -28,6 +28,9 @@ export function productionConsentPHP(source){
  // cached WordPress agent versions have identical pixel/configuration values.
  // Accept their exact complete bodies, rather than a permissive JS pattern.
  source=exact(source,'de332de462c2f02f6db63e5951badcd3d07cc0f348f75ffa648d48cc670dd34f','bb5375a4cf0840a1cc319aa4dc0b78f58009bb459de4c4765381b9a590716df7');
+ // The reviewed WP7.2 body also changes only its production AJAX URL.
+ source=exact(source,'84afe61b99dd3817add137c24a30c88d25aef62514410a4e559b52da57f986d6','494a1d354374260fc1bbd6597188ff9eaede92d4bf9224101357f948ec41fbc7');
+ source=exact(source,'ddfa62be6283f197674657fbf14fb9c44deef063041c9898fc3f2eb1c9886953','882e19fdcc3057bab19b7c01ac8564ef3646b8b1148ec8b80b2091ae998601dc');
  source=exact(source,"$index = array_search(hash('sha256', $match[2]), $bodies, true);","$index = hash('sha256', $match[2]) === '1615bbfc4ff12ea6f519fd073c07e7653117f998c2d482c30168c0ec4c458f74' ? 1 : array_search(hash('sha256', $match[2]), $bodies, true);");
  const clarity=String.raw`    $clarityLoader='~<script\b(?=[^>]*\bid=["\']ktk-clarity-loader["\'])([^>]*)>(.*?)</script\s*>~is';
     if(preg_match_all($clarityLoader,$candidate,$loaders)!==1 || hash('sha256',$loaders[2][0])!=='eb3575bdd6a325645e2318aeb096616861bd758f80ad0ef40f5b8f3e7db54098' || preg_match('~\b(?:src|data-src|data-rocket-src|on[a-z]+)\s*=~i',$loaders[1][0])) { return ktk_consent_recovery_html($html); }

@@ -5,7 +5,7 @@
   "remainingWork": {
     "revision": 240,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision240 adds verified staging How to Join component159. Its99/100 lab result, exact three-file cohort and original NYE rollback are verified; source closure and production promotion remain pending. Historical whole-site full acceptance stays0/143; current owner scope is only three pages and NYE product retains a mobile score gap.",
+    "changeRule": "Revision240 counters remain: sourcePR205/main are closed, NYE trials rejected/restored, and the attempted How to Join promotion is restored after a latent WordPress7.2 consent compatibility gap. The exact production counterpart fix is locally verified; normal source CI and live retry remain. No new delivery is counted.",
     "batches": [
       {
         "id": "B01",
@@ -311,7 +311,7 @@
       }
     ]
   },
-  "current": "Complete consolidated PR/main source checks, then the explicitly authorised narrow How to Join production promotion. Production forms/runtime must remain exact. NYE information baseline98/100 is retained; the latest unchanged production NYE product is94/100 and still misses the mobile target. Continue only the three owner-scoped pages. Original40 criteria/eight historical batches, other-route inventory, D08, medical hold, discarded checks and retained data keep their scopes.",
+  "current": "Keep working on the three owner-scoped pages. Close the production WordPress7.2 compatibility source checks, then restore normal cold-response consent and retry only the verified How to Join promotion. NYE information retains its98/100 baseline; NYE product retains its latest unchanged production94/100 gap. All three new NYE head-loading trials are rejected, restored and excluded from production; all slower samples and recovery data remain. Production release12 /staging delivery159 /174 records remain unchanged; no new successful release,96-100 target or field/ranking/conversion acceptance is claimed. Other pages, original40 criteria/eight batches, D08, medical hold and owner-discarded checks retain their scopes.",
   "deliveries": [
     {
       "id": "how-to-join-original400-font-20261209",
@@ -2993,7 +2993,7 @@
     }
   ],
   "view": {
-    "summary": "How to Join staging:99 mobile/100 desktop; source/production release next. NYE information baseline98/100; latest production NYE product94/100 remains below target. Current scope is three pages only.159 verified staging deliveries /174 records /12 production releases;programme46. Other routes remain historical and excluded.",
+    "summary": "Production attempt restored; WordPress7.2 consent compatibility fix locally verified, PR/main checks next. How to Join staging99/100; NYE information98/100 baseline and latest unchanged production NYE product94/100.159 staging deliveries /12 production releases /174 records; three-page goal remains active.",
     "focus": [
       "T01",
       "D01",
@@ -3192,7 +3192,7 @@
       "C04": "budget-drinks-2026-11-13/README.md",
       "C05": "music-guides-2026-11-13/REVIEW.md",
       "C08": "article-triage-2026-11-13/README.md",
-      "D01": "site-speed-seo-2026-12-04/HOW-TO-JOIN-FONT-DELIVERY-20261209.md",
+      "D01": "site-speed-seo-2026-12-04/PRODUCTION-WP72-CONSENT-COMPATIBILITY.md",
       "D02": "nonproduction-completion-2026-11-21/FIELD-AND-FUNNEL.md",
       "D03": "reviewed-images-2026-11-13/README.md",
       "D04": "booking-friction-2026-11-14/README.md",
