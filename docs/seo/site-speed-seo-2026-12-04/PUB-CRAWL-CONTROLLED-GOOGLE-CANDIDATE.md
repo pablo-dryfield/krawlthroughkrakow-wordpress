@@ -1,5 +1,7 @@
 # Pub Crawl controlled Google loading: private feasibility, 9 December 2026
 
+Later V5 evidence: [recovery verified; inline speed candidate rejected](PUB-CRAWL-CONTROLLED-GOOGLE-RECOVERY.md). Fourteen recovery cases/28 views, eight early consent views and a recovered four-view product comparison pass their scoped independent checks. The complete six-mobile timing subcohort fails its preregistered conditions; the desktop comparison remains incomplete. No optimization is installed. The original V3 feasibility record follows unchanged at its dated scope.
+
 No website optimization is installed or accepted by this study. A private main-thread loader passes eight complete-SDK consent views and four full-product appearance/default-consent views. Failure recovery, complete provider/booking/attribution behavior, native compatibility and repeated performance comparisons remain. The installed application and all existing speed gaps remain unchanged.
 
 Both roadmaps remain revision 238: 157 staging deliveries, 12 production releases, 172 records and programme 44. There are 143 distinct documents across 155 URLs, including 24 products: 115 queued documents and 28 partial documents, with zero fully accepted against this programme's complete criteria. No count is advanced for a diagnostic or private candidate. The existing combined report v15 remains the dated accepted report; this new study is separately recorded here until its next verified report update.
