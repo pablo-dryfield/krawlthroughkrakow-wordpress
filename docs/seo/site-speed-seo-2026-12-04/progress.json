@@ -12875,19 +12875,22 @@
     "unacceptedStagingPresentationTrial": {
       "sourceCommit": "44860059e860aed0c21ecfb5313f675f166a1ca4",
       "sourceSHA256": "9e92c1bf975e8b4ba068ff4836083cc80f1ec09fea47a78301ce439fd27a8f1a",
-      "installed": true,
+      "installed": false,
       "accepted": false,
       "normalSourcePRChecksPassed": true,
       "lastVerifiedDeliveryUnchanged": 158,
-      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-REDUNDANT-STYLES-CANDIDATE.md"
+      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-REDUNDANT-STYLES-CANDIDATE.md",
+      "rollbackVerified": true,
+      "rollbackSourceCommit": "143ab6e099d119b749879dfe5dfdbc46d61e9f3f",
+      "rollbackEvidence": "site-speed-seo-2026-12-04/PUB-CRAWL-CSS-ROLLBACK.md"
     },
-    "preparedPresentationInstalledDefinition": "The superseded inline-consent/font-preload experiment remains absent; the separately recorded exact three-style trial is installed but unaccepted."
+    "preparedPresentationInstalledDefinition": "Both the superseded inline-consent/font-preload experiment and the failed three-style-removal component are absent. Six accepted WordPress 7.2 compatibility sources and native configuration stay exact."
   },
   "currentLocalStudy": {
     "branch": "codex/pub-crawl-render-path-20261208",
-    "applicationCommit": "44860059e860aed0c21ecfb5313f675f166a1ca4",
-    "scope": "Merged Montserrat core rejected and unshipped:234 codepoints/35816B,2106 outline/advance and6048 shaping checks,4 pixel-exact browser views;12 unique planned timing visits/112 values retain one trace-repaired original baseline plus11 remaining visits, no timing replay. Mobile transfer saves2282B but TBT+6.755ms and fixed-window task excess+7.039ms fail. About Us read-only native baseline12/112 has mobile96/LCP1.259070s/TBT214.5ms/CLS0.017236577; desktop92/CLS0.165680045 in all3 samples, with H1/font and oversized-photo opportunities. No source/hosting delivery. Next resolve existing unaccepted Pub Crawl CSS trial and source closure; keep broader implementation queued and continue independent read-only profiling.",
-    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-MERGED-FONT-AND-TEMPLATE-BASELINE.md"
+    "applicationCommit": "143ab6e099d119b749879dfe5dfdbc46d61e9f3f",
+    "scope": "Failed three-style-removal trial rolled back on staging; exact six compatibility sources, 2871 native staging files/2850 production files/state/nine receipts,4 functional views/2 pixel pairs,12 normal HTTP reads/3 warm HITs and all9 cache rules/version31 verify. No new speed delivery or full-route acceptance. Updated PR204/main CI required; continue Pub Crawl before NYE/all routes. Rejected private codec/preload/merged-font studies and read-only About Us baseline retain all gaps.",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-CSS-ROLLBACK.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -14506,5 +14509,29 @@
       "implementationStarted": false,
       "websiteOrAccountChanges": 0
     }
+  },
+  "pubCrawlCSSRollback": {
+    "verified": true,
+    "sourceCommit": "143ab6e099d119b749879dfe5dfdbc46d61e9f3f",
+    "componentAbsent": true,
+    "newSpeedDelivery": false,
+    "routeAccepted": false,
+    "stagingFiles": 2871,
+    "trackedSourceMatchedFiles": 2870,
+    "productionFilesExact": 2850,
+    "receiptsExact": 9,
+    "normalHTTPReads": 12,
+    "warmedCanonicalHITs": 3,
+    "functionalViews": 4,
+    "geometryChecks": 1356,
+    "computedStyleChecks": 162720,
+    "pixelExactPairs": 2,
+    "retainedArchives": 5,
+    "retainedMembers": 24,
+    "cacheRulesExact": 9,
+    "cacheRulesVersion": "31",
+    "nativeConfigurationUnchanged": true,
+    "sourceClosurePending": true,
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-CSS-ROLLBACK.md"
   }
 }
