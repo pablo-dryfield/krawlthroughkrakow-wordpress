@@ -13106,10 +13106,12 @@
     "preparedPresentationInstalledDefinition": "Both the superseded inline-consent/font-preload experiment and the failed three-style-removal component are absent. Six accepted WordPress 7.2 compatibility sources and native configuration stay exact."
   },
   "currentLocalStudy": {
-    "kind": "production-wp72-consent-compatibility",
-    "status": "local_verified_source_ci_pending",
-    "scope": "Exact production counterparts of already verified staging initializer/group; no new staging application or production delivery accepted",
-    "proof": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-wp72-php-candidate-v1\\PROOF.json"
+    "kind": "priority-nye-font-followup",
+    "status": "local_verified_staging_and_source_closure_pending",
+    "productionBindingCandidate": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-consent-font-binding-v1\\PROOF.json",
+    "nativeBindingProof": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-consent-font-native-proof-v5\\REPORT.json",
+    "nyeInformationPrivateFontPair": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\nye-info-font-private-pair-v4\\REPORT.json",
+    "nyePairScope": "Eight controlled loaded-font views/14410 geometry checks; same fixed countdown clock and common optional-display deadlines set to block in both private documents. Native uncontrolled font deadline/history cases remain; no application font-display policy or timing acceptance changes."
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -15153,11 +15155,13 @@
     "otherRoutesExcludedFromCurrentGoal": true,
     "historicalInventoryPreserved": true,
     "pubCrawlPrototypeParkedAndExcluded": true,
-    "status": "production_compatibility_fix_pending",
+    "status": "one_production_target_verified_nye_font_followup_in_progress",
     "stagingAccepted": [
       "/about-us/how-to-join/"
     ],
-    "productionAccepted": [],
+    "productionAccepted": [
+      "/about-us/how-to-join/"
+    ],
     "latestNativeMeasurements": {
       "howToJoinStaging": {
         "ci": 48305190318,
@@ -15187,6 +15191,34 @@
         "desktop": 100,
         "mobileLCPMilliseconds": 2724.036,
         "scope": "Retains the earlier96/99 cohort and slower samples; no production implementation change."
+      },
+      "howToJoinProduction": {
+        "ci": 48350093043,
+        "mobile": 98,
+        "desktop": 100,
+        "mobileLCPMilliseconds": 1232.658,
+        "mobileTBTMilliseconds": 148,
+        "mobileCLS": 0.0011638060400642517
+      },
+      "nyeInformationBeforeFinalCacheRefresh": {
+        "ci": 48350777423,
+        "mobile": 94,
+        "desktop": 99,
+        "mobileLCPMilliseconds": 2301.235,
+        "mobileTBTMilliseconds": 233.335,
+        "mobileCLS": 0,
+        "cpuBenchmark": 2535.5,
+        "sameCohortHomeMobile": 84
+      },
+      "nyeProductBeforeFinalCacheRefresh": {
+        "ci": 48351444781,
+        "mobile": 95,
+        "desktop": 100,
+        "mobileLCPMilliseconds": 2607.3975,
+        "mobileTBTMilliseconds": 108.5,
+        "mobileCLS": 0,
+        "cpuBenchmark": 3497.5,
+        "sameCohortHomeMobile": 99
       }
     }
   },
@@ -15205,7 +15237,15 @@
     "warmHITs": 9,
     "labCI": 48305190318,
     "privateAcceptance": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\STAGING-ACCEPTANCE-v1.json",
-    "production": "attempt fully restored to original2850-file cohort; current-version consent compatibility required before retry",
+    "production": {
+      "status": "verified",
+      "productionRelease": 13,
+      "ci": 48350093043,
+      "sourceCommit": "dd00d895452daab7a6b7c9e0624b1b06e865c768",
+      "mobile": 98,
+      "desktop": 100,
+      "evidence": "site-speed-seo-2026-12-04/THREE-PAGE-PRODUCTION-DELIVERY-20261209.md"
+    },
     "sourceClosure": {
       "status": "closed",
       "pr": 205,
@@ -15243,12 +15283,18 @@
       "report": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\report-pub-crawl-true-returning-v27.html",
       "reportSHA256": "6cd97fcf7507f4773dc8b6609a5a3591433b28b41880ec6b08c8d7527835f7ba",
       "reportVisualVerified": true
+    },
+    {
+      "kind": "production-wp72-consent-compatibility",
+      "status": "local_verified_source_ci_pending",
+      "scope": "Exact production counterparts of already verified staging initializer/group; no new staging application or production delivery accepted",
+      "proof": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-wp72-php-candidate-v1\\PROOF.json"
     }
   ],
   "productionColdConsentWP72Gap20261209": {
-    "status": "local_verified_normal_source_ci_pending",
+    "status": "production_compatibility_and_priority_native_edge_cache_verified",
     "originalProductionFilesRestored": 2850,
-    "newDeliveryAccepted": false,
+    "newDeliveryAccepted": true,
     "originalRendererAlsoReproducesRecovery": true,
     "nativeInitializer": "494a1d354374260fc1bbd6597188ff9eaede92d4bf9224101357f948ec41fbc7",
     "nativeGroup": "882e19fdcc3057bab19b7c01ac8564ef3646b8b1148ec8b80b2091ae998601dc",
@@ -15256,7 +15302,16 @@
     "nativePHPSHA256Candidate": "6c05209eba92c9cef4b23eab14b7a6f9ff071abe25f2c441bb43cf4b89d122b7",
     "completeOtherByteInverse": true,
     "recoveryEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\PRODUCTION-RECOVERY-ACCEPTANCE.json",
-    "formsControllerConsentAssetsAndAccountsUnchanged": true
+    "formsControllerConsentAssetsAndAccountsUnchanged": true,
+    "sourceClosure": {
+      "passed": true,
+      "mainCommit": "dd00d895452daab7a6b7c9e0624b1b06e865c768",
+      "tree": "f2bef5673846fda6325aea53218367c9f9358518",
+      "prAudit": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\source-ci-pr206\\INDEPENDENT.json",
+      "mainAudit": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\source-ci-main206\\INDEPENDENT.json",
+      "prCI": 48338409740,
+      "mainCI": 48343243925
+    }
   },
   "nyeHeadTrials20261209": {
     "status": "all_rejected_and_restored",
@@ -15285,5 +15340,27 @@
     "stagingOriginalAbsencesRestored": true,
     "productionPromotions": 0,
     "evidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\NYE-RECOVERY-ACCEPTANCE.json"
+  },
+  "productionPriorityDelivery20261209": {
+    "status": "verified",
+    "release": 13,
+    "sourceCommit": "dd00d895452daab7a6b7c9e0624b1b06e865c768",
+    "applicationTargets": 4,
+    "otherProductionFilesExact": 2848,
+    "finalNativeApplicationFiles": 2852,
+    "nativeCacheFilesRefreshed": 12,
+    "edgeObjects": 48,
+    "cacheRules": 9,
+    "cacheRulesVersion": "31",
+    "allHelpersRemoved": true,
+    "newArchiveMembers": 22,
+    "normalNativeCacheReads": 6,
+    "normalFinalHTTPReads": 18,
+    "warmFinalHITs": 9,
+    "functionalBrowserViews": 8,
+    "goalComplete": false,
+    "evidence": "site-speed-seo-2026-12-04/THREE-PAGE-PRODUCTION-DELIVERY-20261209.md",
+    "privateAcceptance": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\PRODUCTION-HOWJOIN-ACCEPTANCE-v1.json",
+    "finalCacheCohort": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-final-cache-cohort-v1\\REPORT.json"
   }
 }

@@ -16,6 +16,7 @@ import {canonicalLinkPolicy,rewriteCanonicalLinks,rewriteOwnedSnapshotLinks,vali
 import {buildCodePageSchema,codePageSchemaFacts} from './code-pages-schema.mjs';
 import {buildNyeInlineStyles} from './nye-inline-styles.mjs';
 import {buildHowToJoinFonts} from './how-to-join-fonts.mjs';
+import {buildNyeInformationFonts} from './nye-information-fonts.mjs';
 import {reviseAccessibilitySemantics} from './accessibility-semantics.mjs';
 import {buildContentAccessibilityStyles} from './content-accessibility-styles.mjs';
 import {buildSliderMotionStyles} from './slider-motion-styles.mjs';
@@ -534,7 +535,7 @@ try {
   throw error;
 } finally {
   await browser.close(); report.finishedAt = new Date().toISOString();
-  if(!partial&&!report.errors.length&&!report.missing.length){await buildContentMontserratStyles(assets);await buildContentIconFontStyles(assets);await buildNyeInlineStyles(assets);await buildHowToJoinFonts(assets);}
+  if(!partial&&!report.errors.length&&!report.missing.length){await buildContentMontserratStyles(assets);await buildContentIconFontStyles(assets);await buildNyeInlineStyles(assets);await buildHowToJoinFonts(assets);await buildNyeInformationFonts(assets);}
   await writeFile('docs/code-pages/full-migration/build-report.json', JSON.stringify(report,null,2));
   console.log(JSON.stringify({ built:report.built.length, missing:report.missing.length, errors:report.errors },null,2));
   if (report.errors.length || (!partial && report.missing.length)) process.exitCode = 1;

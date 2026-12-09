@@ -6,6 +6,47 @@ spec = importlib.util.spec_from_file_location('storefront_production', ROOT/'too
 builder = importlib.util.module_from_spec(spec); spec.loader.exec_module(builder)
 
 class ProductionVariantTests(unittest.TestCase):
+    def consent_dependency_fixture(self):
+        old = 'a' * 64
+        source = ("<?php\r\nclass Owned {\r\n" + ''.join(
+            "\tpublic static function " + name + "( $html ) {\r\n"
+            "\t\t$files = array( 'ktk-consent.php' => '" + old + "' );\r\n"
+            "\t\treturn $html;\r\n\t}\r\n"
+            for name in ['product_consent_font_html', 'catalog_consent_font_html']) +
+            "\tpublic static function protected_tracking() { return 'AW-956184209 " + old + "'; }\r\n}\r\n").encode()
+        target = b'<?php\nfunction ktk_consent_bundle_ready(){return true;}\n'
+        return source, old, target
+
+    def test_consent_dependency_rebind_preserves_every_other_byte(self):
+        source, old, target = self.consent_dependency_fixture()
+        candidate = builder.consent_font_dependency_variant(source, builder.sha(source), old, target)
+        before = ("'ktk-consent.php' => '" + old + "'").encode()
+        after = ("'ktk-consent.php' => '" + builder.sha(target) + "'").encode()
+        self.assertEqual(candidate.count(after), 2)
+        self.assertEqual(candidate.replace(after, before), source)
+        self.assertIn(('AW-956184209 ' + old).encode(), candidate)
+        self.assertEqual(candidate.count(b'\r\n'), source.count(b'\r\n'))
+
+    def test_consent_dependency_rebind_refuses_source_or_method_drift(self):
+        source, old, target = self.consent_dependency_fixture()
+        with self.assertRaises(ValueError):
+            builder.consent_font_dependency_variant(source + b' ', builder.sha(source), old, target)
+        for name in [b'product_consent_font_html', b'catalog_consent_font_html']:
+            changed = source.replace(name, b'unreviewed_method')
+            with self.subTest(method=name), self.assertRaises(ValueError):
+                builder.consent_font_dependency_variant(changed, builder.sha(changed), old, target)
+
+    def test_consent_dependency_rebind_refuses_incomplete_or_ambiguous_targets(self):
+        source, old, target = self.consent_dependency_fixture()
+        before = ("'ktk-consent.php' => '" + old + "'").encode()
+        after = ("'ktk-consent.php' => '" + builder.sha(target) + "'").encode()
+        for changed in [source.replace(before, b'unrelated', 1), source + before, source + after]:
+            with self.subTest(source=builder.sha(changed)), self.assertRaises(ValueError):
+                builder.consent_font_dependency_variant(changed, builder.sha(changed), old, target)
+        for wrong in [b'not PHP', b'<?php // a different dependency', b'<?php' + b' ' * 65536]:
+            with self.subTest(target=builder.sha(wrong)), self.assertRaises(ValueError):
+                builder.consent_font_dependency_variant(source, builder.sha(source), old, wrong)
+
     def test_tracking_changes_only_the_reader_and_ignores_empty_suffix(self):
         raw = b"(() => {\r\n  const keys = ['utm_source'];\r\n  const newAttribution = keys.some(key => query.get(key)?.trim());\r\n  keys.forEach(key => query.get(key));\r\n  for(const key of keys) { const incoming = query.get(key); }\r\n  function existingFormHandler(){return 'untouched';}\r\n})();"
         result = builder.tracking_variant(raw)

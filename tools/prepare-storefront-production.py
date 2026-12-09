@@ -14,6 +14,36 @@ TRACKING = ['mu-plugins/ktk-site-integrations-assets/site.js', 'mu-plugins/ktk-c
 NYE_GUARD = 'mu-plugins/ktk-code-pages-assets/nye-inline-styles.php'
 sha = lambda value: hashlib.sha256(value).hexdigest()
 
+def consent_font_dependency_variant(raw, expected_source_sha256, before_consent_sha256, target_php):
+    """Rebind only the two existing font guards to a separately verified PHP payload.
+
+    The release operator supplies its independently witnessed complete source
+    digest and verified consent bytes. No staging class or tracking code is copied.
+    """
+    if not isinstance(raw, bytes) or sha(raw) != expected_source_sha256:
+        raise ValueError('Complete witnessed production storefront source required')
+    if not isinstance(before_consent_sha256, str) or not re.fullmatch('[a-f0-9]{64}', before_consent_sha256):
+        raise ValueError('Exact previous consent dependency required')
+    if not isinstance(target_php, bytes) or len(target_php) > 65536 or not target_php.startswith(b'<?php') or b'function ktk_consent_bundle_ready(' not in target_php:
+        raise ValueError('Separately verified complete consent PHP payload required')
+    before = ("'ktk-consent.php' => '" + before_consent_sha256 + "'").encode()
+    after = ("'ktk-consent.php' => '" + sha(target_php) + "'").encode()
+    if before == after or raw.count(before) != 2 or after in raw:
+        raise ValueError('Two distinct, unambiguous original font dependencies required')
+    for name in ['product_consent_font_html', 'catalog_consent_font_html']:
+        anchor = ('public static function ' + name + '(').encode()
+        if raw.count(anchor) != 1:
+            raise ValueError('Known font dependency method required: ' + name)
+        start = raw.index(anchor)
+        following = re.search(rb'\n[ \t]+(?:public|private|protected)\s+static\s+function\b', raw[start + len(anchor):])
+        end = start + len(anchor) + following.start() if following else len(raw)
+        if raw[start:end].count(before) != 1:
+            raise ValueError('Exactly one original dependency per font method required')
+    candidate = raw.replace(before, after)
+    if candidate.count(after) != 2 or candidate.replace(after, before) != raw:
+        raise ValueError('Complete other-byte dependency inverse required')
+    return candidate
+
 def rebase_public_style(value):
     if isinstance(value, str):
         return value.replace(STAGING, PRODUCTION).replace('//krawlthroughkrakow.com/staging/', '//krawlthroughkrakow.com/')

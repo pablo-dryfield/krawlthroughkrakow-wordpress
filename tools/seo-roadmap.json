@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "updatedOn": "2026-12-09",
-  "websiteProductionReleases": 12,
+  "websiteProductionReleases": 13,
   "remainingWork": {
-    "revision": 240,
+    "revision": 241,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision240 counters remain: sourcePR205/main are closed, NYE trials rejected/restored, and the attempted How to Join promotion is restored after a latent WordPress7.2 consent compatibility gap. The exact production counterpart fix is locally verified; normal source CI and live retry remain. No new delivery is counted.",
+    "changeRule": "Revision241 counts one independently verified production release of the source-bound How to Join cohort and WordPress7.2 compatibility, including exact scoped cache closure.159 staging deliveries/13 production releases/175 records. NYE font candidates and both NYE performance targets remain open; no historical criteria or excluded route is relabelled complete.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,23 @@
       }
     ]
   },
-  "current": "Keep working on the three owner-scoped pages. Close the production WordPress7.2 compatibility source checks, then restore normal cold-response consent and retry only the verified How to Join promotion. NYE information retains its98/100 baseline; NYE product retains its latest unchanged production94/100 gap. All three new NYE head-loading trials are rejected, restored and excluded from production; all slower samples and recovery data remain. Production release12 /staging delivery159 /174 records remain unchanged; no new successful release,96-100 target or field/ranking/conversion acceptance is claimed. Other pages, original40 criteria/eight batches, D08, medical hold and owner-discarded checks retain their scopes.",
+  "current": "The owner goal remains the three pages only. How to Join meets its staged and production target. Before the final NYE cache refresh, NYE-information CI48350777423 measured94/99 on a lower-benchmark runner (unchanged Home84), retaining its earlier98/100 cohort; NYE-product CI48351444781 measured95/100 with mobile LCP2.607398s, retaining earlier94/100 and96/99 cohorts. These are not after-refresh speed claims. Correct the two existing production font dependency declarations that still pin the prior consent PHP; the exact candidate has a complete other-byte inverse and passes46 actual native product checks plus unchanged catalogue-scope checks locally. Also verify the NYE-information original400 stylesheet candidate on staging. No further source/hosting delivery or96-100 acceptance for either NYE page is claimed. Preserve every raw/slower sample, original criterion/eight historical batches, D08, medical hold, discarded owner checks, all archives and original worktrees. Lab medians do not certify every visit, field INP, rankings or conversions.",
   "deliveries": [
+    {
+      "id": "how-to-join-wp72-production-20261209",
+      "title": "How to Join production target and current consent compatibility verified",
+      "workstreams": [
+        "D01",
+        "D03",
+        "T10"
+      ],
+      "stage": "live_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-09",
+      "summary": "Production release13 verifies the How to Join original400 font/navigation cohort and exact WordPress7.2/Meta consent compatibility from dd00d895. Four application files change, including two additions;2848 other production application files, the selected database, staging cohort and prior receipts remain exact. Final independent verification covers2852 production application files. How to Join native CI48350093043 retains12 visits/112 independently recomputed values:98 mobile/100 desktop, mobile LCP1.232658s/TBT148ms/CLS0.001164. All source PR205/206 and main checks are terminal success, with exact-tree1491-case/144-input reports, qualified platform skips,45 Windows cases and the full production HTTP/rollback protocol once per source run. The narrow deployment retains8 payload/original archive members. Four How to Join native indexes and eight NYE-information/product indexes are separately retained and refreshed; their two archives contain5 and9 members, including scope metadata. Two edge requests cover16 How to Join and32 NYE URL/device objects. All nine cache rules/version31 remain exact. A stale edge desktop NYE document contained unused Divi tags, while an origin mobile index retained consent recovery; the final cache cohort has six normal native document reads,18 normal HTTP reads/nine warmed HITs and eight passing native browser views. The desktop error clears through cache refresh without a JavaScript rewrite. The earlier18 deployment HTTP reads/nine warmed HITs also remain. Every helper is removed. No explicit database, real-message/order, provider-account or cache-rule change occurs.",
+      "remaining": "The owner goal remains the three pages only. How to Join meets its staged and production target. Before the final NYE cache refresh, NYE-information CI48350777423 measured94/99 on a lower-benchmark runner (unchanged Home84), retaining its earlier98/100 cohort; NYE-product CI48351444781 measured95/100 with mobile LCP2.607398s, retaining earlier94/100 and96/99 cohorts. These are not after-refresh speed claims. Correct the two existing production font dependency declarations that still pin the prior consent PHP; the exact candidate has a complete other-byte inverse and passes46 actual native product checks plus unchanged catalogue-scope checks locally. Also verify the NYE-information original400 stylesheet candidate on staging. No further source/hosting delivery or96-100 acceptance for either NYE page is claimed. Preserve every raw/slower sample, original criterion/eight historical batches, D08, medical hold, discarded owner checks, all archives and original worktrees. Lab medians do not certify every visit, field INP, rankings or conversions.",
+      "evidence": "site-speed-seo-2026-12-04/THREE-PAGE-PRODUCTION-DELIVERY-20261209.md"
+    },
     {
       "id": "how-to-join-original400-font-20261209",
       "title": "How to Join font delivery verified on staging",
@@ -2993,7 +3008,7 @@
     }
   ],
   "view": {
-    "summary": "Production attempt restored; WordPress7.2 consent compatibility fix locally verified, PR/main checks next. How to Join staging99/100; NYE information98/100 baseline and latest unchanged production NYE product94/100.159 staging deliveries /12 production releases /174 records; three-page goal remains active.",
+    "summary": "How to Join verified in production at98 mobile/100 desktop. Final three-page cache/consent and eight browser views pass. NYE performance targets remain open; native consent-font binding and original400 stylesheet follow-up are local.159 staging deliveries /13 production releases /175 records.",
     "focus": [
       "T01",
       "D01",
@@ -3192,7 +3207,7 @@
       "C04": "budget-drinks-2026-11-13/README.md",
       "C05": "music-guides-2026-11-13/REVIEW.md",
       "C08": "article-triage-2026-11-13/README.md",
-      "D01": "site-speed-seo-2026-12-04/PRODUCTION-WP72-CONSENT-COMPATIBILITY.md",
+      "D01": "site-speed-seo-2026-12-04/THREE-PAGE-PRODUCTION-DELIVERY-20261209.md",
       "D02": "nonproduction-completion-2026-11-21/FIELD-AND-FUNNEL.md",
       "D03": "reviewed-images-2026-11-13/README.md",
       "D04": "booking-friction-2026-11-14/README.md",
