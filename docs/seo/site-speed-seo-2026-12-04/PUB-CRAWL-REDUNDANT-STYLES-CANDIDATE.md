@@ -1,3 +1,15 @@
+# Current hosted trial result - 9 December 2026
+
+The three-style removal is installed on staging from application source `44860059e860aed0c21ecfb5313f675f166a1ca4`, but remains an **unaccepted speed trial**. It removes 38,068 raw HTML bytes. All 28 actual-native browser/provider/no-JavaScript views pass: 3,412 geometry and 360,767 computed-style comparisons, six pixel-identical pairs, ten attribution fields, country choices, gallery/calendar and consent withdrawal remain. One scoped eight-object Pub Crawl purge preserves all nine rules/version 31. Final independent readback verifies 2,872 staging files, 2,850 unchanged production files, selected state, nine receipts, native configuration, retained originals and helper absence.
+
+Native before/after runs 48227455840 and 48230470857 complete 24 visits/224 independently recomputed values. Pub Crawl mobile median changes 98 to 94, LCP 2,125.209 to 2,092.099 ms, TBT 84 to 250.5 ms, CLS remains 0, and the Lighthouse resource budget falls 8,691 bytes. Desktop remains 100, with LCP worsening 561.0755 to 593.7745 ms and TBT 0 to 4 ms. The mobile TBT-regression and absolute-mobile gates fail; mobile matched-Home LCP also remains open. The unchanged Home control's TBT rises by the same 166.5 ms, CPU benchmark falls about 25-27%, and complete SDK fingerprints vary. These observations prevent a source-only causal timing conclusion; they do not waive the failed gates. Every slower sample remains, and unchanged timing is not rerun for a better score.
+
+Corrected PR204 run 48226356083 passes all four normal jobs at reviewed tree `17b304244a86b04daaf2b842ae2153ed02acc6c0`. Genuine Linux artifacts account for all 1,495 cases in disjoint 748/747 groups and 144 exact source inputs; 21 Windows-specific cases are qualified skips there. The separate Windows job passes. PR204 remains draft, main/source closure pending; the earlier failed run and exact inverse fix remain retained.
+
+Both roadmaps remain revision 239: 158 verified staging deliveries, 12 production releases, 173 records and programme 45. Full-route acceptance remains 0/143, with 115 queued/28 partial. No new delivery or speed acceptance is claimed. Continue a genuinely new Pub Crawl critical-rendering experiment, then current returning acceptance, NYE and all public routes. Production, protected behavior/accounts, D08, medical hold, discarded owner checks and all recovery data retain their boundaries.
+
+Evidence: private `initial-presentation-native-v17/CSS-NATIVE-COMPARISON-v89.json`, `CSS-NATIVE-BROWSER-INDEPENDENT-v83.json`, `css-final-witness-v88/REPORT.json` and `source-ci-204-v87/INDEPENDENT.json`. Earlier entries retain their dated scope.
+
 # Current Pub Crawl redundant-style candidate — 9 December 2026
 
 Status: implemented and verified locally; not hosted or accepted as a delivery. Production remains unchanged. This replaces the earlier uninstalled consent-CSS/font-preload experiment in the same staging-only component. The earlier source, failed native trial, recovery archives and study results remain in Git/private evidence. No extra consent inline block or font hint is added by this candidate.

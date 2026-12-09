@@ -12871,13 +12871,23 @@
       "sourceClosurePending": false
     },
     "returningVisitorPresentationVerified": true,
-    "preparedPresentationInstalled": false
+    "preparedPresentationInstalled": false,
+    "unacceptedStagingPresentationTrial": {
+      "sourceCommit": "44860059e860aed0c21ecfb5313f675f166a1ca4",
+      "sourceSHA256": "9e92c1bf975e8b4ba068ff4836083cc80f1ec09fea47a78301ce439fd27a8f1a",
+      "installed": true,
+      "accepted": false,
+      "normalSourcePRChecksPassed": true,
+      "lastVerifiedDeliveryUnchanged": 158,
+      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-REDUNDANT-STYLES-CANDIDATE.md"
+    },
+    "preparedPresentationInstalledDefinition": "The superseded inline-consent/font-preload experiment remains absent; the separately recorded exact three-style trial is installed but unaccepted."
   },
   "currentLocalStudy": {
     "branch": "codex/pub-crawl-render-path-20261208",
-    "applicationCommit": "fd3d957f48a32978d3881c36cd5de23dbc9366ff",
-    "scope": "Verified staging compatibility component158; six existing files/one exact native fingerprint. Prepared initial-presentation component stays absent; no speed/full-route acceptance. Normal source CI follows. Continue Pub Crawl critical rendering/blocking beforeNYE/all routes.",
-    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-WP72-CONSENT-COMPATIBILITY.md"
+    "applicationCommit": "44860059e860aed0c21ecfb5313f675f166a1ca4",
+    "scope": "Exact external-font private candidate rejected after28 functional/8 cache/12 timing views:mobile LCP regresses92.703ms and fixed-window work worsens. Nothing new hosted. Prior CSS staging trial stays unaccepted;PR204 corrected normal checks pass,main/source closure remains. Continue actual Pub Crawl image/render-delay and critical-style evidence beforeNYE/all routes.",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-EXTERNAL-FONT-DECISION.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -13752,14 +13762,21 @@
       "inverseCorrectionLocallyVerified": true,
       "pythonCases": 3,
       "nodeChecks": 36,
-      "correctedSourceCIPending": true,
-      "sourceClosureAccepted": false
+      "correctedSourceCIPending": false,
+      "sourceClosureAccepted": false,
+      "correctedRun": 48226356083,
+      "correctedHead": "44860059e860aed0c21ecfb5313f675f166a1ca4",
+      "correctedTree": "17b304244a86b04daaf2b842ae2153ed02acc6c0",
+      "allFourNormalJobsPassed": true,
+      "linuxAccountedCases": 1495,
+      "linuxWindowsSpecificSkips": 21,
+      "mainSourceClosurePending": true
     }
   },
   "pubCrawlRedundantStylesCandidate": {
     "implementedLocally": true,
     "sourceSHA256": "9e92c1bf975e8b4ba068ff4836083cc80f1ec09fea47a78301ce439fd27a8f1a",
-    "hosted": false,
+    "hosted": true,
     "adopted": false,
     "fullRouteAccepted": false,
     "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-REDUNDANT-STYLES-CANDIDATE.md",
@@ -13770,7 +13787,192 @@
     "rawTimingVisits": 12,
     "rawMetricChecks": 112,
     "preliminaryConditionsMet": true,
-    "nativeReleasePending": true,
-    "currentReturningAcceptancePending": true
+    "nativeReleasePending": false,
+    "currentReturningAcceptancePending": true,
+    "nativeApplicationCommit": "44860059e860aed0c21ecfb5313f675f166a1ca4",
+    "nativeRawTimingVisits": 24,
+    "nativeMetricChecks": 224,
+    "nativeBeforeRun": 48227455840,
+    "nativeAfterRun": 48230470857,
+    "nativeBeforeMedians": {
+      "mobile-home": {
+        "score": 99,
+        "LCP": 1814.2230000000004,
+        "FCP": 1222.5880000000002,
+        "TBT": 96.5,
+        "CLS": 0.003271313048299641,
+        "bytes": 494182,
+        "benchmark": 3476.5
+      },
+      "mobile-page": {
+        "score": 98,
+        "LCP": 2125.209,
+        "FCP": 1470.284,
+        "TBT": 84,
+        "CLS": 0,
+        "bytes": 494774,
+        "benchmark": 3408
+      },
+      "desktop-home": {
+        "score": 100,
+        "LCP": 619.0509999999999,
+        "FCP": 302.187,
+        "TBT": 0,
+        "CLS": 0.007899125806263316,
+        "bytes": 721634,
+        "benchmark": 3563
+      },
+      "desktop-page": {
+        "score": 100,
+        "LCP": 561.0754999999999,
+        "FCP": 369.615,
+        "TBT": 0,
+        "CLS": 0,
+        "bytes": 614090,
+        "benchmark": 3488
+      }
+    },
+    "nativeAfterMedians": {
+      "mobile-home": {
+        "score": 95,
+        "LCP": 1589.0700000000002,
+        "FCP": 1154.667,
+        "TBT": 263,
+        "CLS": 0.0036656122920940147,
+        "bytes": 494338,
+        "benchmark": 2529.5
+      },
+      "mobile-page": {
+        "score": 94,
+        "LCP": 2092.099,
+        "FCP": 1402.9650000000001,
+        "TBT": 250.5,
+        "CLS": 0,
+        "bytes": 486083,
+        "benchmark": 2565.5
+      },
+      "desktop-home": {
+        "score": 100,
+        "LCP": 653.36,
+        "FCP": 411.898,
+        "TBT": 4.5,
+        "CLS": 0.007899125806263316,
+        "bytes": 721676,
+        "benchmark": 2545.5
+      },
+      "desktop-page": {
+        "score": 100,
+        "LCP": 593.7745,
+        "FCP": 365.2445,
+        "TBT": 4,
+        "CLS": 0,
+        "bytes": 605399,
+        "benchmark": 2538
+      }
+    },
+    "nativeComponentGates": {
+      "mobileLCP": true,
+      "mobileTBT": false,
+      "desktopLCP": true,
+      "transfer": true,
+      "absoluteMobile": false
+    },
+    "nativeComponentGatesPassed": false,
+    "nativeBrowserViews": 28,
+    "nativeComputedStyleChecks": 360767,
+    "nativePixelExactPairs": 6,
+    "unchangedTimingRerunPermitted": false
+  },
+  "pubCrawlExternalFontStudy": {
+    "verified": true,
+    "adopted": false,
+    "candidateHosted": false,
+    "fullRouteAccepted": false,
+    "measurementVisits": 12,
+    "rawMetricAndMedianChecks": 112,
+    "functionalViews": 28,
+    "repeatCacheViews": 8,
+    "functionalPixelExactPairs": 6,
+    "repeatPixelExactPairs": 4,
+    "medians": {
+      "mobile-baseline": {
+        "score": 83,
+        "LCP": 1900.157,
+        "FCP": 1500.421,
+        "TBT": 643.0309999999995,
+        "CLS": 0,
+        "bytes": 460492,
+        "benchmark": 2037.5
+      },
+      "mobile-controlled": {
+        "score": 85,
+        "LCP": 1992.86,
+        "FCP": 1878.972,
+        "TBT": 511.09700000000066,
+        "CLS": 0,
+        "bytes": 459838,
+        "benchmark": 1945
+      },
+      "desktop-baseline": {
+        "score": 100,
+        "LCP": 471.748,
+        "FCP": 471.748,
+        "TBT": 0.4539999999999509,
+        "CLS": 0,
+        "bytes": 571818,
+        "benchmark": 2043
+      },
+      "desktop-controlled": {
+        "score": 100,
+        "LCP": 505.006,
+        "FCP": 505.006,
+        "TBT": 6.470000000000027,
+        "CLS": 0,
+        "bytes": 571173,
+        "benchmark": 2050
+      }
+    },
+    "fixedWindowMedians": {
+      "mobile-baseline": {
+        "fixed0to5sBusyMs": 1905.938,
+        "fixed0to5sTaskExcessMs": 702.407
+      },
+      "mobile-controlled": {
+        "fixed0to5sBusyMs": 1944.1490000000001,
+        "fixed0to5sTaskExcessMs": 833.481
+      },
+      "desktop-baseline": {
+        "fixed0to5sBusyMs": 413.749,
+        "fixed0to5sTaskExcessMs": 24.724000000000004
+      },
+      "desktop-controlled": {
+        "fixed0to5sBusyMs": 424.94100000000003,
+        "fixed0to5sTaskExcessMs": 39.041000000000004
+      }
+    },
+    "gates": {
+      "mobileLCPWithin50ms": false,
+      "mobileTBTWithin25ms": true,
+      "mobileScoreWithinOne": true,
+      "mobileCLSWithinLimit": true,
+      "mobileTransferSaves1KiB": false,
+      "compressedDocumentsSave1KiB": true,
+      "desktopLCPWithin50ms": true,
+      "firstVisitNonDataTransferWithin1KiB": true
+    },
+    "repeatCacheVerified": true,
+    "fontEncodedFirstVisitBytes": 52448,
+    "fontEncodedRepeatVisitBytes": 0,
+    "returnDocumentSavingBytes": {
+      "mobile": 53182,
+      "desktop": 53173
+    },
+    "firstPairObserverRepairGapSeconds": 121.927,
+    "rawFirstBaselineNeverRepeated": true,
+    "oldMetadataQualification": "The v104 scope mentioned virtual font accounting. In these actual twelve LHRs the total-byte-weight audit equals the independent non-data encoded sum and excludes data URI virtual font rows. The original observation and all artifacts remain. v97b separately corrects the earlier no-projection label: before is native, candidate is explicitly projected.",
+    "reason": "Mobile LCP +92.703ms exceeds the50ms gate; first-visit transfer saves only654B versus1KiB required. Reported TBT improves131.934ms but FCP moves378.551ms later and fixed0to5s task excess worsens131.074ms. Correct repeat HTTP cache reuse and exact appearance do not waive first-visit failures.",
+    "sourceHostingProductionAccountWrites": 0,
+    "next": "Keep this candidate unshipped; use actual LCP image/render-delay and stylesheet/parser evidence for the next new optimization. Do not repeat unchanged timing for a nicer score.",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-EXTERNAL-FONT-DECISION.md"
   }
 }
