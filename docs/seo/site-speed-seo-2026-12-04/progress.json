@@ -12886,8 +12886,8 @@
   "currentLocalStudy": {
     "branch": "codex/pub-crawl-render-path-20261208",
     "applicationCommit": "44860059e860aed0c21ecfb5313f675f166a1ca4",
-    "scope": "Native SDK codec and duplicate-data-font-preload candidates rejected and unshipped after separate12-visit/112-value comparisons. Native codec saves2809B but mobile blocking/work gates fail. Removing70182decoded markup bytes saves only17/22document wire bytes, mobileLCP improves95.093ms whileTBT worsens85.354ms and desktopH1 CLS becomes0.050352174. Four pixel-exact browser views precede each. Fresh production155URL/143page/24product inventory and staging167GET refresh retain four expected raw findings; no unexpected failure, hold or indexing change. No new hosting/delivery. Continue Pub Crawl current mobile/native acceptance before NYE/all routes.",
-    "evidence": "site-speed-seo-2026-12-04/SDK-CODEC-FONT-PRELOAD-AND-SEO-REFRESH.md"
+    "scope": "Merged Montserrat core rejected and unshipped:234 codepoints/35816B,2106 outline/advance and6048 shaping checks,4 pixel-exact browser views;12 unique planned timing visits/112 values retain one trace-repaired original baseline plus11 remaining visits, no timing replay. Mobile transfer saves2282B but TBT+6.755ms and fixed-window task excess+7.039ms fail. About Us read-only native baseline12/112 has mobile96/LCP1.259070s/TBT214.5ms/CLS0.017236577; desktop92/CLS0.165680045 in all3 samples, with H1/font and oversized-photo opportunities. No source/hosting delivery. Next resolve existing unaccepted Pub Crawl CSS trial and source closure; keep broader implementation queued and continue independent read-only profiling.",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-MERGED-FONT-AND-TEMPLATE-BASELINE.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -14344,5 +14344,167 @@
     "heldOffers": 18,
     "performanceOrFullRouteAcceptance": false,
     "websiteOrAccountChanges": 0
+  },
+  "pubCrawlMergedFontDecision": {
+    "status": "rejected_unshipped",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-MERGED-FONT-AND-TEMPLATE-BASELINE.md",
+    "rawEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-google-loader-isolation-20261209\\initial-presentation-native-v17\\MERGED-MONTSERRAT-LABS-INDEPENDENT-v206.json",
+    "fontCodepoints": 234,
+    "fontBytes": 35816,
+    "decodedFontBodySavingBytes": 5860,
+    "outlineAndAdvanceChecks": 2106,
+    "shapingChecks": 6048,
+    "functionalViews": 4,
+    "uniqueTimingVisits": 12,
+    "retainedOriginalBaselineVisits": 1,
+    "newRemainingVisits": 11,
+    "firstPairFetchTimeGapSeconds": 294.945,
+    "rawMetricAndMedianChecks": 112,
+    "medians": {
+      "mobile-baseline": {
+        "score": 83,
+        "LCP": 1873.195,
+        "FCP": 1518.126,
+        "TBT": 630.1519999694822,
+        "CLS": 0,
+        "bytes": 460492,
+        "benchmark": 2079
+      },
+      "mobile-controlled": {
+        "score": 83,
+        "LCP": 1894.79,
+        "FCP": 1528.356,
+        "TBT": 636.9069999999999,
+        "CLS": 0,
+        "bytes": 458210,
+        "benchmark": 2145.5
+      },
+      "desktop-baseline": {
+        "score": 100,
+        "LCP": 442.454,
+        "FCP": 442.454,
+        "TBT": 4.678999999999974,
+        "CLS": 0,
+        "bytes": 571818,
+        "benchmark": 2092
+      },
+      "desktop-controlled": {
+        "score": 100,
+        "LCP": 471.634,
+        "FCP": 471.634,
+        "TBT": 0,
+        "CLS": 0,
+        "bytes": 569569,
+        "benchmark": 2079
+      }
+    },
+    "failedGates": [
+      "mobileTBTDoesNotRegress",
+      "fixed0to5sTaskExcessDoesNotIncrease"
+    ],
+    "allOriginalFallbackFacesRetained": true,
+    "websiteOrAccountChanges": 0
+  },
+  "nativeTemplateBaseline20261209": {
+    "/about-us/": {
+      "status": "native_readonly_baseline_with_performance_gaps",
+      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-MERGED-FONT-AND-TEMPLATE-BASELINE.md",
+      "rawEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-google-loader-isolation-20261209\\ABOUT-US-NATIVE-BASELINE-INDEPENDENT-v209.json",
+      "sourceCommit": "f423da7c4e132ec841840e022acb5d8c0f82640a",
+      "throttlingMethod": "simulate",
+      "nativeVisitsWithHomeControls": 12,
+      "rawMetricAndMedianChecks": 112,
+      "medians": {
+        "mobile-home": {
+          "score": 91,
+          "LCP": 2326.254,
+          "FCP": 1470.302,
+          "TBT": 300,
+          "CLS": 0,
+          "bytes": 494409,
+          "benchmark": 2134
+        },
+        "mobile-page": {
+          "score": 96,
+          "LCP": 1259.0700000000002,
+          "FCP": 1259.0700000000002,
+          "TBT": 214.5,
+          "CLS": 0.01723657740605241,
+          "bytes": 1385231,
+          "benchmark": 2103
+        },
+        "desktop-home": {
+          "score": 99,
+          "LCP": 823.1325,
+          "FCP": 376.68600000000004,
+          "TBT": 21.5,
+          "CLS": 0.008148911179698216,
+          "bytes": 721741,
+          "benchmark": 2083
+        },
+        "desktop-page": {
+          "score": 92,
+          "LCP": 860.2120000000001,
+          "FCP": 373.34400000000005,
+          "TBT": 7.5,
+          "CLS": 0.1656800450923737,
+          "bytes": 2668131,
+          "benchmark": 2073.5
+        }
+      },
+      "relativeChecks": [
+        {
+          "device": "mobile",
+          "metric": "LCP",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "TBT",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "CLS",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "score",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "LCP",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "TBT",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "CLS",
+          "pass": false
+        },
+        {
+          "device": "desktop",
+          "metric": "score",
+          "pass": false
+        }
+      ],
+      "absoluteMobileAims": {
+        "LCP": true,
+        "TBT": false,
+        "CLS": true,
+        "score": true
+      },
+      "allDocumentsHIT": true,
+      "executionPassed": true,
+      "fullRouteAccepted": false,
+      "implementationStarted": false,
+      "websiteOrAccountChanges": 0
+    }
   }
 }

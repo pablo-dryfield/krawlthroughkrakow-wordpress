@@ -1,3 +1,13 @@
+# Merged font rejected; About Us native baseline identifies template gaps - 9 December 2026
+
+The private234-codepoint Montserrat core passes2,106 outline/advance checks,6,048 shaping checks and four pixel-exact product views, with original fallback faces retained. Its twelve unique planned timing visits/112 independent values retain one original baseline after trace-only observer repair plus eleven remaining visits, without timing replay. Mobile transfer saves2,282B, but TBT+6.755ms and fixed-window excess+7.039ms fail the existing gates. The candidate stays rejected and unshipped; every original failed observation and slower sample remains.
+
+The read-only native About Us/homepage baseline passes all execution guards and112 independent checks across twelve visits. Mobile is96/LCP1.259070s/TBT214.5ms/CLS0.017236577; desktop92/CLS0.165680045, with that shift in all three desktop visits. Lighthouse identifies the About Us H1/font timing and oversized1,600px photos rendered around246?250px; these are diagnosed opportunities, not implemented fixes. Private actual-throttle and native simulated-throttle results are separate. No application, hosting, purge, account or production change occurs.
+
+Both roadmaps retain revision239 /158 staging deliveries /12 production releases /173 records /programme45, full0/143 with115 queued/28 partial. Resolve the existing unaccepted Pub Crawl CSS trial and source closure before further promotion; keep wider implementation queued and use independent read-only profiles to prepare it. Production, protected commerce/forms/functional consent/Ads attribution, accounts, D08, medical hold, discarded owner checks, original worktrees and every retained recovery member remain. Reviewed combined HTML v23 stays unchanged until the next verified-delivery update.
+
+Evidence: docs/seo/site-speed-seo-2026-12-04/PUB-CRAWL-MERGED-FONT-AND-TEMPLATE-BASELINE.md. Earlier notes retain dated scopes.
+
 # Native codec and duplicate-font-preload studies closed; sitewide SEO refreshed - 9 December 2026
 
 Both private candidates are rejected and unshipped. Each retains twelve fresh actual-throttle visits and 112 independent metric/median checks. Actual native SDK Brotli saves 2,809 bytes versus Gzip, but mobile blocking/work gates fail. Removing two duplicate data-font preload links cuts 70,182 decoded markup bytes while saving only 17/22 document wire bytes; mobile LCP improves 95.093 ms, TBT worsens 85.354 ms, score falls 83 to82 and desktop H1 CLS becomes0.050352174. Four pixel-exact functional views precede each. All original samples, slower results, guards and explicit scope limits remain; no application, hosting, rule, account or production change occurs.
