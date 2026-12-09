@@ -1,5 +1,7 @@
 # Controlled Google loader: recovery verified, inline speed candidate rejected
 
+The later [external-script follow-up](PUB-CRAWL-EXTERNAL-GOOGLE-DECISION.md) resolves the private image dependency and completes a fresh twelve-visit comparison. That separate candidate also fails its speed gates. The incomplete inline cohort below remains unchanged historical evidence.
+
 9 December 2026. This is a private experiment, with no installed optimization or production/account change. The revised loader passes the scoped recovery and functional checks below, but its complete six-visit mobile subcohort fails the preregistered speed conditions. Keep the existing application. The whole twelve-visit comparison is **not complete**: one desktop visit is retained with a failed post-audit image condition, and five desktop controls are unrun. None is reported as a successful complete cohort.
 
 Both roadmaps remain revision 238 / 157 staging deliveries / 12 production releases / 172 records / programme 44. Fully accepted documents remain 0/143, with 115 queued and 28 partial documents across 155 URLs, including 24 products. The combined HTML report v15 remains dated prior evidence; no new application delivery or live speed is claimed.
