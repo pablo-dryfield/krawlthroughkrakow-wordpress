@@ -396,7 +396,7 @@ jobs:
           KTK_LAB_CHROME="$(command -v google-chrome-stable || command -v google-chrome)"
           "$KTK_LAB_CHROME" --version
           if [ -n "$KTK_PUBLIC_PATH" ]; then
-            node tools/measure-site-performance.mjs --dependencies "$RUNNER_TEMP/ktk-nye-lab" --chrome "$KTK_LAB_CHROME" --output "$RUNNER_TEMP/ktk-nye-results" --environment "$KTK_NYE_ENVIRONMENT" --path "$KTK_PUBLIC_PATH"
+            node tools/diagnose-nye-public-data.mjs --dependencies "$RUNNER_TEMP/ktk-nye-lab" --chrome "$KTK_LAB_CHROME" --output "$RUNNER_TEMP/ktk-nye-results" --environment "$KTK_NYE_ENVIRONMENT" --path "$KTK_PUBLIC_PATH"
           else
             node tools/measure-nye-performance.mjs --dependencies "$RUNNER_TEMP/ktk-nye-lab" --chrome "$KTK_LAB_CHROME" --output "$RUNNER_TEMP/ktk-nye-results" --environment "$KTK_NYE_ENVIRONMENT"
           fi
