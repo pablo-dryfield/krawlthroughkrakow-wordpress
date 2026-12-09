@@ -3,7 +3,7 @@
 if (!defined('ABSPATH')) { exit; }
 
 final class KTK_Staging_Pub_Initial_Presentation {
-    private const SCOPE_SHA256 = 'a526cfdbfb3f5cef7cb8e68e92dd909766a66b111d10be39ec643377239c2e08';
+    private const SCOPE_SHA256 = '9f25be147f5fdc0e4e6b36f11d8760075dbdc47bbd338acbad2c693e6f25432f';
     private const CSS_SHA256 = 'f4d8445ebc135d17f2d387b6ceb2719927fa3107e04627e538c79dbcb9dd4191';
 
     /** Reuse the reviewed public template scope; this never grants cache access. */
@@ -37,7 +37,7 @@ final class KTK_Staging_Pub_Initial_Presentation {
 
             $content = dirname(__DIR__);
             $pins = array(
-                'mu-plugins/ktk-consent.php' => 'febb986dc00baca44ca571dfc4c93536b378807b84a2e2f42fe5cf216728737c',
+                'mu-plugins/ktk-consent.php' => '4c6554e4d6aaa49c9119262608d704c1064a1d1acf210b036ae3b35c79e14c32',
                 'mu-plugins/ktk-consent-assets/consent.css' => self::CSS_SHA256,
                 'plugins/ktk-storefront/includes/class-ktk-storefront-catalog-view.php' => '150008af4410a3d0e8fbcb6b39b79ace9fec057c5be6bb1caef81ae874edde45',
                 'plugins/ktk-storefront/assets/storefront-montserrat-polish.woff2' => '53e931d38780aeac2231a1dc384a292dc6da840a7fef6bde54ce388907054eda',

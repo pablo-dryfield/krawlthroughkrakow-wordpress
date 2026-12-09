@@ -1,3 +1,7 @@
+# Native trial withdrawn pending current-version compatibility — 9 December 2026
+
+The added component was installed, but cold verification exposed the existing classifiers' rejection of WordPress7.2's exact Meta initializer. The component was explicitly removed and all four retained native index bodies restored; no edge purge or speed acceptance followed. An uncached request still enters recovery with the component absent. Source dependencies are now rebound locally to the compatibility candidate, while hosting remains at the retained prior cohort. See [the compatibility investigation and next release requirements](PUB-CRAWL-WP72-CONSENT-COMPATIBILITY.md). Earlier private comparisons below retain their original scope and are not native acceptance.
+
 # Pub Crawl initial presentation: locally verified candidate
 
 9 December 2026. A new staging-only MU component is implemented locally. It delivers the exact existing consent stylesheet inline and preloads the exact existing two-glyph Montserrat subset. The original Google loader, complete SDK, consent choices, typography, artwork, product copy/prices, booking, forms and attribution remain. No hosting upload, native refresh, edge purge, account or production change has occurred. The candidate is not yet a verified staging delivery or fully accepted route.

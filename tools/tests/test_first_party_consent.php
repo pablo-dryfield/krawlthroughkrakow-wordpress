@@ -41,6 +41,15 @@ check(!str_contains($markup,'</script><script src="https://cdn.iubenda'),'No rem
     check(str_contains($recovery,"analytics_storage:'denied'")&&str_contains($recovery,'id="ktk-consent-recovery-notice"'),'Asset-independent recovery denies optional tracking');
     check(!str_contains($recovery,'id="ktk-clarity-consent-bridge"'),'Recovery removes the old polling bridge');
     if(!isset($argv[1])){
+        $wp72=str_replace('wordpress_0-7.1.5-5.2.2','wordpress_0-7.2-5.2.2',$input);
+        check($wp72!==$input,'Current-version fixture actually changes the observed agent');
+        $wp72_output=ktk_consent_transform($wp72);
+        check(substr_count($wp72_output,'id="ktk-consent-bootstrap"')===1&&!str_contains($wp72_output,'id="ktk-consent-recovery"'),'Observed WP7.2 initializer uses the complete consent panel');
+        check(str_contains($wp72_output,'wordpress_0-7.2-5.2.2')&&!str_contains($wp72_output,'wordpress_0-7.1.5-5.2.2'),'Actual current agent stays exact rather than being rewritten to an older version');
+        check(str_replace('wordpress_0-7.2-5.2.2','wordpress_0-7.1.5-5.2.2',$wp72_output)===$output,'The entire current-version response has an exact agent-only inverse');
+        foreach(array('wordpress_0-7.2.1-5.2.2','wordpress_0-7.2-5.2.3')as$unreviewed){
+            check(str_contains(ktk_consent_transform(str_replace('wordpress_0-7.2-5.2.2',$unreviewed,$wp72)),'id="ktk-consent-recovery"'),'Unreviewed version still enters safe recovery');
+        }
         $cached=str_replace(array('src="https://krawlthroughkrakow.com/staging/wp-content/plugins/official-facebook-pixel/core/../js/facebook_signal.js?ver=5.2.2"','src="https://krawlthroughkrakow.com/staging/wp-content/plugins/official-facebook-pixel/js/facebook_signal.js?ver=5.2.2"'),'type="text/rocketlazyloadscript" data-rocket-src="https://krawlthroughkrakow.com/staging/wp-content/cache/min/1/staging/wp-content/plugins/official-facebook-pixel/js/facebook_signal.js?ver=1791279466" data-rocket-defer',$input);
         check(str_contains(ktk_consent_transform($cached),'id="ktk-consent-bootstrap"'),'Observed cached helper supports consent-gated loading');
         $unknown=str_replace("fbq('track'", "fbq('unexpected'", $input);
