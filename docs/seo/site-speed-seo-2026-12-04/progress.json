@@ -13031,7 +13031,7 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 45,
+  "stagingDeliveriesInProgramme": 46,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
     "sourceCommit": "fd3d957f48a32978d3881c36cd5de23dbc9366ff",
@@ -15157,8 +15157,73 @@
     "otherRoutesExcludedFromCurrentGoal": true,
     "historicalInventoryPreserved": true,
     "pubCrawlPrototypeParkedAndExcluded": true,
-    "status": "fresh_baselines_in_progress",
-    "stagingAccepted": [],
-    "productionAccepted": []
+    "status": "how_to_join_staging_verified_nye_product_mobile_gap",
+    "stagingAccepted": [
+      "/about-us/how-to-join/"
+    ],
+    "productionAccepted": [],
+    "latestNativeMeasurements": {
+      "howToJoinStaging": {
+        "ci": 48305190318,
+        "mobile": 99,
+        "desktop": 100,
+        "LCPMilliseconds": [
+          1217.928,
+          297.678
+        ],
+        "TBTMilliseconds": [
+          90,
+          0
+        ],
+        "CLS": [
+          0.0011638060400642517,
+          0.002538462335463912
+        ]
+      },
+      "nyeInformationStagingBaseline": {
+        "ci": 48291652398,
+        "mobile": 98,
+        "desktop": 100
+      },
+      "nyeProductUnchangedProductionLatest": {
+        "ci": 48306666571,
+        "mobile": 94,
+        "desktop": 100,
+        "mobileLCPMilliseconds": 2724.036,
+        "scope": "Retains the earlier96/99 cohort and slower samples; no production implementation change."
+      }
+    }
+  },
+  "howToJoinComplete400Delivery20261209": {
+    "stagingDelivery": 159,
+    "sourceCommit": "2607ad385e318d38c367d7a48c1d594e1e5573ed",
+    "verifiedSourceFiles": 3,
+    "nativeApplicationFiles": 2873,
+    "sourceMatchedFiles": 2872,
+    "preservedUntrackedFiles": 1,
+    "canonicalBuildChecks": 2320,
+    "rendererChecksWindows": 2107,
+    "browserChecks": 8010,
+    "browserViews": 8,
+    "finalHTTPResponses": 18,
+    "warmHITs": 9,
+    "labCI": 48305190318,
+    "privateAcceptance": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\STAGING-ACCEPTANCE-v1.json",
+    "production": "authorised after source closure; pending",
+    "sourceClosure": "pending",
+    "fullHistoricalRouteAcceptanceUnchanged": true
+  },
+  "nyeModuleWithdrawal20261209": {
+    "status": "withdrawn_and_restored",
+    "originalPHPFilesRestored": 6,
+    "originallyAbsentTrialFilesRemoved": 6,
+    "nativeConfigSHA256": "35b5a5b2f2af500bfe16f83a6d846bc35ae58752933eb8b8f37eabed41701e5c",
+    "nativeIndexRefresh": 4,
+    "edgeObjects": 16,
+    "rulesVersion": 31,
+    "rulesCount": 9,
+    "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\nye-withdrawal-v1",
+    "productionWrites": 0,
+    "timingResult": "Final candidate94/100 in CI,84/99 on the local Windows cohort; all slower samples retained. No accepted speed delivery."
   }
 }

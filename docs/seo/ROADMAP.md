@@ -6,7 +6,7 @@ Updated: 2026-12-09 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 ## Where We Are
 
-**Current work:** Owner scope changed on9 December: finish only NYE information, NYE product and How to Join, targeting repeated96-100 mobile/desktop scores; verify on staging, then publish the verified changes to production as explicitly authorised. Fresh native baselines are in progress. Other routes are excluded from this goal; their143-page/155-URL inventory and all dated evidence remain historical, without manufactured acceptance. Pub Crawl experiments are parked and unshipped. Preserve design/copy, booking/forms/consent/Ads attribution, accounts, D08, medical hold, discarded checks and retained recovery data. No new delivery or production write is claimed..
+**Current work:** Complete consolidated PR/main source checks, then the explicitly authorised narrow How to Join production promotion. Production forms/runtime must remain exact. NYE information baseline98/100 is retained; the latest unchanged production NYE product is94/100 and still misses the mobile target. Continue only the three owner-scoped pages. Original40 criteria/eight historical batches, other-route inventory, D08, medical hold, discarded checks and retained data keep their scopes..
 
 **Verified foundation milestones:** 7. **Website production releases in this plan:** 12. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
@@ -16,7 +16,7 @@ Updated: 2026-12-09 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision239 records verified staging compatibility component158, not full-route or speed acceptance. Six exact installed files/one native source fingerprint, current cold/browser/normal cache and final state proofs pass; PR204 and main final-source CI are independently closed at18e4bd02; no new hosting operation or route-speed acceptance follows from that source closure. Original40 criteria/eight historical batches and every protected boundary remain; full0/143.
+Revision240 adds verified staging How to Join component159. Its99/100 lab result, exact three-file cohort and original NYE rollback are verified; source closure and production promotion remain pending. Historical whole-site full acceptance stays0/143; current owner scope is only three pages and NYE product retains a mobile score gap.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |
@@ -58,12 +58,13 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 
 | Delivery Stage | Batches |
 | --- | ---: |
-| Verified on staging | 158 |
+| Verified on staging | 159 |
 | In progress | 2 |
 | Verified live | 13 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
+| [How to Join font delivery verified on staging](site-speed-seo-2026-12-04/HOW-TO-JOIN-FONT-DELIVERY-20261209.md) | D01, D03, T10 | Verified on staging (website) | 2026-12-09 | Complete consolidated PR/main source checks, then the explicitly authorised narrow How to Join production promotion. Production forms/runtime must remain exact. NYE information baseline98/100 is retained; the latest unchanged production NYE product is94/100 and still misses the mobile target. Continue only the three owner-scoped pages. Original40 criteria/eight historical batches, other-route inventory, D08, medical hold, discarded checks and retained data keep their scopes. |
 | [Current WordPress Meta consent compatibility verified on staging](site-speed-seo-2026-12-04/PUB-CRAWL-WP72-CONSENT-COMPATIBILITY.md) | D01, T10 | Verified on staging (website) | 2026-12-09 | Normal final-source PR/main CI is pending. Continue measured Pub Crawl critical rendering/blocking, thenNYE/all remaining routes; current programme full0/143,115 queued/28 partial. Current first-visit run48221266220 independently verifies12 visits/112 metric values:mobile98/LCP2.127413s/TBT125.031ms/CLS0,desktop100. All4 absolute mobile aims pass;7of8 matched-Home checks pass with mobileLCP still failing. This is a baseline, not a compatibility-caused speed gain; current returning-visitor acceptance remains. Production-specific current-version mappings and actual production parity require separate verification before any later promotion. No production/account/real-message/order or retained-data cleanup; D08, original criteria/batches, medical hold and discarded checks remain protected. |
 | [Pub Crawl native returning cache verified; mobile performance remains open](site-speed-seo-2026-12-04/PUB-CRAWL-RETURNING-NATIVE-DELIVERY.md) | T01, D01, D03, T10 | Verified on staging (website) | 2026-12-08 | Continue Pub Crawl mobile blocking/score and Home-relative LCP before NYE and all remaining public pages. Current7of8 relative/2of4 absolute mobile aims pass; full0/143,115 queued individually/28 partial. No production/account promotion, real message/order, retained-data cleanup or reopening of discarded checks is inferred. |
 | [Returning Pub Crawl presentation verified with remaining mobile gaps](site-speed-seo-2026-12-04/PUB-CRAWL-RETURNING-VISITORS-DELIVERY.md) | T01, D01, D03, T10 | Verified on staging (website) | 2026-12-08 | Continue Pub Crawl mobile blocking/score and returning LCP before NYE and remaining pages. Fresh94/245ms and returning87/3.315s/322ms still miss aims. Full0/143,115 queued individually/28 partial. Production, protected functionality, original criteria, D08, medical hold, discarded decisions and recovery data remain protected. |
