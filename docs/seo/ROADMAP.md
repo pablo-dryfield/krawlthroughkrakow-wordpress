@@ -6,7 +6,7 @@ Updated: 2026-12-09 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 ## Where We Are
 
-**Current work:** Failed Pub Crawl CSS trial rolled back and staging verified: original absence restored; six accepted WordPress7.2 compatibility files/native configuration remain exact. Final2871 native staging files(2870 tracked+1 protected untracked Divi),2850 production files/state/nine receipts exact.12 normal reads/3 warm HITs,4 functional views/2 pixel pairs and all9 rules/version31 verify. Five recovery archives/24 overlapping members retained; helpers absent. No new speed delivery/full-route acceptance. PR204 updated normal CI/main closure required. Continue Pub Crawl, thenNYE/all routes. Counters/criteria, protected behavior, production/accounts, D08, medical hold, discarded checks and retained originals remain..
+**Current work:** PR204 and main are independently verified at 18e4bd02 (tree d646a41b): 1,489 cases, 143 source digests, 45 separate Windows checks and the full isolated rollback protocol once per run. No hosting or purge replay. Pub Crawl first visits: 97 mobile/100 desktop, LCP 2.163 s, TBT 132.526 ms and CLS 0; all four absolute aims pass, while relative mobile TBT misses by 12.526 ms. True warm analytics-only returns: 94/100, LCP 1.678 s, TBT 272 ms and CLS 0, with mobile blocking/score and relative LCP gaps. Both tested commerce-loading designs were rejected and remain unshipped. Continue Pub Crawl, then NYE and all remaining routes. No new delivery or accepted route; all protected boundaries, recovery data and discarded decisions remain..
 
 **Verified foundation milestones:** 7. **Website production releases in this plan:** 12. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
@@ -16,7 +16,7 @@ Updated: 2026-12-09 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision239 records verified staging compatibility component158, not full-route or speed acceptance. Six exact installed files/one native source fingerprint, current cold/browser/normal cache and final state proofs pass; normal final-source PR/main CI follows. Original40 criteria/eight historical batches and every protected boundary remain; full0/143.
+Revision239 records verified staging compatibility component158, not full-route or speed acceptance. Six exact installed files/one native source fingerprint, current cold/browser/normal cache and final state proofs pass; PR204 and main final-source CI are independently closed at18e4bd02; no new hosting operation or route-speed acceptance follows from that source closure. Original40 criteria/eight historical batches and every protected boundary remain; full0/143.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |

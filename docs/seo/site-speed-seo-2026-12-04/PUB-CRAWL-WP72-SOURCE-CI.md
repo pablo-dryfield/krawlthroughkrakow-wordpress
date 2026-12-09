@@ -1,3 +1,7 @@
+# PR204 and main source closure verified - 9 December 2026
+
+PR204 is merged as18e4bd02f0c97a16fb0c5ba8ef58bb1be5f590aa. Final PR48270081446 and main48274986509 independently verify the exact d646a41b3afce597b0d1979172d5b6c099d62b68 tree, all1489 supported offline identities/143 source digests,21 scoped Linux skips,45 separate Windows executions and the full original isolated production HTTP/rollback protocol once per run. Only the six obsolete retired-feature identities leave the earlier1495 cohort. No hosting upload or purge is replayed. The failed CSS experiment is already rolled back; accepted compatibility and current timing gaps remain as documented in [the current source/returning report](PUB-CRAWL-TRUE-RETURNING-BASELINE.md). Earlier failed/provisional source records follow unchanged.
+
 # Corrected PR checks pass; main closure remains - 9 December 2026
 
 The three-style removal is installed on staging from application source `44860059e860aed0c21ecfb5313f675f166a1ca4`, but remains an **unaccepted speed trial**. It removes 38,068 raw HTML bytes. All 28 actual-native browser/provider/no-JavaScript views pass: 3,412 geometry and 360,767 computed-style comparisons, six pixel-identical pairs, ten attribution fields, country choices, gallery/calendar and consent withdrawal remain. One scoped eight-object Pub Crawl purge preserves all nine rules/version 31. Final independent readback verifies 2,872 staging files, 2,850 unchanged production files, selected state, nine receipts, native configuration, retained originals and helper absence.
