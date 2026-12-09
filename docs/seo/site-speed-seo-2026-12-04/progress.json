@@ -13031,7 +13031,7 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 46,
+  "stagingDeliveriesInProgramme": 47,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
     "sourceCommit": "fd3d957f48a32978d3881c36cd5de23dbc9366ff",
@@ -13106,12 +13106,12 @@
     "preparedPresentationInstalledDefinition": "Both the superseded inline-consent/font-preload experiment and the failed three-style-removal component are absent. Six accepted WordPress 7.2 compatibility sources and native configuration stay exact."
   },
   "currentLocalStudy": {
-    "kind": "priority-nye-font-followup",
-    "status": "local_verified_staging_and_source_closure_pending",
-    "productionBindingCandidate": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-consent-font-binding-v1\\PROOF.json",
-    "nativeBindingProof": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-consent-font-native-proof-v5\\REPORT.json",
-    "nyeInformationPrivateFontPair": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\nye-info-font-private-pair-v4\\REPORT.json",
-    "nyePairScope": "Eight controlled loaded-font views/14410 geometry checks; same fixed countdown clock and common optional-display deadlines set to block in both private documents. Native uncontrolled font deadline/history cases remain; no application font-display policy or timing acceptance changes."
+    "kind": "priority-nye-active-inline-font-delivery",
+    "status": "staging_verified_source_closure_pending",
+    "stagingAcceptance": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\nye-info-font-staging-v2\\ACCEPTANCE.json",
+    "activeInlinePair": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\nye-info-font-private-pair-v5\\REPORT.json",
+    "earlierV4PairDoesNotProveActiveFontChange": true,
+    "remaining": "Close consolidated exact-tree PR/main checks, then promote only the production-specific NYE information font path and two existing native storefront font dependency declarations. Preserve production bodies/runtime/booking/consent. Verify all three owner-scoped routes after production; both NYE production performance targets remain open. Other routes, historical criteria/eight batches, D08, medical hold, discarded checks and retained data stay outside this delivery."
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -15155,7 +15155,7 @@
     "otherRoutesExcludedFromCurrentGoal": true,
     "historicalInventoryPreserved": true,
     "pubCrawlPrototypeParkedAndExcluded": true,
-    "status": "one_production_target_verified_nye_font_followup_in_progress",
+    "status": "nye_font_component_staging_verified_timing_targets_open",
     "stagingAccepted": [
       "/about-us/how-to-join/"
     ],
@@ -15219,6 +15219,12 @@
         "mobileCLS": 0,
         "cpuBenchmark": 3497.5,
         "sameCohortHomeMobile": 99
+      },
+      "nyeInformationActive400Staging": {
+        "ci": 48368941111,
+        "mobile": 93,
+        "desktop": 88,
+        "rawEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\STAGING-NYE-FONT-CI-INDEPENDENT-v1.json"
       }
     }
   },
@@ -15289,6 +15295,14 @@
       "status": "local_verified_source_ci_pending",
       "scope": "Exact production counterparts of already verified staging initializer/group; no new staging application or production delivery accepted",
       "proof": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-wp72-php-candidate-v1\\PROOF.json"
+    },
+    {
+      "kind": "priority-nye-font-followup",
+      "status": "local_verified_staging_and_source_closure_pending",
+      "productionBindingCandidate": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-consent-font-binding-v1\\PROOF.json",
+      "nativeBindingProof": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-consent-font-native-proof-v5\\REPORT.json",
+      "nyeInformationPrivateFontPair": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\nye-info-font-private-pair-v4\\REPORT.json",
+      "nyePairScope": "Eight controlled loaded-font views/14410 geometry checks; same fixed countdown clock and common optional-display deadlines set to block in both private documents. Native uncontrolled font deadline/history cases remain; no application font-display policy or timing acceptance changes."
     }
   ],
   "productionColdConsentWP72Gap20261209": {
@@ -15362,5 +15376,266 @@
     "evidence": "site-speed-seo-2026-12-04/THREE-PAGE-PRODUCTION-DELIVERY-20261209.md",
     "privateAcceptance": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\PRODUCTION-HOWJOIN-ACCEPTANCE-v1.json",
     "finalCacheCohort": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-final-cache-cohort-v1\\REPORT.json"
+  },
+  "nyeInformationActive400Delivery20261209": {
+    "status": "component_staging_verified_timing_gap_retained",
+    "performanceTargetMet": false,
+    "routeAccepted": false,
+    "delivery": 160,
+    "applicationTargets": 2,
+    "finalApplicationFiles": 2874,
+    "sourceCommit": "9ec7da108fcf0894bd501fbe4d62878139690298",
+    "activeInlineByteReduction": 26495,
+    "browserViews": 4,
+    "evidence": "site-speed-seo-2026-12-04/NYE-FONT-DELIVERY-20261209.md",
+    "performance": {
+      "verified": true,
+      "sourceCommit": "dd00d895452daab7a6b7c9e0624b1b06e865c768",
+      "environment": "staging",
+      "path": "/new-years-eve/",
+      "rawRows": 12,
+      "rawMetricAndMedianChecks": 112,
+      "medians": {
+        "mobile-home": {
+          "score": 92,
+          "LCP": 2783.3110000000006,
+          "FCP": 2076.358,
+          "TBT": 139,
+          "CLS": 0,
+          "bytes": 494388,
+          "benchmark": 3429.5
+        },
+        "mobile-page": {
+          "score": 93,
+          "LCP": 2867.5745000000006,
+          "FCP": 2167.8345000000004,
+          "TBT": 79,
+          "CLS": 0,
+          "bytes": 611427,
+          "benchmark": 3477
+        },
+        "desktop-home": {
+          "score": 86,
+          "LCP": 2018.8250000000003,
+          "FCP": 1474.6080000000002,
+          "TBT": 0,
+          "CLS": 0.007899125806263316,
+          "bytes": 721801,
+          "benchmark": 3510.5
+        },
+        "desktop-page": {
+          "score": 88,
+          "LCP": 1783.4865,
+          "FCP": 1355.4845,
+          "TBT": 0,
+          "CLS": 1.556890815165047e-05,
+          "bytes": 614808,
+          "benchmark": 3432.5
+        }
+      },
+      "relativeChecks": [
+        {
+          "device": "mobile",
+          "metric": "LCP",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "TBT",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "CLS",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "score",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "LCP",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "TBT",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "CLS",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "score",
+          "pass": true
+        }
+      ],
+      "absoluteMobileAims": {
+        "LCP": false,
+        "TBT": true,
+        "CLS": true,
+        "score": false
+      },
+      "sampleExtremes": {
+        "mobile-home": {
+          "score": {
+            "min": 62,
+            "max": 95
+          },
+          "LCP": {
+            "min": 2653.754,
+            "max": 4630.0740000000005
+          },
+          "TBT": {
+            "min": 74,
+            "max": 757.9999999999995
+          },
+          "CLS": {
+            "min": 0,
+            "max": 0.003213278727789668
+          }
+        },
+        "mobile-page": {
+          "score": {
+            "min": 66,
+            "max": 94
+          },
+          "LCP": {
+            "min": 2789.7325,
+            "max": 5957.660000000001
+          },
+          "TBT": {
+            "min": 76.5,
+            "max": 158.5
+          },
+          "CLS": {
+            "min": 0,
+            "max": 0
+          }
+        },
+        "desktop-home": {
+          "score": {
+            "min": 56.00000000000001,
+            "max": 86
+          },
+          "LCP": {
+            "min": 1892.0040000000001,
+            "max": 6450.423
+          },
+          "TBT": {
+            "min": 0,
+            "max": 0
+          },
+          "CLS": {
+            "min": 0.007899125806263316,
+            "max": 0.007899125806263316
+          }
+        },
+        "desktop-page": {
+          "score": {
+            "min": 57.99999999999999,
+            "max": 89
+          },
+          "LCP": {
+            "min": 1695.2085,
+            "max": 5189.297999999999
+          },
+          "TBT": {
+            "min": 0,
+            "max": 0
+          },
+          "CLS": {
+            "min": 1.556890815165047e-05,
+            "max": 1.556890815165047e-05
+          }
+        }
+      },
+      "allDocumentsHIT": true,
+      "zeroForwardedWrites": true,
+      "workerNetworkFiltered": true,
+      "sourceBoundOptionalProductModules": true,
+      "completeGoogleSDKBodyObserved": true,
+      "existingGoogleSDKLoadedAndInitialized": true,
+      "rawReports": [
+        {
+          "key": "staging-home-mobile-1",
+          "rawSHA256": "c2e97cab74c5532f8f9e9516f5a5e5d78cf07e98fa8c9daafe456308ccf0a18f",
+          "documentSHA256": "a3778817ccf27a242abe6ea35e27f7cad232c64a4eda6db896f533b2724ce359",
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-page-mobile-1",
+          "rawSHA256": "59eba34fec432dcfc3e62598d6d871ae89d13f5f762bde22348f93023c68b1c5",
+          "documentSHA256": "4348f69ae0e14c7de271823b54acc7e4ddb8433f9196384c6b1fbb0a1c603d3e",
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-page-mobile-2",
+          "rawSHA256": "62d0a2c3e833deffdc0dc3e68cb310c4b6f7be9c7ce41562c53be493aafd69e3",
+          "documentSHA256": "d8363b9c54f90b9e50fb750b372a3bdfd7410f4aad17b60d5634c06b7ff28b82",
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-home-mobile-2",
+          "rawSHA256": "b9063ee56ea0a5a4df400032a91eaac5205e153d3669115c26d9b2cd41f032eb",
+          "documentSHA256": "3bccc1ab1cfbb836966efdfa0c5b2e548066fd0f7d667cbfb4761b28749d5789",
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-home-mobile-3",
+          "rawSHA256": "4b3e7089659fd60db8ad629e808f30fe10e3a32a51ebe1e10067bf7880437ffa",
+          "documentSHA256": "8de4d44ac17b72778b08963526e5edb2b862a369deb333b781ac2306af61c1db",
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-page-mobile-3",
+          "rawSHA256": "4c09d1113f707ceb5819793f899dc27f6bc2a57a8f338493b8c972c20814b294",
+          "documentSHA256": "b8cd0a898e7bcf5311567764f03a293a5bba318a8fa599bb4717561b15dc6441",
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-home-desktop-1",
+          "rawSHA256": "ebdb961ce6f647433dff19325ef1a1028c6cc0b2989dc044b43ec442d0fe4037",
+          "documentSHA256": "6ba778f0321057010093b9f93fb09aa301b9f7ec4d1f5948f297b59379123ea4",
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-page-desktop-1",
+          "rawSHA256": "ed6e3ca9154de70714e10947488bea226210beb984b32411d9f448f1353f49c5",
+          "documentSHA256": "19e259fa40ac9783b12f2340dea346bbce6c94fa556a4087b5c3d3213045940b",
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-page-desktop-2",
+          "rawSHA256": "88f4df60b87535b14257f1a02f6b27f0ed5ef7a99533432e84ee7bdef1806e6d",
+          "documentSHA256": "192441805a9fa90186add03ef8c22c74478f677680859fa765c4b2529e2492e6",
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-home-desktop-2",
+          "rawSHA256": "5bdc41c8f88272b8b40b506ab996d862c1132a4adfc17067c55c15fde7977669",
+          "documentSHA256": "2bb72c883c026a718211b5791457aee58ac079a7e5edccf5df613fcb3406905f",
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-home-desktop-3",
+          "rawSHA256": "c32b2c0445aec83565158acd7539ec8ec0ab8f8423538875a758fc05a0d1e05a",
+          "documentSHA256": "9a4d4e8aea99685ef55dc54f2ccc0ca068c26c85d2ea7220d555c654a34cdbb1",
+          "cache": "HIT"
+        },
+        {
+          "key": "staging-page-desktop-3",
+          "rawSHA256": "ecb1e792b007f6568a89eba8a322e85f1c6adec2c9157906d498f8b118e69fef",
+          "documentSHA256": "872cf3e048006c2d038aa4bc47ce3fe03ab6634f32e9b1e91b716e7136b97535",
+          "cache": "HIT"
+        }
+      ],
+      "scope": "Independent offline raw-report, complete SDK body, optional product-module source digest and page/worker request-log audit. All samples, cold cache and timing failures remain. Not route/field/ranking/conversion or universal-score certification."
+    }
   }
 }
