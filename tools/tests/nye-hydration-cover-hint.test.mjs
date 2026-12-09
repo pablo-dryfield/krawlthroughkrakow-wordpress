@@ -14,6 +14,15 @@ test('NYE hydrated markup retains one responsive hint for its actual first cover
   assert(r.hint.includes('imagesizes="'+media.sizes.stage+'"'));
   for(const candidate of image.avif)assert(r.hint.includes(base+candidate.path+' '+candidate.width+'w'));
   assert.deepEqual(r.requests,[]);assert(r.transientsExact);
+  assert.equal(r.secondHint,'');
+ }
+});
+test('only the exact redundant original preload is removed when both real hints are in the head',()=>{
+ const r=execute(),original='<link rel="preload" data-rocket-preload as="image" href="'+urls[0]+'" fetchpriority="high">';
+ const html='<html><head><meta charset="UTF-8">'+original+r.hint+'</head><body>Unchanged body</body></html>';
+ assert.equal(execute({cleanupHTML:html}).cleanedHTML,html.replace(original,''));
+ for(const candidate of [html.replace(r.hint,'<!-- '+r.hint+' -->'),html.replace(original,'<!-- '+original+' -->'),html.replace(original,original+original),html.replace(r.hint,r.hint+r.hint),html.replace(original,original.replace(' data-rocket-preload',' nonce="unknown" data-rocket-preload')),html.replace(original,'').replace('</body>',original+'</body>')]){
+  assert.equal(execute({cleanupHTML:candidate}).cleanedHTML,candidate);
  }
 });
 test('unknown, private, production and fallback contexts emit no NYE hint',()=>{
