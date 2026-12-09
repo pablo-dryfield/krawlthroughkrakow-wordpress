@@ -11,6 +11,19 @@ function normalized(code) {
 
 /** Reverse only the four reviewed returning-browser caller changes, with a complete-source binding. */
 export async function inverseReturningProductRoot(root,code) {
+  // First undo only delivery158's exact current-version compatibility delta.
+  // Complete-source hashes remain mandatory; unrelated changes cannot acquire
+  // a historical identity by sharing a Meta string or dependency fingerprint.
+  const metaRaw=await readFile(join(root,'tools/fixtures/storefront-wp72-meta-root-inverse-20261209.json'));
+  assert.equal(sha(metaRaw),'756b772eb750448b784e6b35df3c5f460076567f508802fc90b41a819a9dc418');
+  const meta=JSON.parse(metaRaw);
+  if(sha(normalized(code))===meta.afterNormalizedSHA256) {
+    for(const{afterStart,before,after}of[...meta.operations].reverse()) {
+      assert.equal(code.slice(afterStart,afterStart+after.length),after,'Exact current Meta compatibility inverse span');
+      code=code.slice(0,afterStart)+before+code.slice(afterStart+after.length);
+    }
+    assert.equal(sha(normalized(code)),meta.beforeNormalizedSHA256,'Every pre-compatibility renderer byte remains');
+  }
   const raw=await readFile(join(root,'tools/fixtures/storefront-returning-root-inverse-20261208.json'));
   assert.equal(sha(raw),'0461bc8f68486f9850c2938bdba1c2fa21c52322bc55e16465326fd188009a7f');
   const recipe=JSON.parse(raw),hash=sha(normalized(code));

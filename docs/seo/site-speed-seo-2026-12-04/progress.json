@@ -13742,7 +13742,19 @@
       "causalSpeedGainClaimed": false
     },
     "report": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\report-wp72-compatibility-v16.html",
-    "reportSHA256": "99251109eb28693b844d519d0ae120b547c75b4944ff8bc9da0fd0ad20c54756"
+    "reportSHA256": "99251109eb28693b844d519d0ae120b547c75b4944ff8bc9da0fd0ad20c54756",
+    "sourceWorkflow": {
+      "draftPR": 204,
+      "firstRun": 48223112747,
+      "firstHead": "15d245a4609934a38f9b144edac2891a96282712",
+      "firstConclusion": "failure",
+      "firstQualityErrors": 2,
+      "inverseCorrectionLocallyVerified": true,
+      "pythonCases": 3,
+      "nodeChecks": 36,
+      "correctedSourceCIPending": true,
+      "sourceClosureAccepted": false
+    }
   },
   "pubCrawlRedundantStylesCandidate": {
     "implementedLocally": true,

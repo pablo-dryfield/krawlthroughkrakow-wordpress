@@ -83,10 +83,15 @@ process.stdout.write(JSON.stringify(await inverseProductModuleRoot(root,input.co
 
     def test_unrelated_current_renderer_change_is_not_hidden_by_historical_projection(self):
         raw=(PLUGIN/'includes/class-ktk-storefront.php').read_bytes()
-        changed=raw.replace(b'final class KTK_Storefront {',b'final class KTK_Storefront { /* unreviewed */',1)
-        self.assertNotEqual(changed,raw)
-        with self.assertRaises(subprocess.CalledProcessError):
-            self.sources(changed)
+        changes=[(b'final class KTK_Storefront {',b'final class KTK_Storefront { /* unreviewed */'),
+                 (b'Observed WP7.2/Meta5.2.2',b'Observed WP7.3/Meta5.2.2'),
+                 (b"'ktk-consent.php' => '4c6554e4d6aaa49c9119262608d704c1064a1d1acf210b036ae3b35c79e14c32'",
+                  b"'ktk-consent.php' => '"+b'0'*64+b"'")]
+        for before,after in changes:
+            changed=raw.replace(before,after,1)
+            self.assertNotEqual(changed,raw)
+            with self.subTest(before=before),self.assertRaises(subprocess.CalledProcessError):
+                self.sources(changed)
 
     def enqueue(self,source,context=None):
         parent=Path(tempfile.gettempdir()).resolve();owned=Path(tempfile.mkdtemp(prefix='ktk-client-version-',dir=parent)).resolve()
