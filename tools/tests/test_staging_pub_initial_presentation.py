@@ -1,13 +1,16 @@
 """Real product-font/consent producers with offline native scope witnesses.
 
 The seven native witness bindings are inherited from the reviewed scope fixture.
-Only its changed native-file SHA is rebound in the presentation fixture copy,
-with a complete inverse. Application source has no test bypass or alternate scope.
+Its changed native-file SHA and two synthetic core CSS witness hashes are rebound
+only in the fixture copy, with a complete inverse. Actual captured tag bytes
+have separate private projection/browser evidence; no paid theme code is added.
+The Divi tag is produced exactly by the existing maintained real renderer input.
+Application source has no test bypass or alternate scope.
 """
-import base64
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import socket
 import subprocess
@@ -44,10 +47,33 @@ class StagingPubInitialPresentationTests(unittest.TestCase):
         self.assertEqual(original.count(old), 1)
         variant = original.replace(old, new)
         self.assertEqual(variant.replace(new, old), original)
+        self.vendor_tags = []
+        self.vendor_bindings = {}
+        for name, digest in re.findall(rb"'(wp-block-library-inline-css|global-styles-inline-css|divi-dynamic-critical-inline-css)' => '([a-f0-9]{64})'", original):
+            if name == b'divi-dynamic-critical-inline-css': continue
+            tag = '<style id="' + name.decode() + '">html{--owned-unused-' + name.decode() + ':1}</style>'
+            self.vendor_tags.append(tag)
+            self.vendor_bindings[digest] = sha(tag.encode()).encode()
+        self.assertEqual(len(self.vendor_bindings), 2)
+        for digest, fixture_digest in self.vendor_bindings.items():
+            self.assertEqual(variant.count(digest), 1)
+            variant = variant.replace(digest, fixture_digest)
+        inverse = variant
+        for digest, fixture_digest in self.vendor_bindings.items(): inverse = inverse.replace(fixture_digest, digest)
+        self.assertEqual(inverse.replace(new, old), original)
         (self.mu / SOURCE.name).write_bytes(variant)
 
+    def removable_tags(self, document):
+        tags = []
+        for name in ['wp-block-library-inline-css', 'global-styles-inline-css', 'divi-dynamic-critical-inline-css']:
+            found = re.findall('<style\\b(?=[^>]*\\bid="' + name + '")[^>]*>.*?</style>', document, re.S | re.I)
+            self.assertEqual(len(found), 1)
+            tags.extend(found)
+        self.assertEqual(sha(tags[-1].encode()), 'ca00a281612f3be615bd7b8030920f861e82e73cef0b5c4ab722108086ffe455')
+        return tags
+
     def case(self, changed=True, **args):
-        run = subprocess.run(['php', '-d', 'display_errors=stderr', str(CARRIER)], input=json.dumps({'root': self.root.as_posix(), 'repo': ROOT.as_posix(), **args}).encode(), capture_output=True, timeout=20)
+        run = subprocess.run(['php', '-d', 'display_errors=stderr', str(CARRIER)], input=json.dumps({'root': self.root.as_posix(), 'repo': ROOT.as_posix(), 'vendorStyles': self.vendor_tags, **args}).encode(), capture_output=True, timeout=20)
         self.assertEqual(run.returncode, 0, run.stderr.decode(errors='replace')[:1500])
         self.assertEqual(run.stderr, b'')
         result = json.loads(run.stdout)
@@ -55,14 +81,15 @@ class StagingPubInitialPresentationTests(unittest.TestCase):
         self.assertTrue(result['idempotent'])
         if changed:
             self.assertTrue(result['scope'] and result['bundleReady'] and result['fontsReady'])
-            css = (MU / 'ktk-consent-assets/consent.css').read_text(encoding='utf-8')
-            uri = 'data:font/woff2;base64,' + base64.b64encode((ROOT / 'staging/wp-content/plugins/ktk-storefront/assets/storefront-montserrat-polish.woff2').read_bytes()).decode()
-            style = '<style id="ktk-pub-consent-css">' + css + '</style>'
-            preload = '<link id="ktk-pub-polish-preload" rel="preload" href="' + uri + '" as="font" type="font/woff2" crossorigin>'
             link = '<link rel="stylesheet" href="https://krawlthroughkrakow.com/staging/wp-content/mu-plugins/ktk-consent-assets/consent.css?v=f4d8445ebc13">'
-            self.assertEqual(result['after'].count(style), 1)
-            self.assertEqual(result['after'].count(preload), 1)
-            self.assertEqual(result['after'].replace(style, link).replace(preload, ''), result['html'])
+            expected = result['html']
+            for tag in self.removable_tags(result['html']):
+                self.assertEqual(expected.count(tag), 1)
+                expected = expected.replace(tag, '')
+            self.assertEqual(result['after'], expected)
+            self.assertEqual(result['after'].count(link), 1)
+            self.assertNotIn('ktk-pub-consent-css', result['after'])
+            self.assertNotIn('ktk-pub-polish-preload', result['after'])
         else:
             self.assertEqual(result['after'], result['html'])
         return result
@@ -99,7 +126,7 @@ class StagingPubInitialPresentationTests(unittest.TestCase):
                     time.sleep(.05)
             for header, unchanged in [('', False), ('Content-Security-Policy: style-src self', True), ('Content-Security-Policy-Report-Only: style-src self', True), ('X-Owned-Control: retained', False)]:
                 with self.subTest(header=header):
-                    request = Request(f'http://127.0.0.1:{port}/owned-test', data=json.dumps({'root': self.root.as_posix(), 'repo': ROOT.as_posix(), 'testHeader': header}).encode(), headers={'X-Owned-Test': token, 'Content-Type': 'application/json'}, method='POST')
+                    request = Request(f'http://127.0.0.1:{port}/owned-test', data=json.dumps({'root': self.root.as_posix(), 'repo': ROOT.as_posix(), 'testHeader': header, 'vendorStyles': self.vendor_tags}).encode(), headers={'X-Owned-Test': token, 'Content-Type': 'application/json'}, method='POST')
                     with urlopen(request, timeout=10) as response:
                         result = json.loads(response.read(2097153))
                         if header:
@@ -142,6 +169,9 @@ class StagingPubInitialPresentationTests(unittest.TestCase):
                      document.replace('id="ktk-product-initial-css"', 'id="unknown-css"'),
                      document + '</head>', document + '</body>', document + 'x' * 2097153]:
             with self.subTest(length=len(body)): self.case(False, html=body)
+        for tag in self.removable_tags(document):
+            for body in [document.replace(tag, ''), document.replace(tag, tag + tag), document.replace(tag, tag.replace(':1}', ':2}'))]:
+                with self.subTest(tag=tag, length=len(body)): self.case(False, html=body)
         for status in [302, 404, 500]: self.case(False, status=status)
 
 

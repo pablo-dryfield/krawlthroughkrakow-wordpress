@@ -13743,5 +13743,22 @@
     },
     "report": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\report-wp72-compatibility-v16.html",
     "reportSHA256": "99251109eb28693b844d519d0ae120b547c75b4944ff8bc9da0fd0ad20c54756"
+  },
+  "pubCrawlRedundantStylesCandidate": {
+    "implementedLocally": true,
+    "sourceSHA256": "9e92c1bf975e8b4ba068ff4836083cc80f1ec09fea47a78301ce439fd27a8f1a",
+    "hosted": false,
+    "adopted": false,
+    "fullRouteAccepted": false,
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-REDUNDANT-STYLES-CANDIDATE.md",
+    "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-google-loader-isolation-20261209\\initial-presentation-native-v17",
+    "browserViews": 28,
+    "computedStyleChecks": 359370,
+    "pixelExactPairs": 4,
+    "rawTimingVisits": 12,
+    "rawMetricChecks": 112,
+    "preliminaryConditionsMet": true,
+    "nativeReleasePending": true,
+    "currentReturningAcceptancePending": true
   }
 }

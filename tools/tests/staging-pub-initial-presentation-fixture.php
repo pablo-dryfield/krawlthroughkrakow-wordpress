@@ -41,6 +41,8 @@ $head = preg_replace('~<style\b[^>]*>.*?</style>|<link\b[^>]*>~is', '', $match[1
 foreach ($styles['styles'] as $id => $style) { $head .= '<style id="' . $id . '">' . $style['css'] . '</style>'; }
 $head .= $styles['stylesheetLink']; ob_start(); KTK_Storefront::output_font_preloads(); $head .= ob_get_clean();
 $head = KTK_Storefront::performance_head_html($head);
+// Test-only style witnesses; the actual current tags are checked privately.
+foreach ($input['vendorStyles'] ?? array() as $style) { $head .= $style; }
 $raw = str_replace($match[1], $head, $legacy);
 $raw = str_replace('</body>', '<div id="ktk-storefront-root" data-ktk-product-hydration="1"><h1>Pub Crawl</h1><p>Price PLN 120; Rynek Główny.</p><form><input name="unchanged"><button>Unchanged action</button></form></div></body>', $raw);
 $document = $input['html'] ?? ktk_consent_transform($raw);

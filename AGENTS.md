@@ -1,3 +1,9 @@
+# Redundant Pub Crawl style candidate verified locally ? 9 December 2026
+
+The unhosted staging component now removes only three exact redundant current-version style tags; it adds no consent inline block or font preload. All28 private browser/provider/no-JS views pass, including359370 computed-style comparisons and four pixel-identical pairs. Twelve actual-throttle visits/112 independently recomputed values meet the predeclared payload/regression limits:mobile LCP2001.015?1926.197ms,TBT874.538?886.275ms;desktop LCP386.016?403.075ms. Both worsened timings and the158.839s observer-repair gap remain. All6 maintained cases and two actual-document PHP projections pass. This is a local candidate, not hosting/native/returning or full-route acceptance. PR204 earlier15d245a4 CI is separate from this later source.
+
+Both roadmaps remain239/158staging/12production/173records/programme45/full0of143,115queued/28partial; combined reportv16 retains the verified compatibility release. Continue source-bound staging/native verification before Pub Crawl/NYE/all remaining routes. All protected/retained/discarded boundaries remain. Evidence: docs/seo/site-speed-seo-2026-12-04/PUB-CRAWL-REDUNDANT-STYLES-CANDIDATE.md. Earlier notes retain dated scopes.
+
 # Current WordPress consent compatibility verified on staging — 9 December 2026
 
 Delivery 158 verifies current WordPress 7.2 / Meta 5.2.2 compatibility on staging from application commit `fd3d957f48a32978d3881c36cd5de23dbc9366ff`. Six maintained source files and one native context fingerprint are independently verified. The exact current initializer/group hashes retain the real agent, three original calls/order, purpose 5, denied defaults, withdrawal and safe recovery. The separate initial-presentation experiment remains absent from hosting.

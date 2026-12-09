@@ -1,5 +1,5 @@
 <?php
-/** Staging Pub Crawl: identical consent CSS delivery and existing glyph-font hint. */
+/** Staging Pub Crawl: remove only three exact, independently redundant style tags. */
 if (!defined('ABSPATH')) { exit; }
 
 final class KTK_Staging_Pub_Initial_Presentation {
@@ -30,7 +30,7 @@ final class KTK_Staging_Pub_Initial_Presentation {
                 || strpos($html, 'data-ktk-product-hydration="1"') === false
                 || str_contains($html, 'ktk-consent-recovery') || str_contains($html, 'ktk-pub-consent-css')
                 || str_contains($html, 'ktk-pub-polish-preload')) { return $html; }
-            // A new inline block needs a separate review if a response policy is added.
+            // An unreviewed response policy retains the complete original response.
             foreach (headers_list() as $header) {
                 if (preg_match('/^content-security-policy(?:-report-only)?:/i', $header)) { return $html; }
             }
@@ -66,16 +66,23 @@ final class KTK_Staging_Pub_Initial_Presentation {
             }
             if ($stylesheets !== 1 || $roots !== 1 || $bootstraps !== 1) { return $html; }
 
-            $font = file_get_contents($content . '/plugins/ktk-storefront/assets/storefront-montserrat-polish.woff2');
-            $uri = 'data:font/woff2;base64,' . base64_encode($font);
-            if (substr_count($html, $uri) !== 1
-                || preg_match_all('~<link\b(?=[^>]*\bid="ktk-product-oswald-preload")[^>]*>~', $html, $anchors) !== 1) { return $html; }
-            $css = file_get_contents($content . '/mu-plugins/ktk-consent-assets/consent.css');
-            $style = '<style id="ktk-pub-consent-css">' . $css . '</style>';
-            $preload = '<link id="ktk-pub-polish-preload" rel="preload" href="' . $uri . '" as="font" type="font/woff2" crossorigin>';
-            $candidate = str_replace($link, $style, $html);
-            $candidate = str_replace($anchors[0][0], $anchors[0][0] . $preload, $candidate);
-            return str_replace(array($style, $preload), array($link, ''), $candidate) === $html ? $candidate : $html;
+            // These complete current-version tags have separate all-body computed
+            // style, pixel, consent, no-JS and matched payload/timing evidence.
+            // A changed/missing/duplicate tag refuses the whole rewrite. No
+            // generic selector purge or vendor stylesheet source is embedded.
+            $known = array(
+                'wp-block-library-inline-css' => 'f4db73ab7110c8715110dda8f1945f7fa4e5aca526e5ef5065330e9648948f68',
+                'global-styles-inline-css' => '4f232c6f57bb18f0646f1e375e81214d4953773be0ae9c20af2eb481c3ea267d',
+                'divi-dynamic-critical-inline-css' => 'ca00a281612f3be615bd7b8030920f861e82e73cef0b5c4ab722108086ffe455',
+            );
+            $remove = array();
+            foreach ($known as $id => $expected) {
+                $pattern = '~<style\b(?=[^>]*\bid="' . preg_quote($id, '~') . '")[^>]*>.*?</style>~is';
+                if (preg_match_all($pattern, $html, $matches) !== 1
+                    || hash('sha256', $matches[0][0]) !== $expected) { return $html; }
+                $remove[] = $matches[0][0];
+            }
+            return str_replace($remove, '', $html);
         } catch (Throwable $error) { return $html; }
     }
 }

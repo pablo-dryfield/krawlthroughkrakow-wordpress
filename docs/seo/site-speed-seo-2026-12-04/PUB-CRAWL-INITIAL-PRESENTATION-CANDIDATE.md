@@ -1,3 +1,7 @@
+# Superseded local experiment ? 9 December 2026
+
+The earlier uninstalled inline-consent/font-hint implementation below is retained as historical evidence. The same still-unhosted component now carries the separately measured [redundant-style candidate](PUB-CRAWL-REDUNDANT-STYLES-CANDIDATE.md); it performs no inline-consent/font-hint change. No earlier native/hosting acceptance is inferred.
+
 # Current status after compatibility delivery — 9 December 2026
 
 Current WordPress 7.2 compatibility is now verified on staging in delivery 158; see [the separate compatibility delivery](PUB-CRAWL-WP72-CONSENT-COMPATIBILITY.md). This presentation experiment remains absent from hosting. Its earlier native trial was removed and recovered; no presentation or speed acceptance is inferred from the compatibility release. Re-evaluate only against the newly verified current baseline, preserving original failed observations and all retained data. Earlier candidate/trial notes below retain their dated scope.
