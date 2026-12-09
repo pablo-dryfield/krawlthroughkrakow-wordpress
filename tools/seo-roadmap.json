@@ -3,9 +3,9 @@
   "updatedOn": "2026-12-09",
   "websiteProductionReleases": 12,
   "remainingWork": {
-    "revision": 239,
+    "revision": 240,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision239 records verified staging compatibility component158, not full-route or speed acceptance. Six exact installed files/one native source fingerprint, current cold/browser/normal cache and final state proofs pass; normal final-source PR/main CI follows. Original40 criteria/eight historical batches and every protected boundary remain; full0/143.",
+    "changeRule": "Revision240 adds verified staging How to Join component159. Its99/100 lab result, exact three-file cohort and original NYE rollback are verified; source closure and production promotion remain pending. Historical whole-site full acceptance stays0/143; current owner scope is only three pages and NYE product retains a mobile score gap.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,23 @@
       }
     ]
   },
-  "current": "Failed Pub Crawl CSS trial rolled back and staging verified: original absence restored; six accepted WordPress7.2 compatibility files/native configuration remain exact. Final2871 native staging files(2870 tracked+1 protected untracked Divi),2850 production files/state/nine receipts exact.12 normal reads/3 warm HITs,4 functional views/2 pixel pairs and all9 rules/version31 verify. Five recovery archives/24 overlapping members retained; helpers absent. No new speed delivery/full-route acceptance. PR204 updated normal CI/main closure required. Continue Pub Crawl, thenNYE/all routes. Counters/criteria, protected behavior, production/accounts, D08, medical hold, discarded checks and retained originals remain.",
+  "current": "Complete consolidated PR/main source checks, then the explicitly authorised narrow How to Join production promotion. Production forms/runtime must remain exact. NYE information baseline98/100 is retained; the latest unchanged production NYE product is94/100 and still misses the mobile target. Continue only the three owner-scoped pages. Original40 criteria/eight historical batches, other-route inventory, D08, medical hold, discarded checks and retained data keep their scopes.",
   "deliveries": [
+    {
+      "id": "how-to-join-original400-font-20261209",
+      "title": "How to Join font delivery verified on staging",
+      "workstreams": [
+        "D01",
+        "D03",
+        "T10"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-09",
+      "summary": "Delivery159 verifies How to Join complete original400 font delivery. One existing renderer and two new data/CSS assets are the only differences from the initial2871-file staging baseline. All2873 native files verify:2872 match source and one existing untracked Divi file remains exact. Selected state, nine receipts, API/key/receiver identities and2850 production files remain exact. The canonical116-page build/2320 checks,2107 actual renderer checks and8010 installed-document browser checks/eight views pass. Six How to Join normal/warm responses and the final18 three-page reads pass, with nine final warmed HITs. Absent native How to Join indexes are independently proven; no native purge or directory creation occurs there. One16-object How to Join edge refresh preserves nine rules/version31. Native CI48305190318 retains12 visits/112 independently verified values:99 mobile/100 desktop, LCP1.217928/0.297678s, TBT90/0ms and CLS0.001164/0.002538. The two complete original400 faces reduce decoded font CSS39923 to13428 bytes, with all original full fonts and private/unknown-source fallbacks retained. All115 other routes keep their font stylesheet choice. The NYE module experiment is withdrawn after missed targets: six exact original PHP sources restored, six originally absent trial files removed and the original native configuration restored by a one-literal guarded rebind. Its four-index refresh,16-object edge refresh and all slower samples remain. Four current archives retain35 CRC-verified members; prior archives remain. No production application, real-message/order, provider/account/rule or explicit database write occurs. These are qualified lab/component results, not full-route, field, ranking or universal score acceptance.",
+      "remaining": "Complete consolidated PR/main source checks, then the explicitly authorised narrow How to Join production promotion. Production forms/runtime must remain exact. NYE information baseline98/100 is retained; the latest unchanged production NYE product is94/100 and still misses the mobile target. Continue only the three owner-scoped pages. Original40 criteria/eight historical batches, other-route inventory, D08, medical hold, discarded checks and retained data keep their scopes.",
+      "evidence": "site-speed-seo-2026-12-04/HOW-TO-JOIN-FONT-DELIVERY-20261209.md"
+    },
     {
       "id": "pub-crawl-wp72-consent-20261209",
       "title": "Current WordPress Meta consent compatibility verified on staging",
@@ -2978,7 +2993,7 @@
     }
   ],
   "view": {
-    "summary": "158 staging deliveries /173 records;12 production releases. Failed Pub Crawl CSS trial rolled back; normal cached responses, functional/pixel parity and final files/state verified. Six compatibility sources remain. PR204 updated CI/main closure pending. Programme45;fully accepted0/143,115 queued/28 partial.",
+    "summary": "How to Join staging:99 mobile/100 desktop; source/production release next. NYE information baseline98/100; latest production NYE product94/100 remains below target. Current scope is three pages only.159 verified staging deliveries /174 records /12 production releases;programme46. Other routes remain historical and excluded.",
     "focus": [
       "T01",
       "D01",
@@ -3177,7 +3192,7 @@
       "C04": "budget-drinks-2026-11-13/README.md",
       "C05": "music-guides-2026-11-13/REVIEW.md",
       "C08": "article-triage-2026-11-13/README.md",
-      "D01": "site-speed-seo-2026-12-04/PUB-CRAWL-EARLY-COVER-DELIVERY.md",
+      "D01": "site-speed-seo-2026-12-04/HOW-TO-JOIN-FONT-DELIVERY-20261209.md",
       "D02": "nonproduction-completion-2026-11-21/FIELD-AND-FUNNEL.md",
       "D03": "reviewed-images-2026-11-13/README.md",
       "D04": "booking-friction-2026-11-14/README.md",
