@@ -1,3 +1,13 @@
+# Native codec and duplicate-font-preload studies closed; sitewide SEO refreshed - 9 December 2026
+
+Both private candidates are rejected and unshipped. Each retains twelve fresh actual-throttle visits and 112 independent metric/median checks. Actual native SDK Brotli saves 2,809 bytes versus Gzip, but mobile blocking/work gates fail. Removing two duplicate data-font preload links cuts 70,182 decoded markup bytes while saving only 17/22 document wire bytes; mobile LCP improves 95.093 ms, TBT worsens 85.354 ms, score falls 83 to82 and desktop H1 CLS becomes0.050352174. Four pixel-exact functional views precede each. All original samples, slower results, guards and explicit scope limits remain; no application, hosting, rule, account or production change occurs.
+
+Fresh production discovery retains155 URLs /143 distinct final pages /24 products, all documents HTTP200 and1,550 explicit static checks passed. Three live sitemap URLs return valid XML and exactly retain the current six-reviewed-offer/catalogue policy. The167-GET staging refresh retains2,631/2,635 raw checks passed: four known failures across Store schema absence and the medical metadata hold remain visible and individually classified, with no unexpected failure. Production canonical/heading holds and eighteen held offers remain. No account-wide Search Console, new indexing, performance or full-route acceptance is claimed.
+
+Both roadmaps remain revision239 /158 verified staging deliveries /12 production releases /173 records /programme45, full0/143 with115 queued/28 partial. The existing CSS trial stays unaccepted; PR204 main/source closure remains pending. Continue Pub Crawl before NYE and every remaining route. Production, protected commerce/forms/functional consent/Ads attribution, accounts, D08, medical hold, discarded owner checks, original worktrees and every retained recovery member remain protected. The reviewed combined HTML v23 stays unchanged until the next verified-delivery update.
+
+Evidence: docs/seo/site-speed-seo-2026-12-04/SDK-CODEC-FONT-PRELOAD-AND-SEO-REFRESH.md. Earlier notes retain dated scopes.
+
 # Cover-first Google candidate rejected; compression reads retained - 9 December 2026
 
 The private cover-first Google loader is **rejected and unshipped**. It removes the SDK preload and waits for the real gallery image, image failure, no cover, hidden document or a 1,500 ms whole-wait bound before adding the same complete external SDK. The actual enforced-policy handshake, queued consent commands, genuine readiness and existing five-second direct fallback remain. No inline/Blob SDK execution, application, hosting, rule or production change is installed.
