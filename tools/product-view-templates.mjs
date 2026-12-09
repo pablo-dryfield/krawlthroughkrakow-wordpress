@@ -101,6 +101,10 @@ export async function buildProductViewTemplates({root,productId=28}){
  function image(url,role){
   const props={productId,imageUrl:url,role,assetBaseUrl:config.assetBaseUrl,modernEnabled:true,nativeMedia,thumbnailImages:thumbnails,alt:role==='stage'?'__KTK_IMAGE_ALT__':''};
   if(role==='thumbnail')props.loading='lazy';
+  // The original NYE public cover bypasses Rocket's JavaScript lazy loader.
+  // Retain that delivery hint when the same images become hydrated markup;
+  // thumbnails still use their original native loading="lazy" behavior.
+  if(productId===32)props['data-no-lazy']='1';
   props.decoding='async';props.fetchPriority=role==='stage'?'high':'low';
   // React's optional resource hints are hoisted outside the element tree.
   // The existing source-owned head hint retains discovery/format ownership.

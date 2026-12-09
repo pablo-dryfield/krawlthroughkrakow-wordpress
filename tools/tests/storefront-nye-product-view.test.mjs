@@ -46,7 +46,9 @@ for(const [name,mutate] of [
  ['existing fallback content',d=>{d.product.config={};}],
 ]) test('NYE PHP equals the original React presentation: '+name,()=>{
  const data=structuredClone(base);mutate(data);const result=execute(data);
- assert.equal(result.rendered,true);assert.equal(result.result.html,expected(data));
+ assert.equal(result.rendered,true);
+ assert.equal(result.result.html.replaceAll(' data-no-lazy="1"',''),expected(data));
+ assert.equal((result.result.html.match(/ data-no-lazy="1"/g)||[]).length,(result.result.html.match(/<img\b/g)||[]).length);
  assert.deepEqual(result.requests,[]);assert.deepEqual(result.transients,[]);
  assert(!/<(?:input|select|textarea)\b/.test(result.result.html));
  const value=result.result.bootstrap.match(/>([\s\S]*)<\/script>$/)[1];
