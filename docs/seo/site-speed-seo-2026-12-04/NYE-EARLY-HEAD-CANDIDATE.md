@@ -1,3 +1,5 @@
+> Rejected and excluded from production: native48329639350 records80 mobile/100 desktop, with slower runner/control observations retained. Both trial MU files are removed from final source; actual hosting recovery is tracked separately. See [the final trial decision](THREE-PAGE-NYE-TRIAL-DECISION.md). Historical proposal remains below.
+
 # NYE early viewport and responsive-cover candidate
 
 The exact consent-style trial is rejected: native48326723017 records94 mobile/93 desktop, with all12 visits/112 independent values and complete Google SDK retained. Its stylesheet-delivery MU plugin and offline helper/fixtures are removed from the candidate. Existing consent CSS, fonts, panel, controls and startup return unchanged. All original native failures, source history, receipts and recovery archives remain.
