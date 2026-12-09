@@ -12812,12 +12812,12 @@
       "verifiedDelivery": null
     }
   ],
-  "stagingDeliveriesInProgramme": 44,
+  "stagingDeliveriesInProgramme": 45,
   "acceptanceCountDefinition": "Fully accepted routes meeting this programme performance/SEO/functionality checks; a verified partial asset delivery is not full route acceptance.",
   "currentSharedStagingStorefrontApplication": {
-    "sourceCommit": "ded21b424b773fe9a59d409d0617331de5bd5049",
+    "sourceCommit": "fd3d957f48a32978d3881c36cd5de23dbc9366ff",
     "catalogueRendererSHA256": "150008af4410a3d0e8fbcb6b39b79ace9fec057c5be6bb1caef81ae874edde45",
-    "mainSHA256": "9f3d0875016f568310165504e66df7e52328190d26057b21e452e4b6bb83625e",
+    "mainSHA256": "f2d404be5105f620d56cd1b3cb2c972fc0e123b3fa3a2733e6bcb5b8ad6e486d",
     "compiledClientSHA256": "87a91030acbabd3e5e92f65b14735af6ae127816e9b3fe75574cd419dd24496d",
     "policyConsistencyVerified": true,
     "exactPriorFontDeliveryRestored": true,
@@ -12828,7 +12828,7 @@
     "catalogueJSONCacheEnabled": false,
     "productAPICacheRules": 9,
     "originalSevenRulesPreserved": true,
-    "lastVerifiedDelivery": 156,
+    "lastVerifiedDelivery": 158,
     "originalAirportCoverHeadVerified": true,
     "storeOptionalConsentFontReuseVerified": true,
     "storeCatalogueOptionalAVIFVerified": true,
@@ -12870,13 +12870,14 @@
       "nativeOverallSpeedCertified": false,
       "sourceClosurePending": false
     },
-    "returningVisitorPresentationVerified": true
+    "returningVisitorPresentationVerified": true,
+    "preparedPresentationInstalled": false
   },
   "currentLocalStudy": {
-    "branch": "codex/pub-crawl-mobile-startup-20261208",
-    "applicationCommit": "86c0fa3d8f63aebdf9ece8f8db60a397e6fffedc",
-    "scope": "Verified staging returning native-cache component157; full-route remains false. Final-source normal PR/main CI pending. Continue measured Pub Crawl blocking/relative LCP, thenNYE/all remaining routes.",
-    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-RETURNING-NATIVE-DELIVERY.md"
+    "branch": "codex/pub-crawl-render-path-20261208",
+    "applicationCommit": "fd3d957f48a32978d3881c36cd5de23dbc9366ff",
+    "scope": "Verified staging compatibility component158; six existing files/one exact native fingerprint. Prepared initial-presentation component stays absent; no speed/full-route acceptance. Normal source CI follows. Continue Pub Crawl critical rendering/blocking beforeNYE/all routes.",
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-WP72-CONSENT-COMPATIBILITY.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -13616,5 +13617,131 @@
     "productionChanged": false,
     "report": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\report-pub-crawl-native-returning-v13b.html",
     "reportSHA256": "4419de33f5f421726ce438ddb99ef63b229683c4166bb88e7af5a266471dfd42"
+  },
+  "pubCrawlWP72CompatibilityDelivery": {
+    "delivery": 158,
+    "programme": 45,
+    "applicationCommit": "fd3d957f48a32978d3881c36cd5de23dbc9366ff",
+    "componentAccepted": true,
+    "routeAccepted": false,
+    "sourceClosurePending": true,
+    "sourceFiles": 6,
+    "nativeConfigSHA256": "35b5a5b2f2af500bfe16f83a6d846bc35ae58752933eb8b8f37eabed41701e5c",
+    "stagingFiles": 2871,
+    "productionFilesExact": 2850,
+    "receiptsExact": 9,
+    "uncachedControlRoutes": 4,
+    "coldGETs": 6,
+    "cacheCensuses": 7,
+    "browserViews": 28,
+    "geometryChecks": 3284,
+    "styleChecks": 11807,
+    "normalDocuments": 16,
+    "warmedHits": 8,
+    "pixelExactPairs": 5,
+    "screenshotPairs": 6,
+    "photoRegionDifferenceUnresolved": true,
+    "noNewSpeedClaim": true,
+    "deferredPresentationAbsent": true,
+    "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-WP72-CONSENT-COMPATIBILITY.md",
+    "privateEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-google-loader-isolation-20261209\\initial-presentation-native-v17",
+    "performanceBaselineRun": 48221266220,
+    "currentFirstVisitBaseline": {
+      "run": 48221266220,
+      "runnerCommit": "92187a8526fc984bd49ce5c8ece8a5b4fe56463e",
+      "installedApplicationCommit": "fd3d957f48a32978d3881c36cd5de23dbc9366ff",
+      "rawRows": 12,
+      "independentMetricChecks": 112,
+      "medians": {
+        "mobile-home": {
+          "score": 99,
+          "LCP": 1594.3884999999996,
+          "FCP": 1198.409,
+          "TBT": 106,
+          "CLS": 0.003271313048299641,
+          "bytes": 494278,
+          "benchmark": 3412.5
+        },
+        "mobile-page": {
+          "score": 98,
+          "LCP": 2127.413,
+          "FCP": 1411.892,
+          "TBT": 125.03099999999972,
+          "CLS": 0,
+          "bytes": 494853,
+          "benchmark": 3422
+        },
+        "desktop-home": {
+          "score": 100,
+          "LCP": 498.227,
+          "FCP": 303.879,
+          "TBT": 0,
+          "CLS": 0.007899125806263316,
+          "bytes": 721640,
+          "benchmark": 3356
+        },
+        "desktop-page": {
+          "score": 100,
+          "LCP": 550.585,
+          "FCP": 365.605,
+          "TBT": 0,
+          "CLS": 0,
+          "bytes": 614049,
+          "benchmark": 3489.5
+        }
+      },
+      "relativeChecks": [
+        {
+          "device": "mobile",
+          "metric": "LCP",
+          "pass": false
+        },
+        {
+          "device": "mobile",
+          "metric": "TBT",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "CLS",
+          "pass": true
+        },
+        {
+          "device": "mobile",
+          "metric": "score",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "LCP",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "TBT",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "CLS",
+          "pass": true
+        },
+        {
+          "device": "desktop",
+          "metric": "score",
+          "pass": true
+        }
+      ],
+      "absoluteMobileAims": {
+        "LCP": true,
+        "TBT": true,
+        "CLS": true,
+        "score": true
+      },
+      "returningVisitorAccepted": false,
+      "causalSpeedGainClaimed": false
+    },
+    "report": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\report-wp72-compatibility-v16.html",
+    "reportSHA256": "99251109eb28693b844d519d0ae120b547c75b4944ff8bc9da0fd0ad20c54756"
   }
 }

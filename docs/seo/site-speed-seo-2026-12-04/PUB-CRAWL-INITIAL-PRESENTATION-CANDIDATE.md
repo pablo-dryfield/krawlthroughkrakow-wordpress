@@ -1,3 +1,7 @@
+# Current status after compatibility delivery — 9 December 2026
+
+Current WordPress 7.2 compatibility is now verified on staging in delivery 158; see [the separate compatibility delivery](PUB-CRAWL-WP72-CONSENT-COMPATIBILITY.md). This presentation experiment remains absent from hosting. Its earlier native trial was removed and recovered; no presentation or speed acceptance is inferred from the compatibility release. Re-evaluate only against the newly verified current baseline, preserving original failed observations and all retained data. Earlier candidate/trial notes below retain their dated scope.
+
 # Native trial withdrawn pending current-version compatibility — 9 December 2026
 
 The added component was installed, but cold verification exposed the existing classifiers' rejection of WordPress7.2's exact Meta initializer. The component was explicitly removed and all four retained native index bodies restored; no edge purge or speed acceptance followed. An uncached request still enters recovery with the component absent. Source dependencies are now rebound locally to the compatibility candidate, while hosting remains at the retained prior cohort. See [the compatibility investigation and next release requirements](PUB-CRAWL-WP72-CONSENT-COMPATIBILITY.md). Earlier private comparisons below retain their original scope and are not native acceptance.

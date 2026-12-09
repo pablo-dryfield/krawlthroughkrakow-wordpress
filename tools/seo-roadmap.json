@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-12-08",
+  "updatedOn": "2026-12-09",
   "websiteProductionReleases": 12,
   "remainingWork": {
-    "revision": 238,
+    "revision": 239,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision238 records verified staging component157, not full-route acceptance. PR203/main exact-tree source closure is independently verified; no hosting or purge is replayed. Original40 criteria/eight historical batches and protected boundaries remain; full0/143.",
+    "changeRule": "Revision239 records verified staging compatibility component158, not full-route or speed acceptance. Six exact installed files/one native source fingerprint, current cold/browser/normal cache and final state proofs pass; normal final-source PR/main CI follows. Original40 criteria/eight historical batches and every protected boundary remain; full0/143.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,22 @@
       }
     ]
   },
-  "current": "Staging component157 verifies four maintained Pub Crawl native-cache/optimizer files from86c0fa3d. Recognized returning campaign visits reuse the ordinary public index with private/no-store responses and explicit no-generation after a private miss. Native Context/hints/styles remain; the precise optional detector pair is removed and request-time DelayJS/concatenation scoped off this public page. Current frontend/booking/forms/consent/attribution remain exact. All2871 staging/2850 production files/nine earlier receipts/selected state/native config verify. Six cold GETs/seven rosters/14 body witnesses,34 actual-native local protocol cases,62 detector pipeline cases,28 browser/provider/no-JS views and20 HTTP/18 SEO pairs pass. Four screenshot pairs are byte-identical. One distinct final eight-object staging edge purge yields16 clean documents/8 warmed HITs; all nine rules remain exact. Broader99 is rejected for removing desktop native STYLE and has no speed cohort. All48 native visits/448 raw metric checks remain: final mobile91/LCP2.047426s/TBT310ms/CLS0/475539B; desktop100/LCP0.658452s/TBT12.5ms/CLS0. Mobile transfer is4.99% lower than preceding85 but blocking118.960ms worse; original before LCP1.684504s is faster. Controls/CPU/provider variation and every slower sample remain; no causal/field/route acceptance. Original native prefix/lifetime/update authority and all recovery data remain. Combined report preserves every previous byte and passes actual390/1440 visual review.\n\nFinish consolidated final-source normal Linux PR/main checks, including complete isolated production HTTP/rollback. Continue Pub Crawl mobile blocking/score and Home-relative LCP before NYE and all remaining public pages. Current7of8 relative/2of4 absolute mobile aims pass; full0/143,115 queued individually/28 partial. No production/account promotion, real message/order, retained-data cleanup or reopening of discarded checks is inferred.",
+  "current": "Staging component158 verifies current WordPress7.2/Meta5.2.2 consent compatibility fromfd3d957f. Only the exact additional initializer/group hashes are accepted, retaining real agent bytes, all three calls/order, purpose5, fonts and safe recovery. Six existing application files and one exact native context fingerprint are independently verified; the presentation experiment remains absent. All2871 staging/2850 production files/nine receipts/selected state and four retained private native members match. Four current uncached routes, six cold/private/public GETs with seven cache rosters,28 isolated browser views/3284 geometry/11807 style checks and16 normal documents/8 warmed HITs pass. One distinct8-object Pub-only staging edge purge preserves all9 rules/version31. Fiveof6 screenshot pairs are pixel-exact; one desktop photo region differs, with an additional360px image request observed; currentSrc was not captured and all-pixel identity is not certified. No new speed or full-route acceptance is claimed. Fresh WordPress7.2 native HTML has38065 more uncompressed bytes than retained cached controls, including three additional inline style blocks; ownership/causation and optimization remain separate. Earlier failed trial/observer results and exact recovery archives remain. Production is unchanged.",
   "deliveries": [
+    {
+      "id": "pub-crawl-wp72-consent-20261209",
+      "title": "Current WordPress Meta consent compatibility verified on staging",
+      "workstreams": [
+        "D01",
+        "T10"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-09",
+      "summary": "Staging component158 verifies current WordPress7.2/Meta5.2.2 consent compatibility fromfd3d957f. Only the exact additional initializer/group hashes are accepted, retaining real agent bytes, all three calls/order, purpose5, fonts and safe recovery. Six existing application files and one exact native context fingerprint are independently verified; the presentation experiment remains absent. All2871 staging/2850 production files/nine receipts/selected state and four retained private native members match. Four current uncached routes, six cold/private/public GETs with seven cache rosters,28 isolated browser views/3284 geometry/11807 style checks and16 normal documents/8 warmed HITs pass. One distinct8-object Pub-only staging edge purge preserves all9 rules/version31. Fiveof6 screenshot pairs are pixel-exact; one desktop photo region differs, with an additional360px image request observed; currentSrc was not captured and all-pixel identity is not certified. No new speed or full-route acceptance is claimed. Fresh WordPress7.2 native HTML has38065 more uncompressed bytes than retained cached controls, including three additional inline style blocks; ownership/causation and optimization remain separate. Earlier failed trial/observer results and exact recovery archives remain. Production is unchanged.",
+      "remaining": "Normal final-source PR/main CI is pending. Continue measured Pub Crawl critical rendering/blocking, thenNYE/all remaining routes; current programme full0/143,115 queued/28 partial. Current first-visit run48221266220 independently verifies12 visits/112 metric values:mobile98/LCP2.127413s/TBT125.031ms/CLS0,desktop100. All4 absolute mobile aims pass;7of8 matched-Home checks pass with mobileLCP still failing. This is a baseline, not a compatibility-caused speed gain; current returning-visitor acceptance remains. Production-specific current-version mappings and actual production parity require separate verification before any later promotion. No production/account/real-message/order or retained-data cleanup; D08, original criteria/batches, medical hold and discarded checks remain protected.",
+      "evidence": "site-speed-seo-2026-12-04/PUB-CRAWL-WP72-CONSENT-COMPATIBILITY.md"
+    },
     {
       "id": "pub-crawl-returning-native-20261208",
       "title": "Pub Crawl native returning cache verified; mobile performance remains open",
@@ -2964,7 +2978,7 @@
     }
   ],
   "view": {
-    "summary": "157 staging deliveries / 172 records; 12 production releases. Pub Crawl returning native-cache component verified; final-source PR/main CI pending. Programme44; fully accepted0/143,115 queued/28 partial. Mobile blocking/score and relative LCP remain open.",
+    "summary": "158 staging deliveries /173 records;12 production releases. WordPress7.2 consent compatibility verified; normal source CI pending. Programme45; fully accepted0/143,115 queued/28 partial. Pub Crawl performance remains the priority.",
     "focus": [
       "T01",
       "D01",

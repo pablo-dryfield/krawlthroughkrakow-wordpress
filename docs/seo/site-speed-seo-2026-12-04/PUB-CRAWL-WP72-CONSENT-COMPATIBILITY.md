@@ -1,3 +1,35 @@
+# Verified staging delivery — 9 December 2026
+
+Delivery 158 verifies current WordPress 7.2 / Meta 5.2.2 compatibility on staging from application commit `fd3d957f48a32978d3881c36cd5de23dbc9366ff`. Six maintained source files and one native context fingerprint are independently verified. The exact current initializer/group hashes retain the real agent, three original calls/order, purpose 5, denied defaults, withdrawal and safe recovery. The separate initial-presentation experiment remains absent from hosting.
+
+Four uncached control routes, six cold/private/public GETs with seven cache rosters, 28 isolated browser views (3,284 geometry / 11,807 style checks), and 16 normal documents / eight warmed HITs pass. All 2,871 staging files, 2,850 production files, nine receipts, selected state and four retained private native members match their expected state. One eight-object staging Pub Crawl edge purge preserves all nine rules/version 31. Five of six screenshot pairs are pixel-identical; one desktop photo region differs and an additional 360px image request is observed. Its currentSrc was not captured, so the displayed-image cause and all-pixel parity remain unproven.
+
+The fresh twelve-visit first-visit baseline from run [48221266220](https://github.com/pablo-dryfield/krawlthroughkrakow-wordpress/actions/runs/48221266220) passes 112 independently recomputed metric/median checks. Pub Crawl mobile median is 98 / LCP 2.127413 s / TBT 125.031 ms / CLS 0; desktop is 100 / LCP 0.550585 s / TBT 0 / CLS 0. All four absolute mobile aims pass. Seven of eight matched-Home relative checks pass; mobile LCP fails against the 1.5943885 s Home control. These are current baseline results, not a causal speed improvement from compatibility, and not returning-visitor, field, ranking or conversion acceptance. The workflow runner is `92187a85`; installed application source is `fd3d957f`, not the runner commit.
+
+The fresh WordPress 7.2 document is 38,065 uncompressed bytes larger than the retained cached control, including three additional inline style blocks totalling 37,922 bytes. This is a separate investigation opportunity, not a measured transfer/speed regression caused by the compatibility change. Existing image tags remain exact. Earlier failed native trial, recovery, observer failures, slower samples and retained originals remain dated evidence.
+
+Both roadmaps are revision 239: 158 staging deliveries, 12 production releases, 173 records and programme 45. Full-route acceptance remains 0/143, with 115 queued and 28 partial. Normal final-source PR/main CI is pending. Production-specific current-version mapping/parity must be verified separately before any later promotion. Continue Pub Crawl critical rendering and current returning-visitor acceptance, then NYE and every remaining public route. Production, protected behavior/accounts, D08, medical hold, discarded owner checks and all retained recovery data remain protected.
+
+## Accepted evidence
+
+Private evidence under `C:/Users/pjcam/.codex/tmp/ktk-google-loader-isolation-20261209/initial-presentation-native-v17`:
+
+- `wp72-staging-release-v40/APPLICATION-APPLY-v40.json`: six exact replacements; actual function fault cases retained separately.
+- `wp72-staging-release-v40/native-config-v42/NATIVE-PUBLISH-CONFIG-v1.json`: one fingerprint replacement, original prefix exact, four private members retained. OPcache was actually disabled; no real opcode invalidation is claimed.
+- `wp72-native-cold-v46/REPORT.json`: private misses create no public indexes; public generation and private warm reuse retain native identities.
+- `WP72-BROWSER-INDEPENDENT-v52.json` and `WP72-PIXELS-v53.json`: all 28 actual browser views and the explicit one-photo-region qualification.
+- `wp72-edge-v54/RESPONSE.json` and `AFTER-READ.json`: the single exact staging purge and unchanged complete ruleset.
+- `wp72-clean-edge-v56/REPORT.json`: normal URLs, aliases, SEO/schema, current agent, source-owned hints and eight warmed HITs. Alias redirect latency remains a separate opportunity.
+- `wp72-final-witness-v57/REPORT.json`: independent final installed/state/production/receipt/config/index and helper-absence checks.
+- `wp72-current-native-labs-v58/INDEPENDENT-v61.json`: twelve genuine current first visits and 112 recomputed metrics. Complete Google SDKs and filtered page/worker traffic are verified, with zero forwarded writes.
+- `delivery-bookkeeping-v59/roadmap-validation-v60.json`: offline responsive roadmap, 395/395 checks.
+
+Current native config SHA256 is `35b5a5b2f2af500bfe16f83a6d846bc35ae58752933eb8b8f37eabed41701e5c`. The browser cohort keeps compiled entry `0cc` and engine `804b`, ten attribution fields, 246 country options, gallery/calendar interaction and no-JavaScript content. All page/worker collections, receipts and writes remain local or blocked. Real messages/orders/conversion events are not sent.
+
+## Earlier investigation — retained pre-delivery state
+
+The following investigation documents the original failed trial and local preparation. Its pending-installation statements describe that earlier state, superseded by the verified delivery above.
+
 # Pub Crawl cold-render compatibility — 9 December 2026
 
 Status: compatibility correction implemented and checked locally; guarded staging delivery and current-provider/browser acceptance remain. The initial-presentation component is absent from hosting. No new delivery or full-route acceptance is recorded.
