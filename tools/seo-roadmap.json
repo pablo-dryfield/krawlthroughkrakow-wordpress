@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "updatedOn": "2026-12-09",
-  "websiteProductionReleases": 13,
+  "websiteProductionReleases": 14,
   "remainingWork": {
-    "revision": 242,
+    "revision": 243,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision242 counts one verified staging delivery160;160 staging deliveries/13 production releases/176 records. No original criterion or excluded route is relabelled complete.",
+    "changeRule": "Revision243 counts independently verified production font delivery14;160 staging deliveries/14 production releases/177 records. The latest owner three-page96-100 official score-median scope is handled; strict green-metric/original criteria and historical route records retain their distinct uncompleted states.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,23 @@
       }
     ]
   },
-  "current": "Close consolidated exact-tree PR/main checks, then promote only the production-specific NYE information font path and two existing native storefront font dependency declarations. Preserve production bodies/runtime/booking/consent. Verify all three owner-scoped routes after production; both NYE production performance targets remain open. Other routes, historical criteria/eight batches, D08, medical hold, discarded checks and retained data stay outside this delivery.",
+  "current": "The latest owner-selected three-page96-100 score-median delivery is complete and verified in production; other routes are explicitly excluded. Strict green-metric acceptance is separate and remains unmet for NYE product mobile: LCP2.626s and scores95/96/98 are retained. The other current official mobile medians are information LCP1.352s/TBT43ms and How to Join1.201s/159ms; all18 CLS values are0. Current valid native13.6.0 cohorts are information81/93 and How to Join95/100, with slower controls/CPU/network context retained. The current native product cohort is invalid because six product views render an API error after hosting Imunify360 blocks a runner IP; its apparent high error-page scores are excluded. Both public API aliases subsequently return200/identical4800-byte bodies on another runner, and all eight final native browser views load full content. No security bypass, IP allowlist, relaxed quality gate or favourable unchanged-code CI replacement is used. Original40 criteria/eight batches/historical fully accepted0of143, D08, medical hold, discarded owner checks, original worktrees and retained data stay unchanged. These are repeated lab samples, not every-visit, field INP, ranking, conversion or universal100-score guarantees. Application-source PR/main closure is verified; final evidence documentation follows normal source CI without another hosting upload or purge.",
   "deliveries": [
+    {
+      "id": "nye-active-font-native-binding-production-20261209",
+      "title": "Three priority pages verified in production; official Google96-100 median scores with explicit LCP limit",
+      "workstreams": [
+        "D01",
+        "D03",
+        "T10"
+      ],
+      "stage": "live_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-09",
+      "summary": "Production release14 verifies the source-bound active NYE-information original400 inline font selection and the two existing native storefront font dependency declarations. Only three production application files change, including one new manifest; all2850 other captured production application files, selected state, prior receipts and staging2874-file cohort remain exact. Final production count2853. Native body/photo choices/forms/booking/consent and both Ads/form JavaScript runtimes remain exact. PR207/main source checks are terminal success, with exact-tree1496-case reports,21 qualified Linux skips,45 Windows cases and the full production HTTP/rollback protocol once in each source run. Actual native checks cover33 inline/fallback and46 product/fallback assertions. Final HTTP18 responses/nine warmed HITs, eight successful browser views and six native cache reads pass. All54 on-page SEO before/after checks pass, with11 fields per route retained exactly. All helpers are removed. A precise two-directory native refresh and one32-object edge refresh preserve nine rules/version31;16 new archive members and all prior recovery data remain. No explicit database, real-message/order, provider/account or cache-rule change occurs. Nine distinct official Google PageSpeed13.7.0 analyses retain all18 mobile/desktop samples: median NYE information100/100, How to Join98/100 and NYE product96/100. Accessibility/best-practices/SEO are100 throughout. Actual final screenshots are reviewed; these Google results are separate from native13.6.0 CI, not a causal speed delta.",
+      "remaining": "The latest owner-selected three-page96-100 score-median delivery is complete and verified in production; other routes are explicitly excluded. Strict green-metric acceptance is separate and remains unmet for NYE product mobile: LCP2.626s and scores95/96/98 are retained. The other current official mobile medians are information LCP1.352s/TBT43ms and How to Join1.201s/159ms; all18 CLS values are0. Current valid native13.6.0 cohorts are information81/93 and How to Join95/100, with slower controls/CPU/network context retained. The current native product cohort is invalid because six product views render an API error after hosting Imunify360 blocks a runner IP; its apparent high error-page scores are excluded. Both public API aliases subsequently return200/identical4800-byte bodies on another runner, and all eight final native browser views load full content. No security bypass, IP allowlist, relaxed quality gate or favourable unchanged-code CI replacement is used. Original40 criteria/eight batches/historical fully accepted0of143, D08, medical hold, discarded owner checks, original worktrees and retained data stay unchanged. These are repeated lab samples, not every-visit, field INP, ranking, conversion or universal100-score guarantees. Application-source PR/main closure is verified; final evidence documentation follows normal source CI without another hosting upload or purge.",
+      "evidence": "site-speed-seo-2026-12-04/NYE-PRODUCTION-FONT-DELIVERY-20261209.md"
+    },
     {
       "id": "nye-information-active400-font-20261209",
       "title": "NYE-information active inline font delivery verified on staging",
@@ -3023,7 +3038,7 @@
     }
   ],
   "view": {
-    "summary": "NYE-information inline-font byte reduction verified on staging; native93/88 cohort misses target with slower unchanged controls; How to Join already meets production target. Consolidated source closure and narrow NYE production promotion remain.160 staging deliveries/13 production releases/176 records.",
+    "summary": "Owner three-page official Google medians: NYE information100/100, How to Join98/100, NYE product96/100. Production delivery14 verified. NYE mobile LCP2.626s and all slower samples remain; no universal or full-green-route acceptance.160 staging deliveries/14 production releases/177 records.",
     "focus": [
       "T01",
       "D01",
@@ -3222,7 +3237,7 @@
       "C04": "budget-drinks-2026-11-13/README.md",
       "C05": "music-guides-2026-11-13/REVIEW.md",
       "C08": "article-triage-2026-11-13/README.md",
-      "D01": "site-speed-seo-2026-12-04/NYE-FONT-DELIVERY-20261209.md",
+      "D01": "site-speed-seo-2026-12-04/NYE-PRODUCTION-FONT-DELIVERY-20261209.md",
       "D02": "nonproduction-completion-2026-11-21/FIELD-AND-FUNNEL.md",
       "D03": "reviewed-images-2026-11-13/README.md",
       "D04": "booking-friction-2026-11-14/README.md",

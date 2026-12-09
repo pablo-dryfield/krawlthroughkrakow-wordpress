@@ -13106,12 +13106,14 @@
     "preparedPresentationInstalledDefinition": "Both the superseded inline-consent/font-preload experiment and the failed three-style-removal component are absent. Six accepted WordPress 7.2 compatibility sources and native configuration stay exact."
   },
   "currentLocalStudy": {
-    "kind": "priority-nye-active-inline-font-delivery",
-    "status": "staging_verified_source_closure_pending",
-    "stagingAcceptance": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\nye-info-font-staging-v2\\ACCEPTANCE.json",
-    "activeInlinePair": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\nye-info-font-private-pair-v5\\REPORT.json",
-    "earlierV4PairDoesNotProveActiveFontChange": true,
-    "remaining": "Close consolidated exact-tree PR/main checks, then promote only the production-specific NYE information font path and two existing native storefront font dependency declarations. Preserve production bodies/runtime/booking/consent. Verify all three owner-scoped routes after production; both NYE production performance targets remain open. Other routes, historical criteria/eight batches, D08, medical hold, discarded checks and retained data stay outside this delivery."
+    "kind": "three_priority_production_font_delivery",
+    "status": "verified",
+    "productionRelease": 14,
+    "goalComplete": true,
+    "ownerScoreTargetMet": true,
+    "strictGreenMetricTargetsMet": false,
+    "remaining": "The latest owner-selected three-page96-100 score-median delivery is complete and verified in production; other routes are explicitly excluded. Strict green-metric acceptance is separate and remains unmet for NYE product mobile: LCP2.626s and scores95/96/98 are retained. The other current official mobile medians are information LCP1.352s/TBT43ms and How to Join1.201s/159ms; all18 CLS values are0. Current valid native13.6.0 cohorts are information81/93 and How to Join95/100, with slower controls/CPU/network context retained. The current native product cohort is invalid because six product views render an API error after hosting Imunify360 blocks a runner IP; its apparent high error-page scores are excluded. Both public API aliases subsequently return200/identical4800-byte bodies on another runner, and all eight final native browser views load full content. No security bypass, IP allowlist, relaxed quality gate or favourable unchanged-code CI replacement is used. Original40 criteria/eight batches/historical fully accepted0of143, D08, medical hold, discarded owner checks, original worktrees and retained data stay unchanged. These are repeated lab samples, not every-visit, field INP, ranking, conversion or universal100-score guarantees. Application-source PR/main closure is verified; final evidence documentation follows normal source CI without another hosting upload or purge.",
+    "evidence": "site-speed-seo-2026-12-04/NYE-PRODUCTION-FONT-DELIVERY-20261209.md"
   },
   "howToJoinSourceClosure": {
     "pr": 198,
@@ -15155,11 +15157,12 @@
     "otherRoutesExcludedFromCurrentGoal": true,
     "historicalInventoryPreserved": true,
     "pubCrawlPrototypeParkedAndExcluded": true,
-    "status": "nye_font_component_staging_verified_timing_targets_open",
+    "status": "owner_three_page_official_score_medians_verified_in_production",
     "stagingAccepted": [
       "/about-us/how-to-join/"
     ],
     "productionAccepted": [
+      "/new-years-eve/",
       "/about-us/how-to-join/"
     ],
     "latestNativeMeasurements": {
@@ -15225,8 +15228,994 @@
         "mobile": 93,
         "desktop": 88,
         "rawEvidence": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\STAGING-NYE-FONT-CI-INDEPENDENT-v1.json"
+      },
+      "productionFontDelivery14": {
+        "informationAudit": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\PRODUCTION-FONT-NYE-INFO-CI-INDEPENDENT-v1.json",
+        "howToJoinAudit": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\PRODUCTION-FONT-HOWJOIN-CI-INDEPENDENT-v1.json",
+        "productRun": 48381899542,
+        "productAcceptanceValid": false,
+        "reason": "Imunify360403 for runner IP; real product render fails. High error-page scores excluded."
       }
-    }
+    },
+    "productionScoreAccepted": [
+      "/new-years-eve/",
+      "/store2/nye-pub-crawl-32/",
+      "/about-us/how-to-join/"
+    ],
+    "officialGoogleMeasurements20261209": {
+      "verified": true,
+      "environment": "production",
+      "provider": "Google official PageSpeed Insights UI",
+      "lighthouseVersion": "13.7.0",
+      "chromium": "158.0.8127.107",
+      "measurementScope": "Three distinct analyses per route, mobile and desktop. Values parsed from the public report DOM and its own score-calculator links; these are UI-rounded metric values, not exported raw LHR precision. No filtering of these nine analyses. Different engine/provider from retained native CI 13.6.0; do not infer a causal before/after speed gain across the two.",
+      "fieldScope": "Origin fallback, rolling 28-day CrUX. No URL-specific or immediate release field-metric claim.",
+      "analyses": [
+        {
+          "route": "/new-years-eve/",
+          "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/gks5omzpd51zddm92wdox2?form_factor=mobile",
+          "capturedDisplay": "Report from Dec 9, 2026, 8:33:23 PM",
+          "input": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-1\\both-panels-dom.json",
+          "inputSHA256": "fa8249bcca985ff49bdfac9b1e76e91a5987140045686fd42e98e37182ccaa4d",
+          "devices": {
+            "mobile": {
+              "score": 100,
+              "LCP": 1502.0,
+              "FCP": 1094.0,
+              "TBT": 24.0,
+              "CLS": 0.0,
+              "SI": 1094.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1094&LCP=1502&TBT=24&CLS=0&SI=1094&TTI=3315&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/gks5omzpd51zddm92wdox2?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:33:23 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-1\\mobile-final.jpg",
+              "screenshotSHA256": "82214e142496a1827626cf489d3096b04384ff29971e4b3fce7cc51812ebfb47",
+              "actualContentScreenshotReviewed": true
+            },
+            "desktop": {
+              "score": 99,
+              "LCP": 629.0,
+              "FCP": 333.0,
+              "TBT": 95.0,
+              "CLS": 0.0,
+              "SI": 1013.0,
+              "scores": {
+                "Performance": 99,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=333&LCP=629&TBT=95&CLS=0&SI=1013&TTI=950&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/gks5omzpd51zddm92wdox2?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:33:23 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-1\\desktop-final.jpg",
+              "screenshotSHA256": "595cf5d7624379981f107ac9351581a76d7cc8fc70364b61d6ba1603f6968414",
+              "actualContentScreenshotReviewed": true
+            }
+          }
+        },
+        {
+          "route": "/new-years-eve/",
+          "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/mixvebq6dsl7e3exdh25bs?form_factor=mobile",
+          "capturedDisplay": "Report from Dec 9, 2026, 8:34:03 PM",
+          "input": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-2\\both-panels-dom.json",
+          "inputSHA256": "64b5bb070f82aa6c54ac4fac16c219b99243b775e9b28aad0d42c784a79889e9",
+          "devices": {
+            "mobile": {
+              "score": 100,
+              "LCP": 1352.0,
+              "FCP": 1094.0,
+              "TBT": 43.0,
+              "CLS": 0.0,
+              "SI": 1094.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1094&LCP=1352&TBT=43&CLS=0&SI=1094&TTI=3270&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/mixvebq6dsl7e3exdh25bs?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:03 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-2\\mobile-final.jpg",
+              "screenshotSHA256": "82214e142496a1827626cf489d3096b04384ff29971e4b3fce7cc51812ebfb47",
+              "actualContentScreenshotReviewed": true
+            },
+            "desktop": {
+              "score": 100,
+              "LCP": 524.0,
+              "FCP": 315.0,
+              "TBT": 5.0,
+              "CLS": 0.0,
+              "SI": 362.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=315&LCP=524&TBT=5&CLS=0&SI=362&TTI=834&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/mixvebq6dsl7e3exdh25bs?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:03 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-2\\desktop-final.jpg",
+              "screenshotSHA256": "f04bf8ab51fef76fb4c2bfdc978d85228341b2b344a7f4cbd01d25915073f0cc",
+              "actualContentScreenshotReviewed": true
+            }
+          }
+        },
+        {
+          "route": "/new-years-eve/",
+          "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/j8ocj0oenupxv9yxid8hn7?form_factor=mobile",
+          "capturedDisplay": "Report from Dec 9, 2026, 8:34:40 PM",
+          "input": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-3\\both-panels-dom.json",
+          "inputSHA256": "57096eec99f108206d2b378832b3355ea1cf33eeee1655dcd5d6770e49f2ea6e",
+          "devices": {
+            "mobile": {
+              "score": 100,
+              "LCP": 1352.0,
+              "FCP": 1092.0,
+              "TBT": 43.0,
+              "CLS": 0.0,
+              "SI": 1092.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1092&LCP=1352&TBT=43&CLS=0&SI=1092&TTI=3271&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/j8ocj0oenupxv9yxid8hn7?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:40 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-3\\mobile-final.jpg",
+              "screenshotSHA256": "3b5c43796c3da6a68f49123c0d1dddf0d145ffb850ebbf9671ce23397ae165fd",
+              "actualContentScreenshotReviewed": true
+            },
+            "desktop": {
+              "score": 100,
+              "LCP": 401.0,
+              "FCP": 328.0,
+              "TBT": 79.0,
+              "CLS": 0.0,
+              "SI": 378.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=328&LCP=401&TBT=79&CLS=0&SI=378&TTI=921&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/j8ocj0oenupxv9yxid8hn7?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:40 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-3\\desktop-final.jpg",
+              "screenshotSHA256": "595cf5d7624379981f107ac9351581a76d7cc8fc70364b61d6ba1603f6968414",
+              "actualContentScreenshotReviewed": true
+            }
+          }
+        },
+        {
+          "route": "/store2/nye-pub-crawl-32/",
+          "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/sibvea99f8wg36iyqtr76g?form_factor=desktop",
+          "capturedDisplay": "Report from Dec 9, 2026, 8:26:53 PM",
+          "input": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-1\\both-panels-dom.json",
+          "inputSHA256": "1b8690a2702c75c64719c7a93e1c580746eb74f4dd87f6d4e70e08f794aa3796",
+          "devices": {
+            "mobile": {
+              "score": 96,
+              "LCP": 2626.0,
+              "FCP": 1501.0,
+              "TBT": 37.0,
+              "CLS": 0.0,
+              "SI": 1501.0,
+              "scores": {
+                "Performance": 96,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1501&LCP=2626&TBT=37&CLS=0&SI=1501&TTI=3639&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/sibvea99f8wg36iyqtr76g?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:26:53 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-1\\mobile-final.jpg",
+              "screenshotSHA256": "79e24199d9e90a3260358b1256147a2e384ca667cfd27b4b888d69a261c7150b",
+              "actualContentScreenshotReviewed": true
+            },
+            "desktop": {
+              "score": 100,
+              "LCP": 557.0,
+              "FCP": 362.0,
+              "TBT": 40.0,
+              "CLS": 0.0,
+              "SI": 472.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=362&LCP=557&TBT=40&CLS=0&SI=472&TTI=904&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/sibvea99f8wg36iyqtr76g?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:26:53 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-1\\desktop-final.jpg",
+              "screenshotSHA256": "fa883987093b21622776152c4e3a713f5bc7ae54ed8fb08fdf132276d70db927",
+              "actualContentScreenshotReviewed": true
+            }
+          }
+        },
+        {
+          "route": "/store2/nye-pub-crawl-32/",
+          "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/rbpzegrne2ia2lnhc4ykq6?form_factor=mobile",
+          "capturedDisplay": "Report from Dec 9, 2026, 8:34:00 PM",
+          "input": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-2\\both-panels-dom.json",
+          "inputSHA256": "8e7baed1694c9f080e6f952752a79730e8b9395788d4be2f3ba925a6b10159e3",
+          "devices": {
+            "mobile": {
+              "score": 98,
+              "LCP": 1651.0,
+              "FCP": 1501.0,
+              "TBT": 149.0,
+              "CLS": 0.0,
+              "SI": 1501.0,
+              "scores": {
+                "Performance": 98,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1501&LCP=1651&TBT=149&CLS=0&SI=1501&TTI=3753&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/rbpzegrne2ia2lnhc4ykq6?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:00 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-2\\mobile-final.jpg",
+              "screenshotSHA256": "1ef2128919441a29fc44d3dcd94d9fb5a487cb0de1105feffe11bfb26ba1eaf8",
+              "actualContentScreenshotReviewed": true
+            },
+            "desktop": {
+              "score": 100,
+              "LCP": 402.0,
+              "FCP": 362.0,
+              "TBT": 12.0,
+              "CLS": 0.0,
+              "SI": 485.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=362&LCP=402&TBT=12&CLS=0&SI=485&TTI=881&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/rbpzegrne2ia2lnhc4ykq6?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:00 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-2\\desktop-final.jpg",
+              "screenshotSHA256": "fa883987093b21622776152c4e3a713f5bc7ae54ed8fb08fdf132276d70db927",
+              "actualContentScreenshotReviewed": true
+            }
+          }
+        },
+        {
+          "route": "/store2/nye-pub-crawl-32/",
+          "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/333w1cnz13rwlbis8xhejw?form_factor=mobile",
+          "capturedDisplay": "Report from Dec 9, 2026, 8:34:37 PM",
+          "input": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-3\\both-panels-dom.json",
+          "inputSHA256": "faa95945acd11ab71df103c9412dfeea00506c9c30df93b78af3c6c509a6d431",
+          "devices": {
+            "mobile": {
+              "score": 95,
+              "LCP": 2644.0,
+              "FCP": 1501.0,
+              "TBT": 134.0,
+              "CLS": 0.0,
+              "SI": 1501.0,
+              "scores": {
+                "Performance": 95,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1501&LCP=2644&TBT=134&CLS=0&SI=1501&TTI=3791&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/333w1cnz13rwlbis8xhejw?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:37 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-3\\mobile-final.jpg",
+              "screenshotSHA256": "1ef2128919441a29fc44d3dcd94d9fb5a487cb0de1105feffe11bfb26ba1eaf8",
+              "actualContentScreenshotReviewed": true
+            },
+            "desktop": {
+              "score": 100,
+              "LCP": 633.0,
+              "FCP": 365.0,
+              "TBT": 53.0,
+              "CLS": 0.0,
+              "SI": 448.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=365&LCP=633&TBT=53&CLS=0&SI=448&TTI=927&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/333w1cnz13rwlbis8xhejw?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:37 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-3\\desktop-final.jpg",
+              "screenshotSHA256": "8128333651847518d53ceb844058138004b0b9872ce4e7b944db07d2344ea0c0",
+              "actualContentScreenshotReviewed": true
+            }
+          }
+        },
+        {
+          "route": "/about-us/how-to-join/",
+          "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/4kavw2fto6vhow6xmzhp28?form_factor=mobile",
+          "capturedDisplay": "Report from Dec 9, 2026, 8:33:24 PM",
+          "input": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-1\\both-panels-dom.json",
+          "inputSHA256": "e14e661c204fcd47029acd181b545686cc3c8e66ac5ea04681167dba4af03a50",
+          "devices": {
+            "mobile": {
+              "score": 100,
+              "LCP": 1201.0,
+              "FCP": 1201.0,
+              "TBT": 12.0,
+              "CLS": 0.0,
+              "SI": 1254.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1201&LCP=1201&TBT=12&CLS=0&SI=1254&TTI=3157&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/4kavw2fto6vhow6xmzhp28?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:33:24 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-1\\mobile-final.jpg",
+              "screenshotSHA256": "a33bcd7b45796da2b945555e1cab294b3a8ec67bb8d0517c3cf035e90a4ea8ef",
+              "actualContentScreenshotReviewed": true
+            },
+            "desktop": {
+              "score": 100,
+              "LCP": 281.0,
+              "FCP": 281.0,
+              "TBT": 75.0,
+              "CLS": 0.0,
+              "SI": 424.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=281&LCP=281&TBT=75&CLS=0&SI=424&TTI=816&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/4kavw2fto6vhow6xmzhp28?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:33:24 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-1\\desktop-final.jpg",
+              "screenshotSHA256": "a14bdc1f5320d65aa797ed10fb04401e429a8eb861731f2cf7ac1943721ddc5c",
+              "actualContentScreenshotReviewed": true
+            }
+          }
+        },
+        {
+          "route": "/about-us/how-to-join/",
+          "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/l7aetdsms4t3l2iju8897b?form_factor=mobile",
+          "capturedDisplay": "Report from Dec 9, 2026, 8:34:07 PM",
+          "input": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-2\\both-panels-dom.json",
+          "inputSHA256": "dc4f9046e9f153ee7dd6ca9db9a53bb682196790d97c7b1c2a96db63a7064416",
+          "devices": {
+            "mobile": {
+              "score": 98,
+              "LCP": 1201.0,
+              "FCP": 1201.0,
+              "TBT": 159.0,
+              "CLS": 0.0,
+              "SI": 1337.0,
+              "scores": {
+                "Performance": 98,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1201&LCP=1201&TBT=159&CLS=0&SI=1337&TTI=3310&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/l7aetdsms4t3l2iju8897b?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:07 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-2\\mobile-final.jpg",
+              "screenshotSHA256": "a33bcd7b45796da2b945555e1cab294b3a8ec67bb8d0517c3cf035e90a4ea8ef",
+              "actualContentScreenshotReviewed": true
+            },
+            "desktop": {
+              "score": 99,
+              "LCP": 282.0,
+              "FCP": 282.0,
+              "TBT": 114.0,
+              "CLS": 0.0,
+              "SI": 612.0,
+              "scores": {
+                "Performance": 99,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=282&LCP=282&TBT=114&CLS=0&SI=612&TTI=904&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/l7aetdsms4t3l2iju8897b?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:07 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-2\\desktop-final.jpg",
+              "screenshotSHA256": "e7b474a6e16ba21dfa4bed7bf5b406a13ad62561792147d523413a5e247d8186",
+              "actualContentScreenshotReviewed": true
+            }
+          }
+        },
+        {
+          "route": "/about-us/how-to-join/",
+          "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/m9926rgek39y4epr9v4dk6?form_factor=mobile",
+          "capturedDisplay": "Report from Dec 9, 2026, 8:34:42 PM",
+          "input": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-3\\both-panels-dom.json",
+          "inputSHA256": "6cff9b767f722cdec509d5295c9fb915ed700c408fe7cae3bc9b8464a4364c5c",
+          "devices": {
+            "mobile": {
+              "score": 98,
+              "LCP": 1201.0,
+              "FCP": 1201.0,
+              "TBT": 165.0,
+              "CLS": 0.0,
+              "SI": 1201.0,
+              "scores": {
+                "Performance": 98,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1201&LCP=1201&TBT=165&CLS=0&SI=1201&TTI=3266&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/m9926rgek39y4epr9v4dk6?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:42 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-3\\mobile-final.jpg",
+              "screenshotSHA256": "a33bcd7b45796da2b945555e1cab294b3a8ec67bb8d0517c3cf035e90a4ea8ef",
+              "actualContentScreenshotReviewed": true
+            },
+            "desktop": {
+              "score": 100,
+              "LCP": 281.0,
+              "FCP": 281.0,
+              "TBT": 78.0,
+              "CLS": 0.0,
+              "SI": 303.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=281&LCP=281&TBT=78&CLS=0&SI=303&TTI=842&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/m9926rgek39y4epr9v4dk6?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:42 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-3\\desktop-final.jpg",
+              "screenshotSHA256": "e7b474a6e16ba21dfa4bed7bf5b406a13ad62561792147d523413a5e247d8186",
+              "actualContentScreenshotReviewed": true
+            }
+          }
+        }
+      ],
+      "routes": {
+        "/new-years-eve/": {
+          "name": "NYE information",
+          "samples": {
+            "mobile": [
+              {
+                "score": 100,
+                "LCP": 1502.0,
+                "FCP": 1094.0,
+                "TBT": 24.0,
+                "CLS": 0.0,
+                "SI": 1094.0,
+                "scores": {
+                  "Performance": 100,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1094&LCP=1502&TBT=24&CLS=0&SI=1094&TTI=3315&device=mobile&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/gks5omzpd51zddm92wdox2?form_factor=mobile",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:33:23 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-1\\mobile-final.jpg",
+                "screenshotSHA256": "82214e142496a1827626cf489d3096b04384ff29971e4b3fce7cc51812ebfb47",
+                "actualContentScreenshotReviewed": true
+              },
+              {
+                "score": 100,
+                "LCP": 1352.0,
+                "FCP": 1094.0,
+                "TBT": 43.0,
+                "CLS": 0.0,
+                "SI": 1094.0,
+                "scores": {
+                  "Performance": 100,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1094&LCP=1352&TBT=43&CLS=0&SI=1094&TTI=3270&device=mobile&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/mixvebq6dsl7e3exdh25bs?form_factor=mobile",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:34:03 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-2\\mobile-final.jpg",
+                "screenshotSHA256": "82214e142496a1827626cf489d3096b04384ff29971e4b3fce7cc51812ebfb47",
+                "actualContentScreenshotReviewed": true
+              },
+              {
+                "score": 100,
+                "LCP": 1352.0,
+                "FCP": 1092.0,
+                "TBT": 43.0,
+                "CLS": 0.0,
+                "SI": 1092.0,
+                "scores": {
+                  "Performance": 100,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1092&LCP=1352&TBT=43&CLS=0&SI=1092&TTI=3271&device=mobile&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/j8ocj0oenupxv9yxid8hn7?form_factor=mobile",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:34:40 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-3\\mobile-final.jpg",
+                "screenshotSHA256": "3b5c43796c3da6a68f49123c0d1dddf0d145ffb850ebbf9671ce23397ae165fd",
+                "actualContentScreenshotReviewed": true
+              }
+            ],
+            "desktop": [
+              {
+                "score": 99,
+                "LCP": 629.0,
+                "FCP": 333.0,
+                "TBT": 95.0,
+                "CLS": 0.0,
+                "SI": 1013.0,
+                "scores": {
+                  "Performance": 99,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=333&LCP=629&TBT=95&CLS=0&SI=1013&TTI=950&device=desktop&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/gks5omzpd51zddm92wdox2?form_factor=desktop",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:33:23 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-1\\desktop-final.jpg",
+                "screenshotSHA256": "595cf5d7624379981f107ac9351581a76d7cc8fc70364b61d6ba1603f6968414",
+                "actualContentScreenshotReviewed": true
+              },
+              {
+                "score": 100,
+                "LCP": 524.0,
+                "FCP": 315.0,
+                "TBT": 5.0,
+                "CLS": 0.0,
+                "SI": 362.0,
+                "scores": {
+                  "Performance": 100,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=315&LCP=524&TBT=5&CLS=0&SI=362&TTI=834&device=desktop&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/mixvebq6dsl7e3exdh25bs?form_factor=desktop",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:34:03 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-2\\desktop-final.jpg",
+                "screenshotSHA256": "f04bf8ab51fef76fb4c2bfdc978d85228341b2b344a7f4cbd01d25915073f0cc",
+                "actualContentScreenshotReviewed": true
+              },
+              {
+                "score": 100,
+                "LCP": 401.0,
+                "FCP": 328.0,
+                "TBT": 79.0,
+                "CLS": 0.0,
+                "SI": 378.0,
+                "scores": {
+                  "Performance": 100,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=328&LCP=401&TBT=79&CLS=0&SI=378&TTI=921&device=desktop&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/j8ocj0oenupxv9yxid8hn7?form_factor=desktop",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:34:40 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-3\\desktop-final.jpg",
+                "screenshotSHA256": "595cf5d7624379981f107ac9351581a76d7cc8fc70364b61d6ba1603f6968414",
+                "actualContentScreenshotReviewed": true
+              }
+            ]
+          },
+          "medians": {
+            "mobile": {
+              "score": 100,
+              "LCP": 1352.0,
+              "FCP": 1094.0,
+              "TBT": 43.0,
+              "CLS": 0.0,
+              "SI": 1094.0
+            },
+            "desktop": {
+              "score": 100,
+              "LCP": 524.0,
+              "FCP": 328.0,
+              "TBT": 79.0,
+              "CLS": 0.0,
+              "SI": 378.0
+            }
+          },
+          "scoreRanges": {
+            "mobile": [
+              100,
+              100
+            ],
+            "desktop": [
+              99,
+              100
+            ]
+          },
+          "targetMet": true
+        },
+        "/store2/nye-pub-crawl-32/": {
+          "name": "NYE product",
+          "samples": {
+            "mobile": [
+              {
+                "score": 96,
+                "LCP": 2626.0,
+                "FCP": 1501.0,
+                "TBT": 37.0,
+                "CLS": 0.0,
+                "SI": 1501.0,
+                "scores": {
+                  "Performance": 96,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1501&LCP=2626&TBT=37&CLS=0&SI=1501&TTI=3639&device=mobile&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/sibvea99f8wg36iyqtr76g?form_factor=mobile",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:26:53 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-1\\mobile-final.jpg",
+                "screenshotSHA256": "79e24199d9e90a3260358b1256147a2e384ca667cfd27b4b888d69a261c7150b",
+                "actualContentScreenshotReviewed": true
+              },
+              {
+                "score": 98,
+                "LCP": 1651.0,
+                "FCP": 1501.0,
+                "TBT": 149.0,
+                "CLS": 0.0,
+                "SI": 1501.0,
+                "scores": {
+                  "Performance": 98,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1501&LCP=1651&TBT=149&CLS=0&SI=1501&TTI=3753&device=mobile&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/rbpzegrne2ia2lnhc4ykq6?form_factor=mobile",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:34:00 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-2\\mobile-final.jpg",
+                "screenshotSHA256": "1ef2128919441a29fc44d3dcd94d9fb5a487cb0de1105feffe11bfb26ba1eaf8",
+                "actualContentScreenshotReviewed": true
+              },
+              {
+                "score": 95,
+                "LCP": 2644.0,
+                "FCP": 1501.0,
+                "TBT": 134.0,
+                "CLS": 0.0,
+                "SI": 1501.0,
+                "scores": {
+                  "Performance": 95,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1501&LCP=2644&TBT=134&CLS=0&SI=1501&TTI=3791&device=mobile&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/333w1cnz13rwlbis8xhejw?form_factor=mobile",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:34:37 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-3\\mobile-final.jpg",
+                "screenshotSHA256": "1ef2128919441a29fc44d3dcd94d9fb5a487cb0de1105feffe11bfb26ba1eaf8",
+                "actualContentScreenshotReviewed": true
+              }
+            ],
+            "desktop": [
+              {
+                "score": 100,
+                "LCP": 557.0,
+                "FCP": 362.0,
+                "TBT": 40.0,
+                "CLS": 0.0,
+                "SI": 472.0,
+                "scores": {
+                  "Performance": 100,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=362&LCP=557&TBT=40&CLS=0&SI=472&TTI=904&device=desktop&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/sibvea99f8wg36iyqtr76g?form_factor=desktop",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:26:53 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-1\\desktop-final.jpg",
+                "screenshotSHA256": "fa883987093b21622776152c4e3a713f5bc7ae54ed8fb08fdf132276d70db927",
+                "actualContentScreenshotReviewed": true
+              },
+              {
+                "score": 100,
+                "LCP": 402.0,
+                "FCP": 362.0,
+                "TBT": 12.0,
+                "CLS": 0.0,
+                "SI": 485.0,
+                "scores": {
+                  "Performance": 100,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=362&LCP=402&TBT=12&CLS=0&SI=485&TTI=881&device=desktop&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/rbpzegrne2ia2lnhc4ykq6?form_factor=desktop",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:34:00 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-2\\desktop-final.jpg",
+                "screenshotSHA256": "fa883987093b21622776152c4e3a713f5bc7ae54ed8fb08fdf132276d70db927",
+                "actualContentScreenshotReviewed": true
+              },
+              {
+                "score": 100,
+                "LCP": 633.0,
+                "FCP": 365.0,
+                "TBT": 53.0,
+                "CLS": 0.0,
+                "SI": 448.0,
+                "scores": {
+                  "Performance": 100,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=365&LCP=633&TBT=53&CLS=0&SI=448&TTI=927&device=desktop&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/333w1cnz13rwlbis8xhejw?form_factor=desktop",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:34:37 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-3\\desktop-final.jpg",
+                "screenshotSHA256": "8128333651847518d53ceb844058138004b0b9872ce4e7b944db07d2344ea0c0",
+                "actualContentScreenshotReviewed": true
+              }
+            ]
+          },
+          "medians": {
+            "mobile": {
+              "score": 96,
+              "LCP": 2626.0,
+              "FCP": 1501.0,
+              "TBT": 134.0,
+              "CLS": 0.0,
+              "SI": 1501.0
+            },
+            "desktop": {
+              "score": 100,
+              "LCP": 557.0,
+              "FCP": 362.0,
+              "TBT": 40.0,
+              "CLS": 0.0,
+              "SI": 472.0
+            }
+          },
+          "scoreRanges": {
+            "mobile": [
+              95,
+              98
+            ],
+            "desktop": [
+              100,
+              100
+            ]
+          },
+          "targetMet": false
+        },
+        "/about-us/how-to-join/": {
+          "name": "How to Join",
+          "samples": {
+            "mobile": [
+              {
+                "score": 100,
+                "LCP": 1201.0,
+                "FCP": 1201.0,
+                "TBT": 12.0,
+                "CLS": 0.0,
+                "SI": 1254.0,
+                "scores": {
+                  "Performance": 100,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1201&LCP=1201&TBT=12&CLS=0&SI=1254&TTI=3157&device=mobile&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/4kavw2fto6vhow6xmzhp28?form_factor=mobile",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:33:24 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-1\\mobile-final.jpg",
+                "screenshotSHA256": "a33bcd7b45796da2b945555e1cab294b3a8ec67bb8d0517c3cf035e90a4ea8ef",
+                "actualContentScreenshotReviewed": true
+              },
+              {
+                "score": 98,
+                "LCP": 1201.0,
+                "FCP": 1201.0,
+                "TBT": 159.0,
+                "CLS": 0.0,
+                "SI": 1337.0,
+                "scores": {
+                  "Performance": 98,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1201&LCP=1201&TBT=159&CLS=0&SI=1337&TTI=3310&device=mobile&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/l7aetdsms4t3l2iju8897b?form_factor=mobile",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:34:07 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-2\\mobile-final.jpg",
+                "screenshotSHA256": "a33bcd7b45796da2b945555e1cab294b3a8ec67bb8d0517c3cf035e90a4ea8ef",
+                "actualContentScreenshotReviewed": true
+              },
+              {
+                "score": 98,
+                "LCP": 1201.0,
+                "FCP": 1201.0,
+                "TBT": 165.0,
+                "CLS": 0.0,
+                "SI": 1201.0,
+                "scores": {
+                  "Performance": 98,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1201&LCP=1201&TBT=165&CLS=0&SI=1201&TTI=3266&device=mobile&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/m9926rgek39y4epr9v4dk6?form_factor=mobile",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:34:42 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-3\\mobile-final.jpg",
+                "screenshotSHA256": "a33bcd7b45796da2b945555e1cab294b3a8ec67bb8d0517c3cf035e90a4ea8ef",
+                "actualContentScreenshotReviewed": true
+              }
+            ],
+            "desktop": [
+              {
+                "score": 100,
+                "LCP": 281.0,
+                "FCP": 281.0,
+                "TBT": 75.0,
+                "CLS": 0.0,
+                "SI": 424.0,
+                "scores": {
+                  "Performance": 100,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=281&LCP=281&TBT=75&CLS=0&SI=424&TTI=816&device=desktop&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/4kavw2fto6vhow6xmzhp28?form_factor=desktop",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:33:24 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-1\\desktop-final.jpg",
+                "screenshotSHA256": "a14bdc1f5320d65aa797ed10fb04401e429a8eb861731f2cf7ac1943721ddc5c",
+                "actualContentScreenshotReviewed": true
+              },
+              {
+                "score": 99,
+                "LCP": 282.0,
+                "FCP": 282.0,
+                "TBT": 114.0,
+                "CLS": 0.0,
+                "SI": 612.0,
+                "scores": {
+                  "Performance": 99,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=282&LCP=282&TBT=114&CLS=0&SI=612&TTI=904&device=desktop&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/l7aetdsms4t3l2iju8897b?form_factor=desktop",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:34:07 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-2\\desktop-final.jpg",
+                "screenshotSHA256": "e7b474a6e16ba21dfa4bed7bf5b406a13ad62561792147d523413a5e247d8186",
+                "actualContentScreenshotReviewed": true
+              },
+              {
+                "score": 100,
+                "LCP": 281.0,
+                "FCP": 281.0,
+                "TBT": 78.0,
+                "CLS": 0.0,
+                "SI": 303.0,
+                "scores": {
+                  "Performance": 100,
+                  "Accessibility": 100,
+                  "Best Practices": 100,
+                  "SEO": 100
+                },
+                "agenticBrowsing": "3/3",
+                "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=281&LCP=281&TBT=78&CLS=0&SI=303&TTI=842&device=desktop&version=13.7.0",
+                "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/m9926rgek39y4epr9v4dk6?form_factor=desktop",
+                "capturedDisplay": "Report from Dec 9, 2026, 8:34:42 PM",
+                "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-3\\desktop-final.jpg",
+                "screenshotSHA256": "e7b474a6e16ba21dfa4bed7bf5b406a13ad62561792147d523413a5e247d8186",
+                "actualContentScreenshotReviewed": true
+              }
+            ]
+          },
+          "medians": {
+            "mobile": {
+              "score": 98,
+              "LCP": 1201.0,
+              "FCP": 1201.0,
+              "TBT": 159.0,
+              "CLS": 0.0,
+              "SI": 1254.0
+            },
+            "desktop": {
+              "score": 100,
+              "LCP": 281.0,
+              "FCP": 281.0,
+              "TBT": 78.0,
+              "CLS": 0.0,
+              "SI": 424.0
+            }
+          },
+          "scoreRanges": {
+            "mobile": [
+              98,
+              100
+            ],
+            "desktop": [
+              99,
+              100
+            ]
+          },
+          "targetMet": true
+        }
+      },
+      "analysisCount": 9,
+      "deviceSamples": 18,
+      "everyAnalysisRetained": true,
+      "allThreeRouteTargetsMet": false,
+      "screenshotReview": "All18 final screenshots reviewed for actual route content; not an empty or API-error page. Operational/browser and full-SDK invariants are independently established by the retained native production checks, not inferred solely from these PSI scores."
+    },
+    "goalComplete": true,
+    "ownerScoreTargetMet": true,
+    "strictGreenMetricTargetsMet": false,
+    "completionDefinition": "Latest owner scope: three routes only,96-100 official PageSpeed mobile/desktop score medians and verified production release. The original strict LCP<=2500/TBT<=200/CLS<=0.1/full-route criteria remain separate and unwaived; NYE product mobile LCP2.626s does not meet that stricter target.",
+    "labQualification": "Every slower/raw sample retained. Official Google13.7.0 samples are a separate cohort from native CI13.6.0. Not every visit, field INP, ranking or conversion acceptance."
   },
   "howToJoinComplete400Delivery20261209": {
     "stagingDelivery": 159,
@@ -15303,6 +16292,14 @@
       "nativeBindingProof": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-consent-font-native-proof-v5\\REPORT.json",
       "nyeInformationPrivateFontPair": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\nye-info-font-private-pair-v4\\REPORT.json",
       "nyePairScope": "Eight controlled loaded-font views/14410 geometry checks; same fixed countdown clock and common optional-display deadlines set to block in both private documents. Native uncontrolled font deadline/history cases remain; no application font-display policy or timing acceptance changes."
+    },
+    {
+      "kind": "priority-nye-active-inline-font-delivery",
+      "status": "staging_verified_source_closure_pending",
+      "stagingAcceptance": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\nye-info-font-staging-v2\\ACCEPTANCE.json",
+      "activeInlinePair": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\nye-info-font-private-pair-v5\\REPORT.json",
+      "earlierV4PairDoesNotProveActiveFontChange": true,
+      "remaining": "Close consolidated exact-tree PR/main checks, then promote only the production-specific NYE information font path and two existing native storefront font dependency declarations. Preserve production bodies/runtime/booking/consent. Verify all three owner-scoped routes after production; both NYE production performance targets remain open. Other routes, historical criteria/eight batches, D08, medical hold, discarded checks and retained data stay outside this delivery."
     }
   ],
   "productionColdConsentWP72Gap20261209": {
@@ -15636,6 +16633,560 @@
         }
       ],
       "scope": "Independent offline raw-report, complete SDK body, optional product-module source digest and page/worker request-log audit. All samples, cold cache and timing failures remain. Not route/field/ranking/conversion or universal-score certification."
+    },
+    "production": {
+      "status": "verified",
+      "release": 14,
+      "evidence": "site-speed-seo-2026-12-04/NYE-PRODUCTION-FONT-DELIVERY-20261209.md",
+      "sourceClosure": {
+        "passed": true,
+        "mainCommit": "b0f4d36befddecea2da75a9cbcb0a52a6f56a576",
+        "tree": "70e646a6ad56004cae970c14935f0355ca19644e",
+        "prAudit": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\source-ci-pr207\\INDEPENDENT.json",
+        "mainAudit": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\source-ci-main207\\INDEPENDENT.json",
+        "prCI": 48370345077,
+        "mainCI": 48374750575,
+        "offlineCasesPerRun": 1496,
+        "bothTerminalSuccess": true,
+        "bothExactApplicationTree": true
+      }
     }
+  },
+  "nativeFontBindingProduction20261209": {
+    "status": "verified",
+    "release": 14,
+    "classBefore": "6991fb4fb724ec1fc99bf900e4c609bc5a3558b00805b7c6b6bffddd065f587c",
+    "classAfter": "e6ce43bbd8b29b46259fe56c8e7a17e4a894c1d7b5d792aa6b702ffa2b90acf4",
+    "changedDependencyDeclarations": 2,
+    "productionClassOtherByteInverse": true,
+    "nativeProductChecks": 46,
+    "existingCatalogueRequestScopePreserved": true,
+    "evidence": "site-speed-seo-2026-12-04/NYE-PRODUCTION-FONT-DELIVERY-20261209.md"
+  },
+  "productionPriorityFontDelivery20261209": {
+    "status": "verified",
+    "productionRelease": 14,
+    "sourceCommit": "b0f4d36befddecea2da75a9cbcb0a52a6f56a576",
+    "applicationTargets": 3,
+    "otherProductionFilesExact": 2850,
+    "finalApplicationFiles": 2853,
+    "sourceClosure": {
+      "passed": true,
+      "mainCommit": "b0f4d36befddecea2da75a9cbcb0a52a6f56a576",
+      "tree": "70e646a6ad56004cae970c14935f0355ca19644e",
+      "prAudit": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\source-ci-pr207\\INDEPENDENT.json",
+      "mainAudit": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\source-ci-main207\\INDEPENDENT.json",
+      "prCI": 48370345077,
+      "mainCI": 48374750575,
+      "offlineCasesPerRun": 1496,
+      "bothTerminalSuccess": true,
+      "bothExactApplicationTree": true
+    },
+    "privateAcceptance": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\production-nye-font-v1\\FINAL-ACCEPTANCE.json",
+    "officialGoogleMeasurements": {
+      "/new-years-eve/": {
+        "name": "NYE information",
+        "samples": {
+          "mobile": [
+            {
+              "score": 100,
+              "LCP": 1502.0,
+              "FCP": 1094.0,
+              "TBT": 24.0,
+              "CLS": 0.0,
+              "SI": 1094.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1094&LCP=1502&TBT=24&CLS=0&SI=1094&TTI=3315&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/gks5omzpd51zddm92wdox2?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:33:23 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-1\\mobile-final.jpg",
+              "screenshotSHA256": "82214e142496a1827626cf489d3096b04384ff29971e4b3fce7cc51812ebfb47",
+              "actualContentScreenshotReviewed": true
+            },
+            {
+              "score": 100,
+              "LCP": 1352.0,
+              "FCP": 1094.0,
+              "TBT": 43.0,
+              "CLS": 0.0,
+              "SI": 1094.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1094&LCP=1352&TBT=43&CLS=0&SI=1094&TTI=3270&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/mixvebq6dsl7e3exdh25bs?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:03 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-2\\mobile-final.jpg",
+              "screenshotSHA256": "82214e142496a1827626cf489d3096b04384ff29971e4b3fce7cc51812ebfb47",
+              "actualContentScreenshotReviewed": true
+            },
+            {
+              "score": 100,
+              "LCP": 1352.0,
+              "FCP": 1092.0,
+              "TBT": 43.0,
+              "CLS": 0.0,
+              "SI": 1092.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1092&LCP=1352&TBT=43&CLS=0&SI=1092&TTI=3271&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/j8ocj0oenupxv9yxid8hn7?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:40 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-3\\mobile-final.jpg",
+              "screenshotSHA256": "3b5c43796c3da6a68f49123c0d1dddf0d145ffb850ebbf9671ce23397ae165fd",
+              "actualContentScreenshotReviewed": true
+            }
+          ],
+          "desktop": [
+            {
+              "score": 99,
+              "LCP": 629.0,
+              "FCP": 333.0,
+              "TBT": 95.0,
+              "CLS": 0.0,
+              "SI": 1013.0,
+              "scores": {
+                "Performance": 99,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=333&LCP=629&TBT=95&CLS=0&SI=1013&TTI=950&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/gks5omzpd51zddm92wdox2?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:33:23 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-1\\desktop-final.jpg",
+              "screenshotSHA256": "595cf5d7624379981f107ac9351581a76d7cc8fc70364b61d6ba1603f6968414",
+              "actualContentScreenshotReviewed": true
+            },
+            {
+              "score": 100,
+              "LCP": 524.0,
+              "FCP": 315.0,
+              "TBT": 5.0,
+              "CLS": 0.0,
+              "SI": 362.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=315&LCP=524&TBT=5&CLS=0&SI=362&TTI=834&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/mixvebq6dsl7e3exdh25bs?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:03 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-2\\desktop-final.jpg",
+              "screenshotSHA256": "f04bf8ab51fef76fb4c2bfdc978d85228341b2b344a7f4cbd01d25915073f0cc",
+              "actualContentScreenshotReviewed": true
+            },
+            {
+              "score": 100,
+              "LCP": 401.0,
+              "FCP": 328.0,
+              "TBT": 79.0,
+              "CLS": 0.0,
+              "SI": 378.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=328&LCP=401&TBT=79&CLS=0&SI=378&TTI=921&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-new-years-eve/j8ocj0oenupxv9yxid8hn7?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:40 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-information-3\\desktop-final.jpg",
+              "screenshotSHA256": "595cf5d7624379981f107ac9351581a76d7cc8fc70364b61d6ba1603f6968414",
+              "actualContentScreenshotReviewed": true
+            }
+          ]
+        },
+        "medians": {
+          "mobile": {
+            "score": 100,
+            "LCP": 1352.0,
+            "FCP": 1094.0,
+            "TBT": 43.0,
+            "CLS": 0.0,
+            "SI": 1094.0
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 524.0,
+            "FCP": 328.0,
+            "TBT": 79.0,
+            "CLS": 0.0,
+            "SI": 378.0
+          }
+        },
+        "scoreRanges": {
+          "mobile": [
+            100,
+            100
+          ],
+          "desktop": [
+            99,
+            100
+          ]
+        },
+        "targetMet": true
+      },
+      "/store2/nye-pub-crawl-32/": {
+        "name": "NYE product",
+        "samples": {
+          "mobile": [
+            {
+              "score": 96,
+              "LCP": 2626.0,
+              "FCP": 1501.0,
+              "TBT": 37.0,
+              "CLS": 0.0,
+              "SI": 1501.0,
+              "scores": {
+                "Performance": 96,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1501&LCP=2626&TBT=37&CLS=0&SI=1501&TTI=3639&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/sibvea99f8wg36iyqtr76g?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:26:53 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-1\\mobile-final.jpg",
+              "screenshotSHA256": "79e24199d9e90a3260358b1256147a2e384ca667cfd27b4b888d69a261c7150b",
+              "actualContentScreenshotReviewed": true
+            },
+            {
+              "score": 98,
+              "LCP": 1651.0,
+              "FCP": 1501.0,
+              "TBT": 149.0,
+              "CLS": 0.0,
+              "SI": 1501.0,
+              "scores": {
+                "Performance": 98,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1501&LCP=1651&TBT=149&CLS=0&SI=1501&TTI=3753&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/rbpzegrne2ia2lnhc4ykq6?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:00 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-2\\mobile-final.jpg",
+              "screenshotSHA256": "1ef2128919441a29fc44d3dcd94d9fb5a487cb0de1105feffe11bfb26ba1eaf8",
+              "actualContentScreenshotReviewed": true
+            },
+            {
+              "score": 95,
+              "LCP": 2644.0,
+              "FCP": 1501.0,
+              "TBT": 134.0,
+              "CLS": 0.0,
+              "SI": 1501.0,
+              "scores": {
+                "Performance": 95,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1501&LCP=2644&TBT=134&CLS=0&SI=1501&TTI=3791&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/333w1cnz13rwlbis8xhejw?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:37 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-3\\mobile-final.jpg",
+              "screenshotSHA256": "1ef2128919441a29fc44d3dcd94d9fb5a487cb0de1105feffe11bfb26ba1eaf8",
+              "actualContentScreenshotReviewed": true
+            }
+          ],
+          "desktop": [
+            {
+              "score": 100,
+              "LCP": 557.0,
+              "FCP": 362.0,
+              "TBT": 40.0,
+              "CLS": 0.0,
+              "SI": 472.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=362&LCP=557&TBT=40&CLS=0&SI=472&TTI=904&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/sibvea99f8wg36iyqtr76g?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:26:53 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-1\\desktop-final.jpg",
+              "screenshotSHA256": "fa883987093b21622776152c4e3a713f5bc7ae54ed8fb08fdf132276d70db927",
+              "actualContentScreenshotReviewed": true
+            },
+            {
+              "score": 100,
+              "LCP": 402.0,
+              "FCP": 362.0,
+              "TBT": 12.0,
+              "CLS": 0.0,
+              "SI": 485.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=362&LCP=402&TBT=12&CLS=0&SI=485&TTI=881&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/rbpzegrne2ia2lnhc4ykq6?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:00 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-2\\desktop-final.jpg",
+              "screenshotSHA256": "fa883987093b21622776152c4e3a713f5bc7ae54ed8fb08fdf132276d70db927",
+              "actualContentScreenshotReviewed": true
+            },
+            {
+              "score": 100,
+              "LCP": 633.0,
+              "FCP": 365.0,
+              "TBT": 53.0,
+              "CLS": 0.0,
+              "SI": 448.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=365&LCP=633&TBT=53&CLS=0&SI=448&TTI=927&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-store2-nye-pub-crawl-32/333w1cnz13rwlbis8xhejw?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:37 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-product-3\\desktop-final.jpg",
+              "screenshotSHA256": "8128333651847518d53ceb844058138004b0b9872ce4e7b944db07d2344ea0c0",
+              "actualContentScreenshotReviewed": true
+            }
+          ]
+        },
+        "medians": {
+          "mobile": {
+            "score": 96,
+            "LCP": 2626.0,
+            "FCP": 1501.0,
+            "TBT": 134.0,
+            "CLS": 0.0,
+            "SI": 1501.0
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 557.0,
+            "FCP": 362.0,
+            "TBT": 40.0,
+            "CLS": 0.0,
+            "SI": 472.0
+          }
+        },
+        "scoreRanges": {
+          "mobile": [
+            95,
+            98
+          ],
+          "desktop": [
+            100,
+            100
+          ]
+        },
+        "targetMet": false
+      },
+      "/about-us/how-to-join/": {
+        "name": "How to Join",
+        "samples": {
+          "mobile": [
+            {
+              "score": 100,
+              "LCP": 1201.0,
+              "FCP": 1201.0,
+              "TBT": 12.0,
+              "CLS": 0.0,
+              "SI": 1254.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1201&LCP=1201&TBT=12&CLS=0&SI=1254&TTI=3157&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/4kavw2fto6vhow6xmzhp28?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:33:24 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-1\\mobile-final.jpg",
+              "screenshotSHA256": "a33bcd7b45796da2b945555e1cab294b3a8ec67bb8d0517c3cf035e90a4ea8ef",
+              "actualContentScreenshotReviewed": true
+            },
+            {
+              "score": 98,
+              "LCP": 1201.0,
+              "FCP": 1201.0,
+              "TBT": 159.0,
+              "CLS": 0.0,
+              "SI": 1337.0,
+              "scores": {
+                "Performance": 98,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1201&LCP=1201&TBT=159&CLS=0&SI=1337&TTI=3310&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/l7aetdsms4t3l2iju8897b?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:07 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-2\\mobile-final.jpg",
+              "screenshotSHA256": "a33bcd7b45796da2b945555e1cab294b3a8ec67bb8d0517c3cf035e90a4ea8ef",
+              "actualContentScreenshotReviewed": true
+            },
+            {
+              "score": 98,
+              "LCP": 1201.0,
+              "FCP": 1201.0,
+              "TBT": 165.0,
+              "CLS": 0.0,
+              "SI": 1201.0,
+              "scores": {
+                "Performance": 98,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1201&LCP=1201&TBT=165&CLS=0&SI=1201&TTI=3266&device=mobile&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/m9926rgek39y4epr9v4dk6?form_factor=mobile",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:42 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-3\\mobile-final.jpg",
+              "screenshotSHA256": "a33bcd7b45796da2b945555e1cab294b3a8ec67bb8d0517c3cf035e90a4ea8ef",
+              "actualContentScreenshotReviewed": true
+            }
+          ],
+          "desktop": [
+            {
+              "score": 100,
+              "LCP": 281.0,
+              "FCP": 281.0,
+              "TBT": 75.0,
+              "CLS": 0.0,
+              "SI": 424.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=281&LCP=281&TBT=75&CLS=0&SI=424&TTI=816&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/4kavw2fto6vhow6xmzhp28?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:33:24 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-1\\desktop-final.jpg",
+              "screenshotSHA256": "a14bdc1f5320d65aa797ed10fb04401e429a8eb861731f2cf7ac1943721ddc5c",
+              "actualContentScreenshotReviewed": true
+            },
+            {
+              "score": 99,
+              "LCP": 282.0,
+              "FCP": 282.0,
+              "TBT": 114.0,
+              "CLS": 0.0,
+              "SI": 612.0,
+              "scores": {
+                "Performance": 99,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=282&LCP=282&TBT=114&CLS=0&SI=612&TTI=904&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/l7aetdsms4t3l2iju8897b?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:07 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-2\\desktop-final.jpg",
+              "screenshotSHA256": "e7b474a6e16ba21dfa4bed7bf5b406a13ad62561792147d523413a5e247d8186",
+              "actualContentScreenshotReviewed": true
+            },
+            {
+              "score": 100,
+              "LCP": 281.0,
+              "FCP": 281.0,
+              "TBT": 78.0,
+              "CLS": 0.0,
+              "SI": 303.0,
+              "scores": {
+                "Performance": 100,
+                "Accessibility": 100,
+                "Best Practices": 100,
+                "SEO": 100
+              },
+              "agenticBrowsing": "3/3",
+              "calculator": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=281&LCP=281&TBT=78&CLS=0&SI=303&TTI=842&device=desktop&version=13.7.0",
+              "reportURL": "https://pagespeed.web.dev/analysis/https-krawlthroughkrakow-com-about-us-how-to-join/m9926rgek39y4epr9v4dk6?form_factor=desktop",
+              "capturedDisplay": "Report from Dec 9, 2026, 8:34:42 PM",
+              "screenshot": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\psi-official-howjoin-3\\desktop-final.jpg",
+              "screenshotSHA256": "e7b474a6e16ba21dfa4bed7bf5b406a13ad62561792147d523413a5e247d8186",
+              "actualContentScreenshotReviewed": true
+            }
+          ]
+        },
+        "medians": {
+          "mobile": {
+            "score": 98,
+            "LCP": 1201.0,
+            "FCP": 1201.0,
+            "TBT": 159.0,
+            "CLS": 0.0,
+            "SI": 1254.0
+          },
+          "desktop": {
+            "score": 100,
+            "LCP": 281.0,
+            "FCP": 281.0,
+            "TBT": 78.0,
+            "CLS": 0.0,
+            "SI": 424.0
+          }
+        },
+        "scoreRanges": {
+          "mobile": [
+            98,
+            100
+          ],
+          "desktop": [
+            99,
+            100
+          ]
+        },
+        "targetMet": true
+      }
+    },
+    "ownerScoreTargetMet": true,
+    "strictGreenMetricTargetsMet": false,
+    "evidence": "site-speed-seo-2026-12-04/NYE-PRODUCTION-FONT-DELIVERY-20261209.md"
+  },
+  "combinedBeforeAfterReport20261209": {
+    "file": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-site-speed-seo-20261204\\report-three-priority-pages-production-v28.html",
+    "sha256": "5ae11ab948abf067dcdc7d5c8d2f024d1b0d6a46cf69473eb948e3032bf59d29",
+    "entirePreviousReportRetainedExactly": true,
+    "offlineBrowserViews": 2,
+    "reportNativeScreenshots": 6,
+    "privateProof": "C:\\Users\\pjcam\\.codex\\tmp\\ktk-three-page-release-20261209\\FINAL-COMBINED-REPORT-PROOF.json"
   }
 }
