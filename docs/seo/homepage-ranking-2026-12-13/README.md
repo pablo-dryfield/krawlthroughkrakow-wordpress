@@ -1,5 +1,9 @@
 # Homepage search relevance and internal links
 
+Status: verified in production, 13 December 2026. See the [production release receipt](PRODUCTION-DELIVERY.md) for the three-file package, retained original loader, live verification and rollback evidence. The following staging record is historical; its production-unchanged statements describe that earlier phase.
+
+## Earlier staging delivery161 - 13 December 2026
+
 Status: verified on staging, 13 December 2026. Production is unchanged.
 
 Staging delivery161 verifies the owner-selected homepage title "Best Krakow Pub Crawl - Every Night at 9 PM | Krawl Through Krakow" (an en dash is served), its factual description and two contextual homepage links using the existing About Us/FAQ words. Five existing application files change; all2869 other staging files and2853 production files remain exact. Selected state, API/key/receiver identities and prior receipts verify through the final readback. The116-page build/2320 checks,2107 actual PHP checks,9 optimized homepage contracts and16 SEO/reading contracts pass. Eighteen normal HTTP reads/nine warmed HITs, six phone/desktop preservation views and four actual keyboard-focus/Enter navigation views pass. Browser writes/collection are blocked; this does not certify new provider events. Exact metadata/link inverses preserve all approved body words, imagery, forms, booking, consent and Ads scripts. Optimized CSS/JS/font outputs remain byte-exact. One bounded native refresh retains six original indexes; three disjoint edge requests cover48 exact staging slash/www/device objects. All helpers are removed and31 CRC-verified archive members remain. No production application, explicit database, real-message/order/conversion or account/rule change occurs.

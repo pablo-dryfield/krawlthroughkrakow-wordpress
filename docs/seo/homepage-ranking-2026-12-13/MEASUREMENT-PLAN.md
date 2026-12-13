@@ -1,6 +1,6 @@
 # Homepage ranking and click observation
 
-Preparation date: 13 December 2026. There is no new production launch date yet. Do not label post-staging measurements as the effect of this candidate: staging is noindex.
+Production launch: **13 December 2026, 15:29:15 Warsaw** (14:29:15 UTC), independently verified at15:35:13. See the [production receipt](PRODUCTION-DELIVERY.md) for source and payload hashes. Staging remains noindex; only the separately verified production launch starts this observation window.
 
 ## Fixed baseline
 
@@ -9,11 +9,11 @@ Preparation date: 13 December 2026. There is no new production launch date yet. 
 - Latest finalized date at collection: 11 December. Exclude 12–13 December from final-period claims.
 - The homepage is indexed with matching declared/Google canonical. URL inspection's latest recorded crawl was 4 December 2026; it does not prove that Google has processed later changes.
 
-## After a separately verified production launch
+## Post-launch observation
 
-Record the exact deployment timestamp, source commit, metadata/link payload identities and any subsequent material changes. Capture a new complete pre-launch baseline at that time rather than freezing today's rolling dates indefinitely.
+The same-day pre-launch Search Console export was captured at12:51 UTC, before publishing. Retain all original exports and the latest-finalized-date qualification from that capture; it is not post-launch evidence. Source commit is `cdf6104b2febbd386d7dc13a953fb0a921dac40c`; exact metadata/link payload identities and launch time are in the production receipt. Record any subsequent material change and refresh complete finalized comparable periods at each review.
 
-Review complete finalized seven-day windows weekly. Compare at four weeks and six weeks after launch using equal-duration windows with the same weekday composition where possible. Exact calendar dates depend on that real launch date. This document creates no new scheduled task or indexing request; the existing read-only Search Console monitoring remains separate.
+Review complete finalized seven-day windows weekly. Compare at four weeks and six weeks after launch using equal-duration windows with the same weekday composition where possible. The four-week date is **10 January 2027** and the six-week date is **24 January 2027**; use only the complete finalized dates available when each review is performed. This document creates no new scheduled task or indexing request; the existing read-only Search Console monitoring remains separate.
 
 Track these main commercial queries individually: `krakow pub crawl`, `pub crawl krakow`, `krakow bar crawl`, `bar crawl krakow`, and branded `krawl through krakow`. Keep broad nightlife queries separate from booking intent. Report all observed countries; show Poland/UK and mobile/desktop separately when sample sizes support it, while retaining small/unmatched cohorts.
 
