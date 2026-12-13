@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-09T12:41:55.285Z",
+  "checkedAt": "2026-12-13T13:11:11.313Z",
   "routes": 116,
   "passed": 2320,
   "total": 2320,
   "payloadChecksums": {
     "ktk-code-pages-assets/content/.htaccess": "b839261c1ee52349560b726218f0bc9cb1afee95e07e9d50f95919d5e8e6cdf2",
-    "ktk-code-pages-assets/content/about-us.html": "c0f332b948495f496bf5dc9199d803c8ce8874e47bec44076fd166db1cb35096",
+    "ktk-code-pages-assets/content/about-us.html": "192a0f34ab162260a92678a2bbe35de8e66fdd15824eba2201ffa394ac10091c",
     "ktk-code-pages-assets/content/archive-author-dpbowman-page-2.html": "f262a962fef2cc4074cf4864e0695cb7cbbc942b4a7e80c6496cd5317b213831",
     "ktk-code-pages-assets/content/archive-author-dpbowman-page-3.html": "5319100e88847c0fe6de48e458eaae4ac92c6b9447d6537dc7f7778cac3117f6",
     "ktk-code-pages-assets/content/archive-author-dpbowman-page-4.html": "9ed3780bf9e2fef388bb3e1da6a3448268c3d4c1cc5c17b9f5d7f4d159c354f2",
@@ -47,7 +47,7 @@
     "ktk-code-pages-assets/content/archive-tag-why-choose-us.html": "5d9413741e4a6c43b2847a617dc8df9209f87dbf897fe073e2dadc1c60c56311",
     "ktk-code-pages-assets/content/blog.html": "95b563e1466e4fa5e325d8859224c5f8d2f49abf051782f95c99db6dbcf02351",
     "ktk-code-pages-assets/content/contact.html": "31c53eeb7bc99933b996f666fb9947f88c9887f9af81a0d4f65aab3bec44a8c0",
-    "ktk-code-pages-assets/content/faqs.html": "2479564b9f3bdc92ffd3e3185fe8c700955069cd6565c91aed01938e01dc7f35",
+    "ktk-code-pages-assets/content/faqs.html": "c044dab03563435bd27eafbea7de9c7c62a2bc3a1a97174350ab4c56b9044f9c",
     "ktk-code-pages-assets/content/gallery.html": "aea960bc95a8740aaabec1c5ef141262b48074ce389a7e5a3a6f736d0eeb9996",
     "ktk-code-pages-assets/content/how-to-join.html": "fee36b073476b73b671718ddb5cfb0a373f67bd4febb64acf9961879d48c753d",
     "ktk-code-pages-assets/content/krakow-hen-do.html": "23f125205c74b4b4debf1f69c64f28e769126ee879ee04ac5cc1db85e559ba41",
@@ -1611,6 +1611,7 @@
     "ktk-code-pages-assets/media/nye-photo-9097-980-0e344be79a7a.webp": "0e344be79a7a50234dfe7fbe9995b288198ad04dc8bf930b66a2666c6e7d7d7f",
     "ktk-code-pages-assets/media/nye-photo-9097-980-8f67dc65c5a3.avif": "8f67dc65c5a32e6488c5c0b86c3ff7e2f8b3b13aeab7ac87e6be35a599c491d2",
     "ktk-code-pages-assets/nojs-navigation.php": "b27d9838df64a1d3ec3a5161099a616dac1de65b8029997ea6e7f260c2fddcf7",
+    "ktk-code-pages-assets/nye-information-fonts.json": "617a2e58d390fc2dd94ad425a3865acfd0d8026a5e19937f63516b0a52ba5da2",
     "ktk-code-pages-assets/nye-inline-styles.php": "4d83355b867b7048c1ff49b1703ee1aca192b5ba74a5b286a0b130e2a3faf583",
     "ktk-code-pages-assets/pages/.htaccess": "b839261c1ee52349560b726218f0bc9cb1afee95e07e9d50f95919d5e8e6cdf2",
     "ktk-code-pages-assets/pages/about-us.php": "4258745efe761d0ffaf8681b3e7a8b393ff9750ef323e50f13d5070b788fdb1f",
@@ -2190,7 +2191,7 @@
     "ktk-code-pages-assets/styles/how-to-join-passion-400-bb49e67cc03b.css": "bb49e67cc03b83995f74fa6a9393adaa00e12733721d92e46ae5522167588439",
     "ktk-code-pages-assets/styles/nye-deferred-8729caa37ab5ddd21bde.css": "8729caa37ab5ddd21bde535feedfac7e545f7a61cdab463c1bb54719b5ff358d",
     "ktk-code-pages-assets/variable-fonts.php": "a652d16a1c9aeba8401dd5751e05e986df1231a4a0be8f35417dd51e6de540b3",
-    "ktk-code-pages.php": "8611e9015eda4aeaa6edcb9e6fbab5d7ab85c70422b742f1692db5a883e7def9"
+    "ktk-code-pages.php": "3772eaa67f406a8b227e8488fca0778852adcf622e438c27ac466ce4a8c691c0"
   },
   "checks": [
     {

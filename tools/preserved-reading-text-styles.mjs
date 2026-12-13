@@ -10,7 +10,7 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ".et_pb_text_7 .et_pb_text_inner",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "c0f332b948495f496bf5dc9199d803c8ce8874e47bec44076fd166db1cb35096"
+    "bodySHA256": "192a0f34ab162260a92678a2bbe35de8e66fdd15824eba2201ffa394ac10091c"
   },
   {
     "key": "blog",

@@ -63,12 +63,15 @@ require_once __DIR__ . '/ktk-homepage-assets/tag-loading.php';
 require_once __DIR__ . '/ktk-homepage-assets/hero.php';
 require_once __DIR__ . '/ktk-homepage-assets/parity-seasonal-content.php';
 require_once __DIR__ . '/ktk-homepage-assets/nojs-navigation.php';
+if ( is_file( __DIR__ . '/ktk-homepage-assets/performance-delivery.php' ) ) {
+    try { require_once __DIR__ . '/ktk-homepage-assets/performance-delivery.php'; } catch ( Throwable $error ) { /* Keep the original loader. */ }
+}
 add_action( 'init', function () { add_shortcode( 'ktk_homepage', 'ktk_homepage_static_body' ); }, 20 );
 
 function ktk_homepage_metadata() {
     $url = home_url( '/' );
-    $title = 'Krawl Through Krakow | Best Pub Crawl in Krakow';
-    $description = 'Meet new people on a Krakow pub crawl with one hour of open bar, VIP entry to 4-5 bars and clubs, local guides and a photographer. Starts at 9 PM. 120 PLN.';
+    $title = 'Best Krakow Pub Crawl – Every Night at 9 PM | Krawl Through Krakow';
+    $description = 'Join our Krakow pub crawl at 9 PM every night. One hour of unlimited drinks, VIP club entry, local guides and a photographer. Tickets: 120 PLN.';
     $image = ktk_homepage_asset( 'hero-1600.webp' );
     $schema = array( '@context' => 'https://schema.org', '@graph' => array(
         array( '@type' => 'Organization', '@id' => $url . '#organization', 'name' => 'Krawl Through Krakow',

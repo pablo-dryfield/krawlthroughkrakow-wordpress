@@ -13,6 +13,7 @@ import {codePageDescription, validateSeoRoutes} from './code-pages-seo.mjs';
 import {reviseSemanticHeadings} from './semantic-headings.mjs';
 import {buildCodePageSchema,codePageSchemaFacts} from './code-pages-schema.mjs';
 import {reviseContextualLinks} from './contextual-links.mjs';
+import {reviseHomepageRankingLinks} from './homepage-ranking-links.mjs';
 import {loadNightlifeEditorial,reviseNightlifeEditorial} from './nightlife-editorial.mjs';
 import {loadBudgetEditorial,reviseBudgetEditorial} from './budget-editorial.mjs';
 import {loadJazzEditorial,reviseJazzEditorial} from './jazz-editorial.mjs';
@@ -184,6 +185,7 @@ async function facts(html,revision){
   await page.evaluate(()=>document.querySelectorAll('#main-content .mejs-controls,#main-content .mejs-layers').forEach(n=>n.remove()));
   await page.evaluate(reviseProductionBlogCopy,{key:revision.key,revision:productionBlogCopy.find(row=>row.key===revision.key),sourceReference:true});
   await page.evaluate(reviseNonBlogOwnerCopy,{key:revision.key,revision:nonBlogOwnerCopy.find(row=>row.key===revision.key)});
+  await page.evaluate(reviseHomepageRankingLinks,{key:revision.key});
   await rewriteProductBookingFragments(page);
   await rewriteOwnedSnapshotLinks(page);
  }
