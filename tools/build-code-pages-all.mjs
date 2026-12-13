@@ -22,6 +22,7 @@ import {buildContentAccessibilityStyles} from './content-accessibility-styles.mj
 import {buildSliderMotionStyles} from './slider-motion-styles.mjs';
 import {loadReviewedImageDescriptions} from './content-image-descriptions.mjs';
 import {reviseContextualLinks} from './contextual-links.mjs';
+import {reviseHomepageRankingLinks} from './homepage-ranking-links.mjs';
 import {loadNightlifeEditorial,reviseNightlifeEditorial} from './nightlife-editorial.mjs';
 import {loadBudgetEditorial,reviseBudgetEditorial} from './budget-editorial.mjs';
 import {loadJazzEditorial,reviseJazzEditorial} from './jazz-editorial.mjs';
@@ -462,6 +463,8 @@ try {
       }
       const ownerCopy=await page.evaluate(reviseNonBlogOwnerCopy,{key:route.key,revision:nonBlogOwnerCopy.find(row=>row.key===route.key)});
       if(ownerCopy.length){contentRevisions.push(...ownerCopy);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
+      const homepageLinks=await page.evaluate(reviseHomepageRankingLinks,{key:route.key});
+      if(homepageLinks.length){contentRevisions.push(...homepageLinks);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
       bookingRevisions.push(...await rewriteProductBookingFragments(page));
       const snapshotLinks=await rewriteOwnedSnapshotLinks(page);
       if(snapshotLinks.length){contentRevisions.push(...snapshotLinks.map(row=>({type:'owned-snapshot-link',...row})));report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}

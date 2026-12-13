@@ -15,7 +15,7 @@ const marker='__KTK_MU_BASE__';
 // which selects its 400 face. Keep both Unicode ranges and all original faces.
 // Copy changes must be reviewed before regenerating this font selection.
 const reviewedFontSources={
- 'ktk-homepage-shortcode.php':'c56a5e0d72ca06295144ff42470af38d8a8f8a38a045b15f3dcb30ef809892fc',
+ 'ktk-homepage-shortcode.php':'6b68b8708eae91329dce031c0e89d99741a32cb8c7d4e127b74419bd14a0378d',
  'ktk-homepage-assets/parity-seasonal-content.php':'e050e78df680b5256be16d5c788d39f378f00cc935020a7f79a139d1c52781c9',
  'ktk-homepage-assets/hero.php':'869a44ffc08d65ed2573737f5195b8c946dd8b6df5751ab5af086e9fcb1aecc8',
  'ktk-homepage-assets/reviews.php':'56e3f3e6b1fcdc6c4270756698056e2e1f3cfec81403bdcd8db66baa22581b98',
