@@ -70,7 +70,7 @@ add_action( 'init', function () { add_shortcode( 'ktk_homepage', 'ktk_homepage_s
 
 function ktk_homepage_metadata() {
     $url = home_url( '/' );
-    $title = 'Krakow Pub Crawl – Every Night at 9 PM | Krawl Through Krakow';
+    $title = 'Best Krakow Pub Crawl – Every Night at 9 PM | Krawl Through Krakow';
     $description = 'Join our Krakow pub crawl at 9 PM every night. One hour of unlimited drinks, VIP club entry, local guides and a photographer. Tickets: 120 PLN.';
     $image = ktk_homepage_asset( 'hero-1600.webp' );
     $schema = array( '@context' => 'https://schema.org', '@graph' => array(

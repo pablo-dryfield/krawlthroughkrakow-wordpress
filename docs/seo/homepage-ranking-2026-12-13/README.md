@@ -31,12 +31,14 @@ Keep the existing intent map: homepage for the main crawl and brand, product for
 
 | Change | Benefit sought | Tradeoff / limit |
 |---|---|---|
-| Homepage title: `Krakow Pub Crawl – Every Night at 9 PM \| Krawl Through Krakow` | Put the main service and useful start time first; retain the brand. | Brand appears later and may be truncated. Google can generate a different title. This is a candidate for clearer search appearance, not a promised position gain. |
+| Owner-selected homepage title: `Best Krakow Pub Crawl – Every Night at 9 PM \| Krawl Through Krakow` | Combine the requested sales positioning with the main service and useful start time; retain the brand. | The 66-character title may be truncated, including the later brand. Google can generate a different title. “Best” is sales positioning, not a promised position gain or a sourced numbered award. |
 | Description: `Join our Krakow pub crawl at 9 PM every night. One hour of unlimited drinks, VIP club entry, local guides and a photographer. Tickets: 120 PLN.` | Describe the verified offer directly, with one clear time and price. | Price needs normal maintenance. A description primarily informs the snippet and clicks; Google may select on-page text instead. |
 | About Us: wrap the existing words “pub crawl” in the introductory paragraph with a homepage link. | Give readers an offer destination from the operator introduction. | Adds visible link styling; all wording and booking links remain. |
 | FAQ: wrap the existing words “The Pub Crawl” in the venue-choice answer with a homepage link. | Connect the answer to the main experience without another paragraph. | Adds visible link styling; the question, answer, How to Join and booking destinations remain. |
 
 The homepage body, imagery, layout, H1, sales wording, forms, booking controls, attribution and consent are outside these changes. No blog text changes. Existing direct booking links on Nightlife and How to Join remain. No stylesheet, JavaScript or font output is changed by the metadata binding rebuild.
+
+The owner selected the title with “Best” during this batch. The earlier factual-title candidate and its prepared originals remain retained; it was not installed. No “#1” claim is introduced.
 
 The standard homepage generator previously omitted the already-installed optional performance include. The candidate adds that existing include to its source template so regeneration retains the current renderer hook. The resulting installed-renderer candidate has a complete other-byte inverse: only its two metadata literals differ from main. Existing font/CSS source guards and the two reading-style body bindings are rebound only after exact metadata/link inverses; no guard or fallback is removed.
 
