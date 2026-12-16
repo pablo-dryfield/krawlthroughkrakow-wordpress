@@ -360,6 +360,21 @@ function ktk_pages_staging_brunch_alias($request_uri) {
     return home_url('/store2/bottomless-brunch-29/') . ('' !== $query ? '?' . $query : '') . '#book';
 }
 
+/** Load the small enhancement only on pages with existing consent-withheld embeds. */
+function ktk_pages_embed_preview_assets($page, $base) {
+    $root = __DIR__ . '/ktk-code-pages-assets/';
+    $body = $page['html'] ?? '';
+    if (isset($page['main_file']) && preg_match('~^content/[a-z0-9-]+\.html$~D', $page['main_file']) && is_file($root . $page['main_file'])) {
+        $body = file_get_contents($root . $page['main_file']);
+    }
+    if (!is_string($body) || !preg_match('~<iframe\b[^>]*\bdata-ktk-(?:embed|map)-src=~i', $body) ||
+        !is_file($root . 'embed-previews.js') || !is_file($root . 'embed-previews.css')) { return ''; }
+    $css = file_get_contents($root . 'embed-previews.css');
+    if (!is_string($css) || str_contains(strtolower($css), '</style')) { return ''; }
+    $src = rtrim($base, '/') . '/embed-previews.js?v=' . substr(hash_file('sha256', $root . 'embed-previews.js'), 0, 12);
+    return '<style id="ktk-embed-preview-styles">' . $css . '</style><script id="ktk-embed-preview-script" src="' . esc_url($src) . '" data-cfasync="false" data-nowprocket defer></script>';
+}
+
 add_action('template_redirect', function () {
     $legacy_brunch = ktk_pages_staging_brunch_alias($_SERVER['REQUEST_URI'] ?? '');
     if (null !== $legacy_brunch) { wp_safe_redirect($legacy_brunch, 301, 'KTK Approved Staging Alias'); exit; }
@@ -407,6 +422,7 @@ add_action('template_redirect', function () {
     <?php echo ktk_pages_icon_font_html($css, content_url('/mu-plugins/ktk-homepage-assets/'), content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
     <?php echo ktk_pages_nye_critical_icon_html($page, content_url('/mu-plugins/ktk-homepage-assets/')); ?>
     <?php echo ktk_homepage_effective_head_html(ktk_pages_required_head_html(ktk_pages_captured_head())); ?>
+    <?php echo ktk_pages_embed_preview_assets($page, content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
 </head>
 <body class="<?php echo esc_attr($page['body_class']); ?> ktk-code-page" data-ktk-page="<?php echo esc_attr($page['key'] ?? 'how-to-join'); ?>" data-ktk-form-token-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
     <a class="ktk-parity-skip-link" href="#main-content">Skip to content</a>

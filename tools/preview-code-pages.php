@@ -8,6 +8,7 @@ function esc_attr($value) { return htmlspecialchars($value, ENT_QUOTES | ENT_SUB
 function esc_html($value) { return esc_attr($value); }
 function esc_url($value) { return esc_attr($value); }
 function home_url($path) { return 'https://krawlthroughkrakow.com/staging' . $path; }
+function site_url($path = '/') { return home_url($path); }
 function admin_url($path) { return home_url('/wp-admin/' . $path); }
 function rest_url($path) { return home_url('/wp-json/' . $path); }
 function wp_create_nonce($action) { return 'local-preview'; }
@@ -46,6 +47,7 @@ $css = $page['css'] ?? 'how-to-join.css';
 <?php echo ktk_pages_nye_stable_variable_font_html(ktk_pages_variable_font_html($css, '/ktk-homepage-assets/'), $page, '' !== $nye_styles); ?>
 <?php echo ktk_pages_icon_font_html($css, '/ktk-homepage-assets/', '/ktk-code-pages-assets/'); ?>
 <?php if (($_GET['ktk_style_review'] ?? '') !== 'linked') { echo ktk_pages_nye_critical_icon_html($page, '/ktk-homepage-assets/'); } ?>
+<?php echo ktk_pages_embed_preview_assets($page, '/ktk-code-pages-assets/'); ?>
 </head><body class="<?php echo esc_attr($page['body_class']); ?> ktk-code-page" data-ktk-page="<?php echo esc_attr($page['key'] ?? 'how-to-join'); ?>" data-ktk-form-token-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
 <a class="ktk-parity-skip-link" href="#main-content">Skip to content</a>
 <?php $preview_body = ktk_pages_nojs_navigation_body($html, home_url('/')); echo ($_GET['ktk_style_review'] ?? '') === 'linked' ? $preview_body : ktk_pages_nye_bootstrap_body($preview_body, $page); ?><script src="/ktk-code-pages-assets/runtime.js" defer></script>
