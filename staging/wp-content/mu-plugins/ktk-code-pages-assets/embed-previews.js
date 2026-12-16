@@ -19,7 +19,7 @@
             var id = url.pathname.slice(7);
             return {type:'youtube',label:'Play Videos',icon:play,poster:posters.has(id) ? id + '.jpg' : null};
         }
-        if (url.hostname === 'player.vimeo.com') return {type:'vimeo',label:'Play Video',icon:play};
+        if (url.hostname === 'player.vimeo.com') return {type:'vimeo',label:'Enable Video',icon:play};
         if (url.hostname === 'www.facebook.com') return {type:'facebook',label:'Enable Facebook Video',icon:play};
         if (url.hostname === 'www.instagram.com') return {type:'instagram',label:'Enable Instagram',icon:generic};
         if (url.hostname === 'app.shapo.io') return {type:'reviews',label:'Enable Reviews',icon:generic};

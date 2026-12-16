@@ -16,6 +16,7 @@ const manifest=JSON.parse(await readFile('docs/code-pages/full-migration/manifes
 const wantedKeys=['about-us','contact','faqs','how-to-join','krakow-stag-do','meeting-point','new-years-eve','post-2020-krakow-nightlife-guide','post-new-years-eve-in-krakow','post-welcome-to-alcohol','pub-crawl-jobs','testimonials','tour-service-disclaimer'];
 const actualRoutes=wantedKeys.map(key=>{const r=manifest.routes.find(r=>r.key===key);if(!r)throw Error(key);return r.route;});
 const report={checkedAtUTC:new Date().toISOString(),scope:'Actual local PHP renderer and unchanged first-party consent; HTTPS browser context with all provider responses simulated and every non-GET/HEAD refused. This does not claim actual provider playback.',checks:[],providerRequests:[],errors:[],screenshots:[],axe:[]};
+report.sourceHashes={};for(const file of ['staging/wp-content/mu-plugins/ktk-code-pages.php','tools/preview-code-pages.php',...['embed-previews.js','embed-previews.css','runtime.js','runtime.css'].map(n=>'staging/wp-content/mu-plugins/ktk-code-pages-assets/'+n),...['consent.js','consent-ui.js','notice.html'].map(n=>'staging/wp-content/mu-plugins/ktk-consent-assets/'+n)])report.sourceHashes[file]=createHash('sha256').update(await readFile(file)).digest('hex');
 const check=(name,pass,details)=>{report.checks.push({name,pass:!!pass,details});if(!pass)console.error('FAIL '+name,JSON.stringify(details));};
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-gpu']});
 const documents=new Map();
