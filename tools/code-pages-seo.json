@@ -16,7 +16,7 @@
     },
     "/new-years-eve/": {
       "role": "Current NYE pub crawl sales page; product 32 handles booking",
-      "description": "Celebrate New Year's Eve in Krakow with our pub crawl on {{nyeDateLabel}}. Choose the {{nyeEarly}} or {{nyeLate}} group; meeting points are to be confirmed."
+      "description": "Celebrate New Year's Eve in Krakow with our pub crawl on {{nyeDateLabel}}. Choose the {{nyeEarly}} or {{nyeLate}} group; both groups meet at Frantic Club, Sławkowska 6a."
     },
     "/krakow-nightlife/": {
       "role": "Nightlife advice hub, not a duplicate booking page",

@@ -58,9 +58,9 @@ export function reviseCodePageContent({key,reviewCounts,campaignFacts}) {
   for(const [selector,time] of [['.et_pb_text_1 .et_pb_text_inner',campaignFacts.nyeEarly],['.et_pb_text_2 .et_pb_text_inner',campaignFacts.nyeLate]]){
    const itinerary=one(selector);
    if(!itinerary.textContent.includes('Choice Music Club'))throw new Error('Review changed original NYE itinerary');
-   const entries=[['Start time: ',time],['Meeting point: ','TBA'],['Venue itinerary: ','To be confirmed'],['Midnight: ','Celebrate in the club or at Market Square, with re-entry using your wristband.']];
+   const entries=[['Start time: ',time],['Meeting point: ','Frantic Club, Sławkowska 6a, Kraków'],['Venue itinerary: ','To be confirmed'],['Midnight: ','Celebrate in the club or at Market Square, with re-entry using your wristband.']];
    itinerary.replaceChildren(...entries.map(([label,text])=>{const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=label;p.append(strong,document.createTextNode(text));return p;}));
-   evidence.push({type:'itinerary',selector,time,meetingPoint:'TBA'});
+   evidence.push({type:'itinerary',selector,time,meetingPoint:'Frantic Club, Sławkowska 6a, Kraków'});
   }
   const details=one('.et_pb_text_3 .et_pb_text_inner');
   const limited=[...details.querySelectorAll('p')].filter(p=>p.textContent.includes('We have LIMITED places left'));
