@@ -36,7 +36,7 @@ try{
    check('NYE correct 2026/2027 title',data.title==='Krakow New Years Eve Party 2026 / 2027');
    check('NYE countdown reaches Warsaw New Year midnight',Number(data.timestamp)===1798758000);
    check('NYE only confirmed PLN price',data.price==='All for only 250 PLN');
-   check('NYE two confirmed starts and TBA meeting points',data.groups.length===2&&data.groups[0].includes('5:00 PM')&&data.groups[1].includes('7:30 PM')&&data.groups.every(text=>text.includes('TBA')&&text.includes('To be confirmed')&&!/Choice|Coco|Guapo|Bracka/.test(text)));
+   check('NYE two confirmed starts and Frantic meeting point',data.groups.length===2&&data.groups[0].includes('5:00 PM')&&data.groups[1].includes('7:30 PM')&&data.groups.every(text=>text.includes('Frantic Club, Sławkowska 6a')&&text.includes('To be confirmed')&&!/Choice|Coco|Guapo|Bracka/.test(text)));
    check('NYE content booking controls select product 32',data.bookings.length===7&&data.bookings.every(url=>url==='__KTK_HOME_URL__store2/nye-pub-crawl-32/#book'),data.bookings);
    check('NYE floating CTA selects product 32',data.floating==='__KTK_HOME_URL__store2/nye-pub-crawl-32/#book');
   }

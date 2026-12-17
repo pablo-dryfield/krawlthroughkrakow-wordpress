@@ -62,7 +62,7 @@ test('NYE and regular meeting descriptions remain separate', () => {
   const nye = codePageDescription('/new-years-eve/', '');
   assert.match(nye, /31 December 2026/);
   assert.match(nye, /5 PM or 7:30 PM/);
-  assert.match(nye, /meeting points are to be confirmed/);
+  assert.match(nye, /both groups meet at Frantic Club, Sławkowska 6a/);
   assert.doesNotMatch(nye, /Adam Statue|9 PM/);
   assert.match(codePageDescription('/meeting-point/', ''), /Adam Statue.*9 PM/);
 });
