@@ -1,7 +1,15 @@
 import test from'node:test';import assert from'node:assert/strict';import{readFile}from'node:fs/promises';import{createHash}from'node:crypto';import{execFileSync}from'node:child_process';
 import vm from'node:vm';
+import{matchesReviewedNyeBody}from'../nye-content-compatibility.mjs';
 import{rebaseNyeStyle,criticalNyeStyle,splitNyeFontStyles}from'../nye-inline-styles.mjs';
 const assets=new URL('../../staging/wp-content/mu-plugins/ktk-code-pages-assets/',import.meta.url),sha=b=>createHash('sha256').update(b).digest('hex');
+test('meeting text has a complete coverage-source inverse and rejects other edits',async()=>{
+ const body=await readFile(new URL('content/new-years-eve.html',assets));
+ const witness=JSON.parse(await readFile(new URL('../nye-critical-style-coverage.json',import.meta.url),'utf8'));
+ assert.ok(matchesReviewedNyeBody(body,witness.bodySHA256));
+ assert.ok(!matchesReviewedNyeBody(Buffer.concat([body,Buffer.from(' ')]),witness.bodySHA256));
+ assert.ok(!matchesReviewedNyeBody(body.toString().replace('Frantic Club','Other Club'),witness.bodySHA256));
+});
 test('initial NYE bundle follows both reviewed coverage sets and preserves complete display fonts',async()=>{
  const data=JSON.parse(execFileSync('php',['-r','define("ABSPATH",__DIR__);echo json_encode(require $argv[1]);',new URL('nye-inline-styles.php',assets).pathname.replace(/^\/([A-Z]:)/,'$1')],{encoding:'utf8'}));
  const witness=JSON.parse(await readFile(new URL('../nye-critical-style-coverage.json',import.meta.url),'utf8'));

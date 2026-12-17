@@ -1,6 +1,7 @@
 import{readFile,writeFile}from'node:fs/promises';import{createHash}from'node:crypto';import path from'node:path';
 import postcss from'../staging/wp-content/plugins/ktk-storefront/frontend/node_modules/postcss/lib/postcss.mjs';
 import{iconFontFiles}from'./homepage-icon-font.mjs';
+import{matchesReviewedNyeBody}from'./nye-content-compatibility.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 export function rebaseNyeStyle(css,name){
  if(!/^(?:styles\/[a-f0-9]{20}\.css|font-resilience\.css|runtime\.css)$/.test(name)||/<\/style|<\?php|@import\b/i.test(css))throw Error('Explicit complete local stylesheet required');
@@ -41,8 +42,8 @@ export async function buildNyeInlineStyles(assets){
  const witness=JSON.parse(await readFile(new URL('./nye-critical-style-coverage.json',import.meta.url),'utf8'));
  const runtimeWitness=JSON.parse(await readFile(new URL('./nye-critical-runtime-coverage.json',import.meta.url),'utf8'));
  const body=await readFile(path.join(assets,'content/new-years-eve.html')),runtime=await readFile(path.join(assets,'runtime.js'),'utf8');
- if(witness.source!==name||witness.bodySHA256!==sha(body)||witness.runtimeSHA256!==sha(await readFile(path.join(assets,'runtime.css'))))throw Error('Refresh reviewed NYE coverage after source changes');
- if(runtimeWitness.source!=='runtime.css'||runtimeWitness.bodySHA256!==sha(body)||runtimeWitness.runtimeSHA256!==witness.runtimeSHA256)throw Error('Refresh reviewed NYE runtime coverage after source changes');
+ if(witness.source!==name||!matchesReviewedNyeBody(body,witness.bodySHA256)||witness.runtimeSHA256!==sha(await readFile(path.join(assets,'runtime.css'))))throw Error('Refresh reviewed NYE coverage after source changes');
+ if(runtimeWitness.source!=='runtime.css'||!matchesReviewedNyeBody(body,runtimeWitness.bodySHA256)||runtimeWitness.runtimeSHA256!==witness.runtimeSHA256)throw Error('Refresh reviewed NYE runtime coverage after source changes');
  const names=[name,'font-resilience.css','runtime.css'],sources={},blocks=[];let fontCss='';
  for(const item of names){const bytes=await readFile(path.join(assets,item));sources[item]=sha(bytes);const selected=item===name?criticalNyeStyle(bytes.toString('utf8'),witness):item==='runtime.css'?criticalNyeStyle(bytes.toString('utf8'),runtimeWitness):bytes.toString('utf8');const css=rebaseNyeStyle(selected,item);if(item==='font-resilience.css')fontCss=css;else blocks.push(css);}
  const css=blocks.join('\n');if(css.includes('\nKTK_NYE_INLINE_CSS'))throw Error('Reserved delimiter');
@@ -50,7 +51,7 @@ export async function buildNyeInlineStyles(assets){
  if(capturedFonts.fonts.includes('\nKTK_NYE_CAPTURED_FONTS'))throw Error('Reserved font delimiter');
  await writeFile(path.join(assets,deferredName),capturedFonts.css);
  const fontMeta=JSON.parse(await readFile(new URL('./nye-icon-font.json',import.meta.url),'utf8'));
- if(fontMeta.bodySHA256!==sha(body)||fontMeta.points.length!==15||fontMeta.views.length!==18||!fontMeta.outlinesAdvancesHintsAndMetricsExact||fontMeta.output.file!=='nye-icons-critical-'+fontMeta.output.sha256.slice(0,12)+'.woff2')throw Error('Reviewed current NYE icon coverage required');
+ if(!matchesReviewedNyeBody(body,fontMeta.bodySHA256)||fontMeta.points.length!==15||fontMeta.views.length!==18||!fontMeta.outlinesAdvancesHintsAndMetricsExact||fontMeta.output.file!=='nye-icons-critical-'+fontMeta.output.sha256.slice(0,12)+'.woff2')throw Error('Reviewed current NYE icon coverage required');
  const iconSources={...Object.fromEntries(Object.entries(iconFontFiles).filter(([n])=>!n.startsWith('homepage-icons-critical-'))),[fontMeta.output.file]:fontMeta.output.sha256};
  for(const[file,hash]of Object.entries(iconSources))if(sha(await readFile(path.resolve(assets,'../ktk-homepage-assets',file)))!==hash)throw Error('Reviewed critical icon fallback changed');
  const range=fontMeta.points.map(n=>'U+'+n.toString(16).toUpperCase()).join(',');
