@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "updatedOn": "2026-12-19",
-  "websiteProductionReleases": 17,
+  "websiteProductionReleases": 18,
   "remainingWork": {
-    "revision": 249,
+    "revision": 251,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision 249 records 163 verified staging deliveries, 17 website production releases and 183 delivery records. See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.",
+    "changeRule": "Revision 251 records 164 verified staging deliveries, 18 website production releases and 185 delivery records. See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,36 @@
       }
     ]
   },
-  "current": "Production release 17. Home and the New Year’s Eve information page now use click-to-play video covers. The Pub Crawl and New Year’s Eve products keep their photos and offer playback from the gallery and beneath the experience name. The player offers the original file and two smaller versions. All 12 playback checks passed. The full film played through, queued events cleared on withdrawal and the film never downloaded before a click. All 27 pages passed two reads each, with 27 warmed hits and six matching assets. Keep the earlier speed and ranking evidence separate from this video release.",
+  "current": "Production release 18. Both groups on the NYE information page now show their start time, the Frantic Club meeting point and the midnight arrangements. The two unconfirmed venue itinerary lines were removed. Both public group cards matched staging at phone and desktop widths. The 70 links, 18 headings, video cover, indexing controls and five critical style blocks were preserved. Keep the earlier speed and ranking evidence separate from this copy change.",
   "deliveries": [
+    {
+      "id": "nye-group-details-production-20261219",
+      "title": "NYE group details verified in production",
+      "workstreams": [
+        "C02",
+        "D05"
+      ],
+      "stage": "live_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-19",
+      "summary": "Production release 18. Both groups on the NYE information page now show their start time, the Frantic Club meeting point and the midnight arrangements. The two unconfirmed venue itinerary lines were removed. Both public group cards matched staging at phone and desktop widths. The 70 links, 18 headings, video cover, indexing controls and five critical style blocks were preserved.",
+      "remaining": "Keep the earlier speed and ranking evidence separate from this copy change.",
+      "evidence": "nye-group-details/README.md"
+    },
+    {
+      "id": "nye-group-details-staging-20261219",
+      "title": "NYE group details verified on staging",
+      "workstreams": [
+        "C02",
+        "D05"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-19",
+      "summary": "Staging delivery 164. Both groups on the NYE information page now show their start time, the Frantic Club meeting point and the midnight arrangements. The two unconfirmed venue itinerary lines were removed. Both groups passed at phone and desktop widths. The page retained all 70 links, the video cover and five critical style blocks.",
+      "remaining": "Verify the separate production rollout before counting a website production release.",
+      "evidence": "nye-group-details/README.md"
+    },
     {
       "id": "highlight-video-production-20261219",
       "title": "Pub crawl highlight video verified in production",
@@ -3132,7 +3160,7 @@
     }
   ],
   "view": {
-    "summary": "Pub crawl highlight video verified in production. Revision 249 records 163 verified staging deliveries, 17 website production releases and 183 delivery records.",
+    "summary": "NYE group details verified in production. Revision 251 records 164 verified staging deliveries, 18 website production releases and 185 delivery records.",
     "focus": [
       "T01",
       "D01",

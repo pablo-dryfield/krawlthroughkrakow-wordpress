@@ -6,9 +6,9 @@ Updated: 2026-12-19 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 ## Where We Are
 
-**Current work:** Production release 17. Home and the New Year’s Eve information page now use click-to-play video covers. The Pub Crawl and New Year’s Eve products keep their photos and offer playback from the gallery and beneath the experience name. The player offers the original file and two smaller versions. All 12 playback checks passed. The full film played through, queued events cleared on withdrawal and the film never downloaded before a click. All 27 pages passed two reads each, with 27 warmed hits and six matching assets. Keep the earlier speed and ranking evidence separate from this video release..
+**Current work:** Production release 18. Both groups on the NYE information page now show their start time, the Frantic Club meeting point and the midnight arrangements. The two unconfirmed venue itinerary lines were removed. Both public group cards matched staging at phone and desktop widths. The 70 links, 18 headings, video cover, indexing controls and five critical style blocks were preserved. Keep the earlier speed and ranking evidence separate from this copy change..
 
-**Verified foundation milestones:** 7. **Website production releases in this plan:** 17. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
+**Verified foundation milestones:** 7. **Website production releases in this plan:** 18. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
 ## Remaining Implementation Batches
 
@@ -16,7 +16,7 @@ Updated: 2026-12-19 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision 249 records 163 verified staging deliveries, 17 website production releases and 183 delivery records. See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.
+Revision 251 records 164 verified staging deliveries, 18 website production releases and 185 delivery records. See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |
@@ -58,12 +58,14 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 
 | Delivery Stage | Batches |
 | --- | ---: |
-| Verified on staging | 163 |
+| Verified on staging | 164 |
 | In progress | 2 |
-| Verified live | 18 |
+| Verified live | 19 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
+| [NYE group details verified in production](nye-group-details/README.md) | C02, D05 | Verified live (website) | 2026-12-19 | Keep the earlier speed and ranking evidence separate from this copy change. |
+| [NYE group details verified on staging](nye-group-details/README.md) | C02, D05 | Verified on staging (website) | 2026-12-19 | Verify the separate production rollout before counting a website production release. |
 | [Pub crawl highlight video verified in production](highlight-video/README.md) | D01, D02, D03, G02 | Verified live (website) | 2026-12-19 | Keep the earlier speed and ranking evidence separate from this video release. |
 | [Pub crawl highlight video verified on staging](highlight-video/README.md) | D01, D02, D03, G02 | Verified on staging (website) | 2026-12-19 | Verify the separate production rollout before counting a website production release. |
 | [One-click Experience embed previews verified in production](embed-preview-consent/README.md) | D01, D02, G02 | Verified live (website) | 2026-12-16 | This is a consent-entry and preview usability delivery, not a new speed, field, ranking or full-plan acceptance. Browser autoplay settings and provider availability still apply. The original consent/receipt implementation, provider and Ads scripts, booking/forms, body copy, photos, fonts, native alternatives, original 40 criteria/eight batches, D08, medical hold and owner-discarded checks retain their scopes. No explicit database, real-message/order, account/rule/DNS or provider-conversion change occurs. All 28 temporary helpers are removed; four CRC-verified archives retain40 members, with every earlier recovery member and all original failed observations preserved. Normal application PR checks 49829966465 are terminal success at source e3e5808b; the final documentation follows normal PR 209/main CI without replaying uploads or purges. |

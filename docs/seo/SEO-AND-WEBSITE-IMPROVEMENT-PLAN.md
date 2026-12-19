@@ -1,3 +1,23 @@
+# NYE group details verified in production · 2026-12-19
+
+Production release 18. Both groups on the NYE information page now show their start time, the Frantic Club meeting point and the midnight arrangements. The two unconfirmed venue itinerary lines were removed. Both public group cards matched staging at phone and desktop widths. The 70 links, 18 headings, video cover, indexing controls and five critical style blocks were preserved.
+
+Keep the earlier speed and ranking evidence separate from this copy change. Revision 251 records 164 verified staging deliveries, 18 website production releases and 185 delivery records.
+
+See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.
+
+[Delivery report](nye-group-details/README.md)
+
+# NYE group details verified on staging · 2026-12-19
+
+Staging delivery 164. Both groups on the NYE information page now show their start time, the Frantic Club meeting point and the midnight arrangements. The two unconfirmed venue itinerary lines were removed. Both groups passed at phone and desktop widths. The page retained all 70 links, the video cover and five critical style blocks.
+
+Verify the separate production rollout before counting a website production release. Revision 250 records 164 verified staging deliveries, 17 website production releases and 184 delivery records.
+
+See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.
+
+[Delivery report](nye-group-details/README.md)
+
 # Pub crawl highlight video verified in production on 2026-12-19
 
 Production release 17. Home and the New Year’s Eve information page now use click-to-play video covers. The Pub Crawl and New Year’s Eve products keep their photos and offer playback from the gallery and beneath the experience name. The player offers the original file and two smaller versions. All 12 playback checks passed. The full film played through, queued events cleared on withdrawal and the film never downloaded before a click. All 27 pages passed two reads each, with 27 warmed hits and six matching assets.
