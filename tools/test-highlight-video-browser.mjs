@@ -47,7 +47,101 @@ function serveVideo(route, name) {
 }
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const passed = [];
+// Real compiled classic/deferred products and collector. Only the API reply
+// and the consent signal are provided by this test, with all traffic local.
+async function compiledProduct(productId, deferred) {
+  const context = await browser.newContext({ viewport: { width: deferred ? 390 : 1366, height: 844 }, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  page.setDefaultTimeout(7500);
+  const errors = [], writes = [], videos = [], products = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const slug = productId === 28 ? 'pub-crawl-28' : 'nye-pub-crawl-32';
+  const manifest = JSON.parse(readFileSync(path.join(assets, 'plugins/ktk-storefront/assets/product-client.json')));
+  const script = deferred ? manifest.entry : 'storefront.js';
+  const root = '/staging/wp-content/plugins/ktk-storefront/assets/';
+  const doc = '<!doctype html><html><head><meta charset="UTF-8"><script id="ktk-consent-bootstrap"></script>'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="' + root + 'storefront.css"></head>'
+    + '<body class="ktk-storefront-page"><div id="ktk-storefront-root"></div><script type="module" src="' + root + script + '"></script></body></html>';
+  const body = execFileSync('php', ['tools/test-highlight-video.php', '--render', 'store', 'staging'], { input: doc, encoding: 'utf8' });
+  const product = { id: productId, slug, name: productId === 28 ? 'Pub Crawl' : 'NYE Pub Crawl', price: { amount: 120, currency: 'PLN' },
+    images: ['/wp-content/mu-plugins/ktk-highlight-video-assets/cover-square.avif', '/wp-content/mu-plugins/ktk-highlight-video-assets/cover-confetti.avif'],
+    addons: [], config: {}, highlightVideo: productDetail(productId).highlightVideo };
+  await context.route('**/*', route => {
+    const request = route.request(), u = new URL(request.url());
+    if (request.method() !== 'GET') { writes.push(request.method()); return route.abort(); }
+    if (u.origin === 'https://media.krawlthroughkrakow.com' && u.pathname.startsWith('/videos/')) {
+      videos.push(u.pathname);
+      return serveVideo(route, u.pathname.split('/').pop().split('.')[0]);
+    }
+    if (u.origin !== origin) return route.abort();
+    if (request.isNavigationRequest() && u.pathname === '/staging/store2/' + slug + '/') return route.fulfill({ contentType: 'text/html; charset=utf-8', body });
+    if (u.pathname === '/staging/wp-json/ktk-storefront/v1/products/' + slug || u.pathname === '/staging/store2/' + slug + '/data.json') {
+      products.push(u.pathname);
+      return route.fulfill({ json: { product, storefrontConfig: {} } });
+    }
+    if (u.pathname === '/staging/wp-json/ktk-storefront/v1/products' || u.pathname === '/staging/store2/data.json') return route.fulfill({ json: { products: [product] } });
+    const f = path.resolve('staging' + u.pathname.replace(/^\/staging\//, '/'));
+    if (!f.startsWith(assets + path.sep) || !/\.(css|js|avif|woff2|webp|svg|png)$/.test(f) || !existsSync(f)) return route.abort();
+    return route.fulfill({ path: f });
+  });
+  await page.addInitScript(({ origin, root, slug }) => {
+    window.KTK_ANALYTICS_CONSENT = false;
+    window.KTK_STOREFRONT = {
+      siteUrl: origin + '/staging/', baseUrl: origin + '/staging/store2', path: slug, assetBaseUrl: origin + root,
+      publicProductReadUrl: origin + '/staging/store2/' + slug + '/data.json', restUrl: origin + '/staging/wp-json/ktk-storefront/v1',
+    };
+  }, { origin, root, slug });
+  const signal = value => page.evaluate(value => {
+    window.KTK_ANALYTICS_CONSENT = value;
+    window.dispatchEvent(new CustomEvent('ktk:analytics-consent', { detail: { analytics: value } }));
+  }, value);
+  const events = () => page.evaluate(() => JSON.parse(localStorage.getItem('ktk-storefront-journey-events-v1') || '[]'));
+  const videoEvents = async () => (await events()).filter(event => event.type.startsWith('video_'));
+  try {
+    await page.goto(origin + '/staging/store2/' + slug + '/');
+    const gallery = page.locator('.ktkreel-product'), booking = page.locator('h2 + .ktkreel-booking');
+    await gallery.waitFor();
+    assert.equal(products.length, 1);
+    assert.deepEqual(videos, []);
+    assert.equal(await page.evaluate(() => window.KTK_PRODUCT_VIDEO.productId), productId);
+    await gallery.click();
+    await page.waitForFunction(() => document.querySelector('dialog video')?.currentTime > 0.1);
+    await page.locator('dialog button').click();
+    assert.deepEqual(await videoEvents(), []);
+    await page.locator('#build-your-booking').scrollIntoViewIfNeeded();
+    await booking.waitFor();
+    assert.equal(await booking.textContent(), 'WATCH OUR PUB CRAWL!');
+    await signal(true);
+    await booking.click();
+    await page.waitForFunction(() => document.querySelector('dialog video')?.currentTime > 0.1);
+    await page.keyboard.press('Escape');
+    await page.locator('dialog').waitFor({ state: 'detached' });
+    const tracked = await videoEvents();
+    for (const type of ['video_click', 'video_start', 'video_exit']) {
+      assert.ok(tracked.some(event => event.type === type && event.details.productId === productId
+        && event.details.environment === 'staging' && event.details.placement === (productId === 28 ? 'pub_booking' : 'nye_booking')));
+    }
+    await signal(false);
+    assert.deepEqual(await videoEvents(), []);
+    assert.ok((await events()).some(event => event.type === 'product_viewed'));
+    await page.locator('.ktk-gallery__thumbs button').nth(1).click();
+    assert.equal(await page.locator('.ktk-gallery__thumbs button').nth(1).getAttribute('aria-pressed'), 'true');
+    assert.equal(await gallery.count(), 1);
+    assert.equal(products.length, 1);
+    await page.evaluate(() => {
+      history.pushState({}, '', '/staging/store2/');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await page.waitForFunction(() => !window.KTK_PRODUCT_VIDEO && !document.querySelector('.ktkreel'));
+    assert.deepEqual(errors, []);
+    assert.deepEqual(writes, []);
+    passed.push([productId, script]);
+  } catch (error) {
+    throw new Error(JSON.stringify({ productId, script, errors, writes, products, videos: videos.length }) + ': ' + error.stack);
+  } finally { await context.close(); }
+}
 try {
+  for (const productId of [28, 32]) for (const deferred of [false, true]) await compiledProduct(productId, deferred);
   for (const width of [390, 1366]) for (const [pageKey, url, productId] of [
     ['home', '/', 0], ['nye', '/new-years-eve/', 0], ['store', '/store2/pub-crawl-28/', 28], ['store', '/store2/nye-pub-crawl-32/', 32],
   ]) {

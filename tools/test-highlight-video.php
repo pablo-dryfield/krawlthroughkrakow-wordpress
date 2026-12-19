@@ -25,6 +25,7 @@ $_SERVER['REQUEST_METHOD'] = 'GET';
 $base = '';
 $checks = 0;
 if (($argv[1] ?? '') === '--render') {
+    if (($argv[3] ?? '') === 'staging') { $base = '/staging'; }
     echo KTK_Highlight_Video::render(stream_get_contents(STDIN), $argv[2] ?? '');
     exit;
 }
