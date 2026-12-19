@@ -3,8 +3,8 @@
 if (!defined('ABSPATH')) { exit; }
 
 final class KTK_Staging_Cover_Preload {
-    private const PRODUCT_ENTRY = 'storefront-product-0ccfe37919b0ea63.js'; // Generated product entry.
-    private const CONTEXT_SHA256 = '62ce52517bfe0f5fe24f095a31f4116d89dc1864b22f21efb65dc23a1f3ac912';
+    private const PRODUCT_ENTRY = 'storefront-product-682ab0a2cf31241b.js'; // Generated product entry.
+    private const CONTEXT_SHA256 = '17bd6d2ba05919e336b5d6f88d819fb752ff389672d3858694320bea57cbc20a';
     private const SOURCESET_SHA256 = 'f7079636c901252138f1de660c7928fcae3af938b4b7f023ddd86debe20f69d5';
     private const SIZES_SHA256 = 'd5c694bde9f7d8f2c83322d493a232d2a9a00c22718b05a5b7697cf6f151bb8e';
     private const FALLBACK_SHA256 = '91af1b04674bd7b4daee57b7899807e3b4af22454c212d3fc1517688e5e57d80';
