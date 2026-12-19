@@ -9,6 +9,11 @@ test('meeting text has a complete coverage-source inverse and rejects other edit
  assert.ok(matchesReviewedNyeBody(body,witness.bodySHA256));
  assert.ok(!matchesReviewedNyeBody(Buffer.concat([body,Buffer.from(' ')]),witness.bodySHA256));
  assert.ok(!matchesReviewedNyeBody(body.toString().replace('Frantic Club','Other Club'),witness.bodySHA256));
+ const text=body.toString();
+ assert.doesNotMatch(text,/Venue itinerary|To be confirmed/i);
+ const midnight='<p><strong>Midnight: </strong>';
+ assert.equal(text.split(midnight).length,3);
+ assert.ok(!matchesReviewedNyeBody(text.replace(midnight,'<p><strong>Venue itinerary: </strong>To be confirmed</p>'+midnight),witness.bodySHA256));
 });
 test('initial NYE bundle follows both reviewed coverage sets and preserves complete display fonts',async()=>{
  const data=JSON.parse(execFileSync('php',['-r','define("ABSPATH",__DIR__);echo json_encode(require $argv[1]);',new URL('nye-inline-styles.php',assets).pathname.replace(/^\/([A-Z]:)/,'$1')],{encoding:'utf8'}));
