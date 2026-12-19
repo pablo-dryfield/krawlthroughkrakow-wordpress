@@ -58,7 +58,7 @@ function ktk_pages_asset($file) {
     return content_url('/mu-plugins/ktk-code-pages-assets/' . $file)
         . '?v=' . (is_file($path) ? substr(hash_file('sha256', $path), 0, 12) : '1');
 }
-const KTK_NYE_INFORMATION_FONT_MANIFEST_SHA256 = '9c44be52f526b4ed3f2468376567c2eaed171c73592555f5770d64ae76f75959';
+const KTK_NYE_INFORMATION_FONT_MANIFEST_SHA256 = '041bfddfaa1aa263501442b32443708a259615c48a8d27c9c65f519fae4e1b39';
 /** Reuse the complete original400 faces only with the reviewed NYE sources. */
 function ktk_pages_nye_information_font_bundle($root) {
     $file = $root . 'nye-information-fonts.json';
