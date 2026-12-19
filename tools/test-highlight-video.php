@@ -64,6 +64,7 @@ foreach (array('', '/staging') as $base) {
             check(str_contains($out, 'ktk:product-video') && !str_contains($out, '.mp4') && !str_contains($out, 'fetch('), 'Deferred product event');
         } else {
             check(str_contains($out, content_url('/mu-plugins/ktk-highlight-video-assets/cover-' . ($route === 'home' ? 'square' : 'confetti') . '.avif?v=')), 'Cover');
+            check(str_contains($out, 'button.ktkreel i {font-style:normal;'), 'Play icon must not load the italic font');
             check(str_contains($out, 'data-ktk-video="' . $route . '_cover"'), 'Placement');
             check(str_contains($out, $route === 'home' ? 'unchanged-seasonal-hero' : 'data-ktk-event-link="2"'), 'CTA preserved');
         }

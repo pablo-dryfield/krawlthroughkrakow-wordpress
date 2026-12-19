@@ -7,7 +7,7 @@ button.ktkreel {
 }
 button.ktkreel:hover {background:#33202c}
 button.ktkreel:focus-visible {outline:3px solid #ff287e;outline-offset:3px}
-button.ktkreel i {width:26px;height:26px;border-radius:50%;background:#ff287e;display:grid;place-items:center;flex:none}
+button.ktkreel i {font-style:normal;width:26px;height:26px;border-radius:50%;background:#ff287e;display:grid;place-items:center;flex:none}
 button.ktkreel i:before {content:'';border-block:5px solid transparent;border-left:8px solid #0a0708;margin-left:2px}
 button.ktkreel.ktk-film {
   position:relative;display:block;isolation:isolate;overflow:hidden;
