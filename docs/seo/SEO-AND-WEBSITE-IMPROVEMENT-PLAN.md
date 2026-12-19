@@ -1,3 +1,23 @@
+# Pub crawl highlight video verified in production on 2026-12-19
+
+Production release 17. Home and the New Year’s Eve information page now use click-to-play video covers. The Pub Crawl and New Year’s Eve products keep their photos and offer playback from the gallery and beneath the experience name. The player offers the original file and two smaller versions. All 12 playback checks passed. The full film played through, queued events cleared on withdrawal and the film never downloaded before a click. All 27 pages passed two reads each, with 27 warmed hits and six matching assets.
+
+Keep the earlier speed and ranking evidence separate from this video release. Revision 249 records 163 verified staging deliveries, 17 website production releases and 183 delivery records.
+
+See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.
+
+[Delivery report](highlight-video/README.md)
+
+# Pub crawl highlight video verified on staging on 2026-12-19
+
+Staging delivery 163. Home and the New Year’s Eve information page now use click-to-play video covers. The Pub Crawl and New Year’s Eve products keep their photos and offer playback from the gallery and beneath the experience name. The player offers the original file and two smaller versions. All 12 playback checks passed with the live catalogue. The two products kept their galleries and dates. All 27 pages passed two reads each, with 27 warmed hits and eight matching assets.
+
+Verify the separate production rollout before counting a website production release. Revision 248 records 163 verified staging deliveries, 16 website production releases and 182 delivery records.
+
+See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.
+
+[Delivery report](highlight-video/README.md)
+
 # Experience embed previews verified on staging and production
 
 The owner explicitly authorises staging and production. Clicking Play Videos, Enable Map or another contextual control saves the existing Experience choice across the site, preserving analytics, marketing, US opt-outs and GPC. Only the clicked YouTube video requests autoplay. The controls cover19 visible components on 13 pages; three original zero-height Instagram slots keep their native alternatives. Other 103 code pages, Home, Store and products receive no new feature asset.

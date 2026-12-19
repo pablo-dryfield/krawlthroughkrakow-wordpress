@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-12-16",
-  "websiteProductionReleases": 16,
+  "updatedOn": "2026-12-19",
+  "websiteProductionReleases": 17,
   "remainingWork": {
-    "revision": 247,
+    "revision": 249,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision 247 records verified Experience embed controls as staging delivery 162 and production release 16:162 staging deliveries/16 production releases/181 delivery records. One shared Experience choice preserves analytics/marketing/privacy opt-outs. Original ticket states/criteria/eight batch rules, owner holds and prior three-page speed acceptance remain; no new speed, ranking or full-plan acceptance.",
+    "changeRule": "Revision 249 records 163 verified staging deliveries, 17 website production releases and 183 delivery records. See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,40 @@
       }
     ]
   },
-  "current": "The owner explicitly authorises staging and production. Clicking Play Videos, Enable Map or another contextual control saves the existing Experience choice across the site, preserving analytics, marketing, US opt-outs and GPC. Only the clicked YouTube video requests autoplay. The controls cover19 visible components on 13 pages; three original zero-height Instagram slots keep their native alternatives. Other 103 code pages, Home, Store and products receive no new feature asset. Production release 16 verifies the same nine-target feature while retaining production's original renderer variant through a complete other-byte inverse. All 2852 other initial application files remain exact; all 2861 final files verify, and staging's 2882-file cohort stays exact. The actual nine-file package passes a local apply/rollback rehearsal. All 95 hosted checks pass with zero page errors, including real YouTube playback advancing after one Play Videos click with measurement and marketing still off. Clean HTTP78 responses/39 warmed HITs/eight exact asset reads pass. Eight original native indexes are retained and refreshed; three exact edge requests cover208 URL/slash/www/device objects. Selected state, API/key/receiver identities and all 1644 prior production receipt rows remain exact. This is a consent-entry and preview usability delivery, not a new speed, field, ranking or full-plan acceptance. Browser autoplay settings and provider availability still apply. The original consent/receipt implementation, provider and Ads scripts, booking/forms, body copy, photos, fonts, native alternatives, original 40 criteria/eight batches, D08, medical hold and owner-discarded checks retain their scopes. No explicit database, real-message/order, account/rule/DNS or provider-conversion change occurs. All 28 temporary helpers are removed; four CRC-verified archives retain40 members, with every earlier recovery member and all original failed observations preserved. Normal application PR checks 49829966465 are terminal success at source e3e5808b; the final documentation follows normal PR 209/main CI without replaying uploads or purges.",
+  "current": "Production release 17. Home and the New Year’s Eve information page now use click-to-play video covers. The Pub Crawl and New Year’s Eve products keep their photos and offer playback from the gallery and beneath the experience name. The player offers the original file and two smaller versions. All 12 playback checks passed. The full film played through, queued events cleared on withdrawal and the film never downloaded before a click. All 27 pages passed two reads each, with 27 warmed hits and six matching assets. Keep the earlier speed and ranking evidence separate from this video release.",
   "deliveries": [
+    {
+      "id": "highlight-video-production-20261219",
+      "title": "Pub crawl highlight video verified in production",
+      "workstreams": [
+        "D01",
+        "D02",
+        "D03",
+        "G02"
+      ],
+      "stage": "live_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-19",
+      "summary": "Production release 17. Home and the New Year’s Eve information page now use click-to-play video covers. The Pub Crawl and New Year’s Eve products keep their photos and offer playback from the gallery and beneath the experience name. The player offers the original file and two smaller versions. All 12 playback checks passed. The full film played through, queued events cleared on withdrawal and the film never downloaded before a click. All 27 pages passed two reads each, with 27 warmed hits and six matching assets.",
+      "remaining": "Keep the earlier speed and ranking evidence separate from this video release.",
+      "evidence": "highlight-video/README.md"
+    },
+    {
+      "id": "highlight-video-staging-20261219",
+      "title": "Pub crawl highlight video verified on staging",
+      "workstreams": [
+        "D01",
+        "D02",
+        "D03",
+        "G02"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-19",
+      "summary": "Staging delivery 163. Home and the New Year’s Eve information page now use click-to-play video covers. The Pub Crawl and New Year’s Eve products keep their photos and offer playback from the gallery and beneath the experience name. The player offers the original file and two smaller versions. All 12 playback checks passed with the live catalogue. The two products kept their galleries and dates. All 27 pages passed two reads each, with 27 warmed hits and eight matching assets.",
+      "remaining": "Verify the separate production rollout before counting a website production release.",
+      "evidence": "highlight-video/README.md"
+    },
     {
       "id": "experience-embed-controls-production-20261216",
       "title": "One-click Experience embed previews verified in production",
@@ -3100,7 +3132,7 @@
     }
   ],
   "view": {
-    "summary": "Homepage search-relevance production release15 verified: exact title/description and two contextual links; all other2850 production and2874 staging files retained.161 staging deliveries/15 production releases/179 records. Earlier owner three-page speed acceptance stays unchanged; elapsed ranking response is not yet observed.",
+    "summary": "Pub crawl highlight video verified in production. Revision 249 records 163 verified staging deliveries, 17 website production releases and 183 delivery records.",
     "focus": [
       "T01",
       "D01",
