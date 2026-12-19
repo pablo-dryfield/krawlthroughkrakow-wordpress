@@ -43,6 +43,19 @@ async function inverseReturningRenderer(root,code,name) {
   assert.equal(sha(raw),'8cc18d3963a1582c7a3a7250b1d7c3314ad02a95a61173d1495d0396f67af321');
   const recipe=JSON.parse(raw).changes.find(row=>row.file.endsWith('/'+name));
   assert(recipe);
+  if(name==='class-ktk-storefront-catalog-view.php') {
+    // Undo exactly the three classic client bindings before applying the older
+    // whole-file renderer proof. Neither a changed script nor PHP drift passes.
+    const client=await readFile(join(root,'staging/wp-content/plugins/ktk-storefront/assets/storefront.js'));
+    assert.equal(sha(client),'2b74548283717c0482b9e1ae8512a9de20187d971e6736d019eed28f446e498b');
+    assert.equal(client.length,282417);
+    assert.equal(sha(code),'e3ee30faeda4c86db6d8d450024bdec3e5b5c609005e24a60e77b2d114b5739f');
+    assert.equal(code.split(sha(client)).length,4);
+    assert.equal(code.split(String(client.length)).length,4);
+    code=code.replaceAll(sha(client),'87a91030acbabd3e5e92f65b14735af6ae127816e9b3fe75574cd419dd24496d')
+      .replaceAll(String(client.length),'281526');
+    assert.equal(sha(code),recipe.afterSHA256,'Exact pre-video renderer');
+  }
   const normalize=value=>recipe.normalizeOnlyOwnManifestBinding
     ? value.replace(/const MANIFEST_SHA256 = '[a-f0-9]{64}';/,"const MANIFEST_SHA256 = '"+'0'.repeat(64)+"';") : value;
   let binding;

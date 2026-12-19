@@ -23,13 +23,13 @@ export async function inverseThumbnailRootBinding(root, code) {
 
 export async function inverseThumbnailCatalogBinding(root, code) {
   code = await inverseNYECatalogBinding(root, code);
-  const client = await readFile(join(root,prefix,'assets/storefront.js'));
-  assert.equal(sha(client),'87a91030acbabd3e5e92f65b14735af6ae127816e9b3fe75574cd419dd24496d');
-  assert.equal(client.length,281526);
-  assert.equal(code.split(sha(client)).length,4);
-  assert.equal(code.split(String(client.length)).length,4);
-  const original = code.replaceAll(sha(client),'d91dfcc288598b6d9bef80600a7ea472d385f3cd4524b9ccc292b3910e8eb0e2')
-    .replaceAll(String(client.length),'280106');
+  // The returning-renderer inverse checks the complete live client and restores
+  // the pre-video client bindings before this older thumbnail proof.
+  const previous = '87a91030acbabd3e5e92f65b14735af6ae127816e9b3fe75574cd419dd24496d';
+  assert.equal(code.split(previous).length,4);
+  assert.equal(code.split('281526').length,4);
+  const original = code.replaceAll(previous,'d91dfcc288598b6d9bef80600a7ea472d385f3cd4524b9ccc292b3910e8eb0e2')
+    .replaceAll('281526','280106');
   assert.equal(sha(original),'2dac376f7204eae7de9135180a1e429940b055aa20ff080e0900e8ab3b108202');
   return original;
 }

@@ -6,6 +6,7 @@ import {
   initializeJourneyTracking,
   pendingJourneyEvents,
   startJourneyReplay,
+  trackJourney,
 } from './journey-tracking.js';
 import { createJourneyQueue } from './journey-queue.js';
 import { randomUUID } from 'node:crypto';
@@ -80,6 +81,39 @@ test('homepage events require current consent and the matching environment; cart
     browserWindow.KTK_ANALYTICS_CONSENT = false;
     assert.deepEqual(pendingJourneyEvents().map(event => event.type), ['add_to_cart']);
     assert.equal(queue.read().length, 3);
+  });
+});
+
+test('video events require explicit current analytics consent and a matching site, even without the player', () => {
+  const values = new Map(), calls = [];
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
+  const browser = Object.assign(new EventTarget(), {
+    localStorage: storage, sessionStorage: storage, crypto: { randomUUID },
+    location: { pathname: '/staging/store2/' }, dataLayer: [['consent', 'update', { analytics_storage: 'granted' }]],
+    clarity: (...args) => calls.push(args),
+  });
+  withWindow(browser, () => {
+    const queue = createJourneyQueue();
+    const staging = { environment: 'staging' }, prod = { environment: 'production' };
+    queue.record('video_click', staging);
+    queue.record('add_to_cart');
+    initializeJourneyTracking({});
+    assert.deepEqual(queue.read().map(event => event.type), ['add_to_cart']);
+    assert.equal(trackJourney('video_start', staging), null);
+    browser.KTK_ANALYTICS_CONSENT = true;
+    assert.equal(trackJourney('video_start', prod), null);
+    trackJourney('video_progress', staging);
+    queue.record('video_click', prod);
+    queue.record('video_pause');
+    assert.deepEqual(pendingJourneyEvents().map(event => event.type), ['add_to_cart', 'video_progress']);
+    assert.deepEqual(calls, []);
+    browser.KTK_ANALYTICS_CONSENT = false;
+    browser.dispatchEvent(new Event('ktk:analytics-consent'));
+    assert.deepEqual(queue.read().map(event => event.type), ['add_to_cart']);
+    queue.record('video_exit', staging);
+    assert.deepEqual(pendingJourneyEvents().map(event => event.type), ['add_to_cart']);
+    browser.KTK_ANALYTICS_CONSENT = true;
+    assert.deepEqual(pendingJourneyEvents().map(event => event.type), ['add_to_cart']);
   });
 });
 

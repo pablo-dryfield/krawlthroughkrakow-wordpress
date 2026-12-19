@@ -50,7 +50,7 @@ test('both complete source inverses retain the classic main, business callbacks 
   assert.equal(inverseProductClient(source.code, source.recipe), source.original);
   assert.equal(sha(source.original), 'c08657dd4ed7cc5dd8630f0343fb1153b40a807d23fd6cc50346f5b84e9ccea2');
   assert.equal(sha(await readFile(join(plugin, 'assets/storefront.js'))), manifest.classicSHA256);
-  assert.equal(manifest.classicSHA256, '87a91030acbabd3e5e92f65b14735af6ae127816e9b3fe75574cd419dd24496d');
+  assert.equal(manifest.classicSHA256, '2b74548283717c0482b9e1ae8512a9de20187d971e6736d019eed28f446e498b');
   const helper = sha(await readFile(join(plugin, 'includes/class-ktk-storefront-product-view.php')));
   const restored = await inverseProductModuleRoot(root,
     await readFile(join(plugin, 'includes/class-ktk-storefront.php'), 'utf8'), helper);

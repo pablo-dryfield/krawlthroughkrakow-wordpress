@@ -1,9 +1,22 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import ProductImage from './ProductImage';
 
 /** Shared presentation; booking state and business callbacks remain in ProductDetail. */
 export default function ProductView({ product, content, basePrice, cancellationPolicy, activeImage, setActiveImage, navigate, money, config, StorefrontLink, ProductArt, booking, semanticHeadings = false, bookingClassName = 'ktk-booking' }) {
   const hasGallery = content.gallery.length > 0;
+  // Both classic and deferred clients set semanticHeadings only for the initial
+  // public snapshot. The gallery can use fresh data before booking JS arrives.
+  useEffect(() => {
+    if (semanticHeadings || content.pastCampaign) return undefined;
+    const detail = { productId: product.id, highlightVideo: product.highlightVideo ?? null };
+    window.KTK_PRODUCT_VIDEO = detail;
+    window.dispatchEvent(new CustomEvent('ktk:product-video', { detail }));
+    return () => {
+      if (window.KTK_PRODUCT_VIDEO !== detail) return;
+      delete window.KTK_PRODUCT_VIDEO;
+      window.dispatchEvent(new CustomEvent('ktk:product-video', { detail: null }));
+    };
+  }, [semanticHeadings, content.pastCampaign, product.id, product.highlightVideo]);
   const SectionHeading = semanticHeadings ? 'h2' : 'p';
   return (
     <main className="ktk-detail">
