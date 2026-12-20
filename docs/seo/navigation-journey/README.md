@@ -34,3 +34,21 @@ php tools/test-navigation-journey.php --rest
 ```
 
 The two PHP modes each passed 406 checks. The storefront frontend passed 247 tests. The isolated homepage suite passed 64 checks. The focused OmniLodge service tests passed 66 checks. The local UI suite passed 1,637 tests. Offline testing used a simulated cart. No customer form, live cart, order, marketing conversion or production release was part of this staging verification. The live OmniLodge receiver and staff timeline require their separate release before new navigation can be viewed there.
+
+## First Store click on a returning visit
+
+A longer mobile visit revealed a gap after the initial checks. When Measurement had already been chosen on the homepage, the first click on the product could be All experiences. WP Rocket held the listener until that click and replayed the interaction. The collector ignored the replay because it was synthetic, leaving four of the five expected actions.
+
+The follow-up at `7b52c8c6` registers the passive capture listener immediately. It still checks Measurement, ignores synthetic clicks and does not change loading, attribution or routing. The automated test simulates the delayed listener and replay. The final collector is 8,658 bytes, or 3,505 bytes with local gzip compression.
+
+The hosted 390-pixel Chrome test took the following journey twice, including a run with touch input. Both visits produced five ordered, distinct events. The storefront activity handoff required a simulated cart, and the five events from one visit reached the offline OmniLodge timeline in order with zero duplicates after retry.
+
+| Action | Source | Link target |
+| --- | --- | --- |
+| Open menu | Home | Menu control |
+| How to Join! | Home | How to Join |
+| Book now | How to Join | Pub Crawl booking section |
+| All experiences | Pub Crawl | Store |
+| View experience | Store | NYE Pub Crawl |
+
+The 12 separate hosted scenarios also passed with the updated script. The two HTTP passes repeated all 4,030 checks, returned 142 warmed cache hits and verified the four active script hashes. The second installation replaced one file and preserved the other 2,893 staging and all 2,867 production application files. The selected state and ten prior staging receipts stayed exact. The two additional recovery archives retained 289 members, including 284 native indexes. All 12 temporary helpers and the temporary upload path were removed. The second targeted refresh covered the same 2,272 staging objects.

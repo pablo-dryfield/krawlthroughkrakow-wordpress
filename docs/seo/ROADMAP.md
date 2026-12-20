@@ -6,7 +6,7 @@ Updated: 2026-12-20 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 ## Where We Are
 
-**Current work:** Staging delivery 165. With Measurement enabled, public navigation clicks carry the source page, control and link target into the existing cart journey queue. The homepage keeps its original click events. All 142 pages passed two HTTP checks, with 142 warmed cache hits. Twelve browser scenarios passed. A replay of 12 events through the OmniLodge timeline and simulated carts produced zero duplicates. The OmniLodge receiver and staff timeline were verified offline. Their live release remains separate. Verify the separate production rollout before counting a website production release..
+**Current work:** Staging delivery 166. The Store now captures the first allowed interaction before WP Rocket replays it. Replayed clicks are ignored. Two continuous mobile visits kept all five actions in order. All 12 browser scenarios and both checks of the 142 pages passed. The simulated cart replay produced zero duplicate events. The OmniLodge receiver and staff timeline are verified offline. Live publication is pending. Verify the separate production rollout before counting a website production release..
 
 **Verified foundation milestones:** 7. **Website production releases in this plan:** 18. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
@@ -16,7 +16,7 @@ Updated: 2026-12-20 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision 252 records 165 verified staging deliveries, 18 website production releases and 186 delivery records. See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.
+Revision 253 records 166 verified staging deliveries, 18 website production releases and 187 delivery records. See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |
@@ -58,12 +58,13 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 
 | Delivery Stage | Batches |
 | --- | ---: |
-| Verified on staging | 165 |
+| Verified on staging | 166 |
 | In progress | 2 |
 | Verified live | 19 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
+| [First Store click verified on staging](navigation-journey/README.md) | M03, G02 | Verified on staging (website) | 2026-12-20 | The OmniLodge receiver and staff timeline are verified offline. Live publication is pending. Verify the separate production rollout before counting a website production release. |
 | [Public navigation tracking verified on staging](navigation-journey/README.md) | M03, G02 | Verified on staging (website) | 2026-12-20 | The OmniLodge receiver and staff timeline were verified offline. Their live release remains separate. Verify the separate production rollout before counting a website production release. |
 | [NYE group details verified in production](nye-group-details/README.md) | C02, D05 | Verified live (website) | 2026-12-19 | Keep the earlier speed and ranking evidence separate from this copy change. |
 | [NYE group details verified on staging](nye-group-details/README.md) | C02, D05 | Verified on staging (website) | 2026-12-19 | Verify the separate production rollout before counting a website production release. |

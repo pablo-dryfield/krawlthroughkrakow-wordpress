@@ -1,3 +1,13 @@
+# First Store click verified on staging · 2026-12-20
+
+Staging delivery 166. The Store now captures the first allowed interaction before WP Rocket replays it. Replayed clicks are ignored. Two continuous mobile visits kept all five actions in order. All 12 browser scenarios and both checks of the 142 pages passed. The simulated cart replay produced zero duplicate events.
+
+The OmniLodge receiver and staff timeline are verified offline. Live publication is pending. Verify the separate production rollout before counting a website production release. Revision 253 records 166 verified staging deliveries, 18 website production releases and 187 delivery records.
+
+See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.
+
+[Delivery report](navigation-journey/README.md)
+
 # Public navigation tracking verified on staging · 2026-12-20
 
 Staging delivery 165. With Measurement enabled, public navigation clicks carry the source page, control and link target into the existing cart journey queue. The homepage keeps its original click events. All 142 pages passed two HTTP checks, with 142 warmed cache hits. Twelve browser scenarios passed. A replay of 12 events through the OmniLodge timeline and simulated carts produced zero duplicates.
