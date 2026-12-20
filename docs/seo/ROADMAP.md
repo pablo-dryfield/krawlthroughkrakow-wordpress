@@ -1,12 +1,12 @@
 # SEO Roadmap And Progress
 
-Updated: 2026-12-19 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; edit that source, not this page.
+Updated: 2026-12-20 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; edit that source, not this page.
 
 **Visual dashboard:** [Open ROADMAP.html](ROADMAP.html). The HTML and this Markdown view use the same maintained source.
 
 ## Where We Are
 
-**Current work:** Production release 18. Both groups on the NYE information page now show their start time, the Frantic Club meeting point and the midnight arrangements. The two unconfirmed venue itinerary lines were removed. Both public group cards matched staging at phone and desktop widths. The 70 links, 18 headings, video cover, indexing controls and five critical style blocks were preserved. Keep the earlier speed and ranking evidence separate from this copy change..
+**Current work:** Staging delivery 165. With Measurement enabled, public navigation clicks carry the source page, control and link target into the existing cart journey queue. The homepage keeps its original click events. All 142 pages passed two HTTP checks, with 142 warmed cache hits. Twelve browser scenarios passed. A replay of 12 events through the OmniLodge timeline and simulated carts produced zero duplicates. The OmniLodge receiver and staff timeline were verified offline. Their live release remains separate. Verify the separate production rollout before counting a website production release..
 
 **Verified foundation milestones:** 7. **Website production releases in this plan:** 18. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
@@ -16,7 +16,7 @@ Updated: 2026-12-19 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision 251 records 164 verified staging deliveries, 18 website production releases and 185 delivery records. See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.
+Revision 252 records 165 verified staging deliveries, 18 website production releases and 186 delivery records. See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |
@@ -58,12 +58,13 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 
 | Delivery Stage | Batches |
 | --- | ---: |
-| Verified on staging | 164 |
+| Verified on staging | 165 |
 | In progress | 2 |
 | Verified live | 19 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
+| [Public navigation tracking verified on staging](navigation-journey/README.md) | M03, G02 | Verified on staging (website) | 2026-12-20 | The OmniLodge receiver and staff timeline were verified offline. Their live release remains separate. Verify the separate production rollout before counting a website production release. |
 | [NYE group details verified in production](nye-group-details/README.md) | C02, D05 | Verified live (website) | 2026-12-19 | Keep the earlier speed and ranking evidence separate from this copy change. |
 | [NYE group details verified on staging](nye-group-details/README.md) | C02, D05 | Verified on staging (website) | 2026-12-19 | Verify the separate production rollout before counting a website production release. |
 | [Pub crawl highlight video verified in production](highlight-video/README.md) | D01, D02, D03, G02 | Verified live (website) | 2026-12-19 | Keep the earlier speed and ranking evidence separate from this video release. |
