@@ -30,7 +30,24 @@ test('Public navigation and Measurement in an isolated browser', async t => {
     if (u.pathname === '/navigation.js') return r.fulfill({body: script, contentType: 'text/javascript'});
     const prefix = u.pathname.startsWith('/staging/') ? '/staging' : '';
     return r.fulfill({contentType:'text/html', body: `<!doctype html><meta charset="utf-8">
-    <script defer src="/navigation.js"></script><script defer src="/navigation.js"></script>
+    <script>
+    // On first interaction the storefront's loader installs held listeners and
+    // replays the click. A synthetic event alone must never create a record.
+    if (location.pathname.includes('/store2/')) {
+      window.KTK_ANALYTICS_CONSENT = true;
+      const add = document.addEventListener.bind(document);
+      const held = [];
+      document.addEventListener = (name, fn, options) => {
+        if (name === 'click' && !options?.isRocket) held.push([name, fn, options]);
+        else add(name, fn, options);
+      };
+      window.addEventListener('click', event => {
+        document.addEventListener = add;
+        held.forEach(args => add(...args));
+        event.target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      }, {once: true});
+    }
+    </script><script defer src="/navigation.js"></script><script defer src="/navigation.js"></script>
     <div id="page-container">
     <header id="main-header"><div id="top-menu">
     <a id="link" href="${prefix}/about-us/how-to-join/?campaign=private#hidden">How to Join!</a>

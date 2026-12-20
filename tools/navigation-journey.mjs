@@ -113,7 +113,11 @@ export function installNavigationJourney(publicRoutes) {
   const listen = fn => event => {
     try { fn(event); } catch { /* Optional measurement cannot affect navigation. */ }
   };
-  for (const name of ['click','auxclick','keydown']) document.addEventListener(name, listen(observe), true);
+  // WP Rocket delays normal listeners until the first interaction, then replays
+  // it as an untrusted event. Register our passive observer immediately so a
+  // returning visitor's first click is observed once, before the Store reroutes.
+  const capture = { capture: true, passive: true, isRocket: true };
+  for (const name of ['click','auxclick','keydown']) document.addEventListener(name, listen(observe), capture);
   document.addEventListener('click', listen(event => {
     if (!event.isTrusted || event.button !== 0 || window.KTK_ANALYTICS_CONSENT !== true || !(event.target instanceof Element)) return;
     const trigger = event.target.closest('#top-menu a[aria-haspopup="true"][href]');
