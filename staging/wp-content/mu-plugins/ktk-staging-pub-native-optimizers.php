@@ -3,7 +3,7 @@
 if (!defined('ABSPATH')) { exit; }
 
 final class KTK_Staging_Pub_Native_Optimizers {
-    private const CONTEXT_SHA256 = '17bd6d2ba05919e336b5d6f88d819fb752ff389672d3858694320bea57cbc20a';
+    private const CONTEXT_SHA256 = 'e520c3f3a0f3bf44cbaa188098dbaf620aea7d59d7c8d071c2699ae179d9dda5';
 
     /** Only neutral, source-bound Pub Crawl HTML generation; never a cache authority. */
     public static function public_request() {

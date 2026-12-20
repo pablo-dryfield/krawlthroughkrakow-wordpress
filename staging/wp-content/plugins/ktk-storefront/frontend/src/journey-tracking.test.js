@@ -117,6 +117,51 @@ test('video events require explicit current analytics consent and a matching sit
   });
 });
 
+for (const environment of ['production', 'staging']) {
+  test(`navigation delivery in ${environment} requires explicit measurement, preserves cart events and respects withdrawal`, () => {
+    const values = new Map(), calls = [];
+    const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
+    const browser = Object.assign(new EventTarget(), {
+      localStorage: storage, sessionStorage: storage, crypto: { randomUUID },
+      location: { pathname: environment === 'production' ? '/store2/' : '/staging/store2/' },
+      dataLayer: [['consent', 'update', { analytics_storage: 'granted' }]],
+      clarity: (...args) => calls.push(args),
+    });
+    withWindow(browser, () => {
+      const queue = createJourneyQueue();
+      const local = { environment }, other = { environment: environment === 'production' ? 'staging' : 'production' };
+      const cart = queue.record('add_to_cart');
+      queue.record('navigation_clicked', local);
+      initializeJourneyTracking({});
+      assert.equal(analyticsConsentGranted(), true);
+      assert.deepEqual(queue.read(), [cart]);
+      for (const decision of [undefined, false, 'true', 1]) {
+        browser.KTK_ANALYTICS_CONSENT = decision;
+        assert.equal(trackJourney('navigation_clicked', local), null);
+        assert.deepEqual(queue.read(), [cart]);
+      }
+      browser.KTK_ANALYTICS_CONSENT = true;
+      assert.equal(trackJourney('navigation_clicked', other), null);
+      assert.equal(trackJourney('navigation_clicked'), null);
+      const click = trackJourney('navigation_clicked', local);
+      assert.equal(click.type, 'navigation_clicked');
+      const video = queue.record('video_start', local);
+      queue.record('navigation_clicked', other);
+      queue.record('navigation_clicked');
+      assert.deepEqual(pendingJourneyEvents(), [cart, click, video]);
+      assert.deepEqual(calls, []);
+      browser.KTK_ANALYTICS_CONSENT = false;
+      browser.dispatchEvent(new Event('ktk:analytics-consent'));
+      assert.deepEqual(queue.read(), [cart]);
+      // Another tab can have queued a stale event after the withdrawal notification.
+      queue.record('navigation_clicked', local);
+      assert.deepEqual(pendingJourneyEvents(), [cart]);
+      browser.KTK_ANALYTICS_CONSENT = true;
+      assert.deepEqual(pendingJourneyEvents(), [cart]);
+    });
+  });
+}
+
 test('starts replay before cart creation and attaches the cart identity later', () => {
   const calls = [];
   const storage = new Map();

@@ -47,9 +47,9 @@ async function inverseReturningRenderer(root,code,name) {
     // Undo exactly the three classic client bindings before applying the older
     // whole-file renderer proof. Neither a changed script nor PHP drift passes.
     const client=await readFile(join(root,'staging/wp-content/plugins/ktk-storefront/assets/storefront.js'));
-    assert.equal(sha(client),'2b74548283717c0482b9e1ae8512a9de20187d971e6736d019eed28f446e498b');
-    assert.equal(client.length,282417);
-    assert.equal(sha(code),'e3ee30faeda4c86db6d8d450024bdec3e5b5c609005e24a60e77b2d114b5739f');
+    assert.equal(sha(client),'c88271e367c4819277df058385de26ff49a98072c4e8cc1816f5fc61238dc901');
+    assert.equal(client.length,282437);
+    assert.equal(sha(code),'4f565ae5ea4cbf01b8537f7a1dff7398223c73e38ec12ba6efb5dbb1d0aa8772');
     assert.equal(code.split(sha(client)).length,4);
     assert.equal(code.split(String(client.length)).length,4);
     code=code.replaceAll(sha(client),'87a91030acbabd3e5e92f65b14735af6ae127816e9b3fe75574cd419dd24496d')

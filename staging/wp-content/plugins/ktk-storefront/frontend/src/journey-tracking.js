@@ -5,11 +5,15 @@ const QUALIFIED_CART_STORAGE_KEY = 'ktk-storefront-journey-cart-v1';
 const queue = createJourneyQueue();
 const currentVisit = queue.currentVisit;
 
-// Video observations are optional. Never infer permission for them from a
-// provider fallback, and drop prior observations even before a cart exists.
-function discardDeclinedVideo() {
+// Navigation and video require an explicit site decision, never provider
+// fallbacks. Discard these observations even before a cart exists.
+function requiresExplicitMeasurement(type) {
+  return type === 'navigation_clicked' || type.startsWith('video_');
+}
+
+function discardDeclinedObservations() {
   if (window.KTK_ANALYTICS_CONSENT === true) return;
-  const types = queue.read().filter(event => event.type.startsWith('video_')).map(event => event.type);
+  const types = queue.read().filter(event => requiresExplicitMeasurement(event.type)).map(event => event.type);
   if (types.length) queue.removeTypes(types);
 }
 
@@ -33,8 +37,8 @@ const recordingBridge = createClarityRecordingBridge({
 export function initializeJourneyTracking(nextContext) {
   context = { ...context, ...nextContext };
   if (window.KTK_ANALYTICS_CONSENT === true) queue.read();
-  else discardDeclinedVideo();
-  window.addEventListener?.('ktk:analytics-consent', discardDeclinedVideo);
+  else discardDeclinedObservations();
+  window.addEventListener?.('ktk:analytics-consent', discardDeclinedObservations);
   if (typeof window.clarity === 'function') {
     if (context.area) window.clarity('set', 'storefront_area', context.area);
     if (context.productSlug) window.clarity('set', 'product_slug', context.productSlug);
@@ -42,7 +46,7 @@ export function initializeJourneyTracking(nextContext) {
 }
 
 export function trackJourney(type, details = null) {
-  if (type.startsWith('video_')) {
+  if (requiresExplicitMeasurement(type)) {
     if (window.KTK_ANALYTICS_CONSENT !== true || details?.environment !== journeyEnvironment(window.location?.pathname)) return null;
     return queue.record(type, details, context.pageId || null);
   }
@@ -54,10 +58,10 @@ export function trackJourney(type, details = null) {
 export function pendingJourneyEvents() {
   const environment = journeyEnvironment(window.location?.pathname);
   const analyticsAllowed = analyticsConsentGranted();
-  discardDeclinedVideo();
+  discardDeclinedObservations();
   if (!analyticsAllowed) queue.removeTypes(['clarity_recording_linked']);
   return queue.read().filter(event => {
-    if (event.type.startsWith('video_')) return window.KTK_ANALYTICS_CONSENT === true && event.details?.environment === environment;
+    if (requiresExplicitMeasurement(event.type)) return window.KTK_ANALYTICS_CONSENT === true && event.details?.environment === environment;
     return (!event.type.startsWith('homepage_') && event.type !== 'clarity_recording_linked')
       || (analyticsAllowed && event.details?.environment === environment);
   });
