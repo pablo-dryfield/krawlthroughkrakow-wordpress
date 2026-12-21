@@ -27,7 +27,7 @@
     "ktk-homepage-assets/nojs-navigation.php": "11343d29a355d9241a305e44032b547905ed59657d4a3ac1d454e4770208b7f9",
     "ktk-homepage-assets/integrations.php": "527c543823ca3a33c56b5f2eff16b995c31d6a99a64a0b7a89edf16dceccbd75",
     "ktk-homepage-assets/tag-loading.php": "c78a1942532668a570552e8a4a533a7b90f5acb5aaeb3f2a6cd4c71f8f73748e",
-    "ktk-consent-assets/consent.js": "7723f5240a610e24befffeb7c399105db62f5d06ec63d17e0a6a9c1dd00c0916"
+    "ktk-consent-assets/consent.js": "1766cdba550458d4f0763389b86160e25b73abdd9f555f7957a3d7a539783e32"
   },
   "removedSelectors": [
     ".wp-element-button",
