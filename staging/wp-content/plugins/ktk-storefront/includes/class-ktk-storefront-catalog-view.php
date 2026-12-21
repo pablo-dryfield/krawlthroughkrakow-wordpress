@@ -93,8 +93,8 @@ final class KTK_Storefront_Catalog_View {
             // These sources own every current gallery/description/media path on this route.
             $root = dirname( __DIR__ );
             $sources = array(
-                '/assets/storefront.js' => array( 282437, 'c88271e367c4819277df058385de26ff49a98072c4e8cc1816f5fc61238dc901' ),
-                '/assets/storefront.css' => array( 87008, '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef' ),
+                '/assets/storefront.js' => array( 296462, '1d07a1e870ed6b6c4507c19a1ea89871ec388a7c47d01f4cf4ff300dc6fe91e8' ),
+                '/assets/storefront.css' => array( 93174, '61b20be81a3ae1a2998cab3d3bd29aac21b7b78726f144954a2dfec1795fe72a' ),
                 '/includes/class-ktk-storefront-public-content.php' => array( 18737, 'c0afbce595e9be42fe5859b845a007250a6c14c213cea76504fe6073f3304e88' ),
             );
             foreach ( $sources as $name => $entry ) {
@@ -348,8 +348,8 @@ REGEX;
                 || ! function_exists( 'ktk_consent_bundle_ready' ) || ! ktk_consent_bundle_ready() ) { return $html; }
             // A newer client may introduce block/theme-dependent markup. Keep its original head until reviewed.
             $client = dirname( __DIR__ ) . '/assets/storefront.js';
-            if ( ! is_file( $client ) || is_link( $client ) || filesize( $client ) !== 282437
-                || hash_file( 'sha256', $client ) !== 'c88271e367c4819277df058385de26ff49a98072c4e8cc1816f5fc61238dc901' ) { return $html; }
+            if ( ! is_file( $client ) || is_link( $client ) || filesize( $client ) !== 296462
+                || hash_file( 'sha256', $client ) !== '1d07a1e870ed6b6c4507c19a1ea89871ec388a7c47d01f4cf4ff300dc6fe91e8' ) { return $html; }
             $known = array(
                 'wp-block-library-inline-css' => 'c76f9234817c5139f28bac9eba69557195846475369163956aa72539ae57796c',
                 'global-styles-inline-css' => '8e7f80d723d8ad297e46ef4843f796342c0cb54b3885c4058e56c6ad2405756b',
@@ -393,8 +393,8 @@ REGEX;
                 if ( ( $_SERVER[$header] ?? '' ) !== '' ) { return $html; }
             }
             foreach ( array(
-                '/assets/storefront.js' => array( 282437, 'c88271e367c4819277df058385de26ff49a98072c4e8cc1816f5fc61238dc901' ),
-                '/assets/storefront.css' => array( 87008, '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef' ),
+                '/assets/storefront.js' => array( 296462, '1d07a1e870ed6b6c4507c19a1ea89871ec388a7c47d01f4cf4ff300dc6fe91e8' ),
+                '/assets/storefront.css' => array( 93174, '61b20be81a3ae1a2998cab3d3bd29aac21b7b78726f144954a2dfec1795fe72a' ),
                 '/includes/class-ktk-storefront-public-content.php' => array( 18737, 'c0afbce595e9be42fe5859b845a007250a6c14c213cea76504fe6073f3304e88' ),
             ) as $name => $entry ) {
                 $file = dirname( __DIR__ ) . $name;
@@ -506,7 +506,7 @@ REGEX;
         if ( ! self::product_presentation_eligible() || null === self::templates() ) { return null; }
         $root = dirname( __DIR__ ); $css_file = $root . '/assets/storefront.css';
         if ( ! is_file( $css_file ) || is_link( $css_file ) || filesize( $css_file ) > 131072
-            || hash_file( 'sha256', $css_file ) !== '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef' ) { return null; }
+            || hash_file( 'sha256', $css_file ) !== '61b20be81a3ae1a2998cab3d3bd29aac21b7b78726f144954a2dfec1795fe72a' ) { return null; }
         $css = file_get_contents( $css_file );
         $fonts = array( 'montserrat' => array( 'storefront-montserrat-latin.woff2', '06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879' ),
             'oswald' => array( 'storefront-oswald-latin.woff2', '571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed' ) );

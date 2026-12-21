@@ -41,9 +41,11 @@
         try { return JSON.parse(decodeURIComponent(matches[0].slice(name.length + 1))) || {invalid:true}; } catch (e) { return {invalid:true}; }
     }
     function read() {
+        // The previous notice has identical cookie purposes. Its ad decision
+        // never grants the separate one-booking request in the new panel.
         var value = cookie(KEY), now = Date.now();
         if (value) {
-            if (value.v === REVISION && value.policy === config.policy && value.policyUpdated === config.policyUpdated && value.noticeHash === config.noticeHash && valid(value.purposes) && validUS(value.uspr) && typeof value.gpc === 'boolean' && Number.isSafeInteger(value.at) && value.at <= now + 60000 && value.at >= config.policyUpdated * 1000 && now - value.at < MAX_AGE * 1000 && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(value.id || '')) return value;
+            if (value.v === REVISION && value.policy === config.policy && value.policyUpdated === config.policyUpdated && (value.noticeHash === config.noticeHash || (config.noticeHash === '1c99b10896620e99e6d1557d0a28dfe682b181c9b7dab1442d455c34264c2d27' && value.noticeHash === '48fb447b3fa5519be972f34921eb13d8f728c57e8944103281ddaeda4aac707d')) && valid(value.purposes) && validUS(value.uspr) && typeof value.gpc === 'boolean' && Number.isSafeInteger(value.at) && value.at <= now + 60000 && value.at >= config.policyUpdated * 1000 && now - value.at < MAX_AGE * 1000 && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(value.id || '')) return value;
             return null;
         }
         // Once this browser has made a first-party decision, deleting just that

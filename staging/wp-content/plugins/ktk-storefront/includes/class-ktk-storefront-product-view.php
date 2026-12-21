@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** Source-bound initial public presentation. Fresh API data still authorises booking. */
 final class KTK_Storefront_Product_View {
-    const MANIFEST_SHA256 = 'ff386a7810ef6d2368ddb7eba3d281779c77623b753bd5605dd8a0c2f299dffb';
+    const MANIFEST_SHA256 = 'e0b91c8ce4a213392a39e8bd97457f1fe958cac472b915f69f4ce361f8fb0daf';
 
     private static function eligible() {
         if (class_exists('KTK_Storefront_Catalog_View') && is_callable(array('KTK_Storefront_Catalog_View','product_saved_browser_request_eligible'))

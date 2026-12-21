@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "original": "c08657dd4ed7cc5dd8630f0343fb1153b40a807d23fd6cc50346f5b84e9ccea2",
+  "current": "fbe424f0e09bc5a048395601eed7c69e504bdc09d3e715b6d7955cb52666392b",
+  "operations": [
+    {
+      "index": 37,
+      "remove": 8,
+      "replace": []
+    },
+    {
+      "index": 197,
+      "remove": 1,
+      "replace": [
+        "  const navigate = (nextPath) => {\r"
+      ]
+    },
+    {
+      "index": 204,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 235,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 639,
+      "remove": 4,
+      "replace": []
+    },
+    {
+      "index": 650,
+      "remove": 2,
+      "replace": [
+        "  if (!Object.keys(incoming).length) return readStoredAttribution();\r"
+      ]
+    },
+    {
+      "index": 1044,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 1405,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 1410,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 1422,
+      "remove": 2,
+      "replace": [
+        "        attribution: getAttribution(),\r"
+      ]
+    },
+    {
+      "index": 1484,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 1933,
+      "remove": 21,
+      "replace": []
+    },
+    {
+      "index": 1960,
+      "remove": 3,
+      "replace": []
+    },
+    {
+      "index": 1966,
+      "remove": 6,
+      "replace": []
+    },
+    {
+      "index": 1977,
+      "remove": 1,
+      "replace": [
+        "        subtotal: 240,\r"
+      ]
+    },
+    {
+      "index": 1980,
+      "remove": 1,
+      "replace": [
+        "        total: 546,\r"
+      ]
+    },
+    {
+      "index": 1982,
+      "remove": 5,
+      "replace": [
+        "          firstName: 'Pablo',\r",
+        "          lastName: 'Cabrera',\r",
+        "          email: 'pjcampoo@hotmail.com',\r",
+        "          countryCode: 'GT',\r",
+        "          phone: '+502791847981',\r"
+      ]
+    },
+    {
+      "index": 1994,
+      "remove": 2,
+      "replace": [
+        "            quantity: 2,\r",
+        "            experienceDate: '2026-08-11',\r"
+      ]
+    },
+    {
+      "index": 1998,
+      "remove": 1,
+      "replace": [
+        "            baseTotal: 240,\r"
+      ]
+    },
+    {
+      "index": 2000,
+      "remove": 1,
+      "replace": [
+        "            total: 546,\r"
+      ]
+    },
+    {
+      "index": 2035,
+      "remove": 1,
+      "replace": [
+        "              participants: { men: 1, women: 1 },\r"
+      ]
+    },
+    {
+      "index": 2116,
+      "remove": 10,
+      "replace": [
+        "            clearPurchaseStorage();\r"
+      ]
+    },
+    {
+      "index": 2160,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 2177,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 2179,
+      "remove": 8,
+      "replace": []
+    },
+    {
+      "index": 2197,
+      "remove": 1,
+      "replace": [
+        "            <article className=\"ktk-success__item\" key={`${item.productId}-${item.experienceDate}`}>\r"
+      ]
+    },
+    {
+      "index": 2205,
+      "remove": 1,
+      "replace": [
+        "                      <span>OmniLodge booking ID</span>\r"
+      ]
+    },
+    {
+      "index": 2212,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 2228,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 2292,
+      "remove": 10,
+      "replace": [
+        "      <footer className=\"ktk-success__footer\">\r",
+        "        <p>Keep your booking reference handy when you arrive.</p>\r",
+        "        <button className=\"ktk-commerce__primary\" type=\"button\" onClick={() => navigate('')}>\r",
+        "          Explore more experiences\r",
+        "        </button>\r",
+        "      </footer>\r"
+      ]
+    },
+    {
+      "index": 2317,
+      "remove": 3,
+      "replace": []
+    },
+    {
+      "index": 2348,
+      "remove": 10,
+      "replace": []
+    },
+    {
+      "index": 2359,
+      "remove": 2,
+      "replace": []
+    },
+    {
+      "index": 2437,
+      "remove": 1,
+      "replace": [
+        "    const recoveryQuery = recoveryTrackingToken\r",
+        "      ? `?rt=${encodeURIComponent(recoveryTrackingToken)}`\r",
+        "      : '';\r"
+      ]
+    },
+    {
+      "index": 2444,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 2553,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 2565,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 2570,
+      "remove": 1,
+      "replace": [
+        "  }, []);\r"
+      ]
+    },
+    {
+      "index": 2590,
+      "remove": 1,
+      "replace": []
+    },
+    {
+      "index": 2613,
+      "remove": 1,
+      "replace": []
+    }
+  ]
+}

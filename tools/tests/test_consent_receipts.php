@@ -10,6 +10,9 @@ $now=1796148000;$checks=0;
 function check($condition,$message) { global $checks;$checks++;if(!$condition)throw new RuntimeException($message); }
 $record=array('id'=>'b7490ab8-daaa-499d-bf06-c195c5b3998c','at'=>$now*1000,'revision'=>1,'policy'=>42008139,'policyUpdated'=>1765027191,'noticeHash'=>hash_file('sha256',ABSPATH.'/staging/wp-content/mu-plugins/ktk-consent-assets/notice.html'),'purposes'=>array(1=>true,3=>false,4=>true,5=>false),'uspr'=>array('s'=>true,'sh'=>true,'adv'=>true),'gpc'=>false);
 check(ktk_consent_validate_receipt($record,$now)!==null,'Valid exact decision');
+$prior=$record;$prior['noticeHash']='48fb447b3fa5519be972f34921eb13d8f728c57e8944103281ddaeda4aac707d';
+check(ktk_consent_validate_receipt($prior,$now)===$prior,'Queued cookie decisions from before email choices remain unchanged');
+check(ktk_consent_validate_receipt($record+array('confirmationPicks'=>true),$now)===null,'No order email data in cookie receipts');
 $earlier=$record;$earlier['noticeHash']='879dc02e771bd809d28d2df84bc20d35ed145049e965a5de5d532318fe50f909';
 check((ktk_consent_validate_receipt($earlier,$now)['noticeHash']??null)===$earlier['noticeHash'],'Earlier cosmetic notice receipts preserve their exact original notice identity');
 foreach(array('id'=>'not-a-uuid','at'=>($now+61)*1000,'revision'=>2,'policy'=>1,'policyUpdated'=>0,'noticeHash'=>str_repeat('0',64),'purposes'=>array(1=>true,3=>false,4=>'true',5=>false)) as $field=>$value){$bad=$record;$bad[$field]=$value;check(ktk_consent_validate_receipt($bad,$now)===null,'Reject altered '.$field);}

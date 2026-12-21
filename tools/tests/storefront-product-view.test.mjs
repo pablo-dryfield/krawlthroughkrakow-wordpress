@@ -33,7 +33,18 @@ test('the exact source inverse retains every original metadata handler, business
  const fixture=await readFile(join(root,'tools/fixtures/storefront-product-view-source-inverse-20261207.json'));
  assert.equal(digest(fixture),'83f7a026f3c909e2e570cdcef83133224fa4a6031ff5a39de83ff86ed5ed2f3a');
  const recipe=JSON.parse(fixture);
- let main=(await readFile(join(frontend,'src/main.jsx'),'utf8')).replaceAll('\r\n','\n');
+ // First reverse only the success-page additions, including cart preservation.
+ // Verify both complete CRLF inputs before applying the older view extraction.
+ const receiptRaw=await readFile(join(root,'tools/fixtures/storefront-success-main-inverse.json'));
+ assert.equal(digest(receiptRaw),'0b61793f1232e37db4b1589460adb241b45e28b5685114f7632112e4c54da9d3');
+ const receipt=JSON.parse(receiptRaw);
+ const current=await readFile(join(frontend,'src/main.jsx'),'utf8');
+ assert.equal(digest(current),receipt.current);
+ const lines=current.split('\n');
+ for(const {index,remove,replace} of [...receipt.operations].reverse()) lines.splice(index,remove,...replace);
+ const previous=lines.join('\n');
+ assert.equal(digest(previous),'c08657dd4ed7cc5dd8630f0343fb1153b40a807d23fd6cc50346f5b84e9ccea2');
+ let main=previous.replaceAll('\r\n','\n');
  for(const {before,after}of [...recipe.operations].reverse()){
   assert.equal(main.split(after).length,2);main=main.replace(after,before);
  }

@@ -1,0 +1,97 @@
+.ktk-product-group[hidden] { display: none !important; }
+.ktk-product-group {
+  container-type: inline-size;
+  margin-block: 2rem;
+  font-family: Montserrat, Arial, sans-serif;
+}
+
+.ktk-product-group > h2,
+.ktk-product-group > div > a > h3 {
+  margin: 0;
+  padding: 0;
+  text-transform: uppercase;
+  font-weight: 900;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.ktk-product-group > h2 {
+  color: inherit;
+  font-size: clamp(1.65rem, 4cqw, 3rem);
+  margin-bottom: 1.2rem;
+}
+
+.ktk-product-group > div {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.ktk-product-group > div > a {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: end;
+  align-items: center;
+  gap: .75rem;
+  min-height: clamp(14rem, 25cqw, 20rem);
+  padding: 1.25rem;
+  box-sizing: border-box;
+  background: #090909;
+  text-decoration: none !important;
+}
+
+.ktk-product-group a > img,
+.ktk-product-group > div > a::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  z-index: -2;
+}
+
+.ktk-product-group > div > a::before {
+  content: "";
+  background: linear-gradient(0deg, #090909 0%, #090909db 28%, transparent 76%);
+  z-index: -1;
+}
+
+.ktk-product-group > div > a > h3 {
+  grid-column: 1 / -1;
+  color: white;
+  font-size: clamp(1.2rem, 2cqw, 1.55rem);
+  text-shadow: 0 1px 5px #090909;
+}
+
+.ktk-product-group a > small {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: .35rem .65rem;
+  color: white;
+  background: #090909;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.ktk-product-group a > strong { color: #ffd43b; font-size: .95rem; }
+.ktk-product-group a > span {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: #090909;
+  background: #ff168f;
+  font: bold 1.4rem/1 Arial, sans-serif;
+}
+
+.ktk-product-group a:is(:hover, :focus-visible) > span { background: white; }
+.ktk-product-group a:focus-visible { outline: 3px solid #ff168f; outline-offset: 3px; }
+
+@container (min-width: 67rem) {
+  .ktk-product-group > div { grid-template-columns: repeat(auto-fit, minmax(23%, 1fr)); }
+}

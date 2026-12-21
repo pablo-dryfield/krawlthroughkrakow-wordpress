@@ -48,9 +48,9 @@ test('campaign entry keeps the exact clean module/configuration and all original
 test('both complete source inverses retain the classic main, business callbacks and earlier PHP renderer', async () => {
   const source = await productClientSource(root);
   assert.equal(inverseProductClient(source.code, source.recipe), source.original);
-  assert.equal(sha(source.original), 'c08657dd4ed7cc5dd8630f0343fb1153b40a807d23fd6cc50346f5b84e9ccea2');
+  assert.equal(sha(source.original), 'fbe424f0e09bc5a048395601eed7c69e504bdc09d3e715b6d7955cb52666392b');
   assert.equal(sha(await readFile(join(plugin, 'assets/storefront.js'))), manifest.classicSHA256);
-  assert.equal(manifest.classicSHA256, 'c88271e367c4819277df058385de26ff49a98072c4e8cc1816f5fc61238dc901');
+  assert.equal(manifest.classicSHA256, '1d07a1e870ed6b6c4507c19a1ea89871ec388a7c47d01f4cf4ff300dc6fe91e8');
   const helper = sha(await readFile(join(plugin, 'includes/class-ktk-storefront-product-view.php')));
   const restored = await inverseProductModuleRoot(root,
     await readFile(join(plugin, 'includes/class-ktk-storefront.php'), 'utf8'), helper);
