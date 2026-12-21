@@ -203,7 +203,7 @@ final class KTK_Storefront {
 		static $fonts_ready;
 		if ( null === $fonts_ready ) {
 			$fonts_ready = true;
-			$files = array( 'storefront.css' => '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef', 'storefront-montserrat-latin.woff2' => '06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879', 'storefront-montserrat-latin-ext.woff2' => '54d9a78b7ff60b689ad9f3017ffac8547b5d871afec733f6c1c3ae36577ee504', 'storefront-oswald-latin.woff2' => '571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed', 'storefront-oswald-latin-ext.woff2' => '99016932b273efa7d55b3a0ae9fe4babc6dbdcd7539f58a742697054f89b1142' );
+			$files = array( 'storefront.css' => '61b20be81a3ae1a2998cab3d3bd29aac21b7b78726f144954a2dfec1795fe72a', 'storefront-montserrat-latin.woff2' => '06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879', 'storefront-montserrat-latin-ext.woff2' => '54d9a78b7ff60b689ad9f3017ffac8547b5d871afec733f6c1c3ae36577ee504', 'storefront-oswald-latin.woff2' => '571f3457dab507b6f2ce5394d593ca015251b69fea81ab7a546bd2368e9fc3ed', 'storefront-oswald-latin-ext.woff2' => '99016932b273efa7d55b3a0ae9fe4babc6dbdcd7539f58a742697054f89b1142' );
 			foreach ( $files as $name => $hash ) {
 				$file = dirname( __DIR__ ) . '/assets/' . $name;
 				if ( ! is_file( $file ) || is_link( $file ) || hash_file( 'sha256', $file ) !== $hash ) { $fonts_ready = false; break; }
@@ -221,7 +221,7 @@ final class KTK_Storefront {
             if ( 1 !== preg_match_all( '~<style\b[^>]*\bid="' . preg_quote( $inline_id, '~' ) . '"[^>]*>(.*?)</style>~is', $html, $inline ) ) { return $html; }
             $original_css = $product && method_exists( 'KTK_Storefront_Catalog_View', 'product_css_original' )
                 ? KTK_Storefront_Catalog_View::product_css_original( $inline[1][0] ) : $inline[1][0];
-            if ( ! is_string( $original_css ) || ! hash_equals( '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef', hash( 'sha256', str_replace( 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/', './', $original_css ) ) ) ) { return $html; }
+            if ( ! is_string( $original_css ) || ! hash_equals( '61b20be81a3ae1a2998cab3d3bd29aac21b7b78726f144954a2dfec1795fe72a', hash( 'sha256', str_replace( 'https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/', './', $original_css ) ) ) ) { return $html; }
         }
         if ( ! str_contains( $html, '/ktk-storefront/assets/storefront.css' ) ) {
             $inline_tags = new WP_HTML_Tag_Processor( $html ); $inline_count = 0;
@@ -273,7 +273,7 @@ final class KTK_Storefront {
 			if ( ! $fragment && substr_count( $html, '</head>' ) !== 1 ) { return $html; }
 			$files = array(
 				'ktk-consent.php' => '4c6554e4d6aaa49c9119262608d704c1064a1d1acf210b036ae3b35c79e14c32',
-				'ktk-consent-assets/notice.html' => '48fb447b3fa5519be972f34921eb13d8f728c57e8944103281ddaeda4aac707d',
+				'ktk-consent-assets/notice.html' => '1c99b10896620e99e6d1557d0a28dfe682b181c9b7dab1442d455c34264c2d27',
 				'ktk-consent-assets/consent.css' => 'f4d8445ebc135d17f2d387b6ceb2719927fa3107e04627e538c79dbcb9dd4191',
 				'ktk-homepage-assets/montserrat-variable-latin.woff2' => 'b8d2045405eac276464149f823f9cd02d7d41518832b113041b4d37b730bdbb5',
 			);
@@ -318,10 +318,10 @@ final class KTK_Storefront {
 			if ( ! $fragment && substr_count( $html, '</head>' ) !== 1 ) { return $html; }
 			$base = KTK_STOREFRONT_URL . 'assets/';
 			if ( 1 !== preg_match_all( '~<style\b[^>]*\bid="ktk-catalog-initial-css"[^>]*>(.*?)</style>~is', $html, $styles )
-				|| ! hash_equals( '8ba96a4e70fe4d62b73cc40cb48144bf7a611c4bc47f3f7c576cae3105859eef', hash( 'sha256', str_replace( $base, './', $styles[1][0] ) ) ) ) { return $html; }
+				|| ! hash_equals( '61b20be81a3ae1a2998cab3d3bd29aac21b7b78726f144954a2dfec1795fe72a', hash( 'sha256', str_replace( $base, './', $styles[1][0] ) ) ) ) { return $html; }
 			$files = array(
 				'ktk-consent.php' => '4c6554e4d6aaa49c9119262608d704c1064a1d1acf210b036ae3b35c79e14c32',
-				'ktk-consent-assets/notice.html' => '48fb447b3fa5519be972f34921eb13d8f728c57e8944103281ddaeda4aac707d',
+				'ktk-consent-assets/notice.html' => '1c99b10896620e99e6d1557d0a28dfe682b181c9b7dab1442d455c34264c2d27',
 				'ktk-consent-assets/consent.css' => 'f4d8445ebc135d17f2d387b6ceb2719927fa3107e04627e538c79dbcb9dd4191',
 				'ktk-homepage-assets/montserrat-variable-latin.woff2' => 'b8d2045405eac276464149f823f9cd02d7d41518832b113041b4d37b730bdbb5',
 			);
@@ -441,7 +441,7 @@ final class KTK_Storefront {
 			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
 			|| ! class_exists( 'WP_HTML_Tag_Processor' ) || ! method_exists( 'WP_HTML_Tag_Processor', 'get_token_type' ) ) { return null; }
 		$file = __DIR__ . '/class-ktk-storefront-product-view.php';
-		$expected = '1bfa77def6667a780c3696feb2cb3d69c9771c7dd67bc6c266b8f1864524516a'; // Generated product-module binding.
+		$expected = '56b498fa03e277a1785f0be606f8a4f66f63e6dc61d6adb3f6313dac952f0939'; // Generated product-module binding.
 		if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536
 			|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }
 		try {
@@ -481,7 +481,7 @@ final class KTK_Storefront {
 		if ( home_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/'
 			|| site_url( '/' ) !== 'https://krawlthroughkrakow.com/staging/' ) { return null; }
 		$file = __DIR__ . '/class-ktk-storefront-product-view.php';
-		$expected = '1bfa77def6667a780c3696feb2cb3d69c9771c7dd67bc6c266b8f1864524516a'; // Generated product-view binding.
+		$expected = '56b498fa03e277a1785f0be606f8a4f66f63e6dc61d6adb3f6313dac952f0939'; // Generated product-view binding.
 		if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 65536
 			|| ! hash_equals( $expected, hash_file( 'sha256', $file ) ) ) { return null; }
 		try {
@@ -1256,6 +1256,26 @@ final class KTK_Storefront {
 
 		register_rest_route(
 			self::REST_NAMESPACE,
+			'/product-groups',
+			array(
+				'methods' => WP_REST_Server::READABLE,
+				'callback' => array( __CLASS__, 'proxy_product_groups' ),
+				'permission_callback' => '__return_true',
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/success-referrals',
+			array(
+				'methods' => WP_REST_Server::CREATABLE,
+				'callback' => array( __CLASS__, 'proxy_success_referral' ),
+				'permission_callback' => '__return_true',
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
 			'/products',
 			array(
 				'methods' => WP_REST_Server::READABLE,
@@ -1342,6 +1362,16 @@ final class KTK_Storefront {
 
 		register_rest_route(
 			self::REST_NAMESPACE,
+			'/orders/(?P<public_id>[a-f0-9-]{36})/confirmation-activities',
+			array(
+				'methods' => WP_REST_Server::CREATABLE,
+				'callback' => array( __CLASS__, 'proxy_confirmation_activities' ),
+				'permission_callback' => '__return_true',
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
 			'/orders/(?P<public_id>[a-f0-9-]{36})/confirm',
 			array(
 				'methods' => WP_REST_Server::CREATABLE,
@@ -1369,6 +1399,18 @@ final class KTK_Storefront {
 		return self::proxy_omnilodge_request( '/products', 'catalog' );
 	}
 
+	public static function proxy_product_groups() {
+		return self::proxy_omnilodge_request( '/product-groups' );
+	}
+
+	public static function proxy_success_referral( WP_REST_Request $request ) {
+		$response = self::proxy_omnilodge_request( '/success-referrals', '', 'POST', $request->get_json_params() );
+		if ( $response instanceof WP_REST_Response ) {
+			$response->header( 'Cache-Control', 'private, no-store' );
+		}
+		return $response;
+	}
+
 	public static function proxy_product_detail( WP_REST_Request $request ) {
 		$slug = sanitize_title( (string) $request->get_param( 'slug' ) );
 		return self::proxy_omnilodge_request( '/products/' . rawurlencode( $slug ), 'product_' . $slug );
@@ -1385,10 +1427,19 @@ final class KTK_Storefront {
 
 	public static function proxy_ongoing_cart( WP_REST_Request $request ) {
 		$public_id = sanitize_text_field( (string) $request->get_param( 'public_id' ) );
-		$recovery_token = sanitize_text_field( (string) $request->get_param( 'rt' ) );
+		$query = $request->get_query_params();
+		$token = $query['rt'] ?? null;
 		$path = '/ongoing-carts/' . rawurlencode( $public_id );
-		if ( preg_match( '/^[a-f0-9-]{36}$/i', $recovery_token ) ) {
-			$path .= '?rt=' . rawurlencode( $recovery_token );
+		// OmniLodge verifies the token, offer version and sent campaign together.
+		if ( is_string( $token ) && preg_match( '/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}(?:\.[a-f0-9]{64})?$/iD', $token ) ) {
+			$forward = array( 'rt' => $token );
+			foreach ( array( 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content' ) as $key ) {
+				$value = $query[ $key ] ?? null;
+				if ( is_string( $value ) && '' !== $value && strlen( $value ) <= 1024 && ! preg_match( '/[\x00-\x1f\x7f]/', $value ) ) {
+					$forward[ $key ] = $value;
+				}
+			}
+			$path .= '?' . http_build_query( $forward, '', '&', PHP_QUERY_RFC3986 );
 		}
 		return self::proxy_omnilodge_request( $path, '' );
 	}
@@ -1414,6 +1465,26 @@ final class KTK_Storefront {
 
 	public static function proxy_checkout( WP_REST_Request $request ) {
 		return self::proxy_omnilodge_request( '/checkout', '', 'POST', $request->get_json_params() );
+	}
+
+	/** Optional order-scoped email choice. OmniLodge verifies the order token under lock. */
+	public static function proxy_confirmation_activities( WP_REST_Request $request ) {
+		$public_id = $request->get_url_params()['public_id'] ?? '';
+		$body = $request->get_json_params();
+		$fields = array( 'confirmationToken', 'action', 'choiceId' );
+		if ( 'request' === ( $body['action'] ?? null ) ) {
+			$fields = array_merge( $fields, array( 'version', 'source', 'decidedAt' ) );
+		}
+		if ( ! is_string( $public_id ) || ! preg_match( '/^[a-f0-9-]{36}$/D', $public_id )
+			|| ! is_array( $body ) || ! in_array( $body['action'] ?? null, array( 'request', 'withdraw' ), true )
+			|| count( $body ) !== count( $fields ) || array_diff( array_keys( $body ), $fields ) ) {
+			return new WP_Error( 'ktk_invalid_email_choice', 'Invalid confirmation preference.', array( 'status' => 400 ) );
+		}
+		$response = self::proxy_omnilodge_request( '/orders/' . rawurlencode( $public_id ) . '/confirmation-activities', '', 'POST', $body );
+		if ( $response instanceof WP_REST_Response ) {
+			$response->header( 'Cache-Control', 'private, no-store' );
+		}
+		return $response;
 	}
 
 	public static function proxy_order_confirmation( WP_REST_Request $request ) {

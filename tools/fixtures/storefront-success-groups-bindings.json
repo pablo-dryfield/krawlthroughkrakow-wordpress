@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sourceMainSHA256": "fbe424f0e09bc5a048395601eed7c69e504bdc09d3e715b6d7955cb52666392b",
+  "compiledMainSHA256": "d02f66c905e776607d67a5334422eab5384e61bc11928f3e0d6e4ab7f1113030",
+  "positions": [
+    144,
+    211,
+    1167,
+    1203,
+    29949,
+    32604,
+    33331,
+    34761,
+    37343,
+    103592,
+    591,
+    104995,
+    105244
+  ],
+  "rootNormalizedSHA256": "9110eb30f6464e37c3b19bb63bef8a8f875f3a65d31122a94e3eee7acfe315a2",
+  "catalogSHA256": "d4cc1f771dd54a48178fa2c2f513e8bd1e3da5a8e87fded788557f4bc0ad37d8",
+  "clientSHA256": "1d07a1e870ed6b6c4507c19a1ea89871ec388a7c47d01f4cf4ff300dc6fe91e8",
+  "cssSHA256": "61b20be81a3ae1a2998cab3d3bd29aac21b7b78726f144954a2dfec1795fe72a",
+  "clientBytes": 296462,
+  "cssBytes": 93174,
+  "addedPhp": [
+    "\t\tregister_rest_route(\n\t\t\tself::REST_NAMESPACE,\n\t\t\t'/product-groups',\n\t\t\tarray(\n\t\t\t\t'methods' => WP_REST_Server::READABLE,\n\t\t\t\t'callback' => array( __CLASS__, 'proxy_product_groups' ),\n\t\t\t\t'permission_callback' => '__return_true',\n\t\t\t)\n\t\t);\n\n\t\tregister_rest_route(\n\t\t\tself::REST_NAMESPACE,\n\t\t\t'/success-referrals',\n\t\t\tarray(\n\t\t\t\t'methods' => WP_REST_Server::CREATABLE,\n\t\t\t\t'callback' => array( __CLASS__, 'proxy_success_referral' ),\n\t\t\t\t'permission_callback' => '__return_true',\n\t\t\t)\n\t\t);\n\n",
+    "\tpublic static function proxy_product_groups() {\n\t\treturn self::proxy_omnilodge_request( '/product-groups' );\n\t}\n\n\tpublic static function proxy_success_referral( WP_REST_Request $request ) {\n\t\t$response = self::proxy_omnilodge_request( '/success-referrals', '', 'POST', $request->get_json_params() );\n\t\tif ( $response instanceof WP_REST_Response ) {\n\t\t\t$response->header( 'Cache-Control', 'private, no-store' );\n\t\t}\n\t\treturn $response;\n\t}\n\n",
+    "\t\tregister_rest_route(\n\t\t\tself::REST_NAMESPACE,\n\t\t\t'/orders/(?P<public_id>[a-f0-9-]{36})/confirmation-activities',\n\t\t\tarray(\n\t\t\t\t'methods' => WP_REST_Server::CREATABLE,\n\t\t\t\t'callback' => array( __CLASS__, 'proxy_confirmation_activities' ),\n\t\t\t\t'permission_callback' => '__return_true',\n\t\t\t)\n\t\t);\n\n",
+    "\t/** Optional order-scoped email choice. OmniLodge verifies the order token under lock. */\n\tpublic static function proxy_confirmation_activities( WP_REST_Request $request ) {\n\t\t$public_id = $request->get_url_params()['public_id'] ?? '';\n\t\t$body = $request->get_json_params();\n\t\t$fields = array( 'confirmationToken', 'action', 'choiceId' );\n\t\tif ( 'request' === ( $body['action'] ?? null ) ) {\n\t\t\t$fields = array_merge( $fields, array( 'version', 'source', 'decidedAt' ) );\n\t\t}\n\t\tif ( ! is_string( $public_id ) || ! preg_match( '/^[a-f0-9-]{36}$/D', $public_id )\n\t\t\t|| ! is_array( $body ) || ! in_array( $body['action'] ?? null, array( 'request', 'withdraw' ), true )\n\t\t\t|| count( $body ) !== count( $fields ) || array_diff( array_keys( $body ), $fields ) ) {\n\t\t\treturn new WP_Error( 'ktk_invalid_email_choice', 'Invalid confirmation preference.', array( 'status' => 400 ) );\n\t\t}\n\t\t$response = self::proxy_omnilodge_request( '/orders/' . rawurlencode( $public_id ) . '/confirmation-activities', '', 'POST', $body );\n\t\tif ( $response instanceof WP_REST_Response ) {\n\t\t\t$response->header( 'Cache-Control', 'private, no-store' );\n\t\t}\n\t\treturn $response;\n\t}\n\n"
+  ],
+  "recoveryProxy": {
+    "before": "\t\t$recovery_token = sanitize_text_field( (string) $request->get_param( 'rt' ) );\n\t\t$path = '/ongoing-carts/' . rawurlencode( $public_id );\n\t\tif ( preg_match( '/^[a-f0-9-]{36}$/i', $recovery_token ) ) {\n\t\t\t$path .= '?rt=' . rawurlencode( $recovery_token );\n\t\t}",
+    "after": "\t\t$query = $request->get_query_params();\n\t\t$token = $query['rt'] ?? null;\n\t\t$path = '/ongoing-carts/' . rawurlencode( $public_id );\n\t\t// OmniLodge verifies the token, offer version and sent campaign together.\n\t\tif ( is_string( $token ) && preg_match( '/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}(?:\\.[a-f0-9]{64})?$/iD', $token ) ) {\n\t\t\t$forward = array( 'rt' => $token );\n\t\t\tforeach ( array( 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content' ) as $key ) {\n\t\t\t\t$value = $query[ $key ] ?? null;\n\t\t\t\tif ( is_string( $value ) && '' !== $value && strlen( $value ) <= 1024 && ! preg_match( '/[\\x00-\\x1f\\x7f]/', $value ) ) {\n\t\t\t\t\t$forward[ $key ] = $value;\n\t\t\t\t}\n\t\t\t}\n\t\t\t$path .= '?' . http_build_query( $forward, '', '&', PHP_QUERY_RFC3986 );\n\t\t}"
+  }
+}

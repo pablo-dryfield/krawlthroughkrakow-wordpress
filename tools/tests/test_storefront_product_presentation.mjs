@@ -7,7 +7,7 @@ async function isolated(callback){const owned=await mkdtemp(join(tmpdir(),'ktk-p
 function preserved(r){assert(r.inputsExact&&r.bodyExact);assert.deepEqual(r.requests,[]);assert.deepEqual(r.transients,[]);}
 
 test('real stylesheet semantics survive quote/order changes while ambiguous or active attributes fail atomically',async()=>isolated(async run=>{
- const href='https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/storefront.css?ver=8ba96a4e70fe';
+ const href='https://krawlthroughkrakow.com/staging/wp-content/plugins/ktk-storefront/assets/storefront.css?ver=61b20be81a3a';
  const link='<link data-no-minify="1" rel="stylesheet" id="ktk-storefront-css" href="'+href+'" media="all">';
  const original=JSON.parse(await readFile(join(root,'tools/catalog-style-inputs.json'),'utf8')).stylesheetLink;
  const good=[link,original,'<LINK MEDIA="all" HREF="'+href+'" ID="ktk-storefront-css" REL="stylesheet" DATA-NO-MINIFY="1" />',

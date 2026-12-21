@@ -28,6 +28,17 @@ test('Grants persist only in a Secure, host-only staging cookie and do not mutat
  for(const write of b.writes){assert.match(write,/; Path=\/staging\/; Max-Age=31536000; SameSite=Lax; Secure$/);assert(!write.includes('Domain='));assert(!write.startsWith('_iub'));}
  const returning=browser({cookie:b.document.cookie});assert.equal(returning.window.dataLayer[0][2].analytics_storage,'granted');assert.equal(returning.api.hasDecision(),true);
 });
+test('Previous notice preserves cookie choices without granting confirmation offers',()=>{
+ const previous='48fb447b3fa5519be972f34921eb13d8f728c57e8944103281ddaeda4aac707d';
+ const config={policy:42008139,policyUpdated:1765027191,path:'/staging/',noticeHash:previous};
+ const initial=browser({config});initial.api.acceptAll();
+ const revisited=browser({config:{...config,noticeHash:'1c99b10896620e99e6d1557d0a28dfe682b181c9b7dab1442d455c34264c2d27'},cookie:initial.document.cookie});
+ assert.equal(revisited.api.hasDecision(),true);
+ assert.equal(revisited.api.getReceipt().noticeHash,previous);
+ assert.equal(revisited.api.getPreferences().purposes[5],true);
+ assert.equal(Object.hasOwn(revisited.api.getReceipt(),'confirmationPicks'),false);
+ assert.equal(revisited.writes.length,0);
+});
 test('Withdrawal takes effect synchronously, including advertising and the booking permission',()=>{
  const b=browser();b.api.acceptAll();b.api.rejectAll();assert.equal(b.window.KTK_ANALYTICS_CONSENT,false);assert.equal(b.api.getPreferences().purposes[5],false);
  const latest=b.window.dataLayer.at(-1);assert.equal(latest[1],'update');assert(Object.values(latest[2]).every(value=>value==='denied'));

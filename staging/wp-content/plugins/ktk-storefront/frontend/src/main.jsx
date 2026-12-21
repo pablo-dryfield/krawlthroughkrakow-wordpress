@@ -35,6 +35,14 @@ import { isOmniAvailabilityFailure } from './legacy-fallback';
 import { resolveLegacyIncoming } from './legacy-incoming';
 import { normalizeCartExperiences, upsertCartExperience } from './cart-experiences';
 import './storefront.css';
+import SuccessActivities from './SuccessActivities';
+import { BookingBarcode, MeetingPoint } from './ReceiptDetails';
+import { isConfirmedReceipt } from './receipt-details';
+import { createConfirmationPicks } from './confirmation-picks';
+import { isCartRecoveryLink, restoreCartRecoveryAttribution, cartRecoveryRequestQuery } from './cart-recovery-attribution';
+import {
+  SUCCESS_CAMPAIGN, isPostBookingCampaign, attributionToKeep, clearReferral, withdrawReferral, checkoutReferral, observeRecommendation,
+} from './success-referral';
 
 const config = window.KTK_STOREFRONT ?? {
   restUrl: import.meta.env.DEV ? '/ktk-api' : '/wp-json/ktk-storefront/v1',
@@ -187,13 +195,14 @@ function useRoute() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigate = (nextPath) => {
+  const navigate = (nextPath, { search } = {}) => {
     const normalizedPath = normalizeRoutePath(nextPath);
     const baseUrl = config.baseUrl.replace(/\/+$/, '');
     const url = new URL(
       normalizedPath ? `${baseUrl}/${normalizedPath}` : (baseUrl || '/'),
       window.location.origin,
     );
+    if (search) url.search = search;
     window.history.pushState({}, '', url);
     setPath(getRoutePath());
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -224,6 +233,7 @@ async function requestJson(path, options = {}) {
     });
     response = await fetch(request.url, {
       method: options.method ?? 'GET',
+      ...(options.keepalive ? { keepalive: true } : {}),
       ...(request.credentials ? { credentials: request.credentials } : {}),
       headers: {
         Accept: 'application/json',
@@ -627,6 +637,10 @@ function readStoredAttribution() {
 }
 
 function captureAttribution() {
+  if (isCartRecoveryLink(window.location.search)) {
+    clearReferral();
+    return attributionToKeep({}, readStoredAttribution(), ATTRIBUTION_KEYS);
+  }
   const query = new URLSearchParams(window.location.search);
   const incoming = ATTRIBUTION_KEYS.reduce((result, key) => {
     const value = query.getAll(key).map(value => value.trim()).filter(value => value && !/[{}]/.test(value)).at(-1);
@@ -634,7 +648,8 @@ function captureAttribution() {
     return result;
   }, {});
 
-  if (!Object.keys(incoming).length) return readStoredAttribution();
+  const retained = attributionToKeep(incoming, readStoredAttribution(), ATTRIBUTION_KEYS);
+  if (retained !== null) return retained;
 
   const attribution = {
     ...incoming,
@@ -1027,6 +1042,7 @@ function Cart({
   discountCodes,
   setDiscountCodes,
   preparedCart,
+  confirmationPicks,
   cartSessionId,
   setCartSessionId,
   ongoingCartPublicId,
@@ -1387,10 +1403,12 @@ function Cart({
   };
 
   const checkoutRequest = async () => {
+    confirmationPicks.prepare({ cart, preparedCart, email: contact.email });
     const nameParts = contact.fullName.trim().split(/\s+/);
     const firstName = nameParts.shift() || '';
     const lastName = nameParts.join(' ');
     const journeyEvents = pendingJourneyEvents();
+    const attribution = getAttribution();
     const result = await versionedRequest('/checkout', {
       method: 'POST',
       body: {
@@ -1402,7 +1420,8 @@ function Cart({
           phone: phoneForApi(contact.phone, contact.phoneCountry),
           countryCode: contact.phoneCountry,
         },
-        attribution: getAttribution(),
+        attribution,
+        ...(!preparedCart ? checkoutReferral(attribution) : {}),
         ...(preparedCart ? { sharedCartPublicId: preparedCart.publicId } : {}),
         ...(!preparedCart && ongoingCartPublicId ? { ongoingCartPublicId } : {}),
         ...(!preparedCart ? {
@@ -1463,6 +1482,7 @@ function Cart({
         orderPublicId: paymentSession.publicId,
         paymentIntentId: paymentSession.paymentIntentId,
       });
+      confirmationPicks.pay({ cart, preparedCart, email: contact.email }, paymentSession);
       const result = await stripe.confirmPayment({
         elements,
         confirmParams: { return_url: returnUrl },
@@ -1911,30 +1931,60 @@ function customerCountryLabel(countryCode) {
   }
 }
 
+function SuccessLink({ path = '', navigate, children, observe, ...props }) {
+  const search = '?' + new URLSearchParams({ ...SUCCESS_CAMPAIGN, utm_content: path || 'all_activities' });
+  const open = () => {
+    navigate(path, { search });
+    // Same-tab navigation skips the application's initial landing-page capture.
+    captureAttribution();
+  };
+  return (
+    <a {...props} href={publicStorefrontHref(config.baseUrl, path) + search}
+      onClick={event => {
+        if (!event.defaultPrevented) observe?.(path || 'all_activities');
+        followPublicLink(event, open, path);
+      }}
+      onAuxClick={event => {
+        if (event.button === 1 && !event.defaultPrevented) observe?.(path || 'all_activities');
+      }}>
+      {children}
+    </a>
+  );
+}
+
 function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
   const [order, setOrder] = useState(null);
   const [error, setError] = useState('');
   const query = useMemo(() => new URLSearchParams(window.location.search), []);
   const confirmation = useMemo(loadCheckoutConfirmation, []);
   const preview = import.meta.env.DEV && query.get('preview') === '1';
+  const observe = useCallback((groupKey, content) => {
+    if (!preview) observeRecommendation(requestJson, confirmation, groupKey, content);
+  }, [confirmation, preview]);
 
   useEffect(() => {
     if (preview) {
+      const count = Number(query.get('guests'));
+      const guests = Number.isInteger(count) && count > 0 && count <= 300 ? count : 2;
+      if (config.previewReceipt) {
+        setOrder(config.previewReceipt);
+        return;
+      }
       setOrder({
         publicId: 'KTK-PREVIEW-2026',
         status: 'confirmed',
         paymentStatus: 'paid',
         currency: 'PLN',
-        subtotal: 240,
+        subtotal: 120 * guests,
         addonTotal: 306,
         discountTotal: 0,
-        total: 546,
+        total: 120 * guests + 306,
         customer: {
-          firstName: 'Pablo',
-          lastName: 'Cabrera',
-          email: 'pjcampoo@hotmail.com',
-          countryCode: 'GT',
-          phone: '+502791847981',
+          firstName: 'Alex',
+          lastName: 'Morgan',
+          email: 'alex@example.com',
+          countryCode: 'GB',
+          phone: '+447700900123',
         },
         items: [
           {
@@ -1942,13 +1992,13 @@ function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
             productId: 28,
             productName: 'Pub Crawl',
             productSlug: 'pub-crawl-28',
-            quantity: 2,
-            experienceDate: '2026-08-11',
+            quantity: guests,
+            experienceDate: '2027-01-16',
             experienceTime: '21:00',
             unitPrice: 120,
-            baseTotal: 240,
+            baseTotal: 120 * guests,
             addonTotal: 306,
-            total: 546,
+            total: 120 * guests + 306,
             addons: [
               {
                 addonId: 1,
@@ -1983,7 +2033,7 @@ function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
               },
             ],
             options: {
-              participants: { men: 1, women: 1 },
+              participants: { men: Math.floor(guests / 2), women: Math.ceil(guests / 2) },
             },
           },
         ],
@@ -2064,7 +2114,16 @@ function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
           const paid = result.paymentStatus === 'paid' || result.total === 0;
           if (paid) {
             reportGoogleAdsOrderComplete(result);
-            clearPurchaseStorage();
+            // Going Back from a recommendation must not clear a follow-up cart or
+            // its acquisition data when the same receipt is confirmed again.
+            const current = loadCheckoutConfirmation();
+            if (current?.publicId === publicId && !current.purchaseCleared) {
+              clearPurchaseStorage();
+              try {
+                window.sessionStorage.setItem(CHECKOUT_CONFIRMATION_STORAGE_KEY,
+                  JSON.stringify({ ...current, purchaseCleared: true }));
+              } catch { /* Storage can become unavailable after payment. */ }
+            }
           } else {
             pollTimer = window.setTimeout(loadOrder, 2000);
           }
@@ -2099,6 +2158,7 @@ function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
   const customer = order.customer || {};
   const customerName = [customer.firstName, customer.lastName].filter(Boolean).join(' ');
   const country = customerCountryLabel(customer.countryCode);
+  const confirmed = isConfirmedReceipt(order);
   const singleBookingId = order.items.length === 1 ? order.items[0].bookingId : null;
   const referenceDisplay = singleBookingId ? String(singleBookingId) : order.publicId;
 
@@ -2115,7 +2175,16 @@ function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
         <div className={`ktk-success__reference${singleBookingId ? ' ktk-success__reference--booking' : ''}`}>
           <span>{singleBookingId ? 'Booking reference' : 'Order reference'}</span>
           <strong>{referenceDisplay}</strong>
+          {confirmed && order.items.length === 1 && <BookingBarcode item={order.items[0]} />}
         </div>
+        {paid && (
+          <a className="ktk-success__jump" href="#more-activities">
+            Explore more activities
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M12 3v17m-7-7 7 7 7-7" />
+            </svg>
+          </a>
+        )}
       </header>
 
       <div className="ktk-success__layout">
@@ -2126,7 +2195,7 @@ function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
           </div>
 
           {order.items.map((item, index) => (
-            <article className="ktk-success__item" key={`${item.productId}-${item.experienceDate}`}>
+            <article className="ktk-success__item" key={item.bookingId ?? `${item.productId}-${item.experienceDate}-${index}`}>
               <header>
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 <div>
@@ -2134,13 +2203,14 @@ function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
                   <p>{successGroupLabel(item)}</p>
                   {order.items.length > 1 && item.bookingId && (
                     <p className="ktk-success__booking-id">
-                      <span>OmniLodge booking ID</span>
+                      <span>Booking reference</span>
                       <strong>{item.bookingId}</strong>
                     </p>
                   )}
                 </div>
               </header>
 
+              {confirmed && order.items.length > 1 && <BookingBarcode item={item} />}
               <dl className="ktk-success__item-meta">
                 <div>
                   <dt>Date</dt>
@@ -2156,6 +2226,7 @@ function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
                 </div>
               </dl>
 
+              {confirmed && <MeetingPoint item={item} />}
               <div className="ktk-success__price-lines">
                 <div>
                   <span>Experience {item.quantity > 1 ? `(${item.quantity} \u00d7 ${money.format(item.unitPrice)})` : ''}</span>
@@ -2219,12 +2290,16 @@ function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
         </aside>
       </div>
 
-      <footer className="ktk-success__footer">
-        <p>Keep your booking reference handy when you arrive.</p>
-        <button className="ktk-commerce__primary" type="button" onClick={() => navigate('')}>
-          Explore more experiences
-        </button>
-      </footer>
+      <SuccessActivities
+        items={paid ? order.items : null}
+        discount={confirmed ? order.activityDiscount : null}
+        observe={observe}
+        getJson={getJson}
+        assetBaseUrl={config.assetBaseUrl}
+        money={money}
+        navigate={navigate}
+        SuccessLink={SuccessLink}
+      />
     </main>
   );
 }
@@ -2240,6 +2315,9 @@ function App({ initialCart } = {}) {
     if (cartNotice && cartNotice.after !== cart) setCartNotice(null);
   }, [cart, cartNotice]);
   const [contact, setContact] = useState(loadContact);
+  const [confirmationPicks] = useState(() => createConfirmationPicks(requestJson, loadCheckoutConfirmation));
+  useEffect(() => confirmationPicks.watch(), [confirmationPicks]);
+  useEffect(() => confirmationPicks.contactChanged(contact.email), [confirmationPicks, contact.email]);
   const [discountCodes, setDiscountCodes] = useState(loadDiscountCodes);
   const [preparedCart, setPreparedCart] = useState(null);
   const [cartSessionId, setCartSessionId] = useState(loadCartSessionId);
@@ -2268,7 +2346,19 @@ function App({ initialCart } = {}) {
   );
 
   useEffect(() => {
+    const onChoice = () => {
+      if (window.KTK_ANALYTICS_CONSENT === true) return;
+      withdrawReferral(requestJson);
+      const stored = readStoredAttribution();
+      if (!isPostBookingCampaign(stored)) return;
+      try {
+        window.localStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
+        ATTRIBUTION_KEYS.forEach(key => window.localStorage.removeItem(`trk_${key}`));
+      } catch { /* No accessible storage. */ }
+    };
     captureAttribution();
+    window.addEventListener('ktk:analytics-consent', onChoice);
+    return () => window.removeEventListener('ktk:analytics-consent', onChoice);
   }, []);
 
   useEffect(() => {
@@ -2345,15 +2435,14 @@ function App({ initialCart } = {}) {
     const controller = new AbortController();
     setRecoveryCartLoading(true);
     setRecoveryCartError('');
-    const recoveryQuery = recoveryTrackingToken
-      ? `?rt=${encodeURIComponent(recoveryTrackingToken)}`
-      : '';
+    const recoveryQuery = cartRecoveryRequestQuery(window.location.search);
     Promise.all([
       getJson(`/ongoing-carts/${encodeURIComponent(recoveryCartPublicId)}${recoveryQuery}`, controller.signal),
       getJson('/products', controller.signal),
     ])
       .then(([recoveryPayload, catalogPayload]) => {
         const recovered = recoveryPayload.ongoingCart;
+        restoreCartRecoveryAttribution(recovered, null, ATTRIBUTION_KEYS, window.KTK_ANALYTICS_CONSENT === true);
         const products = catalogPayload.products || [];
         const productsById = new Map(products.map((product) => [Number(product.id), product]));
         const hydrated = (recovered.cart?.items || []).map((item, index) => {
@@ -2462,6 +2551,7 @@ function App({ initialCart } = {}) {
   };
 
   const clearPurchaseStorage = useCallback(() => {
+    confirmationPicks.complete();
     setCart([]);
     setCartNotice(null);
     setDiscountCodes([]);
@@ -2473,11 +2563,12 @@ function App({ initialCart } = {}) {
     window.localStorage.removeItem('ktk-storefront-cart-version-v1');
     setOngoingCartPublicId('');
     clearJourneyAfterPurchase();
+    clearReferral();
     const nextSessionId = createCartSessionId();
     setCartSessionId(nextSessionId);
     window.localStorage.setItem(CART_SESSION_STORAGE_KEY, nextSessionId);
     ATTRIBUTION_KEYS.forEach((key) => window.localStorage.removeItem(`trk_${key}`));
-  }, []);
+  }, [confirmationPicks]);
 
   let content;
   if (preparedCartLoading || recoveryCartLoading) {
@@ -2497,6 +2588,7 @@ function App({ initialCart } = {}) {
         discountCodes={discountCodes}
         setDiscountCodes={setDiscountCodes}
         preparedCart={preparedCart}
+        confirmationPicks={confirmationPicks}
         cartSessionId={cartSessionId}
         setCartSessionId={setCartSessionId}
         ongoingCartPublicId={ongoingCartPublicId}
@@ -2519,6 +2611,7 @@ function App({ initialCart } = {}) {
         discountCodes={discountCodes}
         setDiscountCodes={setDiscountCodes}
         preparedCart={preparedCart}
+        confirmationPicks={confirmationPicks}
         cartSessionId={cartSessionId}
         setCartSessionId={setCartSessionId}
         ongoingCartPublicId={ongoingCartPublicId}

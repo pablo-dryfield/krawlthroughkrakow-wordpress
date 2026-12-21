@@ -19,5 +19,14 @@ require_once KTK_STOREFRONT_DIR . 'includes/class-ktk-storefront.php';
 
 KTK_Storefront::boot();
 
+add_shortcode( 'ktk_product_group', static function ( $attributes ) {
+	$key = $attributes['key'] ?? '';
+	if ( ! is_string( $key ) || strlen( $key ) > 64 || ! preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $key ) ) {
+		return '';
+	}
+	require_once KTK_STOREFRONT_DIR . 'includes/product-group.php';
+	return ktk_storefront_product_group( $key );
+} );
+
 register_activation_hook( __FILE__, array( 'KTK_Storefront', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'KTK_Storefront', 'deactivate' ) );

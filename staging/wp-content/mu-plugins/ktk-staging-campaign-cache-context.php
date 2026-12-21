@@ -12,12 +12,12 @@ function ktk_staging_campaign_cache_context_ready() {
   'plugins/wp-rocket/inc/classes/Buffer/class-tests.php'=>'90f47f2a4fb6e6132851177c7402cf17169ab8b8e12c1eca52fdae6184ebecae',
   'plugins/wp-rocket/inc/classes/traits/trait-memoize.php'=>'ab5fce78a3c55244974bf007afad027a611fdb470f0c3ff27900575f63361315',
   'plugins/wp-rocket/inc/functions/files.php'=>'3ebbe99ff5b30a4085cef7aa6824a647c5560d7283ba2bd3d2128dc9ea971e58',
-  'plugins/ktk-storefront/includes/class-ktk-storefront.php'=>'5d02798fc0e3bed341b6954c8a860bd1dd7c5ebf5ee32d44416452ca68279157',
-  'plugins/ktk-storefront/includes/class-ktk-storefront-catalog-view.php'=>'4f565ae5ea4cbf01b8537f7a1dff7398223c73e38ec12ba6efb5dbb1d0aa8772',
-  'plugins/ktk-storefront/includes/class-ktk-storefront-product-view.php'=>'1bfa77def6667a780c3696feb2cb3d69c9771c7dd67bc6c266b8f1864524516a',
-  'plugins/ktk-storefront/includes/product-view-manifest.php'=>'ff386a7810ef6d2368ddb7eba3d281779c77623b753bd5605dd8a0c2f299dffb',
+  'plugins/ktk-storefront/includes/class-ktk-storefront.php'=>'e5ff62db108b8a12c59500872e704560080bb7488f42c2f27427fdd1dc4115ed',
+  'plugins/ktk-storefront/includes/class-ktk-storefront-catalog-view.php'=>'d4cc1f771dd54a48178fa2c2f513e8bd1e3da5a8e87fded788557f4bc0ad37d8',
+  'plugins/ktk-storefront/includes/class-ktk-storefront-product-view.php'=>'56b498fa03e277a1785f0be606f8a4f66f63e6dc61d6adb3f6313dac952f0939',
+  'plugins/ktk-storefront/includes/product-view-manifest.php'=>'e0b91c8ce4a213392a39e8bd97457f1fe958cac472b915f69f4ce361f8fb0daf',
   'mu-plugins/ktk-consent-activation.php'=>'472a4ec636bbac5d2c4247b8c3aaf5cf1750c2c8b004e90d480aa1cec815e214',
-  'mu-plugins/ktk-consent-assets/manifest.json'=>'c4c66151f60c8adf8e41889cba7dc6ca26a3c6b30ad17852a885696906ddef68',
+  'mu-plugins/ktk-consent-assets/manifest.json'=>'d638639df1da0c1bfa54428669034236131cf76be17fe9a2e6b131422c54af02',
  );
  foreach($pins as $rel=>$expected){$path=$root.'/wp-content/'.$rel;if(!is_file($path)||is_link($path)||str_replace('\\','/',(string)realpath($path))!==$path||!hash_equals($expected,hash_file('sha256',$path)))return false;}
  return true;
