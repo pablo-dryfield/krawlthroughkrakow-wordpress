@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "sourceMainSHA256": "fbe424f0e09bc5a048395601eed7c69e504bdc09d3e715b6d7955cb52666392b",
-  "compiledMainSHA256": "d02f66c905e776607d67a5334422eab5384e61bc11928f3e0d6e4ab7f1113030",
+  "sourceMainSHA256": "2acb18b582012277a4008a1ac7a69f90ca312c362e3ecac962ce0db1b7815a62",
+  "compiledMainSHA256": "111f051299f7252260f6075ab3e2c877f26307c45eae451c3d37dfbce21f4e71",
   "positions": [
     144,
     211,
@@ -12,17 +12,17 @@
     33331,
     34761,
     37343,
-    103592,
+    105544,
     591,
-    104995,
-    105244
+    106947,
+    107196
   ],
-  "rootNormalizedSHA256": "9110eb30f6464e37c3b19bb63bef8a8f875f3a65d31122a94e3eee7acfe315a2",
-  "catalogSHA256": "d4cc1f771dd54a48178fa2c2f513e8bd1e3da5a8e87fded788557f4bc0ad37d8",
-  "clientSHA256": "1d07a1e870ed6b6c4507c19a1ea89871ec388a7c47d01f4cf4ff300dc6fe91e8",
-  "cssSHA256": "61b20be81a3ae1a2998cab3d3bd29aac21b7b78726f144954a2dfec1795fe72a",
-  "clientBytes": 296462,
-  "cssBytes": 93174,
+  "rootNormalizedSHA256": "596473768b5128bd90e37bde378e39b23d3e535ee578d753a2db38892654ffe0",
+  "catalogSHA256": "28f8629b2a325d8765206480757c6256ece948acd77efbb869996dd980e8d481",
+  "clientSHA256": "49f5d7c247f9db3eec693a6dd89358b691267bf53304b500c674475688672b6e",
+  "cssSHA256": "28b7fc9c058da52c9b7da325a91c586d1b5745a0c6fbd6ea09645082fc36c1ea",
+  "clientBytes": 298288,
+  "cssBytes": 93427,
   "addedPhp": [
     "\t\tregister_rest_route(\n\t\t\tself::REST_NAMESPACE,\n\t\t\t'/product-groups',\n\t\t\tarray(\n\t\t\t\t'methods' => WP_REST_Server::READABLE,\n\t\t\t\t'callback' => array( __CLASS__, 'proxy_product_groups' ),\n\t\t\t\t'permission_callback' => '__return_true',\n\t\t\t)\n\t\t);\n\n\t\tregister_rest_route(\n\t\t\tself::REST_NAMESPACE,\n\t\t\t'/success-referrals',\n\t\t\tarray(\n\t\t\t\t'methods' => WP_REST_Server::CREATABLE,\n\t\t\t\t'callback' => array( __CLASS__, 'proxy_success_referral' ),\n\t\t\t\t'permission_callback' => '__return_true',\n\t\t\t)\n\t\t);\n\n",
     "\tpublic static function proxy_product_groups() {\n\t\treturn self::proxy_omnilodge_request( '/product-groups' );\n\t}\n\n\tpublic static function proxy_success_referral( WP_REST_Request $request ) {\n\t\t$response = self::proxy_omnilodge_request( '/success-referrals', '', 'POST', $request->get_json_params() );\n\t\tif ( $response instanceof WP_REST_Response ) {\n\t\t\t$response->header( 'Cache-Control', 'private, no-store' );\n\t\t}\n\t\treturn $response;\n\t}\n\n",

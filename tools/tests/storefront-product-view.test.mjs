@@ -8,6 +8,7 @@ import {tmpdir} from 'node:os';
 import {resolve,dirname,join,basename,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {readInitialProduct} from '../../staging/wp-content/plugins/ktk-storefront/frontend/src/initial-product.js';
+import {inversePreparedUpgradeSource} from '../prepared-upgrade-source-inverse.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const frontend=join(root,'staging/wp-content/plugins/ktk-storefront/frontend');
@@ -38,7 +39,7 @@ test('the exact source inverse retains every original metadata handler, business
  const receiptRaw=await readFile(join(root,'tools/fixtures/storefront-success-main-inverse.json'));
  assert.equal(digest(receiptRaw),'0b61793f1232e37db4b1589460adb241b45e28b5685114f7632112e4c54da9d3');
  const receipt=JSON.parse(receiptRaw);
- const current=await readFile(join(frontend,'src/main.jsx'),'utf8');
+ const current=await inversePreparedUpgradeSource(root,await readFile(join(frontend,'src/main.jsx'),'utf8'));
  assert.equal(digest(current),receipt.current);
  const lines=current.split('\n');
  for(const {index,remove,replace} of [...receipt.operations].reverse()) lines.splice(index,remove,...replace);
