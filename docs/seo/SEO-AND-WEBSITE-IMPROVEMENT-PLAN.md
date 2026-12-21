@@ -1,3 +1,23 @@
+# Booking receipts and recommendations verified in production · 2026-12-21
+
+Production release 19. The storefront supports per-booking barcodes, directions, guest-based activity recommendations and optional discounts. The controlled browser replay passed all 15 scenarios, including recovery links and consent choices. Two visits to each of the 142 public pages and the Store redirect passed verification.
+
+The personal follow-up remains disabled with no carts selected. The checks used simulated purchases and sent no email. Revision 255 records 167 verified staging deliveries, 19 website production releases and 189 delivery records.
+
+The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.
+
+[Delivery report](booking-receipts-and-recommendations/README.md)
+
+# Booking receipts and recommendations verified on staging · 2026-12-21
+
+Staging delivery 167. The storefront supports per-booking barcodes, directions, guest-based activity recommendations and optional discounts. The controlled browser replay passed all 15 scenarios, including recovery links and consent choices. Two visits to each of the 142 public pages and the Store redirect passed verification.
+
+Production verification is recorded separately in release 19. Revision 254 records 167 verified staging deliveries, 18 website production releases and 188 delivery records.
+
+The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.
+
+[Delivery report](booking-receipts-and-recommendations/README.md)
+
 # First Store click verified on staging · 2026-12-20
 
 Staging delivery 166. The Store now captures the first allowed interaction before WP Rocket replays it. Replayed clicks are ignored. Two continuous mobile visits kept all five actions in order. All 12 browser scenarios and both checks of the 142 pages passed. The simulated cart replay produced zero duplicate events.

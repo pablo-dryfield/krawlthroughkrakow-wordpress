@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-12-20",
-  "websiteProductionReleases": 18,
+  "updatedOn": "2026-12-21",
+  "websiteProductionReleases": 19,
   "remainingWork": {
-    "revision": 253,
+    "revision": 255,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision 253 records 166 verified staging deliveries, 18 website production releases and 187 delivery records. See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.",
+    "changeRule": "Revision 255 records 167 verified staging deliveries, 19 website production releases and 189 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,40 @@
       }
     ]
   },
-  "current": "Staging delivery 166. The Store now captures the first allowed interaction before WP Rocket replays it. Replayed clicks are ignored. Two continuous mobile visits kept all five actions in order. All 12 browser scenarios and both checks of the 142 pages passed. The simulated cart replay produced zero duplicate events. The OmniLodge receiver and staff timeline are verified offline. Live publication is pending. Verify the separate production rollout before counting a website production release.",
+  "current": "Production release 19. The storefront supports per-booking barcodes, directions, guest-based activity recommendations and optional discounts. The controlled browser replay passed all 15 scenarios, including recovery links and consent choices. Two visits to each of the 142 public pages and the Store redirect passed verification. The personal follow-up remains disabled with no carts selected. The checks used simulated purchases and sent no email",
   "deliveries": [
+    {
+      "id": "booking-receipts-and-recommendations-production-20261221",
+      "title": "Booking receipts and recommendations verified in production",
+      "workstreams": [
+        "D04",
+        "D05",
+        "M03",
+        "G02"
+      ],
+      "stage": "live_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-21",
+      "summary": "Production release 19. The storefront supports per-booking barcodes, directions, guest-based activity recommendations and optional discounts. The controlled browser replay passed all 15 scenarios, including recovery links and consent choices. Two visits to each of the 142 public pages and the Store redirect passed verification.",
+      "remaining": "The personal follow-up remains disabled with no carts selected. The checks used simulated purchases and sent no email.",
+      "evidence": "booking-receipts-and-recommendations/README.md"
+    },
+    {
+      "id": "booking-receipts-and-recommendations-staging-20261221",
+      "title": "Booking receipts and recommendations verified on staging",
+      "workstreams": [
+        "D04",
+        "D05",
+        "M03",
+        "G02"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-21",
+      "summary": "Staging delivery 167. The storefront supports per-booking barcodes, directions, guest-based activity recommendations and optional discounts. The controlled browser replay passed all 15 scenarios, including recovery links and consent choices. Two visits to each of the 142 public pages and the Store redirect passed verification.",
+      "remaining": "Production verification is recorded separately in release 19.",
+      "evidence": "booking-receipts-and-recommendations/README.md"
+    },
     {
       "id": "navigation-first-click-staging-20261220",
       "title": "First Store click verified on staging",
@@ -3188,7 +3220,7 @@
     }
   ],
   "view": {
-    "summary": "First Store click verified on staging. Revision 253 records 166 verified staging deliveries, 18 website production releases and 187 delivery records.",
+    "summary": "Booking receipts and recommendations verified in production. Revision 255 records 167 verified staging deliveries, 19 website production releases and 189 delivery records.",
     "focus": [
       "T01",
       "D01",

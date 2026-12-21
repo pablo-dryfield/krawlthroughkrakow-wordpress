@@ -1,14 +1,14 @@
 # SEO Roadmap And Progress
 
-Updated: 2026-12-20 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; edit that source, not this page.
+Updated: 2026-12-21 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; edit that source, not this page.
 
 **Visual dashboard:** [Open ROADMAP.html](ROADMAP.html). The HTML and this Markdown view use the same maintained source.
 
 ## Where We Are
 
-**Current work:** Staging delivery 166. The Store now captures the first allowed interaction before WP Rocket replays it. Replayed clicks are ignored. Two continuous mobile visits kept all five actions in order. All 12 browser scenarios and both checks of the 142 pages passed. The simulated cart replay produced zero duplicate events. The OmniLodge receiver and staff timeline are verified offline. Live publication is pending. Verify the separate production rollout before counting a website production release..
+**Current work:** Production release 19. The storefront supports per-booking barcodes, directions, guest-based activity recommendations and optional discounts. The controlled browser replay passed all 15 scenarios, including recovery links and consent choices. Two visits to each of the 142 public pages and the Store redirect passed verification. The personal follow-up remains disabled with no carts selected. The checks used simulated purchases and sent no email.
 
-**Verified foundation milestones:** 7. **Website production releases in this plan:** 18. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
+**Verified foundation milestones:** 7. **Website production releases in this plan:** 19. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
 ## Remaining Implementation Batches
 
@@ -16,7 +16,7 @@ Updated: 2026-12-20 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision 253 records 166 verified staging deliveries, 18 website production releases and 187 delivery records. See the delivery report for the exact checks and any remaining limits. The earlier speed assessment, all 40 workstreams, eight batches and owner exclusions keep their existing scope.
+Revision 255 records 167 verified staging deliveries, 19 website production releases and 189 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |
@@ -58,12 +58,14 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 
 | Delivery Stage | Batches |
 | --- | ---: |
-| Verified on staging | 166 |
+| Verified on staging | 167 |
 | In progress | 2 |
-| Verified live | 19 |
+| Verified live | 20 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
+| [Booking receipts and recommendations verified in production](booking-receipts-and-recommendations/README.md) | D04, D05, M03, G02 | Verified live (website) | 2026-12-21 | The personal follow-up remains disabled with no carts selected. The checks used simulated purchases and sent no email. |
+| [Booking receipts and recommendations verified on staging](booking-receipts-and-recommendations/README.md) | D04, D05, M03, G02 | Verified on staging (website) | 2026-12-21 | Production verification is recorded separately in release 19. |
 | [First Store click verified on staging](navigation-journey/README.md) | M03, G02 | Verified on staging (website) | 2026-12-20 | The OmniLodge receiver and staff timeline are verified offline. Live publication is pending. Verify the separate production rollout before counting a website production release. |
 | [Public navigation tracking verified on staging](navigation-journey/README.md) | M03, G02 | Verified on staging (website) | 2026-12-20 | The OmniLodge receiver and staff timeline were verified offline. Their live release remains separate. Verify the separate production rollout before counting a website production release. |
 | [NYE group details verified in production](nye-group-details/README.md) | C02, D05 | Verified live (website) | 2026-12-19 | Keep the earlier speed and ranking evidence separate from this copy change. |
