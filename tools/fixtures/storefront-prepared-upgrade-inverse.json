@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "beforeSHA256": "fbe424f0e09bc5a048395601eed7c69e504bdc09d3e715b6d7955cb52666392b",
+  "afterSHA256": "2acb18b582012277a4008a1ac7a69f90ca312c362e3ecac962ce0db1b7815a62",
+  "operations": [
+    {
+      "index": 1607,
+      "remove": 1,
+      "replace": [
+        "      {preparedCart && (\r"
+      ]
+    },
+    {
+      "index": 1611,
+      "remove": 8,
+      "replace": []
+    },
+    {
+      "index": 1801,
+      "remove": 4,
+      "replace": []
+    },
+    {
+      "index": 1806,
+      "remove": 1,
+      "replace": [
+        "              <dt>Total</dt><dd>{quote ? money.format(quote.total) : '...'}</dd>\r"
+      ]
+    },
+    {
+      "index": 2167,
+      "remove": 8,
+      "replace": []
+    },
+    {
+      "index": 2292,
+      "remove": 4,
+      "replace": []
+    },
+    {
+      "index": 2297,
+      "remove": 1,
+      "replace": [
+        "                <dt>{paid ? 'Total paid' : 'Total'}</dt>\r"
+      ]
+    }
+  ]
+}

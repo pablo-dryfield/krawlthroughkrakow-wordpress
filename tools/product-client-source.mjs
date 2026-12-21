@@ -9,7 +9,7 @@ export const PRODUCT_CLIENT_RECIPE_SHA256 = '5a66652a23064e495679d41f442502c2c75
 
 export async function readSuccessBindings(root) {
   const raw = await readFile(join(root, 'tools/fixtures/storefront-success-groups-bindings.json'));
-  assert.equal(sha(raw), 'd2d8c8dc58859dc079c88c3884a6a446b5b2d762647efb73535ae34d8230cc22',
+  assert.equal(sha(raw), '6534caa0d537a5cacf27712d8cd1d506e760c940c9ae086c8bd7013d64cf9403',
     'Reviewed product group and receipt changes');
   return JSON.parse(raw);
 }

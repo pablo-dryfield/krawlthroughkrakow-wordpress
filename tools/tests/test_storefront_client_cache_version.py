@@ -78,8 +78,8 @@ process.stdout.write(JSON.stringify(await inverseProductModuleRoot(root,input.co
     def test_exact_whole_class_inverse_preserves_all_other_code(self):
         self.sources()
         self.assertEqual(hashlib.sha256(LEGACY_CLIENT.read_bytes()).hexdigest(),'9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca')
-        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'1d07a1e870ed6b6c4507c19a1ea89871ec388a7c47d01f4cf4ff300dc6fe91e8')
-        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.css').read_bytes()).hexdigest(),'61b20be81a3ae1a2998cab3d3bd29aac21b7b78726f144954a2dfec1795fe72a')
+        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'49f5d7c247f9db3eec693a6dd89358b691267bf53304b500c674475688672b6e')
+        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.css').read_bytes()).hexdigest(),'28b7fc9c058da52c9b7da325a91c586d1b5745a0c6fbd6ea09645082fc36c1ea')
 
     def test_unrelated_current_renderer_change_is_not_hidden_by_historical_projection(self):
         raw=(PLUGIN/'includes/class-ktk-storefront.php').read_bytes()

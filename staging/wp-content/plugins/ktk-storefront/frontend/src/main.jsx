@@ -1605,10 +1605,18 @@ function Cart({
           {cartNotice.before && <button type="button" className="ktk-commerce__text-button" disabled={submitting || paymentSubmitting || Boolean(cartConflict)} onClick={undoCartUpdate}>Undo</button>}
         </div>
       )}
-      {preparedCart && (
+      {preparedCart && !quote?.bookingUpgrade && (
         <p className="ktk-commerce-notice ktk-commerce-notice--prepared" role="status">
           Your booking has been prepared by our team. Confirm your contact information and continue to secure payment.
         </p>
+      )}
+      {quote?.bookingUpgrade && (
+        <section className="ktk-commerce-notice ktk-upgrade-summary" aria-label="Original booking">
+          <strong>Upgrade your existing booking</strong>
+          <p>Booking #{quote.bookingUpgrade.originalBookingId} · {quote.bookingUpgrade.originalReference}</p>
+          <p>{quote.bookingUpgrade.originalProduct} · {formatCartDate(quote.bookingUpgrade.originalDate)} {quote.bookingUpgrade.originalTime} · {quote.bookingUpgrade.originalGuests} guests</p>
+          <p>Your earlier payment is credited below. The experience, guests and extras shown here will replace your original selection after payment.</p>
+        </section>
       )}
 
       {checkoutWasCancelled && (
@@ -1791,8 +1799,12 @@ function Cart({
                 <dt>Discount</dt><dd>-{money.format(quote.discountTotal)}</dd>
               </div>
             )}
+            {quote?.priorPaymentCredit !== undefined && <>
+              <div><dt>New booking total</dt><dd>{money.format(quote.totalBeforeCredit)}</dd></div>
+              <div className="ktk-order-summary__discount"><dt>Already paid</dt><dd>-{money.format(quote.priorPaymentCredit)}</dd></div>
+            </>}
             <div className="ktk-order-summary__total">
-              <dt>Total</dt><dd>{quote ? money.format(quote.total) : '...'}</dd>
+              <dt>{quote?.priorPaymentCredit !== undefined ? 'Balance to pay' : 'Total'}</dt><dd>{quote ? money.format(quote.total) : '...'}</dd>
             </div>
           </dl>
 
@@ -2153,6 +2165,14 @@ function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
 
   if (error) return <ErrorState message={error} retry={() => navigate('cart')} />;
   if (!order) return <Loading />;
+  if (order.bookingUpgradeNeedsReview || order.status === 'requires_review') return (
+    <main className="ktk-commerce ktk-success" role="status">
+      <header className="ktk-success__header"><p className="ktk-eyebrow">Payment received</p>
+        <h1>Our team is checking your upgrade</h1>
+        <p>Your payment was received. Your original booking changed while payment was being completed, so our team will confirm the final details. Please do not pay again.</p>
+      </header>
+    </main>
+  );
 
   const paid = order.paymentStatus === 'paid' || order.total === 0;
   const customer = order.customer || {};
@@ -2270,8 +2290,12 @@ function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
               {Number(order.discountTotal) > 0 && (
                 <div><dt>Discount</dt><dd>-{money.format(order.discountTotal)}</dd></div>
               )}
+              {order.priorPaymentCredit !== undefined && <>
+                <div><dt>Booking total</dt><dd>{money.format(order.totalBeforeCredit)}</dd></div>
+                <div><dt>Previously paid</dt><dd>{money.format(order.priorPaymentCredit)}</dd></div>
+              </>}
               <div className="ktk-success__grand-total">
-                <dt>{paid ? 'Total paid' : 'Total'}</dt>
+                <dt>{order.priorPaymentCredit !== undefined ? 'Paid with this upgrade' : paid ? 'Total paid' : 'Total'}</dt>
                 <dd>{money.format(order.total)}</dd>
               </div>
             </dl>
