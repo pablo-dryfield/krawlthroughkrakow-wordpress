@@ -1,3 +1,11 @@
+# Homepage booking tab and playback icons verified on staging · 2026-12-26
+
+Staging delivery 169. Book Now starts halfway down the screen where space allows. It can cross the reviews without moving the links. The video uses white play and pause icons with a 46-pixel tap target. The icons move inward when the tab crosses them.
+
+On narrow screens the tab can cover part of the last review as requested. Production retains the NYE hero. This layout check does not update the earlier speed results. Revision 257 records 169 verified staging deliveries, 19 website production releases and 191 delivery records.
+
+[Delivery report](docs/seo/homepage-controls-staging-2026-12-26/README.md)
+
 # Homepage video verified on staging · 2026-12-26
 
 Staging delivery 168. The homepage shows the regular video for review during this NYE campaign. The heading and booking link stay in the HTML. All six timed visits requested video after page load. Median LCP was 1.36 seconds on mobile and 0.71 seconds on desktop with tracking blocked.
