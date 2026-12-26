@@ -84,7 +84,7 @@
     const hero = document.querySelector('#ktk-seasonal-hero');
     const floatingBooking = document.querySelector('#ktk-cta');
     if (hero && floatingBooking) {
-      // Only confirmed NYE times can displace the fixed tab. Reviews leave room in CSS.
+      // Only confirmed NYE times can displace the fixed tab. Leave the review row unchanged.
       let floatingUpdatePending = false;
       let floatingGeometry;
       const updateFloatingBooking = () => {

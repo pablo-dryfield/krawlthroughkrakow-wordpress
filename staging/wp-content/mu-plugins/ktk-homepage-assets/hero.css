@@ -308,12 +308,6 @@
   #ktk-seasonal-hero .ktk-hero-review-details { justify-items: start; }
 }
 
-/* Let the fixed tab cross the review strip without covering its last link.
-   Above this width the centred 1100px row already leaves 48px on either side. */
-@container ktk-hero (max-width: 1196px) {
-  #ktk-seasonal-hero .ktk-hero-reviews { padding-right: 48px; }
-}
-
 /* Keep the homepage booking tab within the viewport, including short screens. */
 body.ktk-homepage-standalone #ktk-cta {
   box-sizing: border-box;

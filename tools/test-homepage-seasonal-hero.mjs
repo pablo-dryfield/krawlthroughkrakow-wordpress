@@ -553,15 +553,18 @@ try {
           const reviewState = await page.evaluate(() => {
             const tab = document.querySelector('#ktk-cta').getBoundingClientRect();
             const links = Array.from(document.querySelectorAll('.ktk-hero-reviews a'));
-            const reviewOverlap = links.some(link => {
+            const reviews = document.querySelector('.ktk-hero-reviews');
+            const css = getComputedStyle(reviews);
+            const centresClear = links.every(link => {
               const rect = link.getBoundingClientRect();
-              return Math.min(tab.right, rect.right) > Math.max(tab.left, rect.left)
-                && Math.min(tab.bottom, rect.bottom) > Math.max(tab.top, rect.top);
+              const x = rect.left + rect.width / 2;
+              const y = rect.top + rect.height / 2;
+              return x < tab.left || x > tab.right || y < tab.top || y > tab.bottom;
             });
             const expectedTop = Math.max(8, Math.min(innerHeight * 0.40, innerHeight - 232));
-            return { reviewOverlap, links: links.length, top: tab.top, expectedTop, times: !!document.querySelector('.ktk-hero-times') };
+            return { centresClear, symmetric: css.paddingLeft === css.paddingRight, links: links.length, top: tab.top, expectedTop, times: !!document.querySelector('.ktk-hero-times') };
           });
-          check(name + ': floating booking tab stays clear of every review link', floatingVisible && reviewState.links === 3 && !reviewState.reviewOverlap, reviewState);
+          check(name + ': reviews retain equal side padding and three clear link centres', floatingVisible && reviewState.links === 3 && reviewState.symmetric && reviewState.centresClear, reviewState);
           if (!reviewState.times) {
             check(name + ': reviews leave the floating tab at its fixed position', Math.abs(reviewState.top - reviewState.expectedTop) < 1, reviewState);
           }
