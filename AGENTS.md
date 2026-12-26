@@ -1,3 +1,11 @@
+# Balanced homepage poster and highlight loops on staging · 2026-12-26
+
+Staging delivery 170. The 10.80-second vertical loop removes the hands in the spotlight and the final close-up. The approved 11.72-second desktop edit keeps its blue smoke ending. Both run at 1×. The statue stops above the reviews on desktop and on landscape tablets with room for it. Production retains NYE.
+
+Twelve hosted browser views passed. Six extended test visits requested video after page load. The longer videos use more data than the previous staging cuts. Revision 258 records 170 verified staging deliveries, 19 website production releases and 192 delivery records.
+
+[Delivery report](docs/seo/homepage-balanced-hero-staging-2026-12-26/README.md)
+
 # Homepage booking tab and playback icons verified on staging · 2026-12-26
 
 Staging delivery 169. Book Now starts halfway down the screen where space allows. It can cross the reviews without moving the links. The video uses white play and pause icons with a 46-pixel tap target. The icons move inward when the tab crosses them.

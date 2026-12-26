@@ -3,9 +3,9 @@
   "updatedOn": "2026-12-26",
   "websiteProductionReleases": 19,
   "remainingWork": {
-    "revision": 257,
+    "revision": 258,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision 257 records 169 verified staging deliveries, 19 website production releases and 191 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.",
+    "changeRule": "Revision 258 records 170 verified staging deliveries, 19 website production releases and 192 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,23 @@
       }
     ]
   },
-  "current": "Staging delivery 169. Book Now starts halfway down the screen where space allows. It can cross the reviews without moving the links. The video uses white play and pause icons with a 46-pixel tap target. The icons move inward when the tab crosses them. On narrow screens the tab can cover part of the last review as requested. Production retains the NYE hero. This layout check does not update the earlier speed results.",
+  "current": "Staging delivery 170. The regular homepage preview pairs a pink umbrella with the meeting time. The statue stops at the reviews. The vertical loop drops the hands in the spotlight and the closing close-up. It runs for 10.80 seconds. The approved 11.72-second desktop edit stays intact. Twelve hosted browser views passed and all six extended test visits requested video after page load. Production is unchanged. The floating booking tab can still overlap reviews on narrow screens. The earlier speed results apply to the versions tested then.",
   "deliveries": [
+    {
+      "id": "homepage-balanced-hero-staging-20261226",
+      "title": "Balanced homepage hero and video loops verified on staging",
+      "workstreams": [
+        "D01",
+        "D02",
+        "T10"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-26",
+      "summary": "Staging delivery 170. The regular homepage preview pairs a pink umbrella with the meeting time. The statue stops at the reviews. The vertical loop drops the hands in the spotlight and the closing close-up. It runs for 10.80 seconds. The approved 11.72-second desktop edit stays intact. Twelve hosted browser views passed and all six extended test visits requested video after page load.",
+      "remaining": "Production is unchanged. The floating booking tab can still overlap reviews on narrow screens. The earlier speed results apply to the versions tested then.",
+      "evidence": "homepage-balanced-hero-staging-2026-12-26/README.md"
+    },
     {
       "id": "homepage-controls-staging-20261226",
       "title": "Homepage booking tab and playback icons verified on staging",
@@ -3250,7 +3265,7 @@
     }
   ],
   "view": {
-    "summary": "Homepage booking tab and playback icons verified on staging. Revision 257 records 169 verified staging deliveries, 19 website production releases and 191 delivery records.",
+    "summary": "Balanced homepage hero and video loops verified on staging. Revision 258 records 170 verified staging deliveries, 19 website production releases and 192 delivery records.",
     "focus": [
       "T01",
       "D01",

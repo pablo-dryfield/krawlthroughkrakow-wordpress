@@ -1,3 +1,11 @@
+# Balanced homepage hero and video loops verified on staging · 2026-12-26
+
+Staging delivery 170. The regular homepage preview pairs a pink umbrella with the meeting time. The statue stops at the reviews. The vertical loop drops the hands in the spotlight and the closing close-up. It runs for 10.80 seconds. The approved 11.72-second desktop edit stays intact. Twelve hosted browser views passed and all six extended test visits requested video after page load. The application source is commit 90a6d3ad1d3f.
+
+Production is unchanged. The floating booking tab can still overlap reviews on narrow screens. The earlier speed results apply to the versions tested then. Revision 258 records 170 verified staging deliveries, 19 website production releases and 192 delivery records.
+
+[Delivery report](homepage-balanced-hero-staging-2026-12-26/README.md)
+
 # Homepage booking tab and playback icons verified on staging · 2026-12-26
 
 Staging delivery 169. Book Now starts halfway down the screen where space allows. It can cross the reviews without moving the links. The video uses white play and pause icons with a 46-pixel tap target. The icons move inward when the tab crosses them.

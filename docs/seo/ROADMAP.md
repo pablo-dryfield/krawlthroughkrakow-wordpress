@@ -6,7 +6,7 @@ Updated: 2026-12-26 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 ## Where We Are
 
-**Current work:** Staging delivery 169. Book Now starts halfway down the screen where space allows. It can cross the reviews without moving the links. The video uses white play and pause icons with a 46-pixel tap target. The icons move inward when the tab crosses them. On narrow screens the tab can cover part of the last review as requested. Production retains the NYE hero. This layout check does not update the earlier speed results..
+**Current work:** Staging delivery 170. The regular homepage preview pairs a pink umbrella with the meeting time. The statue stops at the reviews. The vertical loop drops the hands in the spotlight and the closing close-up. It runs for 10.80 seconds. The approved 11.72-second desktop edit stays intact. Twelve hosted browser views passed and all six extended test visits requested video after page load. Production is unchanged. The floating booking tab can still overlap reviews on narrow screens. The earlier speed results apply to the versions tested then..
 
 **Verified foundation milestones:** 7. **Website production releases in this plan:** 19. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
@@ -16,7 +16,7 @@ Updated: 2026-12-26 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision 257 records 169 verified staging deliveries, 19 website production releases and 191 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.
+Revision 258 records 170 verified staging deliveries, 19 website production releases and 192 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |
@@ -58,12 +58,13 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 
 | Delivery Stage | Batches |
 | --- | ---: |
-| Verified on staging | 169 |
+| Verified on staging | 170 |
 | In progress | 2 |
 | Verified live | 20 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
+| [Balanced homepage hero and video loops verified on staging](homepage-balanced-hero-staging-2026-12-26/README.md) | D01, D02, T10 | Verified on staging (website) | 2026-12-26 | Production is unchanged. The floating booking tab can still overlap reviews on narrow screens. The earlier speed results apply to the versions tested then. |
 | [Homepage booking tab and playback icons verified on staging](homepage-controls-staging-2026-12-26/README.md) | D01, D02, T10 | Verified on staging (website) | 2026-12-26 | On narrow screens the tab can cover part of the last review as requested. Production retains the NYE hero. This layout check does not update the earlier speed results. |
 | [Homepage video verified on staging](homepage-video-staging-2026-12-26/README.md) | D01, D02, T10 | Verified on staging (website) | 2026-12-26 | Production keeps its NYE hero. These are controlled staging measurements. Public PageSpeed scores, field performance and rankings were not measured. |
 | [Booking receipts and recommendations verified in production](booking-receipts-and-recommendations/README.md) | D04, D05, M03, G02 | Verified live (website) | 2026-12-21 | The personal follow-up remains disabled with no carts selected. The checks used simulated purchases and sent no email. |
