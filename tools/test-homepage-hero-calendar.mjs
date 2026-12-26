@@ -1,0 +1,149 @@
+// Isolated browser smoke test for genuine server markup, including stale pages.
+// All HTTP requests are served from this checkout or rejected before the network.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+
+const require = createRequire(import.meta.url);
+const {chromium} = process.env.KTK_PLAYWRIGHT_PATH
+    ? require(process.env.KTK_PLAYWRIGHT_PATH) : require('playwright');
+const assets = fileURLToPath(new URL('../staging/wp-content/mu-plugins/ktk-homepage-assets/', import.meta.url));
+const render = String.raw`
+define('ABSPATH', __DIR__);
+function esc_attr($value) { return htmlspecialchars((string)$value, ENT_QUOTES); }
+function esc_html($value) { return esc_attr($value); }
+function esc_url($value) { return esc_attr($value); }
+function ktk_homepage_is_staging() { return false; }
+function home_url($path) { return $path; }
+function ktk_homepage_product_url($slug) { return '/store2/' . $slug . '/#book'; }
+function ktk_homepage_icon($name, $class) { return ''; }
+function ktk_homepage_asset($file) { return '/assets/' . $file; }
+function ktk_homepage_review_sources() { return []; }
+require $argv[1];
+$t = (int)$argv[2];
+echo '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/assets/hero.css">',
+     '<link rel="stylesheet" href="/assets/hero-motion.css">',
+     ktk_homepage_seasonal_hero($t), ktk_homepage_hero_runtime($t);
+`;
+const browser = await chromium.launch(process.env.KTK_CHROME_CHANNEL ? {channel:process.env.KTK_CHROME_CHANNEL} : {});
+const origin = 'http://ktk.invalid';
+const errors = [];
+async function fixture(rendered, viewed, reduced = true, decoder = null) {
+    const html = execFileSync('php', ['-r', render, join(assets, 'hero.php'), String(Date.parse(rendered)/1000)]);
+    const page = await browser.newPage({viewport:{width:390,height:844},timezoneId:'America/New_York',
+        reducedMotion:reduced?'reduce':'no-preference'});
+    if (decoder) await page.addInitScript(mode => {
+        Object.defineProperty(navigator, 'mediaCapabilities', {value:{
+            decodingInfo: async () => ({supported:true, smooth:true, powerEfficient: mode !== 'standard'})
+        }});
+    }, decoder);
+    const requested = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route('**/*', route => {
+        const u = new URL(route.request().url());
+        if (u.origin === origin && route.request().method() === 'GET') {
+            if (u.pathname === '/') return route.fulfill({contentType:'text/html',body:html});
+            if (/^\/assets\/[a-z0-9-]+\.(?:js|css|mp4|svg|webp|avif)$/.test(u.pathname)) {
+                requested.push(u.pathname);
+                if (decoder === 'broken' && u.pathname.includes('crawl-av1-')) {
+                    return route.fulfill({status:404, body:''});
+                }
+                return route.fulfill({path:join(assets,u.pathname.slice(8))});
+            }
+        }
+        errors.push(u.href);
+        return route.abort();
+    });
+    await page.clock.install({time:new Date(viewed)});
+    await page.goto(origin);
+    return {page,requested};
+}
+async function checkSeason(page, name, year, sale) {
+    const hero = page.locator('#ktk-seasonal-hero');
+    assert.equal(await hero.getAttribute('data-ktk-season'), name);
+    assert.equal(await hero.getAttribute('data-ktk-season-year'), String(year));
+    assert.equal(await page.locator('h1').count(),1);
+    assert.equal(await page.locator('h1').textContent(),'Krakow Pub Crawl');
+    assert.equal(await hero.locator('[data-book="hero-regular"]').getAttribute('href'),'/store2/pub-crawl-28/#book');
+    assert.equal(await hero.locator('video').count(),Number(name==='regular'));
+    assert.equal(await hero.locator('[data-product-id="32"]').count(),Number(sale));
+    assert.equal(await hero.locator('.ktk-hero-times').count(),Number(sale));
+    if (name==='nye') {
+        assert.equal(await hero.locator('.ktk-hero-flag text').textContent(), String(year+1));
+        assert.equal(await hero.locator('.ktk-hero-date strong').textContent(),'31 December '+year);
+    }
+    if (name==='halloween') {
+        assert.equal(await hero.locator('.ktk-hero-halloween-detail strong').textContent(),String(year));
+        assert.equal(await hero.locator('[data-product-id="51"]').count(),0);
+    }
+}
+try {
+    for (const [server,day,before,after,year] of [
+        ['2026-09-10','2026-10-31T22:59:55Z','halloween','nye',2026],
+        ['2026-12-20','2026-12-31T22:59:55Z','nye','regular',2026],
+        ['2027-01-02','2027-09-30T21:59:55Z','regular','halloween',2027],
+        ['2027-10-22','2027-10-31T22:59:55Z','halloween','nye',2027],
+        ['2026-12-20','2029-12-31T22:59:55Z','nye','regular',2029]
+    ]) {
+        const {page,requested} = await fixture(server,day);
+        await checkSeason(page,before,year,before==='nye'&&year===2026);
+        if (server==='2026-12-20') assert.equal(requested.some(s=>s.includes('crawl-')),false);
+        await page.clock.fastForward(6000);
+        await checkSeason(page,after,after==='regular'?year+1:year,after==='nye'&&year===2026);
+        assert.equal(requested.some(s=>s.endsWith('.mp4')),false);
+        await page.close();
+    }
+    const {page,requested} = await fixture('2027-01-03','2027-01-04',false,'standard');
+    await page.waitForFunction(()=>document.querySelector('video').currentTime>0,null,{timeout:10000});
+    assert.ok(requested.includes('/assets/crawl-432.mp4'));
+    assert.ok(!requested.some(s=>s.includes('statue-')||s.includes('1024.mp4')));
+    const toggle=page.getByRole('button',{name:'Pause background video'});
+    await toggle.press('Space');
+    assert.ok(await page.locator('video').evaluate(v=>v.paused));
+    assert.ok(!requested.some(s=>s.includes('av1-')));
+    assert.ok(requested.includes('/assets/crawl-first.webp'));
+    assert.ok(!requested.includes('/assets/crawl-wide-first.webp'));
+    await page.setViewportSize({width:1440,height:900});
+    await page.waitForFunction(()=>document.querySelector('.ktk-hero-motion img')
+        .currentSrc.endsWith('/crawl-wide-first.webp'));
+    assert.ok(!requested.includes('/assets/crawl-1024.mp4'), 'Keep the manual pause while resizing.');
+    await page.getByRole('button',{name:'Play background video'}).press('Space');
+    await page.waitForFunction(()=>document.querySelector('video').videoWidth===1024 &&
+        document.querySelector('video').currentTime>0, null, {timeout:10000});
+    assert.ok(requested.includes('/assets/crawl-1024.mp4'));
+    assert.ok(await page.locator('video').evaluate(v=>Math.abs(v.clientWidth/v.clientHeight-16/9)<0.01));
+    for (const [width,height] of [[1100,960],[1366,768],[1440,900],[1831,824],[1920,1080],[2560,1440]]) {
+        await page.setViewportSize({width,height});
+        const data = await page.locator('video').evaluate(v => {
+            const panel = v.closest('.ktk-hero-panels').getBoundingClientRect();
+            const frame = v.getBoundingClientRect();
+            const first = v.parentElement.querySelector('picture img').getBoundingClientRect();
+            const gap = r => Math.max(...['top','bottom','right'].map(k => Math.abs(panel[k]-r[k])));
+            return {gap:Math.max(gap(frame),gap(first)), fit:getComputedStyle(v).objectFit};
+        });
+        assert.ok(data.gap < 1, 'Desktop video or first frame leaves a gap at '+width);
+        assert.equal(data.fit,'cover');
+    }
+    await page.setViewportSize({width:390,height:844});
+    await page.waitForFunction(()=>document.querySelector('video').videoWidth===432 &&
+        document.querySelector('video').currentTime>0, null, {timeout:10000});
+    await page.close();
+    for (const mode of ['efficient','broken']) {
+        const run = await fixture('2027-01-03','2027-01-04',false,mode);
+        const supported = await run.page.evaluate(() => !!document.createElement('video')
+            .canPlayType('video/mp4; codecs="av01.0.04M.08"'));
+        await run.page.waitForFunction(()=>document.querySelector('video').currentTime>0,null,{timeout:10000});
+        const fetched = new Set(run.requested.filter(s=>s.endsWith('.mp4')));
+        const expected = new Set();
+        if (supported) expected.add('/assets/crawl-av1-432.mp4');
+        if (!supported || mode==='broken') expected.add('/assets/crawl-432.mp4');
+        assert.deepEqual(fetched,expected);
+        await run.page.close();
+    }
+    assert.deepEqual(errors,[]);
+    console.log('Passed five Warsaw transitions, cached years, markup, motion and keyboard controls.');
+} finally {
+    await browser.close();
+}

@@ -197,8 +197,11 @@ foreach ( $ktk_test_actions['init'] as $callbacks ) {
 }
 ktk_test_check( isset( $ktk_test_shortcodes['ktk_homepage'] ), 'Homepage shortcode is not registered' );
 ktk_test_check( isset( $ktk_test_actions['template_redirect'][0] ), 'Standalone route handler is not registered' );
-$body = ktk_homepage_static_body();
-ktk_test_check( false !== strpos( $body, ktk_homepage_seasonal_hero() ), 'The seasonal hero is not rendered through its PHP configuration' );
+// Exercise the reviewed 2026 booking flow even when CI runs outside the campaign.
+$nye_instant = ( new DateTimeImmutable( '2026-12-31T23:59:59+01:00' ) )->getTimestamp();
+$regular_instant = $nye_instant + 1;
+$body = ktk_homepage_static_body( $nye_instant );
+ktk_test_check( false !== strpos( $body, ktk_homepage_seasonal_hero( $nye_instant ) ), 'The seasonal hero is not rendered through its PHP configuration' );
 $document = new DOMDocument();
 $document->loadHTML( '<!doctype html><html><body>' . $body . '</body></html>', LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
 $xpath = new DOMXPath( $document );
@@ -254,30 +257,53 @@ ktk_test_check( 4 === $xpath->query( './/img', $photo_rows->item( 0 ) )->length,
 ktk_test_check( false === strpos( $body, '__KTK_REVIEW_COUNT_' ), 'Review-count tokens must be resolved in the rendered HTML' );
 $hero_css_hash = substr( hash_file( 'sha256', ABSPATH . '/staging/wp-content/mu-plugins/ktk-homepage-assets/hero.css' ), 0, 12 );
 $font_resilience_hash = substr( hash_file( 'sha256', ABSPATH . '/staging/wp-content/mu-plugins/ktk-homepage-assets/font-resilience.css' ), 0, 12 );
-ktk_test_check( false === strpos( $body, 'ktk-hero-panel--pink' ), 'The default NYE campaign must retain the dark regular panel' );
-ktk_test_check( 1 === $xpath->query( '//a[@data-book="hero-nye"]' )->length, 'The default campaign must render the NYE booking link' );
+ktk_test_check( false === strpos( $body, 'ktk-hero-panel--pink' ), 'The NYE campaign must retain the dark regular panel' );
+ktk_test_check( 1 === $xpath->query( '//a[@data-book="hero-nye"]' )->length, 'The confirmed NYE campaign must render the NYE booking link' );
 ktk_test_check( 1 === substr_count( $body, 'ktk-hero-banner--first' ) && 1 === substr_count( $body, 'ktk-hero-banner--last' ), 'Both halves of the shared poster caption must render exactly once' );
 ktk_test_check( false !== strpos( $body, 'The original &amp; best' ) && false !== strpos( $body, 'Pub Crawl in Krakow' ), 'The original cross-panel caption must remain selectable HTML' );
 foreach ( array( 'hero-statue-regular-compact.svg', 'hero-statue-seasonal-compact.svg' ) as $statue_asset ) {
     ktk_test_check( 1 === substr_count( $body, $statue_asset ), 'Reviewed compact artwork missing or duplicated: ' . $statue_asset );
 }
 ktk_test_check( 7 === substr_count( ktk_homepage_hero_rays(), '<path ' ), 'Original radial fan must retain its seven vector rays' );
+$regular_body = ktk_homepage_static_body( $regular_instant );
+ktk_test_check( false !== strpos( $regular_body, ktk_homepage_seasonal_hero( $regular_instant ) ), 'The full homepage must switch at Warsaw midnight' );
+ktk_test_check( 1 === substr_count( $regular_body, 'data-ktk-season="regular"' ) && false === strpos( $regular_body, 'ktk-hero-panel--seasonal' ), 'January must not retain either seasonal hero' );
+ktk_test_check( 1 === substr_count( $regular_body, 'data-book="hero-regular"' ) && 1 === substr_count( $regular_body, 'id="ktk-hero-title"' ), 'The regular homepage keeps one primary heading and hero booking link' );
+$regular_document = new DOMDocument();
+$regular_document->loadHTML( '<!doctype html><html><body>' . $regular_body . '</body></html>', LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
+$regular_xpath = new DOMXPath( $regular_document );
+$motion = $regular_xpath->query( '//*[@id="ktk-seasonal-hero"]//video' );
+ktk_test_check( 1 === $motion->length, 'The regular hero has one decorative background video' );
+$loop = $motion->item( 0 );
+ktk_test_check( 'none' === $loop->getAttribute( 'preload' ) && ! $loop->hasAttribute( 'src' ) && ! $loop->hasAttribute( 'autoplay' ) && 0 === $loop->getElementsByTagName( 'source' )->length, 'The hero must not request or start the loop before the motion checks' );
+ktk_test_check( $loop->hasAttribute( 'muted' ) && $loop->hasAttribute( 'loop' ) && $loop->hasAttribute( 'playsinline' ) && 'true' === $loop->getAttribute( 'aria-hidden' ), 'The background loop must remain silent, inline and decorative' );
+foreach ( array( 'data-small' => 'crawl-432.mp4', 'data-large' => 'crawl-1024.mp4', 'data-av1-small' => 'crawl-av1-432.mp4', 'data-av1-large' => 'crawl-av1-1024.mp4' ) as $attribute => $asset ) {
+    ktk_test_check( ktk_homepage_asset( $asset ) === $loop->getAttribute( $attribute ) && is_file( ABSPATH . '/staging/wp-content/mu-plugins/ktk-homepage-assets/' . $asset ), 'Missing local loop asset: ' . $asset );
+}
+$wide_first = $regular_xpath->query( '../picture/source[@media="(min-width: 1100px)"]', $loop )->item( 0 );
+$phone_first = $regular_xpath->query( '../picture/img[@alt=""]', $loop )->item( 0 );
+ktk_test_check( ! $loop->hasAttribute( 'poster' ) && $wide_first && $phone_first, 'One responsive first frame without duplicate requests' );
+foreach ( array( 'crawl-wide-first.webp' => $wide_first->getAttribute( 'srcset' ), 'crawl-first.webp' => $phone_first->getAttribute( 'src' ) ) as $asset => $url ) {
+    ktk_test_check( ktk_homepage_asset( $asset ) === $url && is_file( ABSPATH . '/staging/wp-content/mu-plugins/ktk-homepage-assets/' . $asset ), 'Missing first frame: ' . $asset );
+}
+ktk_test_check( 1 === $regular_xpath->query( '../button[@type="button" and normalize-space(@aria-label)!=""]', $loop )->length, 'The background video needs a labelled playback button' );
+ktk_test_check( 0 === $xpath->query( '//*[@id="ktk-seasonal-hero"]//video' )->length, 'The active NYE hero must not load a background loop' );
 $_GET['ktk_hero'] = 'halloween';
-$halloween_hero = ktk_homepage_seasonal_hero();
+$halloween_hero = ktk_homepage_seasonal_hero( $regular_instant );
 $halloween_document = new DOMDocument();
 $halloween_document->loadHTML( '<!doctype html><html><body>' . $halloween_hero . '</body></html>', LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
 $halloween_xpath = new DOMXPath( $halloween_document );
 ktk_test_check( false !== strpos( $halloween_hero, 'ktk-hero-panel--regular ktk-hero-panel--pink' ), 'Halloween must pair with the pink regular panel' );
-ktk_test_check( false !== strpos( $halloween_hero, 'class="ktk-hero-halloween-detail"><strong>9 PM</strong>' ), 'Halloween must show the prominent 9 PM start time' );
+ktk_test_check( false !== strpos( $halloween_hero, 'class="ktk-hero-halloween-detail"><strong>2027</strong>' ), 'Halloween must show the event year instead of an unconfirmed time' );
 ktk_test_check( false === strpos( $halloween_hero, 'Join the regular crawl' ), 'Superseded Halloween schedule explanation remains' );
-$halloween_links = $halloween_xpath->query( '//a[@data-book="hero-halloween"]' );
-ktk_test_check( 1 === $halloween_links->length, 'Halloween must render exactly one seasonal booking link' );
-ktk_test_check( '51' === $halloween_links->item( 0 )->getAttribute( 'data-product-id' ), 'Halloween must attribute booking clicks to product 51' );
-ktk_test_check( 'https://krawlthroughkrakow.com/staging/store2/halloween-pub-crawl-51/#book' === $halloween_links->item( 0 )->getAttribute( 'href' ), 'Halloween must link to its own staging product and booking anchor' );
-ktk_test_check( 'Book Halloween' === trim( $halloween_links->item( 0 )->textContent ), 'Halloweekend booking button must say Book Halloween' );
+$halloween_links = $halloween_xpath->query( '//article[@data-campaign="halloween"]//a' );
+ktk_test_check( 1 === $halloween_links->length, 'Halloween must render exactly one information link' );
+ktk_test_check( ! $halloween_links->item( 0 )->hasAttribute( 'data-product-id' ) && ! $halloween_links->item( 0 )->hasAttribute( 'data-book' ), 'An unconfirmed Halloween enquiry must not be attributed as a product booking' );
+ktk_test_check( 'https://krawlthroughkrakow.com/staging/contact/' === $halloween_links->item( 0 )->getAttribute( 'href' ), 'Halloween must link to staging Contact while the offer is unconfirmed' );
+ktk_test_check( 'Contact us' === trim( $halloween_links->item( 0 )->textContent ), 'Halloweekend information button must say Contact us' );
 ktk_test_check( false !== strpos( $halloween_hero, '>Halloweekend</span>' ), 'The seasonal heading must use Halloweekend' );
-ktk_test_check( false !== strpos( $halloween_hero, 'Thursday 29<br>Friday 30<br>&amp; Saturday 31' ), 'Halloweekend must list the three confirmed October dates' );
-ktk_test_check( false !== strpos( $halloween_hero, 'Best costumes win prizes.' ), 'Halloweekend must show the costume-prize message' );
+ktk_test_check( false !== strpos( $halloween_hero, '31 October' ) && false === strpos( $halloween_hero, 'Thursday 29' ), 'Halloweekend must not reuse the previous multi-night schedule' );
+ktk_test_check( false === strpos( $halloween_hero, 'Best costumes win prizes.' ), 'An unconfirmed Halloween must not promise prizes' );
 ktk_test_check( false !== strpos( ktk_homepage_asset( 'hero.css' ), '?v=' . $hero_css_hash ), 'Hero stylesheet must use its content hash for cache invalidation' );
 ktk_test_check( false !== strpos( ktk_homepage_asset( 'font-resilience.css' ), '?v=' . $font_resilience_hash ), 'Embedded font stylesheet must use its content hash for cache invalidation' );
 ktk_test_check( false !== strpos( $body, 'https://krawlthroughkrakow.com/staging/store2/pub-crawl-28/#book' ), 'Book links leave the staging store' );
@@ -304,7 +330,7 @@ ktk_test_check( false !== strpos( $body, '/staging/wp-content/mu-plugins/ktk-hom
 ktk_test_check( false === strpos( $body, 'href="https://krawlthroughkrakow.com/store2/' ), 'Production store link escaped localization' );
 ktk_test_check( false !== strpos( ktk_homepage_parity_body_class(), 'et_non_fixed_nav' ), 'Production nonfixed header behavior is missing' );
 $_GET['ktk_hero'] = 'nye';
-$nye_hero = ktk_homepage_seasonal_hero();
+$nye_hero = ktk_homepage_seasonal_hero( ( new DateTimeImmutable( '2026-10-15T12:00:00+02:00' ) )->getTimestamp() );
 ktk_test_check( false === strpos( $nye_hero, 'ktk-hero-panel--pink' ), 'NYE must retain the dark regular panel' );
 ktk_test_check( false !== strpos( $nye_hero, '>2027</text>' ) && false === strpos( $nye_hero, '>2024<' ), 'Original flag artwork must use the current event year, not historical AI copy' );
 $document->loadHTML( '<!doctype html><html><body>' . $nye_hero . '</body></html>', LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
@@ -316,12 +342,12 @@ ktk_test_check( 'https://krawlthroughkrakow.com/staging/store2/nye-pub-crawl-32/
 ktk_test_check( 1 === $xpath->query( '//h1' )->length, 'The hero must have one semantic primary heading' );
 foreach ( array( 'unknown', '"><script>alert(1)</script>', array( 'nye' ) ) as $invalid_campaign ) {
     $_GET['ktk_hero'] = $invalid_campaign;
-    ktk_test_check( 'nye' === ktk_homepage_hero_campaign(), 'Unsupported seasonal preview values must use the configured fallback' );
+    ktk_test_check( 'nye' === ktk_homepage_hero_campaign( $nye_instant ) && 'regular' === ktk_homepage_hero_campaign( $regular_instant ), 'Unsupported seasonal preview values must follow the calendar' );
 }
 $_GET['ktk_hero'] = 'nye';
 $ktk_test_home = 'https://krawlthroughkrakow.com';
 $ktk_test_environment = 'production';
-ktk_test_check( 'nye' === ktk_homepage_hero_campaign(), 'Preview parameters must not change a production campaign' );
+ktk_test_check( 'regular' === ktk_homepage_hero_campaign( $regular_instant ), 'Preview parameters must not change a production campaign' );
 $ktk_test_home = 'https://krawlthroughkrakow.com/staging';
 $ktk_test_environment = 'staging';
 unset( $_GET['ktk_hero'] );

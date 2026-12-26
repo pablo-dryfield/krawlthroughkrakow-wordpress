@@ -117,12 +117,14 @@ add_action( 'template_redirect', function () {
         <link rel="stylesheet" href="<?php echo esc_url( ktk_homepage_asset( 'font-resilience.css' ) ); ?>">
         <link rel="stylesheet" href="<?php echo esc_url( ktk_homepage_asset( 'parity-runtime.css' ) ); ?>">
         <link rel="stylesheet" href="<?php echo esc_url( ktk_homepage_asset( 'hero.css' ) ); ?>">
+        <style id="ktk-hero-motion"><?php readfile( __DIR__ . '/ktk-homepage-assets/hero-motion.css' ); ?></style>
         <?php echo ktk_homepage_effective_head_html( ktk_homepage_required_head_html( ktk_homepage_captured_head() ) ); ?>
     </head>
     <body class="<?php echo esc_attr( ktk_homepage_parity_body_class() ); ?> ktk-homepage-standalone">
         <a class="ktk-parity-skip-link" href="#main-content">Skip to content</a>
         <?php echo ktk_homepage_required_body_open_html(); ?>
-        <?php echo ktk_homepage_early_menu_body(ktk_homepage_nojs_navigation_body(ktk_homepage_static_body(), home_url('/'))); ?>
+        <?php $hero_now = time(); echo ktk_homepage_early_menu_body(ktk_homepage_nojs_navigation_body(ktk_homepage_static_body($hero_now), home_url('/'))); ?>
+        <?php echo ktk_homepage_hero_runtime( $hero_now ); ?>
         <script src="<?php echo esc_url( ktk_homepage_asset( 'parity.js' ) ); ?>" defer></script>
         <script src="<?php echo esc_url( ktk_homepage_asset( 'journey.js' ) ); ?>" defer></script>
         <?php echo ktk_homepage_captured_footer(); ?>
