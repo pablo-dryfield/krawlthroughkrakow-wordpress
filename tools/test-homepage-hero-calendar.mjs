@@ -98,6 +98,27 @@ try {
         assert.equal(requested.some(s=>s.endsWith('.mp4')),false);
         await page.close();
     }
+    // With normal motion enabled, seasonal templates must stay inert until
+    // Warsaw midnight. Test the switch in the same open tab on both layouts.
+    for (const width of [390,1440]) {
+        const run = await fixture('2026-10-10','2026-10-10T18:00:00Z',false,'standard');
+        await run.page.setViewportSize({width,height:844});
+        await checkSeason(run.page,'halloween',2026,false);
+        await run.page.clock.fastForward(6000);
+        assert.ok(!run.requested.some(s=>s.includes('crawl-')));
+        await run.page.close();
+        const eve = await fixture('2026-12-30','2026-12-31T22:59:50Z',false,'standard');
+        await eve.page.setViewportSize({width,height:844});
+        await checkSeason(eve.page,'nye',2026,true);
+        await eve.page.clock.fastForward(3000);
+        assert.ok(!eve.requested.some(s=>s.includes('crawl-')));
+        await eve.page.clock.fastForward(8000);
+        await checkSeason(eve.page,'regular',2027,false);
+        await eve.page.waitForFunction(()=>document.querySelector('video')?.currentTime>0,null,{timeout:10000});
+        assert.deepEqual([...new Set(eve.requested.filter(s=>s.endsWith('.mp4')))],
+            [width<1100?'/assets/crawl-432.mp4':'/assets/crawl-1024.mp4']);
+        await eve.page.close();
+    }
     const {page,requested} = await fixture('2027-01-03','2027-01-04',false,'standard');
     await page.waitForFunction(()=>document.querySelector('video').currentTime>0,null,{timeout:10000});
     assert.ok(requested.includes('/assets/crawl-432.mp4'));

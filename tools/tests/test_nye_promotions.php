@@ -171,15 +171,16 @@ foreach (array('regular', 'halloween', 'nye', 'invalid', array('nye')) as $candi
     verify(ktk_homepage_hero_calendar($summer) === array('campaign' => 'regular', 'year' => 2027, 'preview' => false), 'Production ignores preview controls');
 }
 unset($_GET['ktk_hero']);
-// A mixed environment cannot activate the staging-only campaign review.
+// Normal staging requests follow the same schedule as production, even
+// with both WordPress URL helpers pointing to the staging site.
 $winter = strtotime('2026-12-26T19:00:00Z');
 $hero_staging = true;
 verify(ktk_homepage_hero_calendar($winter)['campaign'] === 'nye', 'No override when site URL differs');
 $site_base = $home_base;
-verify(ktk_homepage_hero_calendar($winter) === array('campaign'=>'regular', 'year'=>2026, 'preview'=>true), 'Staging review selects the regular hero');
-verify(str_contains(ktk_homepage_seasonal_hero($winter), 'data-ktk-season-preview="true"'), 'Staging client stays in preview mode');
-verify(!str_contains(ktk_homepage_hero_runtime($winter), '<template') && str_contains(ktk_homepage_hero_runtime($winter), 'hero-motion.js'), 'Player loads without automatic campaign switch');
-verify(ktk_homepage_hero_calendar(1798758000) === array('campaign'=>'regular', 'year'=>2027, 'preview'=>false), 'Review expires at Warsaw midnight');
+verify(ktk_homepage_hero_calendar($winter) === array('campaign'=>'nye', 'year'=>2026, 'preview'=>false), 'No automatic preview on the staging homepage');
+verify(!str_contains(ktk_homepage_seasonal_hero($winter), 'data-ktk-season-preview="true"'), 'Staging client follows the calendar');
+verify(str_contains(ktk_homepage_hero_runtime($winter), '<template id="ktk-season-regular">') && str_contains(ktk_homepage_hero_runtime($winter), 'hero-motion.js'), 'Keep the regular panel inert until the seasonal switch');
+verify(ktk_homepage_hero_calendar(1798758000) === array('campaign'=>'regular', 'year'=>2027, 'preview'=>false), 'Staging switches at Warsaw midnight');
 verify(ktk_homepage_hero_calendar(strtotime('2027-12-26T19:00:00Z'))['campaign'] === 'nye', 'Next seasonal window is retained');
 $_GET['ktk_hero'] = 'nye';
 verify(ktk_homepage_hero_calendar($winter)['campaign'] === 'nye', 'Explicit staging preview remains available');

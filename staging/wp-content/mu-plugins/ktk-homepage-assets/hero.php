@@ -36,14 +36,6 @@ function ktk_homepage_hero_calendar( $timestamp = null ) {
     $preview = false;
     if ( ktk_homepage_is_staging() ) {
         $forced = $_GET['ktk_hero'] ?? ( defined( 'KTK_HOMEPAGE_HERO_CAMPAIGN' ) ? KTK_HOMEPAGE_HERO_CAMPAIGN : null );
-        // Temporary video review for this NYE campaign only. The preview flag also
-        // prevents the client calendar from putting NYE back after first paint.
-        $review_home = 'https://krawlthroughkrakow.com/staging/';
-        if ( 'nye' === $campaign && '2026' === $now->format( 'Y' )
-            && function_exists( 'site_url' ) && $review_home === home_url( '/' ) && $review_home === site_url( '/' )
-            && ! isset( $_GET['ktk_hero'] ) ) {
-            $forced = 'regular';
-        }
         if ( in_array( $forced, array( 'regular', 'halloween', 'nye' ), true ) ) {
             $campaign = $forced;
             $preview = true;

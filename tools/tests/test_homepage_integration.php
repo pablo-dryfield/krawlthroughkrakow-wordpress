@@ -19,6 +19,7 @@ function add_shortcode( $tag, $callback ) {
 function is_front_page() { return $GLOBALS['ktk_test_front_page']; }
 function is_page( $slug ) { return false; }
 function home_url( $path = '/' ) { return $GLOBALS['ktk_test_home'] . $path; }
+function site_url( $path = '/' ) { return home_url( $path ); }
 function content_url( $path = '' ) { return home_url( '/wp-content' . $path ); }
 function wp_get_environment_type() { return $GLOBALS['ktk_test_environment']; }
 function wp_json_encode( $value, $flags = 0 ) { return json_encode( $value, $flags ); }
@@ -200,6 +201,11 @@ ktk_test_check( isset( $ktk_test_actions['template_redirect'][0] ), 'Standalone 
 // Exercise the reviewed 2026 booking flow even when CI runs outside the campaign.
 $nye_instant = ( new DateTimeImmutable( '2026-12-31T23:59:59+01:00' ) )->getTimestamp();
 $regular_instant = $nye_instant + 1;
+// Match WordPress on staging, including both URL helpers. A plain homepage
+// visit follows the Warsaw calendar even when the previous review URL matches.
+ktk_test_check( ktk_homepage_is_staging() && 'https://krawlthroughkrakow.com/staging/' === site_url(), 'Exercise the normal staging URL' );
+ktk_test_check( array( 'campaign' => 'nye', 'year' => 2026, 'preview' => false ) === ktk_homepage_hero_calendar( $nye_instant ), 'Staging must show NYE until Warsaw midnight without a preview flag' );
+ktk_test_check( array( 'campaign' => 'regular', 'year' => 2027, 'preview' => false ) === ktk_homepage_hero_calendar( $regular_instant ), 'Staging must switch to the new year automatically' );
 $body = ktk_homepage_static_body( $nye_instant );
 ktk_test_check( false !== strpos( $body, ktk_homepage_seasonal_hero( $nye_instant ) ), 'The seasonal hero is not rendered through its PHP configuration' );
 $document = new DOMDocument();
