@@ -84,11 +84,18 @@
     const hero = document.querySelector('#ktk-seasonal-hero');
     const floatingBooking = document.querySelector('#ktk-cta');
     if (hero && floatingBooking) {
-      const protectedContent = [...hero.querySelectorAll('.ktk-hero-panel--nye .ktk-hero-times, .ktk-hero-reviews')];
+      // Only confirmed NYE times can displace the fixed tab. Leave the review row unchanged.
       let floatingUpdatePending = false;
       let floatingGeometry;
       const updateFloatingBooking = () => {
         floatingUpdatePending = false;
+        const times = hero.querySelector('.ktk-hero-panel--nye .ktk-hero-times');
+        if (!times || hero.clientWidth > 599) {
+          floatingBooking.style.removeProperty('top');
+          floatingBooking.style.removeProperty('font-size');
+          floatingGeometry = null;
+          return;
+        }
         // The tab is fixed. Its natural box changes on resize/font/hero
         // changes, not on scroll; retain it instead of resetting and forcing
         // a fresh layout on every frame.
@@ -99,10 +106,7 @@
         }
         let tab = floatingGeometry.normal;
         let compact = false;
-        const heroWidth = hero.clientWidth;
-        const regions = protectedContent
-          .filter(element => heroWidth <= (element.classList.contains('ktk-hero-reviews') ? 1099 : 599))
-          .map(element => Object.assign(element.getBoundingClientRect(), { timing: element.classList.contains('ktk-hero-times') }))
+        const regions = [times.getBoundingClientRect()]
           .filter(rect => rect.bottom > 0 && rect.top < innerHeight && rect.right > tab.left && rect.left < tab.right);
         const overlaps = (top, blocked) => blocked.some(rect => top < rect.bottom + 8 && top + tab.height > rect.top - 8);
         const apply = top => {
@@ -116,10 +120,8 @@
           .filter(top => top >= 8 && top + tab.height <= innerHeight - 8 && !overlaps(top, blocked))
           .sort((a, b) => Math.abs(a - tab.top) - Math.abs(b - tab.top));
         let positions = freePositions(regions);
-        // At high zoom there may not be space for both regions; prioritize departure times.
-        const timingRegions = regions.filter(rect => rect.timing);
-        if (!positions.length && timingRegions.length) positions = freePositions(timingRegions);
-        if (!positions.length && timingRegions.length) {
+        // Try the shorter label on small or zoomed viewports.
+        if (!positions.length) {
           compact = true;
           if (!floatingGeometry.compact) {
             floatingBooking.style.removeProperty('top');
@@ -127,9 +129,9 @@
             floatingGeometry.compact = floatingBooking.getBoundingClientRect();
           }
           tab = floatingGeometry.compact;
-          positions = freePositions(timingRegions);
+          positions = freePositions(regions);
         }
-        apply(positions.length ? `${25 + (positions[0] - tab.top) / innerHeight * 100}%` : '');
+        apply(positions.length ? positions[0] + 'px' : '');
       };
       const scheduleFloatingBooking = () => {
         if (floatingUpdatePending) return;
@@ -137,7 +139,9 @@
         requestAnimationFrame(updateFloatingBooking);
       };
       const invalidateFloatingBooking = () => { floatingGeometry = null; scheduleFloatingBooking(); };
-      window.addEventListener('scroll', scheduleFloatingBooking, { passive: true });
+      window.addEventListener('scroll', () => {
+        if (hero.dataset.ktkSeason === 'nye' || floatingBooking.style.top) scheduleFloatingBooking();
+      }, { passive: true });
       window.addEventListener('resize', invalidateFloatingBooking, { passive: true });
       if ('ResizeObserver' in window) new ResizeObserver(invalidateFloatingBooking).observe(hero);
       document.fonts?.ready.then(invalidateFloatingBooking);

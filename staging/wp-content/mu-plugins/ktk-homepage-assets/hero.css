@@ -312,7 +312,7 @@
 body.ktk-homepage-standalone #ktk-cta {
   box-sizing: border-box;
   right: 0;
-  top: clamp(8px, 25vh, calc(100vh - 232px));
+  top: clamp(8px, 50vh, calc(100vh - 232px));
   display: flex;
   align-items: center;
   justify-content: center;

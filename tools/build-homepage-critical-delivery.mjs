@@ -15,9 +15,12 @@ const marker='__KTK_MU_BASE__';
 // which selects its 400 face. Keep both Unicode ranges and all original faces.
 // Copy changes must be reviewed before regenerating this font selection.
 const reviewedFontSources={
- 'ktk-homepage-shortcode.php':'8838abacb787c7698b361f8ecef86ca975cc0ac389f289c5064aafbcf2afef44',
+ 'ktk-homepage-shortcode.php':'090a4c1dded108e025151e0c777b9f22eeb0fbf5d562d090c146f330bdbe96a5',
  'ktk-homepage-assets/parity-seasonal-content.php':'e050e78df680b5256be16d5c788d39f378f00cc935020a7f79a139d1c52781c9',
- 'ktk-homepage-assets/hero.php':'869a44ffc08d65ed2573737f5195b8c946dd8b6df5751ab5af086e9fcb1aecc8',
+ 'ktk-homepage-assets/hero.php':'df9fd1f150ea237ce9ddbaddea1f0b438159d39f24d93c0e8394251d518eed57',
+ 'ktk-homepage-assets/hero-motion.php':'195d6ade7c08e5d2e495b0d036cf2cb86dda0851099afd709d2417b1e05ff439',
+ 'ktk-homepage-assets/hero-motion.css':'289abade1d02e6af487e9518a777b4cb1754cc34a6f8099857f04f65f124287a',
+ 'ktk-homepage-assets/hero-motion.js':'1d1f58dd05c1003f70f57c46a34869f5b241389689fe10c6cd91c4ead6ff29fa',
  'ktk-homepage-assets/reviews.php':'56e3f3e6b1fcdc6c4270756698056e2e1f3cfec81403bdcd8db66baa22581b98',
 };
 

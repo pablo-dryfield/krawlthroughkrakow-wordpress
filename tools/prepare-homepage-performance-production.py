@@ -28,7 +28,8 @@ def prepare(snapshot, live, destination):
     source = ROOT / 'staging/wp-content'
     known = known_files(state)
     bundle = json.loads((source / (ASSETS + 'performance-manifest.json')).read_bytes())
-    if len(bundle['inputs']) != 24 or len(bundle['members']) != 5:
+    motion = {'ktk-homepage-assets/hero-motion.' + suffix for suffix in ('php', 'js', 'css')}
+    if len(bundle['inputs']) != 27 or not motion.issubset(bundle['inputs']) or len(bundle['members']) != 5:
         raise ValueError('Reviewed complete homepage dependency sets required')
     original_manifest = (source / (ASSETS + 'performance-manifest.json')).read_bytes()
     loader = (source / LOADER).read_bytes()

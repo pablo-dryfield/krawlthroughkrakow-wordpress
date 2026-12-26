@@ -547,17 +547,27 @@ try {
       for (const [suffix, locator] of [['viewport', page], ['hero', page.locator('#ktk-seasonal-hero')], ['reviews', page.locator('.ktk-hero-reviews')]]) {
         const file = `${label}-${name}-${suffix}.png`;
         if (suffix === 'reviews') {
-          await locator.evaluate(element => scrollTo(0, element.getBoundingClientRect().top + scrollY - innerHeight * 0.25));
+          await locator.evaluate(element => scrollTo(0, element.getBoundingClientRect().top + scrollY - innerHeight * 0.50));
           await page.waitForTimeout(200);
-          const containerWidth = await page.locator('#ktk-seasonal-hero').evaluate(element => element.clientWidth);
           const floatingVisible = await page.locator('#ktk-cta').isVisible();
-          const reviewOverlap = await page.evaluate(() => {
+          const reviewState = await page.evaluate(() => {
             const tab = document.querySelector('#ktk-cta').getBoundingClientRect();
-            const reviews = document.querySelector('.ktk-hero-reviews').getBoundingClientRect();
-            return Math.min(tab.right, reviews.right) > Math.max(tab.left, reviews.left)
-              && Math.min(tab.bottom, reviews.bottom) > Math.max(tab.top, reviews.top);
+            const links = Array.from(document.querySelectorAll('.ktk-hero-reviews a'));
+            const reviews = document.querySelector('.ktk-hero-reviews');
+            const css = getComputedStyle(reviews);
+            const centresClear = links.every(link => {
+              const rect = link.getBoundingClientRect();
+              const x = rect.left + rect.width / 2;
+              const y = rect.top + rect.height / 2;
+              return x < tab.left || x > tab.right || y < tab.top || y > tab.bottom;
+            });
+            const expectedTop = Math.max(8, Math.min(innerHeight * 0.50, innerHeight - 232));
+            return { centresClear, symmetric: css.paddingLeft === css.paddingRight, links: links.length, top: tab.top, expectedTop, times: !!document.querySelector('.ktk-hero-times') };
           });
-          check(`${name}: floating booking tab remains visible by the review row`, floatingVisible && (containerWidth > 1099 || !reviewOverlap), { containerWidth, floatingVisible, reviewOverlap });
+          check(name + ': reviews retain equal side padding and three clear link centres', floatingVisible && reviewState.links === 3 && reviewState.symmetric && reviewState.centresClear, reviewState);
+          if (!reviewState.times) {
+            check(name + ': reviews leave the floating tab at its fixed position', Math.abs(reviewState.top - reviewState.expectedTop) < 1, reviewState);
+          }
           const viewportFile = `${label}-${name}-reviews-viewport.png`;
           await page.screenshot({ path: path.join(out, viewportFile) }); report.screenshots.push(viewportFile);
         }

@@ -73,6 +73,17 @@ class HomepageProductionTests(unittest.TestCase):
         with self.assertRaises(ValueError): builder.prepare(self.snapshot, self.live, self.directory / 'candidate')
         self.assertFalse((self.directory / 'candidate').exists())
 
+    def test_changed_hero_motion_source_rejects_before_output(self):
+        for suffix in ('php', 'js', 'css'):
+            with self.subTest(suffix=suffix):
+                path = self.live / (builder.ASSETS + 'hero-motion.' + suffix)
+                original = path.read_bytes()
+                path.write_bytes(original + b'changed')
+                with self.assertRaisesRegex(ValueError, 'Fresh live dependency differs'):
+                    builder.prepare(self.snapshot, self.live, self.directory / 'candidate')
+                self.assertFalse((self.directory / 'candidate').exists())
+                path.write_bytes(original)
+
     def test_foreign_identity_rejects_before_output(self):
         snapshot = copy.deepcopy(self.snapshot); snapshot['after']['identity']['siteurl'] = builder.STAGING
         with self.assertRaises(ValueError): builder.prepare(snapshot, self.live, self.directory / 'candidate')
