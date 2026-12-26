@@ -1,3 +1,11 @@
+# Homepage video verified on staging · 2026-12-26
+
+Staging delivery 168. The homepage shows the regular video for review during this NYE campaign. The heading and booking link stay in the HTML. All six timed visits requested video after page load. Median LCP was 1.36 seconds on mobile and 0.71 seconds on desktop with tracking blocked.
+
+Production keeps its NYE hero. These are controlled staging measurements. Public PageSpeed scores, field performance and rankings were not measured. Revision 256 records 168 verified staging deliveries, 19 website production releases and 190 delivery records.
+
+[Delivery report](homepage-video-staging-2026-12-26/README.md)
+
 # Booking receipts and recommendations verified in production · 2026-12-21
 
 Production release 19. The storefront supports per-booking barcodes, directions, guest-based activity recommendations and optional discounts. The controlled browser replay passed all 15 scenarios, including recovery links and consent choices. Two visits to each of the 142 public pages and the Store redirect passed verification.

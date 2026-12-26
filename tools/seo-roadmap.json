@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-26",
   "websiteProductionReleases": 19,
   "remainingWork": {
-    "revision": 255,
+    "revision": 256,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision 255 records 167 verified staging deliveries, 19 website production releases and 189 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.",
+    "changeRule": "Revision 256 records 168 verified staging deliveries, 19 website production releases and 190 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,23 @@
       }
     ]
   },
-  "current": "Production release 19. The storefront supports per-booking barcodes, directions, guest-based activity recommendations and optional discounts. The controlled browser replay passed all 15 scenarios, including recovery links and consent choices. Two visits to each of the 142 public pages and the Store redirect passed verification. The personal follow-up remains disabled with no carts selected. The checks used simulated purchases and sent no email",
+  "current": "Staging delivery 168. The homepage shows the regular video for review during this NYE campaign. The heading and booking link stay in the HTML. All six timed visits requested video after page load. Median LCP was 1.36 seconds on mobile and 0.71 seconds on desktop with tracking blocked. Production keeps its NYE hero. These are controlled staging measurements. Public PageSpeed scores, field performance and rankings were not measured.",
   "deliveries": [
+    {
+      "id": "homepage-video-staging-20261226",
+      "title": "Homepage video verified on staging",
+      "workstreams": [
+        "D01",
+        "D02",
+        "T10"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-26",
+      "summary": "Staging delivery 168. The homepage shows the regular video for review during this NYE campaign. The heading and booking link stay in the HTML. All six timed visits requested video after page load. Median LCP was 1.36 seconds on mobile and 0.71 seconds on desktop with tracking blocked.",
+      "remaining": "Production keeps its NYE hero. These are controlled staging measurements. Public PageSpeed scores, field performance and rankings were not measured.",
+      "evidence": "homepage-video-staging-2026-12-26/README.md"
+    },
     {
       "id": "booking-receipts-and-recommendations-production-20261221",
       "title": "Booking receipts and recommendations verified in production",
@@ -3220,7 +3235,7 @@
     }
   ],
   "view": {
-    "summary": "Booking receipts and recommendations verified in production. Revision 255 records 167 verified staging deliveries, 19 website production releases and 189 delivery records.",
+    "summary": "Homepage video verified on staging. Revision 256 records 168 verified staging deliveries, 19 website production releases and 190 delivery records.",
     "focus": [
       "T01",
       "D01",
