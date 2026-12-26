@@ -25,7 +25,7 @@ require $argv[1];
 $t = (int)$argv[2];
 echo '<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/assets/hero.css">',
      '<link rel="stylesheet" href="/assets/hero-motion.css">',
-     ktk_homepage_seasonal_hero($t), ktk_homepage_hero_runtime($t);
+     ktk_homepage_seasonal_hero($t), '<a id="ktk-cta"></a>', ktk_homepage_hero_runtime($t);
 `;
 const browser = await chromium.launch(process.env.KTK_CHROME_CHANNEL ? {channel:process.env.KTK_CHROME_CHANNEL} : {});
 const origin = 'http://ktk.invalid';
@@ -100,7 +100,32 @@ try {
     assert.ok(requested.includes('/assets/crawl-432.mp4'));
     assert.ok(!requested.some(s=>s.includes('statue-')||s.includes('1024.mp4')));
     const toggle=page.getByRole('button',{name:'Pause background video'});
+    const button = page.locator('.ktk-hero-motion-toggle');
+    await button.hover();
+    const appearance = await button.evaluate(el => {
+        const css = getComputedStyle(el);
+        const box = el.getBoundingClientRect();
+        const panel = el.parentElement.getBoundingClientRect();
+        return [css.backgroundColor, css.borderTopWidth, css.borderRadius, css.color,
+            box.width >= 44 && box.height >= 44, panel.right - box.right, panel.bottom - box.bottom];
+    });
+    assert.deepEqual(appearance, ['rgba(0, 0, 0, 0)', '0px', '0px', 'rgb(255, 255, 255)', true, 6, 6]);
+    assert.ok(await button.locator('.ktk-motion-pause').isVisible());
+    await page.evaluate(() => {
+        const tab = document.getElementById('ktk-cta');
+        tab.style.cssText = 'position:fixed;right:0;top:130px;width:44px;height:210px;background:black';
+        document.body.style.minHeight = '1500px';
+        scrollTo(0, 120);
+    });
+    await page.waitForFunction(() => document.querySelector('.ktk-hero-motion-toggle').getBoundingClientRect().right <=
+        document.getElementById('ktk-cta').getBoundingClientRect().left);
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForFunction(() => {
+        const el = document.querySelector('.ktk-hero-motion-toggle');
+        return el.parentElement.getBoundingClientRect().right - el.getBoundingClientRect().right === 6;
+    });
     await toggle.press('Space');
+    assert.ok(await button.locator('.ktk-motion-play').isVisible());
     assert.ok(await page.locator('video').evaluate(v=>v.paused));
     assert.ok(!requested.some(s=>s.includes('av1-')));
     assert.ok(requested.includes('/assets/crawl-first.webp'));

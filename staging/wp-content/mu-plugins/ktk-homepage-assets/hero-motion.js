@@ -15,7 +15,7 @@
         const saveData = () => motion.matches || connection?.saveData ||
             ['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
         const events = new AbortController();
-        const on = (el, name, fn) => el?.addEventListener?.(name, fn, {signal: events.signal});
+        const on = (el, name, fn) => el?.addEventListener?.(name, fn, {signal: events.signal, passive: true});
         let manual = null, ready = false, visible = false, failed = false;
         let efficientWidth = 0, usingAv1 = false;
         video.muted = true;
@@ -38,6 +38,23 @@
             }).catch(() => {});
         }
         button.hidden = false;
+
+        // Only move the control inwards while the fixed booking tab crosses its row.
+        const tab = document.getElementById('ktk-cta');
+        let placement;
+        function placeControl() {
+            if (!tab || !visible || placement || button.hidden) return;
+            placement = requestAnimationFrame(() => {
+                placement = null;
+                const control = button.getBoundingClientRect();
+                const booking = tab.getBoundingClientRect();
+                button.classList.toggle('clear-booking',
+                    control.bottom + 4 > booking.top && control.top - 4 < booking.bottom);
+            });
+        }
+        on(window, 'scroll', placeControl);
+        on(window, 'resize', placeControl);
+        placeControl();
 
         function label(playing) {
             button.classList.toggle('is-playing', playing);
@@ -119,6 +136,7 @@
         if ('IntersectionObserver' in window) {
             observer = new IntersectionObserver(([entry]) => {
                 visible = entry.isIntersecting && entry.intersectionRatio >= .12;
+                placeControl();
                 update();
             }, {threshold: [0, .12]});
             observer.observe(panel);
@@ -127,6 +145,7 @@
         else on(window, 'load', afterLoad);
         return () => {
             events.abort();
+            cancelAnimationFrame(placement);
             observer?.disconnect();
             video.pause();
             video.removeAttribute('src');
