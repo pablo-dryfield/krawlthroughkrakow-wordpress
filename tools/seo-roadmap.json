@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-27",
   "websiteProductionReleases": 19,
   "remainingWork": {
-    "revision": 258,
+    "revision": 259,
     "scope": "The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.",
-    "changeRule": "Revision 258 records 170 verified staging deliveries, 19 website production releases and 192 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.",
+    "changeRule": "Revision 259 records 171 verified staging deliveries, 19 website production releases and 193 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.",
     "batches": [
       {
         "id": "B01",
@@ -311,8 +311,23 @@
       }
     ]
   },
-  "current": "Staging delivery 170. The regular homepage preview pairs a pink umbrella with the meeting time. The statue stops at the reviews. The vertical loop drops the hands in the spotlight and the closing close-up. It runs for 10.80 seconds. The approved 11.72-second desktop edit stays intact. Twelve hosted browser views passed and all six extended test visits requested video after page load. Production is unchanged. The floating booking tab can still overlap reviews on narrow screens. The earlier speed results apply to the versions tested then.",
+  "current": "Staging delivery 171. The staging homepage no longer forces the regular video during NYE. All 12 browser views showed the NYE campaign without requesting a hero video or its preview image. The video returns at midnight on 1 January in Warsaw. The production homepage is unchanged at this stage. With JavaScript off on a narrow phone, the floating tab can pass over the group times while scrolling. Both times can be read together.",
   "deliveries": [
+    {
+      "id": "homepage-season-calendar-staging-20261227",
+      "title": "Automatic homepage calendar restored on staging",
+      "workstreams": [
+        "D01",
+        "D02",
+        "T10"
+      ],
+      "stage": "staging_verified",
+      "environment": "website",
+      "verifiedOn": "2026-12-27",
+      "summary": "Staging delivery 171. The staging homepage no longer forces the regular video during NYE. All 12 browser views showed the NYE campaign without requesting a hero video or its preview image. The video returns at midnight on 1 January in Warsaw.",
+      "remaining": "The production homepage is unchanged at this stage. With JavaScript off on a narrow phone, the floating tab can pass over the group times while scrolling. Both times can be read together.",
+      "evidence": "homepage-season-calendar-staging-2026-12-27/README.md"
+    },
     {
       "id": "homepage-balanced-hero-staging-20261226",
       "title": "Balanced homepage hero and video loops verified on staging",
@@ -3265,7 +3280,7 @@
     }
   ],
   "view": {
-    "summary": "Balanced homepage hero and video loops verified on staging. Revision 258 records 170 verified staging deliveries, 19 website production releases and 192 delivery records.",
+    "summary": "Automatic homepage calendar restored on staging. Revision 259 records 171 verified staging deliveries, 19 website production releases and 193 delivery records.",
     "focus": [
       "T01",
       "D01",

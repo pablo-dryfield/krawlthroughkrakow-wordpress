@@ -1,12 +1,12 @@
 # SEO Roadmap And Progress
 
-Updated: 2026-12-26 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; edit that source, not this page.
+Updated: 2026-12-27 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; edit that source, not this page.
 
 **Visual dashboard:** [Open ROADMAP.html](ROADMAP.html). The HTML and this Markdown view use the same maintained source.
 
 ## Where We Are
 
-**Current work:** Staging delivery 170. The regular homepage preview pairs a pink umbrella with the meeting time. The statue stops at the reviews. The vertical loop drops the hands in the spotlight and the closing close-up. It runs for 10.80 seconds. The approved 11.72-second desktop edit stays intact. Twelve hosted browser views passed and all six extended test visits requested video after page load. Production is unchanged. The floating booking tab can still overlap reviews on narrow screens. The earlier speed results apply to the versions tested then..
+**Current work:** Staging delivery 171. The staging homepage no longer forces the regular video during NYE. All 12 browser views showed the NYE campaign without requesting a hero video or its preview image. The video returns at midnight on 1 January in Warsaw. The production homepage is unchanged at this stage. With JavaScript off on a narrow phone, the floating tab can pass over the group times while scrolling. Both times can be read together..
 
 **Verified foundation milestones:** 7. **Website production releases in this plan:** 19. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
@@ -16,7 +16,7 @@ Updated: 2026-12-26 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision 258 records 170 verified staging deliveries, 19 website production releases and 192 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.
+Revision 259 records 171 verified staging deliveries, 19 website production releases and 193 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |
@@ -58,12 +58,13 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 
 | Delivery Stage | Batches |
 | --- | ---: |
-| Verified on staging | 170 |
+| Verified on staging | 171 |
 | In progress | 2 |
 | Verified live | 20 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
+| [Automatic homepage calendar restored on staging](homepage-season-calendar-staging-2026-12-27/README.md) | D01, D02, T10 | Verified on staging (website) | 2026-12-27 | The production homepage is unchanged at this stage. With JavaScript off on a narrow phone, the floating tab can pass over the group times while scrolling. Both times can be read together. |
 | [Balanced homepage hero and video loops verified on staging](homepage-balanced-hero-staging-2026-12-26/README.md) | D01, D02, T10 | Verified on staging (website) | 2026-12-26 | Production is unchanged. The floating booking tab can still overlap reviews on narrow screens. The earlier speed results apply to the versions tested then. |
 | [Homepage booking tab and playback icons verified on staging](homepage-controls-staging-2026-12-26/README.md) | D01, D02, T10 | Verified on staging (website) | 2026-12-26 | On narrow screens the tab can cover part of the last review as requested. Production retains the NYE hero. This layout check does not update the earlier speed results. |
 | [Homepage video verified on staging](homepage-video-staging-2026-12-26/README.md) | D01, D02, T10 | Verified on staging (website) | 2026-12-26 | Production keeps its NYE hero. These are controlled staging measurements. Public PageSpeed scores, field performance and rankings were not measured. |

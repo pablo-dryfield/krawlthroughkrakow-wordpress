@@ -1,3 +1,11 @@
+# Automatic homepage calendar restored on staging · 2026-12-27
+
+Staging delivery 171. The staging homepage no longer forces the regular video during NYE. All 12 browser views showed the NYE campaign without requesting a hero video or its preview image. The video returns at midnight on 1 January in Warsaw.
+
+The production homepage is unchanged at this stage. With JavaScript off on a narrow phone, the floating tab can pass over the group times while scrolling. Both times can be read together. Revision 259 records 171 verified staging deliveries, 19 website production releases and 193 delivery records.
+
+[Delivery report](homepage-season-calendar-staging-2026-12-27/README.md)
+
 # Balanced homepage hero and video loops verified on staging · 2026-12-26
 
 Staging delivery 170. The regular homepage preview pairs a pink umbrella with the meeting time. The statue stops at the reviews. The vertical loop drops the hands in the spotlight and the closing close-up. It runs for 10.80 seconds. The approved 11.72-second desktop edit stays intact. Twelve hosted browser views passed and all six extended test visits requested video after page load. The application source is commit 90a6d3ad1d3f.
