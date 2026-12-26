@@ -260,7 +260,7 @@ $font_resilience_hash = substr( hash_file( 'sha256', ABSPATH . '/staging/wp-cont
 ktk_test_check( false === strpos( $body, 'ktk-hero-panel--pink' ), 'The NYE campaign must retain the dark regular panel' );
 ktk_test_check( 1 === $xpath->query( '//a[@data-book="hero-nye"]' )->length, 'The confirmed NYE campaign must render the NYE booking link' );
 ktk_test_check( 1 === substr_count( $body, 'ktk-hero-banner--first' ) && 1 === substr_count( $body, 'ktk-hero-banner--last' ), 'Both halves of the shared poster caption must render exactly once' );
-ktk_test_check( false !== strpos( $body, 'The original &amp; best' ) && false !== strpos( $body, 'Pub Crawl in Krakow' ), 'The original cross-panel caption must remain selectable HTML' );
+ktk_test_check( 'The original & best' === $xpath->evaluate( 'normalize-space(//p[contains(@class, "ktk-hero-banner--first")])' ) && 'Pub Crawl in Krakow' === $xpath->evaluate( 'normalize-space(//p[contains(@class, "ktk-hero-banner--last")])' ), 'The original cross-panel caption must remain selectable HTML' );
 foreach ( array( 'hero-statue-regular-compact.svg', 'hero-statue-seasonal-compact.svg' ) as $statue_asset ) {
     ktk_test_check( 1 === substr_count( $body, $statue_asset ), 'Reviewed compact artwork missing or duplicated: ' . $statue_asset );
 }
@@ -272,6 +272,9 @@ ktk_test_check( 1 === substr_count( $regular_body, 'data-book="hero-regular"' ) 
 $regular_document = new DOMDocument();
 $regular_document->loadHTML( '<!doctype html><html><body>' . $regular_body . '</body></html>', LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
 $regular_xpath = new DOMXPath( $regular_document );
+ktk_test_check( 'The original & best' === $regular_xpath->evaluate( 'normalize-space(//*[@class="ktk-poster-stack"]/p[@data-poster-fit="banner"])' ), 'Keep the regular poster caption as real text' );
+ktk_test_check( 1 === $regular_xpath->query( '//*[@class="ktk-poster-umbrella" and @aria-hidden="true"]/svg' )->length, 'Keep the pink umbrella decorative and inline' );
+ktk_test_check( 1 === preg_match( '~<source data-ktk-tablet-art [^>]+hero-statue-regular-compact\.svg[^>]*>\s*<source data-ktk-desktop-art ~', $regular_body ), 'The landscape tablet statue must precede the mobile placeholder' );
 $motion = $regular_xpath->query( '//*[@id="ktk-seasonal-hero"]//video' );
 ktk_test_check( 1 === $motion->length, 'The regular hero has one decorative background video' );
 $loop = $motion->item( 0 );

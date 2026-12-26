@@ -144,3 +144,183 @@
     bottom: clamp(6px, 100% - 100svh + 144px, 50%);
   }
 }
+
+/* Only the regular video layout uses the stacked poster. Keep the two
+   seasonal captions and their existing schedule layout at other times. */
+#ktk-seasonal-hero .ktk-poster-stack,
+#ktk-seasonal-hero .ktk-poster-details { display: contents; }
+#ktk-seasonal-hero .ktk-poster-umbrella { display: none; }
+
+/* Montserrat 900 ink widths from the approved poster, including the K, P
+   and C side bearings. Using ratios keeps the first paint independent of JS. */
+#ktk-seasonal-hero[data-ktk-season="regular"] :is(.ink-brand,.ink-best) { color: #ff5899; }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-copy {
+  container-type: normal;
+  container-name: none;
+  height: auto;
+  min-height: inherit;
+  padding: clamp(14px, 1.15cqw, 30px) clamp(10px, 1.1cqw, 22px);
+  justify-content: center;
+  gap: 0;
+}
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-panel--regular { height: auto; }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-stack {
+  container: ktk-poster / inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: max(400px, 28vw);
+  flex: none;
+}
+#ktk-seasonal-hero[data-ktk-season="regular"] [data-poster-fit] {
+  display: block;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--hero-font);
+  font-weight: 900;
+  font-size: calc(100cqw * var(--fit-ratio, .24));
+  line-height: .86;
+  font-kerning: normal;
+  white-space: nowrap;
+  text-align: center;
+  text-transform: uppercase;
+}
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-banner--first {
+  --fit-ratio: .08438819;
+  position: static;
+  inset: auto;
+  flex: none;
+  width: 100%;
+  margin-bottom: 5.2cqw;
+  text-shadow: none;
+}
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-brand { --fit-ratio: .067; margin-bottom: .65cqw; }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-heading { width: 100%; flex: none; line-height: .86; }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-heading > [data-poster-fit] { line-height: .78; }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-city { --fit-ratio: .2; }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-pub { --fit-ratio: .45; }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-crawl { --fit-ratio: .245; }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  gap: 0;
+  margin: 6cqw 0 5cqw;
+  flex: none;
+}
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-schedule {
+  container: ktk-schedule / inline-size;
+  position: static;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  font-size: inherit;
+  transform: none;
+}
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-schedule > span { display: contents; }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-schedule br { display: none; }
+#ktk-seasonal-hero [data-poster-fit="every"] { --fit-ratio: .28312570; }
+#ktk-seasonal-hero [data-poster-fit="night"] { --fit-ratio: .29967038; }
+#ktk-seasonal-hero [data-poster-fit="adam"] { --fit-ratio: .29779632; }
+#ktk-seasonal-hero [data-poster-fit="statue"] { --fit-ratio: .24390246; }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-schedule [data-poster-fit] { font-size: calc(100cqw * var(--fit-ratio, .24)); line-height: .81; }
+#ktk-seasonal-hero[data-ktk-season="regular"] [data-poster-fit="time"] { --fit-ratio: .38550502; color: var(--hero-accent); }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-umbrella { display: grid; place-items: center; min-width: 0; width: 100%; }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-umbrella .ktk-umbrella {
+  display: block;
+  position: static;
+  inset: auto;
+  width: 88%;
+  max-width: none;
+  height: auto;
+  transform: none;
+}
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-cta {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font-size: clamp(11px, 5.6cqw, 20px);
+  padding: 3.8cqw 4cqw;
+  gap: 6cqw;
+}
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-bottomline {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin-top: 5cqw;
+  font-size: clamp(8px, 4.1cqw, 14px);
+  line-height: 1.3;
+}
+@container ktk-hero (max-width: 599px) {
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-heading > [data-poster-fit] { line-height: .8; }
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-schedule { gap: 1px; }
+}
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-stack :is(.ktk-hero-brand, .ktk-hero-heading > [data-poster-fit]) {
+  text-align: left;
+  text-indent: calc(.06cqw - .057em);
+  font-size: calc(100cqw / var(--ink-em));
+}
+#ktk-seasonal-hero .ktk-poster-stack .ktk-hero-brand { --ink-em: 15.090; }
+#ktk-seasonal-hero .ktk-poster-stack .ktk-hero-city  { --ink-em: 4.998; }
+#ktk-seasonal-hero .ktk-poster-stack .ktk-hero-pub   { --ink-em: 2.197; }
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-stack .ktk-hero-heading > .ktk-hero-crawl {
+  --ink-em: 4.019;
+  text-indent: calc(.06cqw - .029em);
+}
+
+@container ktk-hero (max-width:1099px) {
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-copy {padding-block:clamp(18px,5.6cqw,26px)}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-stack {flex:1 0 auto}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-brand {margin-top:auto}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-heading {margin-bottom:auto}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-cta {margin-top:auto;font-size:clamp(12px,7.8cqw,20px);min-height:clamp(46px,27cqw,58px)}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-bottomline {font-size:clamp(9px,6.85cqw,15px);line-height:1.16;font-weight:800;text-wrap:balance}
+}
+@container ktk-hero (max-width:599px) {
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-panel--regular {min-height:clamp(338px,105cqw,494px)}
+}
+@container ktk-hero (min-width:600px) and (max-width:1099px) {
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-panel--regular {min-height: min(94cqw,clamp(440px,100svh - 128px,670px))}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-motion {width:min(57%,476px);--edge:12%}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-copy {width:calc(100% - min(57%,476px));padding:clamp(18px,3cqw,26px) clamp(12px,2cqw,22px)}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-stack {max-width:clamp(218px,51svh - 72px,400px)}
+}
+/* Keep the existing headline width and pull the narrower layouts inwards.
+   Crop only the artwork vertically so the pedestal stops above the reviews. */
+@container ktk-hero (min-width:1100px) {
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-panel--regular {--poster-width:clamp(20%,48svh - 23px,22.5%)}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-copy {width:var(--poster-width);margin-left:calc((23.75% - var(--poster-width)) * .75)}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-art {left:calc(19.25% + var(--poster-width) * 2 / 3);right:auto;width:50%;overflow:visible clip}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-statue-scene {max-width:none;left:0;right:auto;transform:translateX(-50%);height:125.5%;bottom:auto;top:3.3%}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-umbrella .ktk-umbrella {width:100%;margin-left:7%}
+}
+/* Only wide, open tablet layouts have room for the desktop monument.
+   Match the picture condition to avoid fetching hidden artwork. */
+@media (min-width: clamp(882px, 60svh + 535px, 1100px)) and (max-width:1099px) {
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-panel--regular {
+    --poster-cap:clamp(218px,51svh - 72px,400px);
+    --nudge:clamp(0px,20vw - 13svh - 103px,40px);
+    --poster-end:calc(var(--poster-cap) + 2cqw + var(--nudge));
+  }
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-motion {z-index:2}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-copy {align-items:flex-start;padding-left:calc(2cqw + var(--nudge))}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-umbrella .ktk-umbrella {width:min(100%,88% + var(--nudge));margin-left:min(6%,var(--nudge))}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-art {display:block;left:var(--poster-end);right:476px;width:auto;container-type:size;overflow:visible;clip-path:polygon(-50% 0,calc(100% + 476px * .12 + 2px) 0,calc(100% + 2px) 100%,-50% 100%)}
+  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-statue-scene {
+    max-width:none;
+    left:calc(50% + clamp(-5px,12cqh - 22cqw,15px));
+    right:auto;
+    transform:translateX(-50%);
+    /* At narrower proportions show less of the plinth. Keep the figure at its natural aspect. */
+    --inset:clamp(5cqh,62cqh - 140cqw,26cqh);
+    height:min(max(122%,181cqh - 95cqw),140cqh - var(--inset));
+    bottom:auto;top:var(--inset);
+  }
+}

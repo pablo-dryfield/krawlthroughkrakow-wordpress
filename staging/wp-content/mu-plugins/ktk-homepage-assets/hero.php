@@ -119,6 +119,7 @@ function ktk_homepage_hero_art( $theme, $event_year = null, $desktop_only = fals
         <picture>
             <?php if ( $desktop_only ) : ?>
             <!-- The film occupies this space on narrow screens. Avoid downloading an invisible statue. -->
+            <source data-ktk-tablet-art media="(min-width: clamp(882px, 60svh + 535px, 1100px)) and (max-width:1099px)" srcset="<?php echo esc_url( ktk_homepage_asset( $statue ) ); ?>">
             <source data-ktk-desktop-art media="(max-width:1099px)" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
             <?php endif; ?>
             <source type="image/avif" media="(max-width:1099px) and (max-resolution:3dppx)" srcset="<?php echo esc_attr( implode( ', ', $raster_sources ) ); ?>" sizes="<?php echo esc_attr( $raster_sizes ); ?>">
@@ -200,18 +201,39 @@ function ktk_homepage_seasonal_hero( $timestamp = null ) {
     $year = $calendar['year'];
     $offers = ktk_homepage_hero_offer_facts();
     $meeting_words = explode( ' ', $offers['regularMeetingShort'], 2 );
+    $brand_words = explode( ' ', $offers['brand'], 2 );
+    $banner = '<p class="ktk-hero-banner ktk-hero-banner--first" data-poster-fit="banner">The original &amp; <span class="ink-best">best</span></p>';
     ob_start(); ?>
     <section id="ktk-seasonal-hero" class="et_pb_section et_pb_section_0 ktk-seasonal-hero" aria-label="Krakow pub crawls" data-ktk-season="<?php echo esc_attr( $campaign ); ?>" data-ktk-season-year="<?php echo esc_attr( $year ); ?>"<?php if ( $calendar['preview'] ) : ?> data-ktk-season-preview="true"<?php endif; ?>>
         <div class="ktk-hero-panels">
         <article class="ktk-hero-panel ktk-hero-panel--regular<?php echo 'halloween' === $campaign ? ' ktk-hero-panel--pink' : ''; ?>" aria-labelledby="ktk-hero-title">
             <?php echo ktk_homepage_hero_rays(); ?>
-            <p class="ktk-hero-banner ktk-hero-banner--first">The original &amp; best</p>
+            <?php if ( 'regular' !== $campaign ) { echo $banner; } ?>
             <div class="ktk-hero-copy">
-                <p class="ktk-hero-brand"><?php echo esc_html( $offers['brand'] ); ?></p>
-                <h1 id="ktk-hero-title" class="ktk-hero-heading"><span class="ktk-hero-city">Krakow</span> <span class="ktk-hero-pub">Pub</span> <span class="ktk-hero-crawl">Crawl</span></h1>
-                <p class="ktk-hero-schedule"><span>Every<br> night</span><strong><?php echo esc_html( $offers['regularTime'] ); ?></strong><span><?php echo esc_html( $meeting_words[0] ); ?><br> <?php echo esc_html( $meeting_words[1] ); ?></span></p>
-                <?php echo ktk_homepage_hero_cta( 'regular', $offers['regularProductId'], $offers['regularSlug'], 'Book now' ); ?>
-                <p class="ktk-hero-bottomline">The night starts here!</p>
+                <div class="ktk-poster-stack">
+                    <?php if ( 'regular' === $campaign ) { echo $banner; } ?>
+                    <p class="ktk-hero-brand" data-poster-fit="brand"><span class="ink-brand"><?php echo esc_html( $brand_words[0] ); ?></span> <?php echo esc_html( $brand_words[1] ); ?></p>
+                    <h1 id="ktk-hero-title" class="ktk-hero-heading"><span class="ktk-hero-city" data-poster-fit="city">Krakow</span> <span class="ktk-hero-pub" data-poster-fit="pub">Pub</span> <span class="ktk-hero-crawl" data-poster-fit="crawl">Crawl</span></h1>
+                    <div class="ktk-poster-details">
+                        <p class="ktk-hero-schedule">
+                            <span><span data-poster-fit="every">Every</span><br> <span data-poster-fit="night">night</span></span>
+                            <strong data-poster-fit="time"><?php echo esc_html( $offers['regularTime'] ); ?></strong>
+                            <span><span data-poster-fit="adam"><?php echo esc_html( $meeting_words[0] ); ?></span><br> <span data-poster-fit="statue"><?php echo esc_html( $meeting_words[1] ); ?></span></span>
+                        </p>
+                        <div class="ktk-poster-umbrella" aria-hidden="true">
+                            <svg class="ktk-umbrella" width="100" height="96" viewBox="0 0 100 96" fill="none" aria-hidden="true" focusable="false">
+                            <g transform="rotate(15 50 48)">
+                            <path d="M50 6V75a10 10 0 0 1-20 0" stroke="#ff5899" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M4 50C6 27 26 11 50 11s44 16 46 39Q84 39 73 50Q61 39 50 50Q39 39 27 50Q16 39 4 50Z" fill="#dc3174"/>
+                            <path d="M4 50C6 27 26 11 50 11C32 19 28 37 27 50Q16 39 4 50Z" fill="#ff5899"/>
+                            <path d="M27 50C28 33 35 17 50 11V50Q39 39 27 50Z" fill="#f53180"/>
+                            <path d="M50 11C65 17 72 33 73 50Q61 39 50 50Z" fill="#ff6aa6"/>
+                            </g></svg>
+                        </div>
+                    </div>
+                    <?php echo ktk_homepage_hero_cta( 'regular', $offers['regularProductId'], $offers['regularSlug'], 'Book now' ); ?>
+                    <p class="ktk-hero-bottomline">The night starts here!</p>
+                </div>
             </div>
             <?php echo ktk_homepage_hero_art( 'regular', null, 'regular' === $campaign ); ?>
         </article>

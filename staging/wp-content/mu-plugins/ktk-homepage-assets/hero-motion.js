@@ -32,7 +32,7 @@
             navigator.mediaCapabilities.decodingInfo({
                 type: 'file',
                 video: {contentType, width, height: small ? 768 : 576,
-                    bitrate: small ? 560000 : 1000000, framerate: 20}
+                    bitrate: small ? 790000 : 1220000, framerate: 25}
             }).then(info => {
                 if (small === !wide.matches && info.supported && info.smooth && info.powerEfficient) efficientWidth = width;
             }).catch(() => {});
@@ -191,7 +191,16 @@
         stop?.();
         const focused = panels.lastElementChild.contains(document.activeElement);
         panels.lastElementChild.replaceWith(next);
-        if (season !== 'regular') panels.querySelector('[data-ktk-desktop-art]')?.remove();
+        // The seasonal caption spans both panels. In the video layout it aligns
+        // with the booking column. Move the same node so there is only one caption.
+        const first = panels.firstElementChild;
+        const banner = first.querySelector('.ktk-hero-banner--first');
+        if (season === 'regular') {
+            first.querySelector('.ktk-poster-stack').prepend(banner);
+        } else {
+            first.querySelector('.ktk-hero-copy').before(banner);
+            first.querySelectorAll('[data-ktk-desktop-art],[data-ktk-tablet-art]').forEach(el => el.remove());
+        }
         panels.firstElementChild.classList.toggle('ktk-hero-panel--pink', season === 'halloween');
         hero.dataset.ktkSeason = season;
         hero.dataset.ktkSeasonYear = local.year;

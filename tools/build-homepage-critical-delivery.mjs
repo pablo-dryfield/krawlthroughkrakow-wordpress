@@ -17,10 +17,10 @@ const marker='__KTK_MU_BASE__';
 const reviewedFontSources={
  'ktk-homepage-shortcode.php':'090a4c1dded108e025151e0c777b9f22eeb0fbf5d562d090c146f330bdbe96a5',
  'ktk-homepage-assets/parity-seasonal-content.php':'e050e78df680b5256be16d5c788d39f378f00cc935020a7f79a139d1c52781c9',
- 'ktk-homepage-assets/hero.php':'38cfb2a0a0010d86918ac1829ad89e850afc7f1379c1b9043467bdc207c6711d',
+ 'ktk-homepage-assets/hero.php':'1a7683f5f06cebf2d949990c3bba9ead62b350121067adc3ea52fec36642bcee',
  'ktk-homepage-assets/hero-motion.php':'195d6ade7c08e5d2e495b0d036cf2cb86dda0851099afd709d2417b1e05ff439',
- 'ktk-homepage-assets/hero-motion.css':'3f22ff405e831050001a2598a183dccef63e71e947ae39e8debe1ac3569be290',
- 'ktk-homepage-assets/hero-motion.js':'c72fd48fa1ff8c410b70104af62d3a16d53a4f74b8bcc5fa7f825518adc71f80',
+ 'ktk-homepage-assets/hero-motion.css':'289abade1d02e6af487e9518a777b4cb1754cc34a6f8099857f04f65f124287a',
+ 'ktk-homepage-assets/hero-motion.js':'1d1f58dd05c1003f70f57c46a34869f5b241389689fe10c6cd91c4ead6ff29fa',
  'ktk-homepage-assets/reviews.php':'56e3f3e6b1fcdc6c4270756698056e2e1f3cfec81403bdcd8db66baa22581b98',
 };
 

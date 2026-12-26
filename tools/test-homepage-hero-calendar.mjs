@@ -68,6 +68,9 @@ async function checkSeason(page, name, year, sale) {
     assert.equal(await page.locator('h1').textContent(),'Krakow Pub Crawl');
     assert.equal(await hero.locator('[data-book="hero-regular"]').getAttribute('href'),'/store2/pub-crawl-28/#book');
     assert.equal(await hero.locator('video').count(),Number(name==='regular'));
+    assert.equal(await hero.locator('.ktk-hero-banner--first').textContent(),'The original & best');
+    assert.equal(await hero.locator('.ktk-poster-stack .ktk-hero-banner--first').count(),Number(name==='regular'));
+    assert.equal(await hero.locator('.ktk-poster-umbrella').isVisible(),name==='regular');
     assert.equal(await hero.locator('[data-product-id="32"]').count(),Number(sale));
     assert.equal(await hero.locator('.ktk-hero-times').count(),Number(sale));
     if (name==='nye') {
@@ -138,7 +141,11 @@ try {
     await page.waitForFunction(()=>document.querySelector('video').videoWidth===1024 &&
         document.querySelector('video').currentTime>0, null, {timeout:10000});
     assert.ok(requested.includes('/assets/crawl-1024.mp4'));
-    assert.ok(await page.locator('video').evaluate(v=>Math.abs(v.clientWidth/v.clientHeight-16/9)<0.01));
+    // The balanced poster can be taller than a 16:9 box. Keep the original
+    // landscape stream at its native aspect and let cover crop the sides.
+    assert.deepEqual(await page.locator('video').evaluate(v=>[v.videoWidth,v.videoHeight]),[1024,576]);
+    assert.ok(await page.locator('video').evaluate(v=>Math.abs(v.clientWidth -
+        v.closest('.ktk-hero-panels').clientWidth*.6)<1 && v.clientWidth/v.clientHeight>1.45));
     for (const [width,height] of [[1100,960],[1366,768],[1440,900],[1831,824],[1920,1080],[2560,1440]]) {
         await page.setViewportSize({width,height});
         const data = await page.locator('video').evaluate(v => {
