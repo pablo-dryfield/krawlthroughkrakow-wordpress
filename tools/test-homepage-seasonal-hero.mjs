@@ -547,7 +547,7 @@ try {
       for (const [suffix, locator] of [['viewport', page], ['hero', page.locator('#ktk-seasonal-hero')], ['reviews', page.locator('.ktk-hero-reviews')]]) {
         const file = `${label}-${name}-${suffix}.png`;
         if (suffix === 'reviews') {
-          await locator.evaluate(element => scrollTo(0, element.getBoundingClientRect().top + scrollY - innerHeight * 0.40));
+          await locator.evaluate(element => scrollTo(0, element.getBoundingClientRect().top + scrollY - innerHeight * 0.50));
           await page.waitForTimeout(200);
           const floatingVisible = await page.locator('#ktk-cta').isVisible();
           const reviewState = await page.evaluate(() => {
@@ -561,7 +561,7 @@ try {
               const y = rect.top + rect.height / 2;
               return x < tab.left || x > tab.right || y < tab.top || y > tab.bottom;
             });
-            const expectedTop = Math.max(8, Math.min(innerHeight * 0.40, innerHeight - 232));
+            const expectedTop = Math.max(8, Math.min(innerHeight * 0.50, innerHeight - 232));
             return { centresClear, symmetric: css.paddingLeft === css.paddingRight, links: links.length, top: tab.top, expectedTop, times: !!document.querySelector('.ktk-hero-times') };
           });
           check(name + ': reviews retain equal side padding and three clear link centres', floatingVisible && reviewState.links === 3 && reviewState.symmetric && reviewState.centresClear, reviewState);
