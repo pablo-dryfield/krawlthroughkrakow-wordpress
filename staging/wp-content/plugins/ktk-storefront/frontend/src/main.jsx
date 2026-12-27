@@ -30,6 +30,7 @@ import {
 import { cartItemJourneySnapshot, nextCartItemNumber } from './cart-journey';
 import { singleDiscountCode } from './discount-codes';
 import { reportGoogleAdsOrderComplete } from './google-ads-conversion';
+import { observeNyeView, reportNyeAddition, reportNyeCheckout, reportNyePurchase } from './nye-meta-pixel';
 import { observeGa4Purchase } from './ga4-purchase';
 import { isOmniAvailabilityFailure } from './legacy-fallback';
 import { resolveLegacyIncoming } from './legacy-incoming';
@@ -904,6 +905,7 @@ function ProductDetail({ slug, navigate, addToCart, cart, contact, setContact })
       productSlug: state.product.slug,
       productName: state.product.name,
     });
+    return observeNyeView(state.product);
   }, [state.product, state.initialPending]);
 
   useEffect(() => {
@@ -1531,6 +1533,7 @@ function Cart({
       if (!saveCheckoutConfirmation(result)) {
         throw new Error('The secure confirmation could not be saved in this browser.');
       }
+      reportNyeCheckout(result, cart, preparedCart);
       if (result.paymentComplete) {
         navigate('checkout/success');
         return;
@@ -2130,6 +2133,7 @@ function CheckoutSuccess({ clearPurchaseStorage, navigate }) {
             // its acquisition data when the same receipt is confirmed again.
             const current = loadCheckoutConfirmation();
             if (current?.publicId === publicId && !current.purchaseCleared) {
+              void reportNyePurchase(result, current);
               clearPurchaseStorage();
               try {
                 window.sessionStorage.setItem(CHECKOUT_CONFIRMATION_STORAGE_KEY,
@@ -2549,6 +2553,7 @@ function App({ initialCart } = {}) {
       cartItemCountBefore: before.length,
       cartItemCountAfter: result.items.length,
     });
+    if (!result.previous) reportNyeAddition(result.item);
     cartRef.current = result.items;
     setCart(result.items);
     setCartNotice(result.previous ? { before, after: result.items } : null);
