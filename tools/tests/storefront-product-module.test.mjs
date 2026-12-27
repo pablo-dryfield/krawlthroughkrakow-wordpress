@@ -7,6 +7,7 @@ import {dirname, resolve, join, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {tmpdir} from 'node:os';
 import {productClientSource, inverseProductClient} from '../product-client-source.mjs';
+import {inverseNyeTrackingSource} from '../prepared-upgrade-source-inverse.mjs';
 import {inverseProductModuleRoot} from '../product-module-root-inverse.mjs';
 import {runInNewContext} from 'node:vm';
 import {publicProductContextAllowed} from '../../staging/wp-content/plugins/ktk-storefront/frontend/src/returning-browser-context.js';
@@ -48,9 +49,17 @@ test('campaign entry keeps the exact clean module/configuration and all original
 test('both complete source inverses retain the classic main, business callbacks and earlier PHP renderer', async () => {
   const source = await productClientSource(root);
   assert.equal(inverseProductClient(source.code, source.recipe), source.original);
-  assert.equal(sha(source.original), '2acb18b582012277a4008a1ac7a69f90ca312c362e3ecac962ce0db1b7815a62');
+  assert.equal(sha(source.original), '9ba7b4e8cb99c92463a940a4726b7ab6d2ce36d146265c65ce9612b266361747');
+  // Five new call-site lines are the only changes to either complete storefront main.
+  for (const [current, previous] of [
+    [source.original, '2acb18b582012277a4008a1ac7a69f90ca312c362e3ecac962ce0db1b7815a62'],
+    [source.code, '111f051299f7252260f6075ab3e2c877f26307c45eae451c3d37dfbce21f4e71'],
+  ]) {
+    const prior = inverseNyeTrackingSource(current);
+    assert.equal(sha(prior), previous);
+  }
   assert.equal(sha(await readFile(join(plugin, 'assets/storefront.js'))), manifest.classicSHA256);
-  assert.equal(manifest.classicSHA256, '49f5d7c247f9db3eec693a6dd89358b691267bf53304b500c674475688672b6e');
+  assert.equal(manifest.classicSHA256, 'ac8db9f1b397202c4be1318d5ab722575e25d1353dc45d6a955da09d6b9555da');
   const helper = sha(await readFile(join(plugin, 'includes/class-ktk-storefront-product-view.php')));
   const restored = await inverseProductModuleRoot(root,
     await readFile(join(plugin, 'includes/class-ktk-storefront.php'), 'utf8'), helper);

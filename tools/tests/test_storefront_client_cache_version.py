@@ -78,7 +78,7 @@ process.stdout.write(JSON.stringify(await inverseProductModuleRoot(root,input.co
     def test_exact_whole_class_inverse_preserves_all_other_code(self):
         self.sources()
         self.assertEqual(hashlib.sha256(LEGACY_CLIENT.read_bytes()).hexdigest(),'9c3686ca8fd6550b165532ea400c7dfb06ceb824edc4d9da498f244298acd9ca')
-        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'49f5d7c247f9db3eec693a6dd89358b691267bf53304b500c674475688672b6e')
+        self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.js').read_bytes()).hexdigest(),'ac8db9f1b397202c4be1318d5ab722575e25d1353dc45d6a955da09d6b9555da')
         self.assertEqual(hashlib.sha256((PLUGIN/'assets/storefront.css').read_bytes()).hexdigest(),'28b7fc9c058da52c9b7da325a91c586d1b5745a0c6fbd6ea09645082fc36c1ea')
 
     def test_unrelated_current_renderer_change_is_not_hidden_by_historical_projection(self):
