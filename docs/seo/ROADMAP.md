@@ -6,9 +6,9 @@ Updated: 2026-12-27 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 ## Where We Are
 
-**Current work:** Staging delivery 171. The staging homepage no longer forces the regular video during NYE. All 12 browser views showed the NYE campaign without requesting a hero video or its preview image. The video returns at midnight on 1 January in Warsaw. The production homepage is unchanged at this stage. With JavaScript off on a narrow phone, the floating tab can pass over the group times while scrolling. Both times can be read together..
+**Current work:** Production release 20. The live homepage now follows the Warsaw calendar. All 12 browser views showed the NYE campaign without requesting a hero video or its preview image. The video returns at midnight on 1 January in Warsaw. The actual New Year rollover and field performance remain unobserved. With JavaScript off on a narrow phone, the floating tab can pass over the group times while scrolling. Both times can be read together..
 
-**Verified foundation milestones:** 7. **Website production releases in this plan:** 19. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
+**Verified foundation milestones:** 7. **Website production releases in this plan:** 20. Read each delivery scope: an isolated functional hotfix does not promote the staged SEO batches. The original website migration is a separate completed project. Separately authorized OmniLodge reporting has its own release status.
 
 ## Remaining Implementation Batches
 
@@ -16,7 +16,7 @@ Updated: 2026-12-27 (Europe/Warsaw). Generated from `tools/seo-roadmap.json`; ed
 
 The reviewed website cohort is now independently verified in production under the owner's explicit release authorisation. Staging delivery94 and the completed blog/owner reviews retain their dated scopes. Original criteria, recurring/owner dependencies, D08, retained data and closed/discarded decisions remain; no ranking, field or whole-plan certification is implied.
 
-Revision 259 records 171 verified staging deliveries, 19 website production releases and 193 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.
+Revision 260 records 171 verified staging deliveries, 20 website production releases and 194 delivery records. The original 40 workstreams, eight batches, D08, medical hold, owner exclusions and earlier speed assessments retain their existing scope.
 
 | Batch | Status | Scope | Done When | Dependencies |
 | --- | --- | --- | --- | --- |
@@ -60,10 +60,11 @@ These are scoped batches, not completed whole workstreams. A verified staging ba
 | --- | ---: |
 | Verified on staging | 171 |
 | In progress | 2 |
-| Verified live | 20 |
+| Verified live | 21 |
 
 | Batch | Related Work | Stage | Verified | What Remains |
 | --- | --- | --- | --- | --- |
+| [Homepage calendar and hero loops verified in production](homepage-season-calendar-production-2026-12-27/README.md) | D01, D02, T10 | Verified live (website) | 2026-12-27 | The actual New Year rollover and field performance remain unobserved. With JavaScript off on a narrow phone, the floating tab can pass over the group times while scrolling. Both times can be read together. |
 | [Automatic homepage calendar restored on staging](homepage-season-calendar-staging-2026-12-27/README.md) | D01, D02, T10 | Verified on staging (website) | 2026-12-27 | The production homepage is unchanged at this stage. With JavaScript off on a narrow phone, the floating tab can pass over the group times while scrolling. Both times can be read together. |
 | [Balanced homepage hero and video loops verified on staging](homepage-balanced-hero-staging-2026-12-26/README.md) | D01, D02, T10 | Verified on staging (website) | 2026-12-26 | Production is unchanged. The floating booking tab can still overlap reviews on narrow screens. The earlier speed results apply to the versions tested then. |
 | [Homepage booking tab and playback icons verified on staging](homepage-controls-staging-2026-12-26/README.md) | D01, D02, T10 | Verified on staging (website) | 2026-12-26 | On narrow screens the tab can cover part of the last review as requested. Production retains the NYE hero. This layout check does not update the earlier speed results. |

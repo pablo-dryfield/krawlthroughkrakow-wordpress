@@ -1,3 +1,11 @@
+# Homepage calendar and hero loops verified in production · 2026-12-27
+
+Production release 20. The live homepage now follows the Warsaw calendar. All 12 browser views showed the NYE campaign without requesting a hero video or its preview image. The video returns at midnight on 1 January in Warsaw.
+
+The actual New Year rollover and field performance remain unobserved. With JavaScript off on a narrow phone, the floating tab can pass over the group times while scrolling. Both times can be read together. Revision 260 records 171 verified staging deliveries, 20 website production releases and 194 delivery records.
+
+[Delivery report](homepage-season-calendar-production-2026-12-27/README.md)
+
 # Automatic homepage calendar restored on staging · 2026-12-27
 
 Staging delivery 171. The staging homepage no longer forces the regular video during NYE. All 12 browser views showed the NYE campaign without requesting a hero video or its preview image. The video returns at midnight on 1 January in Warsaw.
