@@ -62,7 +62,7 @@ try{
     check(route+width+' unconfirmed promises replaced',!facts.text.includes('An enormous stage hosts')&&!facts.text.includes('including whisky, rum, gin, vodka, beer, and champagne')&&facts.text.includes('A city-centre stage, public countdown or fireworks display is not confirmed'));
    }
    if(route==='krakow-new-years-eve/')check(route+width+' old ski price removed',!facts.text.includes('£15')&&facts.text.includes('Check current lift-pass prices'));
-   if(route==='new-years-eve/')check(route+width+' confirmed event facts retained',['2026 / 2027','250 PLN','5:00 PM','7:30 PM','TBA'].every(x=>facts.text.includes(x)));
+   if(route==='new-years-eve/')check(route+width+' confirmed event facts retained',['2026 / 2027','250 PLN','5:00 PM','7:30 PM','Frantic Club',"Aura Club / Coco Music Club and Bracka 4 (Soho, Guapo & N'Joy)"].every(x=>facts.text.replaceAll('\u00a0',' ').includes(x)));
    if(width===390)await page.screenshot({path:path.join(output,route.replaceAll('/','')+'-390.png')});
   }finally{await context.close();}
  }

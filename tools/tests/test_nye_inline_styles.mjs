@@ -3,14 +3,19 @@ import vm from'node:vm';
 import{matchesReviewedNyeBody}from'../nye-content-compatibility.mjs';
 import{rebaseNyeStyle,criticalNyeStyle,splitNyeFontStyles}from'../nye-inline-styles.mjs';
 const assets=new URL('../../staging/wp-content/mu-plugins/ktk-code-pages-assets/',import.meta.url),sha=b=>createHash('sha256').update(b).digest('hex');
-test('meeting text has a complete coverage-source inverse and rejects other edits',async()=>{
+test('both NYE groups share the confirmed venues and only the reviewed text has a coverage-source inverse',async()=>{
  const body=await readFile(new URL('content/new-years-eve.html',assets));
  const witness=JSON.parse(await readFile(new URL('../nye-critical-style-coverage.json',import.meta.url),'utf8'));
  assert.ok(matchesReviewedNyeBody(body,witness.bodySHA256));
  assert.ok(!matchesReviewedNyeBody(Buffer.concat([body,Buffer.from(' ')]),witness.bodySHA256));
  assert.ok(!matchesReviewedNyeBody(body.toString().replace('Frantic Club','Other Club'),witness.bodySHA256));
  const text=body.toString();
- assert.doesNotMatch(text,/Venue itinerary|To be confirmed/i);
+ assert.doesNotMatch(text,/Venue itinerary|To be confirmed|We’ll be picking/i);
+ const venues="<p><strong>Venues: </strong>Aura&nbsp;Club / Coco&nbsp;Music&nbsp;Club and Bracka&nbsp;4 (Soho,&nbsp;Guapo&nbsp;&amp;&nbsp;N'Joy)</p>";
+ assert.equal(text.split(venues).length,3);
+ assert.ok(!matchesReviewedNyeBody(text.replace(venues,''),witness.bodySHA256));
+ assert.ok(!matchesReviewedNyeBody(text.replace('Aura&nbsp;Club','Other Club'),witness.bodySHA256));
+ assert.ok(!matchesReviewedNyeBody(text.replace('we head out to the clubs','we go home'),witness.bodySHA256));
  const midnight='<p><strong>Midnight: </strong>';
  assert.equal(text.split(midnight).length,3);
  assert.ok(!matchesReviewedNyeBody(text.replace(midnight,'<p><strong>Venue itinerary: </strong>To be confirmed</p>'+midnight),witness.bodySHA256));

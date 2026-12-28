@@ -55,12 +55,19 @@ export function reviseCodePageContent({key,reviewCounts,campaignFacts}) {
   replace('.et_pb_text_3 .et_pb_text_inner','venues. The celebrations kick off at 5 pm and 7:30 PM (depending the group you choose),','The celebrations start at '+campaignFacts.nyeEarly+' or '+campaignFacts.nyeLate+', depending on the group you choose,');
   replace('.et_pb_heading_8 h1','All for only 250 zl or just 59 euro','All for only 250 PLN');
   replace('.et_pb_heading_4 h1','VIP Entrance and Welcome Shots','Photos from previous NYE events');
+  replace('.et_pb_text_3 .et_pb_text_inner',
+   'After the double power hour we head on out to party! We’ll be picking our very favourite venues for this night and as it’s New Year’s Eve all of them will be throwing their own special events.',
+   'After the double power hour, we head out to the clubs. Each venue hosts its own New Year’s Eve party.');
+  const meetingPoint='Frantic Club, Sławkowska 6a, Kraków';
+  // Keep each club name and the Bracka 4 parenthesis together on narrow screens.
+  const keepTogether=name=>name.replaceAll(' ','\u00a0');
+  const venues=keepTogether('Aura Club')+' / '+keepTogether('Coco Music Club')+' and '+keepTogether('Bracka 4')+' '+keepTogether("(Soho, Guapo & N'Joy)");
   for(const [selector,time] of [['.et_pb_text_1 .et_pb_text_inner',campaignFacts.nyeEarly],['.et_pb_text_2 .et_pb_text_inner',campaignFacts.nyeLate]]){
    const itinerary=one(selector);
    if(!itinerary.textContent.includes('Choice Music Club'))throw new Error('Review changed original NYE itinerary');
-   const entries=[['Start time: ',time],['Meeting point: ','Frantic Club, Sławkowska 6a, Kraków'],['Midnight: ','Celebrate in the club or at Market Square, with re-entry using your wristband.']];
+   const entries=[['Start time: ',time],['Meeting point: ',meetingPoint],['Venues: ',venues],['Midnight: ','Celebrate in the club or at Market Square, with re-entry using your wristband.']];
    itinerary.replaceChildren(...entries.map(([label,text])=>{const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=label;p.append(strong,document.createTextNode(text));return p;}));
-   evidence.push({type:'itinerary',selector,time,meetingPoint:'Frantic Club, Sławkowska 6a, Kraków'});
+   evidence.push({type:'itinerary',selector,time,meetingPoint,venues});
   }
   const details=one('.et_pb_text_3 .et_pb_text_inner');
   const limited=[...details.querySelectorAll('p')].filter(p=>p.textContent.includes('We have LIMITED places left'));

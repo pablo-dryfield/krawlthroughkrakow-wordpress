@@ -45,9 +45,9 @@ try{
     check(label+' native NYE checkout and no hero price',await panel.locator('.ktk-hero-cta').evaluate(a=>{const u=new URL(a.href);return /\/(?:staging\/)?store2\/nye-pub-crawl-32\/$/.test(u.pathname)&&u.hash==='#book'&&!u.search;})&&!/250|PLN|euro/.test(await panel.locator('.ktk-hero-copy').textContent()));
     if(js)await page.screenshot({path:path.join(output,'hero-'+width+'.png'),animations:'disabled'});
    }else if(route==='new-years-eve/'){
-    const timer=page.locator('.et_pb_countdown_timer'),text=await page.locator('#main-content').textContent();
+    const timer=page.locator('.et_pb_countdown_timer'),text=(await page.locator('#main-content').textContent()).replaceAll('\u00a0',' ');
     check(label+' midnight countdown distinct from group departure',await timer.getAttribute('data-end-timestamp')===facts.midnightTimestamp&&await timer.getAttribute('data-event-date')===facts.nyeDate&&await timer.getAttribute('data-event-timezone')==='Europe/Warsaw');
-    check(label+' confirmed price/TBA/groups and re-entry wristband retained',['250 PLN','TBA',facts.nyeEarly,facts.nyeLate,'wristband'].every(value=>text.includes(value)));
+    check(label+' confirmed price, meeting point, venues, groups and re-entry wristband retained',['250 PLN','Frantic Club',"Aura Club / Coco Music Club and Bracka 4 (Soho, Guapo & N'Joy)",facts.nyeEarly,facts.nyeLate,'wristband'].every(value=>text.includes(value)));
    }else{
     const raw=await response.text(),description=codePageDescription('/'+route,'');
     const meta=await page.evaluate(raw=>{const d=new DOMParser().parseFromString(raw,'text/html');return [d.querySelector('meta[name="description"]')?.content,d.querySelector('meta[property="og:description"]')?.content,d.querySelector('meta[name="twitter:description"]')?.content];},raw);
