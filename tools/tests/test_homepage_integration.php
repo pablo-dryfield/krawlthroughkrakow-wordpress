@@ -22,6 +22,14 @@ function home_url( $path = '/' ) { return $GLOBALS['ktk_test_home'] . $path; }
 function site_url( $path = '/' ) { return home_url( $path ); }
 function content_url( $path = '' ) { return home_url( '/wp-content' . $path ); }
 function wp_get_environment_type() { return $GLOBALS['ktk_test_environment']; }
+function get_option( $key, $default = false ) {
+    return 'wp_rocket_settings' === $key ? array( 'cache_mobile' => true, 'do_caching_mobile_files' => true ) : $default;
+}
+class KTK_Test_Desktop_Detector {
+    public function isMobile() { return false; }
+    public function isTablet() { return false; }
+}
+class_alias( KTK_Test_Desktop_Detector::class, 'WP_Rocket\Dependencies\Detection\MobileDetect' );
 function wp_json_encode( $value, $flags = 0 ) { return json_encode( $value, $flags ); }
 function esc_attr( $value ) { return htmlspecialchars( $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' ); }
 function esc_html( $value ) { return esc_attr( $value ); }
@@ -212,7 +220,7 @@ $document = new DOMDocument();
 $document->loadHTML( '<!doctype html><html><body>' . $body . '</body></html>', LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
 $xpath = new DOMXPath( $document );
 $sections = $xpath->query( '//*[contains(concat(" ", normalize-space(@class), " "), " et_pb_section ")]' );
-ktk_test_check( 8 === $sections->length, 'The owner-reviewed homepage must retain exactly eight sections' );
+ktk_test_check( 5 === $sections->length, 'Keep the five core Divi sections and the separate gallery' );
 $hero_sections = $xpath->query( '//*[contains(concat(" ", normalize-space(@class), " "), " et_pb_section_0 ")]' );
 ktk_test_check( 1 === $hero_sections->length, 'The replacement hero must retain section index zero exactly once' );
 $hero_links = $xpath->query( './/a[@data-book]', $hero_sections->item( 0 ) );
@@ -257,9 +265,17 @@ ktk_test_check( false === strpos( $review_rows->item( 0 )->textContent, '5.0/5' 
 $legacy_review_widgets = $xpath->query( '//div[contains(concat(" ", normalize-space(@class), " "), " cont_TA ")]' );
 ktk_test_check( 0 === $legacy_review_widgets->length, 'The owner-removed lower review widgets must stay absent' );
 ktk_test_check( false === strpos( $body, 'Take a look at 3,000+ reviews from our krawlers on TripAdvisor.' ), 'The owner-removed story review prompt must stay absent' );
-$photo_rows = $xpath->query( '//*[contains(concat(" ", normalize-space(@class), " "), " et_pb_section_5 ")]/*[contains(concat(" ", normalize-space(@class), " "), " et_pb_row_20 ")]' );
-ktk_test_check( 1 === $photo_rows->length, 'The social photo row must move beneath the feature grid exactly once' );
-ktk_test_check( 4 === $xpath->query( './/img', $photo_rows->item( 0 ) )->length, 'All four original social photos must remain' );
+foreach ( array( 'inclusions-ticket', 'inclusions-reserve' ) as $placement ) {
+    $anchors = $xpath->query( '//a[@data-book="' . $placement . '" and @data-product-id="28"]' );
+    ktk_test_check( 1 === $anchors->length && home_url( '/store2/pub-crawl-28/#book' ) === $anchors->item( 0 )->getAttribute( 'href' ), 'Missing regular booking link at ' . $placement );
+}
+$gallery = $xpath->query( '//section[@id="gallery-preview"]' );
+ktk_test_check( 1 === $gallery->length && 1 === $xpath->query( './/img[@loading="lazy" and @width and @height and @alt!=""]', $gallery->item( 0 ) )->length, 'The gallery must feature one lazy-loaded photo' );
+ktk_test_check( 1 === $xpath->query( './/a[@href="' . home_url( '/gallery/' ) . '"]', $gallery->item( 0 ) )->length, 'The gallery must link to the current site' );
+ktk_test_check( 5 === $xpath->query( '//footer[@id="main-footer"]//*[@class="ktk-foot-socials"]/a[@target="_blank" and @rel="noopener noreferrer" and @aria-label]' )->length, 'Keep all five labelled footer profile links' );
+ktk_test_check( 3 === $xpath->query( '//footer[@id="main-footer"]//nav[@aria-label="Policies"]/a' )->length, 'Keep all three policy links' );
+ktk_test_check( 1 === $xpath->query( '//*[@id="story"]//a[@href="https://maps.app.goo.gl/xgdUD4eQQCDhtPXq6"]' )->length, 'The story must link the meeting point to Google Maps' );
+ktk_test_check( 2 === $xpath->query( '//*[@id="meeting"]//a[@href="https://maps.app.goo.gl/xgdUD4eQQCDhtPXq6"]' )->length, 'Both the meeting point text and the umbrella must open the map' );
 ktk_test_check( false === strpos( $body, '__KTK_REVIEW_COUNT_' ), 'Review-count tokens must be resolved in the rendered HTML' );
 $hero_css_hash = substr( hash_file( 'sha256', ABSPATH . '/staging/wp-content/mu-plugins/ktk-homepage-assets/hero.css' ), 0, 12 );
 $font_resilience_hash = substr( hash_file( 'sha256', ABSPATH . '/staging/wp-content/mu-plugins/ktk-homepage-assets/font-resilience.css' ), 0, 12 );
@@ -272,6 +288,16 @@ foreach ( array( 'hero-statue-regular-compact.svg', 'hero-statue-seasonal-compac
 }
 ktk_test_check( 7 === substr_count( ktk_homepage_hero_rays(), '<path ' ), 'Original radial fan must retain its seven vector rays' );
 $regular_body = ktk_homepage_static_body( $regular_instant );
+$october = ( new DateTimeImmutable( '2026-10-15T12:00:00+02:00' ) )->getTimestamp();
+// A second header anywhere in the page disables early menu sizing on desktop.
+foreach ( array( 'regular' => $regular_body, 'nye' => $body, 'halloween' => ktk_homepage_static_body( $october ) ) as $season => $markup ) {
+    $navigation = ktk_homepage_nojs_navigation_body( $markup, home_url( '/' ) );
+    ktk_test_check( 1 === preg_match_all( '/<header\b/i', $navigation ) && 1 === substr_count( $navigation, '</header>' ), 'Keep one site header on ' . $season );
+    $desktop = ktk_homepage_early_menu_body( $navigation );
+    ktk_test_check( 1 === substr_count( $desktop, '</header><script id="ktk-early-menu"' ), 'The early menu must run immediately after the site header on ' . $season );
+    ktk_test_check( $desktop === ktk_homepage_early_menu_body( $desktop ), 'Do not install the early menu twice on ' . $season );
+}
+ktk_test_check( 1 === substr_count( $body, 'Copyright © 2026 ' ) && 1 === substr_count( $regular_body, 'Copyright © 2027 ' ), 'Footer year must roll over at Warsaw midnight' );
 ktk_test_check( false !== strpos( $regular_body, ktk_homepage_seasonal_hero( $regular_instant ) ), 'The full homepage must switch at Warsaw midnight' );
 ktk_test_check( 1 === substr_count( $regular_body, 'data-ktk-season="regular"' ) && false === strpos( $regular_body, 'ktk-hero-panel--seasonal' ), 'January must not retain either seasonal hero' );
 ktk_test_check( 1 === substr_count( $regular_body, 'data-book="hero-regular"' ) && 1 === substr_count( $regular_body, 'id="ktk-hero-title"' ), 'The regular homepage keeps one primary heading and hero booking link' );
@@ -279,7 +305,11 @@ $regular_document = new DOMDocument();
 $regular_document->loadHTML( '<!doctype html><html><body>' . $regular_body . '</body></html>', LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
 $regular_xpath = new DOMXPath( $regular_document );
 ktk_test_check( 'The original & best' === $regular_xpath->evaluate( 'normalize-space(//*[@class="ktk-poster-stack"]/p[@data-poster-fit="banner"])' ), 'Keep the regular poster caption as real text' );
-ktk_test_check( 1 === $regular_xpath->query( '//*[@class="ktk-poster-umbrella" and @aria-hidden="true"]/svg' )->length, 'Keep the pink umbrella decorative and inline' );
+ktk_test_check( 'Krawl Through' === $regular_xpath->evaluate( 'normalize-space(//*[@class="ktk-poster-stack"]/p[@data-poster-fit="brand"])' ), 'The regular heading completes the brand with Krakow' );
+ktk_test_check( 0 === $regular_xpath->query( '//*[@class="ktk-poster-stack"]//*[@class="ktk-hero-bottomline"]' )->length, 'The redundant poster tagline must stay absent' );
+ktk_test_check( 1 === $regular_xpath->query( '//a[@class="ktk-poster-umbrella" and @href="https://maps.app.goo.gl/xgdUD4eQQCDhtPXq6"]/svg[@aria-hidden="true"]' )->length, 'The inline umbrella opens the meeting point' );
+ktk_test_check( 1 === $regular_xpath->query( '//a[@class="ktk-map-adam" and normalize-space(.)="Adam Statue" and @href="https://maps.app.goo.gl/xgdUD4eQQCDhtPXq6"]' )->length, 'Only the Adam Statue label links to the meeting point' );
+ktk_test_check( 1 === $regular_xpath->query( '//a[@class="ktk-hero-statue-scene" and @href="https://maps.app.goo.gl/xgdUD4eQQCDhtPXq6" and not(ancestor::*[@inert])]' )->length, 'The regular statue links to the meeting point' );
 ktk_test_check( 1 === preg_match( '~<source data-ktk-tablet-art [^>]+hero-statue-regular-compact\.svg[^>]*>\s*<source data-ktk-desktop-art ~', $regular_body ), 'The landscape tablet statue must precede the mobile placeholder' );
 $motion = $regular_xpath->query( '//*[@id="ktk-seasonal-hero"]//video' );
 ktk_test_check( 1 === $motion->length, 'The regular hero has one decorative background video' );
@@ -306,12 +336,12 @@ ktk_test_check( false !== strpos( $halloween_hero, 'ktk-hero-panel--regular ktk-
 ktk_test_check( false !== strpos( $halloween_hero, 'class="ktk-hero-halloween-detail"><strong>2027</strong>' ), 'Halloween must show the event year instead of an unconfirmed time' );
 ktk_test_check( false === strpos( $halloween_hero, 'Join the regular crawl' ), 'Superseded Halloween schedule explanation remains' );
 $halloween_links = $halloween_xpath->query( '//article[@data-campaign="halloween"]//a' );
-ktk_test_check( 1 === $halloween_links->length, 'Halloween must render exactly one information link' );
-ktk_test_check( ! $halloween_links->item( 0 )->hasAttribute( 'data-product-id' ) && ! $halloween_links->item( 0 )->hasAttribute( 'data-book' ), 'An unconfirmed Halloween enquiry must not be attributed as a product booking' );
-ktk_test_check( 'https://krawlthroughkrakow.com/staging/contact/' === $halloween_links->item( 0 )->getAttribute( 'href' ), 'Halloween must link to staging Contact while the offer is unconfirmed' );
-ktk_test_check( 'Contact us' === trim( $halloween_links->item( 0 )->textContent ), 'Halloweekend information button must say Contact us' );
-ktk_test_check( false !== strpos( $halloween_hero, '>Halloweekend</span>' ), 'The seasonal heading must use Halloweekend' );
-ktk_test_check( false !== strpos( $halloween_hero, '31 October' ) && false === strpos( $halloween_hero, 'Thursday 29' ), 'Halloweekend must not reuse the previous multi-night schedule' );
+ktk_test_check( 1 === $halloween_links->length, 'Halloween must render exactly one store link' );
+ktk_test_check( '51' === $halloween_links->item( 0 )->getAttribute( 'data-product-id' ) && 'hero-halloween' === $halloween_links->item( 0 )->getAttribute( 'data-book' ), 'The Halloween button must identify the Halloween product' );
+ktk_test_check( 'https://krawlthroughkrakow.com/staging/store2/halloween-pub-crawl-51/#book' === $halloween_links->item( 0 )->getAttribute( 'href' ), 'Halloween availability is determined in the store' );
+ktk_test_check( 'Book now' === trim( $halloween_links->item( 0 )->textContent ), 'The Halloween button must say Book now' );
+ktk_test_check( false !== strpos( $halloween_hero, '>Halloween</span>' ), 'The seasonal heading must use Halloween' );
+ktk_test_check( false !== strpos( $halloween_hero, '31 October' ) && false === strpos( $halloween_hero, 'Thursday 29' ), 'Halloween must not reuse the previous multi-night schedule' );
 ktk_test_check( false === strpos( $halloween_hero, 'Best costumes win prizes.' ), 'An unconfirmed Halloween must not promise prizes' );
 ktk_test_check( false !== strpos( ktk_homepage_asset( 'hero.css' ), '?v=' . $hero_css_hash ), 'Hero stylesheet must use its content hash for cache invalidation' );
 ktk_test_check( false !== strpos( ktk_homepage_asset( 'font-resilience.css' ), '?v=' . $font_resilience_hash ), 'Embedded font stylesheet must use its content hash for cache invalidation' );
@@ -323,16 +353,17 @@ foreach ( array( 'data-cmp-info=', 'data-suppressedsrc=', '_iub_cs_activate' ) a
     ktk_test_check( false === strpos( $body, $runtime_state ), 'Captured consent runtime state remains: ' . $runtime_state );
 }
 ktk_test_check( false === strpos( $body, '__KTK_' ), 'Unresolved portable URL marker' );
-foreach ( array( 0, 1, 2, 3, 4, 5, 11, 12 ) as $section ) {
+foreach ( range( 0, 4 ) as $section ) {
     ktk_test_check( 1 === preg_match( '/\bet_pb_section_' . $section . '\b/', $body ), 'Missing retained homepage section ' . $section );
 }
-foreach ( range( 6, 10 ) as $section ) {
+foreach ( range( 5, 12 ) as $section ) {
     ktk_test_check( 0 === preg_match( '/\bet_pb_section_' . $section . '\b/', $body ), 'Owner-removed homepage section remains: ' . $section );
 }
 foreach ( array( 'player.vimeo.com/video/892352668', 'maps/d/embed' ) as $removed_embed ) {
     ktk_test_check( false === strpos( $body, $removed_embed ), 'Owner-removed embed remains: ' . $removed_embed );
 }
-foreach ( array( 'main-header', 'mobile_menu', 'main-content', 'et_pb_gallery', 'Hungry and Thirsty?' ) as $required ) {
+ktk_test_check( false === strpos( $body, 'Hungry and Thirsty?' ), 'The brunch banner must stay removed' );
+foreach ( array( 'main-header', 'mobile_menu', 'main-content', 'et_pb_gallery', 'id="story"', 'id="students"', 'id="crawl"', 'id="meeting"' ) as $required ) {
     ktk_test_check( false !== strpos( $body, $required ), 'Missing production content: ' . $required );
 }
 ktk_test_check( false !== strpos( $body, '/staging/wp-content/mu-plugins/ktk-homepage-assets/parity/' ), 'Production images are not localized' );

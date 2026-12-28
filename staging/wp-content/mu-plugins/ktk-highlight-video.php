@@ -34,6 +34,13 @@ final class KTK_Highlight_Video {
     private static function cover($html, $home) {
         $first = $home ? '<div class="et_pb_module et_pb_gallery et_pb_gallery_0 ' : '<div class="et_pb_module et_pb_video et_pb_video_0">';
         $after = $home ? '<div class="et_pb_module et_pb_blurb et_pb_blurb_6 ' : '<div class="et_pb_button_module_wrapper et_pb_button_1_wrapper ';
+        // The schedule now precedes the gallery. Keep the prior boundary valid
+        // during staged installation and rollback, but reject mixed templates.
+        $gallery_end = '<!--ktk-home-highlight-end-->';
+        if ($home && str_contains($html, $gallery_end)) {
+            if (str_contains($html, $after)) { return null; }
+            $after = $gallery_end;
+        }
         if (substr_count($html, $first) !== 1 || substr_count($html, $after) !== 1) { return null; }
         $start = strpos($html, $first);
         $end = strpos($html, $after);
@@ -57,7 +64,8 @@ final class KTK_Highlight_Video {
             . '<span class="duration">0:57</span><span class="label"><i aria-hidden="true"></i>' . $label . '</span></button>'
             . '<noscript><style>button.ktk-film.ktkreel{display:none}</style><a href="https://media.krawlthroughkrakow.com/videos/ktk-highlights-v1/original.mp4">'
             . $label . ' (57 seconds, music and flashing lights)</a></noscript>';
-        $html = substr_replace($html, $cover, $start, $end - $start);
+        $length = $end - $start + ($after === $gallery_end ? strlen($gallery_end) : 0);
+        $html = substr_replace($html, $cover, $start, $length);
         if ($home) { return $html; }
 
         $intro = '<div class="et_pb_column et_pb_column_4_4 et_pb_column_1 ';

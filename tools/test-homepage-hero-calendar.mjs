@@ -70,7 +70,11 @@ async function checkSeason(page, name, year, sale) {
     assert.equal(await hero.locator('video').count(),Number(name==='regular'));
     assert.equal(await hero.locator('.ktk-hero-banner--first').textContent(),'The original & best');
     assert.equal(await hero.locator('.ktk-poster-stack .ktk-hero-banner--first').count(),Number(name==='regular'));
-    assert.equal(await hero.locator('.ktk-poster-umbrella').isVisible(),name==='regular');
+    assert.ok(await hero.locator('.ktk-poster-umbrella').isVisible());
+    assert.equal(await hero.locator('.ktk-poster-stack .ktk-hero-brand').textContent(),'Krawl Through');
+    assert.equal(await hero.locator('.ktk-poster-stack a[href="https://maps.app.goo.gl/xgdUD4eQQCDhtPXq6"]').count(),2);
+    assert.equal(await hero.locator('.ktk-hero-art--regular[inert]').count(),Number(name!=='regular'));
+    assert.equal(await hero.locator('article[data-campaign] a[href*="maps.app.goo.gl"]').count(),0);
     assert.equal(await hero.locator('[data-product-id="32"]').count(),Number(sale));
     assert.equal(await hero.locator('.ktk-hero-times').count(),Number(sale));
     if (name==='nye') {
@@ -79,7 +83,7 @@ async function checkSeason(page, name, year, sale) {
     }
     if (name==='halloween') {
         assert.equal(await hero.locator('.ktk-hero-halloween-detail strong').textContent(),String(year));
-        assert.equal(await hero.locator('[data-product-id="51"]').count(),0);
+        assert.equal(await hero.locator('[data-product-id="51"]').getAttribute('href'),'/store2/halloween-pub-crawl-51/#book');
     }
 }
 try {

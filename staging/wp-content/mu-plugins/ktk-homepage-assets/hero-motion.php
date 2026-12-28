@@ -34,6 +34,21 @@ function ktk_homepage_hero_runtime( $timestamp = null ) {
     $year = $calendar['year'];
     $facts = ktk_homepage_hero_offer_facts();
     ob_start();
+    // Keep comparisons local to this staging URL. No preference cookie or client script.
+    if ( ktk_homepage_is_staging() && '/staging/' === parse_url( home_url( '/' ), PHP_URL_PATH ) ) {
+        $selection = $calendar['preview'] ? $calendar['campaign'] : 'auto';
+        ?>
+        <nav aria-label="Staging homepage preview" style="background:#151315;color:white;padding:16px 12px 30px;text-align:center;font:700 14px/1.5 Montserrat,sans-serif">
+            <div>Staging preview</div>
+            <?php foreach ( array( 'auto' => 'Automatic', 'regular' => 'Regular', 'halloween' => 'Halloween', 'nye' => 'NYE' ) as $id => $label ) :
+                $url = home_url( '/' ) . ( 'auto' === $id ? '' : '?ktk_hero=' . $id );
+                ?>
+                <a rel="nofollow" href="<?php echo esc_url( $url ); ?>"<?php if ( $selection === $id ) { echo ' aria-current="page"'; } ?>
+                   style="display:inline-block;padding:12px 8px;color:<?php echo $selection === $id ? '#ff69ac' : '#fff'; ?>;text-decoration:underline"><?php echo esc_html( $label ); ?></a>
+            <?php endforeach; ?>
+        </nav>
+        <?php
+    }
     if ( ! $calendar['preview'] ) {
         if ( 'regular' !== $calendar['campaign'] ) {
             echo '<template id="ktk-season-regular">' . ktk_homepage_hero_motion() . '</template>';

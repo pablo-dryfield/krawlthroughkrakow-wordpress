@@ -13,6 +13,9 @@ function wp_json_encode($v, $flags) { return json_encode($v, $flags); }
 function esc_url($v) { return htmlspecialchars($v, ENT_QUOTES); }
 function esc_html($v) { return htmlspecialchars($v, ENT_QUOTES); }
 function ktk_homepage_seasonal_hero() { return '<div id="unchanged-seasonal-hero"></div>'; }
+function ktk_homepage_hero_calendar($instant) { return array('year' => 2026); }
+function ktk_homepage_hero_offer_facts() { return array('regularTime' => '9 PM'); }
+function ktk_homepage_meeting_map_attributes($name = '') { return 'href="https://maps.app.goo.gl/xgdUD4eQQCDhtPXq6"'; }
 function check($ok, $what) {
     if (!$ok) { throw new RuntimeException($what); }
     ++$GLOBALS['checks'];
@@ -50,6 +53,14 @@ foreach (array('', '/staging') as $base) {
     $start = '<!doctype html><html><head><script id="ktk-consent-bootstrap">window.test=true;</script>';
     $end = '<form id="unchanged"></form><script id="booking"></script></body></html>';
     $home = $start . '</head><body class="ktk-homepage-standalone">' . ktk_homepage_static_body() . $end;
+    $boundary = '<!--ktk-home-highlight-end-->';
+    $legacy = '<div class="et_pb_module et_pb_blurb et_pb_blurb_6 fallback"></div>';
+    foreach (array('', $boundary . $boundary, $boundary . $legacy) as $ambiguous) {
+        $incomplete = str_replace($boundary, $ambiguous, $home);
+        check(KTK_Highlight_Video::render($incomplete, 'home') === $incomplete, 'Unknown or duplicate gallery boundary');
+    }
+    $previous = KTK_Highlight_Video::render(str_replace($boundary, $legacy, $home), 'home');
+    check(str_contains($previous, 'data-ktk-video="home_cover"') && str_contains($previous, $legacy), 'Preserve legacy schedule during upgrades');
     $nye = $start . '<style id="ktk-embed-preview-styles">.example{}</style><script id="ktk-embed-preview-script"></script>'
         . '</head><body data-ktk-page="new-years-eve">' . file_get_contents(MU . 'ktk-code-pages-assets/content/new-years-eve.html') . $end;
     $store = $start . '</head><body class="ktk-storefront-page"><div id="ktk-storefront-root"></div>' . $end;
@@ -60,6 +71,15 @@ foreach (array('', '/staging') as $base) {
         check(KTK_Highlight_Video::render($out, $route) === $out, 'Duplicate transform');
         check(!str_contains($out, '<video ') && !str_contains($out, 'as="video"'), 'No early player');
         check(!str_contains($out, 'uyoNnHguaOc') && !str_contains($out, 'ktk-embed-preview-script'), 'Old embed');
+        if ($route === 'home') {
+            check(!str_contains($out, $boundary) && !str_contains($out, 'et_pb_gallery_0 '), 'Replace the entire home gallery');
+            $last = -1;
+            foreach (array('data-book="inclusions-ticket"', 'id="crawl-details"', 'data-book="inclusions-reserve"', 'data-ktk-video="home_cover"', 'id="story"') as $marker) {
+                $position = strpos($out, $marker);
+                check($position !== false && $position > $last, 'Home section order at ' . $marker);
+                $last = $position;
+            }
+        }
         if ($route === 'store') {
             check(str_contains($out, 'ktk:product-video') && !str_contains($out, '.mp4') && !str_contains($out, 'fetch('), 'Deferred product event');
         } else {
