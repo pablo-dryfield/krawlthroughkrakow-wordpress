@@ -59,14 +59,27 @@ export function reviseCodePageContent({key,reviewCounts,campaignFacts}) {
    'After the double power hour we head on out to party! We’ll be picking our very favourite venues for this night and as it’s New Year’s Eve all of them will be throwing their own special events.',
    'After the double power hour, we head out to the clubs. Each venue hosts its own New Year’s Eve party.');
   const meetingPoint='Frantic Club, Sławkowska 6a, Kraków';
-  // Keep each club name and the Bracka 4 parenthesis together on narrow screens.
+  // Keep club names together, but let the longer lines wrap between names.
   const keepTogether=name=>name.replaceAll(' ','\u00a0');
-  const venues=keepTogether('Aura Club')+' / '+keepTogether('Coco Music Club')+' and '+keepTogether('Bracka 4')+' '+keepTogether("(Soho, Guapo & N'Joy)");
+  const venues=[
+   ['First',keepTogether('Frantic Club')],
+   ['Second','('+keepTogether('Aura Club')+' / '+keepTogether('Coco Music Club')+')'],
+   ['Third',keepTogether('Bracka 4')+' ('+keepTogether('Soho Club')+", Guapo and N'Joy)"]
+  ];
+  const field=(tag,label,text='')=>{
+   const el=document.createElement(tag),strong=document.createElement('strong');
+   strong.textContent=label+':'+(text?' ':'');
+   el.append(strong,document.createTextNode(text));
+   return el;
+  };
   for(const [selector,time] of [['.et_pb_text_1 .et_pb_text_inner',campaignFacts.nyeEarly],['.et_pb_text_2 .et_pb_text_inner',campaignFacts.nyeLate]]){
    const itinerary=one(selector);
    if(!itinerary.textContent.includes('Choice Music Club'))throw new Error('Review changed original NYE itinerary');
-   const entries=[['Start time: ',time],['Meeting point: ',meetingPoint],['Venues: ',venues],['Midnight: ','Celebrate in the club or at Market Square, with re-entry using your wristband.']];
-   itinerary.replaceChildren(...entries.map(([label,text])=>{const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=label;p.append(strong,document.createTextNode(text));return p;}));
+   const list=document.createElement('ul');
+   list.className='ktk-nye-venues';
+   list.append(...venues.map(([label,text])=>field('li',label,text)));
+   itinerary.replaceChildren(field('p','Start time',time),field('p','Meeting point',meetingPoint),
+    field('p','Venues'),list,field('p','Midnight','Celebrate in the club or at Market Square, with re-entry using your wristband.'));
    evidence.push({type:'itinerary',selector,time,meetingPoint,venues});
   }
   const details=one('.et_pb_text_3 .et_pb_text_inner');
@@ -161,4 +174,20 @@ export function reviseCodePageContent({key,reviewCounts,campaignFacts}) {
   }
  }
  return evidence;
+}
+
+// Run after the original image checks so the two photos reused later keep their
+// measured sizes. The price and its booking link share the same Divi section.
+export function removeNyeArchivePhotos({key}) {
+ if(key!=='new-years-eve')return [];
+ const rows=document.querySelectorAll('#main-content .et_pb_section_6 > .et_pb_row');
+ const [title,photos,price]=rows;
+ if(rows.length!==3||!title.matches('.et_pb_row_8')||!photos.matches('.et_pb_row_9')||!price.matches('.et_pb_row_10')
+  ||title.textContent.trim()!=='Photos from previous NYE events'
+  ||[...photos.querySelectorAll('.et_pb_module_heading')].map(e=>e.textContent.trim()).join('|')!=='Choice Music Club|Coco Music Club|Bracka 4'
+  ||photos.querySelectorAll('img').length!==3||title.querySelector('a,button,form')||photos.querySelector('a,button,form')
+  ||!price.querySelector('.et_pb_heading_8')||!price.querySelector('a.et_pb_button_4'))throw Error('Review changed NYE photo or price rows');
+ title.remove();
+ photos.remove();
+ return [{type:'remove-previous-nye-photos',rows:[8,9]}];
 }

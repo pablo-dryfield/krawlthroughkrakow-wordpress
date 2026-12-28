@@ -47,7 +47,8 @@ try{
    }else if(route==='new-years-eve/'){
     const timer=page.locator('.et_pb_countdown_timer'),text=(await page.locator('#main-content').textContent()).replaceAll('\u00a0',' ');
     check(label+' midnight countdown distinct from group departure',await timer.getAttribute('data-end-timestamp')===facts.midnightTimestamp&&await timer.getAttribute('data-event-date')===facts.nyeDate&&await timer.getAttribute('data-event-timezone')==='Europe/Warsaw');
-    check(label+' confirmed price, meeting point, venues, groups and re-entry wristband retained',['250 PLN','Frantic Club',"Aura Club / Coco Music Club and Bracka 4 (Soho, Guapo & N'Joy)",facts.nyeEarly,facts.nyeLate,'wristband'].every(value=>text.includes(value)));
+    check(label+' confirmed price, meeting point, venues, groups and re-entry wristband retained',['250 PLN','Frantic Club, Sławkowska 6a','First: Frantic Club','Second: (Aura Club / Coco Music Club)',"Third: Bracka 4 (Soho Club, Guapo and N'Joy)",facts.nyeEarly,facts.nyeLate,'wristband'].every(value=>text.includes(value)));
+    check(label+' previous event photos removed',!text.includes('Photos from previous NYE events')&&!text.includes('Choice Music Club'));
    }else{
     const raw=await response.text(),description=codePageDescription('/'+route,'');
     const meta=await page.evaluate(raw=>{const d=new DOMParser().parseFromString(raw,'text/html');return [d.querySelector('meta[name="description"]')?.content,d.querySelector('meta[property="og:description"]')?.content,d.querySelector('meta[name="twitter:description"]')?.content];},raw);
@@ -61,6 +62,17 @@ try{
    await context.route('**/*',route=>{const r=route.request();return ['GET','HEAD'].includes(r.method())&&new URL(r.url()).origin===url.origin?route.continue():route.abort();});
    await page.addInitScript(epoch=>{Date.now=()=>epoch;},Date.parse(instant));
    await page.goto(url.href,{waitUntil:'load'});
+   if(Date.parse(instant)>=Date.parse(facts.nyePromotionEndsAt)){
+    // After the promotion expires, the page replaces the zeroed timer with its archive notice.
+    const archive=await page.locator('#main-content').evaluate(root=>({
+     state:root.dataset.ktkPromotionState,notice:root.innerText.includes('Next dates to be announced'),
+     timers:root.querySelectorAll('.et_pb_countdown_timer').length,
+     links:[...document.querySelectorAll('a[data-ktk-event-link]')].map(a=>a.href)
+    }));
+    check(instant+' expired NYE page replaces the countdown and redirects event links to updates',
+     archive.state==='expired'&&archive.notice&&archive.timers===0&&archive.links.length===8&&archive.links.every(link=>link===url.href+'#nye-updates'),archive);
+    continue;
+   }
    const values=await page.locator('.et_pb_countdown_timer .value').allTextContents(),past=Date.parse(instant)>=Number(facts.midnightTimestamp)*1000;
    check(instant+' countdown clamps at zero, no next-year campaign rollover',values.length===4&&values.every(value=>/^\d{2,}$/.test(value))&&(!past||values.every(value=>Number(value)===0))&&await page.locator('.et_pb_countdown_timer .title').textContent()==='Krakow New Years Eve Party 2026 / 2027',values);
   }catch(error){report.errors.push({instant,message:error.message});}finally{await context.close();}

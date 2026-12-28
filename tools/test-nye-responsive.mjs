@@ -62,7 +62,14 @@ try{
     check(route+width+' unconfirmed promises replaced',!facts.text.includes('An enormous stage hosts')&&!facts.text.includes('including whisky, rum, gin, vodka, beer, and champagne')&&facts.text.includes('A city-centre stage, public countdown or fireworks display is not confirmed'));
    }
    if(route==='krakow-new-years-eve/')check(route+width+' old ski price removed',!facts.text.includes('£15')&&facts.text.includes('Check current lift-pass prices'));
-   if(route==='new-years-eve/')check(route+width+' confirmed event facts retained',['2026 / 2027','250 PLN','5:00 PM','7:30 PM','Frantic Club',"Aura Club / Coco Music Club and Bracka 4 (Soho, Guapo & N'Joy)"].every(x=>facts.text.replaceAll('\u00a0',' ').includes(x)));
+   if(route==='new-years-eve/'){
+    check(route+width+' confirmed event facts retained',['2026 / 2027','250 PLN','5:00 PM','7:30 PM','Frantic Club, Sławkowska 6a','First: Frantic Club','Second: (Aura Club / Coco Music Club)',"Third: Bracka 4 (Soho Club, Guapo and N'Joy)"].every(x=>facts.text.replace(/\s+/g,' ').includes(x)));
+    const stops=await page.locator('#main-content ul.ktk-nye-venues > li').evaluateAll(items=>items.map(li=>{
+     const box=li.getBoundingClientRect();
+     return box.height>0&&box.left>=0&&box.right<=innerWidth+1&&li.scrollWidth<=li.clientWidth+1;
+    }));
+    check(route+width+' all six venue bullets fit',stops.length===6&&stops.every(Boolean),stops);
+   }
    if(width===390)await page.screenshot({path:path.join(output,route.replaceAll('/','')+'-390.png')});
   }finally{await context.close();}
  }

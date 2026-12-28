@@ -37,8 +37,13 @@ try{
    check('NYE countdown reaches Warsaw New Year midnight',Number(data.timestamp)===1798758000);
    check('NYE only confirmed PLN price',data.price==='All for only 250 PLN');
    check('NYE two confirmed starts and Frantic meeting point',data.groups.length===2&&data.groups[0].includes('5:00 PM')&&data.groups[1].includes('7:30 PM')&&data.groups.every(text=>text.includes('Frantic Club, Sławkowska 6a')&&text.includes('Midnight:')&&!/Venue itinerary|To be confirmed|\bTBA\b|Choice/i.test(text)));
-   const venues="Venues: Aura Club / Coco Music Club and Bracka 4 (Soho, Guapo & N'Joy)";
-   check('NYE both groups display the confirmed venue options',data.groups.length===2&&data.groups.every(text=>text.replaceAll('\u00a0',' ').split(venues).length===2));
+   const venues=['First: Frantic Club','Second: (Aura Club / Coco Music Club)',"Third: Bracka 4 (Soho Club, Guapo and N'Joy)"];
+   const itineraries=await parsed.locator('.et_pb_text_1 .et_pb_text_inner,.et_pb_text_2 .et_pb_text_inner').evaluateAll(groups=>groups.map(group=>{
+    const lists=group.querySelectorAll('ul.ktk-nye-venues');
+    return {count:lists.length,label:lists[0]?.previousElementSibling?.textContent.trim(),stops:[...group.querySelectorAll('ul.ktk-nye-venues > li')].map(li=>li.textContent.replace(/\s+/g,' ').trim())};
+   }));
+   check('NYE both groups have one labelled three-stop itinerary',itineraries.length===2&&itineraries.every(g=>g.count===1&&g.label==='Venues:'&&g.stops.length===venues.length&&venues.every((venue,i)=>g.stops[i]===venue)),itineraries);
+   check('NYE previous event photo rows removed',await parsed.locator('#main-content .et_pb_section_6 :is(.et_pb_row_8,.et_pb_row_9,.et_pb_image)').count()===0);
    check('NYE content booking controls select product 32',data.bookings.length===7&&data.bookings.every(url=>url==='__KTK_HOME_URL__store2/nye-pub-crawl-32/#book'),data.bookings);
    check('NYE floating CTA selects product 32',data.floating==='__KTK_HOME_URL__store2/nye-pub-crawl-32/#book');
   }
