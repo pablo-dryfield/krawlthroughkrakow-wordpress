@@ -143,8 +143,8 @@ foreach (array(2026, 2027, 2028, 2029, 2030) as $year) {
         if ('halloween' === $expected) {
             verify($hero->query('//p[@class="ktk-hero-season-line" and text()="31 October"]')->length === 1, 'Halloween date');
             verify($hero->query("//p[@class='ktk-hero-halloween-detail']/strong[text()='$year']")->length === 1, 'Halloween year');
-            verify($hero->query('//article[@data-campaign]//a[@href="https://krawlthroughkrakow.com/staging/contact/" and not(@data-book)]')->length === 1, 'Halloween contact');
-            verify($hero->query('//article[@data-campaign]//*[@data-product-id] | //article[@data-campaign]//text()[contains(.,"prizes") or contains(.,"9 PM") or contains(.,"Thursday 29") or contains(.,"Friday 30")]')->length === 0, 'No previous Halloween terms');
+            verify($hero->query('//article[@data-campaign]//a[@href="https://krawlthroughkrakow.com/staging/store2/halloween-pub-crawl-51/#book" and @data-book="hero-halloween" and @data-product-id="51"]')->length === 1, 'Halloween availability in the store');
+            verify($hero->query('//article[@data-campaign]//*[@data-product-id!="51"] | //article[@data-campaign]//text()[contains(.,"prizes") or contains(.,"9 PM") or contains(.,"Thursday 29") or contains(.,"Friday 30")]')->length === 0, 'No previous Halloween terms');
         } else {
             $welcome = $year + 1;
             verify($hero->query("//p[@class='ktk-hero-date']/strong[text()='31 December $year']")->length === 1, 'December year');
@@ -160,6 +160,13 @@ foreach (array(2026, 2027, 2028, 2029, 2030) as $year) {
 }
 date_default_timezone_set($timezone);
 $summer = strtotime('2027-06-01T10:00:00Z');
+$selector = '//nav[@aria-label="Staging homepage preview"]';
+$preview_urls = array(
+    'auto' => home_url('/'),
+    'regular' => home_url('/?ktk_hero=regular'),
+    'halloween' => home_url('/?ktk_hero=halloween'),
+    'nye' => home_url('/?ktk_hero=nye'),
+);
 foreach (array('regular', 'halloween', 'nye', 'invalid', array('nye')) as $candidate) {
     $_GET['ktk_hero'] = $candidate;
     $hero_staging = true;
@@ -167,8 +174,16 @@ foreach (array('regular', 'halloween', 'nye', 'invalid', array('nye')) as $candi
     $calendar = ktk_homepage_hero_calendar($summer);
     verify($calendar['campaign'] === ($valid ? $candidate : 'regular') && $calendar['preview'] === $valid, 'Allowlisted staging preview');
     verify(str_contains(ktk_homepage_seasonal_hero($summer), 'data-ktk-season-preview="true"') === $valid, 'Only forced previews opt out of rollover');
+    $runtime = parse_markup(ktk_homepage_hero_runtime($summer));
+    verify($runtime->query($selector)->length === 1 && $runtime->query("$selector/a")->length === 4, 'One four-option selector on staging');
+    foreach ($preview_urls as $url) {
+        verify($runtime->query("$selector/a[@href='$url' and @rel='nofollow']")->length === 1, 'Staging selector links use the staging homepage');
+    }
+    verify($runtime->query("$selector/a[@aria-current='page']")->length === 1 &&
+        $runtime->evaluate("string($selector/a[@aria-current='page']/@href)") === $preview_urls[$valid ? $candidate : 'auto'], 'Only the selected mode is marked current');
     $hero_staging = false;
     verify(ktk_homepage_hero_calendar($summer) === array('campaign' => 'regular', 'year' => 2027, 'preview' => false), 'Production ignores preview controls');
+    verify(parse_markup(ktk_homepage_hero_runtime($summer))->query($selector)->length === 0, 'No selector if staging is disabled');
 }
 unset($_GET['ktk_hero']);
 // Normal staging requests follow the same schedule as production, even
@@ -178,6 +193,7 @@ $hero_staging = true;
 verify(ktk_homepage_hero_calendar($winter)['campaign'] === 'nye', 'No override when site URL differs');
 $site_base = $home_base;
 verify(ktk_homepage_hero_calendar($winter) === array('campaign'=>'nye', 'year'=>2026, 'preview'=>false), 'No automatic preview on the staging homepage');
+verify(parse_markup(ktk_homepage_hero_runtime($winter))->evaluate("string($selector/a[@aria-current='page']/@href)") === home_url('/'), 'Staging defaults to automatic');
 verify(!str_contains(ktk_homepage_seasonal_hero($winter), 'data-ktk-season-preview="true"'), 'Staging client follows the calendar');
 verify(str_contains(ktk_homepage_hero_runtime($winter), '<template id="ktk-season-regular">') && str_contains(ktk_homepage_hero_runtime($winter), 'hero-motion.js'), 'Keep the regular panel inert until the seasonal switch');
 verify(ktk_homepage_hero_calendar(1798758000) === array('campaign'=>'regular', 'year'=>2027, 'preview'=>false), 'Staging switches at Warsaw midnight');
@@ -186,8 +202,16 @@ $_GET['ktk_hero'] = 'nye';
 verify(ktk_homepage_hero_calendar($winter)['campaign'] === 'nye', 'Explicit staging preview remains available');
 unset($_GET['ktk_hero']);
 $home_base = 'https://krawlthroughkrakow.com';
+$_GET['ktk_hero'] = 'regular';
+verify(ktk_homepage_hero_calendar($winter) === array('campaign'=>'nye', 'year'=>2026, 'preview'=>false), 'Production home ignores preview query even with an incorrect staging flag');
+verify(!str_contains(ktk_homepage_hero_runtime($winter), 'ktk_hero='), 'No staging links on the root domain with a forced query');
+unset($_GET['ktk_hero']);
 verify(ktk_homepage_hero_calendar($winter)['campaign'] === 'nye', 'Production home remains on calendar even with a staging flag');
+define('KTK_HOMEPAGE_HERO_CAMPAIGN', 'halloween');
+verify(ktk_homepage_hero_calendar($winter) === array('campaign'=>'nye', 'year'=>2026, 'preview'=>false), 'Production home ignores a forced constant even with an incorrect staging flag');
+verify(parse_markup(ktk_homepage_hero_runtime($winter))->query($selector)->length === 0, 'No selector on the root domain with a forced constant');
 $site_base = $home_base;
 $hero_staging = false;
 verify(ktk_homepage_hero_calendar($winter) === array('campaign'=>'nye', 'year'=>2026, 'preview'=>false), 'Production identity keeps this NYE');
+verify(!str_contains(ktk_homepage_hero_runtime($winter), 'ktk_hero='), 'Production never emits preview links');
 echo "NYE promotion PHP: $checks/$checks passed; no requests, orders or settings changed\n";

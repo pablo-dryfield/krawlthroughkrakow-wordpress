@@ -16,11 +16,11 @@ const marker='__KTK_MU_BASE__';
 // Copy changes must be reviewed before regenerating this font selection.
 const reviewedFontSources={
  'ktk-homepage-shortcode.php':'090a4c1dded108e025151e0c777b9f22eeb0fbf5d562d090c146f330bdbe96a5',
- 'ktk-homepage-assets/parity-seasonal-content.php':'e050e78df680b5256be16d5c788d39f378f00cc935020a7f79a139d1c52781c9',
- 'ktk-homepage-assets/hero.php':'df9fd1f150ea237ce9ddbaddea1f0b438159d39f24d93c0e8394251d518eed57',
- 'ktk-homepage-assets/hero-motion.php':'195d6ade7c08e5d2e495b0d036cf2cb86dda0851099afd709d2417b1e05ff439',
- 'ktk-homepage-assets/hero-motion.css':'289abade1d02e6af487e9518a777b4cb1754cc34a6f8099857f04f65f124287a',
- 'ktk-homepage-assets/hero-motion.js':'1d1f58dd05c1003f70f57c46a34869f5b241389689fe10c6cd91c4ead6ff29fa',
+ 'ktk-homepage-assets/parity-seasonal-content.php':'262edf8e1b58392751d2df3bb7fdb7dff6b31031ebf6f96898a0b7973246a5b5',
+ 'ktk-homepage-assets/hero.php':'897b8688b515023bece2b3b4cac8651f7ebda4845cd9694ce47a9fb6aa13eaa1',
+ 'ktk-homepage-assets/hero-motion.php':'feec430e8c8d4f049c0c36faf7951ab8aa21b036235fdec18366a712ab5bcff2',
+ 'ktk-homepage-assets/hero-motion.css':'d82373862215a1f20c64383cd4dbd23f79d505c025c2472ffcef0001df9e9801',
+ 'ktk-homepage-assets/hero-motion.js':'324be3f42fba0a29a9f596e60079d9e02a8e529060647fc07f71423722dd9698',
  'ktk-homepage-assets/reviews.php':'56e3f3e6b1fcdc6c4270756698056e2e1f3cfec81403bdcd8db66baa22581b98',
 };
 

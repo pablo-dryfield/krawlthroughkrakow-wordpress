@@ -195,6 +195,8 @@
         // with the booking column. Move the same node so there is only one caption.
         const first = panels.firstElementChild;
         const banner = first.querySelector('.ktk-hero-banner--first');
+        // The extra map target belongs to the standalone statue layout only.
+        first.querySelector('.ktk-hero-art--regular').toggleAttribute('inert', season !== 'regular');
         if (season === 'regular') {
             first.querySelector('.ktk-poster-stack').prepend(banner);
         } else {

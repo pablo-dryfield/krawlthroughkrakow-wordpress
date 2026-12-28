@@ -94,7 +94,6 @@
     text-shadow: 0 1px 5px #000;
   }
   #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-copy { padding-right: 11px; }
-  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-bottomline { text-wrap: balance; }
   #ktk-seasonal-hero .ktk-hero-motion { --edge: 12%; width: 56%; }
   #ktk-seasonal-hero .ktk-hero-motion::after { background: linear-gradient(180deg,#0d0108c9,transparent 23%,transparent 73%,#14071266); }
 }
@@ -133,7 +132,6 @@
     min-height: clamp(48px, 3.2cqw, 64px);
     padding-block: 10px;
   }
-  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-bottomline { margin-top: .75cqw; }
   #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-art { width: 23.5%; right: 55%; }
   #ktk-seasonal-hero .ktk-hero-motion {
     --edge: 7%;
@@ -250,14 +248,6 @@
   padding: 3.8cqw 4cqw;
   gap: 6cqw;
 }
-#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-bottomline {
-  display: block;
-  width: 100%;
-  max-width: none;
-  margin-top: 5cqw;
-  font-size: clamp(8px, 4.1cqw, 14px);
-  line-height: 1.3;
-}
 @container ktk-hero (max-width: 599px) {
   #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-heading > [data-poster-fit] { line-height: .8; }
   #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-schedule { gap: 1px; }
@@ -267,7 +257,7 @@
   text-indent: calc(.06cqw - .057em);
   font-size: calc(100cqw / var(--ink-em));
 }
-#ktk-seasonal-hero .ktk-poster-stack .ktk-hero-brand { --ink-em: 15.090; }
+#ktk-seasonal-hero .ktk-poster-stack .ktk-hero-brand { --ink-em: 9.678; }
 #ktk-seasonal-hero .ktk-poster-stack .ktk-hero-city  { --ink-em: 4.998; }
 #ktk-seasonal-hero .ktk-poster-stack .ktk-hero-pub   { --ink-em: 2.197; }
 #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-stack .ktk-hero-heading > .ktk-hero-crawl {
@@ -281,7 +271,6 @@
   #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-brand {margin-top:auto}
   #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-heading {margin-bottom:auto}
   #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-cta {margin-top:auto;font-size:clamp(12px,7.8cqw,20px);min-height:clamp(46px,27cqw,58px)}
-  #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-bottomline {font-size:clamp(9px,6.85cqw,15px);line-height:1.16;font-weight:800;text-wrap:balance}
 }
 @container ktk-hero (max-width:599px) {
   #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-panel--regular {min-height:clamp(338px,105cqw,494px)}
@@ -323,4 +312,141 @@
     height:min(max(122%,181cqh - 95cqw),140cqh - var(--inset));
     bottom:auto;top:var(--inset);
   }
+}
+
+/* On small screens split the space freed by the tagline around the
+   schedule. Keep the existing flexible gap above the brand. */
+@container ktk-hero (max-width:1099px) {
+    #ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-stack .ktk-poster-details {
+        --extra: calc(.58 * clamp(9px, 6.85cqw, 15px) + .9065cqw);
+        margin-block: calc(6cqw + var(--extra)) calc(5cqw + var(--extra));
+    }
+}
+
+/* Use the existing hero type and artwork, leaving booking and playback independent. */
+#ktk-seasonal-hero .ktk-map-adam {display:grid;position:relative;color:inherit;text-decoration:none}
+#ktk-seasonal-hero .ktk-map-adam::after {content:"";position:absolute;inset:-4px 0}
+#ktk-seasonal-hero .ktk-map-adam:is(:hover,:focus-visible) {color:#ff5899}
+/* The copy column extends over the statue on landscape tablets. */
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-hero-copy {pointer-events:none}
+#ktk-seasonal-hero[data-ktk-season="regular"] .ktk-poster-stack {pointer-events:auto}
+#ktk-seasonal-hero a.ktk-hero-statue-scene::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:auto;
+    clip-path:polygon(41% 0,58% 0,62% 24%,68% 28%,68% 55%,80% 60%,94% 95%,100% 100%,0 100%,15% 68%,31% 55%,31% 29%,41% 24%);
+}
+/* Use each drawing's visible fills and strokes, with gaps left untappable. */
+#ktk-seasonal-hero .ktk-poster-umbrella {pointer-events:none}
+#ktk-seasonal-hero .ktk-poster-umbrella .ktk-umbrella path {pointer-events:visiblePainted;cursor:pointer}
+#ktk-seasonal-hero :is(.ktk-poster-umbrella,.ktk-hero-statue-scene):is(:hover,:focus-visible) {filter:brightness(1.13)}
+#ktk-seasonal-hero :is(.ktk-map-adam,.ktk-poster-umbrella,.ktk-hero-statue-scene):focus-visible {
+    outline:2px solid #fff;
+    outline-offset:3px;
+}
+
+/* Use the original seasonal panels and font sizes. Fit the shorter brand to
+   the width of PUB while keeping the four lines at their original height. */
+#ktk-seasonal-hero:is([data-ktk-season="nye"],[data-ktk-season="halloween"]) {
+    & .ktk-hero-panel--regular .ktk-hero-brand {
+        font-size:calc(var(--regular-title-size) * .227);
+    }
+    & .ktk-hero-panel--nye .ktk-hero-brand {
+        font-size:calc(var(--season-title-size) * .227);
+        text-shadow:none;
+    }
+    & .ktk-hero-brand {white-space:nowrap}
+    & .ktk-hero-panel--regular :is(.ink-brand,.ink-best) {color:#ff5899}
+    & .ktk-hero-panel--nye .ink-brand {color:#000}
+    & .ktk-hero-panel--nye .ktk-nye-white {color:#fff}
+    /* Fit both date lines to the NYE title without moving the group times. */
+    @container ktk-hero (min-width:1100px) {
+        & .ktk-hero-panel--nye .ktk-hero-date {
+            font-size:clamp(17px, .2 * var(--season-title-size), 22px);
+            line-height:1.16;
+            margin-block:calc(45px - 1.16em) calc(39px - 1.16em);
+            @media (max-height:800px) {
+                margin-block:calc(32.8px - 1.16em) calc(28.8px - 1.16em);
+            }
+        }
+    }
+    & .ktk-hero-heading :is(.ktk-hero-city,.ktk-hero-pub,.ktk-hero-crawl,.ktk-hero-season-name) {
+        line-height:.768;
+    }
+    & .ktk-hero-schedule .ktk-map-adam {display:block}
+    /* Only the 9 PM panel meets at the statue. Let the original schedule
+       set the row height so the booking button stays in its original place. */
+    & .ktk-hero-panel--regular .ktk-poster-details {
+        display:grid;
+        grid-template-columns:max-content minmax(0,1fr);
+        width:max(125px,2.197 * var(--regular-title-size));
+    }
+    & .ktk-poster-umbrella {
+        display:block;
+        position:relative;
+    }
+    & .ktk-poster-umbrella .ktk-umbrella {
+        position:absolute;
+        inset:0 auto 0 6%;
+        width:100%;
+        height:100%;
+    }
+    /* Match the stacked schedule widths without changing the short
+       desktop layout, where EVERY NIGHT and ADAM STATUE share lines. */
+    @media (width < 1100px), (height > 800px) {
+        & .ktk-hero-schedule [data-poster-fit="every"] {position:relative;bottom:clamp(3px,.13em,4px)}
+        & .ktk-hero-schedule [data-poster-fit="night"] {font-size:1.05em;line-height:0}
+        & .ktk-hero-schedule [data-poster-fit="adam"] {font-size:1.15em;line-height:0;letter-spacing:.04em}
+    }
+}
+
+/* Halloween reverses the panel colors. Outline the pink umbrella against the rays. */
+#ktk-seasonal-hero[data-ktk-season="halloween"] {
+    & .ktk-hero-panel--pink .ink-best {color:#fff}
+    & .ktk-hero-banner--last .ink-city {color:#ff5899}
+    & .ktk-hero-panel--pink .ktk-hero-brand {color:#fff}
+    & .ktk-hero-panel--pink .ink-brand {color:#000}
+    & .ktk-hero-panel--pink .ktk-map-adam:is(:hover,:focus-visible) {color:white}
+    & .ktk-poster-umbrella .ktk-umbrella g {
+        filter:drop-shadow(1px 0 #111016) drop-shadow(-1px 0 #111016)
+               drop-shadow(0 1px #111016) drop-shadow(0 -1px #111016);
+    }
+    /* Match HALLOWEEN and KRAWL THROUGH to KRAKOW without moving
+       the rest of the poster from its original baseline. */
+    & .ktk-hero-panel--halloween .ktk-hero-occasion {
+        font-size:calc(var(--halloween-city-size) * .725);
+        line-height:calc(var(--halloween-occasion-size) * .57037);
+        position:relative;
+        bottom:.16em;
+    }
+    & .ktk-hero-panel--halloween .ktk-hero-brand {
+        font-size:calc(var(--halloween-city-size) * .516);
+        color:#fff;
+        text-shadow:none;
+    }
+    & .ktk-hero-panel--halloween .ink-brand {color:#ff5899}
+    & .ktk-hero-panel--halloween :is(.ktk-hero-season-line,.ktk-hero-bottomline) {color:#fff}
+    @container ktk-hero (max-width:599px) {
+        & .ktk-hero-panel--halloween .ktk-hero-season-line {
+            font-size:max(18px,.75 * var(--halloween-city-size));
+            white-space:nowrap;
+            margin-block:calc(27.2px - .575em) calc(19.2px - .575em);
+        }
+    }
+    @container ktk-hero (max-width:359px) {
+        & .ktk-hero-panel--halloween .ktk-hero-season-line {
+            margin-block:calc(26.05px - .575em) calc(18.05px - .575em);
+        }
+    }
+    @container ktk-hero (min-width:1100px) {
+        & .ktk-hero-panel--halloween .ktk-hero-season-line {
+            white-space:nowrap;
+            font-size:min(2.4cqw,clamp(26px,.74 * var(--halloween-city-size),38px));
+            margin-block:calc(46.375px - .575em) calc(30.375px - .575em);
+            @media (max-height:800px) {
+                margin-block:calc(36.65px - .575em) calc(26.65px - .575em);
+            }
+        }
+    }
 }

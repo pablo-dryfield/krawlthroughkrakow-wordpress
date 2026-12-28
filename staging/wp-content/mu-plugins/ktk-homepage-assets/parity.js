@@ -16,6 +16,34 @@
     document.body.classList.toggle('et_mobile_device', mobileDevice);
     document.body.classList.toggle('et_mobile_device_not_ipad', mobileDevice && !iPad);
     const closest = (target, selector) => target instanceof Element ? target.closest(selector) : null;
+    // Mobile browsers can move a tap to a nearby link. Check the original point
+    // so transparent artwork and the plain "AT" cannot trigger a Maps handoff.
+    document.querySelectorAll('.ktk-map-adam, a.ktk-poster-umbrella, a.ktk-hero-statue-scene, .ktk-meet-map, #meeting #t_a1 a').forEach(link => {
+      let offTarget = false;
+      link.addEventListener('pointerdown', event => {
+        offTarget = event.pointerType === 'touch' && !link.contains(document.elementFromPoint(event.clientX, event.clientY));
+      }, { passive: true });
+      link.addEventListener('click', event => {
+        if (offTarget && event.detail) event.preventDefault();
+        offTarget = false;
+      }, true);
+    });
+    // Chrome can also snap a tap off a thin painted stroke into the background.
+    // Only recover a completed tap whose original point was on the map artwork.
+    const meeting = document.querySelector('#meeting .ktk-meet-inner');
+    if (meeting) {
+      let missedMap;
+      meeting.addEventListener('pointerdown', event => {
+        missedMap = event.pointerType === 'touch' && event.isPrimary && !closest(event.target, 'a')
+          && document.elementFromPoint(event.clientX, event.clientY)?.closest('a.ktk-meet-map');
+      }, { passive: true });
+      meeting.addEventListener('pointercancel', () => { missedMap = null; });
+      meeting.addEventListener('click', event => {
+        const map = missedMap;
+        missedMap = null;
+        if (map && event.detail && !event.defaultPrevented && !closest(event.target, 'a')) map.click();
+      });
+    }
     const plainClick = event => event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
     const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content', 'ad_id', 'gclid', 'gbraid', 'wbraid'];
     // Google appends the suffix after the original URL: last usable value wins.
