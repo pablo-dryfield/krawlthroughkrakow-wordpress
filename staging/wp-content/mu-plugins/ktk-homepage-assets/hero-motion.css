@@ -362,6 +362,12 @@
     & .ktk-hero-panel--nye .ktk-nye-white {color:#fff}
     /* Fit both date lines to the NYE title without moving the group times. */
     @container ktk-hero (min-width:1100px) {
+        /* Keep the two sentences together and clear the angled statue base. */
+        & .ktk-hero-panel--nye .ktk-hero-bottomline {
+            font-size:clamp(11px, .8cqw, 13px);
+            translate:clamp(-39px, 6cqw - 108px, 0px) 0;
+            & .ktk-nye-white {display:block}
+        }
         & .ktk-hero-panel--nye .ktk-hero-date {
             font-size:clamp(17px, .2 * var(--season-title-size), 22px);
             line-height:1.16;
