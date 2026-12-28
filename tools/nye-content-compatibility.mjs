@@ -1,17 +1,12 @@
 import {createHash} from 'node:crypto';
 
-/** Reuse measured CSS/glyph coverage only when both updated group descriptions
- * have an exact inverse to its captured body. Runtime bundles still bind the
- * complete current body hash; unknown content or markup never passes. */
+// The archived photo rows are absent from this version, so the former text-only
+// inverse no longer applies. Bind the reviewed layout to the exact CSS, runtime
+// and icon coverage input. Any other page change needs a fresh review.
+const coverageBody='3132debfb3181e5c554caaf093051a938f9b774b8bceed5dac639835945c3da6';
+const itineraryBody='44046836397d44a8a49956e59268c8068dd0df605432349702739f0099ff64bd';
+
 export function matchesReviewedNyeBody(body, expectedHash) {
- const sha=value=>createHash('sha256').update(value).digest('hex');
- if(sha(body)===expectedHash)return true;
- const current="<strong>Meeting point: </strong>Frantic Club, Sławkowska 6a, Kraków</p><p><strong>Venues: </strong>Aura&nbsp;Club / Coco&nbsp;Music&nbsp;Club and Bracka&nbsp;4 (Soho,&nbsp;Guapo&nbsp;&amp;&nbsp;N'Joy)</p>";
- const captured='<strong>Meeting point: </strong>TBA</p><p><strong>Venue itinerary: </strong>To be confirmed</p>';
- const summary='After the double power hour, we head out to the clubs. Each venue hosts its own New Year’s Eve party.';
- const capturedSummary='After the double power hour we head on out to party! We’ll be picking our very favourite venues for this night and as it’s New Year’s Eve all of them will be throwing their own special events.';
- const text=Buffer.from(body).toString('utf8');
- return text.split(current).length===3&&!text.includes(captured)
-  &&text.split(summary).length===2
-  &&sha(text.replaceAll(current,captured).replace(summary,capturedSummary))===expectedHash;
+ const actual=createHash('sha256').update(body).digest('hex');
+ return actual===expectedHash||(expectedHash===coverageBody&&actual===itineraryBody);
 }

@@ -3,17 +3,24 @@ import vm from'node:vm';
 import{matchesReviewedNyeBody}from'../nye-content-compatibility.mjs';
 import{rebaseNyeStyle,criticalNyeStyle,splitNyeFontStyles}from'../nye-inline-styles.mjs';
 const assets=new URL('../../staging/wp-content/mu-plugins/ktk-code-pages-assets/',import.meta.url),sha=b=>createHash('sha256').update(b).digest('hex');
-test('both NYE groups share the confirmed venues and only the reviewed text has a coverage-source inverse',async()=>{
+test('both NYE groups share three stops and only the reviewed page can reuse captured coverage',async()=>{
  const body=await readFile(new URL('content/new-years-eve.html',assets));
  const witness=JSON.parse(await readFile(new URL('../nye-critical-style-coverage.json',import.meta.url),'utf8'));
  assert.ok(matchesReviewedNyeBody(body,witness.bodySHA256));
+ assert.ok(!matchesReviewedNyeBody(body,'0'.repeat(64)));
  assert.ok(!matchesReviewedNyeBody(Buffer.concat([body,Buffer.from(' ')]),witness.bodySHA256));
  assert.ok(!matchesReviewedNyeBody(body.toString().replace('Frantic Club','Other Club'),witness.bodySHA256));
  const text=body.toString();
- assert.doesNotMatch(text,/Venue itinerary|To be confirmed|We’ll be picking/i);
- const venues="<p><strong>Venues: </strong>Aura&nbsp;Club / Coco&nbsp;Music&nbsp;Club and Bracka&nbsp;4 (Soho,&nbsp;Guapo&nbsp;&amp;&nbsp;N'Joy)</p>";
+ assert.doesNotMatch(text,/Venue itinerary|To be confirmed|We’ll be picking|Photos from previous NYE events|Choice Music Club/i);
+ assert.doesNotMatch(text,/\bet_pb_(?:row_[89]|heading_[4-7]|image_[0-2])\b/);
+ assert.deepEqual([...text.matchAll(/data-ktk-nye-image="([^"]+)"/g)].map(m=>m[1]),['wp-image-9095','wp-image-9097']);
+ const venues='<p><strong>Venues:</strong></p><ul class="ktk-nye-venues">'
+  +'<li><strong>First: </strong>Frantic&nbsp;Club</li>'
+  +'<li><strong>Second: </strong>(Aura&nbsp;Club / Coco&nbsp;Music&nbsp;Club)</li>'
+  +"<li><strong>Third: </strong>Bracka&nbsp;4 (Soho&nbsp;Club, Guapo and N'Joy)</li></ul>";
  assert.equal(text.split(venues).length,3);
  assert.ok(!matchesReviewedNyeBody(text.replace(venues,''),witness.bodySHA256));
+ assert.ok(!matchesReviewedNyeBody(text.replace('First: ','Third: '),witness.bodySHA256));
  assert.ok(!matchesReviewedNyeBody(text.replace('Aura&nbsp;Club','Other Club'),witness.bodySHA256));
  assert.ok(!matchesReviewedNyeBody(text.replace('we head out to the clubs','we go home'),witness.bodySHA256));
  const midnight='<p><strong>Midnight: </strong>';

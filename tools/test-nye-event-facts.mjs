@@ -47,7 +47,8 @@ try{
    }else if(route==='new-years-eve/'){
     const timer=page.locator('.et_pb_countdown_timer'),text=(await page.locator('#main-content').textContent()).replaceAll('\u00a0',' ');
     check(label+' midnight countdown distinct from group departure',await timer.getAttribute('data-end-timestamp')===facts.midnightTimestamp&&await timer.getAttribute('data-event-date')===facts.nyeDate&&await timer.getAttribute('data-event-timezone')==='Europe/Warsaw');
-    check(label+' confirmed price, meeting point, venues, groups and re-entry wristband retained',['250 PLN','Frantic Club',"Aura Club / Coco Music Club and Bracka 4 (Soho, Guapo & N'Joy)",facts.nyeEarly,facts.nyeLate,'wristband'].every(value=>text.includes(value)));
+    check(label+' confirmed price, meeting point, venues, groups and re-entry wristband retained',['250 PLN','Frantic Club, Sławkowska 6a','First: Frantic Club','Second: (Aura Club / Coco Music Club)',"Third: Bracka 4 (Soho Club, Guapo and N'Joy)",facts.nyeEarly,facts.nyeLate,'wristband'].every(value=>text.includes(value)));
+    check(label+' previous event photos removed',!text.includes('Photos from previous NYE events')&&!text.includes('Choice Music Club'));
    }else{
     const raw=await response.text(),description=codePageDescription('/'+route,'');
     const meta=await page.evaluate(raw=>{const d=new DOMParser().parseFromString(raw,'text/html');return [d.querySelector('meta[name="description"]')?.content,d.querySelector('meta[property="og:description"]')?.content,d.querySelector('meta[name="twitter:description"]')?.content];},raw);

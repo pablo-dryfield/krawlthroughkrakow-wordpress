@@ -10,7 +10,7 @@ import {buildPageIntegrations} from './code-pages-integrations.mjs';
 import {loadCodeOwnedEnquiryForms,reviseCodeOwnedEnquiryForms} from './code-owned-enquiry-forms.mjs';
 import {loadH01BusinessLegalEditorial,reviseH01BusinessLegalEditorial,h01CompetitionSummary,reviseH01CompetitionSummary,buildH01CompetitionFormStyles,prepareH01CompetitionFormBuild} from './h01-business-legal-editorial.mjs';
 import {rewriteBookingLinks,rewriteProductBookingFragments} from './booking-destinations.mjs';
-import {reviseCodePageContent} from './code-pages-content-revisions.mjs';
+import {reviseCodePageContent,removeNyeArchivePhotos} from './code-pages-content-revisions.mjs';
 import {codePageDescription, seoMetadata, validateSeoRoutes} from './code-pages-seo.mjs';
 import {preserveHeadingCss,reviseSemanticHeadings} from './semantic-headings.mjs';
 import {canonicalLinkPolicy,rewriteCanonicalLinks,rewriteOwnedSnapshotLinks,validateReviewedAliasResponse} from './canonical-links.mjs';
@@ -475,6 +475,7 @@ try {
         facts:await page.evaluate(codePageSchemaFacts),routes:manifest.routes,inherited:capture.metadata.schema});
       await page.evaluate(reviseOwnerCopyright);
       const nyeImageRevisions=await page.evaluate(reviseNyePerformanceImages,{key:route.key,images:nyePerformanceImages.images});
+      if(route.key==='new-years-eve')nyeImageRevisions.push(...await page.evaluate(removeNyeArchivePhotos,{key:route.key}));
       nyeImageRevisions.push(...await page.evaluate(reviseNyeHeroPicture,{key:route.key,background:nyePerformanceImages.background,phoneCrop:nyePerformanceImages.phoneCrop}));
       if(nyeImageRevisions.length){contentRevisions.push(...nyeImageRevisions);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
       const portable=await page.evaluate(()=>document.body.innerHTML);
