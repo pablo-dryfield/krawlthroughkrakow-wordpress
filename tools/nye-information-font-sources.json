@@ -15,14 +15,14 @@
     "home": "https://krawlthroughkrakow.com/staging/",
     "sources": {
       "pages/new-years-eve.php": "0065e73b8eb85be632ad809e9a2950495ca7bb3c7a072b4636bce3c041590091",
-      "content/new-years-eve.html": "b0ec933c65c0b2ddd5fc5bc7d1a2c77a776052ceea20bdfbcdd19bc03ac62cde",
+      "content/new-years-eve.html": "7a42e6034c331ca398427d80356984a31773c9be404e920ff8669ec9a46aefc0",
       "shells/f87ff4d309c3432c9df8.html": "f87ff4d309c3432c9df890cb2a4ab8900b1ecb56728768e49d0b1d73393bbc0d",
       "styles/d1aa0e502d5f595b87ca.css": "d1aa0e502d5f595b87ca9ad068730b4df6de0c2114081473a8eda2e041623770",
       "runtime.css": "2da2ee8bd66cf9af479777fef6dcd7306b02b881b0431d1a81a03b2a4148f7a3",
       "runtime.js": "55fb53639bccccb926795164c2db72d6be04390dbf5c0d5a45633f776bc309ae",
       "variable-fonts.php": "a652d16a1c9aeba8401dd5751e05e986df1231a4a0be8f35417dd51e6de540b3",
       "font-resilience.css": "f201564800c2ef0f7d1ef85ac353573e36a29f43971b76a84b4c5fcaa30af662",
-      "nye-inline-styles.php": "303ac904b3fd46958700d0bb8e353357d5be654b821f7ae18c69afe3f5203216",
+      "nye-inline-styles.php": "fc7ee2835b9c57ec64eee2b06835348e7a3ef16f82639fb6def2b484339db2a3",
       "styles/nye-deferred-8729caa37ab5ddd21bde.css": "8729caa37ab5ddd21bde535feedfac7e545f7a61cdab463c1bb54719b5ff358d"
     }
   },
@@ -30,14 +30,14 @@
     "home": "https://krawlthroughkrakow.com/",
     "sources": {
       "pages/new-years-eve.php": "0065e73b8eb85be632ad809e9a2950495ca7bb3c7a072b4636bce3c041590091",
-      "content/new-years-eve.html": "5db15d760215bc84629e694f6c34fa8c85fd1e37be903dfa1e7bc5edf3add9ff",
+      "content/new-years-eve.html": "c6c436320d18021d801bc60f8ed64ea48147e3abd4a7b1a60d99bc85dec9fc53",
       "shells/f87ff4d309c3432c9df8.html": "f87ff4d309c3432c9df890cb2a4ab8900b1ecb56728768e49d0b1d73393bbc0d",
       "styles/d1aa0e502d5f595b87ca.css": "d1aa0e502d5f595b87ca9ad068730b4df6de0c2114081473a8eda2e041623770",
       "runtime.css": "2da2ee8bd66cf9af479777fef6dcd7306b02b881b0431d1a81a03b2a4148f7a3",
       "runtime.js": "c267e08cf7cdea684f82032a39360881f7350d2915ea58f43ec743e9ec1c5e97",
       "variable-fonts.php": "a652d16a1c9aeba8401dd5751e05e986df1231a4a0be8f35417dd51e6de540b3",
       "font-resilience.css": "f201564800c2ef0f7d1ef85ac353573e36a29f43971b76a84b4c5fcaa30af662",
-      "nye-inline-styles.php": "f9a8211a4c5c85ff3d2dbc9a6a991a3bbf7e17ea5f9f0b2abb3f3c5d9da080ad",
+      "nye-inline-styles.php": "bcf29797b364b4e4813818fcf7aa5619a0857725f07510440777f691cea833a2",
       "styles/nye-deferred-8729caa37ab5ddd21bde.css": "8729caa37ab5ddd21bde535feedfac7e545f7a61cdab463c1bb54719b5ff358d"
     }
   }
