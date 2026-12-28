@@ -55,6 +55,11 @@ jobs:
           python-version: '3.12'
       - name: Check tracked-file policy and build inputs
         run: python tools/check-repository.py
+      - name: Gallery routing and protected publication boundaries
+        run: |
+          php -l staging/wp-content/mu-plugins/ktk-social-gallery.php
+          php tools/test-social-gallery.php
+          python -m unittest tools.tests.test_social_gallery_release
       - name: Confirmed H01 editorial and protected-route contracts
         run: node --test tools/tests/test_h01_business_legal_editorial.mjs
       - name: Read-only Search Console follow-up contracts (no credentials or network)
