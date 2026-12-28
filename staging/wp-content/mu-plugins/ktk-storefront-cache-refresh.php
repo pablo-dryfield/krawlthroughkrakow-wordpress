@@ -10,7 +10,7 @@ final class KTK_Storefront_Cache_Refresh {
     const KEY_OPTION = 'ktk_storefront_cache_refresh_key_v1';
     const STATE_OPTION = 'ktk_storefront_cache_refresh_state_v1';
     const LOCK_OPTION = 'ktk_storefront_cache_refresh_lock_v1';
-    const NATIVE_SHA256 = 'b54b11bff96756fc4e3bef0c61867c612ed00f5b26d17f42adf9a7652df78692';
+    const NATIVE_SHA256 = '657d1b2b0424fed4e01fdf486fe25d1f28cfff243401d80ff49e29d781243e09';
 
     public static function environment() {
         $home = home_url( '/' );
