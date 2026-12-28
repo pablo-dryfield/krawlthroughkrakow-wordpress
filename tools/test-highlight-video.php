@@ -15,7 +15,7 @@ function esc_html($v) { return htmlspecialchars($v, ENT_QUOTES); }
 function ktk_homepage_seasonal_hero() { return '<div id="unchanged-seasonal-hero"></div>'; }
 function ktk_homepage_hero_calendar($instant) { return array('year' => 2026); }
 function ktk_homepage_hero_offer_facts() { return array('regularTime' => '9 PM'); }
-function ktk_homepage_meeting_map_attributes($name = '') { return 'href="https://maps.app.goo.gl/xgdUD4eQQCDhtPXq6"'; }
+function ktk_homepage_meeting_map_attributes($name = '') { return 'href="https://maps.app.goo.gl/XYznqevfYK7WULX36"'; }
 function check($ok, $what) {
     if (!$ok) { throw new RuntimeException($what); }
     ++$GLOBALS['checks'];

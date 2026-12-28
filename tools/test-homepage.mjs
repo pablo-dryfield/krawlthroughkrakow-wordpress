@@ -167,7 +167,7 @@ try {
       check('Staging response and HTML are noindex', response.headers()['x-robots-tag']?.includes('noindex') && metadata.robots.length === 1 && metadata.robots[0].includes('noindex'), { header: response.headers()['x-robots-tag'], meta: metadata.robots });
       check('Staging canonical is self-referential', metadata.canonical[0] === expectedCanonical.href);
       const useful = await page.locator('a[href^="tel:"],a[href^="mailto:"],a[href*="maps.app.goo.gl"]').evaluateAll(anchors => anchors.map(anchor => anchor.href));
-      check('Directions, phone and email have verified destinations', useful.includes('https://maps.app.goo.gl/S3kQZC5rdABdpA1G9') && useful.includes('tel:+48791847981') && useful.includes('mailto:pubthroughkrakow@gmail.com'), useful);
+      check('Directions, phone and email have verified destinations', useful.includes('https://maps.app.goo.gl/XYznqevfYK7WULX36') && useful.includes('tel:+48791847981') && useful.includes('mailto:pubthroughkrakow@gmail.com'), useful);
     } finally { await context.close(); }
   });
 

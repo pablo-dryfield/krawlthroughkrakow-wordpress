@@ -4,11 +4,27 @@ import {readFile,mkdtemp,writeFile,rm} from 'node:fs/promises';
 import path from 'node:path';
 import {tmpdir} from 'node:os';
 import {loadContactDetails,reviseContactDetails,buildContactDetailsStyles} from '../contact-details-editorial.mjs';
+import {updateHowToJoinDirections} from '../how-to-join-directions.mjs';
+
+test('Regular meeting directions use the same Maps pin across page builds',async()=>{
+ const link='href="https://maps.app.goo.gl/XYznqevfYK7WULX36"';
+ for(const capture of ['how-to-join/production-rendered-1920.html','full-migration/captures/how-to-join/production-1920.html']){
+  const source=await readFile(new URL('../../docs/code-pages/'+capture,import.meta.url),'utf8');
+  const updated=updateHowToJoinDirections(source);
+  assert.equal(updated.split(link).length-1,2,capture);
+  assert.throws(()=>updateHowToJoinDirections(updated),/Review the How to Join/);
+ }
+ for(const [file,count] of Object.entries({'content/contact.html':1,'content/faqs.html':1,'content/meeting-point.html':1,'content/how-to-join.html':2,'how-to-join.php':2})){
+  const html=await readFile(new URL('../../staging/wp-content/mu-plugins/ktk-code-pages-assets/'+file,import.meta.url),'utf8');
+  assert.equal(html.split(link).length-1,count,file);
+  assert.equal(html.split('href="https://maps.app.goo.gl/').length-1,count,file);
+ }
+});
 
 test('Contact copy binds original capture and shared regular facts without promises or fixed price',async()=>{
  const r=await loadContactDetails();assert.equal(r.key,'contact');assert.equal(r.version,'2026-11-14.contact-2');
  assert.equal((r.markup.match(/<template /g)||[]).length,2);
- for(const value of ['9 PM','Adam Mickiewicz Monument','Krakow&#039;s Main Market Square','pink umbrella','your own booking confirmation','maps.app.goo.gl/S3kQZC5rdABdpA1G9'])assert.ok(r.markup.includes(value),value);
+ for(const value of ['9 PM','Adam Mickiewicz Monument','Krakow&#039;s Main Market Square','pink umbrella','your own booking confirmation','maps.app.goo.gl/XYznqevfYK7WULX36'])assert.ok(r.markup.includes(value),value);
  assert.ok(!/120|guarantee|pro drunk|utm_|gclid|<iframe|<script|2027/.test(r.markup));
  assert.ok(r.markup.includes('Our team replies by email after reviewing your enquiry.'));
  assert.ok(!/24\/7|within \d+|\d+ hours|\d+ minutes/.test(r.markup));

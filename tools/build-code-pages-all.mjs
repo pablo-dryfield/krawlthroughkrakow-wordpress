@@ -1,4 +1,5 @@
 import { createRequire } from 'node:module';
+import { updateHowToJoinDirections } from './how-to-join-directions.mjs';
 import { readFile, writeFile, mkdir, access, copyFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -477,7 +478,8 @@ try {
       nyeImageRevisions.push(...await page.evaluate(reviseNyeHeroPicture,{key:route.key,background:nyePerformanceImages.background,phoneCrop:nyePerformanceImages.phoneCrop}));
       if(nyeImageRevisions.length){contentRevisions.push(...nyeImageRevisions);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
       const portable=await page.evaluate(()=>document.body.innerHTML);
-      const [shell, main] = portable.split('\n__KTK_SPLIT_MAIN__\n');
+      const [shell, capturedMain] = portable.split('\n__KTK_SPLIT_MAIN__\n');
+      const main = route.key === 'how-to-join' ? updateHowToJoinDirections(capturedMain) : capturedMain;
       if (!main || !shell.includes('__KTK_PAGE_MAIN_CONTENT__')) throw new Error('Template split failed');
       const shellFile = `shells/${digest(shell).slice(0,20)}.html`;
       const mainFile = `content/${route.key}.html`;

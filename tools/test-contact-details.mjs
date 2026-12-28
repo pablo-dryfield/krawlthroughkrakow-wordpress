@@ -36,7 +36,7 @@ try{
   {name:'injected attribute',markup:revision.markup.replace('<strong>','<strong onclick="alert(1)">')},
   {name:'missing part',markup:revision.markup.replace(/<template data-part="map">[\s\S]*?<\/template>/,'')},
   {name:'duplicate part',markup:revision.markup+revision.markup.match(/<template data-part="map">[\s\S]*?<\/template>/)[0]},
-  {name:'map link changed',markup:revision.markup.replace('https://maps.app.goo.gl/S3kQZC5rdABdpA1G9','https://example.invalid/')},
+  {name:'map link changed',markup:revision.markup.replace('https://maps.app.goo.gl/XYznqevfYK7WULX36','https://example.invalid/')},
   {name:'external target protections removed',markup:revision.markup.replace(' rel="noopener noreferrer"','')}
  ];
  await fixture.setContent(revision.sourceHtml);const rawSnapshot=await fixture.locator('body').innerHTML();let rawRejected=false;
@@ -73,7 +73,7 @@ try{
    check(label+' no map-provider request before grant',!external.some(r=>/google\.(com|[a-z]+)$/.test(new URL(r.origin).hostname)&&r.path.includes('/maps/')),external);
    check(label+' direct/Cloudflare-encoded email identity is clean',state.address==='mailto:pubthroughkrakow@gmail.com',state.emailHref);
    if(javaScriptEnabled)check(label+' existing Cloudflare decoder restores actual mailto link',state.emailHref==='mailto:pubthroughkrakow@gmail.com',state.emailHref);
-   check(label+' four native booking/meeting/Maps links without tracking',state.links.length===4&&state.links.every(l=>!/[?&](?:utm_|gclid|gbraid|wbraid)/.test(l.href))&&state.links.filter(l=>l.href==='https://maps.app.goo.gl/S3kQZC5rdABdpA1G9'&&l.target==='_blank'&&l.rel==='noopener noreferrer').length===1,state.links);
+   check(label+' four native booking/meeting/Maps links without tracking',state.links.length===4&&state.links.every(l=>!/[?&](?:utm_|gclid|gbraid|wbraid)/.test(l.href))&&state.links.filter(l=>l.href==='https://maps.app.goo.gl/XYznqevfYK7WULX36'&&l.target==='_blank'&&l.rel==='noopener noreferrer').length===1,state.links);
    check(label+' original form endpoint and hidden routing retained',state.form.action.endsWith('/wp-admin/admin-ajax.php')&&state.form.routing==='ktk_pages_contact'&&state.form.property==='object',state.form);
    check(label+' no horizontal overflow',!state.overflow);
    await page.locator('[data-ktk-contact-map-fallback]').scrollIntoViewIfNeeded();

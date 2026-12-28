@@ -194,9 +194,9 @@ return array('title' => 'How to Join! | Krawl Through Krakow', 'description' => 
 				
 				
 				<div class="et_pb_blurb_content">
-					<div class="et_pb_main_blurb_image"><a href="https://maps.app.goo.gl/NJc4qnZhBWhVTpkA9"><span class="et_pb_image_wrap"><span class="et_pb_animation_off et_pb_animation_off_tablet et_pb_animation_off_phone et-pb-icon et-animated"></span></span></a></div>
+					<div class="et_pb_main_blurb_image"><a href="https://maps.app.goo.gl/XYznqevfYK7WULX36"><span class="et_pb_image_wrap"><span class="et_pb_animation_off et_pb_animation_off_tablet et_pb_animation_off_phone et-pb-icon et-animated"></span></span></a></div>
 					<div class="et_pb_blurb_container">
-						<h2 class="et_pb_module_header"><a href="https://maps.app.goo.gl/NJc4qnZhBWhVTpkA9">ADAM STATUE </a></h2>
+						<h2 class="et_pb_module_header"><a href="https://maps.app.goo.gl/XYznqevfYK7WULX36">ADAM STATUE </a></h2>
 						<div class="et_pb_blurb_description"><p>In the main square of Krakow</p></div>
 					</div>
 				</div>

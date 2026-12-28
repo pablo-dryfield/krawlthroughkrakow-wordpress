@@ -48,14 +48,14 @@ export async function loadNonBlogOwnerCopy() {
     if(row.externalLinks!==undefined&&(!Array.isArray(row.externalLinks)||!['faqs','gallery','meeting-point'].includes(row.key)||new Set(row.externalLinks).size!==row.externalLinks.length))throw Error('Explicit owner external destinations required');
     for(const href of row.externalLinks||[]){
       if(row.key==='meeting-point'){
-        if(href!=='https://maps.app.goo.gl/S3kQZC5rdABdpA1G9')throw Error('Existing KTK meeting-map destination required');
+        if(href!=='https://maps.app.goo.gl/XYznqevfYK7WULX36')throw Error('Existing KTK meeting-map destination required');
         continue;
       }
       if(row.key==='gallery'){
         if(!['https://www.instagram.com/krawlthroughkrakow/','https://www.facebook.com/krawlthroughkrakow','https://www.tiktok.com/@krawlthroughkrakow','https://www.youtube.com/@krawlthroughkrakow'].includes(href))throw Error('Existing KTK social profile required');
         continue;
       }
-      const u=new URL(href),fixed=['https://wa.me/48791847981','https://maps.app.goo.gl/S3kQZC5rdABdpA1G9','https://www.facebook.com/krawlthroughkrakow/photos','https://www.instagram.com/krawlthroughkrakow/','https://medium.com/@nightlifetales/best-pub-crawl-krakow-5bd26f85b54c'];
+      const u=new URL(href),fixed=['https://wa.me/48791847981','https://maps.app.goo.gl/XYznqevfYK7WULX36','https://www.facebook.com/krawlthroughkrakow/photos','https://www.instagram.com/krawlthroughkrakow/','https://medium.com/@nightlifetales/best-pub-crawl-krakow-5bd26f85b54c'];
       const profile=u.hostname==='www.google.com'&&u.pathname.startsWith('/maps/place/Krawl+Through+Krakow+-+Pub+crawl/')&&u.pathname.includes('b4d3277c5ab6ea20')||u.hostname==='www.tripadvisor.com'&&u.pathname==='/Attraction_Review-g274772-d2725527-Reviews-Krawl_Through_Krakow_Pub_Crawl-Krakow_Lesser_Poland_Province_Southern_Poland.html'||u.hostname==='www.getyourguide.com'&&u.pathname==='/krakow-l40/krakow-pub-crawl-1h-open-bar-vip-entry-welcome-shots-t443425/';
       if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||u.hash||!fixed.includes(href)&&!profile)throw Error('Reviewed operator destination without tracking required');
     }
