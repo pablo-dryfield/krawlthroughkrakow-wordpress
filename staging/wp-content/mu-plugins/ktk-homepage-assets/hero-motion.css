@@ -365,7 +365,7 @@
         /* Keep the two sentences together and clear the angled statue base. */
         & .ktk-hero-panel--nye .ktk-hero-bottomline {
             font-size:clamp(11px, .8cqw, 13px);
-            padding-right:clamp(0px, 250px - 15cqw, 40px);
+            translate:clamp(-39px, 6cqw - 108px, 0px) 0;
             & .ktk-nye-white {display:block}
         }
         & .ktk-hero-panel--nye .ktk-hero-date {
