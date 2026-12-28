@@ -1,4 +1,5 @@
 import { createRequire } from 'node:module';
+import { updateHowToJoinDirections } from './how-to-join-directions.mjs';
 import { readFile, writeFile, mkdir, access, copyFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -142,6 +143,7 @@ for (const href of data.links) {
   const portable = '__KTK_HOME_URL__' + url.pathname.replace(/^\/staging(?=\/|$)/, '').replace(/^\//, '') + url.search + url.hash;
   data.html = data.html.replaceAll(`href="${href.replaceAll('&', '&amp;')}"`, `href="${portable.replaceAll('&', '&amp;')}"`);
 }
+data.html = updateHowToJoinDirections(data.html);
 const phpString = value => `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
 const marker = 'KTK_PAGE_HOW_TO_JOIN_20261105';
 if (data.html.includes(marker)) throw new Error('Marker collision');

@@ -7,7 +7,7 @@ const require=createRequire(import.meta.url),{chromium}=require(path.join(proces
 const cases=[
  {selector:'[data-ktk-contact-copy] a',index:0,url:new URL('store2/pub-crawl-28/#book',base).href},
  {selector:'[data-ktk-contact-copy] a',index:1,url:new URL('meeting-point/',base).href},
- {selector:'[data-ktk-contact-map-fallback] a',index:0,url:'https://maps.app.goo.gl/S3kQZC5rdABdpA1G9',popup:true},
+ {selector:'[data-ktk-contact-map-fallback] a',index:0,url:'https://maps.app.goo.gl/XYznqevfYK7WULX36',popup:true},
  {selector:'[data-ktk-contact-map-fallback] a',index:1,url:new URL('meeting-point/',base).href}
 ];
 const checks=[],errors=[],check=(name,pass,detail)=>checks.push({name,pass:!!pass,detail}),browser=await chromium.launch({channel:'chrome',headless:true});let interceptedDestinations=0,blockedWrites=0;

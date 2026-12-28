@@ -50,7 +50,7 @@ function ktk_homepage_hero_campaign( $timestamp = null ) {
 }
 
 function ktk_homepage_meeting_map_attributes( $name = '' ) {
-    $url = 'https://maps.app.goo.gl/xgdUD4eQQCDhtPXq6';
+    $url = 'https://maps.app.goo.gl/XYznqevfYK7WULX36';
     $label = $name ? ' aria-label="' . esc_attr( $name . ' on Google Maps (opens in a new tab)' ) . '"' : '';
     return 'href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" title="Open Adam Statue meeting point in Google Maps"' . $label;
 }

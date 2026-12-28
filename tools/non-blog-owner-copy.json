@@ -208,7 +208,7 @@
           "mode": "html",
           "selector": ".et_pb_accordion_item_3 .et_pb_toggle_content",
           "beforeHTML": "<p>The regular meeting is at 9 PM by Adam Mickiewicz Monument (Adam Statue) in Krakow's Main Market Square. Look for the guides and their pink umbrella.</p>\n  <p>Open the <a href=\"__KTK_HOME_URL__meeting-point/\">meeting-point page</a> for directions and check your booking confirmation. NYE guests should follow the separate event's meeting updates.</p>",
-          "html": "<p>We meet every day at the Adam Mickiewicz statue in the main market square at 9pm. We have a pink umbrella so it’s easy to spot us. Open our <a href=\"https://maps.app.goo.gl/S3kQZC5rdABdpA1G9\">meeting point on Google Maps</a> for directions.</p>"
+          "html": "<p>We meet every day at the Adam Mickiewicz statue in the main market square at 9pm. We have a pink umbrella so it’s easy to spot us. Open our <a href=\"https://maps.app.goo.gl/XYznqevfYK7WULX36\">meeting point on Google Maps</a> for directions.</p>"
         },
         {
           "id": "P04-C06",
@@ -282,7 +282,7 @@
         }
       ],
       "externalLinks": [
-        "https://maps.app.goo.gl/S3kQZC5rdABdpA1G9",
+        "https://maps.app.goo.gl/XYznqevfYK7WULX36",
         "https://wa.me/48791847981",
         "https://www.facebook.com/krawlthroughkrakow/photos",
         "https://www.instagram.com/krawlthroughkrakow/",
@@ -646,12 +646,12 @@
           "mode": "html",
           "selector": ".et_pb_text_1 .et_pb_text_inner",
           "beforeHTML": "<p>For the Krakow pub crawl, meet at <strong>9 PM</strong> by <strong>Adam Mickiewicz Monument</strong> (Adam Statue) in Krakow's Main Market Square. Look for the guides and their <strong>pink umbrella</strong>.</p>\n  <p>Check your booking confirmation before heading out. You can find <a href=\"__KTK_HOME_URL__about-us/how-to-join/\">joining information</a> and <a href=\"__KTK_HOME_URL__store2/pub-crawl-28/#book\">bookable pub crawl dates</a> online.</p>\n  <p><strong>New Year's Eve is a separate event:</strong> groups start at 5 PM or 7:30 PM, and meeting points are to be announced. Follow the <a href=\"__KTK_HOME_URL__new-years-eve/\">NYE event information</a>, not this regular 9 PM meeting.</p>",
-          "html": "\n<p>We will be waiting for you at 9pm in front of <a href=\"https://maps.app.goo.gl/S3kQZC5rdABdpA1G9\" target=\"_blank\" rel=\"noopener noreferrer\">Adam Statue</a>, in the main market square.</p>\n<p>The guides will be there with a pink umbrella!</p>\n"
+          "html": "\n<p>We will be waiting for you at 9pm in front of <a href=\"https://maps.app.goo.gl/XYznqevfYK7WULX36\" target=\"_blank\" rel=\"noopener noreferrer\">Adam Statue</a>, in the main market square.</p>\n<p>The guides will be there with a pink umbrella!</p>\n"
         }
       ],
       "reviewedOn": "2026-11-30",
       "externalLinks": [
-        "https://maps.app.goo.gl/S3kQZC5rdABdpA1G9"
+        "https://maps.app.goo.gl/XYznqevfYK7WULX36"
       ]
     },
     {

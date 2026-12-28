@@ -99,7 +99,7 @@ function ktk_pages_nye_information_inline_font_css($page, $original) {
         !hash_equals('bb49e67cc03b83995f74fa6a9393adaa00e12733721d92e46ae5522167588439', hash('sha256', $css))) { return $original; }
     return $css;
 }
-const KTK_HOW_TO_JOIN_FONT_MANIFEST_SHA256 = '4b6df6d1e9a9a79a706ae761c859985582609c2d17330e30fcf04e42943c531d';
+const KTK_HOW_TO_JOIN_FONT_MANIFEST_SHA256 = '84c8bf762157729982842f471bbf13639c3afd79dafcbfc68683a27ce03636a9';
 /** Complete original400 faces only for the reviewed page; every unknown source keeps the full CSS. */
 function ktk_pages_how_to_join_font_bundle($root) {
     $file = $root . 'how-to-join-fonts.json';
@@ -149,7 +149,7 @@ function ktk_pages_how_to_join_navigation_body($body, $page) {
         (function_exists('is_admin') && is_admin()) || (function_exists('is_user_logged_in') && is_user_logged_in()) ||
         str_contains($body, 'id="ktk-how-to-join-early-navigation"')) { return $body; }
     $root = __DIR__ . '/ktk-code-pages-assets/';
-    $inputs = array('runtime.js' => '55fb53639bccccb926795164c2db72d6be04390dbf5c0d5a45633f776bc309ae','content/how-to-join.html' => 'fee36b073476b73b671718ddb5cfb0a373f67bd4febb64acf9961879d48c753d','shells/80927ded8bef48a8392e.html' => '80927ded8bef48a8392e434c1f4b2c630d8680feadc21f5165b679baa2c500a5','styles/697861746ed85378a991.css' => '697861746ed85378a99177a3d74808cc159366ea2b1e09954a6e9224196082cc');
+    $inputs = array('runtime.js' => '55fb53639bccccb926795164c2db72d6be04390dbf5c0d5a45633f776bc309ae','content/how-to-join.html' => '748924786579779c701cb374c05983588662c4812a241579e551d43554c1300b','shells/80927ded8bef48a8392e.html' => '80927ded8bef48a8392e434c1f4b2c630d8680feadc21f5165b679baa2c500a5','styles/697861746ed85378a991.css' => '697861746ed85378a99177a3d74808cc159366ea2b1e09954a6e9224196082cc');
     foreach ($inputs as $name => $hash) {
         $file = $root . $name;
         if (!is_file($file) || is_link($file) || !hash_equals($hash, hash_file('sha256', $file))) { return $body; }

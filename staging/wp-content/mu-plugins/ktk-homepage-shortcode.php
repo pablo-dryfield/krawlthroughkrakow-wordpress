@@ -35,7 +35,7 @@ function ktk_homepage_offer() {
     return array(
         'price' => '120', 'currency' => 'PLN', 'time' => '9 PM', 'time24' => '21:00',
         'phone' => '+48 791 847 981', 'phone_uri' => '+48791847981', 'email' => 'pubthroughkrakow@gmail.com',
-        'directions' => 'https://maps.app.goo.gl/S3kQZC5rdABdpA1G9',
+        'directions' => 'https://maps.app.goo.gl/XYznqevfYK7WULX36',
         'reviews' => 'https://www.tripadvisor.com/Attraction_Review-g274772-d2725527-Reviews-Krawl_Through_Krakow_Pub_Crawl-Krakow_Lesser_Poland_Province_Southern_Poland.html',
         'inclusions' => array(
             array( 'One hour of open bar', 'Beer, vodka, gin, rum, whiskey and soft drinks. Your first round of getting to know everyone, sorted.' ),

@@ -29,7 +29,7 @@ export function reviseContactDetails({key,revision}){
    if(node.tagName==='DIV'){
     if(name!=='map'||node.className!=='ktk-contact-map-fallback'||node.getAttribute('data-ktk-contact-map-fallback')!==revision.reviewedOn||node.attributes.length!==2)throw Error('Invalid Contact map fallback');
    }else if(node.tagName==='A'){
-    const href=node.getAttribute('href'),internal=['__KTK_HOME_URL__store2/pub-crawl-28/#book','__KTK_HOME_URL__meeting-point/'].includes(href),external=href==='https://maps.app.goo.gl/S3kQZC5rdABdpA1G9';
+    const href=node.getAttribute('href'),internal=['__KTK_HOME_URL__store2/pub-crawl-28/#book','__KTK_HOME_URL__meeting-point/'].includes(href),external=href==='https://maps.app.goo.gl/XYznqevfYK7WULX36';
     if((!internal&&!external)||!clean(node.textContent)||[...node.attributes].some(a=>!['href','target','rel'].includes(a.name))||internal&&node.attributes.length!==1||external&&(node.getAttribute('target')!=='_blank'||node.getAttribute('rel')!=='noopener noreferrer'))throw Error('Unreviewed Contact destination');
    }else if(node.attributes.length)throw Error('Unexpected Contact attributes');
   }

@@ -24,7 +24,7 @@ export const preservedReadingTargets=Object.freeze([
     "selector": ".et_pb_cta_0 .et_pb_promo_description",
     "roots": 1,
     "align": "preserve",
-    "bodySHA256": "fee36b073476b73b671718ddb5cfb0a373f67bd4febb64acf9961879d48c753d"
+    "bodySHA256": "748924786579779c701cb374c05983588662c4812a241579e551d43554c1300b"
   },
   {
     "key": "krakow-hen-do",

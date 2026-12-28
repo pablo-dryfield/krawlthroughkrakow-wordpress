@@ -72,7 +72,7 @@ async function checkSeason(page, name, year, sale) {
     assert.equal(await hero.locator('.ktk-poster-stack .ktk-hero-banner--first').count(),Number(name==='regular'));
     assert.ok(await hero.locator('.ktk-poster-umbrella').isVisible());
     assert.equal(await hero.locator('.ktk-poster-stack .ktk-hero-brand').textContent(),'Krawl Through');
-    assert.equal(await hero.locator('.ktk-poster-stack a[href="https://maps.app.goo.gl/xgdUD4eQQCDhtPXq6"]').count(),2);
+    assert.equal(await hero.locator('.ktk-poster-stack a[href="https://maps.app.goo.gl/XYznqevfYK7WULX36"]').count(),2);
     assert.equal(await hero.locator('.ktk-hero-art--regular[inert]').count(),Number(name!=='regular'));
     assert.equal(await hero.locator('article[data-campaign] a[href*="maps.app.goo.gl"]').count(),0);
     assert.equal(await hero.locator('[data-product-id="32"]').count(),Number(sale));
