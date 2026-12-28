@@ -62,6 +62,17 @@ try{
    await context.route('**/*',route=>{const r=route.request();return ['GET','HEAD'].includes(r.method())&&new URL(r.url()).origin===url.origin?route.continue():route.abort();});
    await page.addInitScript(epoch=>{Date.now=()=>epoch;},Date.parse(instant));
    await page.goto(url.href,{waitUntil:'load'});
+   if(Date.parse(instant)>=Date.parse(facts.nyePromotionEndsAt)){
+    // After the promotion expires, the page replaces the zeroed timer with its archive notice.
+    const archive=await page.locator('#main-content').evaluate(root=>({
+     state:root.dataset.ktkPromotionState,notice:root.innerText.includes('Next dates to be announced'),
+     timers:root.querySelectorAll('.et_pb_countdown_timer').length,
+     links:[...document.querySelectorAll('a[data-ktk-event-link]')].map(a=>a.href)
+    }));
+    check(instant+' expired NYE page replaces the countdown and redirects event links to updates',
+     archive.state==='expired'&&archive.notice&&archive.timers===0&&archive.links.length===8&&archive.links.every(link=>link===url.href+'#nye-updates'),archive);
+    continue;
+   }
    const values=await page.locator('.et_pb_countdown_timer .value').allTextContents(),past=Date.parse(instant)>=Number(facts.midnightTimestamp)*1000;
    check(instant+' countdown clamps at zero, no next-year campaign rollover',values.length===4&&values.every(value=>/^\d{2,}$/.test(value))&&(!past||values.every(value=>Number(value)===0))&&await page.locator('.et_pb_countdown_timer .title').textContent()==='Krakow New Years Eve Party 2026 / 2027',values);
   }catch(error){report.errors.push({instant,message:error.message});}finally{await context.close();}
