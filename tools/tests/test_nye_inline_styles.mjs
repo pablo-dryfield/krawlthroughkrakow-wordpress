@@ -11,11 +11,11 @@ test('both NYE groups share the confirmed venues and only the reviewed text has 
  assert.ok(!matchesReviewedNyeBody(body.toString().replace('Frantic Club','Other Club'),witness.bodySHA256));
  const text=body.toString();
  assert.doesNotMatch(text,/Venue itinerary|To be confirmed|We’ll be picking/i);
- const venues="<p><strong>Venues: </strong>Aura&nbsp;Club, Coco&nbsp;Music&nbsp;Club and Bracka&nbsp;4 (Soho,&nbsp;Guapo&nbsp;&amp;&nbsp;N'Joy)</p>";
+ const venues="<p><strong>Venues: </strong>Aura&nbsp;Club / Coco&nbsp;Music&nbsp;Club and Bracka&nbsp;4 (Soho,&nbsp;Guapo&nbsp;&amp;&nbsp;N'Joy)</p>";
  assert.equal(text.split(venues).length,3);
  assert.ok(!matchesReviewedNyeBody(text.replace(venues,''),witness.bodySHA256));
  assert.ok(!matchesReviewedNyeBody(text.replace('Aura&nbsp;Club','Other Club'),witness.bodySHA256));
- assert.ok(!matchesReviewedNyeBody(text.replace('both groups visit','one group visits'),witness.bodySHA256));
+ assert.ok(!matchesReviewedNyeBody(text.replace('we head out to the clubs','we go home'),witness.bodySHA256));
  const midnight='<p><strong>Midnight: </strong>';
  assert.equal(text.split(midnight).length,3);
  assert.ok(!matchesReviewedNyeBody(text.replace(midnight,'<p><strong>Venue itinerary: </strong>To be confirmed</p>'+midnight),witness.bodySHA256));
