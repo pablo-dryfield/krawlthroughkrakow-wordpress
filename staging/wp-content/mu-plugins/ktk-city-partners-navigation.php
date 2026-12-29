@@ -44,6 +44,10 @@ final class KTK_City_Partners_Navigation {
         // Match parent labels on phones and keep the last submenus inside the desktop viewport.
         $css = '#mobile_menu>.menu-item-city-partners>a{font-weight:700}'
             . '#main-footer #footer-info a{display:inline-block;color:white;text-decoration:underline;text-underline-offset:.18em}'
+            // Keep the link clear of both the small cookie icon and its wider no-script label.
+            . '@media(max-width:980px){#main-footer #footer-info a{display:block;width:max-content;margin:auto;line-height:44px}'
+            . '#main-footer #footer-info a+span[aria-hidden]{display:none}}'
+            . 'body:has(.ktk-nojs-navigation) #main-footer #footer-bottom{padding-bottom:calc(58px + env(safe-area-inset-bottom))}'
             . '@media(min-width:981px) and (max-width:1299px){#top-menu>:is(.menu-item-5932,.nav-store)>.sub-menu{left:auto;right:0}}'
             // Fit the static desktop menu before enhancement and when scripts are disabled.
             . '@media(min-width:1380px) and (max-width:1599px){'
