@@ -23,7 +23,7 @@ function placementFor(control) {
 
 const labels = new Set([
   'How to Join!', 'About Us', 'Krakow Nightlife', 'Group Tours', 'Contact',
-  'Store', 'Other Tours', 'New Years Eve', 'New Year’s Eve', 'Blog', 'Gallery',
+  'Store', 'Other Tours', 'City Partners', 'New Years Eve', 'New Year’s Eve', 'Blog', 'Gallery',
   'FAQ’s', 'FAQs', 'Meeting Point', 'Testimonials', 'Pub Crawl Jobs',
   'Pub Crawl Drinking Games', 'Stag Do Activities', 'Hen Do Activities',
   'Stags & Hens', 'Student Trips', 'Book Now', 'Book now', 'BOOK NOW!',
@@ -41,7 +41,8 @@ function labelFor(control, placement) {
 export function installNavigationJourney(publicRoutes) {
   if (window.__ktkNavigationJourney) return;
   window.__ktkNavigationJourney = true;
-  const routes = new Set(['/', '/store/', '/store2/', ...publicRoutes]);
+  // These public routes are served outside the migrated page registry.
+  const routes = new Set(['/', '/store/', '/store2/', '/city-partners/', ...publicRoutes]);
   const environment = journeyEnvironment(location.pathname);
   const queue = createJourneyQueue();
   const type = 'navigation_clicked';
