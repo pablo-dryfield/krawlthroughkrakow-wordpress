@@ -1,0 +1,44 @@
+/* Keep the directory's styles and scripts isolated from the shared navigation. */
+#main-content .ktk-partners {
+  --pink:#ff398b;
+  background:#101110;
+  color:#fff;
+  font:500 clamp(16px,1.3vw,19px)/1.55 Montserrat,Arial,sans-serif;
+}
+.ktk-partners .cp-wrap { width:min(1160px,86%); margin:auto }
+.ktk-partners .cp-intro { display:grid; grid-template-columns:1.04fr 1fr; gap:7%; align-items:center; padding:clamp(54px,6vw,90px) 0 }
+#the-next-round.ktk-partners :is(p,h1,h2) { color:inherit; padding:0; margin:0; font-family:inherit }
+#the-next-round.ktk-partners .cp-label { display:flex; align-items:center; gap:12px; font-size:14px; font-weight:850; letter-spacing:.11em; text-transform:uppercase }
+.ktk-partners .cp-label:before { content:""; width:40px; height:4px; background:var(--pink) }
+#the-next-round.ktk-partners h1 { font-size:clamp(48px,7vw,98px); line-height:.9; font-weight:900; letter-spacing:-.05em; text-transform:uppercase; margin:22px 0 }
+.ktk-partners h1 span { display:block; color:var(--pink) }
+#the-next-round.ktk-partners p + p { margin-top:.75em }
+.ktk-partners strong { font-weight:850; color:#ff72ae }
+#the-next-round.ktk-partners a { color:inherit; text-decoration:underline; text-underline-offset:.2em }
+.ktk-partners .eu-directory { margin-top:26px; display:grid; justify-items:start; gap:12px; font-size:14px; font-weight:650 }
+.ktk-partners .eu-directory button { max-width:100%; padding:16px 21px; border:0; background:var(--pink); color:#101110; font:850 16px/1.3 Montserrat,Arial,sans-serif; text-transform:uppercase; cursor:pointer }
+.ktk-partners .eu-directory button:after { content:" ↓"; margin-left:12px }
+.ktk-partners .eu-directory button:hover { background:#fff }
+.ktk-partners .eu-directory small { max-width:48ch; font-size:13px; font-weight:500; line-height:1.5 }
+.ktk-partners :is([hidden],small:empty) { display:none }
+#the-next-round.ktk-partners :is(a,button):focus-visible { outline:3px solid currentColor; outline-offset:5px }
+#the-next-round.ktk-partners button:focus-visible { outline-color:white }
+#the-next-round.ktk-partners .cp-postcard { display:block; padding:2.5%; transform:rotate(3deg); background:#fffaf0; color:#101110; text-decoration:none; box-shadow:7px 7px var(--pink); margin:0 4% }
+.ktk-partners .cp-postcard:before { content:""; width:30%; height:9%; position:absolute; top:-5%; left:34%; background:#ff398be8; transform:rotate(-9deg) }
+.ktk-partners .cp-postcard img { display:block; width:100%; height:auto }
+.ktk-partners .cp-postcard span { display:flex; align-items:center; justify-content:space-between; padding:3% 1% 0; font-size:clamp(16px,2vw,27px); font-weight:900; letter-spacing:-.03em; text-transform:uppercase }
+.ktk-partners .cp-postcard b { font-size:.68em; font-weight:800; letter-spacing:0 }
+.ktk-partners #cp-map { scroll-margin-top:0; background:#101110 }
+.ktk-partners iframe { display:block; width:100%; height:96vh; height:96svh; border:0 }
+.ktk-partners .cp-more { background:#ffe2ee; color:#101110 }
+.ktk-partners .cp-more .cp-wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; padding:38px 0 }
+#the-next-round.ktk-partners h2 { font-size:clamp(24px,2.4vw,36px); font-weight:900; letter-spacing:-.03em; line-height:1.08 }
+.ktk-partners .cp-more a { font-weight:750 }
+@media(max-width:780px) {
+  .ktk-partners .cp-wrap { width:auto; margin:0 55px 0 6vw }
+  .ktk-partners .cp-intro { grid-template-columns:1fr; padding:36px 0 44px; gap:42px }
+  #the-next-round.ktk-partners h1 { font-size:min(14vw,80px) }
+  #the-next-round.ktk-partners .cp-postcard { width:92%; max-width:390px; margin:auto }
+  .ktk-partners .eu-directory button { font-size:clamp(13px,3.8vw,16px); padding:15px 12px }
+  .ktk-partners .eu-directory button:after { margin-left:5px }
+}

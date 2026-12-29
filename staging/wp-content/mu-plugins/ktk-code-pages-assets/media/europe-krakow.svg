@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 435" width="580" height="435">
+  <title>Pink umbrella in Kraków’s Main Market Square</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#36183f"/><stop offset=".68" stop-color="#ff4e83"/><stop offset="1" stop-color="#ffbc85"/></linearGradient>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle cx="2" cy="2" r="1" fill="#260d32"/></pattern>
+    <path id="star" d="M0-12Q1-1 8 0 1 1 0 12-1 1-8 0-1-1 0-12" fill="#ffefbc"/>
+    <path id="lancet" d="M0 0v-32l6-11 6 11V0Z"/>
+    <g id="hall"><path d="M0 0v-73h6v-8l5-8 5 8v8h24v13H0Z" fill="#ffa37c"/><path d="M5 0v-34Q5-47 20-54q15 7 15 20V0" fill="#200e2a"/><path d="M0-68h40M0-60h40" stroke="#64243c" stroke-width="3"/><path d="M5-1v-34q0-12 15-19" fill="none" stroke="#fff1bc" stroke-width="2"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h580v435H0z"/>
+  <circle cx="365" cy="195" r="141" fill="#ffce7e"/>
+  <path fill="url(#dots)" opacity=".26" d="M0 0h580v319H0z"/>
+  <g fill="#ffebb0">
+    <use href="#star" x="195" y="52"/><use href="#star" x="529" y="91"/><use href="#star" x="61" y="106"/><use href="#star" transform="translate(134 139) scale(.6)"/><use href="#star" transform="translate(477 39) scale(.7)"/>
+    <circle cx="104" cy="63" r="2"/><circle cx="245" cy="104" r="2"/><circle cx="552" cy="157" r="2"/><circle cx="42" cy="36" r="2"/>
+    <path d="m27 119 111-57-86 49zm128-18 83-42-67 38zM460 157l88-45-67 39Z"/>
+  </g>
+  <path fill="#9b3356" d="M0 197h61v23h16v-31l24-12 23 12v13h19v-30h10v-8h8v8h16v51h18l15-29 17 29h32v-26l33-17 68 45 93-20 8-59 8 45h28l18-21 25 21h50v170H0Z"/>
+  <path fill="#35162f" d="M0 270h257l31-64h80l40-39 52 65h24l18-25 16 24h18v-20l44-14v171H0z"/>
+  <g fill="#1b1127">
+    <path d="M280 341V126h-6v-13h6V94l5-31 6 31 7-22 11-55 12 55 6 22 7-31 5 31v19h5v13h-6v215Z"/>
+    <path d="M382 341V158h-6v-10h5v-21l5-17 6 17 5-22q-5-13 12-27l3-24 3 24q17 14 12 27l5 22 5-16 5 16v21h5v10h-6v183Z"/>
+    <path d="m335 345-2-134 27-66 28 66v134z"/>
+    <path d="M278 129h25v203h-25zm102 31h29v170h-29z" fill="#aa3b52"/>
+    <path d="M277 118h64m-63 54h57m43-20h65m-59 51h54m-159 44h160" stroke="#f47e62" stroke-width="4"/>
+    <g fill="#ffcf83"><use href="#lancet" transform="translate(286 163) scale(.7)"/><use href="#lancet" transform="translate(391 192) scale(.65)"/><use href="#lancet" x="289" y="232"/><use href="#lancet" x="389" y="235"/><circle cx="360" cy="213" r="11"/><circle cx="309" cy="20" r="3"/></g>
+    <path d="M350 213h20m-10-10v20" stroke="#64243c" stroke-width="3"/>
+    <use href="#lancet" x="312" y="231" fill="#c74a65"/><use href="#lancet" x="413" y="235" fill="#c74a65"/>
+  </g>
+  <path d="M-5 263 263 229l23-18 21 16 26 5v112H-5" fill="#742143"/>
+  <g transform="translate(-8 355) skewY(-6)"><use href="#hall"/><use x="40" href="#hall"/><use x="80" href="#hall"/><use x="120" href="#hall"/><use x="160" href="#hall"/><use x="200" href="#hall"/><use x="240" href="#hall"/><use x="280" href="#hall"/></g>
+  <path d="M0 355 337 319l243 24v92H0Z" fill="#170f22"/>
+  <path fill="#f46280" d="m0 391 274-57L0 402zm120 44 157-87-126 87zm211-100 31 81-19-3zm77-4 172 64v3zM10 414h96l-28 3z"/>
+  <g transform="translate(434 263) rotate(15)">
+    <path d="M0-36v146q0 26-21 26-18-1-18-20" fill="none" stroke="#ffede0" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-120 58Q-107-15 0-23 100-20 120 58 87 36 62 62 28 39 0 64-29 39-60 62-89 38-120 58Z" fill="#ff247d" stroke="#170e24" stroke-width="5"/>
+    <path d="M-115 53Q-91-8 0-20q-52 15-60 79-24-20-55-6m116-73Q49-4 61 59 32 41 1 60Z" fill="#ff78b6"/>
+    <path d="M0-20Q81-17 116 53q-32-14-55 6Q54 0 0-20" fill="#c71164"/>
+    <path d="M-98 31q17-24 53-37" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

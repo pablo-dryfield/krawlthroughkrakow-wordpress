@@ -39,7 +39,7 @@ function ktk_homepage_performance_data() {
         }
         $file = __DIR__ . '/performance-manifest.json';
         if ( ! is_file( $file ) || is_link( $file ) || filesize( $file ) > 524288
-            || hash_file( 'sha256', $file ) !== '951974b522222fdb9ba0c1cc76add7ff02a4c342891b2d2d57ea0cdf5cf466dc' ) { return null; }
+            || hash_file( 'sha256', $file ) !== '853a820a6bb9361bb5995635f9f38bf5d1bd6bf5474ad0b630f77bcfa0f967f2' ) { return null; }
         $data = json_decode( file_get_contents( $file ), true, 512, JSON_THROW_ON_ERROR );
         if ( ! is_array( $data ) || ( $data['version'] ?? null ) !== 1
             || count( $data['inputs'] ?? array() ) !== 27 || count( $data['members'] ?? array() ) !== 5

@@ -1,0 +1,161 @@
+/* Europe guide. This stylesheet is hashed and served only with post 2529. */
+body[data-ktk-page="post-best-pub-crawls-in-europe"] #main-content {
+  --ink: #100e12;
+  --pink: #ff247d;
+  --paper: #fffcf6;
+  --edge: max(6.6vw, 58px);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Montserrat, Arial, sans-serif;
+}
+#main-content:has(#post-2529) > .container,
+#main-content #content-area:has(#post-2529) #left-area,
+#main-content #post-2529, #post-2529 .et_pb_section, #post-2529 .eu-stops {
+  width: 100%; max-width: none; float: none; padding: 0; margin: 0; background: none;
+}
+#main-content:has(#post-2529) > .container:before { display:none }
+#post-2529 .eu-wrap { width:min(1170px, 100% - var(--edge) * 2); margin:0 auto }
+#post-2529 :is(h1,h2,h3,p) { color:inherit; font-family:inherit; padding:0; margin:0; text-align:left }
+#post-2529 a { color:inherit; text-decoration:underline; text-underline-offset:.2em }
+#post-2529 a:focus-visible { outline:3px solid currentColor; outline-offset:4px }
+#post-2529 .eu-cover { position:relative; isolation:isolate; overflow:hidden; background:#090809; color:white; padding:clamp(50px,4.6vw,78px) 0 }
+#post-2529 .eu-cover picture { position:absolute; inset:0 0 0 auto; width:72%; z-index:-1 }
+#post-2529 .eu-cover img { width:100%; height:100%; margin:0; padding:0; object-fit:cover; object-position:50% 43% }
+#post-2529 .eu-cover picture:after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg,#090809 0%,rgba(9,8,9,.83) 10%,rgba(9,8,9,.12) 42%,transparent 60%),
+    linear-gradient(0deg,#09080985,transparent 38%),linear-gradient(180deg,#09080980,transparent 30%);
+}
+#post-2529 .eu-kicker, #post-2529 .eu-label { display:flex; gap:13px; align-items:center; font-size:14px; font-weight:850; letter-spacing:.11em; text-transform:uppercase }
+#post-2529 .eu-kicker:before { content:""; width:42px; height:4px; background:var(--pink) }
+#post-2529 .eu-kicker span { color:var(--pink) }
+#post-2529 .eu-kicker a { text-decoration:none }
+#post-2529 .eu-kicker a:hover, #post-2529 .post-meta a:hover, #post-2529 .eu-end a:hover { color:#ff5d9c }
+#post-2529 .eu-cover h1 {
+  margin:24px 0 0 -.046em; padding:0; line-height:.87; letter-spacing:-.036em; text-transform:uppercase;
+  font-weight:900; font-size:clamp(70px,6.85vw,107px); text-shadow:none;
+}
+#post-2529 .eu-cover h1 span { display:block; width:max-content }
+#post-2529 .eu-cover .eu-pink { color:var(--pink); font-size:1.215em; position:relative }
+#post-2529 .eu-pink svg { position:absolute; width:96%; top:94%; left:4%; transform:rotate(-2deg) }
+#post-2529 .eu-lead { max-width:min(42%,480px); margin:clamp(39px,3.8vw,60px) 0 18px; font-size:clamp(17px,1.3vw,20px); font-weight:500; line-height:1.52; text-wrap:balance }
+#post-2529 .eu-cover .post-meta { font-size:13px; color:#d5d3d5; font-weight:500; line-height:1.6 }
+#post-2529 .post-meta > span[aria-hidden] { margin:0 .36em }
+#post-2529 .post-meta a { color:inherit }
+#post-2529 .eu-flight { position:absolute; bottom:2.5%; right:13%; width:clamp(165px,19vw,365px); pointer-events:none; filter:drop-shadow(0 1px 3px #0005) }
+#post-2529 .eu-tabs { color:var(--ink); background:var(--pink); border-block:2px solid var(--ink) }
+#post-2529 .eu-tabs .eu-wrap { display:grid; grid-template-columns:1.16fr repeat(3,1fr); align-items:center; padding:15px 0 }
+#post-2529 .eu-tabs :is(a,.eu-pick) { display:flex; justify-content:center; gap:13px; align-items:center; font-weight:850; font-size:clamp(15px,1.34vw,21px); letter-spacing:-.035em; min-height:46px; text-decoration:none; text-transform:uppercase }
+#post-2529 .eu-tabs .eu-pick { justify-content:flex-start; font-weight:900 }
+#post-2529 .eu-tabs a { border-left:1.5px solid #100e1257 }
+#post-2529 .eu-tabs a:hover { text-decoration:underline; text-decoration-thickness:2px }
+#post-2529 .eu-tabs a:after, #post-2529 .eu-cta:after, #post-2529 #europe-more:after {
+  content:""; display:inline-block; width:1.05em; height:1.05em; background:currentColor;
+  clip-path:polygon(0 42%,72% 42%,45% 15%,56% 4%,100% 50%,56% 96%,45% 85%,72% 58%,0 58%);
+}
+#post-2529 .eu-tabs a:after { transform:rotate(90deg); width:.94em; height:.94em }
+#post-2529 .eu-flag { width:1.4em; height:.93em; border:1.5px solid var(--ink); box-shadow:1px 1px var(--ink); position:relative }
+#post-2529 .pl { background:linear-gradient(white 50%,#d81035 50%) }
+#post-2529 .es { background:linear-gradient(#c40023 25%,#ffce17 25% 75%,#c40023 75%) }
+#post-2529 .mt { background:linear-gradient(90deg,white 50%,#cc173b 50%) }
+#post-2529 .mt:before { content:"+"; position:absolute; top:0; left:.13em; font:900 .5em/1 Arial; color:#555 }
+#post-2529 .eu-stop { display:grid; grid-template-columns:1fr 1fr; gap:8%; align-items:center; padding:clamp(58px,6.1vw,98px) 0; scroll-margin-top:12px }
+#post-2529 .eu-stop + .eu-stop { border-top:2px dashed #100e1247 }
+#post-2529 .eu-stop figure { margin:0 2%; position:relative; transform:rotate(-3deg); background:white; padding:2%; border:2px solid var(--ink); box-shadow:6px 6px var(--ink) }
+#post-2529 .eu-stop figure:before {
+  content:""; position:absolute; width:32%; height:11%; top:-5%; left:34%; background:#ff3885df; transform:rotate(8deg);
+  clip-path:polygon(1% 0,100% 0,99% 18%,100% 35%,99% 62%,100% 81%,99% 100%,0 100%,1% 84%,0 66%,1% 55%,0 33%,1% 20%,0 8%);
+}
+#post-2529 .eu-stop:nth-child(even) figure { order:1; transform:rotate(3deg) }
+#post-2529 .eu-stop:nth-child(even) figure:before { transform:rotate(-9deg) }
+#post-2529 .eu-stop img { display:block; width:100%; height:auto; margin:0 }
+#post-2529 .eu-label b { font-size:17px; color:var(--ink); background:var(--pink); padding:3px 11px; transform:skew(-9deg); font-weight:900; letter-spacing:-.03em }
+#post-2529 .eu-stop h2, #post-2529 .eu-end h2 { font-size:clamp(44px,5.2vw,80px); font-weight:900; line-height:.98; text-transform:uppercase; letter-spacing:-.035em; margin:13px 0 8px -.04em }
+#post-2529 .eu-stop h3 { font-size:clamp(19px,1.65vw,25px); letter-spacing:-.035em; line-height:1.15; font-weight:800 }
+#post-2529 .eu-stops p:not(.eu-label) { font-size:clamp(16px,1.2vw,18px); font-weight:500; line-height:1.6; margin:16px 0 0 }
+#post-2529 .eu-stops p.eu-when { display:flex; align-items:center; gap:14px; margin:24px 0 20px; font-size:16px; font-weight:700; line-height:1.35 }
+#post-2529 .eu-when time { font-size:19px; font-weight:900; letter-spacing:-.03em; padding-right:14px; border-right:3px solid var(--pink) }
+#main-content #post-2529 .eu-cta, #post-2529 #europe-more { display:inline-flex; align-items:center; justify-content:center; gap:22px; background:var(--pink); padding:16px 22px; font-size:16px; color:var(--ink); font-weight:850; text-transform:uppercase; text-decoration:none; line-height:1.3; letter-spacing:-.02em }
+#post-2529 .eu-cta:after { transform:rotate(-45deg) }
+#main-content #post-2529 .eu-cta:hover { color:white; background:var(--ink) }
+#post-2529 .eu-partners-link { display:inline-block; padding:12px 0; margin-left:20px; font-size:15px; font-weight:750 }
+#main-content #post-2529 :is(.eu-directory a,.eu-partners-link) { color:#930044 }
+#post-2529 .eu-partners { background:#ffe2ee; border-top:2px solid var(--ink); scroll-margin-top:12px }
+#post-2529 .eu-partners .eu-wrap { display:grid; grid-template-columns:1.75fr 1fr; gap:7%; align-items:center; padding-block:clamp(36px,4.8vw,72px) }
+#post-2529 .eu-partners .eu-label:before { content:""; width:38px; height:4px; background:var(--pink) }
+#post-2529 .eu-partners h2 { font-size:clamp(43px,4.7vw,72px); font-weight:900; line-height:.97; text-transform:uppercase; letter-spacing:-.04em; margin:15px 0 0 -.04em }
+#post-2529 .eu-partners h2 span { color:#b30053 }
+#post-2529 .eu-directory { display:grid; justify-items:start; gap:12px; font-size:14px; font-weight:700; line-height:1.45 }
+#post-2529 .eu-directory small { font-size:13px; font-weight:550; max-width:42ch }
+#post-2529 .eu-directory small:empty, #main-content #post-2529 .eu-directory [hidden] { display:none }
+#post-2529 .eu-partners button { font:inherit; border:0; cursor:pointer }
+#post-2529 .eu-partners button:focus-visible { outline:3px solid #1973dd; outline-offset:3px }
+#main-content #post-2529 .eu-directory button { box-shadow:4px 4px var(--ink); border:2px solid var(--ink) }
+#post-2529 .eu-directory button:after { transform:none }
+html:has(#the-next-round dialog[open]) { overflow:hidden }
+#the-next-round dialog { margin:auto; padding:0; border:0; width:min(1250px,96vw); max-width:100%; height:94vh; height:94dvh; max-height:100%; background:#101110; color:white }
+#the-next-round dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr) }
+#the-next-round dialog::backdrop { background:rgba(10,6,9,.8) }
+#the-next-round .eu-dialog-bar { display:flex; align-items:center; justify-content:space-between; padding:6px 16px; background:#080808; font-size:15px }
+#the-next-round .eu-dialog-bar button { display:flex; align-items:center; gap:10px; min-height:44px; color:white; background:none; font-weight:700 }
+#the-next-round .eu-dialog-bar span { color:#ff5d9c; font-size:28px }
+#the-next-round iframe { width:100%; height:100%; display:block; border:0 }
+#post-2529 .eu-end { color:white; background:var(--ink); padding:65px 0 }
+#main-content #post-2529 .eu-end p a { color:#ff6dac }
+#post-2529 .eu-end .eu-wrap { display:grid; grid-template-columns:.92fr 1fr; gap:8%; align-items:center }
+#post-2529 .eu-end h2 span { color:var(--pink); display:block }
+#post-2529 .eu-end #europe-more { text-decoration:none; margin-top:24px; color:white; background:transparent; padding:0; justify-content:flex-start }
+#post-2529 #europe-more:after { color:var(--pink) }
+body[data-ktk-page="post-best-pub-crawls-in-europe"] #main-content #sidebar { margin:0; padding:10px 0; width:100%; float:none; border:none; display:flex; justify-content:center; background:#090909 }
+#main-content:has(#post-2529) #sidebar .et_pb_widget { width:auto; float:none; display:flex; align-items:center; gap:18px; margin:0; color:white }
+#main-content:has(#post-2529) #sidebar .widgettitle { color:#eee; font:700 13px Montserrat,Arial,sans-serif; padding:0 }
+@media(max-width:1000px){
+  #post-2529 .eu-partners-link { display:block; width:fit-content; margin:4px 0 0 }
+  #post-2529 .eu-stop { gap:5%; grid-template-columns:.85fr 1fr }
+  #post-2529 .eu-stop:nth-child(even) { grid-template-columns:1fr .85fr }
+  #post-2529 .eu-tabs :is(a,.eu-pick) { font-size:14px; gap:8px }
+  #post-2529 .eu-lead { max-width:52% }
+  #post-2529 .eu-cover h1 { font-size:7.8vw }
+  #post-2529 .eu-cover picture { width:68% }
+  #post-2529 .eu-cover picture:after { background:linear-gradient(90deg,#090809,rgba(9,8,9,.28) 48%,transparent),linear-gradient(0deg,#090809a8,transparent 60%) }
+}
+@media(max-width:760px){
+  #post-2529 .eu-partners-link { align-self:center; padding:14px 0 0; margin:0 }
+  #post-2529 .eu-partners .eu-wrap { grid-template-columns:1fr; gap:22px }
+  #post-2529 .eu-partners h2 { font-size:min(12vw,62px) }
+  #post-2529 .eu-partners .eu-label { font-size:12px; gap:8px }
+  #the-next-round dialog { width:100%; height:100vh; height:100dvh }
+  body[data-ktk-page="post-best-pub-crawls-in-europe"] #main-content { --edge:5.5vw }
+  #post-2529 .eu-cover { padding:clamp(135px,41vw,260px) 0 29px }
+  #post-2529 .eu-cover picture { inset:0 0 auto; width:100%; height:clamp(260px,80vw,460px) }
+  #post-2529 .eu-cover picture:after { background:linear-gradient(0deg,#090809 0%,#090809ea 18%,#09080955 63%,transparent 84%) }
+  #post-2529 .eu-cover img { object-position:50% 30% }
+  #post-2529 .eu-kicker { font-size:12px; gap:9px }
+  #post-2529 .eu-kicker:before { width:27px }
+  #post-2529 .eu-cover h1 { font-size:min(12.95vw,82px); margin-top:13px }
+  #post-2529 .eu-cover .post-meta { font-size:clamp(11.5px,3vw,13px) }
+  #post-2529 .eu-lead { font-size:16px; max-width:100%; margin:clamp(29px,7vw,43px) 0 13px }
+  #post-2529 .eu-flight { width:27vw; top:min(28vw,176px); right:14% }
+  #post-2529 .eu-tabs .eu-wrap { grid-template-columns:repeat(3,1fr); padding:8px 0; width:100% }
+  #post-2529 .eu-tabs .eu-pick { display:none }
+  #post-2529 .eu-tabs a:first-of-type { border:0 }
+  #post-2529 .eu-tabs .eu-wrap a { gap:6px; font-size:clamp(12px,3.55vw,16px); min-height:46px }
+  #post-2529 .eu-flag { display:none }
+  #post-2529 .eu-stop, #post-2529 .eu-stop:nth-child(even), #post-2529 .eu-end .eu-wrap { display:flex; flex-direction:column; gap:0; align-items:stretch }
+  #post-2529 .eu-stop { padding:45px 0 }
+  #post-2529 .eu-stop div { display:contents }
+  #post-2529 .eu-stop :is(h2,h3,.eu-label) { order:-2 }
+  #post-2529 .eu-stop figure, #post-2529 .eu-stop:nth-child(even) figure { order:-1; width:min(88%,410px); margin:36px auto 19px }
+  #post-2529 .eu-stop h2, #post-2529 .eu-end h2 { font-size:min(11.4vw,71px) }
+  #post-2529 .eu-end { padding:34px 0 45px }
+  #main-content #post-2529 .eu-cta, #post-2529 #europe-more { font-size:clamp(13px,3.8vw,16px); padding-inline:10px; gap:13px }
+  #post-2529 .eu-stops p.eu-when { font-size:15px; gap:9px }
+  #post-2529 .eu-wrap:not(#europe-choosing) { padding-right:max(0px,47px - var(--edge)) }
+  #post-2529 .eu-partners .eu-wrap:not(#europe-choosing) { padding-right:max(0px,57px - var(--edge)) }
+}
+@media(max-width:360px){
+  #post-2529 .eu-cover h1 { font-size:12.45vw }
+  #post-2529 .post-meta > span[aria-hidden] { margin:0 .12em }
+  #post-2529 .eu-tabs .eu-wrap a { gap:4px; font-size:12px }
+  #post-2529 .eu-cover .post-meta { text-wrap:balance }
+}
