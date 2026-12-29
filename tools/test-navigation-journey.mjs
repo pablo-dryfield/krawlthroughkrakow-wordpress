@@ -51,17 +51,21 @@ test('Public navigation and Measurement in an isolated browser', async t => {
     <div id="page-container">
     <header id="main-header"><div id="top-menu">
     <a id="link" href="${prefix}/about-us/how-to-join/?campaign=private#hidden">How to Join!</a>
+    <a id="partners" href="${prefix}/city-partners/?ref=private#hidden">City Partners</a>
     <a id="trigger" aria-haspopup="true" href="${prefix}/about-us/">About Us</a>
     <a id="toggle" aria-haspopup="true" role="button" tabindex="0">Group Tours</a></div>
     <span class="mobile_menu_bar" tabindex="0" role="button" aria-expanded="false">Menu</span>
-    <div id="mobile_menu"><a id="mobile" href="${prefix}/about-us/">About Us</a></div></header>
+    <div id="mobile_menu"><a id="mobile" href="${prefix}/about-us/">About Us</a>
+    <a id="partners-mobile" href="${prefix}/city-partners/">City Partners</a></div></header>
     <div id="ktk-storefront-root"><a id="back" class="ktk-back" href="${prefix}/store2/">Back</a></div>
     <a id="ktk-cta" href="${prefix}/store2/pub-crawl-28/?code=private#book">Book</a>
     <a id="private" href="/checkout/">private</a>
     <a id="content" href="${prefix}/about-us/">private</a>
     <form><a id="form" href="${prefix}/about-us/">private</a></form>
     <footer><a id="footer" href="${prefix}/">Home</a></footer>
-    </div><script>
+    </div>
+    <footer id="main-footer"><a id="partners-footer" href="${prefix}/city-partners/">City Partners</a></footer>
+    <script>
     const bar = document.querySelector('.mobile_menu_bar');
     bar.onclick = () => bar.setAttribute('aria-expanded', String(bar.getAttribute('aria-expanded') !== 'true'));
     bar.onkeydown = e => { if (e.key === 'Enter') bar.click() };
@@ -144,6 +148,36 @@ test('Public navigation and Measurement in an isolated browser', async t => {
     }, key);
     await allow(false);
     assert.deepEqual((await read()).map(e => e.type), ['product_viewed']);
+    await page.evaluate(() => localStorage.clear());
+
+    const partners = prefix + '/city-partners/';
+    await go(prefix + '/about-us/');
+    await allow(false);
+    await click('partners');
+    await page.waitForURL(origin + partners + '?ref=private#hidden');
+    assert.deepEqual(await read(), []);
+    await allow(true);
+    await click('mobile');
+    await page.waitForURL(origin + prefix + '/about-us/');
+    assert.equal((await read())[0].details.pagePath, partners);
+    for (const [id, source, placement] of [
+      ['partners', '/about-us/', 'Header'],
+      ['partners-mobile', '/blog/', 'Mobile menu'],
+      ['partners-footer', '/store2/pub-crawl-28/', 'Footer'],
+    ]) {
+      await go(prefix + source);
+      await allow(true);
+      const count = (await read()).length;
+      await click(id);
+      await page.waitForURL(url => url.pathname === partners);
+      const recorded = (await read()).slice(count);
+      assert.equal(recorded.length, 1);
+      assert.deepEqual(recorded[0].details, {pagePath:prefix + source, environment:prefix ? 'staging' : 'production',
+        placement, action:'link', buttonLabel:'City Partners', destination:partners});
+    }
+    assert.doesNotMatch(JSON.stringify(await read()), /private|hidden/);
+    await allow(false);
+    assert.deepEqual(await read(), []);
     await page.evaluate(() => localStorage.clear());
   }
   assert.deepEqual(sent, []);
