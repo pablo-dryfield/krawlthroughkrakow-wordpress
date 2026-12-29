@@ -20,7 +20,9 @@ class Tags(HTMLParser):
 class AccessibilitySemanticsTests(unittest.TestCase):
     def test_every_reviewed_main_is_a_landmark_without_retagging(self):
         pages = list((ASSETS / 'content').glob('*.html'))
-        self.assertEqual(len(pages), 116)
+        # City Partners is native to the site, in addition to the 116 imported pages.
+        self.assertIn(ASSETS / 'content' / 'city-partners.html', pages)
+        self.assertEqual(len(pages), 116 + 1)
         for path in pages:
             with self.subTest(page=path.name):
                 main = [(tag, attrs) for tag, attrs in Tags(path.read_text(encoding='utf-8')).tags
