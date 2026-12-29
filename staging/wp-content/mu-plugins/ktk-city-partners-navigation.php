@@ -45,6 +45,11 @@ final class KTK_City_Partners_Navigation {
         $css = '#mobile_menu>.menu-item-city-partners>a{font-weight:700}'
             . '#main-footer #footer-info a{display:inline-block;color:white;text-decoration:underline;text-underline-offset:.18em}'
             . '@media(min-width:981px) and (max-width:1299px){#top-menu>:is(.menu-item-5932,.nav-store)>.sub-menu{left:auto;right:0}}'
+            // Fit the static desktop menu before enhancement and when scripts are disabled.
+            . '@media(min-width:1380px) and (max-width:1599px){'
+            . '#et-top-navigation:not([data-ktk-progressive-nav]) #top-menu{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}'
+            . '#et-top-navigation:not([data-ktk-progressive-nav]) #top-menu>li{padding-right:0}'
+            . '#et-top-navigation:not([data-ktk-progressive-nav]) #top-menu>li>a{font-size:clamp(15px,calc(1.5vw - 5.5px),18px)}}'
             . '@media(min-width:1600px){#et-top-navigation:not([data-ktk-progressive-nav]) #top-menu>li:not(:last-child){padding-right:12px}}';
         return self::style($html, $css);
     }
