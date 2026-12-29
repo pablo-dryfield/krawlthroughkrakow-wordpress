@@ -59,6 +59,12 @@ unset($GLOBALS['site']); $_SERVER['HTTP_HOST'] = 'other.example';
 check(null === ktk_pages_staging_brunch_alias($legacy_brunch), 'Foreign host is excluded');
 $_SERVER['HTTP_HOST'] = 'krawlthroughkrakow.com';
 check(count(ktk_pages_registry()['routes']) === 116, 'Complete explicit registry');
+$_SERVER['REQUEST_URI'] = '/staging/city-partners/?utm_source=partner';
+check(ktk_pages_shortcode_is_replica_page(), 'Native partner directory is available on staging');
+check(ktk_pages_page_policy(ktk_pages_definition())['x_robots_tag'] === 'noindex, nofollow', 'Staging directory stays private to crawlers');
+check(ktk_pages_route_redirect('/city-partners') === array('target' => '/city-partners/', 'status' => 301), 'Directory canonical slash');
+check(null === ktk_pages_route_entry('/city-partners/other/'), 'Directory subpaths are not claimed');
+check(str_contains(ktk_pages_static_body(), 'href="' . home_url('/best-pub-crawls-in-europe/') . '"'), 'Staging guide destination');
 foreach (ktk_pages_registry()['routes'] as $route => $entry) {
     $_SERVER['REQUEST_URI'] = '/staging' . $route;
     check(ktk_pages_shortcode_is_replica_page(), 'Explicit content route: ' . $route);
@@ -92,6 +98,14 @@ $home = 'https://krawlthroughkrakow.com';
 check(ktk_pages_filter_hook_html($foreign) === $foreign, 'No production integration filtering');
 check(!ktk_pages_is_production_enabled(), 'Production requires explicit opt-in');
 define('KTK_CODE_PAGES_PRODUCTION_ENABLED', true);
+$_SERVER['REQUEST_URI'] = '/city-partners/';
+check(ktk_pages_shortcode_is_replica_page(), 'Native partner page is available on enabled production');
+check(ktk_pages_page_policy(ktk_pages_definition())['canonical'] === array(home_url('/city-partners/')), 'City Partners production canonical');
+$partners_body = ktk_pages_nojs_navigation_body(ktk_pages_static_body(), home_url('/'));
+check(substr_count($partners_body, '<h1') === 1 && str_contains($partners_body, 'id="cp-map" hidden'), 'Directory placeholder and title available before activation');
+check(!str_contains($partners_body, '<iframe') && !str_contains($partners_body, '__KTK_'), 'No partner requests or unresolved tokens in initial page');
+$_SERVER['REQUEST_URI'] = '/best-pub-crawls-in-europe/';
+check(str_contains(ktk_pages_static_body(), 'href="' . home_url('/city-partners/') . '"'), 'Production Europe guide links to the directory');
 foreach (ktk_pages_registry()['routes'] as $route => $entry) {
     $_SERVER['REQUEST_URI'] = $route;
     check(ktk_pages_shortcode_is_replica_page(), 'Opted-in production route: ' . $route);

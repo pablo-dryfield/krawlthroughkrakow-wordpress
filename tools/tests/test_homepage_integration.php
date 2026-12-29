@@ -273,7 +273,13 @@ $gallery = $xpath->query( '//section[@id="gallery-preview"]' );
 ktk_test_check( 1 === $gallery->length && 1 === $xpath->query( './/img[@loading="lazy" and @width and @height and @alt!=""]', $gallery->item( 0 ) )->length, 'The gallery must feature one lazy-loaded photo' );
 ktk_test_check( 1 === $xpath->query( './/a[@href="' . home_url( '/gallery/' ) . '"]', $gallery->item( 0 ) )->length, 'The gallery must link to the current site' );
 ktk_test_check( 5 === $xpath->query( '//footer[@id="main-footer"]//*[@class="ktk-foot-socials"]/a[@target="_blank" and @rel="noopener noreferrer" and @aria-label]' )->length, 'Keep all five labelled footer profile links' );
-ktk_test_check( 3 === $xpath->query( '//footer[@id="main-footer"]//nav[@aria-label="Policies"]/a' )->length, 'Keep all three policy links' );
+$footer_links = $xpath->query( '//footer[@id="main-footer"]//nav[@aria-label="Policies and partners"]/a' );
+$footer_paths = array( '/terms-and-conditions/', '/privacy-policy/', '/tour-service-disclaimer/', '/city-partners/' );
+ktk_test_check( count( $footer_paths ) === $footer_links->length, 'Keep the three policies and City Partners together' );
+foreach ( $footer_paths as $index => $path ) {
+    ktk_test_check( home_url( $path ) === $footer_links->item( $index )->getAttribute( 'href' ), 'Footer link must use the current site for ' . $path );
+}
+ktk_test_check( 'City Partners' === trim( $footer_links->item( 3 )->textContent ), 'The partner directory must have a visible footer link' );
 ktk_test_check( 1 === $xpath->query( '//*[@id="story"]//a[@href="https://maps.app.goo.gl/XYznqevfYK7WULX36"]' )->length, 'The story must link the meeting point to Google Maps' );
 ktk_test_check( 2 === $xpath->query( '//*[@id="meeting"]//a[@href="https://maps.app.goo.gl/XYznqevfYK7WULX36"]' )->length, 'Both the meeting point text and the umbrella must open the map' );
 ktk_test_check( false === strpos( $body, '__KTK_REVIEW_COUNT_' ), 'Review-count tokens must be resolved in the rendered HTML' );
@@ -388,6 +394,7 @@ $_GET['ktk_hero'] = 'nye';
 $ktk_test_home = 'https://krawlthroughkrakow.com';
 $ktk_test_environment = 'production';
 ktk_test_check( 'regular' === ktk_homepage_hero_campaign( $regular_instant ), 'Preview parameters must not change a production campaign' );
+ktk_test_check( 1 === substr_count( ktk_homepage_static_body( $regular_instant ), 'href="https://krawlthroughkrakow.com/city-partners/"' ), 'Production must link to the public partner directory once' );
 $ktk_test_home = 'https://krawlthroughkrakow.com/staging';
 $ktk_test_environment = 'staging';
 unset( $_GET['ktk_hero'] );

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="435" viewBox="0 0 580 435">
+  <title>Palms and lamplight in Plaça Reial, Barcelona</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f5536e"/><stop offset=".62" stop-color="#ffac59"/><stop offset="1" stop-color="#ffec89"/></linearGradient>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r=".95" fill="#961446"/></pattern>
+    <pattern id="front" width="56" height="213" patternUnits="userSpaceOnUse">
+      <path fill="#ed6048" d="M0 0h56v213H0Z"/><path fill="#ffb452" d="M0 3h56v6H0zm0 133h56v77H0Z"/>
+      <path fill="#371330" d="M11 18h13v25H11zm23 0h13v25H34zM11 58h13v25H11zm23 0h13v25H34zm-23 42h13v24H11zm23 0h13v24H34zM5 213v-41a23 23 0 1 1 46 0v41Z"/>
+      <path fill="#ffdf81" d="M13 21h7v19h-7zm23 41h7v18h-7zm-23 42h7v18h-7zM11 213v-44q0-9 10-13v57z"/>
+      <path stroke="#63173c" stroke-width="4" d="M0 43h56M0 84h56M0 126h56M0 138h56"/>
+    </pattern>
+    <g id="palm" fill="#1e122b">
+      <path d="M-19 370Q4 184-4 0H6Q7 200 4 370Z"/>
+      <path d="M-4 6q-42-10-89 84 1-42 21-62l-4 18 10-25q20-22 60-22-70-15-137 42 13-38 54-53l-9 14 20-16q43-14 74 9-57-57-119-43 38-25 76-10l13 17-5-14q34 15 42 47-8-74 67-108-41 39-50 73l-6-11 2 21-4 24q55-90 131-52-43-4-78 15l4-12-13 16L7 1q83-39 121 51-51-46-93-45l8-5-37 3q73 16 66 102L52 64l4-9-9 1Q33 20 2 11q32 36 7 110Q11 38-3 15l-29 60 1-19-9 29q-4 12-15 19-4-71 51-98"/>
+    </g>
+    <g id="light"><path fill="#19132c" d="M0 3-9-2l-5-36 12-8 2-11 3 11 12 8L10-2Z"/><path fill="#fff1aa" d="m-9-32 6 25 4-25zm13 0 1 24 6-24Z"/></g>
+    <path id="star" d="M0-12Q1-1 8 0 1 1 0 12-1 1-8 0-1-1 0-12" fill="#fff4cc"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h580v435H0Z"/>
+  <circle fill="#fff1a6" cx="324" cy="174" r="115"/>
+  <path fill="url(#dots)" opacity=".32" d="M0 0h580v295H0Z"/>
+  <path d="m169 88 95-42-86 43zm193 14L449 58l-69 41z" fill="#fff5bf"/>
+  <use href="#star" x="202" y="106"/><use href="#star" x="355" y="38"/><use href="#star" x="41" y="146"/>
+  <path fill="#b02044" d="M0 174h173v-12h13v16h145v-8h58v11h95v-7h23v8h73v165H0Z"/>
+  <g transform="translate(0 185) scale(.8 .75)"><path fill="url(#front)" d="M0 0h725v213H0Z"/></g>
+  <g transform="translate(-8 103) skewY(21) scale(1.35 1.15)">
+    <path fill="url(#front)" d="M0 0h186v213H0Z"/><path stroke="#421633" stroke-width="5" d="M0 1h192"/>
+  </g>
+  <g transform="translate(580 95) skewY(-21) scale(-1.35 1.15)">
+    <path fill="url(#front)" d="M0 0h186v213H0Z"/><path stroke="#421633" stroke-width="5" d="M0 1h192"/>
+  </g>
+  <path fill="#24132e" d="M0 353 245 335H340l240 17v83H0Z"/>
+  <path fill="#e64344" d="m0 409 259-70L0 420Zm580-4-252-65 252 54zm-280-37 94 67h-33zm-24 13-27 54h-23z"/>
+  <use href="#palm" transform="translate(94 93) rotate(-5) scale(.87 .83)"/>
+  <use href="#palm" transform="translate(181 211) scale(.39)"/>
+  <use href="#palm" transform="translate(503 88) rotate(6) scale(-.87 .86)"/>
+  <use href="#palm" transform="translate(410 192) scale(-.43 .45)"/>
+  <g fill="#19132c">
+    <path d="M259 435v-24l8-5v-47l10-17v-39l5-8 3-172 5-18 5 18 3 172 5 8v39l10 17v47l8 5v24Z"/>
+    <path d="M290 267q-12-47-39-55-39-11-34-46h17q-20 27 28 38l28 6 28-6q48-11 28-38h17q5 35-34 46-27 8-39 55"/>
+    <path d="M228 176q14 49 48 0l14-4 14 4q34 49 48 0m-78 9q-13 68 16 46 29 22 16-46" fill="none" stroke="#19132c" stroke-width="5"/>
+    <use href="#light" x="225" y="170"/><use href="#light" x="260" y="175"/><use href="#light" x="320" y="175"/><use href="#light" x="355" y="170"/>
+    <path fill="#f35b50" d="M273 409v-49l6-8-2 57zm12-112 2-100 1 100z"/>
+  </g>
+</svg>

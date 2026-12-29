@@ -20,11 +20,23 @@ function ktk_pages_is_production_enabled() {
 function ktk_pages_environment_enabled() {
     return ktk_pages_is_staging() || ktk_pages_is_production_enabled();
 }
+// The partners page is native to this site, outside the imported WordPress inventory.
+function ktk_pages_route_entry($route) {
+    if ('/city-partners/' === $route && is_file(__DIR__ . '/ktk-code-pages-assets/city-partners.php')) {
+        return array('key' => 'city-partners', 'file' => 'city-partners.php');
+    }
+    return ktk_pages_registry()['routes'][$route] ?? null;
+}
+function ktk_pages_route_redirect($route) {
+    if ('/city-partners' === $route && ktk_pages_route_entry('/city-partners/')) {
+        return array('target' => '/city-partners/', 'status' => 301);
+    }
+    return ktk_pages_registry()['redirects'][$route] ?? null;
+}
 function ktk_pages_shortcode_is_replica_page() {
     if (!ktk_pages_environment_enabled() || is_feed() || is_embed()) { return false; }
     $route = ktk_pages_request_route();
-    $registry = ktk_pages_registry();
-    if (!isset($registry['routes'][$route])) { return false; }
+    if (!ktk_pages_route_entry($route)) { return false; }
     if (ktk_pages_is_staging()) { return true; }
     $page = ktk_pages_definition($route);
     return is_array($page['production_seo'] ?? null) && ($page['production_seo']['source_url'] ?? '') === home_url($route);
@@ -302,7 +314,7 @@ add_action('muplugins_loaded', static function () {
 
 function ktk_pages_definition($route = null) {
     $route = null === $route ? ktk_pages_request_route() : $route;
-    $entry = ktk_pages_registry()['routes'][$route] ?? null;
+    $entry = ktk_pages_route_entry($route);
     if (!$entry || !preg_match('#^(?:pages/)?[a-z0-9-]+\.php$#D', $entry['file'])) { return null; }
     return require __DIR__ . '/ktk-code-pages-assets/' . $entry['file'];
 }
@@ -379,7 +391,7 @@ add_action('template_redirect', function () {
     $legacy_brunch = ktk_pages_staging_brunch_alias($_SERVER['REQUEST_URI'] ?? '');
     if (null !== $legacy_brunch) { wp_safe_redirect($legacy_brunch, 301, 'KTK Approved Staging Alias'); exit; }
     if (ktk_pages_environment_enabled() && !is_feed() && !is_embed()) {
-        $redirect = ktk_pages_registry()['redirects'][ktk_pages_request_route()] ?? null;
+        $redirect = ktk_pages_route_redirect(ktk_pages_request_route());
         if ($redirect) {
             if (!preg_match('#^/(?!/)(?!store(?:2)?(?:/|$))#', $redirect['target']) && '/' !== $redirect['target']) { return; }
             $destination = home_url($redirect['target']);
@@ -423,6 +435,12 @@ add_action('template_redirect', function () {
     <?php echo ktk_pages_nye_critical_icon_html($page, content_url('/mu-plugins/ktk-homepage-assets/')); ?>
     <?php echo ktk_homepage_effective_head_html(ktk_pages_required_head_html(ktk_pages_captured_head())); ?>
     <?php echo ktk_pages_embed_preview_assets($page, content_url('/mu-plugins/ktk-code-pages-assets/')); ?>
+<?php if ('city-partners' === ($page['key'] ?? '')) { ?>
+    <link rel="stylesheet" href="<?php echo esc_url(ktk_pages_asset('styles/city-partners.css')); ?>">
+<?php } ?>
+<?php if (in_array($page['key'] ?? '', array('post-best-pub-crawls-in-europe', 'city-partners'), true)) { ?>
+    <script data-cfasync="false" data-nowprocket defer src="<?php echo esc_url(ktk_pages_asset('next-round.js')); ?>"></script>
+<?php } ?>
 </head>
 <body class="<?php echo esc_attr($page['body_class']); ?> ktk-code-page" data-ktk-page="<?php echo esc_attr($page['key'] ?? 'how-to-join'); ?>" data-ktk-form-token-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
     <a class="ktk-parity-skip-link" href="#main-content">Skip to content</a>

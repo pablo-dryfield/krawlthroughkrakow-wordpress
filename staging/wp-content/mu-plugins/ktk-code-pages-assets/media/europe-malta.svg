@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="435" viewBox="0 0 580 435">
+  <title>Night lights over the water in St Julian’s, Malta</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#161037"/><stop offset=".58" stop-color="#533ca5"/><stop offset="1" stop-color="#fc619b"/></linearGradient>
+    <linearGradient id="bay" x2="0" y2="1"><stop stop-color="#038095"/><stop offset="1" stop-color="#100f38"/></linearGradient>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle cx="2" cy="2" r="1" fill="#14112e"/></pattern>
+    <pattern id="windows" width="17" height="20" patternUnits="userSpaceOnUse">
+      <path fill="#fcb77b" d="M1 0h8v12H1z"/><path fill="#e24f95" d="M1 0h3v12H1z"/>
+    </pattern>
+    <path id="star" d="M0-12Q1-1 8 0 1 1 0 12-1 1-8 0-1-1 0-12" fill="#fff5be"/>
+    <g id="house" fill="#ed6796">
+      <path d="M0 0v-83h6v-8h32v8h9V0Z"/>
+      <path fill="#43245d" d="M0-78h47v4H0zm9 78v-25a8 8 0 1 1 16 0V0Zm23-28h9v16h-9zM5-67h37v25H5z"/>
+      <path fill="#ffcd84" d="M7-64h9v17H7zm12 0h9v17h-9zm12 0h9v17h-9zM3-40h41v4H3Z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h580v310H0Z"/>
+  <circle fill="#ffcb95" cx="218" cy="166" r="104"/>
+  <path fill="url(#dots)" opacity=".34" d="M0 0h580v300H0Z"/>
+  <g fill="#fef0a3">
+    <use href="#star" x="144" y="58"/><use href="#star" x="514" y="97"/><use href="#star" x="68" y="122"/><use href="#star" x="298" y="103"/><use href="#star" transform="translate(439 32) scale(.7)"/><use href="#star" transform="translate(36 57) scale(.6)"/>
+    <path d="m240 55 96-41-75 38zm224 90 83-44-65 41z"/>
+    <circle cx="112" cy="104" r="2"/><circle cx="488" cy="56" r="2"/><circle cx="48" cy="162" r="2"/><circle cx="333" cy="84" r="2"/>
+  </g>
+  <path fill="#5c317d" d="M0 166h19v-10h35v35h39v-66h46v59h32v37h40v-54h35v28h60v-75h28v57h62v-24h52v53h62v-80h36v12h34v178H0Z"/>
+  <path fill="#161438" d="M0 214h61v-18h39v12h61v16h33v-24h40v-17h39v27h14v-42h37v-19h32V68l19-9 5-31 6 31 17 9v133h24v-17h68v-26h31v13h54v135H0Z"/>
+  <path d="m359 70 21-10 21 10m-21-9v154m-17-138v135m34-134v136" stroke="#61f7ed" stroke-width="4" fill="none"/>
+  <path d="M308 172h32v78h-32zm68-94h6v132h-6zm55 115h50v50h-50zm65-16h30v63h-30zM69 209h18v58H69zm132 1h21v60h-21z" fill="url(#windows)"/>
+  <g transform="translate(0 285)"><use href="#house" transform="scale(1.2 1.5)"/><use href="#house" x="60"/><use href="#house" transform="translate(111) scale(.8 1.2)"/><use href="#house" transform="translate(154) scale(.7 .75)"/>
+    <use href="#house" transform="translate(411) scale(.88 .78)"/><use href="#house" transform="translate(457) scale(.8 .68)"/><use href="#house" transform="translate(498) scale(.84 .94)"/><use href="#house" transform="translate(542) scale(1 1.16)"/>
+  </g>
+  <path d="M0 303v-17h580v17" fill="#161332"/>
+  <path d="M0 290h580v145H0Z" fill="url(#bay)"/>
+  <path fill="#66fee1" d="M-5 290h594v4H-5Zm277 9h187l-96 5zm51 10h120l-42 5zm45 11h68l-40 5zm103-14h102l-60 6zM0 318h109l-72 5zm0 49 136-9-112 13Zm412 16h128l-87 5zm-39 16h136l-98 5zm-52-54h73l-39 5z"/>
+  <path fill="#ffa187" d="M0 299h201l-95 7zm109 13h101l-64 4zm71 10h69l-41 4zm278 1h122l-76 6zm-5 11h117l-92 6zm-415-3h117l-46 6zM0 405l206-9-114 11z"/>
+  <g transform="translate(259 364) rotate(-5)">
+    <path d="M-53 4 0-106 4-6ZM9-52l47 50H17Z" fill="#ff7194"/>
+    <path d="M6-126V4" stroke="#1b1234" stroke-width="5"/><path fill="#141132" d="m-102-9 204 9-27 21H-73Z"/>
+    <path fill="#ffcd93" d="M-94-6 97 2 80 7-86 2Z"/>
+    <path fill="#1d123a" d="m-79 32 138-4-97 11zm25 13h184l-96 7z"/>
+  </g>
+  <path d="M584 205Q540 75 431 92q55-31 105 3l-5-21 25 36q-20-74-116-107 86-4 126 78L539 0h41v296l-31-68 17 7-22-20q-14-61-65-84 72 8 105 74" fill="#16122e"/>
+</svg>

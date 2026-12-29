@@ -16,7 +16,7 @@ const marker='__KTK_MU_BASE__';
 // Copy changes must be reviewed before regenerating this font selection.
 const reviewedFontSources={
  'ktk-homepage-shortcode.php':'3d9dedc35b148c4cc22cd516ecddf949ee3f83bcc6b174e321ff1db5e618044d',
- 'ktk-homepage-assets/parity-seasonal-content.php':'262edf8e1b58392751d2df3bb7fdb7dff6b31031ebf6f96898a0b7973246a5b5',
+ 'ktk-homepage-assets/parity-seasonal-content.php':'e552666e44a91aec045aefca7a9944023c51d70ecb985de9cdbbaa04439c4d5c',
  'ktk-homepage-assets/hero.php':'bd233f032af186cb019281c1babd0292041ff373554c2f2936485096800e1988',
  'ktk-homepage-assets/hero-motion.php':'feec430e8c8d4f049c0c36faf7951ab8aa21b036235fdec18366a712ab5bcff2',
  'ktk-homepage-assets/hero-motion.css':'1eed399a5d69e23b99d47b14e3f542370bac17d140f01ee467988f18bf72cd66',

@@ -11,6 +11,7 @@ import {loadCodeOwnedEnquiryForms,reviseCodeOwnedEnquiryForms} from './code-owne
 import {loadH01BusinessLegalEditorial,reviseH01BusinessLegalEditorial,h01CompetitionSummary,reviseH01CompetitionSummary,buildH01CompetitionFormStyles,prepareH01CompetitionFormBuild} from './h01-business-legal-editorial.mjs';
 import {rewriteBookingLinks,rewriteProductBookingFragments} from './booking-destinations.mjs';
 import {reviseCodePageContent,removeNyeArchivePhotos} from './code-pages-content-revisions.mjs';
+import {europeKey, guideHtml, guideCss, guideStyle, applyEuropeGuide} from './europe-city-guide.mjs';
 import {codePageDescription, seoMetadata, validateSeoRoutes} from './code-pages-seo.mjs';
 import {preserveHeadingCss,reviseSemanticHeadings} from './semantic-headings.mjs';
 import {canonicalLinkPolicy,rewriteCanonicalLinks,rewriteOwnedSnapshotLinks,validateReviewedAliasResponse} from './canonical-links.mjs';
@@ -478,6 +479,10 @@ try {
       if(route.key==='new-years-eve')nyeImageRevisions.push(...await page.evaluate(removeNyeArchivePhotos,{key:route.key}));
       nyeImageRevisions.push(...await page.evaluate(reviseNyeHeroPicture,{key:route.key,background:nyePerformanceImages.background,phoneCrop:nyePerformanceImages.phoneCrop}));
       if(nyeImageRevisions.length){contentRevisions.push(...nyeImageRevisions);report.revisions[route.key]={content:contentRevisions,bookings:bookingRevisions};}
+      if (route.key === europeKey) {
+        contentRevisions.push(await page.evaluate(applyEuropeGuide, guideHtml));
+        await writeFile(path.join(assets, guideStyle), guideCss);
+      }
       const portable=await page.evaluate(()=>document.body.innerHTML);
       const [shell, capturedMain] = portable.split('\n__KTK_SPLIT_MAIN__\n');
       const main = route.key === 'how-to-join' ? updateHowToJoinDirections(capturedMain) : capturedMain;

@@ -549,10 +549,11 @@ function ktk_homepage_static_body($event_timestamp = null) {
         <a href="__KTK_HOME_URL__faqs/">FAQ</a>
       </nav>
       <div class="ktk-foot-bottom">
-        <nav aria-label="Policies">
+        <nav aria-label="Policies and partners">
                     <a href="__KTK_HOME_URL__terms-and-conditions/">Terms and conditions</a>
                     <a href="__KTK_HOME_URL__privacy-policy/">Privacy Policy</a>
                     <a href="__KTK_HOME_URL__tour-service-disclaimer/">Tour Service Disclaimer</a>
+                    <a href="__KTK_HOME_URL__city-partners/">City Partners</a>
                   </nav>
         <div class="ktk-foot-credit">
           <img width="317" height="248" src="__KTK_PARITY_ASSETS__parity/739e3c8e45bb-new_logo_solid.webp" alt="" loading="lazy" decoding="async">

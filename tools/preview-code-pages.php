@@ -17,10 +17,10 @@ function wp_salt($purpose) { return 'local-only-preview-not-a-server-secret'; }
 function add_action(...$args) {}
 $assets = ABSPATH . '/staging/wp-content/mu-plugins/ktk-code-pages-assets/';
 require ABSPATH . '/staging/wp-content/mu-plugins/ktk-code-pages.php';
-$registry = is_file($assets . 'registry.php') ? require $assets . 'registry.php' : array('routes' => array());
 $route = '/' === $path ? '/about-us/how-to-join/' : $path;
-if (isset($registry['redirects'][$route])) { $query = parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY); header('Location: ' . $registry['redirects'][$route]['target'] . ($query ? '?' . $query : ''), true, $registry['redirects'][$route]['status']); exit; }
-$entry = $registry['routes'][$route] ?? null;
+$redirect = ktk_pages_route_redirect($route);
+if ($redirect) { $query = parse_url($_SERVER['REQUEST_URI'], PHP_URL_QUERY); header('Location: ' . $redirect['target'] . ($query ? '?' . $query : ''), true, $redirect['status']); exit; }
+$entry = ktk_pages_route_entry($route);
 if (!$entry) {
     if ('/about-us/how-to-join/' !== $route) { http_response_code(404); echo 'Not built: ' . esc_html($route); exit; }
     $page = require $assets . 'how-to-join.php';
@@ -31,6 +31,11 @@ $html = ktk_pages_event_promotion_body($html, $page, $preview_epoch);
 $page = ktk_pages_event_page_state($page, $preview_epoch);
 $html = ktk_pages_prepare_forms($html, $page);
 $html = str_replace(array('__KTK_PAGE_ASSETS__', '__KTK_HOME_URL__'), array('/ktk-code-pages-assets/', home_url('/')), $html);
+if (in_array($page['key'] ?? '', array('post-best-pub-crawls-in-europe', 'city-partners'), true)) {
+    foreach (array('/city-partners/', '/best-pub-crawls-in-europe/') as $target) {
+        $html = str_replace('href="' . home_url($target), 'href="' . $target, $html);
+    }
+}
 $html = str_replace('data-ktk-expired-href="' . esc_url(home_url('/new-years-eve/')) . '#nye-updates"', 'data-ktk-expired-href="/new-years-eve/#nye-updates"', $html);
 $css = $page['css'] ?? 'how-to-join.css';
 ?>
@@ -48,6 +53,12 @@ $css = $page['css'] ?? 'how-to-join.css';
 <?php echo ktk_pages_icon_font_html($css, '/ktk-homepage-assets/', '/ktk-code-pages-assets/'); ?>
 <?php if (($_GET['ktk_style_review'] ?? '') !== 'linked') { echo ktk_pages_nye_critical_icon_html($page, '/ktk-homepage-assets/'); } ?>
 <?php echo ktk_pages_embed_preview_assets($page, '/ktk-code-pages-assets/'); ?>
+<?php if ('city-partners' === ($page['key'] ?? '')) { ?>
+<link rel="stylesheet" href="/ktk-code-pages-assets/styles/city-partners.css">
+<?php } ?>
+<?php if (in_array($page['key'] ?? '', array('post-best-pub-crawls-in-europe', 'city-partners'), true)) { ?>
+<script defer data-local-preview src="/ktk-code-pages-assets/next-round.js"></script>
+<?php } ?>
 </head><body class="<?php echo esc_attr($page['body_class']); ?> ktk-code-page" data-ktk-page="<?php echo esc_attr($page['key'] ?? 'how-to-join'); ?>" data-ktk-form-token-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
 <a class="ktk-parity-skip-link" href="#main-content">Skip to content</a>
 <?php $preview_body = ktk_pages_nojs_navigation_body($html, home_url('/')); echo ($_GET['ktk_style_review'] ?? '') === 'linked' ? $preview_body : ktk_pages_nye_bootstrap_body($preview_body, $page); ?><script src="/ktk-code-pages-assets/runtime.js" defer></script>
