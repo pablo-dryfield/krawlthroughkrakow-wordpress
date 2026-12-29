@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {runInNewContext} from 'node:vm';
 import {europeKey, guideCss, guideStyle} from '../europe-city-guide.mjs';
 
 const base = new URL('../../staging/wp-content/mu-plugins/ktk-code-pages-assets/', import.meta.url);
@@ -59,6 +58,8 @@ test('Los Patos has an in-page entry and a direct no-JS fallback, with no automa
   const script = await readFile(new URL('next-round.js', base), 'utf8');
   assert.match(script, /id="nr2" data-city="Krakow"/);
   assert.match(script, /data-service="next-round"/);
+  assert.ok(script.includes('cities = await response.text()'), 'Pass the full partner list to the network widget');
+  assert.ok(script.includes('frame.contentWindow.postMessage({cities}'));
   assert.match(script, /setAttribute\('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox'\)/);
   assert.doesNotMatch(script, /allow-same-origin|allow-top-navigation/);
 });
@@ -70,23 +71,4 @@ test('City Partners opens the shared directory first with a compact non-embedded
   assert.match(page, /<h1>City <span>Partners<\/span><\/h1>/);
   assert.match(page, /NEXTROUND/);
   assert.ok(page.includes('href="https://www.lospatosbarcelona.com/city-partners/"'));
-});
-
-test('both directory views omit Paris and Portugal before passing city data to Los Patos', async () => {
-  const script = await readFile(new URL('next-round.js', base), 'utf8');
-  const csv = ['country,city,description', 'France," Paris ","A, B"', 'Portugal,Porto,paused',
-    'Spain,Barcelona,"One\n""two"", three"', ' PORTUGAL ,Lisbon,live', 'Portugal,Faro,live',
-    'France,Lyon,live', 'Paris,_text,setting', 'Poland,Krakow,pending'];
-  let loaded, frame, resolve;
-  const result = new Promise(done => { resolve = done; });
-  const inline = {querySelector: () => frame, append: f => { frame = f; }};
-  const section = {querySelector: selector => selector === '#cp-map' ? inline : selector === 'dialog' ? null : {addEventListener(){}}};
-  const consent = {getPreferences: () => ({purposes:{3:true}}),onChange() {}};
-  const doc = {currentScript:{hasAttribute:()=>false},getElementById:()=>section,
-    createElement:()=>({setAttribute(){},addEventListener:(_,cb)=>{loaded=cb;},
-      contentWindow:{postMessage:({cities})=>resolve(cities)}})};
-  runInNewContext(script, {document:doc,window:{KTKConsent:consent,addEventListener(){}},
-    AbortController,fetch:async()=>new Response(csv.join('\r\n'),{headers:{'Content-Type':'text/csv'}})});
-  await loaded();
-  assert.equal(await result, [csv[0],csv[3],csv[6],csv[7],csv[8]].join('\n'));
 });
